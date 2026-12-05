@@ -2,9 +2,9 @@
 // gerada por ferramentas/console_plataforma.mjs a partir do roteiro-de-leitura-bot) carregada dentro do app.
 // Sem pilhas, ele abre de costas, com as 4 pilhas AA na mesa; tocar nelas põe uma de cada vez, a tampa fecha devagar e ele
 // desvira (virarConsole, a animação dele), desligado. O switch OFF/ON dele liga (acorda) e desliga (hiberna) o pet.
-import * as D from './dados.js';
-import { t } from './textos.js';
-import { $, esc, espera, dica, tirarDica, som } from './ui.js';
+import * as D from './dados.js?v=b1ca260';
+import { t } from './textos.js?v=b1ca260';
+import { $, esc, espera, dica, tirarDica, som } from './ui.js?v=b1ca260';
 
 const CSS_PILHAS = `
 .game .costas .tampa{transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity .6s}
@@ -30,7 +30,7 @@ let f = null, cena = null, ctx = null;   // ctx: { E, salvar, mudou, voltar }
 export function iniciarConsole(contexto) {
   ctx = contexto;
   porSwitch(ctx.E.console.pilhas && ctx.E.console.ligado);   // o console nasce na posição certa do switch (sem pilhas, desligado)
-  f = document.createElement('iframe'); f.className = 'console carregando'; f.title = t('app.abas.console'); f.src = new URL('../console/index.html', import.meta.url);
+  f = document.createElement('iframe'); f.className = 'console carregando'; f.title = t('app.abas.console'); f.src = new URL('../console/index.html?v=b1ca260', import.meta.url);
   f.addEventListener('load', () => f.classList.remove('carregando'), { once: true });
   f.classList.add('fora'); $('#tela').after(f);   // escondido sem display:none, para o console desenhar com o tamanho certo
   setInterval(lerSwitch, 600);
@@ -60,7 +60,8 @@ export async function mostrarConsole(comDica = true) {
   const voltou = f.classList.contains('fora');
   f.classList.remove('fora');
   // O console de hoje tem páginas (o aparelho e as antigas Card, Mapa e Painel, escondidas aqui): volta sempre ao aparelho.
-  if (voltou) try { f.contentWindow.ir(0, false); } catch (e) { /* ainda carregando */ }
+  const aoAparelho = () => { try { f.contentWindow.ir(0, false); } catch (e) { /* ainda carregando */ } };
+  if (voltou) { aoAparelho(); setTimeout(aoAparelho, 350); }   // de novo depois do redimensionar do app de hoje
   if (ctx.E.console.pilhas) return;
   await carregado(); if (ctx.E.console.pilhas || f.classList.contains('fora')) return;
   costasSemAnimar(); await espera(60);
@@ -131,4 +132,4 @@ export async function tirarPilhas() {
   dica(mesa, `<b>${esc(t('app.pilhas.sem_pilhas'))}</b>${esc(t('app.pilhas.dica_guardado'))}`, 'cima');
 }
 // O pet pequeno na tira de LCD do Painel usa o mesmo motor da tela de pontos.
-export { quadro, LARGURA } from '../../pets/motor.mjs';
+export { quadro, LARGURA } from '../../pets/motor.mjs?v=b1ca260';

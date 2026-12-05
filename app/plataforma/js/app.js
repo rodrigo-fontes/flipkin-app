@@ -1,13 +1,13 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js';
-import * as T from './telas.js';
-import { carregarTextos, catalogoAtual, t, linguaAtual } from './textos.js';
-import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js';
-import { ESPECIES } from '../../pets/especies.mjs';
-import { cartucho } from '../../cartucho/rotulo.mjs';
-import { iniciarTutorial, jaViu } from './tutorial.js';
-import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole } from './banco.js';
+import * as D from './dados.js?v=b1ca260';
+import * as T from './telas.js?v=b1ca260';
+import { carregarTextos, catalogoAtual, t, linguaAtual } from './textos.js?v=b1ca260';
+import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=b1ca260';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=b1ca260';
+import { ESPECIES } from '../../pets/especies.mjs?v=b1ca260';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=b1ca260';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=b1ca260';
+import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole } from './banco.js?v=b1ca260';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', reg: null, novo: null, nova: null, cad: null };
