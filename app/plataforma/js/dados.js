@@ -3,7 +3,7 @@
 // banco pela função `plataforma` (banco.js converte a resposta de estado_plataforma neste mesmo formato).
 // As funções são puras sobre o objeto de estado (E), para rodar igual no navegador e nos testes do Node.
 
-import * as EXEMPLO from './exemplo.mjs?v=aea665a';
+import * as EXEMPLO from './exemplo.mjs?v=62129d1';
 
 const copia = (x) => JSON.parse(JSON.stringify(x));
 
@@ -82,6 +82,12 @@ export function mover(E, rotId, i, d) {
   const ls = roteiro(E, rotId).estado_app.livros, j = i + d;
   if (j < 0 || j >= ls.length || ls[i].status !== 'a_ler' || ls[j].status !== 'a_ler') return false;
   [ls[i], ls[j]] = [ls[j], ls[i]]; ls.forEach((l, k) => (l.posicao = k + 1)); return true;
+}
+// Nome e prazo de um roteiro (no modo local). Devolve { ok } ou { erro }.
+export function editarRoteiro(E, rotId, { nome, prazo }) {
+  const r = roteiro(E, rotId), n = (nome || '').trim().slice(0, 60); if (!r || !n) return { erro: 'nome_vazio' };
+  if (prazo && prazo !== r.estado_app.painel.meta && prazo < E.hoje) return { erro: 'prazo_passado' };
+  r.nome = n; r.estado_app.painel.meta = prazo || null; return { ok: true };
 }
 export function porNoConsole(E, rotId) { E.roteiros.forEach((r) => (r.cartucho.no_console = r.id === rotId)); }
 // Cria um roteiro novo com cartucho lacrado (pet sorteado; a espécie só aparece quando o primeiro livro começa).

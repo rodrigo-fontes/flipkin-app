@@ -128,6 +128,10 @@
     "registros": {
       "um": "{n} registro",
       "outros": "{n} registros"
+    },
+    "vezes": {
+      "um": "{n} vez",
+      "outros": "{n} veces"
     }
   },
   "status_livro": {
@@ -374,6 +378,7 @@
     "lendo": "📖 {titulo}: {pct} (pág. {pagina} de {total})",
     "proximo": "📖 Próximo libro: {titulo}",
     "pausados": "⏸ En pausa: {titulos}",
+    "mais": "…y {n} más",
     "ritmo": "⏱ Ritmo: {ritmo} (últimos 30 días)",
     "previsao": "🏁 Fin previsto: {data}",
     "sem_previsao": "🏁 Fin previsto: lee unos días para que pueda calcularlo",
@@ -758,6 +763,20 @@
       "status_nao": "La base aún no permite eso desde aquí. Usa el bot o registra una lectura.",
       "prazo_passado": "Esa fecha ya pasó. Elige hoy o una fecha posterior.",
       "somente_leitura": "Por ahora la app solo lee producción. Guardar aquí valdrá después del cambio de bot, porque el bot actual aún rehace estos datos cada mañana."
+    },
+    "editor": {
+      "editar": "Editar ruta",
+      "titulo": "Editar ruta",
+      "incluir": "Añadir libros sueltos",
+      "sem_avulsos": "No tienes libros sueltos para añadir.",
+      "tirar": "Quitar libros que aún no empezaste",
+      "tirar_botao": "Quitar",
+      "nada_a_tirar": "Ningún libro disponible para quitar.",
+      "salvar": "Guardar",
+      "salvo": "Ruta actualizada",
+      "sem_nome": "Ponle nombre a la ruta",
+      "recusado": "No se pudo cambiar la ruta",
+      "paginas": "{n} páginas"
     }
   },
   "avulso": {
@@ -1098,5 +1117,49 @@
     "equivale_principe": "📏 <i>Eso equivale a {x}× El principito, o a una pila de papel de {pilha}.</i>",
     "pilha_cm": "{n} cm",
     "pilha_mm": "{n} mm"
+  },
+  "pratos": {
+    "titulo": "🍽 <b>CUADERNO DE PLATOS DE LA MASCOTA</b>",
+    "limpos": {
+      "um": "{n} plato limpio",
+      "outros": "{n} platos limpios"
+    },
+    "deixados": {
+      "um": "{n} dejado en el plato",
+      "outros": "{n} dejados en el plato"
+    },
+    "refeicoes": {
+      "um": "{n} comida",
+      "outros": "{n} comidas"
+    },
+    "prato_dia": "🍽 Plato del día: <b>{titulo}</b>\nQueda en el plato <code>{barra}</code> {restam}/{total} · {refeicoes}",
+    "rapida": "⚡ Devorado más rápido: <b>{titulo}</b> ({refeicoes})",
+    "longa": "🐢 Saboreado con más calma: <b>{titulo}</b> ({refeicoes})",
+    "devorados": "<b>Ya devorados</b>",
+    "devorado": "• {titulo} · {refeicoes}",
+    "devorado_nota": " · ⭐ {nota}",
+    "devorados_mais": "…y {n} más",
+    "cardapio": "<b>El menú del itinerario</b>",
+    "secao": "{ordem}. {secao}\n<code>{icones}</code> {lidos}/{total}",
+    "legenda": "<i>● plato limpio · ◐ en el plato · ○ en el menú · × dejado en el plato</i>"
+  },
+  "curiosidade": {
+    "titulo": "🔍 <b>Curiosidad</b>",
+    "poucos": "Todavía hay pocos datos para curiosidades. ¡Lee unos días más y vuelve a preguntar!",
+    "rapido": "⚡ Tu libro más rápido fue <b>{titulo}</b>: {dias} de principio a fin.",
+    "semana": "📅 Lees un {pct}% más {dia} que el promedio de los días.",
+    "dias_semana": {
+      "d0": "los domingos",
+      "d1": "los lunes",
+      "d2": "los martes",
+      "d3": "los miércoles",
+      "d4": "los jueves",
+      "d5": "los viernes",
+      "d6": "los sábados"
+    },
+    "sessao": "🥇 Tu mayor sesión de lectura fueron {paginas} de <b>{titulo}</b>, el {data}.",
+    "pilha": "📏 Apiladas, las {paginas} que has leído medirían {cm} cm de altura.",
+    "media": "📊 En los días que lees, lees {paginas} al día en promedio.",
+    "palavra": "🔤 La palabra que más aparece en tus notas y citas es \"{palavra}\" ({vezes})."
   }
 }

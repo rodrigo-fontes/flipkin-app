@@ -128,6 +128,10 @@
     "registros": {
       "um": "{n} log",
       "outros": "{n} logs"
+    },
+    "vezes": {
+      "um": "{n} time",
+      "outros": "{n} times"
     }
   },
   "status_livro": {
@@ -374,6 +378,7 @@
     "lendo": "📖 {titulo}: {pct} (p. {pagina} of {total})",
     "proximo": "📖 Next book: {titulo}",
     "pausados": "⏸ Paused: {titulos}",
+    "mais": "…and {n} more",
     "ritmo": "⏱ Pace: {ritmo} (last 30 days)",
     "previsao": "🏁 Expected finish: {data}",
     "sem_previsao": "🏁 Expected finish: read for a few days so I can work it out",
@@ -758,6 +763,20 @@
       "status_nao": "The database doesn't allow that from here yet. Use the bot or log a reading.",
       "prazo_passado": "That deadline has already passed. Pick today or a later date.",
       "somente_leitura": "For now the app only reads production. Saving here will work after the bot switch, because the current bot still rebuilds this data every morning."
+    },
+    "editor": {
+      "editar": "Edit roadmap",
+      "titulo": "Edit roadmap",
+      "incluir": "Add standalone books",
+      "sem_avulsos": "You have no standalone books to add.",
+      "tirar": "Remove books you haven't started",
+      "tirar_botao": "Remove",
+      "nada_a_tirar": "No book available to remove.",
+      "salvar": "Save",
+      "salvo": "Roadmap updated",
+      "sem_nome": "Give the roadmap a name",
+      "recusado": "The roadmap couldn't be changed",
+      "paginas": "{n} pages"
     }
   },
   "avulso": {
@@ -1098,5 +1117,49 @@
     "equivale_principe": "📏 <i>That is {x}× The Little Prince, or a stack of paper {pilha} tall.</i>",
     "pilha_cm": "{n} cm",
     "pilha_mm": "{n} mm"
+  },
+  "pratos": {
+    "titulo": "🍽 <b>THE PET'S DISH BOOK</b>",
+    "limpos": {
+      "um": "{n} clean plate",
+      "outros": "{n} clean plates"
+    },
+    "deixados": {
+      "um": "{n} left on the plate",
+      "outros": "{n} left on the plate"
+    },
+    "refeicoes": {
+      "um": "{n} meal",
+      "outros": "{n} meals"
+    },
+    "prato_dia": "🍽 Dish of the day: <b>{titulo}</b>\nLeft on the plate <code>{barra}</code> {restam}/{total} · {refeicoes}",
+    "rapida": "⚡ Devoured fastest: <b>{titulo}</b> ({refeicoes})",
+    "longa": "🐢 Savored the slowest: <b>{titulo}</b> ({refeicoes})",
+    "devorados": "<b>Already devoured</b>",
+    "devorado": "• {titulo} · {refeicoes}",
+    "devorado_nota": " · ⭐ {nota}",
+    "devorados_mais": "…and {n} more",
+    "cardapio": "<b>The reading list menu</b>",
+    "secao": "{ordem}. {secao}\n<code>{icones}</code> {lidos}/{total}",
+    "legenda": "<i>● clean plate · ◐ on the plate · ○ on the menu · × left on the plate</i>"
+  },
+  "curiosidade": {
+    "titulo": "🔍 <b>Curiosity</b>",
+    "poucos": "There is not enough data for curiosities yet. Read a few more days and ask again!",
+    "rapido": "⚡ Your fastest book was <b>{titulo}</b>: {dias} from start to finish.",
+    "semana": "📅 You read {pct}% more {dia} than on an average day.",
+    "dias_semana": {
+      "d0": "on Sundays",
+      "d1": "on Mondays",
+      "d2": "on Tuesdays",
+      "d3": "on Wednesdays",
+      "d4": "on Thursdays",
+      "d5": "on Fridays",
+      "d6": "on Saturdays"
+    },
+    "sessao": "🥇 Your biggest reading session was {paginas} of <b>{titulo}</b>, on {data}.",
+    "pilha": "📏 Stacked up, the {paginas} you have read would be {cm} cm tall.",
+    "media": "📊 On the days you read, you read {paginas} a day on average.",
+    "palavra": "🔤 The word that shows up most in your notes and quotes is \"{palavra}\" ({vezes})."
   }
 }

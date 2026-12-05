@@ -1,17 +1,17 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=aea665a';
-import * as T from './telas.js?v=aea665a';
-import { carregarTextos, catalogoAtual, t, linguaAtual } from './textos.js?v=aea665a';
-import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=aea665a';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=aea665a';
-import { ESPECIES } from '../../pets/especies.mjs?v=aea665a';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=aea665a';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=aea665a';
-import * as Estojo from './estojo.js?v=aea665a';
-import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, criarRoteiroNoBanco, exportarDados } from './banco.js?v=aea665a';
+import * as D from './dados.js?v=62129d1';
+import * as T from './telas.js?v=62129d1';
+import { carregarTextos, catalogoAtual, t, linguaAtual } from './textos.js?v=62129d1';
+import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=62129d1';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=62129d1';
+import { ESPECIES } from '../../pets/especies.mjs?v=62129d1';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=62129d1';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=62129d1';
+import * as Estojo from './estojo.js?v=62129d1';
+import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, editarRoteiroNoBanco, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados } from './banco.js?v=62129d1';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
-const V = { aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], reg: null, novo: null, nova: null, cad: null };
+const V = { aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, reg: null, novo: null, nova: null, cad: null };
 let textos = { lingua: 'pt', catalogo: {} };
 let acesso = lerChave();
 // Com a chave do banco, as mudanças do console (pilhas, ligar e hibernar, usar, cartucho encaixado) vão para o banco,
@@ -203,6 +203,25 @@ const ACOES = {
     const l = D.roteiro(E, id).estado_app.livros[+i]; if (!l || gravando) return; gravando = true;
     try { const r = await moverLivro(acesso, { livro: l.livro_id, delta: +d }); if (r.erro && r.erro !== 'nao_pode_mover') aviso(t('app.banco.registro_falhou')); await reler(); } catch (e) { falhou(e); } finally { gravando = false; }
   },
+  // Editor do roteiro (só web)
+  editar_roteiro: (a) => { const r = D.roteiro(E, a); V.ed = { id: a, nome: r.nome || '', prazo: r.estado_app.painel.meta || '', incluir: [] }; abrirFolha(T.editarRoteiro(E, V.ed)); },
+  ed_marcar: (a) => { const i = V.ed.incluir.indexOf(a); if (i < 0) V.ed.incluir.push(a); else V.ed.incluir.splice(i, 1); },
+  ed_tirar: async (a) => {
+    if (!comBanco() || gravando) return; gravando = true;
+    try { const r = await tirarDoRoteiro(acesso, { livro: a }); if (r.erro) aviso(t('app.editor.recusado')); else { await reler(); abrirFolha(T.editarRoteiro(E, V.ed)); } } catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  ed_salvar: async () => {
+    const ed = V.ed; if (!ed || gravando) return;
+    if (!ed.nome.trim()) return aviso(t('app.editor.sem_nome'));
+    if (!comBanco()) { const r = D.editarRoteiro(E, ed.id, ed); if (r.erro) return aviso(t(r.erro === 'prazo_passado' ? 'app.banco.prazo_passado' : 'app.editor.sem_nome')); salvar(); fecharFolha(); desenhar(); return aviso(t('app.editor.salvo')); }
+    gravando = true;
+    try {
+      let r = await editarRoteiroNoBanco(acesso, { roteiro: ed.id, nome: ed.nome.trim(), prazo: ed.prazo || null });
+      if (!r.erro && ed.incluir.length) r = await incluirNoRoteiro(acesso, { roteiro: ed.id, livros: ed.incluir });
+      if (r.erro) { aviso(t(r.erro === 'prazo_passado' ? 'app.banco.prazo_passado' : 'app.editor.recusado')); if (r.erro !== 'prazo_passado') await reler(); return; }
+      await reler(); fecharFolha(); aviso(t('app.editor.salvo'));
+    } catch (e) { falhou(e); } finally { gravando = false; }
+  },
   por_console: (a) => { D.porNoConsole(E, a); salvar(); desenhar(); aviso(t('app.roteiro.no_console')); },
   // O estojo: guardar (o console entra no estojo, que voa para o menu) e tirar (o estojo volta, abre e o console sobe).
   guardar_console: async () => {
@@ -314,6 +333,7 @@ document.addEventListener('input', (ev) => {
     if (c === 'busca') V.busca = v; else V.novo.busca = v;
     const pos = el.selectionStart; desenhar(); const n = $(`[data-campo="${c}"]`); n.focus(); n.setSelectionRange(pos, pos);
   } else if (c === 'novo_nome') V.novo.nome = v; else if (c === 'novo_prazo') V.novo.prazo = v;
+  else if (c === 'ed_nome') V.ed.nome = v; else if (c === 'ed_prazo') V.ed.prazo = v;
   else if (c === 'pagina') { V.reg.pagina = +v; atualizarResumo(); }
   else if (c === 'nova_livro') V.nova.livro = v; else if (c === 'nova_texto') V.nova.texto = v; else if (c === 'nova_pagina') V.nova.pagina = v;
   else if (c === 'cad_nome') { V.cad.nome = v; const b = $('#cad [data-arg="3"]'); if (b) b.disabled = !(V.cad.idade === 'adulto' && v.trim()); }
