@@ -134,7 +134,7 @@
     "pagina_invalida": "I didn't get the page. Just send the number, for example: <code>120</code>",
     "pagina_maior_que_livro": "<b>{titulo}</b> has {total} pages. Could you check the page you sent?",
     "pagina_menor": "You were already on page {atual} of <b>{titulo}</b>. Do you really want to go back to {pagina}?",
-    "salto_suspeito": "That's {paginas} in one go. Is that right?",
+    "salto_suspeito": "🤔 Page <b>{pagina}</b> of <b>{titulo}</b>? That would be {paginas} since your last entry (p. {atual}). Confirm?",
     "livro_nao_encontrado": "I couldn't find \"{consulta}\" in your books. If it's a new book, use <code>/avulso</code>.",
     "varios_lendo": "You're reading more than one book: {lista}. Tell me which, for example: <code>/li 120 {exemplo}</code>",
     "varios_encontrados": "I found more than one: {lista}. Tell me which by its full title.",
@@ -147,7 +147,22 @@
     "nota_invalida": "Ratings go from 0 to 100. Example: <code>/avaliar 85</code>",
     "nada_pausado": "There's no paused book to resume.",
     "ja_pausado": "<b>{titulo}</b> was already paused. To pick it up again: /retomar",
-    "nao_esta_lendo": "You're not reading <b>{titulo}</b> right now."
+    "nao_esta_lendo": "You're not reading <b>{titulo}</b> right now.",
+    "confirmar_sim": "✅ Yes, page {pagina}",
+    "confirmar_cancelar": "✖️ Cancel",
+    "cancelado": "OK, cancelled. Nothing was saved."
+  },
+  "ritual": {
+    "inicio": "🎬 <b>End-of-book ritual</b> · 3 questions (/pular to skip)",
+    "pergunta_nota": "<b>1/3</b> · How would you rate <i>{titulo}</i>, from 0 to 100?",
+    "nota": "⭐ Rating {nota} saved.",
+    "pergunta_frase": "<b>2/3</b> · Which line or idea stayed with you?",
+    "pergunta_recomenda": "<b>3/3</b> · Would you recommend this book? To whom?",
+    "nota_invalida": "Just send a number from 0 to 100 (or /pular).",
+    "ficha": "📇 <b>Reading card · {titulo}</b>",
+    "fim": "All saved. On to the next one!",
+    "encerrado": "Ritual closed. You can rate it later with <code>/avaliar 90</code>.",
+    "sem_ritual": "There's no ritual in progress."
   },
   "meta": {
     "situacao": {
@@ -264,14 +279,8 @@
     "status": "📌 {status}"
   },
   "app": {
-    "geral": {
-      "voltar": "‹ Back",
-      "continuar": "Continue",
-      "salvar": "Save",
-      "cancelar": "Cancel",
-      "agora_nao": "Not now"
-    },
     "abas": {
+      "estatisticas": "STATS",
       "console": "CONSOLE",
       "painel": "HOME",
       "estante": "SHELF",
@@ -282,6 +291,92 @@
       "guardado": "STORED",
       "chave_usando": "Console in use. Tap to put it away.",
       "chave_guardado": "Console put away. Tap to use it."
+    },
+    "so_web": {
+      "rot": "WEB ONLY",
+      "titulo": "Open it on a computer",
+      "texto": "This part needs a big screen and lives in the web version of FlipKin, with the same data."
+    },
+    "estante": {
+      "vista_capas": "COVERS",
+      "vista_tabela": "TABLE",
+      "selo": {
+        "lendo": "READING",
+        "lido": "READ",
+        "a_ler": "TO READ",
+        "abandonado": "SHELVED",
+        "desejo": "WISH"
+      },
+      "col_titulo": "TITLE",
+      "col_autor": "AUTHOR",
+      "col_status": "STATUS",
+      "col_paginas": "PAGES",
+      "col_progresso": "PROGRESS",
+      "col_pais": "COUNTRY",
+      "col_roteiro": "PLAN",
+      "titulo": "Shelf",
+      "sub": "{n} books · {lidos} read",
+      "buscar": "Search your shelf",
+      "filtro": {
+        "todos": "ALL",
+        "lido": "READ",
+        "lendo": "READING",
+        "a_ler": "TO READ",
+        "abandonado": "SHELVED",
+        "desejo": "WISHLIST"
+      },
+      "vazio": "No books here.",
+      "atualizada": "Shelf updated"
+    },
+    "estatisticas": {
+      "titulo": "Stats",
+      "sub": "All your reading in charts",
+      "so_web": "Charts of your reading (on the web)",
+      "lidos": "BOOKS READ",
+      "paginas": "PAGES READ",
+      "paises": "COUNTRIES",
+      "dias": "READING DAYS",
+      "por_mes": "PAGES PER MONTH · LAST 12 MONTHS",
+      "por_pais": "BOOKS BY AUTHOR COUNTRY",
+      "autores": "MOST-READ AUTHORS",
+      "livros_n": {
+        "um": "{n} book",
+        "outros": "{n} books"
+      }
+    },
+    "tutorial": {
+      "abrir": "Help: app tour",
+      "pular": "SKIP",
+      "voltar": "Back",
+      "proximo": "NEXT ▶",
+      "comecar": "LET’S GO!",
+      "painel_t": "YOUR HOME",
+      "painel": "How much of your plan you have read, when you will finish and this week’s pace.",
+      "registrar_t": "LOG YOUR READING",
+      "registrar": "From any screen: tell us the page you stopped at. Takes five seconds.",
+      "estante_t": "SHELF",
+      "estante": "All your books: read, reading, to read, shelved and wishlist.",
+      "roteiro_t": "PLANS",
+      "roteiro": "A list of books with a deadline. FlipKin works out the pace to get you there.",
+      "mapa_t": "MAP",
+      "mapa": "Every book you finish stamps the author’s country in your passport.",
+      "numeros_t": "STATS",
+      "numeros": "Charts of all your reading: months, countries and authors.",
+      "mais_t": "MORE",
+      "mais": "Quote wall, notes, achievements and settings.",
+      "chave_t": "THE PET IS OPTIONAL",
+      "chave": "A little creature that grows with your reading. IN USE shows the console; STORED hides it.",
+      "console_t": "YOUR CONSOLE",
+      "console": "Your pet lives here, next to everything. Without batteries, it waits face down.",
+      "ajuda_t": "HELP",
+      "ajuda": "Tap ? whenever you want this tour again."
+    },
+    "geral": {
+      "voltar": "‹ Back",
+      "continuar": "Continue",
+      "salvar": "Save",
+      "cancelar": "Cancel",
+      "agora_nao": "Not now"
     },
     "painel": {
       "titulo": "Home",
@@ -304,27 +399,6 @@
       "abrir_console": "Open the console",
       "sem_roteiro": "No plan yet",
       "sem_roteiro_texto": "Build your first one: pick the books and a deadline."
-    },
-    "estante": {
-      "titulo": "Shelf",
-      "sub": "{n} books · {lidos} read",
-      "buscar": "Search your shelf",
-      "filtro": {
-        "todos": "ALL",
-        "lido": "READ",
-        "lendo": "READING",
-        "a_ler": "TO READ",
-        "abandonado": "SHELVED",
-        "desejo": "WISHLIST"
-      },
-      "selo": {
-        "lido": "READ",
-        "a_ler": "TO READ",
-        "abandonado": "SHELVED",
-        "desejo": "WISH"
-      },
-      "vazio": "No books here.",
-      "atualizada": "Shelf updated"
     },
     "livro": {
       "autor_paginas": "{autor} · {n} pages",

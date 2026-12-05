@@ -27,7 +27,7 @@ export const num = (n) => new Intl.NumberFormat(LOCAIS[lingua]).format(n);
 export function data(iso, jeito = 'longa') {
   if (!iso) return '—';
   const d = new Date(iso.slice(0, 10) + 'T12:00:00');
-  const op = jeito === 'curta' ? { day: 'numeric', month: 'short' } : jeito === 'mes' ? { month: 'short' } : { day: 'numeric', month: 'short', year: 'numeric' };
+  const op = jeito === 'curta' ? { day: 'numeric', month: 'short' } : jeito === 'mes' ? { month: 'short' } : jeito === 'mesano' ? { month: 'long', year: 'numeric' } : { day: 'numeric', month: 'short', year: 'numeric' };
   return new Intl.DateTimeFormat(LOCAIS[lingua], op).format(d);
 }
 // As letras dos 7 dias que terminam em `fim` (o último é hoje).

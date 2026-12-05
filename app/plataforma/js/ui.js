@@ -22,9 +22,16 @@ export function dica(alvo, html, lado = 'cima') {
   const cx = r.left + ox + r.width / 2 - app.left, topo = r.top + oy - app.top, base = r.bottom + oy - app.top;
   const el = document.createElement('div'); el.className = `dica-retro ${lado}`; el.setAttribute('role', 'note');
   el.innerHTML = `<div class="caixa">${html}</div><i class="seta" aria-hidden="true"></i>`; $('#app').append(el);
-  const w = el.offsetWidth, h = el.offsetHeight, x = Math.max(10, Math.min(app.width - w - 10, cx - w / 2));
+  const w = el.offsetWidth, h = el.offsetHeight, seta = el.querySelector('.seta');
+  if (lado === 'direita' || lado === 'esquerda') {          // ao lado do alvo (na web, a barra lateral e o console)
+    const cy = r.top + oy + r.height / 2 - app.top, y = Math.max(10, Math.min(app.height - h - 10, cy - h / 2));
+    el.style.left = (lado === 'direita' ? r.right + ox - app.left + 18 : r.left + ox - app.left - w - 18) + 'px'; el.style.top = y + 'px';
+    seta.style.top = Math.max(8, Math.min(h - 26, cy - y - 9)) + 'px';
+    return el;
+  }
+  const x = Math.max(10, Math.min(app.width - w - 10, cx - w / 2));
   el.style.left = x + 'px'; el.style.top = (lado === 'cima' ? topo - h - 16 : base + 16) + 'px';
-  el.querySelector('.seta').style.left = Math.max(12, Math.min(w - 30, cx - x - 9)) + 'px';
+  seta.style.left = Math.max(12, Math.min(w - 30, cx - x - 9)) + 'px';
   return el;
 }
 

@@ -134,7 +134,7 @@
     "pagina_invalida": "Não entendi a página. Mande só o número, por exemplo: <code>120</code>",
     "pagina_maior_que_livro": "<b>{titulo}</b> tem {total} páginas. Confira a página que você mandou.",
     "pagina_menor": "Você já estava na página {atual} de <b>{titulo}</b>. Quer mesmo voltar para a {pagina}?",
-    "salto_suspeito": "Foram {paginas} de uma vez. Está certo?",
+    "salto_suspeito": "🤔 Página <b>{pagina}</b> de <b>{titulo}</b>? Seriam {paginas} desde o último registro (pág. {atual}). Confirma?",
     "livro_nao_encontrado": "Não encontrei \"{consulta}\" nos seus livros. Se for um livro novo, use <code>/avulso</code>.",
     "varios_lendo": "Você está lendo mais de um livro: {lista}. Diga qual, por exemplo: <code>/li 120 {exemplo}</code>",
     "varios_encontrados": "Encontrei mais de um: {lista}. Diga qual pelo título completo.",
@@ -147,7 +147,22 @@
     "nota_invalida": "A nota vai de 0 a 100. Exemplo: <code>/avaliar 85</code>",
     "nada_pausado": "Não há livro pausado para retomar.",
     "ja_pausado": "<b>{titulo}</b> já estava pausado. Para voltar: /retomar",
-    "nao_esta_lendo": "Você não está lendo <b>{titulo}</b> agora."
+    "nao_esta_lendo": "Você não está lendo <b>{titulo}</b> agora.",
+    "confirmar_sim": "✅ Sim, página {pagina}",
+    "confirmar_cancelar": "✖️ Cancelar",
+    "cancelado": "Ok, cancelei. Nada foi gravado."
+  },
+  "ritual": {
+    "inicio": "🎬 <b>Ritual de fim de livro</b> · 3 perguntas (/pular para sair)",
+    "pergunta_nota": "<b>1/3</b> · Que nota você dá a <i>{titulo}</i>, de 0 a 100?",
+    "nota": "⭐ Nota {nota} anotada.",
+    "pergunta_frase": "<b>2/3</b> · Qual frase ou ideia ficou com você?",
+    "pergunta_recomenda": "<b>3/3</b> · Você recomendaria esse livro? Para quem?",
+    "nota_invalida": "Mande só um número de 0 a 100 (ou /pular).",
+    "ficha": "📇 <b>Ficha de leitura · {titulo}</b>",
+    "fim": "Tudo guardado. Que venha o próximo!",
+    "encerrado": "Ritual encerrado. Dá para avaliar depois com <code>/avaliar 90</code>.",
+    "sem_ritual": "Não há ritual em andamento."
   },
   "meta": {
     "situacao": {
@@ -264,14 +279,8 @@
     "status": "📌 {status}"
   },
   "app": {
-    "geral": {
-      "voltar": "‹ Voltar",
-      "continuar": "Continuar",
-      "salvar": "Salvar",
-      "cancelar": "Cancelar",
-      "agora_nao": "Agora não"
-    },
     "abas": {
+      "estatisticas": "NÚMEROS",
       "console": "CONSOLE",
       "painel": "PAINEL",
       "estante": "ESTANTE",
@@ -282,6 +291,92 @@
       "guardado": "GUARDADO",
       "chave_usando": "Console em uso. Toque para guardar.",
       "chave_guardado": "Console guardado. Toque para usar."
+    },
+    "so_web": {
+      "rot": "SÓ NA WEB",
+      "titulo": "Abra no computador",
+      "texto": "Esta parte precisa de tela grande e fica na versão web do FlipKin, com os mesmos dados."
+    },
+    "estante": {
+      "vista_capas": "CAPAS",
+      "vista_tabela": "TABELA",
+      "selo": {
+        "lendo": "LENDO",
+        "lido": "LIDO",
+        "a_ler": "A LER",
+        "abandonado": "PARADO",
+        "desejo": "DESEJO"
+      },
+      "col_titulo": "TÍTULO",
+      "col_autor": "AUTOR",
+      "col_status": "STATUS",
+      "col_paginas": "PÁGINAS",
+      "col_progresso": "PROGRESSO",
+      "col_pais": "PAÍS",
+      "col_roteiro": "ROTEIRO",
+      "titulo": "Estante",
+      "sub": "{n} livros · {lidos} lidos",
+      "buscar": "Buscar na estante",
+      "filtro": {
+        "todos": "TODOS",
+        "lido": "LIDOS",
+        "lendo": "LENDO",
+        "a_ler": "A LER",
+        "abandonado": "PARADOS",
+        "desejo": "DESEJOS"
+      },
+      "vazio": "Nenhum livro aqui.",
+      "atualizada": "Estante atualizada"
+    },
+    "estatisticas": {
+      "titulo": "Números",
+      "sub": "Toda a sua leitura em gráficos",
+      "so_web": "Gráficos da sua leitura (na web)",
+      "lidos": "LIVROS LIDOS",
+      "paginas": "PÁGINAS LIDAS",
+      "paises": "PAÍSES",
+      "dias": "DIAS COM LEITURA",
+      "por_mes": "PÁGINAS POR MÊS · ÚLTIMOS 12 MESES",
+      "por_pais": "LIVROS POR PAÍS DO AUTOR",
+      "autores": "AUTORES MAIS LIDOS",
+      "livros_n": {
+        "um": "{n} livro",
+        "outros": "{n} livros"
+      }
+    },
+    "tutorial": {
+      "abrir": "Ajuda: passeio pelo app",
+      "pular": "PULAR",
+      "voltar": "Voltar",
+      "proximo": "PRÓXIMO ▶",
+      "comecar": "COMEÇAR!",
+      "painel_t": "SEU PAINEL",
+      "painel": "Quanto do roteiro você já leu, quando termina e o ritmo da semana.",
+      "registrar_t": "REGISTRE A LEITURA",
+      "registrar": "De qualquer tela: diga em que página parou. Leva cinco segundos.",
+      "estante_t": "ESTANTE",
+      "estante": "Todos os seus livros: lidos, lendo, a ler, parados e desejos.",
+      "roteiro_t": "ROTEIROS",
+      "roteiro": "Uma lista de livros com prazo. O FlipKin calcula o ritmo para você chegar lá.",
+      "mapa_t": "MAPA",
+      "mapa": "Cada livro lido carimba o país do autor no seu passaporte.",
+      "numeros_t": "NÚMEROS",
+      "numeros": "Gráficos de toda a sua leitura: meses, países e autores.",
+      "mais_t": "MAIS",
+      "mais": "Mural de citações, notas, conquistas e ajustes.",
+      "chave_t": "O PET É OPCIONAL",
+      "chave": "Um bichinho que cresce com as suas leituras. USANDO mostra o console; GUARDADO esconde.",
+      "console_t": "SEU CONSOLE",
+      "console": "O pet mora aqui, ao lado de tudo. Sem pilhas, ele espera de costas.",
+      "ajuda_t": "AJUDA",
+      "ajuda": "Toque no ? quando quiser ver este passeio de novo."
+    },
+    "geral": {
+      "voltar": "‹ Voltar",
+      "continuar": "Continuar",
+      "salvar": "Salvar",
+      "cancelar": "Cancelar",
+      "agora_nao": "Agora não"
     },
     "painel": {
       "titulo": "Painel",
@@ -304,27 +399,6 @@
       "abrir_console": "Abrir o console",
       "sem_roteiro": "Nenhum roteiro ainda",
       "sem_roteiro_texto": "Monte o primeiro: escolha os livros e um prazo."
-    },
-    "estante": {
-      "titulo": "Estante",
-      "sub": "{n} livros · {lidos} lidos",
-      "buscar": "Buscar na estante",
-      "filtro": {
-        "todos": "TODOS",
-        "lido": "LIDOS",
-        "lendo": "LENDO",
-        "a_ler": "A LER",
-        "abandonado": "PARADOS",
-        "desejo": "DESEJOS"
-      },
-      "selo": {
-        "lido": "LIDO",
-        "a_ler": "A LER",
-        "abandonado": "PARADO",
-        "desejo": "DESEJO"
-      },
-      "vazio": "Nenhum livro aqui.",
-      "atualizada": "Estante atualizada"
     },
     "livro": {
       "autor_paginas": "{autor} · {n} páginas",

@@ -54,13 +54,15 @@ function lerSwitch() {
 }
 const porSwitch = (v) => { try { localStorage.setItem('traca.ligada', JSON.stringify(v)); } catch (e) { /* */ } };
 
-export async function mostrarConsole() {
+// comDica: mostra a dica "Sem pilhas" (na web, o console fica sempre à vista, e a dica só aparece na primeira vez).
+export async function mostrarConsole(comDica = true) {
+  if (!f) return;
   f.classList.remove('fora');
   if (ctx.E.console.pilhas) return;
   await carregado(); if (ctx.E.console.pilhas || f.classList.contains('fora')) return;
   costasSemAnimar(); await espera(60);
   const { mesa } = montar(false);
-  dica(mesa, `<b>${esc(t('app.pilhas.sem_pilhas'))}</b>${esc(t('app.pilhas.dica_pet'))}<button class="agora-nao" data-acao="agora_nao">${esc(t('app.geral.agora_nao'))}</button>`, 'cima');
+  if (comDica) dica(mesa, `<b>${esc(t('app.pilhas.sem_pilhas'))}</b>${esc(t('app.pilhas.dica_pet'))}<button class="agora-nao" data-acao="agora_nao">${esc(t('app.geral.agora_nao'))}</button>`, 'cima');
 }
 function costasSemAnimar() {
   const d = f.contentDocument, jogo = d.querySelector('.game'); if (!jogo || jogo.classList.contains('verso')) return;

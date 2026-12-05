@@ -6,10 +6,11 @@ import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './
 import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js';
 import { ESPECIES } from '../../pets/especies.mjs';
 import { cartucho } from '../../cartucho/rotulo.mjs';
+import { iniciarTutorial, jaViu } from './tutorial.js';
 import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole } from './banco.js';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
-const V = { aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', filtroMural: 'todas', reg: null, novo: null, nova: null, cad: null };
+const V = { aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', reg: null, novo: null, nova: null, cad: null };
 let textos = { lingua: 'pt', catalogo: {} };
 let acesso = lerChave();
 // Com a chave do banco, as mudanças do console (pilhas, ligar e hibernar, usar, cartucho encaixado) vão para o banco,
@@ -37,14 +38,25 @@ async function trocarLingua(l) {
 }
 
 // ---------- desenho ----------
+// Web (tela larga) ou celular: o mesmo app, em duas formas. Na web, o console fica fixo à direita quando em uso.
+const LARGA = matchMedia('(min-width: 1100px)');
+const naWeb = () => LARGA.matches;
+let dicaWeb = true;
+LARGA.addEventListener('change', () => { if (V.aba === 'console' && naWeb()) V.aba = V.abaAntes || 'painel'; desenhar(); });
+
 function desenhar() {
+  const web = naWeb(); T.usarForma(web ? 'web' : 'celular'); document.body.classList.toggle('web', web);
+  if (web && V.aba === 'console') V.aba = V.abaAntes || 'painel';
+  if (!web && V.aba === 'estatisticas') { V.aba = 'mais'; V.sub = 'estatisticas'; }
   $('#abas').innerHTML = T.abas(E, V.aba);
-  $('#registrar').classList.toggle('oculto', (V.aba === 'roteiro' && V.sub === 'novo') || (V.aba === 'console' && !E.console.pilhas));
+  $('#registrar').classList.toggle('oculto', (V.aba === 'roteiro' && V.sub === 'novo' && !web) || (V.aba === 'console' && !E.console.pilhas));
   $('#registrar').lastChild.textContent = t('app.registro.botao');
   if (V.aba === 'console') { $('#tela').style.display = 'none'; mostrarConsole(); return; }
-  esconderConsole(); tirarDica(); $('#tela').style.display = '';
+  tirarDica(); $('#tela').style.display = '';
+  if (web && E.console.usar) { mostrarConsole(dicaWeb); dicaWeb = false; } else esconderConsole();
+  document.body.classList.toggle('com-console', web && E.console.usar);
   const html = { painel: () => T.painel(E), estante: () => T.estante(E, V), roteiro: () => (V.sub === 'novo' ? T.novoRoteiro(E, V.novo) : T.roteiroTela(E, V.rot, textos)),
-    mapa: () => T.mapa(E), mais: () => T.mais(E, V.sub, V) }[V.aba]();
+    mapa: () => T.mapa(E), estatisticas: () => T.estatisticas(E), mais: () => T.mais(E, V.sub, V) }[V.aba]();
   $('#tela').innerHTML = html; $('#tela').scrollTop = 0; pintarMini();
 }
 function ir(aba, sub = null) {
@@ -141,7 +153,10 @@ const ACOES = {
   mover: (a) => { const [id, i, d] = a.split(':'); if (D.mover(E, id, +i, +d)) { salvar(); desenhar(); } },
   por_console: (a) => { D.porNoConsole(E, a); salvar(); desenhar(); aviso(t('app.roteiro.no_console')); },
   chave: () => { D.usarConsole(E, !E.console.usar); salvar(); som('chave'); if (!E.console.usar && V.aba === 'console') V.aba = 'painel'; desenhar(); },
-  agora_nao: () => { tirarDica(); ir(V.abaAntes || 'painel'); },
+  ajuda: () => passeio(),
+  agora_nao: () => { tirarDica(); if (!naWeb()) ir(V.abaAntes || 'painel'); },
+  vista: (a) => { V.vista = a; desenhar(); },
+  ordenar: (a) => { V.dir = V.ordem === a ? -V.dir : 1; V.ordem = a; desenhar(); },
   // registro
   registrar: (a) => abrirRegistro(a), reglivro: (a) => abrirRegistro(a),
   pag: (a) => { const p = $('#pagReg'); p.value = Math.max(0, +p.value + +a); V.reg.pagina = +p.value; atualizarResumo(); },
@@ -163,7 +178,7 @@ const ACOES = {
   salvar_nova: () => { const n = V.nova, item = D.guardarNota(E, { tipo: n.tipo, livroId: n.livro, texto: n.texto, pagina: n.pagina, cor: n.cor }); if (!item) return aviso(t('app.nova.vazio')); salvar(); fecharFolha(); ir('mais', n.tipo === 'citacao' ? 'mural' : 'notas'); aviso(t('app.nova.guardada')); },
   // ajustes
   lingua: (a) => trocarLingua(a), tirar: () => abrirFolha(T.confirmarTirar()),
-  tirar_sim: async () => { fecharFolha(); D.usarConsole(E, true); V.abaAntes = 'mais'; V.aba = 'console'; $('#abas').innerHTML = T.abas(E, V.aba); $('#tela').style.display = 'none'; $('#registrar').classList.add('oculto'); await tirarPilhas(); },
+  tirar_sim: async () => { fecharFolha(); D.usarConsole(E, true); if (!naWeb()) { V.abaAntes = 'mais'; V.aba = 'console'; $('#abas').innerHTML = T.abas(E, V.aba); $('#tela').style.display = 'none'; $('#registrar').classList.add('oculto'); } else desenhar(); await tirarPilhas(); },
   conectar: async () => {
     const novo = guardarChave($('#campoChave').value); $('#campoChave').value = '';
     if (!novo) return aviso(t('app.ajustes.chave_errada'));
@@ -175,7 +190,7 @@ const ACOES = {
   // cadastro
   cad_passo: (a) => { V.cad.passo = +a; abrirCadastro(); }, cad_email: () => { const v = ($('[data-campo="cad_email"]').value || '').trim(); if (!/.+@.+\..+/.test(v)) return aviso(t('app.cad.email_errado')); V.cad.enviado = true; abrirCadastro(); },
   cad_lingua: async (a) => { V.cad.lingua = a; await carregarTextos(a); abrirCadastro(); }, cad_idade: (a) => { V.cad.idade = a; abrirCadastro(); }, cad_pet: (a) => { V.cad.pet = a === '1'; abrirCadastro(); },
-  cad_fim: () => { if (!V.cad.termos) return aviso(t('app.cad.falta_termos')); E.pessoa.nome = V.cad.nome.trim(); E.pessoa.lingua = V.cad.lingua; E.pessoa.cadastrado = true; salvar(); const destino = V.cad.pet ? 'console' : 'painel'; V.cad = null; $('#cad').remove(); if (location.hash === '#cadastro') history.replaceState(null, '', location.pathname); trocarLingua(E.pessoa.lingua).then(() => ir(destino)); },
+  cad_fim: () => { if (!V.cad.termos) return aviso(t('app.cad.falta_termos')); E.pessoa.nome = V.cad.nome.trim(); E.pessoa.lingua = V.cad.lingua; E.pessoa.cadastrado = true; salvar(); const destino = V.cad.pet ? 'console' : 'painel'; V.cad = null; $('#cad').remove(); if (location.hash === '#cadastro') history.replaceState(null, '', location.pathname); trocarLingua(E.pessoa.lingua).then(() => { ir(destino); if (!jaViu()) setTimeout(passeio, 500); }); },
 };
 document.addEventListener('click', (ev) => {
   const el = ev.target.closest('[data-acao]'); if (!el || el.disabled) return;
@@ -195,7 +210,10 @@ document.addEventListener('input', (ev) => {
 });
 $('#veu').addEventListener('click', fecharFolha);
 $('#registrar').addEventListener('click', () => abrirRegistro());
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fecharFolha(); });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') fecharFolha();
+  if (e.key === 'Enter' && e.target.matches('tr[data-acao]')) e.target.click();   // linhas da tabela da estante
+});
 
 // Lê tudo do banco; se falhar, segue com o que o aparelho tem.
 async function lerDoBanco() {
@@ -205,10 +223,29 @@ async function lerDoBanco() {
   } catch (e) { aviso(t(e.codigo === 'chave' ? 'app.ajustes.chave_recusada' : 'app.banco.falhou')); return false; }
 }
 
+// ---------- passeio (primeira entrada e o botão ?) ----------
+function passeio() {
+  fecharFolha(); V.aba = 'painel'; V.sub = null; desenhar();
+  const web = naWeb(), lado = web ? 'direita' : 'cima', aba = (k) => () => document.querySelector(`nav.abas [data-arg="${k}"]`);
+  const p = (alvo, chave, l = lado) => ({ alvo, titulo: t(`app.tutorial.${chave}_t`), texto: t(`app.tutorial.${chave}`), lado: l });
+  iniciarTutorial([
+    p(() => document.querySelector('#tela .miolo .cartao'), 'painel', 'baixo'),
+    p(() => $('#registrar'), 'registrar', web ? 'direita' : 'cima'),
+    p(aba('estante'), 'estante'), p(aba('roteiro'), 'roteiro'), p(aba('mapa'), 'mapa'),
+    ...(web ? [p(aba('estatisticas'), 'numeros')] : []),
+    p(aba('mais'), 'mais'),
+    p(() => document.querySelector('nav.abas .chave'), 'chave'),
+    ...(web && E.console.usar ? [p(() => document.querySelector('iframe.console:not(.fora)'), 'console', 'esquerda')] : []),
+    p(() => $('#ajuda'), 'ajuda', 'baixo'),
+  ]);
+}
+
 // ---------- começo ----------
 (async () => {
   if (acesso) await lerDoBanco();
   await trocarLingua(E.pessoa.lingua || (navigator.language || 'pt').slice(0, 2));
   iniciarConsole({ get E() { return E; }, salvar, mudou: (o) => { desenhar(); if (o === 'ligou') aviso(t('app.pilhas.ligado')); if (o === 'hibernou') aviso(t('app.pilhas.hibernando')); if (o === 'tirou') aviso(t('app.pilhas.tirou')); } });
+  desenhar();   // de novo, agora com o console carregado (na web ele fica à direita)
   if (location.hash === '#cadastro' || E.pessoa.cadastrado === false) abrirCadastro();
+  else if (!jaViu()) setTimeout(passeio, 700);   // primeira entrada: o passeio pelo app
 })();
