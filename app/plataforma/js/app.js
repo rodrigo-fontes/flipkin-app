@@ -1,14 +1,14 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=991dcb2';
-import * as T from './telas.js?v=991dcb2';
-import { carregarTextos, catalogoAtual, t, linguaAtual } from './textos.js?v=991dcb2';
-import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=991dcb2';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=991dcb2';
-import { ESPECIES } from '../../pets/especies.mjs?v=991dcb2';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=991dcb2';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=991dcb2';
-import * as Estojo from './estojo.js?v=991dcb2';
-import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole } from './banco.js?v=991dcb2';
+import * as D from './dados.js?v=c5634a6';
+import * as T from './telas.js?v=c5634a6';
+import { carregarTextos, catalogoAtual, t, linguaAtual } from './textos.js?v=c5634a6';
+import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=c5634a6';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=c5634a6';
+import { ESPECIES } from '../../pets/especies.mjs?v=c5634a6';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=c5634a6';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=c5634a6';
+import * as Estojo from './estojo.js?v=c5634a6';
+import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro } from './banco.js?v=c5634a6';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', reg: null, novo: null, nova: null, cad: null };
@@ -89,14 +89,46 @@ function abrirRegistro(livroId) {
 }
 function mostrarRegistro() { abrirFolha(T.registro(E, V.reg)); atualizarResumo(); }
 function atualizarResumo() { const el = $('#regResumo'); if (el) el.textContent = T.resumoRegistro(E, V.reg, +$('#pagReg').value); }
+function avisoSalvo(livroId, n) {
+  const l = D.livro(E, livroId), r = l && l.rot ? D.roteiro(E, l.rot) : null, pag = t('unidades.paginas', { n }, n);
+  aviso(D.petLigado(E) && r ? t('app.registro.salvo_pet', { paginas: pag, pet: T.especie(r.cartucho.especie).nome[linguaAtual()] }) : t('app.registro.salvo', { paginas: pag }));
+}
+const comBanco = () => E.fonte === 'banco' && !!acesso;
+let gravando = false, salto = null;
+// Com a chave, o registro vale no banco (as regras do bot); o app relê o estado e mostra o que o banco calculou.
+async function salvarRegistroBanco(livroId, pagina) {
+  if (gravando) return; gravando = true;
+  try {
+    const r = await registrarLeitura(acesso, { livro: livroId, pagina, confirmado: !!(salto && salto.livro === livroId && salto.pagina === pagina) });
+    if (r.erro === 'pagina_menor') return aviso(t('app.registro.menor'));
+    if (r.erro === 'pagina_maior_que_livro') return aviso(t('app.banco.pagina_maior', { total: r.total }));
+    if (r.erro === 'salto_suspeito') { salto = { livro: livroId, pagina }; return aviso(t('app.banco.salto', { paginas: r.paginas })); }
+    if (r.erro) return aviso(t('app.banco.registro_falhou'));
+    salto = null; V.reg = null; fecharFolha(); await fila;
+    if (await lerDoBanco()) desenhar();
+    avisoSalvo(livroId, r.sessao);
+  } catch (e) { aviso(t(e.codigo === 'chave' ? 'app.ajustes.chave_recusada' : 'app.banco.registro_falhou')); } finally { gravando = false; }
+}
 function salvarRegistro() {
-  const res = D.registrar(E, { livroId: V.reg.livro, pagina: +$('#pagReg').value });
+  const livroId = V.reg.livro, pagina = +$('#pagReg').value;
+  if (comBanco()) return salvarRegistroBanco(livroId, pagina);
+  const res = D.registrar(E, { livroId, pagina });
   if (res.erro === 'igual') return aviso(t('app.registro.nada_novo'));
   if (res.erro === 'menor') return aviso(t('app.registro.menor'));
   if (res.erro) return;
-  const l = D.livro(E, V.reg.livro); salvar(); V.reg = null; fecharFolha(); desenhar();
-  const r = l && l.rot ? D.roteiro(E, l.rot) : null, pag = t('unidades.paginas', { n: res.n }, res.n);
-  aviso(D.petLigado(E) && r ? t('app.registro.salvo_pet', { paginas: pag, pet: T.especie(r.cartucho.especie).nome[linguaAtual()] }) : t('app.registro.salvo', { paginas: pag }));
+  salvar(); V.reg = null; fecharFolha(); desenhar(); avisoSalvo(livroId, res.n);
+}
+// Status do livro no banco: lido → terminar, abandonado → abandonar, lendo → retomar; "a ler" ainda não volta pelo banco.
+const ACAO_STATUS = { lido: 'terminar', abandonado: 'abandonar', lendo: 'retomar' };
+async function mudarStatusBanco(id, status) {
+  if (!ACAO_STATUS[status]) return aviso(t('app.banco.status_nao'));
+  try {
+    const r = await mudarLivro(acesso, id, ACAO_STATUS[status]);
+    if (r.erro) return aviso(t(r.erro === 'nada_pausado' || r.erro === 'nao_esta_lendo' ? 'app.banco.status_nao' : 'app.banco.registro_falhou'));
+    fecharFolha(); await fila;
+    if (await lerDoBanco()) desenhar();
+    aviso(t('app.estante.atualizada'));
+  } catch (e) { aviso(t('app.banco.registro_falhou')); }
 }
 
 // ---------- roteiro novo ----------
@@ -152,7 +184,7 @@ function abrirCadastro() {
 const ACOES = {
   ir: (a) => ir(a), sub: (a) => ir('mais', a), filtro: (a) => { V.filtro = a; desenhar(); }, fmural: (a) => { V.filtroMural = a; desenhar(); },
   rot: (a) => { V.rot = a; desenhar(); }, livro: (a) => abrirFolha(T.fichaLivro(E, a)), fechar: () => fecharFolha(),
-  status: (a) => { const [id, s] = a.split(':'); D.mudarStatus(E, id, s); salvar(); fecharFolha(); desenhar(); aviso(t('app.estante.atualizada')); },
+  status: (a) => { const [id, s] = a.split(':'); if (comBanco()) return mudarStatusBanco(id, s); D.mudarStatus(E, id, s); salvar(); fecharFolha(); desenhar(); aviso(t('app.estante.atualizada')); },
   mover: (a) => { const [id, i, d] = a.split(':'); if (D.mover(E, id, +i, +d)) { salvar(); desenhar(); } },
   por_console: (a) => { D.porNoConsole(E, a); salvar(); desenhar(); aviso(t('app.roteiro.no_console')); },
   // O estojo: guardar (o console entra no estojo, que voa para o menu) e tirar (o estojo volta, abre e o console sobe).

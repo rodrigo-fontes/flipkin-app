@@ -584,7 +584,7 @@
       "fonte_banco": "Reading your data from the database ({banco}).",
       "banco_teste": "test",
       "banco_producao": "production",
-      "so_leitura": "For now, only the console saves to the database. Logs, plans and notes made here stay on this device.",
+      "so_leitura": "Readings and status changes are saved to the database. Roteiros, notes and quotes made here still stay on this device.",
       "desconectar": "Disconnect this device",
       "desconectado": "Disconnected. Sample data restored."
     },
@@ -673,7 +673,11 @@
     },
     "banco": {
       "falhou": "Could not reach the database. Showing the last data on this device.",
-      "console_falhou": "The console was not saved to the database. Try again."
+      "console_falhou": "The console was not saved to the database. Try again.",
+      "pagina_maior": "The book has {total} pages. Check the page.",
+      "salto": "That's {paginas} pages at once. Tap save again to confirm.",
+      "registro_falhou": "I couldn't save to the database. Try again.",
+      "status_nao": "The database doesn't allow that from here yet. Use the bot or log a reading."
     }
   }
 }

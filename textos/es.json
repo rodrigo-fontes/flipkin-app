@@ -584,7 +584,7 @@
       "fonte_banco": "Leyendo tus datos de la base ({banco}).",
       "banco_teste": "prueba",
       "banco_producao": "producción",
-      "so_leitura": "Por ahora, solo la consola guarda en la base. Registros, rutas y notas hechos aquí quedan en este dispositivo.",
+      "so_leitura": "Los registros y cambios de estado se guardan en la base. Los roteiros, notas y citas hechos aquí aún quedan en este dispositivo.",
       "desconectar": "Desconectar este dispositivo",
       "desconectado": "Desconectado. Datos de ejemplo restaurados."
     },
@@ -673,7 +673,11 @@
     },
     "banco": {
       "falhou": "No pude leer la base ahora. Mostrando los últimos datos de este dispositivo.",
-      "console_falhou": "La consola no se guardó en la base. Inténtalo de nuevo."
+      "console_falhou": "La consola no se guardó en la base. Inténtalo de nuevo.",
+      "pagina_maior": "El libro tiene {total} páginas. Revisa la página.",
+      "salto": "Son {paginas} páginas de una vez. Toca guardar otra vez para confirmar.",
+      "registro_falhou": "No pude guardar en la base. Inténtalo de nuevo.",
+      "status_nao": "La base aún no permite eso desde aquí. Usa el bot o registra una lectura."
     }
   }
 }

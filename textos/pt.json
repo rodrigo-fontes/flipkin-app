@@ -584,7 +584,7 @@
       "fonte_banco": "Lendo os seus dados do banco ({banco}).",
       "banco_teste": "teste",
       "banco_producao": "produção",
-      "so_leitura": "Por enquanto, só o console grava no banco. Registros, roteiros e notas feitos aqui ficam neste aparelho.",
+      "so_leitura": "Registros e mudanças de status valem no banco. Roteiros, notas e citações feitos aqui ainda ficam neste aparelho.",
       "desconectar": "Desconectar deste aparelho",
       "desconectado": "Desconectado. Dados de exemplo de volta."
     },
@@ -673,7 +673,11 @@
     },
     "banco": {
       "falhou": "Não consegui ler o banco agora. Mostrando os últimos dados deste aparelho.",
-      "console_falhou": "O console não foi salvo no banco. Tente de novo."
+      "console_falhou": "O console não foi salvo no banco. Tente de novo.",
+      "pagina_maior": "O livro tem {total} páginas. Confira a página.",
+      "salto": "São {paginas} páginas de uma vez. Toque em salvar de novo para confirmar.",
+      "registro_falhou": "Não consegui gravar no banco. Tente de novo.",
+      "status_nao": "Isso o banco ainda não permite por aqui. Use o bot ou registre uma leitura."
     }
   }
 }

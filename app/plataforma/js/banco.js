@@ -2,7 +2,7 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link da /traca),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=991dcb2';
+import { PAGINA_FOTO } from './exemplo.mjs?v=c5634a6';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -52,6 +52,10 @@ async function pedir(acesso, corpo, buscar) {
 export const buscarEstado = (acesso, buscar = globalThis.fetch) => pedir(acesso, null, buscar).then(doBanco);
 // acao: pilhas | ligar | usar | encaixar. Devolve o console como ficou no banco.
 export const mudarConsole = (acesso, acao, valor, buscar = globalThis.fetch) => pedir(acesso, { acao, valor }, buscar).then((d) => d.console);
+// Leitura (#135): as regras são as do bot, no banco. Devolvem o resultado como o banco deu: { ok: true, ... } ou { erro: ... }.
+export const registrarLeitura = (acesso, valor, buscar = globalThis.fetch) => pedir(acesso, { acao: 'registrar', valor }, buscar).then((d) => d.resultado);
+// acao: pausar | retomar | abandonar | terminar
+export const mudarLivro = (acesso, livro, acao, buscar = globalThis.fetch) => pedir(acesso, { acao: 'livro', valor: { livro, acao } }, buscar).then((d) => d.resultado);
 
 // As páginas de cada um dos 7 dias que terminam em hoje.
 function semana(leituras, hoje) {
