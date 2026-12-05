@@ -852,6 +852,22 @@
       },
       "andamento": "Importing... {feito} of {total}",
       "feito": "Imported: {lidos} read and {quero} to read"
+    },
+    "perfil": {
+      "titulo": "Your profile",
+      "resumo": "{nome} · time zone {fuso}",
+      "editar": "Edit profile",
+      "nome": "Your name",
+      "fuso": "Time zone",
+      "meta": "Daily goal (minutes)",
+      "sem_meta": "no goal",
+      "lembrete": "Daily reminder",
+      "sem_lembrete": "No reminder",
+      "salvar": "Save",
+      "salvo": "Profile updated",
+      "sem_nome": "Write your name",
+      "meta_invalida": "The goal goes from 1 to 1440 minutes",
+      "recusado": "The profile couldn't be changed"
     }
   },
   "avulso": {

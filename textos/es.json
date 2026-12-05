@@ -852,6 +852,22 @@
       },
       "andamento": "Importando... {feito} de {total}",
       "feito": "Importados: {lidos} leídos y {quero} por leer"
+    },
+    "perfil": {
+      "titulo": "Tu perfil",
+      "resumo": "{nome} · zona horaria {fuso}",
+      "editar": "Editar perfil",
+      "nome": "Tu nombre",
+      "fuso": "Zona horaria",
+      "meta": "Meta diaria (minutos)",
+      "sem_meta": "sin meta",
+      "lembrete": "Recordatorio diario",
+      "sem_lembrete": "Sin recordatorio",
+      "salvar": "Guardar",
+      "salvo": "Perfil actualizado",
+      "sem_nome": "Escribe tu nombre",
+      "meta_invalida": "La meta va de 1 a 1440 minutos",
+      "recusado": "No se pudo cambiar el perfil"
     }
   },
   "avulso": {

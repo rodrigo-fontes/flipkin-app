@@ -1,10 +1,10 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import * as D from './dados.js?v=3e9d7b7';
-import { t, num, data, diasDaSemana } from './textos.js?v=3e9d7b7';
-import { esc } from './ui.js?v=3e9d7b7';
-import { ESPECIES } from '../../pets/especies.mjs?v=3e9d7b7';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=3e9d7b7';
+import * as D from './dados.js?v=012faa3';
+import { t, num, data, diasDaSemana } from './textos.js?v=012faa3';
+import { esc } from './ui.js?v=012faa3';
+import { ESPECIES } from '../../pets/especies.mjs?v=012faa3';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=012faa3';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -58,6 +58,19 @@ export function topo(E, titulo, sub, voltar) {
 const MAIS = ['mural', 'notas', 'conquistas', 'retrospectiva', 'ajustes'];
 const itemMenu = (k, sel) => `<button role="tab" data-acao="${MAIS.includes(k) ? 'sub' : 'ir'}" data-arg="${k}" aria-selected="${sel}">${icone(k, sel ? '#ffd23f' : '#9d97d9')}<span>${esc(t('app.abas.' + k))}</span></button>`;
 export const botaoEstojo = () => `<button class="estojo" data-acao="tirar_console" aria-label="${esc(t('app.estojo.tirar'))}" title="${esc(t('app.estojo.tirar'))}">${icone('estojo', '#ffd23f')}<span><b>${esc(t('app.estojo.console'))}</b>${esc(t('app.estojo.no_estojo'))}</span></button>`;
+// Folha do perfil (só web): nome, idioma, fuso, meta diária e lembrete.
+export function perfilFolha(E, pf) {
+  const zonas = typeof Intl.supportedValuesOf === 'function' ? Intl.supportedValuesOf('timeZone') : [];
+  if (pf.fuso && !zonas.includes(pf.fuso)) zonas.unshift(pf.fuso);
+  const horas = [...Array(24).keys()];
+  return `<h2>${esc(t('app.perfil.titulo'))}</h2>
+    <label class="campo"><span class="rot">${esc(t('app.perfil.nome'))}</span><input class="lcdin" data-campo="pf_nome" maxlength="60" value="${esc(pf.nome)}"></label>
+    <p class="rot">${esc(t('app.ajustes.lingua'))}</p><div class="seg">${[['pt', 'PORTUGUÊS'], ['en', 'ENGLISH'], ['es', 'ESPAÑOL']].map(([k, n]) => `<button aria-pressed="${pf.lingua === k}" data-acao="pf_lingua" data-arg="${k}">${n}</button>`).join('')}</div>
+    <label class="campo"><span class="rot">${esc(t('app.perfil.fuso'))}</span><select class="lcdin" data-campo="pf_fuso">${zonas.map((z) => `<option value="${esc(z)}"${z === pf.fuso ? ' selected' : ''}>${esc(z)}</option>`).join('')}</select></label>
+    <label class="campo"><span class="rot">${esc(t('app.perfil.meta'))}</span><input class="lcdin" data-campo="pf_meta" type="number" min="1" max="1440" inputmode="numeric" placeholder="${esc(t('app.perfil.sem_meta'))}" value="${esc(pf.meta)}"></label>
+    <label class="campo"><span class="rot">${esc(t('app.perfil.lembrete'))}</span><select class="lcdin" data-campo="pf_lembrete"><option value="">${esc(t('app.perfil.sem_lembrete'))}</option>${horas.map((h) => `<option value="${h}"${String(h) === String(pf.lembrete) ? ' selected' : ''}>${String(h).padStart(2, '0')}:00</option>`).join('')}</select></label>
+    <button class="btn cheio" data-acao="pf_salvar">${esc(t('app.perfil.salvar'))}</button>`;
+}
 // Folha de importação (só web, com os dados conectados): escolher o arquivo, ver a prévia, confirmar.
 export function importar(E, imp) {
   const m = imp.msg, pre = imp.pre;
@@ -298,6 +311,7 @@ function ajustes(E) {
   return topo(E, t('app.ajustes.titulo'), E.pessoa.nome, 'mais') + `<div class="miolo">
     <section class="cartao"><p class="rot">${esc(t('app.ajustes.pet'))}</p><p class="fraco">${esc(estadoPet)}</p>
       <div class="linha" style="gap:8px;margin-top:10px"><button class="btn sm" data-acao="ir" data-arg="console" style="flex:1">${esc(t('app.ajustes.abrir_console'))}</button>${c.pilhas ? `<button class="btn ghost sm" data-acao="tirar" style="flex:1">${esc(t('app.ajustes.tirar_pilhas'))}</button>` : ''}</div></section>
+    ${forma === 'web' ? `<section class="cartao"><p class="rot">${esc(t('app.perfil.titulo'))}</p><p class="fraco">${esc(t('app.perfil.resumo', { nome: E.pessoa.nome || '—', fuso: E.pessoa.fuso || '—' }))}</p><button class="btn sm" data-acao="perfil_abrir">${esc(t('app.perfil.editar'))}</button></section>` : ''}
     <section class="cartao"><p class="rot">${esc(t('app.ajustes.lingua'))}</p><div class="seg">${[['pt', 'PORTUGUÊS'], ['en', 'ENGLISH'], ['es', 'ESPAÑOL']].map(([k, n]) => `<button aria-pressed="${E.pessoa.lingua === k}" data-acao="lingua" data-arg="${k}">${n}</button>`).join('')}</div></section>
     <section class="cartao"><p class="rot">${esc(t('app.ajustes.telegram'))}</p><p class="fraco">${esc(t('app.ajustes.telegram_texto'))}</p></section>
     <section class="cartao"><p class="rot">${esc(t('app.ajustes.meta'))}</p><p class="fraco">${esc(E.pessoa.meta_minutos_dia ? t('app.ajustes.meta_texto', { min: num(E.pessoa.meta_minutos_dia), hora: E.pessoa.lembrete_hora }) : t('app.ajustes.sem_meta'))}</p></section>

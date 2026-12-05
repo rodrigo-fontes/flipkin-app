@@ -2,7 +2,7 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link da /traca),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=3e9d7b7';
+import { PAGINA_FOTO } from './exemplo.mjs?v=012faa3';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -68,6 +68,7 @@ export const editarRoteiroNoBanco = gravar('roteiro_editar');   // { roteiro, no
 export const incluirNoRoteiro = gravar('roteiro_incluir');     // { roteiro, livros: [id, ...] } → { ok, incluidos }
 export const tirarDoRoteiro = gravar('roteiro_tirar');         // { livro } → { ok } ou { erro }
 export const importarLivros = gravar('importar');             // { fonte, itens, importacao?, arquivo? } → { ok, importacao, lidos, quero, existentes, invalidos }
+export const editarPerfilNoBanco = gravar('perfil');           // { nome, lingua, fuso, meta?, lembrete? } → { ok } ou { erro }
 export const criarRoteiroNoBanco = gravar('roteiro'); // { nome?, prazo?, livros: [id, ...] } → { ok, roteiro, numero }
 
 // As páginas de cada um dos 7 dias que terminam em hoje.
@@ -103,7 +104,7 @@ export function doBanco(b) {
   });
   return {
     versao: 1, fonte: 'banco', hoje: b.hoje,
-    pessoa: { ...b.pessoa, lembrete_hora: b.pessoa && b.pessoa.lembrete_hora != null ? String(b.pessoa.lembrete_hora).padStart(2, '0') + ':00' : '—', cadastrado: true },
+    pessoa: { ...b.pessoa, lembrete_n: b.pessoa && b.pessoa.lembrete_hora != null ? Number(b.pessoa.lembrete_hora) : null, lembrete_hora: b.pessoa && b.pessoa.lembrete_hora != null ? String(b.pessoa.lembrete_hora).padStart(2, '0') + ':00' : '—', cadastrado: true },
     console: { pilhas, ligado: pilhas && !!c.ligado, usar: c.usar !== false, encaixado: c.encaixado || null, desligou_em: c.desligou_em || null, companheiro: c.companheiro || null },
     roteiros, avulsos: (b.avulsos || []).map(livroDoBanco), desejos: [],
     notas: (b.notas || []).map((n) => ({ ...n, pagina: n.pagina ?? null })),

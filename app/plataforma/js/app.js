@@ -1,18 +1,18 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=3e9d7b7';
-import * as T from './telas.js?v=3e9d7b7';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=3e9d7b7';
-import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=3e9d7b7';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=3e9d7b7';
-import { ESPECIES } from '../../pets/especies.mjs?v=3e9d7b7';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=3e9d7b7';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=3e9d7b7';
-import * as Estojo from './estojo.js?v=3e9d7b7';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=3e9d7b7';
-import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, importarLivros, editarRoteiroNoBanco, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados } from './banco.js?v=3e9d7b7';
+import * as D from './dados.js?v=012faa3';
+import * as T from './telas.js?v=012faa3';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=012faa3';
+import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=012faa3';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=012faa3';
+import { ESPECIES } from '../../pets/especies.mjs?v=012faa3';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=012faa3';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=012faa3';
+import * as Estojo from './estojo.js?v=012faa3';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=012faa3';
+import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados } from './banco.js?v=012faa3';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
-const V = { aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, ano: null, reg: null, novo: null, nova: null, cad: null };
+const V = { aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null };
 let textos = { lingua: 'pt', catalogo: {} };
 let acesso = lerChave();
 // Com a chave do banco, as mudanças do console (pilhas, ligar e hibernar, usar, cartucho encaixado) vão para o banco,
@@ -223,6 +223,23 @@ const ACOES = {
       await reler(); fecharFolha(); aviso(t('app.editor.salvo'));
     } catch (e) { falhou(e); } finally { gravando = false; }
   },
+  // Perfil (só web)
+  perfil_abrir: () => { const p = E.pessoa; V.pf = { nome: p.nome || '', lingua: p.lingua, fuso: p.fuso || 'America/Sao_Paulo', meta: p.meta_minutos_dia || '', lembrete: D.horaDoLembrete(p) ?? '' }; abrirFolha(T.perfilFolha(E, V.pf)); },
+  pf_lingua: (a) => { V.pf.lingua = a; abrirFolha(T.perfilFolha(E, V.pf)); },
+  pf_salvar: async () => {
+    const pf = V.pf; if (!pf || gravando) return;
+    const v = { nome: pf.nome.trim(), lingua: pf.lingua, fuso: pf.fuso, meta: pf.meta === '' ? null : Number(pf.meta), lembrete: pf.lembrete === '' ? null : Number(pf.lembrete) };
+    if (!v.nome) return aviso(t('app.perfil.sem_nome'));
+    if (v.meta != null && (!Number.isInteger(v.meta) || v.meta < 1 || v.meta > 1440)) return aviso(t('app.perfil.meta_invalida'));
+    const mudouLingua = v.lingua !== E.pessoa.lingua;
+    if (!comBanco()) { D.editarPerfil(E, v); salvar(); if (mudouLingua) await trocarLingua(v.lingua); fecharFolha(); desenhar(); return aviso(t('app.perfil.salvo')); }
+    gravando = true;
+    try {
+      const r = await editarPerfilNoBanco(acesso, v);
+      if (r.erro) return aviso(t('app.perfil.recusado'));
+      await reler(); if (mudouLingua) await trocarLingua(v.lingua); fecharFolha(); desenhar(); aviso(t('app.perfil.salvo'));
+    } catch (e) { falhou(e); } finally { gravando = false; }
+  },
   // Importar livros de uma planilha (só web, com os dados conectados)
   importar_abrir: () => { if (!comBanco()) return; V.imp = { msg: null, pre: null, lido: null, nome: '', fazendo: false, feito: 0 }; abrirFolha(T.importar(E, V.imp)); },
   importar_aplicar: async () => {
@@ -364,6 +381,7 @@ document.addEventListener('input', (ev) => {
     if (c === 'busca') V.busca = v; else V.novo.busca = v;
     const pos = el.selectionStart; desenhar(); const n = $(`[data-campo="${c}"]`); n.focus(); n.setSelectionRange(pos, pos);
   } else if (c === 'novo_nome') V.novo.nome = v; else if (c === 'novo_prazo') V.novo.prazo = v;
+  else if (c === 'pf_nome') V.pf.nome = v; else if (c === 'pf_fuso') V.pf.fuso = v; else if (c === 'pf_meta') V.pf.meta = v; else if (c === 'pf_lembrete') V.pf.lembrete = v;
   else if (c === 'ed_nome') V.ed.nome = v; else if (c === 'ed_prazo') V.ed.prazo = v;
   else if (c === 'pagina') { V.reg.pagina = +v; atualizarResumo(); }
   else if (c === 'nova_livro') V.nova.livro = v; else if (c === 'nova_texto') V.nova.texto = v; else if (c === 'nova_pagina') V.nova.pagina = v;
