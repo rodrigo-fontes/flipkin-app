@@ -2,7 +2,7 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link da /traca),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=ff5895d';
+import { PAGINA_FOTO } from './exemplo.mjs?v=7af469d';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -39,13 +39,17 @@ export function guardarChave(texto, banco = 'teste', armazem = globalThis.localS
 }
 export function esquecerChave(armazem = globalThis.localStorage) { try { armazem.removeItem(CHAVE); armazem.removeItem(QUAL); } catch (e) { /* */ } }
 
-async function pedir(acesso, corpo, buscar) {
+// O acesso é a chave do app de hoje ({ chave, banco }) ou a sessão de quem entrou por e-mail ({ sessao, banco }, Issue #268).
+// Com sessão, `acesso.renovar` (posto pelo app) troca a sessão vencida por uma nova, uma vez, e o pedido é refeito.
+const cabecalho = (acesso) => (acesso.chave ? { 'x-flipkin-chave': acesso.chave } : { authorization: 'Bearer ' + acesso.sessao.access_token });
+async function pedir(acesso, corpo, buscar, jaRenovou = false) {
   const r = await buscar(BANCOS[acesso.banco], {
     method: corpo ? 'POST' : 'GET', cache: 'no-store',
-    headers: { 'x-flipkin-chave': acesso.chave, ...(corpo ? { 'content-type': 'application/json' } : {}) },
+    headers: { ...cabecalho(acesso), ...(corpo ? { 'content-type': 'application/json' } : {}) },
     ...(corpo ? { body: JSON.stringify(corpo) } : {}),
   });
   const dados = await r.json().catch(() => null);
+  if (r.status === 401 && acesso.sessao && acesso.renovar && !jaRenovou) { await acesso.renovar(); return pedir(acesso, corpo, buscar, true); }
   if (!r.ok || !dados || dados.erro) throw Object.assign(new Error('banco'), { codigo: (dados && dados.erro) || 'rede', status: r.status });
   return dados;
 }

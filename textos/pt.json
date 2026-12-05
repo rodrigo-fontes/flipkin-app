@@ -4,14 +4,19 @@
     "nome": "FlipKin",
     "slogan": "Seu console de leitura"
   },
+  "perfil": {
+    "nome": "FlipKin: leia e estude mais",
+    "curta": "Registre o que leu, siga seu plano e veja sua evolução. Leitura e estudo, com bichinho virtual opcional.",
+    "descricao": "Leia e estude mais, se divertindo. 📚\n\nConte o que leu do seu jeito, em texto, foto do trecho ou áudio: “li 30 páginas de Botchan”. Eu registro e mostro sua evolução.\n\n✅ Plano com prazo e ritmo\n📈 Meta, semana e histórico\n🐣 Bichinho virtual (opcional)\n📱 App no celular e no computador\n\nToque em INICIAR ou digite /ajuda."
+  },
   "comandos": {
-    "li": "Registrar a página em que parou (ex.: /li 120 ontem)",
-    "status": "Resumo: livro, fase do pet, ritmo, meta e semana",
-    "livro": "Ficha do livro: progresso, previsão e sinopse",
-    "comecar": "Ligar o cronômetro de leitura",
-    "parar": "Parar o cronômetro (ex.: /parar 150 ou /parar 35%)",
-    "pet": "O seu pet: medidores, fase e o que comeu hoje",
-    "app": "Abrir o FlipKin no celular ou no computador",
+    "li": "✍️ Registrar até onde você leu (ex.: /li 120)",
+    "status": "📊 Resumo: livro, ritmo, meta e semana",
+    "livro": "📖 Ficha do livro: progresso e previsão",
+    "comecar": "⏱️ Ligar o cronômetro de leitura",
+    "parar": "⏹️ Parar o cronômetro (ex.: /parar 150)",
+    "pet": "🐣 Seu bichinho virtual hoje",
+    "app": "📱 Abrir o FlipKin no celular ou computador",
     "fase": "A fase do pet e as listras",
     "mapa": "Passaporte: países e séculos visitados",
     "conquistas": "Quadro de conquistas e seu progresso",
@@ -31,13 +36,13 @@
     "citacao": "Guardar uma citação (ou mande a foto do trecho)",
     "citacoes": "Suas últimas citações",
     "avaliar": "Dar sua nota de 0 a 100 a um livro",
-    "pergunta": "Perguntar às suas notas e citações",
+    "pergunta": "Perguntar sobre as suas notas e citações (ex.: /pergunta o que anotei sobre o final?)",
     "cronometro": "Velocidade e quanto tempo falta",
     "meta": "Ver ou mudar a meta (data ou minutos por dia)",
     "folga": "Dias de folga da sequência",
     "lembrete": "Hora do lembrete (fixa, auto, desliga, liga)",
     "retrospectiva": "Retrospectiva do mês (ou /retrospectiva ano)",
-    "ajuda": "Todos os comandos explicados"
+    "ajuda": "❓ Todos os comandos explicados"
   },
   "teclado": {
     "livro_atual": "📖 Livro atual",
@@ -47,6 +52,7 @@
     "pet": "🐾 Pet",
     "conquistas": "🏆 Conquistas",
     "mapa": "🗺 Mapa",
+    "pratos": "🍽 Pratos",
     "ajuda": "❓ Ajuda",
     "dica_campo": "Digite a página em que parou…"
   },
@@ -185,7 +191,11 @@
     "secao_concluida": "🏅 <b>Seção concluída: {secao}!</b>",
     "listra_ganha": "➕ <b>O pet ganhou uma listra!</b>",
     "metade": "🚩 <b>Metade do roteiro!</b> Daqui para a frente, falta menos do que já foi.",
-    "roteiro_fim": "🏆 <b>Roteiro concluído!</b> Você leu todos os livros. Que jornada!"
+    "roteiro_fim": "🏆 <b>Roteiro concluído!</b> Você leu todos os livros. Que jornada!",
+    "desfeito_estado_pausar": "a pausa de <b>{titulo}</b>, que voltou a ser lido",
+    "desfeito_estado_retomar": "a retomada de <b>{titulo}</b>, que voltou a ficar pausado",
+    "desfeito_estado_abandonar": "o abandono de <b>{titulo}</b>, que voltou à leitura",
+    "desfeito_estado_terminar": "o término de <b>{titulo}</b>, que voltou à leitura"
   },
   "ritual": {
     "inicio": "🎬 <b>Ritual de fim de livro</b> · 3 perguntas (/pular para sair)",
@@ -659,6 +669,20 @@
       "sub": "Medalhas das suas leituras",
       "de": "{n} de {total} conquistas"
     },
+    "tg": {
+      "texto_entrar": "Entre com o seu e-mail para conectar o Telegram.",
+      "entrar": "Entrar com e-mail",
+      "texto_conectar": "Conecte o Telegram para registrar a leitura conversando com o FlipKin.",
+      "conectar": "Conectar ao Telegram",
+      "aguardando": "Abrimos o Telegram. Toque em Iniciar e volte aqui: esta tela se atualiza sozinha.",
+      "conectado": "Telegram conectado ✓",
+      "desconectar": "Desconectar o Telegram",
+      "desconectado": "Telegram desconectado.",
+      "ligou_agora": "Telegram conectado! Pode mandar a página em que parou.",
+      "erro": "Não consegui falar com o Telegram agora. Tente de novo.",
+      "duas_contas": "Este Telegram já tem leituras em outra conta. Para não misturar nada, não juntei as duas.",
+      "codigo_invalido": "Esse botão venceu. Toque em Conectar ao Telegram de novo."
+    },
     "ajustes": {
       "titulo": "Ajustes",
       "sub": "Pet, língua, Telegram e seus dados",
@@ -675,10 +699,10 @@
       "meta_texto": "{min} minutos por dia · lembrete às {hora}",
       "sem_meta": "Sem meta diária definida.",
       "conectar_titulo": "CONECTAR AOS SEUS DADOS",
-      "conectar_texto": "Cole aqui o link que a /traca manda no Telegram.",
+      "conectar_texto": "Só para quem já usa o FlipKin no Telegram: cole aqui o link que o bot mandou.",
       "conectar": "Conectar",
-      "chave_errada": "Esse link não tem a chave. Peça um novo com /traca no Telegram.",
-      "chave_recusada": "O banco não reconheceu essa chave. Peça um link novo com /traca.",
+      "chave_errada": "Esse link não funciona. Peça um novo ao bot do Telegram.",
+      "chave_recusada": "Esse link não foi reconhecido. Peça um novo ao bot do Telegram.",
       "conectado": "Conectado: seus dados chegaram!",
       "dados": "SEUS DADOS",
       "recomecar": "Recomeçar com os dados de exemplo",
@@ -753,10 +777,14 @@
       "lema": "SISTEMA PORTÁTIL DE LEITURA",
       "chamada": "O app que faz você ler mais.",
       "sub": "Estante, roteiros, metas, mapa-múndi e mural de citações. Quer mais? Ligue o bichinho.",
-      "google": "Entrar com Google",
-      "email": "OU COM O SEU E-MAIL",
+      "email": "ENTRE OU CRIE SUA CONTA COM O E-MAIL",
       "receber_link": "Receber link de entrada",
+      "ver_exemplo": "Só ver o app de exemplo",
       "link_enviado": "Mandamos um link para o seu e-mail. Abra no celular para entrar.",
+      "link_erro": "Não consegui mandar o link agora. Confira o e-mail e tente de novo.",
+      "link_velho": "Esse link venceu ou já foi usado. Peça um novo com o seu e-mail.",
+      "entrando": "Entrando…",
+      "entrou": "Pronto, você entrou!",
       "email_errado": "Confira o e-mail",
       "sobre": "Sobre você",
       "nome": "COMO QUER SER CHAMADO",
@@ -1268,5 +1296,50 @@
     "pilha": "📏 Empilhadas, as {paginas} que você leu teriam {cm} cm de altura.",
     "media": "📊 Nos dias em que lê, você lê em média {paginas} por dia.",
     "palavra": "🔤 A palavra que mais aparece nas suas notas e citações é \"{palavra}\" ({vezes})."
+  },
+  "lembrete_envio": {
+    "neutro": "📖 <b>Ainda não houve leitura hoje.</b>",
+    "pet_fome": "🐛 <b>Seu pet está com fome.</b> Ainda não houve leitura hoje.",
+    "pet_fome_nome": "🐛 <b>{nome} está com fome.</b> Ainda não houve leitura hoje.",
+    "sugestao": "Que tal algumas páginas de <b>{titulo}</b>?",
+    "sequencia": "Sua sequência é de {dias}. Não deixe ela cair.",
+    "desafio": "⚡ Faltam {paginas} para o desafio da semana."
+  },
+  "voz": {
+    "so_audio": "🎙 <b>{nome}</b> só conversa por <b>áudio</b>. Segure o microfone e comece chamando pelo nome.",
+    "vazio": "🎙 Não ouvi nada nesse áudio. Segure o microfone, fale e tente de novo.",
+    "indisponivel": "🎙 A conversa por voz ainda não está ligada por aqui. O texto continua valendo.",
+    "longo": "🎙 Esse áudio é longo demais (no máximo {segundos} s). Mande um mais curto.",
+    "erro": "🎙 Não consegui ouvir agora. Tente de novo em instantes."
+  },
+  "pergunta": {
+    "uso": "Pergunte sobre as suas notas e citações: <code>/pergunta o que eu anotei sobre o final?</code>",
+    "longa": "Pergunta longa demais: use até 300 caracteres.",
+    "indisponivel": "Ainda não posso responder perguntas por aqui. Suas notas continuam guardadas: <code>/notas</code>.",
+    "sem_nada": "Você ainda não tem notas nem citações para eu consultar. Registre uma com <code>/nota</code> ou <code>/citacao</code>.",
+    "erro": "Não consegui responder agora. Tente de novo daqui a pouco."
+  },
+  "consentimento": {
+    "uso": "Use <code>/aceitar voz</code>, <code>/aceitar ia</code> ou <code>/retirar voz</code>, <code>/retirar ia</code>, <code>/retirar memoria</code>. Para ver o que está ligado: <code>/privacidade</code>.",
+    "recursos": {
+      "voz": "voz",
+      "ia": "perguntas com IA",
+      "memoria": "memória do pet"
+    },
+    "titulo": "🔒 <b>Seus recursos opcionais</b>",
+    "linha_ativo": "✅ {recurso} · ligado desde {data}",
+    "linha_desligado": "⛔ {recurso} · desligado",
+    "rodape": "Cada um só liga com o seu aceite (<code>/aceitar voz</code>) e você retira quando quiser (<code>/retirar voz</code>), sem dar motivo. Retirar apaga o que o recurso guardou; sua conta e suas leituras ficam.",
+    "aceitou": "✅ Ligado: <b>{recurso}</b>. Para retirar quando quiser: <code>/retirar</code> e o nome.",
+    "ja_aceito": "✅ <b>{recurso}</b> já estava ligado.",
+    "menor": "Este recurso só vale para maiores de 18 anos.",
+    "retirou": "✅ Retirado: <b>{recurso}</b>. Nada mais é enviado por esse recurso.",
+    "apagou_conversas": "🗑 Apaguei {n} falas da conversa do pet.",
+    "apagou_notas": "🗑 Apaguei {n} notas de voz.",
+    "apagou_memoria": "🗑 Apaguei a memória do pet.",
+    "telegram_guarda": "O Telegram guarda as próprias cópias das suas mensagens: apagar aqui não apaga lá.",
+    "botao": "Aceito",
+    "aviso_voz": "🎙 <b>Conversa por voz</b>\\nPara ouvir e responder, o seu áudio e a resposta do pet são enviados ao <b>Google (Gemini)</b>. Eu guardo só o texto da conversa, por até 90 dias; o áudio não fica comigo. O Telegram guarda as próprias cópias.\\nQuer ligar? Toque em <b>Aceito</b> ou mande <code>/aceitar voz</code>. Retire quando quiser com <code>/retirar voz</code>.",
+    "aviso_ia": "🤖 <b>Perguntas com IA</b>\\nPara responder, o texto da sua pergunta e as suas notas e citações são enviados ao <b>Google (Gemini)</b>. Eu não guardo a pergunta nem a resposta. O Telegram guarda as próprias cópias.\\nQuer ligar? Toque em <b>Aceito</b> ou mande <code>/aceitar ia</code>. Retire quando quiser com <code>/retirar ia</code>."
   }
 }

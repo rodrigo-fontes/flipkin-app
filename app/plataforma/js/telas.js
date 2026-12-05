@@ -1,14 +1,26 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import * as D from './dados.js?v=ff5895d';
-import { t, num, data, diasDaSemana } from './textos.js?v=ff5895d';
-import { esc } from './ui.js?v=ff5895d';
-import { ESPECIES } from '../../pets/especies.mjs?v=ff5895d';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=ff5895d';
+import * as D from './dados.js?v=7af469d';
+import { t, num, data, diasDaSemana } from './textos.js?v=7af469d';
+import { esc } from './ui.js?v=7af469d';
+import { ESPECIES } from '../../pets/especies.mjs?v=7af469d';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=7af469d';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
 export function usarForma(f) { forma = f; }
+// O estado do Telegram vem do app (a sessão e a função vinculo): { logado, ligado (true | false | null = ainda não sei), esperando }.
+let tg = { logado: false, ligado: null, esperando: false };
+export function usarTelegram(e) { tg = { logado: !!e.logado, ligado: e.ligado ?? null, esperando: !!e.esperando }; }
+// Sem conta no app: convida a entrar. Com conta: um botão para conectar (o app abre o Telegram) ou, se já está, "conectado ✓".
+export function cartaoTelegram() {
+  const corpo = !tg.logado
+    ? `<p class="fraco">${esc(t('app.tg.texto_entrar'))}</p><button class="btn cheio" data-acao="tg_entrar">${esc(t('app.tg.entrar'))}</button>`
+    : tg.ligado === true
+      ? `<p class="fraco">${esc(t('app.tg.conectado'))}</p><button class="btn ghost sm" data-acao="tg_desligar">${esc(t('app.tg.desconectar'))}</button>`
+      : `<p class="fraco">${esc(t('app.tg.texto_conectar'))}</p>${tg.esperando ? `<div class="aviso-lcd" role="status">${esc(t('app.tg.aguardando'))}</div>` : ''}<button class="btn cheio" data-acao="tg_conectar">${esc(t('app.tg.conectar'))}</button>`;
+  return `<section class="cartao" id="cartaoTelegram"><p class="rot">${esc(t('app.ajustes.telegram'))}</p>${corpo}</section>`;
+}
 const SITE = 'https://rodrigo-fontes.github.io/flipkin-app/';
 // O que é só da web aparece no celular como este aviso, nunca como tela quebrada.
 export const soWeb = (E, titulo) => topo(E, titulo, '', 'mais') + `<div class="miolo"><section class="cartao soweb"><p class="rot">${esc(t('app.so_web.rot'))}</p>
@@ -313,7 +325,7 @@ function ajustes(E) {
       <div class="linha" style="gap:8px;margin-top:10px"><button class="btn sm" data-acao="ir" data-arg="console" style="flex:1">${esc(t('app.ajustes.abrir_console'))}</button>${c.pilhas ? `<button class="btn ghost sm" data-acao="tirar" style="flex:1">${esc(t('app.ajustes.tirar_pilhas'))}</button>` : ''}</div></section>
     ${forma === 'web' ? `<section class="cartao"><p class="rot">${esc(t('app.perfil.titulo'))}</p><p class="fraco">${esc(t('app.perfil.resumo', { nome: E.pessoa.nome || '—', fuso: E.pessoa.fuso || '—' }))}</p><button class="btn sm" data-acao="perfil_abrir">${esc(t('app.perfil.editar'))}</button></section>` : ''}
     <section class="cartao"><p class="rot">${esc(t('app.ajustes.lingua'))}</p><div class="seg">${[['pt', 'PORTUGUÊS'], ['en', 'ENGLISH'], ['es', 'ESPAÑOL']].map(([k, n]) => `<button aria-pressed="${E.pessoa.lingua === k}" data-acao="lingua" data-arg="${k}">${n}</button>`).join('')}</div></section>
-    <section class="cartao"><p class="rot">${esc(t('app.ajustes.telegram'))}</p><p class="fraco">${esc(t('app.ajustes.telegram_texto'))}</p></section>
+    ${cartaoTelegram()}
     <section class="cartao"><p class="rot">${esc(t('app.ajustes.meta'))}</p><p class="fraco">${esc(E.pessoa.meta_minutos_dia ? t('app.ajustes.meta_texto', { min: num(E.pessoa.meta_minutos_dia), hora: E.pessoa.lembrete_hora }) : t('app.ajustes.sem_meta'))}</p></section>
     <section class="cartao"><p class="rot">${esc(t('app.ajustes.dados'))}</p>${E.fonte === 'banco'
       ? `<p class="fraco">${esc(t('app.ajustes.fonte_banco', { banco: t('app.ajustes.banco_' + (E.banco || 'teste')) }))}</p><p class="fraco">${esc(t('app.ajustes.so_leitura'))}</p>${forma === 'web' ? `<p class="fraco">${esc(t('app.ajustes.exportar_texto'))}</p><button class="btn sm" data-acao="exportar">${esc(t('app.ajustes.exportar'))}</button><p class="fraco">${esc(t('app.importar.texto_ajustes'))}</p><button class="btn sm" data-acao="importar_abrir">${esc(t('app.importar.botao'))}</button>` : `<p class="fraco">${esc(t('app.ajustes.exportar_celular'))}</p>`}<button class="btn ghost sm" data-acao="desconectar">${esc(t('app.ajustes.desconectar'))}</button>`

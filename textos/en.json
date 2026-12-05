@@ -4,14 +4,19 @@
     "nome": "FlipKin",
     "slogan": "Your reading console"
   },
+  "perfil": {
+    "nome": "FlipKin: read and study more",
+    "curta": "Log what you read, follow your plan and watch your progress. Reading and study, with an optional virtual pet.",
+    "descricao": "Read and study more, having fun. 📚\n\nTell me what you read your way, in text, a photo of the passage or a voice note: “read 30 pages of Botchan”. I log it and show your progress.\n\n✅ A plan with deadline and pace\n📈 Goal, week and history\n🐣 Virtual pet (optional)\n📱 App on your phone and computer\n\nTap START or type /ajuda."
+  },
   "comandos": {
-    "li": "Log the page you stopped at (e.g. /li 120 yesterday)",
-    "status": "Summary: book, pet stage, pace, goal and week",
-    "livro": "Book card: progress, forecast and synopsis",
-    "comecar": "Start the reading timer",
-    "parar": "Stop the timer (e.g. /parar 150 or /parar 35%)",
-    "pet": "Your pet: meters, stage and what it ate today",
-    "app": "Open FlipKin on your phone or computer",
+    "li": "✍️ Log how far you read (e.g. /li 120)",
+    "status": "📊 Summary: book, pace, goal and week",
+    "livro": "📖 Book card: progress and forecast",
+    "comecar": "⏱️ Start the reading timer",
+    "parar": "⏹️ Stop the timer (e.g. /parar 150)",
+    "pet": "🐣 Your virtual pet today",
+    "app": "📱 Open FlipKin on phone or computer",
     "fase": "Your pet's stage and stripes",
     "mapa": "Passport: countries and centuries visited",
     "conquistas": "Achievements board and your progress",
@@ -31,13 +36,13 @@
     "citacao": "Save a quote (or send a photo of the passage)",
     "citacoes": "Your latest quotes",
     "avaliar": "Rate a book from 0 to 100",
-    "pergunta": "Ask your notes and quotes",
+    "pergunta": "Ask about your notes and quotes (e.g. /pergunta what did I note about the ending?)",
     "cronometro": "Reading speed and time left",
     "meta": "See or change your goal (date or minutes per day)",
     "folga": "Rest days for your streak",
     "lembrete": "Reminder time (fixed, auto, off, on)",
     "retrospectiva": "Month in review (or /retrospectiva year)",
-    "ajuda": "Every command explained"
+    "ajuda": "❓ Every command explained"
   },
   "teclado": {
     "livro_atual": "📖 Current book",
@@ -47,6 +52,7 @@
     "pet": "🐾 Pet",
     "conquistas": "🏆 Achievements",
     "mapa": "🗺 Map",
+    "pratos": "🍽 Dishes",
     "ajuda": "❓ Help",
     "dica_campo": "Type the page you stopped at…"
   },
@@ -185,7 +191,11 @@
     "secao_concluida": "🏅 <b>Section complete: {secao}!</b>",
     "listra_ganha": "➕ <b>Your pet earned a stripe!</b>",
     "metade": "🚩 <b>Halfway through the plan!</b> From here on, less is left than what you have read.",
-    "roteiro_fim": "🏆 <b>Reading plan complete!</b> You read every book. What a journey!"
+    "roteiro_fim": "🏆 <b>Reading plan complete!</b> You read every book. What a journey!",
+    "desfeito_estado_pausar": "the pause of <b>{titulo}</b>, which is being read again",
+    "desfeito_estado_retomar": "resuming <b>{titulo}</b>, which is paused again",
+    "desfeito_estado_abandonar": "dropping <b>{titulo}</b>, which is back in your reading",
+    "desfeito_estado_terminar": "finishing <b>{titulo}</b>, which is back in your reading"
   },
   "ritual": {
     "inicio": "🎬 <b>End-of-book ritual</b> · 3 questions (/pular to skip)",
@@ -659,6 +669,20 @@
       "sub": "Badges from your reading",
       "de": "{n} of {total} achievements"
     },
+    "tg": {
+      "texto_entrar": "Sign in with your email to connect Telegram.",
+      "entrar": "Sign in with email",
+      "texto_conectar": "Connect Telegram to log your reading by chatting with FlipKin.",
+      "conectar": "Connect to Telegram",
+      "aguardando": "We opened Telegram. Tap Start and come back here: this screen updates by itself.",
+      "conectado": "Telegram connected ✓",
+      "desconectar": "Disconnect Telegram",
+      "desconectado": "Telegram disconnected.",
+      "ligou_agora": "Telegram connected! You can send the page you stopped at.",
+      "erro": "I couldn’t reach Telegram right now. Please try again.",
+      "duas_contas": "This Telegram already has readings in another account. To avoid mixing anything up, I didn’t merge them.",
+      "codigo_invalido": "That button has expired. Tap Connect to Telegram again."
+    },
     "ajustes": {
       "titulo": "Settings",
       "sub": "Pet, language, Telegram and your data",
@@ -675,10 +699,10 @@
       "meta_texto": "{min} minutes a day · reminder at {hora}",
       "sem_meta": "No daily goal set.",
       "conectar_titulo": "CONNECT YOUR DATA",
-      "conectar_texto": "Paste the link that /traca sends you on Telegram.",
+      "conectar_texto": "Only if you already use FlipKin on Telegram: paste the link the bot sent you.",
       "conectar": "Connect",
-      "chave_errada": "That link has no key. Ask for a new one with /traca on Telegram.",
-      "chave_recusada": "The database did not recognize that key. Ask for a new link with /traca.",
+      "chave_errada": "That link doesn’t work. Ask the Telegram bot for a new one.",
+      "chave_recusada": "That link wasn’t recognized. Ask the Telegram bot for a new one.",
       "conectado": "Connected: your data is here!",
       "dados": "YOUR DATA",
       "recomecar": "Start over with sample data",
@@ -753,10 +777,14 @@
       "lema": "PORTABLE READING SYSTEM",
       "chamada": "The app that gets you reading more.",
       "sub": "Shelf, plans, goals, world map and a quote wall. Want more? Switch on the little pet.",
-      "google": "Sign in with Google",
-      "email": "OR WITH YOUR EMAIL",
+      "email": "SIGN IN OR CREATE YOUR ACCOUNT WITH EMAIL",
       "receber_link": "Get a sign-in link",
+      "ver_exemplo": "Just look at the demo app",
       "link_enviado": "We sent a link to your email. Open it on your phone to sign in.",
+      "link_erro": "I couldn’t send the link right now. Check your email and try again.",
+      "link_velho": "That link has expired or was already used. Ask for a new one with your email.",
+      "entrando": "Signing in…",
+      "entrou": "Done, you’re in!",
       "email_errado": "Check your email address",
       "sobre": "About you",
       "nome": "WHAT SHOULD WE CALL YOU",
@@ -1268,5 +1296,50 @@
     "pilha": "📏 Stacked up, the {paginas} you have read would be {cm} cm tall.",
     "media": "📊 On the days you read, you read {paginas} a day on average.",
     "palavra": "🔤 The word that shows up most in your notes and quotes is \"{palavra}\" ({vezes})."
+  },
+  "lembrete_envio": {
+    "neutro": "📖 <b>No reading yet today.</b>",
+    "pet_fome": "🐛 <b>Your pet is hungry.</b> No reading yet today.",
+    "pet_fome_nome": "🐛 <b>{nome} is hungry.</b> No reading yet today.",
+    "sugestao": "How about a few pages of <b>{titulo}</b>?",
+    "sequencia": "Your streak is {dias}. Don't let it drop.",
+    "desafio": "⚡ {paginas} to go for this week's challenge."
+  },
+  "voz": {
+    "so_audio": "🎙 <b>{nome}</b> only talks by <b>voice message</b>. Hold the microphone and start by calling the name.",
+    "vazio": "🎙 I didn't hear anything in that audio. Hold the microphone, speak and try again.",
+    "indisponivel": "🎙 Voice chat isn't turned on here yet. Text still works.",
+    "longo": "🎙 That audio is too long (at most {segundos} s). Send a shorter one.",
+    "erro": "🎙 I couldn't listen just now. Try again in a moment."
+  },
+  "pergunta": {
+    "uso": "Ask about your notes and quotes: <code>/pergunta what did I note about the ending?</code>",
+    "longa": "That question is too long: keep it under 300 characters.",
+    "indisponivel": "I can't answer questions here yet. Your notes are still saved: <code>/notas</code>.",
+    "sem_nada": "You don't have notes or quotes for me to look at yet. Add one with <code>/nota</code> or <code>/citacao</code>.",
+    "erro": "I couldn't answer right now. Try again in a bit."
+  },
+  "consentimento": {
+    "uso": "Use <code>/accept voice</code>, <code>/accept ai</code> or <code>/withdraw voice</code>, <code>/withdraw ai</code>, <code>/withdraw memory</code>. To see what is on: <code>/privacy</code>.",
+    "recursos": {
+      "voz": "voice",
+      "ia": "AI questions",
+      "memoria": "pet memory"
+    },
+    "titulo": "🔒 <b>Your optional features</b>",
+    "linha_ativo": "✅ {recurso} · on since {data}",
+    "linha_desligado": "⛔ {recurso} · off",
+    "rodape": "Each one only turns on with your consent (<code>/accept voice</code>) and you can withdraw any time (<code>/withdraw voice</code>), no reason needed. Withdrawing deletes what the feature stored; your account and readings stay.",
+    "aceitou": "✅ Turned on: <b>{recurso}</b>. To withdraw any time: <code>/withdraw</code> and the name.",
+    "ja_aceito": "✅ <b>{recurso}</b> was already on.",
+    "menor": "This feature is only for people over 18.",
+    "retirou": "✅ Withdrawn: <b>{recurso}</b>. Nothing else is sent for this feature.",
+    "apagou_conversas": "🗑 Deleted {n} lines of the pet's conversation.",
+    "apagou_notas": "🗑 Deleted {n} voice notes.",
+    "apagou_memoria": "🗑 Deleted the pet's memory.",
+    "telegram_guarda": "Telegram keeps its own copies of your messages: deleting here does not delete there.",
+    "botao": "I agree",
+    "aviso_voz": "🎙 <b>Voice chat</b>\\nTo listen and answer, your audio and the pet's reply are sent to <b>Google (Gemini)</b>. I only keep the text of the conversation, for up to 90 days; the audio is not kept. Telegram keeps its own copies.\\nTurn it on? Tap <b>I agree</b> or send <code>/accept voice</code>. Withdraw any time with <code>/withdraw voice</code>.",
+    "aviso_ia": "🤖 <b>AI questions</b>\\nTo answer, the text of your question and your notes and quotes are sent to <b>Google (Gemini)</b>. I don't keep the question or the answer. Telegram keeps its own copies.\\nTurn it on? Tap <b>I agree</b> or send <code>/accept ai</code>. Withdraw any time with <code>/withdraw ai</code>."
   }
 }

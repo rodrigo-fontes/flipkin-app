@@ -1,20 +1,24 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=ff5895d';
-import * as T from './telas.js?v=ff5895d';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=ff5895d';
-import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=ff5895d';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=ff5895d';
-import { ESPECIES } from '../../pets/especies.mjs?v=ff5895d';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=ff5895d';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=ff5895d';
-import * as Estojo from './estojo.js?v=ff5895d';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=ff5895d';
-import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados } from './banco.js?v=ff5895d';
+import * as D from './dados.js?v=7af469d';
+import * as T from './telas.js?v=7af469d';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=7af469d';
+import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=7af469d';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=7af469d';
+import { ESPECIES } from '../../pets/especies.mjs?v=7af469d';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=7af469d';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=7af469d';
+import * as Estojo from './estojo.js?v=7af469d';
+import * as C from './conta.js?v=7af469d';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=7af469d';
+import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados } from './banco.js?v=7af469d';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null };
 let textos = { lingua: 'pt', catalogo: {} };
-let acesso = lerChave();
+// Duas formas de ter conta: a chave do app de hoje (só quem já tem) ou a sessão de quem entrou por e-mail (Issue #268).
+const comRenovacao = (a) => { if (a && a.sessao) a.renovar = () => C.renovar(a); return a; };
+let acesso = lerChave() || comRenovacao(C.lerSessao());
+const tgEstado = { ligado: null, esperando: false }; let tgTimer = null;
 // Com a chave do banco, as mudanças do console (pilhas, ligar e hibernar, usar, cartucho encaixado) vão para o banco,
 // na ordem certa; o resto ainda fica só neste aparelho (Issue #135). Sem chave, tudo fica no aparelho.
 let noBanco = null, fila = Promise.resolve();
@@ -47,6 +51,7 @@ let dicaWeb = true, ocupado = false;
 LARGA.addEventListener('change', () => { if (V.aba === 'console' && naWeb()) V.aba = V.abaAntes || 'painel'; desenhar(); });
 
 function desenhar() {
+  T.usarTelegram({ logado: !!(acesso && acesso.sessao), ligado: tgEstado.ligado, esperando: tgEstado.esperando });
   const web = naWeb(); T.usarForma(web ? 'web' : 'celular'); document.body.classList.toggle('web', web);
   if (web && V.aba === 'console') V.aba = V.abaAntes || 'painel';
   if (!web && V.aba === 'estatisticas') { V.aba = 'mais'; V.sub = 'estatisticas'; }
@@ -68,6 +73,7 @@ function ir(aba, sub = null) {
   if (aba === 'console' && !E.console.usar) { D.usarConsole(E, true); salvar(); }
   if (aba === 'console' && V.aba !== 'console') V.abaAntes = V.aba;
   V.aba = aba; V.sub = sub; desenhar();
+  if (sub === 'ajustes') lerTelegram();
 }
 // O pet pequeno na tira de LCD do Painel (o mesmo motor da tela de pontos).
 let tMini = 0;
@@ -165,7 +171,58 @@ function abrirNova(tipo) {
   abrirFolha(T.novaNota(E, V.nova));
 }
 
+// ---------- Telegram (Issue #241): um botão, sem chave nem configuração ----------
+async function lerTelegram() {
+  if (!acesso || !acesso.sessao) return;
+  try { const ligado = await C.telegramLigado(acesso); if (ligado !== tgEstado.ligado) { tgEstado.ligado = ligado; if (V.sub === 'ajustes') desenhar(); } } catch (e) { /* segue sem saber: o botão continua */ }
+}
+function esperarTelegram() {
+  clearInterval(tgTimer);
+  const fim = Date.now() + 10 * 60 * 1000;   // o código do botão vale 10 minutos
+  tgTimer = setInterval(async () => {
+    if (Date.now() > fim || !acesso || !acesso.sessao) { clearInterval(tgTimer); tgEstado.esperando = false; desenhar(); return; }
+    try {
+      if (await C.telegramLigado(acesso)) { clearInterval(tgTimer); tgEstado.ligado = true; tgEstado.esperando = false; desenhar(); aviso(t('app.tg.ligou_agora')); }
+    } catch (e) { /* tenta de novo no próximo ciclo */ }
+  }, 3000);
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && tgEstado.esperando) lerTelegram().then(() => { if (tgEstado.ligado) { tgEstado.esperando = false; clearInterval(tgTimer); desenhar(); aviso(t('app.tg.ligou_agora')); } }); });
+// O código do botão do bot (?vincular=) espera a pessoa entrar; com a conta pronta, liga este chat a ela.
+async function resgatarVincular() {
+  const c = C.lerVincular();
+  if (!c || !acesso || !acesso.sessao) return;
+  C.esquecerVincular();
+  try {
+    const r = await C.entrarComCodigo(acesso, c);
+    if (r && r.ok) { tgEstado.ligado = true; aviso(t('app.tg.ligou_agora')); }
+    else aviso(t(r && r.erro === 'duas_contas' ? 'app.tg.duas_contas' : 'app.tg.codigo_invalido'));
+  } catch (e) { aviso(t('app.tg.erro')); }
+}
+const bancoDoLink = () => (acesso && acesso.banco) || C.bancoSalvo();
+const cadastroNovo = (lingua) => ({ passo: 2, nome: '', lingua: lingua || linguaAtual(), idade: null, pet: null, termos: false });
+// A pessoa tocou no link do e-mail: troca o token por sessão. Conta que já existe entra direto; conta nova faz o cadastro.
+async function entrarPeloLink(l) {
+  try {
+    const r = await C.verificarLink(l);
+    acesso = comRenovacao(r.acesso);
+    if (r.pessoa) { await lerDoBanco(); await resgatarVincular(); aviso(t('app.cad.entrou')); }
+    else V.cad = cadastroNovo(l.lingua || (r.pessoa && r.pessoa.lingua));
+  } catch (e) { aviso(t(e.codigo === 'rede' ? 'app.banco.falhou' : 'app.cad.link_velho')); }
+}
+
+// Aberto pelo botão do bot, dentro do Telegram: a conta ligada a este chat entra sozinha. Sem conta ligada, segue o fluxo normal.
+async function entrarPeloTelegram(link) {
+  try {
+    const r = await C.entrarPeloTelegram({ initData: link.telegram, banco: link.banco || C.bancoSalvo() });
+    if (!r) return;
+    acesso = comRenovacao(r.acesso);
+    if (r.pessoa) { tgEstado.ligado = true; await lerDoBanco(); }
+  } catch (e) { aviso(t('app.banco.falhou')); }
+}
+
 // ---------- cadastro ----------
+// Sem conta nem chave, quem abre o app vê primeiro a entrada (link por e-mail); "só ver o exemplo" vale até fechar a aba.
+const exemploEscolhido = () => { try { return sessionStorage.getItem('fk_exemplo') === '1'; } catch (e) { return false; } };
 function abrirCadastro() {
   V.cad = V.cad || { passo: 1, nome: '', lingua: linguaAtual(), idade: null, pet: null, termos: false };
   let el = $('#cad'); if (!el) { el = document.createElement('div'); el.id = 'cad'; el.className = 'cad'; $('#app').append(el); }
@@ -174,8 +231,8 @@ function abrirCadastro() {
   el.innerHTML = ({
     1: `<div class="logo"><p class="word">FlipKin</p><span class="bars"><i></i><i></i><i></i><i></i></span></div><p class="lema">${esc(t('app.cad.lema'))}</p>
       <h1 class="grande">${esc(t('app.cad.chamada'))}</h1><p class="fraco">${esc(t('app.cad.sub'))}</p>
-      <button class="btn cheio" data-acao="cad_passo" data-arg="2">${esc(t('app.cad.google'))}</button>
-      ${c.enviado ? `<div class="aviso-lcd">${esc(t('app.cad.link_enviado'))}</div>` : `<label class="campo"><span class="rot">${esc(t('app.cad.email'))}</span><input class="lcdin" data-campo="cad_email" type="email" autocomplete="email"></label><button class="btn ghost cheio" data-acao="cad_email">${esc(t('app.cad.receber_link'))}</button>`}`,
+      ${c.enviado ? `<div class="aviso-lcd">${esc(t('app.cad.link_enviado'))}</div>` : `<label class="campo"><span class="rot">${esc(t('app.cad.email'))}</span><input class="lcdin" data-campo="cad_email" type="email" autocomplete="email"></label><button class="btn cheio" data-acao="cad_email">${esc(t('app.cad.receber_link'))}</button>`}
+      <button class="btn ghost cheio" data-acao="cad_exemplo">${esc(t('app.cad.ver_exemplo'))}</button>`,
     2: `${passos}${h1('app.cad.sobre')}
       <label class="campo"><span class="rot">${esc(t('app.cad.nome'))}</span><input class="lcdin" data-campo="cad_nome" value="${esc(c.nome)}"></label>
       <div class="campo"><span class="rot">${esc(t('app.ajustes.lingua'))}</span><div class="seg">${[['pt', 'PORTUGUÊS'], ['en', 'ENGLISH'], ['es', 'ESPAÑOL']].map(([k, n]) => `<button aria-pressed="${c.lingua === k}" data-acao="cad_lingua" data-arg="${k}">${n}</button>`).join('')}</div></div>
@@ -339,6 +396,19 @@ const ACOES = {
     acesso = novo;
     if (await lerDoBanco()) { alinharConsole(); V.aba = 'painel'; V.sub = null; desenhar(); aviso(t('app.ajustes.conectado')); } else { esquecerChave(); acesso = null; }
   },
+  tg_entrar: () => { fecharFolha(); abrirCadastro(); },
+  tg_conectar: async () => {
+    if (!acesso || !acesso.sessao) return abrirCadastro();
+    const w = window.open('about:blank', '_blank');   // aberta já no toque, para o navegador não bloquear depois da espera
+    try {
+      const { url } = await C.codigoTelegram(acesso);
+      tgEstado.esperando = true; desenhar(); esperarTelegram();
+      if (w) { w.opener = null; w.location.href = url; } else location.href = url;
+    } catch (e) { if (w) w.close(); aviso(t('app.tg.erro')); }
+  },
+  tg_desligar: async () => {
+    try { await C.desligarTelegram(acesso); tgEstado.ligado = false; tgEstado.esperando = false; clearInterval(tgTimer); desenhar(); aviso(t('app.tg.desconectado')); } catch (e) { aviso(t('app.tg.erro')); }
+  },
   // Exportar (LGPD): baixa um arquivo com todos os dados da pessoa, direto do banco; nada passa por outro lugar.
   exportar: async () => {
     if (!comBanco() || gravando) return; gravando = true;
@@ -349,12 +419,13 @@ const ACOES = {
       aviso(t('app.ajustes.exportado'));
     } catch (e) { falhou(e); } finally { gravando = false; }
   },
-  desconectar: () => { esquecerChave(); acesso = null; E = D.recomecar(); E.especies = ESPECIES.map((e) => e.id); noBanco = null; alinharConsole(); V.aba = 'painel'; V.sub = null; desenhar(); aviso(t('app.ajustes.desconectado')); },
+  desconectar: () => { esquecerChave(); C.esquecerSessao(); tgEstado.ligado = null; tgEstado.esperando = false; clearInterval(tgTimer); acesso = null; E = D.recomecar(); E.especies = ESPECIES.map((e) => e.id); noBanco = null; alinharConsole(); V.aba = 'painel'; V.sub = null; desenhar(); aviso(t('app.ajustes.desconectado')); },
   recomecar: () => { E = D.recomecar(); E.especies = ESPECIES.map((e) => e.id); V.aba = 'painel'; V.sub = null; desenhar(); aviso(t('app.ajustes.recomecado')); },
   // cadastro
-  cad_passo: (a) => { V.cad.passo = +a; abrirCadastro(); }, cad_email: () => { const v = ($('[data-campo="cad_email"]').value || '').trim(); if (!/.+@.+\..+/.test(v)) return aviso(t('app.cad.email_errado')); V.cad.enviado = true; abrirCadastro(); },
+  cad_exemplo: () => { try { sessionStorage.setItem('fk_exemplo', '1'); } catch (e) { /* sem armazenamento: só vale até recarregar */ } V.cad = null; const el = $('#cad'); if (el) el.remove(); if (location.hash === '#cadastro') history.replaceState(null, '', location.pathname); if (!jaViu()) setTimeout(passeio, 500); },
+  cad_passo: (a) => { V.cad.passo = +a; abrirCadastro(); }, cad_email: async () => { const v = ($('[data-campo="cad_email"]').value || '').trim(); if (!/.+@.+\..+/.test(v)) return aviso(t('app.cad.email_errado')); try { await C.pedirLink(v, V.cad.lingua, bancoDoLink()); V.cad.enviado = true; abrirCadastro(); } catch (e) { aviso(t('app.cad.link_erro')); } },
   cad_lingua: async (a) => { V.cad.lingua = a; await carregarTextos(a); abrirCadastro(); }, cad_idade: (a) => { V.cad.idade = a; abrirCadastro(); }, cad_pet: (a) => { V.cad.pet = a === '1'; abrirCadastro(); },
-  cad_fim: () => { if (!V.cad.termos) return aviso(t('app.cad.falta_termos')); E.pessoa.nome = V.cad.nome.trim(); E.pessoa.lingua = V.cad.lingua; E.pessoa.cadastrado = true; salvar(); const destino = V.cad.pet ? 'console' : 'painel'; V.cad = null; $('#cad').remove(); if (location.hash === '#cadastro') history.replaceState(null, '', location.pathname); trocarLingua(E.pessoa.lingua).then(() => { ir(destino); if (!jaViu()) setTimeout(passeio, 500); }); },
+  cad_fim: async () => { if (!V.cad.termos) return aviso(t('app.cad.falta_termos')); if (acesso && acesso.sessao) { try { await C.criarPessoa(acesso, { nome: V.cad.nome.trim(), lingua: V.cad.lingua, maior: V.cad.idade === 'adulto' }); } catch (e) { return aviso(t('app.banco.falhou')); } if (!(await lerDoBanco())) return; await resgatarVincular(); } else { E.pessoa.nome = V.cad.nome.trim(); E.pessoa.lingua = V.cad.lingua; E.pessoa.cadastrado = true; salvar(); } const destino = V.cad.pet ? 'console' : 'painel'; V.cad = null; $('#cad').remove(); if (location.hash === '#cadastro') history.replaceState(null, '', location.pathname); trocarLingua(E.pessoa.lingua).then(() => { ir(destino); if (!jaViu()) setTimeout(passeio, 500); }); },
 };
 document.addEventListener('click', (ev) => {
   const el = ev.target.closest('[data-acao]'); if (!el || el.disabled) return;
@@ -400,7 +471,11 @@ async function lerDoBanco() {
   try {
     E = await buscarEstado(acesso); E.banco = acesso.banco; E.especies = ESPECIES.map((e) => e.id); noBanco = retrato(); D.salvar(E);
     return true;
-  } catch (e) { aviso(t(e.codigo === 'chave' ? 'app.ajustes.chave_recusada' : 'app.banco.falhou')); return false; }
+  } catch (e) {
+    if (acesso && acesso.sessao && e.codigo === 'sem_conta') { V.cad = V.cad || cadastroNovo(); return false; }   // entrou, mas ainda falta o cadastro
+    if (acesso && acesso.sessao && e.codigo === 'sessao') { C.esquecerSessao(); acesso = null; return false; }      // sessão que não vale mais: volta ao começo
+    aviso(t(e.codigo === 'chave' ? 'app.ajustes.chave_recusada' : 'app.banco.falhou')); return false;
+  }
 }
 
 // ---------- passeio (primeira entrada e o botão ?) ----------
@@ -422,10 +497,15 @@ function passeio() {
 
 // ---------- começo ----------
 (async () => {
-  if (acesso) await lerDoBanco();
+  const link = C.lerLink();
+  if (link.vincular) C.guardarVincular(link.vincular);
+  if (link.entrar || link.vincular || link.telegram) C.limparEndereco();
+  if (link.entrar) await entrarPeloLink(link.entrar);
+  else if (link.telegram && !acesso) await entrarPeloTelegram(link);
+  else if (acesso) { await lerDoBanco(); await resgatarVincular(); }
   await trocarLingua(E.pessoa.lingua || (navigator.language || 'pt').slice(0, 2));
   iniciarConsole({ get E() { return E; }, salvar, mudou: (o) => { desenhar(); if (o === 'ligou') aviso(t('app.pilhas.ligado')); if (o === 'hibernou') aviso(t('app.pilhas.hibernando')); if (o === 'tirou') aviso(t('app.pilhas.tirou')); } });
   desenhar();   // de novo, agora com o console carregado (na web ele fica à direita)
-  if (location.hash === '#cadastro' || E.pessoa.cadastrado === false) abrirCadastro();
+  if (location.hash === '#cadastro' || E.pessoa.cadastrado === false || V.cad || (link.vincular && !acesso) || (!acesso && !exemploEscolhido())) abrirCadastro();
   else if (!jaViu()) setTimeout(passeio, 700);   // primeira entrada: o passeio pelo app
 })();
