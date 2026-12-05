@@ -1,10 +1,10 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import * as D from './dados.js?v=805e772';
-import { t, num, data, diasDaSemana } from './textos.js?v=805e772';
-import { esc } from './ui.js?v=805e772';
-import { ESPECIES } from '../../pets/especies.mjs?v=805e772';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=805e772';
+import * as D from './dados.js?v=886d2a6';
+import { t, num, data, diasDaSemana } from './textos.js?v=886d2a6';
+import { esc } from './ui.js?v=886d2a6';
+import { ESPECIES } from '../../pets/especies.mjs?v=886d2a6';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=886d2a6';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -229,7 +229,7 @@ function ajustes(E) {
     <section class="cartao"><p class="rot">${esc(t('app.ajustes.telegram'))}</p><p class="fraco">${esc(t('app.ajustes.telegram_texto'))}</p></section>
     <section class="cartao"><p class="rot">${esc(t('app.ajustes.meta'))}</p><p class="fraco">${esc(E.pessoa.meta_minutos_dia ? t('app.ajustes.meta_texto', { min: num(E.pessoa.meta_minutos_dia), hora: E.pessoa.lembrete_hora }) : t('app.ajustes.sem_meta'))}</p></section>
     <section class="cartao"><p class="rot">${esc(t('app.ajustes.dados'))}</p>${E.fonte === 'banco'
-      ? `<p class="fraco">${esc(t('app.ajustes.fonte_banco', { banco: t('app.ajustes.banco_' + (E.banco || 'teste')) }))}</p><p class="fraco">${esc(t('app.ajustes.so_leitura'))}</p><button class="btn ghost sm" data-acao="desconectar">${esc(t('app.ajustes.desconectar'))}</button>`
+      ? `<p class="fraco">${esc(t('app.ajustes.fonte_banco', { banco: t('app.ajustes.banco_' + (E.banco || 'teste')) }))}</p><p class="fraco">${esc(t('app.ajustes.so_leitura'))}</p>${forma === 'web' ? `<p class="fraco">${esc(t('app.ajustes.exportar_texto'))}</p><button class="btn sm" data-acao="exportar">${esc(t('app.ajustes.exportar'))}</button>` : `<p class="fraco">${esc(t('app.ajustes.exportar_celular'))}</p>`}<button class="btn ghost sm" data-acao="desconectar">${esc(t('app.ajustes.desconectar'))}</button>`
       : `<p class="fraco">${esc(t('app.ajustes.fonte_exemplo'))}</p><button class="btn ghost sm" data-acao="recomecar">${esc(t('app.ajustes.recomecar'))}</button>`}</section>
     ${E.fonte === 'banco' ? '' : `<section class="cartao"><p class="rot">${esc(t('app.ajustes.conectar_titulo'))}</p><p class="fraco">${esc(t('app.ajustes.conectar_texto'))}</p>
       <label class="campo"><input class="lcdin" id="campoChave" type="password" autocomplete="off" spellcheck="false" aria-label="${esc(t('app.ajustes.conectar_titulo'))}"></label>

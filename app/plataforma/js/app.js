@@ -1,14 +1,14 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=805e772';
-import * as T from './telas.js?v=805e772';
-import { carregarTextos, catalogoAtual, t, linguaAtual } from './textos.js?v=805e772';
-import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=805e772';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=805e772';
-import { ESPECIES } from '../../pets/especies.mjs?v=805e772';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=805e772';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=805e772';
-import * as Estojo from './estojo.js?v=805e772';
-import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, criarRoteiroNoBanco } from './banco.js?v=805e772';
+import * as D from './dados.js?v=886d2a6';
+import * as T from './telas.js?v=886d2a6';
+import { carregarTextos, catalogoAtual, t, linguaAtual } from './textos.js?v=886d2a6';
+import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=886d2a6';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=886d2a6';
+import { ESPECIES } from '../../pets/especies.mjs?v=886d2a6';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=886d2a6';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=886d2a6';
+import * as Estojo from './estojo.js?v=886d2a6';
+import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, criarRoteiroNoBanco, exportarDados } from './banco.js?v=886d2a6';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', reg: null, novo: null, nova: null, cad: null };
@@ -267,6 +267,16 @@ const ACOES = {
     if (!novo) return aviso(t('app.ajustes.chave_errada'));
     acesso = novo;
     if (await lerDoBanco()) { alinharConsole(); V.aba = 'painel'; V.sub = null; desenhar(); aviso(t('app.ajustes.conectado')); } else { esquecerChave(); acesso = null; }
+  },
+  // Exportar (LGPD): baixa um arquivo com todos os dados da pessoa, direto do banco; nada passa por outro lugar.
+  exportar: async () => {
+    if (!comBanco() || gravando) return; gravando = true;
+    try {
+      const dados = await exportarDados(acesso);
+      const a = document.createElement('a'), url = URL.createObjectURL(new Blob([JSON.stringify(dados, null, 2)], { type: 'application/json' }));
+      a.href = url; a.download = `flipkin-meus-dados-${E.hoje}.json`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000);
+      aviso(t('app.ajustes.exportado'));
+    } catch (e) { falhou(e); } finally { gravando = false; }
   },
   desconectar: () => { esquecerChave(); acesso = null; E = D.recomecar(); E.especies = ESPECIES.map((e) => e.id); noBanco = null; alinharConsole(); V.aba = 'painel'; V.sub = null; desenhar(); aviso(t('app.ajustes.desconectado')); },
   recomecar: () => { E = D.recomecar(); E.especies = ESPECIES.map((e) => e.id); V.aba = 'painel'; V.sub = null; desenhar(); aviso(t('app.ajustes.recomecado')); },
