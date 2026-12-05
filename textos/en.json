@@ -179,7 +179,7 @@
     "desfeito_desejo": "the wish <b>{titulo}</b> you had just added",
     "previsao": "📅 Expected finish: {data}",
     "prato_limpo": "🍽 <b>Clean plate!</b>",
-    "mordida": "🍽 A bite of {paginas} · meal #{n}",
+    "mordida": "🍽 A bite of {paginas} · left on the plate {barra} · meal #{n}",
     "roteiro_linha": "📚 Reading plan: {pct} · {paginas} read",
     "secao_concluida": "🏅 <b>Section complete: {secao}!</b>",
     "listra_ganha": "➕ <b>Your pet earned a stripe!</b>",
@@ -960,7 +960,8 @@
     "mapa_vazio": "No stamps yet. Finish a book from your plan to earn the first one.",
     "pet_titulo": "🐾 <b>Your pet</b> · {fase}",
     "pet_medidor": "{nome}: {barra}",
-    "pet_nome": "your pet"
+    "pet_nome": "your pet",
+    "pet_titulo_nome": "🐾 <b>{nome}</b> · {fase}"
   },
   "desafio": {
     "titulo": "⚡ <b>Weekly challenge</b>",

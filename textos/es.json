@@ -179,7 +179,7 @@
     "desfeito_desejo": "el deseo <b>{titulo}</b> que acababas de añadir",
     "previsao": "📅 Previsión para terminar: {data}",
     "prato_limpo": "🍽 <b>¡Plato limpio!</b>",
-    "mordida": "🍽 Un bocado de {paginas} · comida n.º {n}",
+    "mordida": "🍽 Un bocado de {paginas} · falta en el plato {barra} · comida n.º {n}",
     "roteiro_linha": "📚 Plan de lectura: {pct} · {paginas} leídas",
     "secao_concluida": "🏅 <b>¡Sección completada: {secao}!</b>",
     "listra_ganha": "➕ <b>¡Tu mascota ganó una raya!</b>",
@@ -960,7 +960,8 @@
     "mapa_vazio": "Aún no hay sellos. Termina un libro del plan para ganar el primero.",
     "pet_titulo": "🐾 <b>Tu mascota</b> · {fase}",
     "pet_medidor": "{nome}: {barra}",
-    "pet_nome": "tu mascota"
+    "pet_nome": "tu mascota",
+    "pet_titulo_nome": "🐾 <b>{nome}</b> · {fase}"
   },
   "desafio": {
     "titulo": "⚡ <b>Desafío de la semana</b>",

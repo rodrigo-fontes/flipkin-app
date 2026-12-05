@@ -179,7 +179,7 @@
     "desfeito_desejo": "o desejo <b>{titulo}</b>, que você tinha acabado de incluir",
     "previsao": "📅 Previsão para terminar: {data}",
     "prato_limpo": "🍽 <b>Prato limpo!</b>",
-    "mordida": "🍽 Mordida de {paginas} · refeição nº {n}",
+    "mordida": "🍽 Mordida de {paginas} · falta no prato {barra} · refeição nº {n}",
     "roteiro_linha": "📚 Roteiro: {pct} · {paginas} lidas",
     "secao_concluida": "🏅 <b>Seção concluída: {secao}!</b>",
     "listra_ganha": "➕ <b>O pet ganhou uma listra!</b>",
@@ -960,7 +960,8 @@
     "mapa_vazio": "Nenhum carimbo ainda. Termine um livro do roteiro para ganhar o primeiro.",
     "pet_titulo": "🐾 <b>Seu pet</b> · {fase}",
     "pet_medidor": "{nome}: {barra}",
-    "pet_nome": "seu pet"
+    "pet_nome": "seu pet",
+    "pet_titulo_nome": "🐾 <b>{nome}</b> · {fase}"
   },
   "desafio": {
     "titulo": "⚡ <b>Desafio da semana</b>",
