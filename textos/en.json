@@ -11,6 +11,7 @@
     "comecar": "Start the reading timer",
     "parar": "Stop the timer (e.g. /parar 150 or /parar 35%)",
     "pet": "Your pet: meters, stage and what it ate today",
+    "app": "Open FlipKin on your phone or computer",
     "fase": "Your pet's stage and stripes",
     "mapa": "Passport: countries and centuries visited",
     "conquistas": "Achievements board and your progress",
@@ -346,7 +347,21 @@
     "interno": "😕 Something went wrong on my end. I've logged it, so please try again in a moment.",
     "nao_entendi": "I didn't get that. Send the page you stopped at, or /ajuda to see the commands.",
     "limite_audio": "You've used today's {n} voice messages. More tomorrow; text still works.",
-    "sem_conta": "I don't know you yet. Create your account on the platform and use the link there to connect Telegram."
+    "sem_conta": "I don't know you yet. Open FlipKin and tap <b>Connect to Telegram</b>."
+  },
+  "vinculo": {
+    "ligou": "✅ <b>All set, {nome}!</b> Your Telegram is now connected to FlipKin.",
+    "ligou_sem_nome": "✅ <b>All set!</b> Your Telegram is now connected to FlipKin.",
+    "trocou": "✅ <b>Done!</b> This chat is now the Telegram of your FlipKin account.",
+    "ja_ligado": "This Telegram is already connected to your account. Just send me the page you stopped at.",
+    "codigo_invalido": "That button has expired or was already used. Open FlipKin, tap <b>Connect to Telegram</b> and use the new button.",
+    "duas_contas": "This Telegram and your app account both already have saved readings. To avoid mixing anything up, I didn't merge them. Write to support and we'll sort it out with you.",
+    "sem_conta": "I couldn't find your account. Open FlipKin and tap <b>Connect to Telegram</b>.",
+    "entrar_texto": "👋 Hi! I'm FlipKin: tell me how far you read and I'll take care of the rest.\n\nTo start, sign in to FlipKin. It takes a minute, and then it stays connected to this chat. Just tap the button.",
+    "entrar_botao": "Sign in to FlipKin",
+    "muitos": "I've created too many buttons in a short time. Please try again in an hour.",
+    "abrir_texto": "Here is your FlipKin 👇",
+    "abrir_botao": "Open FlipKin"
   },
   "aguarde": {
     "pensando": "Thinking…",

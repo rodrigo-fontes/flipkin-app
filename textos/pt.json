@@ -11,6 +11,7 @@
     "comecar": "Ligar o cronômetro de leitura",
     "parar": "Parar o cronômetro (ex.: /parar 150 ou /parar 35%)",
     "pet": "O seu pet: medidores, fase e o que comeu hoje",
+    "app": "Abrir o FlipKin no celular ou no computador",
     "fase": "A fase do pet e as listras",
     "mapa": "Passaporte: países e séculos visitados",
     "conquistas": "Quadro de conquistas e seu progresso",
@@ -346,7 +347,21 @@
     "interno": "😕 Algo deu errado do meu lado. Já anotei; tente de novo em instantes.",
     "nao_entendi": "Não entendi. Mande a página em que parou ou /ajuda para ver os comandos.",
     "limite_audio": "Você já usou os {n} áudios de hoje. Amanhã tem mais; o texto continua valendo.",
-    "sem_conta": "Ainda não conheço você. Crie a sua conta na plataforma e use o link de lá para ligar o Telegram."
+    "sem_conta": "Ainda não conheço você. Abra o FlipKin e toque em <b>Conectar ao Telegram</b>."
+  },
+  "vinculo": {
+    "ligou": "✅ <b>Pronto, {nome}!</b> Seu Telegram está conectado ao FlipKin.",
+    "ligou_sem_nome": "✅ <b>Pronto!</b> Seu Telegram está conectado ao FlipKin.",
+    "trocou": "✅ <b>Tudo certo!</b> Este chat agora é o Telegram da sua conta no FlipKin.",
+    "ja_ligado": "Este Telegram já está conectado à sua conta. É só me mandar a página em que parou.",
+    "codigo_invalido": "Esse botão venceu ou já foi usado. Abra o FlipKin, toque em <b>Conectar ao Telegram</b> e use o novo botão.",
+    "duas_contas": "Este Telegram e a conta do app já têm leituras guardadas, cada um do seu lado. Para não misturar nada, não juntei as duas. Escreva para o suporte e a gente resolve com você.",
+    "sem_conta": "Não achei a sua conta. Abra o FlipKin e toque em <b>Conectar ao Telegram</b>.",
+    "entrar_texto": "👋 Oi! Eu sou o FlipKin: você me conta até onde leu e eu cuido do resto.\n\nPara começar, entre no FlipKin. Leva um minuto, e depois ele já fica ligado a este chat. É só tocar no botão.",
+    "entrar_botao": "Entrar no FlipKin",
+    "muitos": "Já gerei muitos botões em pouco tempo. Tente de novo daqui a uma hora.",
+    "abrir_texto": "Aqui está o seu FlipKin 👇",
+    "abrir_botao": "Abrir o FlipKin"
   },
   "aguarde": {
     "pensando": "Pensando…",

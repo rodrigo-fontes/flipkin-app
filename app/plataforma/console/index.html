@@ -2333,7 +2333,7 @@ function sinc(estado, texto, grande) {
 // Etapa 2 do FlipKin: o mesmo estado, lido do banco (rápido). A conversa e tudo o mais seguem vindo da planilha;
 // se o banco falhar ou demorar, nada muda: o app espera a planilha como antes. A chave é a mesma do link (?t=), mas
 // vai ao banco num cabeçalho, e não no endereço, para não ficar em registros de acesso (FlipKin, Issue #41).
-const BANCO = (() => { const P = 'https://idgsnldpvvvnylioahox.supabase.co/functions/v1/estado'; try { return localStorage.getItem('flipkin.banco') === 'teste' ? 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/estado' : P; } catch (e) { return P; } })();
+const BANCO = 'https://idgsnldpvvvnylioahox.supabase.co/functions/v1/estado';
 // Versão do app no console (canto oposto ao OFF/ON). Ganha "· BD" quando o banco do FlipKin respondeu nesta abertura.
 let bancoRespondeu = false;
 function mostrarVersao() {
