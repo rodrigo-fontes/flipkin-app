@@ -221,7 +221,7 @@
     },
     "resumo": "🎯 Goal: {data} · {necessarias} to get there · your pace: {ritmo}",
     "mudou": "🎯 New goal: finish by {data}.",
-    "data_invalida": "I didn't get the date. Example: <code>/meta 06/30/2028</code>",
+    "data_invalida": "I didn't get the date. Example: <code>/meta 30/06/2028</code>",
     "paginas_titulo": "🎯 <b>Page goal:</b> finish by <b>{data}</b>",
     "paginas_sem_data": "🎯 <b>Page goal:</b> no target date.",
     "paginas_precisa": "You need {ritmo}{tempo} · {situacao}",
@@ -229,8 +229,8 @@
     "paginas_mudar": "To change it: <code>/meta 30/06/2028</code>",
     "tempo_titulo": "⏱ <b>Time goal:</b> {min} min a day",
     "tempo_semana": " · this week ~{semana} min/day",
-    "tempo_mudar": "To change it: <code>/meta tempo 45</code> · turn off: <code>/meta tempo off</code>",
-    "tempo_nenhuma": "⏱ <b>Time goal:</b> none. To create one: <code>/meta tempo 40</code> (40 minutes a day)",
+    "tempo_mudar": "To change it: <code>/meta time 45</code> · turn off: <code>/meta time off</code>",
+    "tempo_nenhuma": "⏱ <b>Time goal:</b> none. To create one: <code>/meta time 40</code> (40 minutes a day)",
     "tempo_gravada": "⏱ Time goal: <b>{min} min a day</b>.",
     "tempo_velocidade": "At your speed ({velocidade}), that's ~{paginas} a day.",
     "tempo_sem_velocidade": "Time a reading session (<code>/comecar</code>) so I can measure your pace.",
@@ -250,28 +250,28 @@
     "estado_saldo": "Balance: <b>{saldo}</b> (I keep up to {maximo})",
     "estado_sequencia": "🔥 Streak: {dias}",
     "estado_proxima": " · next rest day in {dias}",
-    "estado_explica": "You earn 1 rest day for every {n} days in a row reading. Missed a day? Use <code>/folga ontem</code> (or <code>/folga hoje</code>). If you read that day anyway, the rest day comes back.",
+    "estado_explica": "You earn 1 rest day for every {n} days in a row reading. Missed a day? Use <code>/folga yesterday</code> (or <code>/folga today</code>). If you read that day anyway, the rest day comes back.",
     "estado_usadas": "<b>Latest rest days used</b>",
     "usada_linha": "· {data}",
     "usar_ok": "🛟 Rest day used on {data}. Your streak goes on: {dias}. Balance: {saldo}.",
-    "uso": "Tell me the day: <code>/folga hoje</code>, <code>/folga ontem</code> or <code>/folga 25/11</code>.",
+    "uso": "Tell me the day: <code>/folga today</code>, <code>/folga yesterday</code> or <code>/folga 25/11</code>.",
     "dia_com_leitura": "You read on {data}, so you don't need a rest day for it.",
     "ja_usada": "The rest day for {data} was already used.",
     "dia_antigo": "Rest days can only be used for the last 7 days.",
-    "data_invalida": "I didn't get the day. Example: <code>/folga ontem</code> or <code>/folga 25/11</code>.",
-    "data_futura": "That day hasn't come yet. Use <code>/folga hoje</code> or a day that has passed."
+    "data_invalida": "I didn't get the day. Example: <code>/folga yesterday</code> or <code>/folga 25/11</code>.",
+    "data_futura": "That day hasn't come yet. Use <code>/folga today</code> or a day that has passed."
   },
   "lembrete": {
     "noite": "🔔 The day is almost over and there's no reading yet. Even one page counts!",
     "hora": "🔔 Reminder at {hora}:00.",
-    "desligado": "🔕 <b>Reminder off.</b> To turn it back on: <code>/lembrete liga</code>",
+    "desligado": "🔕 <b>Reminder off.</b> To turn it back on: <code>/lembrete on</code>",
     "fixo": "🔔 Reminder fixed at <b>{hora}h</b>.",
     "auto_aprendido": "🔔 Reminder at <b>{hora}h</b>, learned from your schedule: you usually log by around {fim} ({amostras} from the last 60 days).",
     "auto_padrao": "🔔 Reminder at <b>{hora}h</b> (default). With {faltam} more logged right when you read, I'll switch to your own schedule.",
     "so_se_passar": "I only nudge you if the day is going by without reading.",
-    "opcoes": "<i>Fix it: <code>/lembrete 20</code> · automatic: <code>/lembrete auto</code> · stop: <code>/lembrete desliga</code></i>",
+    "opcoes": "<i>Fix it: <code>/lembrete 20</code> · automatic: <code>/lembrete auto</code> · stop: <code>/lembrete off</code></i>",
     "desligado_aviso": "🔕 <b>Reminder off.</b> I won't nudge you when a day goes by without reading.",
-    "desligado_volta": "<i>To turn it back on: <code>/lembrete liga</code></i>",
+    "desligado_volta": "<i>To turn it back on: <code>/lembrete on</code></i>",
     "hora_invalida": "Invalid hour: use 0 to 23.",
     "uso": "Use <code>/lembrete 20</code> to fix it at 20h, or <code>/lembrete auto</code> so I learn from your schedule.",
     "ainda_nao_envia": "ℹ️ Sending reminders isn't turned on yet in this version of the bot; your choice is saved."
@@ -293,7 +293,7 @@
     "comeu_hoje": "🍽 {nome} ate {paginas} today.",
     "metamorfose": "🦋 <b>METAMORPHOSIS!</b> {nome} became <b>{fase}</b>.",
     "listra_nova": "New stripe! {faltam} to go until the next stage.",
-    "desligado": "💤 <b>{nome} is in focus mode.</b> Your reading still counts as usual. To bring it back: <code>/pet liga</code>",
+    "desligado": "💤 <b>{nome} is in focus mode.</b> Your reading still counts as usual. To bring it back: <code>/pet on</code>",
     "acordou": "{nome} is back! Meanwhile, you read {paginas}.",
     "comando": {
       "uso": "Use <code>/pet on</code>, <code>/pet off</code>, <code>/pet batteries</code>, <code>/pet no batteries</code> or <code>/pet name Fulano</code>.",
@@ -807,6 +807,51 @@
         "um": "{n} note",
         "outros": "{n} notes"
       }
+    },
+    "importar": {
+      "botao": "Import books",
+      "texto_ajustes": "Bring your books from a spreadsheet (Goodreads or simple).",
+      "titulo": "Import books",
+      "explica": "Choose the CSV exported from Goodreads, or a spreadsheet with the columns title, author, pages, status (read or want) and date. The file is read in your browser; before saving, you see what will be added.",
+      "arquivo": "CSV file",
+      "vazia": "I found no books in that file.",
+      "sem_titulo": "I couldn't find the title column. Check the first line of the file.",
+      "grande": "The file is too large (2 MB maximum).",
+      "nada": "No new books to import in this file.",
+      "falhou": "The import stopped halfway. What already went in was kept; you can try again.",
+      "entram": {
+        "um": "{n} new book will be added",
+        "outros": "{n} new books will be added"
+      },
+      "lidos_quero": "{lidos} read and {quero} to read",
+      "sem_data": {
+        "um": "{n} read book has no date and counts as today",
+        "outros": "{n} read books have no date and count as today"
+      },
+      "existentes": {
+        "um": "{n} is already on your shelf and won't be changed",
+        "outros": "{n} are already on your shelf and won't be changed"
+      },
+      "repetidos": {
+        "um": "{n} duplicate in the file was dropped",
+        "outros": "{n} duplicates in the file were dropped"
+      },
+      "ignorados": {
+        "um": "{n} not read or to-read (reading, abandoned...) was ignored",
+        "outros": "{n} not read or to-read (reading, abandoned...) were ignored"
+      },
+      "invalidos": {
+        "um": "{n} invalid line was ignored",
+        "outros": "{n} invalid lines were ignored"
+      },
+      "truncado": "The file is long: I'll import the first {n} books; repeat with the rest later.",
+      "desfazer": "Books are added as standalone, with no roadmap.",
+      "confirmar": {
+        "um": "Import {n} book",
+        "outros": "Import {n} books"
+      },
+      "andamento": "Importing... {feito} of {total}",
+      "feito": "Imported: {lidos} read and {quero} to read"
     }
   },
   "avulso": {

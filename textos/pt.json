@@ -807,6 +807,51 @@
         "um": "{n} nota",
         "outros": "{n} notas"
       }
+    },
+    "importar": {
+      "botao": "Importar livros",
+      "texto_ajustes": "Traga seus livros de uma planilha (Goodreads ou simples).",
+      "titulo": "Importar livros",
+      "explica": "Escolha o arquivo CSV exportado do Goodreads, ou uma planilha com as colunas título, autor, páginas, status (lido ou quero) e data. O arquivo é lido no seu navegador; antes de gravar, você vê o que vai entrar.",
+      "arquivo": "Arquivo CSV",
+      "vazia": "Não encontrei livros nesse arquivo.",
+      "sem_titulo": "Não achei a coluna de título. Confira a primeira linha do arquivo.",
+      "grande": "O arquivo é grande demais (máximo 2 MB).",
+      "nada": "Nenhum livro novo para importar neste arquivo.",
+      "falhou": "A importação parou no meio. O que já entrou foi mantido; você pode tentar de novo.",
+      "entram": {
+        "um": "{n} livro novo vai entrar",
+        "outros": "{n} livros novos vão entrar"
+      },
+      "lidos_quero": "{lidos} lidos e {quero} para ler",
+      "sem_data": {
+        "um": "{n} livro lido está sem data e vale hoje",
+        "outros": "{n} livros lidos estão sem data e valem hoje"
+      },
+      "existentes": {
+        "um": "{n} já está na sua estante e não será alterado",
+        "outros": "{n} já estão na sua estante e não serão alterados"
+      },
+      "repetidos": {
+        "um": "{n} repetido no arquivo foi descartado",
+        "outros": "{n} repetidos no arquivo foram descartados"
+      },
+      "ignorados": {
+        "um": "{n} fora de lido ou quero (lendo, abandonado...) foi ignorado",
+        "outros": "{n} fora de lido ou quero (lendo, abandonado...) foram ignorados"
+      },
+      "invalidos": {
+        "um": "{n} linha inválida foi ignorada",
+        "outros": "{n} linhas inválidas foram ignoradas"
+      },
+      "truncado": "O arquivo é longo: vou importar os primeiros {n} livros; repita com o restante depois.",
+      "desfazer": "Os livros entram como avulsos, sem roteiro.",
+      "confirmar": {
+        "um": "Importar {n} livro",
+        "outros": "Importar {n} livros"
+      },
+      "andamento": "Importando... {feito} de {total}",
+      "feito": "Importados: {lidos} lidos e {quero} para ler"
     }
   },
   "avulso": {

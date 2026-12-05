@@ -1,10 +1,10 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import * as D from './dados.js?v=f606013';
-import { t, num, data, diasDaSemana } from './textos.js?v=f606013';
-import { esc } from './ui.js?v=f606013';
-import { ESPECIES } from '../../pets/especies.mjs?v=f606013';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=f606013';
+import * as D from './dados.js?v=3e9d7b7';
+import { t, num, data, diasDaSemana } from './textos.js?v=3e9d7b7';
+import { esc } from './ui.js?v=3e9d7b7';
+import { ESPECIES } from '../../pets/especies.mjs?v=3e9d7b7';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=3e9d7b7';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -58,6 +58,24 @@ export function topo(E, titulo, sub, voltar) {
 const MAIS = ['mural', 'notas', 'conquistas', 'retrospectiva', 'ajustes'];
 const itemMenu = (k, sel) => `<button role="tab" data-acao="${MAIS.includes(k) ? 'sub' : 'ir'}" data-arg="${k}" aria-selected="${sel}">${icone(k, sel ? '#ffd23f' : '#9d97d9')}<span>${esc(t('app.abas.' + k))}</span></button>`;
 export const botaoEstojo = () => `<button class="estojo" data-acao="tirar_console" aria-label="${esc(t('app.estojo.tirar'))}" title="${esc(t('app.estojo.tirar'))}">${icone('estojo', '#ffd23f')}<span><b>${esc(t('app.estojo.console'))}</b>${esc(t('app.estojo.no_estojo'))}</span></button>`;
+// Folha de importação (só web, com os dados conectados): escolher o arquivo, ver a prévia, confirmar.
+export function importar(E, imp) {
+  const m = imp.msg, pre = imp.pre;
+  return `<h2>${esc(t('app.importar.titulo'))}</h2><p class="fraco">${esc(t('app.importar.explica'))}</p>
+    <label class="campo"><span class="rot">${esc(t('app.importar.arquivo'))}</span><input class="lcdin" id="arquivoImportar" type="file" accept=".csv,text/csv,text/plain" ${imp.fazendo ? 'disabled' : ''}></label>
+    ${m ? `<p class="forte">${esc(t('app.importar.' + m))}</p>` : ''}
+    ${pre ? `<section class="cartao"><p class="rot">${esc(imp.nome)}</p>
+      <p class="forte">${esc(t('app.importar.entram', { n: num(pre.novos.length) }, pre.novos.length))}</p>
+      <p class="fraco">${esc(t('app.importar.lidos_quero', { lidos: num(pre.lidos), quero: num(pre.quero) }))}</p>
+      ${pre.semData ? `<p class="fraco">${esc(t('app.importar.sem_data', { n: num(pre.semData) }, pre.semData))}</p>` : ''}
+      ${pre.existentes ? `<p class="fraco">${esc(t('app.importar.existentes', { n: num(pre.existentes) }, pre.existentes))}</p>` : ''}
+      ${imp.lido.repetidos ? `<p class="fraco">${esc(t('app.importar.repetidos', { n: num(imp.lido.repetidos) }, imp.lido.repetidos))}</p>` : ''}
+      ${imp.lido.ignorados ? `<p class="fraco">${esc(t('app.importar.ignorados', { n: num(imp.lido.ignorados) }, imp.lido.ignorados))}</p>` : ''}
+      ${imp.lido.invalidos ? `<p class="fraco">${esc(t('app.importar.invalidos', { n: num(imp.lido.invalidos) }, imp.lido.invalidos))}</p>` : ''}
+      ${imp.lido.truncado ? `<p class="fraco">${esc(t('app.importar.truncado', { n: num(imp.lido.itens.length) }))}</p>` : ''}
+      <p class="fraco">${esc(t('app.importar.desfazer'))}</p></section>
+      <button class="btn cheio" data-acao="importar_aplicar" ${pre.novos.length && !imp.fazendo ? '' : 'disabled'}>${esc(imp.fazendo ? t('app.importar.andamento', { feito: num(imp.feito || 0), total: num(pre.novos.length) }) : t('app.importar.confirmar', { n: num(pre.novos.length) }, pre.novos.length))}</button>` : ''}`;
+}
 // Retrospectiva do ano (só web): o que foi lido, quanto, e o que ficou guardado no mural. Só lê o que o app já tem.
 export function anosDaRetrospectiva(E) {
   const anos = new Set([E.hoje.slice(0, 4)]);
@@ -284,7 +302,7 @@ function ajustes(E) {
     <section class="cartao"><p class="rot">${esc(t('app.ajustes.telegram'))}</p><p class="fraco">${esc(t('app.ajustes.telegram_texto'))}</p></section>
     <section class="cartao"><p class="rot">${esc(t('app.ajustes.meta'))}</p><p class="fraco">${esc(E.pessoa.meta_minutos_dia ? t('app.ajustes.meta_texto', { min: num(E.pessoa.meta_minutos_dia), hora: E.pessoa.lembrete_hora }) : t('app.ajustes.sem_meta'))}</p></section>
     <section class="cartao"><p class="rot">${esc(t('app.ajustes.dados'))}</p>${E.fonte === 'banco'
-      ? `<p class="fraco">${esc(t('app.ajustes.fonte_banco', { banco: t('app.ajustes.banco_' + (E.banco || 'teste')) }))}</p><p class="fraco">${esc(t('app.ajustes.so_leitura'))}</p>${forma === 'web' ? `<p class="fraco">${esc(t('app.ajustes.exportar_texto'))}</p><button class="btn sm" data-acao="exportar">${esc(t('app.ajustes.exportar'))}</button>` : `<p class="fraco">${esc(t('app.ajustes.exportar_celular'))}</p>`}<button class="btn ghost sm" data-acao="desconectar">${esc(t('app.ajustes.desconectar'))}</button>`
+      ? `<p class="fraco">${esc(t('app.ajustes.fonte_banco', { banco: t('app.ajustes.banco_' + (E.banco || 'teste')) }))}</p><p class="fraco">${esc(t('app.ajustes.so_leitura'))}</p>${forma === 'web' ? `<p class="fraco">${esc(t('app.ajustes.exportar_texto'))}</p><button class="btn sm" data-acao="exportar">${esc(t('app.ajustes.exportar'))}</button><p class="fraco">${esc(t('app.importar.texto_ajustes'))}</p><button class="btn sm" data-acao="importar_abrir">${esc(t('app.importar.botao'))}</button>` : `<p class="fraco">${esc(t('app.ajustes.exportar_celular'))}</p>`}<button class="btn ghost sm" data-acao="desconectar">${esc(t('app.ajustes.desconectar'))}</button>`
       : `<p class="fraco">${esc(t('app.ajustes.fonte_exemplo'))}</p><button class="btn ghost sm" data-acao="recomecar">${esc(t('app.ajustes.recomecar'))}</button>`}</section>
     ${E.fonte === 'banco' ? '' : `<section class="cartao"><p class="rot">${esc(t('app.ajustes.conectar_titulo'))}</p><p class="fraco">${esc(t('app.ajustes.conectar_texto'))}</p>
       <label class="campo"><input class="lcdin" id="campoChave" type="password" autocomplete="off" spellcheck="false" aria-label="${esc(t('app.ajustes.conectar_titulo'))}"></label>

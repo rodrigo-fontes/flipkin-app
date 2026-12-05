@@ -1,0 +1,79 @@
+// FlipKin · ler a planilha que a pessoa escolheu (Issue #172). Tudo acontece no navegador: o arquivo não sobe inteiro,
+// só os livros que a pessoa confirma na prévia. Duas formas de planilha: a exportação do Goodreads e uma planilha simples
+// (colunas título, autor, páginas, status, data). Sem dependências; funciona em Node para os testes.
+
+export const LIMITE_LINHAS = 2000, LIMITE_BYTES = 2 * 1024 * 1024, LOTE = 40;
+
+// CSV de verdade: aspas, aspas duplicadas, quebras de linha dentro de aspas, BOM, separador vírgula ou ponto e vírgula.
+export function lerCSV(texto) {
+  const s = String(texto).replace(/^﻿/, '');
+  const primeira = s.split(/\r?\n/, 1)[0] || '', sep = (primeira.match(/;/g) || []).length > (primeira.match(/,/g) || []).length ? ';' : ',';
+  const linhas = []; let campo = '', linha = [], aspas = false;
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (aspas) { if (c === '"') { if (s[i + 1] === '"') { campo += '"'; i++; } else aspas = false; } else campo += c; }
+    else if (c === '"') aspas = true;
+    else if (c === sep) { linha.push(campo); campo = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && s[i + 1] === '\n') i++; linha.push(campo); campo = ''; if (linha.some((x) => x.trim() !== '')) linhas.push(linha); linha = []; }
+    else campo += c;
+  }
+  linha.push(campo); if (linha.some((x) => x.trim() !== '')) linhas.push(linha);
+  return linhas;
+}
+
+const sem = (x) => String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+export const chave = (titulo) => sem(titulo).replace(/\s+/g, ' ');   // mesma comparação do banco: sem acento nem maiúscula
+
+const COLUNAS = {
+  titulo: ['title', 'titulo', 'livro', 'book'], autor: ['author', 'autor', 'autora', 'autor(a)'],
+  paginas: ['number of pages', 'paginas', 'pages', 'numero de paginas', 'n paginas'],
+  estado: ['exclusive shelf', 'status', 'estado', 'situacao', 'shelf', 'estante'], dia: ['date read', 'data', 'data de leitura', 'lido em', 'data lida', 'fim', 'date'],
+};
+const LIDO = new Set(['read', 'lido', 'lida', 'leido', 'finalizado', 'terminado']), QUERO = new Set(['to-read', 'quero', 'quero ler', 'ler', 'a ler', 'to read', 'wishlist', 'desejo', 'quiero', 'por leer']);
+
+// A data pode vir 2020/03/14 (Goodreads), 2020-03-14 ou 14/03/2020. Devolve AAAA-MM-DD ou null.
+export function lerData(x) {
+  const v = String(x || '').trim(); let m;
+  if ((m = v.match(/^(\d{4})[/-](\d{1,2})[/-](\d{1,2})$/))) return fechar(+m[1], +m[2], +m[3]);
+  if ((m = v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/))) return fechar(+m[3], +m[2], +m[1]);
+  return null;
+}
+function fechar(a, mes, d) { const t = new Date(Date.UTC(a, mes - 1, d)); return t.getUTCFullYear() === a && t.getUTCMonth() === mes - 1 && t.getUTCDate() === d ? t.toISOString().slice(0, 10) : null; }
+
+// "Dom Casmurro (Série, #1)" → "Dom Casmurro": o Goodreads põe a série entre parênteses no título.
+const limparTitulo = (t) => String(t || '').replace(/\s*\([^()]*#\s*\d[^()]*\)\s*$/, '').replace(/\s+/g, ' ').trim();
+// O Goodreads escreve o ISBN assim: ="9788535914849". Não usamos, mas não deve virar lixo.
+
+// Devolve { fonte, itens: [{ titulo, autor, paginas, estado, dia }], ignorados, invalidos, repetidos, truncado } ou { erro }.
+export function lerPlanilha(texto, hoje) {
+  const linhas = lerCSV(texto);
+  if (linhas.length < 2) return { erro: 'vazia' };
+  const cab = linhas[0].map(sem), col = {};
+  for (const [k, nomes] of Object.entries(COLUNAS)) col[k] = cab.findIndex((c) => nomes.includes(c));
+  if (col.titulo < 0) return { erro: 'sem_titulo' };
+  const goodreads = cab.includes('exclusive shelf') && cab.includes('book id');
+  const itens = [], vistos = new Set(); let ignorados = 0, invalidos = 0, repetidos = 0, truncado = false;
+  for (const l of linhas.slice(1)) {
+    const titulo = limparTitulo(l[col.titulo]);
+    if (!titulo || titulo.length > 200) { invalidos++; continue; }
+    const rotulo = col.estado >= 0 ? sem(l[col.estado]) : 'lido';
+    const estado = LIDO.has(rotulo) ? 'lido' : QUERO.has(rotulo) ? 'quero' : null;
+    if (!estado) { ignorados++; continue; }   // lendo agora, abandonado, estante própria...
+    if (vistos.has(chave(titulo))) { repetidos++; continue; }
+    const paginas = Math.max(0, parseInt(String(l[col.paginas] || '').replace(/\D/g, ''), 10) || 0);
+    let dia = col.dia >= 0 ? lerData(l[col.dia]) : null;
+    if (estado === 'quero' || (dia && (dia > hoje || dia < '1900-01-01'))) dia = null;
+    if (paginas > 20000) { invalidos++; continue; }
+    if (itens.length >= LIMITE_LINHAS) { truncado = true; break; }
+    vistos.add(chave(titulo));
+    itens.push({ titulo, autor: String(l[col.autor] || '').trim().slice(0, 120), paginas, estado, dia });
+  }
+  return { fonte: goodreads ? 'goodreads' : 'planilha', itens, ignorados, invalidos, repetidos, truncado };
+}
+
+// Separa os que a pessoa já tem (o banco também não os toca) e conta o que vai entrar.
+export function previa(lido, jaTem) {
+  const novos = lido.itens.filter((i) => !jaTem.has(chave(i.titulo))), existentes = lido.itens.length - novos.length;
+  return { novos, existentes, semData: novos.filter((i) => i.estado === 'lido' && !i.dia).length, lidos: novos.filter((i) => i.estado === 'lido').length, quero: novos.filter((i) => i.estado === 'quero').length };
+}
+export const emLotes = (itens, n = LOTE) => { const o = []; for (let i = 0; i < itens.length; i += n) o.push(itens.slice(i, i + n)); return o; };

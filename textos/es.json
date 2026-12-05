@@ -8,7 +8,7 @@
     "li": "Registrar la página donde te quedaste (ej.: /li 120 ayer)",
     "status": "Resumen: libro, fase de la mascota, ritmo, meta y semana",
     "livro": "Ficha del libro: progreso, previsión y sinopsis",
-    "comecar": "Encender el cronómetro de lectura",
+    "comecar": "Iniciar el cronómetro de lectura",
     "parar": "Parar el cronómetro (ej.: /parar 150 o /parar 35%)",
     "pet": "Tu mascota: medidores, fase y lo que comió hoy",
     "fase": "La fase de la mascota y sus rayas",
@@ -34,14 +34,14 @@
     "cronometro": "Velocidad y cuánto tiempo falta",
     "meta": "Ver o cambiar la meta (fecha o minutos por día)",
     "folga": "Días libres de la racha",
-    "lembrete": "Hora del recordatorio (fija, auto, apagar, encender)",
+    "lembrete": "Hora del recordatorio (fija, auto, apagar, activar)",
     "retrospectiva": "Resumen del mes (o /retrospectiva año)",
     "ajuda": "Todos los comandos explicados"
   },
   "teclado": {
     "livro_atual": "📖 Libro actual",
     "comecar_leitura": "⏱ Empezar a leer",
-    "parar_leitura": "⏹ Dejar de leer",
+    "parar_leitura": "⏹ Detener lectura",
     "status": "📊 Estado",
     "pet": "🐾 Mascota",
     "conquistas": "🏆 Logros",
@@ -229,8 +229,8 @@
     "paginas_mudar": "Para cambiarla: <code>/meta 30/06/2028</code>",
     "tempo_titulo": "⏱ <b>Meta de tiempo:</b> {min} min al día",
     "tempo_semana": " · esta semana ~{semana} min/día",
-    "tempo_mudar": "Para cambiarla: <code>/meta tempo 45</code> · apagar: <code>/meta tempo off</code>",
-    "tempo_nenhuma": "⏱ <b>Meta de tiempo:</b> ninguna. Para crearla: <code>/meta tempo 40</code> (40 minutos al día)",
+    "tempo_mudar": "Para cambiarla: <code>/meta tiempo 45</code> · apagar: <code>/meta tiempo off</code>",
+    "tempo_nenhuma": "⏱ <b>Meta de tiempo:</b> ninguna. Para crearla: <code>/meta tiempo 40</code> (40 minutos al día)",
     "tempo_gravada": "⏱ Meta de tiempo: <b>{min} min al día</b>.",
     "tempo_velocidade": "A tu velocidad ({velocidade}), son ~{paginas} al día.",
     "tempo_sem_velocidade": "Cronometra una lectura (<code>/comecar</code>) para que mida tu ritmo.",
@@ -246,32 +246,32 @@
     "usada": "🛟 Ayer pasó sin lectura, así que usé 1 día libre. Tu racha sigue: {dias}.",
     "devolvida": "🛟 Leíste en un día marcado como libre, así que el día volvió a tu saldo ({saldo}).",
     "sem_folgas": "Ahora no tienes días libres. Ganas uno cada {n} días seguidos leyendo.",
-    "estado_titulo": "🛟 <b>Días de descanso</b>",
+    "estado_titulo": "🛟 <b>Días libres</b>",
     "estado_saldo": "Saldo: <b>{saldo}</b> (guardo hasta {maximo})",
     "estado_sequencia": "🔥 Racha: {dias}",
-    "estado_proxima": " · próximo descanso en {dias}",
-    "estado_explica": "Ganas 1 descanso cada {n} días seguidos leyendo. ¿Pasó un día sin leer? Usa <code>/folga ontem</code> (o <code>/folga hoje</code>). Si lees ese día de todos modos, el descanso vuelve.",
-    "estado_usadas": "<b>Últimos descansos usados</b>",
+    "estado_proxima": " · próximo día libre en {dias}",
+    "estado_explica": "Ganas 1 día libre cada {n} días seguidos leyendo. ¿Pasó un día sin leer? Usa <code>/folga ayer</code> (o <code>/folga hoy</code>). Si lees ese día de todos modos, el día libre vuelve.",
+    "estado_usadas": "<b>Últimos días libres usados</b>",
     "usada_linha": "· {data}",
-    "usar_ok": "🛟 Descanso usado el {data}. Tu racha sigue: {dias}. Saldo: {saldo}.",
-    "uso": "Dime el día: <code>/folga hoje</code>, <code>/folga ontem</code> o <code>/folga 03/12</code>.",
-    "dia_com_leitura": "Leíste el {data}, así que no necesitas descanso ese día.",
-    "ja_usada": "El descanso del {data} ya fue usado.",
-    "dia_antigo": "Solo se puede usar descanso en los últimos 7 días.",
-    "data_invalida": "No entendí el día. Ejemplo: <code>/folga ontem</code> o <code>/folga 03/12</code>.",
-    "data_futura": "Ese día aún no llegó. Usa <code>/folga hoje</code> o un día que ya pasó."
+    "usar_ok": "🛟 Día libre usado el {data}. Tu racha sigue: {dias}. Saldo: {saldo}.",
+    "uso": "Dime el día: <code>/folga hoy</code>, <code>/folga ayer</code> o <code>/folga 03/12</code>.",
+    "dia_com_leitura": "Leíste el {data}, así que no necesitas un día libre ese día.",
+    "ja_usada": "El día libre del {data} ya fue usado.",
+    "dia_antigo": "Solo se puede usar un día libre en los últimos 7 días.",
+    "data_invalida": "No entendí el día. Ejemplo: <code>/folga ayer</code> o <code>/folga 03/12</code>.",
+    "data_futura": "Ese día aún no llegó. Usa <code>/folga hoy</code> o un día que ya pasó."
   },
   "lembrete": {
     "noite": "🔔 El día se está acabando y todavía no hay lectura. ¡Una página ya cuenta!",
     "hora": "🔔 Recordatorio a las {hora}h.",
-    "desligado": "🔕 <b>Recordatorio apagado.</b> Para volver: <code>/lembrete liga</code>",
+    "desligado": "🔕 <b>Recordatorio apagado.</b> Para volver: <code>/lembrete activar</code>",
     "fixo": "🔔 Recordatorio fijo a las <b>{hora}h</b>.",
     "auto_aprendido": "🔔 Recordatorio a las <b>{hora}h</b>, aprendido de tu horario: sueles registrar hasta cerca de las {fim} ({amostras} de los últimos 60 días).",
     "auto_padrao": "🔔 Recordatorio a las <b>{hora}h</b> (por defecto). Con {faltam} más hechos justo al leer, paso a usar tu horario.",
     "so_se_passar": "Solo aviso si el día está pasando sin lectura.",
-    "opcoes": "<i>Fijar: <code>/lembrete 20</code> · automático: <code>/lembrete auto</code> · parar: <code>/lembrete desliga</code></i>",
+    "opcoes": "<i>Fijar: <code>/lembrete 20</code> · automático: <code>/lembrete auto</code> · parar: <code>/lembrete apagar</code></i>",
     "desligado_aviso": "🔕 <b>Recordatorio apagado.</b> Ya no aviso cuando el día pase sin lectura.",
-    "desligado_volta": "<i>Para volver: <code>/lembrete liga</code></i>",
+    "desligado_volta": "<i>Para volver: <code>/lembrete activar</code></i>",
     "hora_invalida": "Hora inválida: usa de 0 a 23.",
     "uso": "Usa <code>/lembrete 20</code> para fijarlo a las 20h, o <code>/lembrete auto</code> para que aprenda de tu horario.",
     "ainda_nao_envia": "ℹ️ El envío de recordatorios aún no está activado en esta versión del bot; tu elección queda guardada."
@@ -293,7 +293,7 @@
     "comeu_hoje": "🍽 {nome} comió {paginas} hoy.",
     "metamorfose": "🦋 <b>¡METAMORFOSIS!</b> {nome} se convirtió en <b>{fase}</b>.",
     "listra_nova": "¡Raya nueva! Faltan {faltam} para la próxima fase.",
-    "desligado": "💤 <b>{nome} está en modo concentración.</b> Tu lectura sigue contando como siempre. Para volver: <code>/pet liga</code>",
+    "desligado": "💤 <b>{nome} está en modo foco.</b> Tu lectura sigue contando como siempre. Para volver: <code>/pet on</code>",
     "acordou": "¡{nome} volvió! Mientras tanto, leíste {paginas}.",
     "comando": {
       "uso": "Usa <code>/pet on</code>, <code>/pet off</code>, <code>/pet pilas</code>, <code>/pet sin pilas</code> o <code>/pet nombre Fulano</code>.",
@@ -314,7 +314,7 @@
     "ligado": "⏱ <b>Cronómetro en marcha</b> · {titulo} · desde la pág. {pagina} · {hora}\n\nCuando pares, manda la página (<code>{exemplo}</code>) o el porcentaje (<code>35%</code>).\n<i>Para descartar: /parar cancelar</i>",
     "descartado_antes": "🔄 Se descartó el cronómetro anterior ({titulo}).",
     "ja_lido": "<b>{titulo}</b> ya está leído. Indica otro libro: <code>/comecar #2</code>",
-    "nao_ligado": "El cronómetro no está en marcha. Para encenderlo: /comecar",
+    "nao_ligado": "El cronómetro no está en marcha. Para iniciarlo: /comecar",
     "descartado": "⏹ Cronómetro descartado, sin medición.",
     "falta_pagina": "⏸ Cronómetro parado en <b>{tempo}</b>. ¿Hasta dónde llegaste en <b>{titulo}</b>? Manda la página (<code>{exemplo}</code>) o el porcentaje (<code>35%</code>).\n<i>Para descartar: /parar cancelar</i>",
     "pagina_nao_passa": "La página final ({pagina}) no pasa de la inicial ({inicial}), así que no puedo medir. Revisa los números.",
@@ -330,7 +330,7 @@
     "estado_titulo": "⏱ <b>Cronómetro y velocidad</b>",
     "estado_ligado": "▶️ En marcha desde hace {tempo} · {titulo} (desde la pág. {pagina})",
     "estado_parar": "Para parar: <code>/parar {exemplo}</code> o <code>/parar 35%</code>",
-    "estado_desligado": "Apagado. Para medir una lectura: /comecar",
+    "estado_desligado": "Parado. Para medir una lectura: /comecar",
     "sem_medicoes": "Todavía no hay mediciones. Cronometra una o dos lecturas y calcularé tu velocidad.",
     "velocidade": "🚀 Velocidad media: <b>{velocidade}</b> · {medicoes}",
     "ultimas": "<b>Últimas mediciones</b>",
@@ -807,6 +807,51 @@
         "um": "{n} nota",
         "outros": "{n} notas"
       }
+    },
+    "importar": {
+      "botao": "Importar libros",
+      "texto_ajustes": "Trae tus libros desde una hoja de cálculo (Goodreads o simple).",
+      "titulo": "Importar libros",
+      "explica": "Elige el CSV exportado de Goodreads, o una hoja con las columnas título, autor, páginas, estado (leído o quiero) y fecha. El archivo se lee en tu navegador; antes de guardar, ves lo que va a entrar.",
+      "arquivo": "Archivo CSV",
+      "vazia": "No encontré libros en ese archivo.",
+      "sem_titulo": "No encontré la columna de título. Revisa la primera línea del archivo.",
+      "grande": "El archivo es demasiado grande (máximo 2 MB).",
+      "nada": "No hay libros nuevos para importar en este archivo.",
+      "falhou": "La importación se detuvo a la mitad. Lo que ya entró se conservó; puedes intentarlo de nuevo.",
+      "entram": {
+        "um": "Va a entrar {n} libro nuevo",
+        "outros": "Van a entrar {n} libros nuevos"
+      },
+      "lidos_quero": "{lidos} leídos y {quero} por leer",
+      "sem_data": {
+        "um": "{n} libro leído no tiene fecha y vale hoy",
+        "outros": "{n} libros leídos no tienen fecha y valen hoy"
+      },
+      "existentes": {
+        "um": "{n} ya está en tu estante y no se modificará",
+        "outros": "{n} ya están en tu estante y no se modificarán"
+      },
+      "repetidos": {
+        "um": "{n} repetido en el archivo se descartó",
+        "outros": "{n} repetidos en el archivo se descartaron"
+      },
+      "ignorados": {
+        "um": "{n} que no es leído ni quiero (leyendo, abandonado...) se ignoró",
+        "outros": "{n} que no son leído ni quiero (leyendo, abandonado...) se ignoraron"
+      },
+      "invalidos": {
+        "um": "{n} línea inválida se ignoró",
+        "outros": "{n} líneas inválidas se ignoraron"
+      },
+      "truncado": "El archivo es largo: importaré los primeros {n} libros; repite con el resto después.",
+      "desfazer": "Los libros entran como sueltos, sin ruta.",
+      "confirmar": {
+        "um": "Importar {n} libro",
+        "outros": "Importar {n} libros"
+      },
+      "andamento": "Importando... {feito} de {total}",
+      "feito": "Importados: {lidos} leídos y {quero} por leer"
     }
   },
   "avulso": {

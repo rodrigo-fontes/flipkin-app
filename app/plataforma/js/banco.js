@@ -2,7 +2,7 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link da /traca),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=f606013';
+import { PAGINA_FOTO } from './exemplo.mjs?v=3e9d7b7';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -67,6 +67,7 @@ export const exportarDados = (acesso, buscar = globalThis.fetch) => pedir(acesso
 export const editarRoteiroNoBanco = gravar('roteiro_editar');   // { roteiro, nome, prazo? } → { ok } ou { erro }
 export const incluirNoRoteiro = gravar('roteiro_incluir');     // { roteiro, livros: [id, ...] } → { ok, incluidos }
 export const tirarDoRoteiro = gravar('roteiro_tirar');         // { livro } → { ok } ou { erro }
+export const importarLivros = gravar('importar');             // { fonte, itens, importacao?, arquivo? } → { ok, importacao, lidos, quero, existentes, invalidos }
 export const criarRoteiroNoBanco = gravar('roteiro'); // { nome?, prazo?, livros: [id, ...] } → { ok, roteiro, numero }
 
 // As páginas de cada um dos 7 dias que terminam em hoje.

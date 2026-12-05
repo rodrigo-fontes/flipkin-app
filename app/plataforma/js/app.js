@@ -1,17 +1,18 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=f606013';
-import * as T from './telas.js?v=f606013';
-import { carregarTextos, catalogoAtual, t, linguaAtual } from './textos.js?v=f606013';
-import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=f606013';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=f606013';
-import { ESPECIES } from '../../pets/especies.mjs?v=f606013';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=f606013';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=f606013';
-import * as Estojo from './estojo.js?v=f606013';
-import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, editarRoteiroNoBanco, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados } from './banco.js?v=f606013';
+import * as D from './dados.js?v=3e9d7b7';
+import * as T from './telas.js?v=3e9d7b7';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=3e9d7b7';
+import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=3e9d7b7';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=3e9d7b7';
+import { ESPECIES } from '../../pets/especies.mjs?v=3e9d7b7';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=3e9d7b7';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=3e9d7b7';
+import * as Estojo from './estojo.js?v=3e9d7b7';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=3e9d7b7';
+import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, importarLivros, editarRoteiroNoBanco, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados } from './banco.js?v=3e9d7b7';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
-const V = { aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, ano: null, reg: null, novo: null, nova: null, cad: null };
+const V = { aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, ano: null, reg: null, novo: null, nova: null, cad: null };
 let textos = { lingua: 'pt', catalogo: {} };
 let acesso = lerChave();
 // Com a chave do banco, as mudanças do console (pilhas, ligar e hibernar, usar, cartucho encaixado) vão para o banco,
@@ -222,6 +223,22 @@ const ACOES = {
       await reler(); fecharFolha(); aviso(t('app.editor.salvo'));
     } catch (e) { falhou(e); } finally { gravando = false; }
   },
+  // Importar livros de uma planilha (só web, com os dados conectados)
+  importar_abrir: () => { if (!comBanco()) return; V.imp = { msg: null, pre: null, lido: null, nome: '', fazendo: false, feito: 0 }; abrirFolha(T.importar(E, V.imp)); },
+  importar_aplicar: async () => {
+    const imp = V.imp; if (!imp || !imp.pre || imp.fazendo || gravando || !comBanco()) return;
+    gravando = imp.fazendo = true; imp.feito = 0; abrirFolha(T.importar(E, imp));
+    let id = null, lidos = 0, quero = 0;
+    try {
+      for (const lote of emLotes(imp.pre.novos)) {
+        const r = await importarLivros(acesso, { fonte: imp.lido.fonte, itens: lote, importacao: id, arquivo: imp.nome });
+        if (r.erro) { imp.msg = 'falhou'; break; }
+        id = r.importacao; lidos += r.lidos; quero += r.quero; imp.feito += lote.length; abrirFolha(T.importar(E, imp));
+      }
+      await reler();
+      if (imp.msg) { imp.fazendo = false; imp.pre = null; abrirFolha(T.importar(E, imp)); } else { fecharFolha(); aviso(t('app.importar.feito', { lidos: num(lidos), quero: num(quero) })); }
+    } catch (e) { imp.fazendo = false; falhou(e); } finally { gravando = false; imp.fazendo = false; }
+  },
   por_console: (a) => { D.porNoConsole(E, a); salvar(); desenhar(); aviso(t('app.roteiro.no_console')); },
   // O estojo: guardar (o console entra no estojo, que voa para o menu) e tirar (o estojo volta, abre e o console sobe).
   guardar_console: async () => {
@@ -325,6 +342,20 @@ const ACOES = {
 document.addEventListener('click', (ev) => {
   const el = ev.target.closest('[data-acao]'); if (!el || el.disabled) return;
   const f = ACOES[el.dataset.acao]; if (f) { ev.preventDefault(); f(el.dataset.arg, el); }
+});
+document.addEventListener('change', async (ev) => {
+  if (ev.target.id !== 'arquivoImportar' || !V.imp) return;
+  const arq = ev.target.files && ev.target.files[0]; if (!arq) return;
+  const imp = V.imp; imp.msg = null; imp.pre = null; imp.nome = arq.name.slice(0, 120);
+  if (arq.size > LIMITE_BYTES) imp.msg = 'grande';
+  else {
+    try {
+      const lido = lerPlanilha(await arq.text(), E.hoje);
+      if (lido.erro) imp.msg = lido.erro === 'sem_titulo' ? 'sem_titulo' : 'vazia';
+      else { imp.lido = lido; imp.pre = previa(lido, new Set([...D.todosLivros(E), ...E.desejos].map((l) => chaveTitulo(l.titulo)))); if (!lido.itens.length) imp.msg = 'nada'; }
+    } catch (e) { imp.msg = 'vazia'; }
+  }
+  abrirFolha(T.importar(E, imp));
 });
 document.addEventListener('input', (ev) => {
   const el = ev.target.closest('[data-campo]'); if (!el) return;
