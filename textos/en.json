@@ -773,6 +773,15 @@
       "tirar_titulo": "Remove the batteries?",
       "tirar_texto": "The pet leaves the app and the bot. Your reading stays, and the pet comes back the same when you insert the batteries again."
     },
+    "licencas": {
+      "botao": "View licenses",
+      "titulo": "Licenses",
+      "texto": "FlipKin uses free fonts and libraries. These are the licenses.",
+      "fontes": "FONTS",
+      "ofl": "All under the SIL Open Font License 1.1, which allows commercial use. Fonts are requested from Google Fonts each time the app opens.",
+      "bibliotecas": "LIBRARIES",
+      "sons": "The app’s sounds are synthesized on your device and the art is our own. Full list in the project repository, docs/LICENCAS.md."
+    },
     "cad": {
       "lema": "PORTABLE READING SYSTEM",
       "chamada": "The app that gets you reading more.",

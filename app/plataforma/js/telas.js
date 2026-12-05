@@ -1,10 +1,10 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import * as D from './dados.js?v=7af469d';
-import { t, num, data, diasDaSemana } from './textos.js?v=7af469d';
-import { esc } from './ui.js?v=7af469d';
-import { ESPECIES } from '../../pets/especies.mjs?v=7af469d';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=7af469d';
+import * as D from './dados.js?v=b434bd1';
+import { t, num, data, diasDaSemana } from './textos.js?v=b434bd1';
+import { esc } from './ui.js?v=b434bd1';
+import { ESPECIES } from '../../pets/especies.mjs?v=b434bd1';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=b434bd1';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -70,6 +70,16 @@ export function topo(E, titulo, sub, voltar) {
 const MAIS = ['mural', 'notas', 'conquistas', 'retrospectiva', 'ajustes'];
 const itemMenu = (k, sel) => `<button role="tab" data-acao="${MAIS.includes(k) ? 'sub' : 'ir'}" data-arg="${k}" aria-selected="${sel}">${icone(k, sel ? '#ffd23f' : '#9d97d9')}<span>${esc(t('app.abas.' + k))}</span></button>`;
 export const botaoEstojo = () => `<button class="estojo" data-acao="tirar_console" aria-label="${esc(t('app.estojo.tirar'))}" title="${esc(t('app.estojo.tirar'))}">${icone('estojo', '#ffd23f')}<span><b>${esc(t('app.estojo.console'))}</b>${esc(t('app.estojo.no_estojo'))}</span></button>`;
+// Folha de licenças (#309): as fontes e bibliotecas que o app usa, com a licença de cada uma. Lista em docs/LICENCAS.md.
+export const FONTES_LICENCA = ['Inter', 'Russo One', 'Silkscreen', 'Press Start 2P', 'Bangers', 'Nunito', 'Kalam'];
+export const BIBLIOTECAS_LICENCA = [['Telegram Web App (só no console, dentro do Telegram)', 'Telegram']];
+export function licencas() {
+  return `<h2>${esc(t('app.licencas.titulo'))}</h2><p class="fraco">${esc(t('app.licencas.texto'))}</p>
+    <section class="cartao"><p class="rot">${esc(t('app.licencas.fontes'))}</p><p class="fraco">${FONTES_LICENCA.map(esc).join(', ')}</p><p class="fraco">${esc(t('app.licencas.ofl'))}</p></section>
+    <section class="cartao"><p class="rot">${esc(t('app.licencas.bibliotecas'))}</p>${BIBLIOTECAS_LICENCA.map(([n, l]) => `<p class="fraco">${esc(n)} · ${esc(l)}</p>`).join('')}</section>
+    <p class="fraco">${esc(t('app.licencas.sons'))}</p>
+    <button class="btn cheio" data-acao="fechar">${esc(t('app.geral.voltar'))}</button>`;
+}
 // Folha do perfil (só web): nome, idioma, fuso, meta diária e lembrete.
 export function perfilFolha(E, pf) {
   const zonas = typeof Intl.supportedValuesOf === 'function' ? Intl.supportedValuesOf('timeZone') : [];
@@ -330,6 +340,7 @@ function ajustes(E) {
     <section class="cartao"><p class="rot">${esc(t('app.ajustes.dados'))}</p>${E.fonte === 'banco'
       ? `<p class="fraco">${esc(t('app.ajustes.fonte_banco', { banco: t('app.ajustes.banco_' + (E.banco || 'teste')) }))}</p><p class="fraco">${esc(t('app.ajustes.so_leitura'))}</p>${forma === 'web' ? `<p class="fraco">${esc(t('app.ajustes.exportar_texto'))}</p><button class="btn sm" data-acao="exportar">${esc(t('app.ajustes.exportar'))}</button><p class="fraco">${esc(t('app.importar.texto_ajustes'))}</p><button class="btn sm" data-acao="importar_abrir">${esc(t('app.importar.botao'))}</button>` : `<p class="fraco">${esc(t('app.ajustes.exportar_celular'))}</p>`}<button class="btn ghost sm" data-acao="desconectar">${esc(t('app.ajustes.desconectar'))}</button>`
       : `<p class="fraco">${esc(t('app.ajustes.fonte_exemplo'))}</p><button class="btn ghost sm" data-acao="recomecar">${esc(t('app.ajustes.recomecar'))}</button>`}</section>
+    <section class="cartao"><p class="rot">${esc(t('app.licencas.titulo'))}</p><button class="btn ghost sm" data-acao="licencas">${esc(t('app.licencas.botao'))}</button></section>
     ${E.fonte === 'banco' ? '' : `<section class="cartao"><p class="rot">${esc(t('app.ajustes.conectar_titulo'))}</p><p class="fraco">${esc(t('app.ajustes.conectar_texto'))}</p>
       <label class="campo"><input class="lcdin" id="campoChave" type="password" autocomplete="off" spellcheck="false" aria-label="${esc(t('app.ajustes.conectar_titulo'))}"></label>
       <button class="btn cheio" data-acao="conectar">${esc(t('app.ajustes.conectar'))}</button></section>`}</div>`;

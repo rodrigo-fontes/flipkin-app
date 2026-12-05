@@ -773,6 +773,15 @@
       "tirar_titulo": "Tirar as pilhas?",
       "tirar_texto": "O pet sai do app e do bot. Suas leituras ficam, e o pet volta igual quando você puser as pilhas de novo."
     },
+    "licencas": {
+      "botao": "Ver licenças",
+      "titulo": "Licenças",
+      "texto": "O FlipKin usa fontes e bibliotecas livres. Estas são as licenças.",
+      "fontes": "FONTES",
+      "ofl": "Todas sob a SIL Open Font License 1.1, que permite uso comercial. As fontes são pedidas ao Google Fonts a cada abertura do app.",
+      "bibliotecas": "BIBLIOTECAS",
+      "sons": "Os sons do app são sintetizados no seu aparelho e a arte é própria. Lista completa no repositório do projeto, em docs/LICENCAS.md."
+    },
     "cad": {
       "lema": "SISTEMA PORTÁTIL DE LEITURA",
       "chamada": "O app que faz você ler mais.",

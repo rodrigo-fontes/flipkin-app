@@ -1,0 +1,17 @@
+{
+  "name": "FlipKin",
+  "short_name": "FlipKin",
+  "description": "Leia e estude mais, se divertindo: registre o que leu, siga seu plano e veja sua evolução.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1d1b3a",
+  "theme_color": "#1d1b3a",
+  "icons": [
+    { "src": "console/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "console/icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "console/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

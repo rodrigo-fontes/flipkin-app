@@ -1,16 +1,16 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=7af469d';
-import * as T from './telas.js?v=7af469d';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=7af469d';
-import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=7af469d';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=7af469d';
-import { ESPECIES } from '../../pets/especies.mjs?v=7af469d';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=7af469d';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=7af469d';
-import * as Estojo from './estojo.js?v=7af469d';
-import * as C from './conta.js?v=7af469d';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=7af469d';
-import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados } from './banco.js?v=7af469d';
+import * as D from './dados.js?v=b434bd1';
+import * as T from './telas.js?v=b434bd1';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=b434bd1';
+import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=b434bd1';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=b434bd1';
+import { ESPECIES } from '../../pets/especies.mjs?v=b434bd1';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=b434bd1';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=b434bd1';
+import * as Estojo from './estojo.js?v=b434bd1';
+import * as C from './conta.js?v=b434bd1';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=b434bd1';
+import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados } from './banco.js?v=b434bd1';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null };
@@ -281,6 +281,7 @@ const ACOES = {
     } catch (e) { falhou(e); } finally { gravando = false; }
   },
   // Perfil (só web)
+  licencas: () => abrirFolha(T.licencas()),
   perfil_abrir: () => { const p = E.pessoa; V.pf = { nome: p.nome || '', lingua: p.lingua, fuso: p.fuso || 'America/Sao_Paulo', meta: p.meta_minutos_dia || '', lembrete: D.horaDoLembrete(p) ?? '' }; abrirFolha(T.perfilFolha(E, V.pf)); },
   pf_lingua: (a) => { V.pf.lingua = a; abrirFolha(T.perfilFolha(E, V.pf)); },
   pf_salvar: async () => {
