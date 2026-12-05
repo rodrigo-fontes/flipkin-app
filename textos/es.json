@@ -258,7 +258,13 @@
     "sem_medicoes": "Todavía no hay mediciones. Cronometra una o dos lecturas y calcularé tu velocidad.",
     "velocidade": "🚀 Velocidad media: <b>{velocidade}</b> · {medicoes}",
     "ultimas": "<b>Últimas mediciones</b>",
-    "ultima_linha": "{data} · {titulo}: {paginas} en {minutos} min · {velocidade}"
+    "ultima_linha": "{data} · {titulo}: {paginas} en {minutos} min · {velocidade}",
+    "so_velocidade": "⏱ Guardé solo la velocidad: {paginas} en {minutos} min · {velocidade}. Tu página actual no cambió.",
+    "horas_sem_pagina": "Entendí la hora, pero falta hasta dónde llegaste. Mándalo otra vez con la página, por ejemplo: <code>empecé a las 21:40 y llegué a la página 40</code>",
+    "hora_invalida": "No entendí la hora. Ejemplo: <code>empecé a las 21:40 y llegué a la página 40</code>",
+    "hora_antiga": "Esa hora fue hace más de 12 horas, así que no puedo medir. Manda solo la página de <b>{titulo}</b>.",
+    "medida_invalida": "No entendí la medida. Ejemplo: <code>leí 20 páginas en 35 minutos</code>",
+    "medida_estranha": "🤔 {paginas} en {minutos} min saldría {velocidade}, algo raro. Revisa los números y mándalo otra vez."
   },
   "erros": {
     "interno": "😕 Algo salió mal de mi lado. Ya lo anoté; inténtalo de nuevo en un momento.",
@@ -402,7 +408,7 @@
       "comecar": "¡EMPEZAR!",
       "painel_t": "TU PANEL",
       "painel": "Cuánto de la ruta ya leíste, cuándo terminas y el ritmo de la semana.",
-      "registrar_t": "REGISTRA LA LECTURA",
+      "registrar_t": "CUÉNTANOS QUÉ LEÍSTE",
       "registrar": "Desde cualquier pantalla: di en qué página paraste. Tarda cinco segundos.",
       "estante_t": "ESTANTE",
       "estante": "Todos tus libros: leídos, leyendo, por leer, pausados y deseos.",
@@ -583,7 +589,7 @@
       "desconectado": "Desconectado. Datos de ejemplo restaurados."
     },
     "registro": {
-      "botao": "REGISTRAR",
+      "botao": "LEÍ HOY",
       "titulo": "Registrar lectura",
       "sem_livro": "Ningún libro en lectura. Elige uno en la Estante.",
       "outro": "OTRO…",

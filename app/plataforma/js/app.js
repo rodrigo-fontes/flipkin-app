@@ -1,14 +1,14 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=4be3274';
-import * as T from './telas.js?v=4be3274';
-import { carregarTextos, catalogoAtual, t, linguaAtual } from './textos.js?v=4be3274';
-import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=4be3274';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=4be3274';
-import { ESPECIES } from '../../pets/especies.mjs?v=4be3274';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=4be3274';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=4be3274';
-import * as Estojo from './estojo.js?v=4be3274';
-import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole } from './banco.js?v=4be3274';
+import * as D from './dados.js?v=991dcb2';
+import * as T from './telas.js?v=991dcb2';
+import { carregarTextos, catalogoAtual, t, linguaAtual } from './textos.js?v=991dcb2';
+import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=991dcb2';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=991dcb2';
+import { ESPECIES } from '../../pets/especies.mjs?v=991dcb2';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=991dcb2';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=991dcb2';
+import * as Estojo from './estojo.js?v=991dcb2';
+import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole } from './banco.js?v=991dcb2';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', reg: null, novo: null, nova: null, cad: null };

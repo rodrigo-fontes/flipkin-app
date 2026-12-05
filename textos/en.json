@@ -258,7 +258,13 @@
     "sem_medicoes": "No measurements yet. Time a reading or two and I'll work out your speed.",
     "velocidade": "🚀 Average speed: <b>{velocidade}</b> · {medicoes}",
     "ultimas": "<b>Latest measurements</b>",
-    "ultima_linha": "{data} · {titulo}: {paginas} in {minutos} min · {velocidade}"
+    "ultima_linha": "{data} · {titulo}: {paginas} in {minutos} min · {velocidade}",
+    "so_velocidade": "⏱ Saved just the speed: {paginas} in {minutos} min · {velocidade}. Your current page didn't change.",
+    "horas_sem_pagina": "Got the time, but I need how far you got. Send it again with the page, for example: <code>started at 21:40 and got to page 40</code>",
+    "hora_invalida": "I didn't get the time. Example: <code>started at 21:40 and got to page 40</code>",
+    "hora_antiga": "That time was over 12 hours ago, so I can't measure it. Just send the page for <b>{titulo}</b>.",
+    "medida_invalida": "I didn't get the measurement. Example: <code>read 20 pages in 35 minutes</code>",
+    "medida_estranha": "🤔 {paginas} in {minutos} min would be {velocidade}, which looks odd. Check the numbers and send it again."
   },
   "erros": {
     "interno": "😕 Something went wrong on my end. I've logged it, so please try again in a moment.",
@@ -402,7 +408,7 @@
       "comecar": "LET’S GO!",
       "painel_t": "YOUR HOME",
       "painel": "How much of your plan you have read, when you will finish and this week’s pace.",
-      "registrar_t": "LOG YOUR READING",
+      "registrar_t": "TELL US WHAT YOU READ",
       "registrar": "From any screen: tell us the page you stopped at. Takes five seconds.",
       "estante_t": "SHELF",
       "estante": "All your books: read, reading, to read, shelved and wishlist.",
@@ -583,7 +589,7 @@
       "desconectado": "Disconnected. Sample data restored."
     },
     "registro": {
-      "botao": "LOG",
+      "botao": "READ TODAY",
       "titulo": "Log reading",
       "sem_livro": "No book in progress. Pick one on your Shelf.",
       "outro": "OTHER…",

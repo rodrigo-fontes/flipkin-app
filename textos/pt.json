@@ -258,7 +258,13 @@
     "sem_medicoes": "Ainda não há medições. Cronometre uma ou duas leituras e eu passo a calcular sua velocidade.",
     "velocidade": "🚀 Velocidade média: <b>{velocidade}</b> · {medicoes}",
     "ultimas": "<b>Últimas medições</b>",
-    "ultima_linha": "{data} · {titulo}: {paginas} em {minutos} min · {velocidade}"
+    "ultima_linha": "{data} · {titulo}: {paginas} em {minutos} min · {velocidade}",
+    "so_velocidade": "⏱ Guardei só a velocidade: {paginas} em {minutos} min · {velocidade}. A página atual não mudou.",
+    "horas_sem_pagina": "Entendi a hora, mas faltou até onde você foi. Mande de novo com a página, por exemplo: <code>comecei às 21:40 e fui até a 40</code>",
+    "hora_invalida": "Não entendi a hora. Exemplo: <code>comecei às 21:40 e fui até a 40</code>",
+    "hora_antiga": "Esse horário foi há mais de 12 horas, então não dá para medir. Mande só a página de <b>{titulo}</b>.",
+    "medida_invalida": "Não entendi a medida. Exemplo: <code>li 20 páginas em 35 minutos</code>",
+    "medida_estranha": "🤔 {paginas} em {minutos} min daria {velocidade}, o que parece estranho. Confira os números e mande de novo."
   },
   "erros": {
     "interno": "😕 Algo deu errado do meu lado. Já anotei; tente de novo em instantes.",
@@ -402,7 +408,7 @@
       "comecar": "COMEÇAR!",
       "painel_t": "SEU PAINEL",
       "painel": "Quanto do roteiro você já leu, quando termina e o ritmo da semana.",
-      "registrar_t": "REGISTRE A LEITURA",
+      "registrar_t": "CONTE O QUE LEU",
       "registrar": "De qualquer tela: diga em que página parou. Leva cinco segundos.",
       "estante_t": "ESTANTE",
       "estante": "Todos os seus livros: lidos, lendo, a ler, parados e desejos.",
@@ -583,7 +589,7 @@
       "desconectado": "Desconectado. Dados de exemplo de volta."
     },
     "registro": {
-      "botao": "REGISTRAR",
+      "botao": "LI HOJE",
       "titulo": "Registrar leitura",
       "sem_livro": "Nenhum livro em leitura. Escolha um na Estante.",
       "outro": "OUTRO…",
