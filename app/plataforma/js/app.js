@@ -1,17 +1,17 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=886d2a6';
-import * as T from './telas.js?v=886d2a6';
-import { carregarTextos, catalogoAtual, t, linguaAtual } from './textos.js?v=886d2a6';
-import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=886d2a6';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=886d2a6';
-import { ESPECIES } from '../../pets/especies.mjs?v=886d2a6';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=886d2a6';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=886d2a6';
-import * as Estojo from './estojo.js?v=886d2a6';
-import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, criarRoteiroNoBanco, exportarDados } from './banco.js?v=886d2a6';
+import * as D from './dados.js?v=aea665a';
+import * as T from './telas.js?v=aea665a';
+import { carregarTextos, catalogoAtual, t, linguaAtual } from './textos.js?v=aea665a';
+import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=aea665a';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=aea665a';
+import { ESPECIES } from '../../pets/especies.mjs?v=aea665a';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=aea665a';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=aea665a';
+import * as Estojo from './estojo.js?v=aea665a';
+import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, criarRoteiroNoBanco, exportarDados } from './banco.js?v=aea665a';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
-const V = { aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', reg: null, novo: null, nova: null, cad: null };
+const V = { aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], reg: null, novo: null, nova: null, cad: null };
 let textos = { lingua: 'pt', catalogo: {} };
 let acesso = lerChave();
 // Com a chave do banco, as mudanças do console (pilhas, ligar e hibernar, usar, cartucho encaixado) vão para o banco,
@@ -107,7 +107,7 @@ async function salvarRegistroBanco(livroId, pagina) {
     salto = null; V.reg = null; fecharFolha(); await fila;
     if (await lerDoBanco()) desenhar();
     avisoSalvo(livroId, r.sessao);
-  } catch (e) { aviso(t(e.codigo === 'chave' ? 'app.ajustes.chave_recusada' : 'app.banco.registro_falhou')); } finally { gravando = false; }
+  } catch (e) { falhou(e); } finally { gravando = false; }
 }
 function salvarRegistro() {
   const livroId = V.reg.livro, pagina = +$('#pagReg').value;
@@ -128,12 +128,12 @@ async function mudarStatusBanco(id, status) {
     fecharFolha(); await fila;
     if (await lerDoBanco()) desenhar();
     aviso(t('app.estante.atualizada'));
-  } catch (e) { aviso(t('app.banco.registro_falhou')); }
+  } catch (e) { falhou(e); }
 }
 
 // Depois de gravar no banco: espera o console, relê o estado e redesenha.
 async function reler() { await fila; if (await lerDoBanco()) desenhar(); }
-const falhou = (e) => aviso(t(e && e.codigo === 'chave' ? 'app.ajustes.chave_recusada' : 'app.banco.registro_falhou'));
+const falhou = (e) => aviso(t(e && e.codigo === 'chave' ? 'app.ajustes.chave_recusada' : e && e.codigo === 'somente_leitura' ? 'app.banco.somente_leitura' : 'app.banco.registro_falhou'));
 
 // ---------- roteiro novo ----------
 async function criarRoteiro() {
@@ -222,6 +222,24 @@ const ACOES = {
   ajuda: () => passeio(),
   agora_nao: () => { tirarDica(); if (!naWeb()) ir(V.abaAntes || 'painel'); },
   vista: (a) => { V.vista = a; desenhar(); },
+  // edição em lote (web, estante em tabela): marca livros e muda o status de todos de uma vez
+  sel: (a) => { V.sel = V.sel.includes(a) ? V.sel.filter((x) => x !== a) : [...V.sel, a]; desenhar(); },
+  sel_todos: (a) => { const ids = a ? a.split(',') : [], todos = ids.length && ids.every((i) => V.sel.includes(i)); V.sel = todos ? V.sel.filter((x) => !ids.includes(x)) : [...new Set([...V.sel, ...ids])]; desenhar(); },
+  sel_limpar: () => { V.sel = []; desenhar(); },
+  lote: async (status) => {
+    if (gravando || !V.sel.length) return; gravando = true;
+    let feitos = 0, pulados = 0;
+    try {
+      for (const id of V.sel) {
+        if (comBanco()) {
+          const acao = ACAO_STATUS[status]; if (!acao) { pulados++; continue; }
+          const r = await mudarLivro(acesso, id, acao); if (r.erro) pulados++; else feitos++;
+        } else if (D.mudarStatus(E, id, status)) feitos++; else pulados++;
+      }
+      if (!comBanco()) salvar(); else { await fila; await lerDoBanco(); }
+      V.sel = []; desenhar(); aviso(t('app.estante.lote_feito', { n: feitos, p: pulados }));
+    } catch (e) { if (comBanco()) { await lerDoBanco(); desenhar(); } falhou(e); } finally { gravando = false; }
+  },
   ordenar: (a) => { V.dir = V.ordem === a ? -V.dir : 1; V.ordem = a; desenhar(); },
   // registro
   registrar: (a) => abrirRegistro(a), reglivro: (a) => abrirRegistro(a),

@@ -167,7 +167,12 @@
     "confirmar_sim": "✅ Yes, page {pagina}",
     "confirmar_cancelar": "✖️ Cancel",
     "cancelado": "OK, cancelled. Nothing was saved.",
-    "desfeito_medicao": "and the time measurement"
+    "desfeito_medicao": "and the time measurement",
+    "folga_retirada": "🛟 The day off this reading had earned was taken back. Balance: {saldo}.",
+    "desfeito_avaliacao": "the rating of <b>{titulo}</b>, which went back to {nota}",
+    "desfeito_avaliacao_sem": "the rating of <b>{titulo}</b>, which went back to unrated",
+    "desfeito_avulso": "the book <b>{titulo}</b> you had just added",
+    "desfeito_desejo": "the wish <b>{titulo}</b> you had just added"
   },
   "ritual": {
     "inicio": "🎬 <b>End-of-book ritual</b> · 3 questions (/pular to skip)",
@@ -277,7 +282,21 @@
     "metamorfose": "🦋 <b>METAMORPHOSIS!</b> {nome} became <b>{fase}</b>.",
     "listra_nova": "New stripe! {faltam} to go until the next stage.",
     "desligado": "💤 <b>{nome} is in focus mode.</b> Your reading still counts as usual. To bring it back: <code>/pet liga</code>",
-    "acordou": "{nome} is back! Meanwhile, you read {paginas}."
+    "acordou": "{nome} is back! Meanwhile, you read {paginas}.",
+    "comando": {
+      "uso": "Use <code>/pet on</code>, <code>/pet off</code>, <code>/pet batteries</code>, <code>/pet no batteries</code> or <code>/pet name Fulano</code>.",
+      "ligou": "🐾 <b>{nome} woke up!</b> It is back living alongside your reading.",
+      "desligou": "💤 <b>{nome} is in focus mode.</b> Your reading keeps counting as usual. To bring it back: <code>/pet on</code>",
+      "ja_ligado": "{nome} is already awake.",
+      "ja_desligado": "{nome} is already in focus mode. To wake it: <code>/pet on</code>",
+      "sem_pilhas": "🪫 {nome} has no batteries. To put them in: <code>/pet batteries</code>",
+      "pilhas_postas": "🔋 Batteries in. {nome} is asleep; to wake it: <code>/pet on</code>",
+      "ja_com_pilhas": "{nome} already has batteries.",
+      "pilhas_tiradas": "🪫 Batteries out. Nothing was erased; to bring it back: <code>/pet batteries</code>",
+      "ja_sem_pilhas": "{nome} already has no batteries.",
+      "nome_ok": "✏️ Its name is now <b>{nome}</b>.",
+      "nome_invalido": "The name must be 1 to 24 characters, without the signs &lt; &gt; &amp;."
+    }
   },
   "cronometro": {
     "ligado": "⏱ <b>Timer on</b> · {titulo} · from p. {pagina} · {hora}\n\nWhen you stop, send the page (<code>{exemplo}</code>) or the percentage (<code>35%</code>).\n<i>To discard: /parar cancelar</i>",
@@ -428,7 +447,16 @@
         "desejo": "WISHLIST"
       },
       "vazio": "No books here.",
-      "atualizada": "Shelf updated"
+      "atualizada": "Shelf updated",
+      "selecionar_todos": "Select all books in the list",
+      "selecionar": "Select {titulo}",
+      "lote_n": {
+        "um": "{n} book selected",
+        "outros": "{n} books selected"
+      },
+      "lote_marcar": "MARK AS",
+      "lote_limpar": "Clear",
+      "lote_feito": "{n} updated, {p} unchanged"
     },
     "estatisticas": {
       "titulo": "Stats",
@@ -728,7 +756,8 @@
       "salto": "That's {paginas} pages at once. Tap save again to confirm.",
       "registro_falhou": "I couldn't save to the database. Try again.",
       "status_nao": "The database doesn't allow that from here yet. Use the bot or log a reading.",
-      "prazo_passado": "That deadline has already passed. Pick today or a later date."
+      "prazo_passado": "That deadline has already passed. Pick today or a later date.",
+      "somente_leitura": "For now the app only reads production. Saving here will work after the bot switch, because the current bot still rebuilds this data every morning."
     }
   },
   "avulso": {
@@ -792,5 +821,282 @@
     "est_citacoes": "💬 {n} on the wall",
     "est_avulsas": "📗 {paginas} outside the plan",
     "aposentado": "That command belonged to the old bot and no longer exists here."
+  },
+  "jornada": {
+    "fases": {
+      "ovo": "Egg",
+      "larvinha": "Little larva",
+      "lagarta": "Reading caterpillar",
+      "casulo": "Cocoon",
+      "mariposa": "Moth",
+      "sabia": "Wise moth",
+      "campea": "Atlas moth"
+    },
+    "fase_titulo": "🐛 <b>The Moth's stage</b>",
+    "fase_linha": "{barra} {pct} of the plan",
+    "fase_metamorfose": "🦋 Next metamorphosis in <b>{paginas}</b>.",
+    "fase_listra": "➕ Next stripe in <b>{paginas}</b>.",
+    "fase_final": "Final stage. Plan devoured! 🏆",
+    "fase_lista": "<i>Stages: Little larva 0% · Reading caterpillar 20% · Cocoon 40% · Moth 60% · Wise moth 80% · Atlas moth 100%</i>",
+    "fase_nota": "<i>Each stripe is worth 4% of the plan (about {paginas}).</i>",
+    "fase_desligada": "📚 <b>{pct} of the plan</b>\n\n💤 Your pet is in focus mode. To bring it back: <code>/pet liga</code>",
+    "sem_roteiro": "You don't have a reading plan yet. Build one on the platform.",
+    "mapa_titulo": "🛂 <b>Passport</b>",
+    "mapa_paises": "🛂 {n} of {total} countries",
+    "mapa_continentes": "🌎 {n} of {total} continents",
+    "mapa_seculos": "⏳ {n} of {total} centuries",
+    "mapa_anos": "📅 Works from {de} to {ate}",
+    "mapa_lista": "✅ {lista}",
+    "mapa_vazio": "No stamps yet. Finish a book from your plan to earn the first one.",
+    "pet_titulo": "🐾 <b>Your pet</b> · {fase}",
+    "pet_medidor": "{nome}: {barra}",
+    "pet_nome": "your pet"
+  },
+  "desafio": {
+    "titulo": "⚡ <b>Weekly challenge</b>",
+    "periodo": "{de} to {ate}",
+    "meta": "Goal: <b>{paginas}</b>",
+    "barra": "{barra} {lidas} of {meta}",
+    "vencido": "✅ Won! Anything from now on is a bonus.",
+    "faltam": "<b>{paginas}</b> to go in {dias} ({por_dia} a day).",
+    "regra": "The goal is 10% above your average of the last 4 weeks (minimum {minimo}).",
+    "total": "Challenges won so far: {n}.",
+    "venceu": "⚡ <b>Weekly challenge won!</b> {lidas} of {meta}. 💪"
+  },
+  "conquistas": {
+    "titulo": "🏆 <b>ACHIEVEMENT BOARD</b> · {ganhas} of {total}",
+    "gerais": "<b>General</b> · valid for any reading list",
+    "jornada": "<b>Journey</b> · this reading list",
+    "secreta": "secret achievement",
+    "dica": "<i>To see how to earn one: /conquista name</i>",
+    "nao_achei": "I couldn't find that achievement. See the board with /conquistas.",
+    "secreta_dica": "❔ That one is a secret achievement. Keep reading and it will show up!",
+    "ganha_em": "✅ Earned on {data}.",
+    "progresso": "🔒 Progress: {atual} of {meta}.",
+    "ainda_nao": "🔒 Not yet.",
+    "nova": "🏆 <b>Achievement unlocked!</b>\n{emoji} <b>{nome}</b> · <i>{desc}</i>",
+    "mais": "…and {n} more on the board: /conquistas",
+    "data_curta": "{m}/{d}",
+    "categorias": {
+      "ritmo": "Pace",
+      "constancia": "Consistency",
+      "volume": "Volume",
+      "horarios": "Times of day",
+      "superacao": "Resilience",
+      "habitos": "Reader habits",
+      "jogos": "Games",
+      "jornada": "Journey"
+    },
+    "itens": {
+      "inspirado": {
+        "nome": "Inspired reader",
+        "desc": "100 pages in 2 days"
+      },
+      "sprint": {
+        "nome": "Sprint",
+        "desc": "50 pages in a single entry"
+      },
+      "dia50": {
+        "nome": "Stamina",
+        "desc": "50 pages in a day"
+      },
+      "dia100": {
+        "nome": "Feast",
+        "desc": "100 pages in a day"
+      },
+      "semana300": {
+        "nome": "Marathon",
+        "desc": "300 pages in a week"
+      },
+      "mes1000": {
+        "nome": "High tide",
+        "desc": "1,000 pages in a month"
+      },
+      "primeira": {
+        "nome": "First page",
+        "desc": "Your first reading entry"
+      },
+      "seq7": {
+        "nome": "A week without fail",
+        "desc": "7 days in a row reading"
+      },
+      "habito21": {
+        "nome": "Habit built",
+        "desc": "21 days in a row reading"
+      },
+      "seq30": {
+        "nome": "Iron month",
+        "desc": "30 days in a row reading"
+      },
+      "seq100": {
+        "nome": "Centenarian",
+        "desc": "100 days in a row reading"
+      },
+      "devagar25": {
+        "nome": "Slow and steady",
+        "desc": "Read on 25 days of the same month"
+      },
+      "fds4": {
+        "nome": "Literary weekend",
+        "desc": "Read on Saturday and Sunday for 4 weekends in a row"
+      },
+      "pag1000": {
+        "nome": "A thousand pages",
+        "desc": "1,000 pages in total"
+      },
+      "pag5000": {
+        "nome": "Paper mountain",
+        "desc": "5,000 pages in total"
+      },
+      "pag10000": {
+        "nome": "Walking library",
+        "desc": "10,000 pages in total"
+      },
+      "livro1": {
+        "nome": "First book",
+        "desc": "Finish a book"
+      },
+      "livro5": {
+        "nome": "Shelf of five",
+        "desc": "Finish 5 books"
+      },
+      "livro10": {
+        "nome": "Library of ten",
+        "desc": "Finish 10 books"
+      },
+      "livro20": {
+        "nome": "Half a bookcase",
+        "desc": "Finish 20 books"
+      },
+      "madrugador": {
+        "nome": "Early bird",
+        "desc": "Log a reading between 5 and 7 am"
+      },
+      "coruja": {
+        "nome": "Night owl",
+        "desc": "Log a reading between midnight and 5 am"
+      },
+      "almoco": {
+        "nome": "Lunch break",
+        "desc": "Read between noon and 2 pm on 5 different days"
+      },
+      "fenix": {
+        "nome": "Phoenix",
+        "desc": "Get back to reading after 7 days or more away"
+      },
+      "voltaporcima": {
+        "nome": "Comeback",
+        "desc": "Read more pages than in the previous month"
+      },
+      "relampago": {
+        "nome": "Devoured in a flash",
+        "desc": "Finish a book in up to 3 sittings (reading days)"
+      },
+      "elefante": {
+        "nome": "Elephant patience",
+        "desc": "Finish a book after 60 days on the plate"
+      },
+      "escriba": {
+        "nome": "Scribe",
+        "desc": "Save 10 notes"
+      },
+      "colecionador": {
+        "nome": "Collector",
+        "desc": "Save 10 quotes"
+      },
+      "cacador": {
+        "nome": "Highlight hunter",
+        "desc": "10 quotes from Kindle photos"
+      },
+      "critico": {
+        "nome": "Critic",
+        "desc": "Rate 5 books"
+      },
+      "cronometro": {
+        "nome": "Against the clock",
+        "desc": "Time a reading session"
+      },
+      "cronometro10": {
+        "nome": "Timekeeper",
+        "desc": "Time 10 reading sessions"
+      },
+      "desafio": {
+        "nome": "Challenger",
+        "desc": "Win a weekly challenge"
+      },
+      "desafio3": {
+        "nome": "Three-time champion",
+        "desc": "Win 3 weekly challenges"
+      },
+      "calhamaco": {
+        "nome": "Doorstopper",
+        "desc": "Finish a book of 500 pages or more"
+      },
+      "russa": {
+        "nome": "Russian soul",
+        "desc": "Finish 3 books by Russian authors"
+      },
+      "secao": {
+        "nome": "Section closed",
+        "desc": "Complete a section of the reading list"
+      },
+      "explorador": {
+        "nome": "Explorer",
+        "desc": "Read a book outside the reading list"
+      },
+      "paises5": {
+        "nome": "Stamped passport",
+        "desc": "Read authors from 5 countries"
+      },
+      "paises10": {
+        "nome": "Citizen of the world",
+        "desc": "Read authors from 10 countries"
+      },
+      "continentes": {
+        "nome": "Four corners",
+        "desc": "Read every continent in the reading list"
+      },
+      "seculos5": {
+        "nome": "Time traveler",
+        "desc": "Read books from 5 different centuries"
+      },
+      "antigo": {
+        "nome": "Archaeologist",
+        "desc": "Read a book written before Christ"
+      }
+    }
+  },
+  "retro": {
+    "titulo": "🎞 <b>RECAP · {periodo}</b>",
+    "ate_agora": "{quando} so far",
+    "vazio": "No reading logged in this period. Shall we start again? 📖",
+    "paginas": "📄 <b>{paginas}</b> in {dias}",
+    "variacao": " ({seta} {pct}% compared with the previous period)",
+    "melhor_dia": "🥇 Best day: {paginas} on {data}",
+    "terminados": "📚 Finished: {lista}",
+    "avulso": " (outside the list)",
+    "favorito": "⭐ Favorite: <b>{titulo}</b> ({nota})",
+    "mais_lido": "📖 Most-read book: <b>{titulo}</b> ({paginas})",
+    "autor": "✍️ Author of the year: <b>{autor}</b> ({paginas})",
+    "turno": {
+      "madrugada": "🕰 You log most of your reading in the small hours.",
+      "manha": "🕰 You log most of your reading in the morning.",
+      "tarde": "🕰 You log most of your reading in the afternoon.",
+      "noite": "🕰 You log most of your reading in the evening."
+    },
+    "notas": {
+      "um": "{n} note",
+      "outros": "{n} notes"
+    },
+    "citacoes": {
+      "um": "{n} quote",
+      "outros": "{n} quotes"
+    },
+    "notas_citacoes": "📝 {notas} · 💬 {citacoes}",
+    "conquistas": "🏆 Achievements: {lista}",
+    "equivale_guerra": "📏 <i>That is {x}× War and Peace, or a stack of paper {pilha} tall.</i>",
+    "equivale_principe": "📏 <i>That is {x}× The Little Prince, or a stack of paper {pilha} tall.</i>",
+    "pilha_cm": "{n} cm",
+    "pilha_mm": "{n} mm"
   }
 }

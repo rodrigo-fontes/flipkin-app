@@ -167,7 +167,12 @@
     "confirmar_sim": "✅ Sí, página {pagina}",
     "confirmar_cancelar": "✖️ Cancelar",
     "cancelado": "Vale, lo cancelé. No se guardó nada.",
-    "desfeito_medicao": "y la medición de tiempo"
+    "desfeito_medicao": "y la medición de tiempo",
+    "folga_retirada": "🛟 Se retiró el día libre que esta lectura había dado. Saldo: {saldo}.",
+    "desfeito_avaliacao": "la nota de <b>{titulo}</b>, que volvió a {nota}",
+    "desfeito_avaliacao_sem": "la nota de <b>{titulo}</b>, que volvió a quedar sin nota",
+    "desfeito_avulso": "el libro <b>{titulo}</b> que acababas de añadir",
+    "desfeito_desejo": "el deseo <b>{titulo}</b> que acababas de añadir"
   },
   "ritual": {
     "inicio": "🎬 <b>Ritual de fin de libro</b> · 3 preguntas (/pular para salir)",
@@ -277,7 +282,21 @@
     "metamorfose": "🦋 <b>¡METAMORFOSIS!</b> {nome} se convirtió en <b>{fase}</b>.",
     "listra_nova": "¡Raya nueva! Faltan {faltam} para la próxima fase.",
     "desligado": "💤 <b>{nome} está en modo concentración.</b> Tu lectura sigue contando como siempre. Para volver: <code>/pet liga</code>",
-    "acordou": "¡{nome} volvió! Mientras tanto, leíste {paginas}."
+    "acordou": "¡{nome} volvió! Mientras tanto, leíste {paginas}.",
+    "comando": {
+      "uso": "Usa <code>/pet on</code>, <code>/pet off</code>, <code>/pet pilas</code>, <code>/pet sin pilas</code> o <code>/pet nombre Fulano</code>.",
+      "ligou": "🐾 <b>¡{nome} despertó!</b> Vuelve a vivir junto con tu lectura.",
+      "desligou": "💤 <b>{nome} está en modo foco.</b> Tu lectura sigue contando con normalidad. Para volver: <code>/pet on</code>",
+      "ja_ligado": "{nome} ya está despierto.",
+      "ja_desligado": "{nome} ya está en modo foco. Para despertarlo: <code>/pet on</code>",
+      "sem_pilhas": "🪫 {nome} no tiene pilas. Para ponerlas: <code>/pet pilas</code>",
+      "pilhas_postas": "🔋 Pilas puestas. {nome} está dormido; para despertarlo: <code>/pet on</code>",
+      "ja_com_pilhas": "{nome} ya tiene pilas.",
+      "pilhas_tiradas": "🪫 Pilas quitadas. No se borró nada; para volver: <code>/pet pilas</code>",
+      "ja_sem_pilhas": "{nome} ya no tiene pilas.",
+      "nome_ok": "✏️ Ahora se llama <b>{nome}</b>.",
+      "nome_invalido": "El nombre debe tener de 1 a 24 caracteres, sin los signos &lt; &gt; &amp;."
+    }
   },
   "cronometro": {
     "ligado": "⏱ <b>Cronómetro en marcha</b> · {titulo} · desde la pág. {pagina} · {hora}\n\nCuando pares, manda la página (<code>{exemplo}</code>) o el porcentaje (<code>35%</code>).\n<i>Para descartar: /parar cancelar</i>",
@@ -428,7 +447,16 @@
         "desejo": "DESEOS"
       },
       "vazio": "Ningún libro aquí.",
-      "atualizada": "Estante actualizada"
+      "atualizada": "Estante actualizada",
+      "selecionar_todos": "Seleccionar todos los libros de la lista",
+      "selecionar": "Seleccionar {titulo}",
+      "lote_n": {
+        "um": "{n} libro seleccionado",
+        "outros": "{n} libros seleccionados"
+      },
+      "lote_marcar": "MARCAR COMO",
+      "lote_limpar": "Limpiar",
+      "lote_feito": "{n} actualizados, {p} sin cambio"
     },
     "estatisticas": {
       "titulo": "Números",
@@ -728,7 +756,8 @@
       "salto": "Son {paginas} páginas de una vez. Toca guardar otra vez para confirmar.",
       "registro_falhou": "No pude guardar en la base. Inténtalo de nuevo.",
       "status_nao": "La base aún no permite eso desde aquí. Usa el bot o registra una lectura.",
-      "prazo_passado": "Esa fecha ya pasó. Elige hoy o una fecha posterior."
+      "prazo_passado": "Esa fecha ya pasó. Elige hoy o una fecha posterior.",
+      "somente_leitura": "Por ahora la app solo lee producción. Guardar aquí valdrá después del cambio de bot, porque el bot actual aún rehace estos datos cada mañana."
     }
   },
   "avulso": {
@@ -792,5 +821,282 @@
     "est_citacoes": "💬 {n} en el muro",
     "est_avulsas": "📗 {paginas} fuera del plan",
     "aposentado": "Ese comando era del bot antiguo y ya no existe aquí."
+  },
+  "jornada": {
+    "fases": {
+      "ovo": "Huevo",
+      "larvinha": "Larvita",
+      "lagarta": "Oruga lectora",
+      "casulo": "Capullo",
+      "mariposa": "Polilla",
+      "sabia": "Polilla sabia",
+      "campea": "Polilla atlas"
+    },
+    "fase_titulo": "🐛 <b>La fase de la Polilla</b>",
+    "fase_linha": "{barra} {pct} del plan",
+    "fase_metamorfose": "🦋 Próxima metamorfosis en <b>{paginas}</b>.",
+    "fase_listra": "➕ Próxima raya en <b>{paginas}</b>.",
+    "fase_final": "Fase final. ¡Plan devorado! 🏆",
+    "fase_lista": "<i>Fases: Larvita 0% · Oruga lectora 20% · Capullo 40% · Polilla 60% · Polilla sabia 80% · Polilla atlas 100%</i>",
+    "fase_nota": "<i>Cada raya vale 4% del plan (unas {paginas}).</i>",
+    "fase_desligada": "📚 <b>{pct} del plan</b>\n\n💤 Tu mascota está en modo foco. Para volver: <code>/pet liga</code>",
+    "sem_roteiro": "Aún no tienes un plan de lectura. Arma uno en la plataforma.",
+    "mapa_titulo": "🛂 <b>Pasaporte</b>",
+    "mapa_paises": "🛂 {n} de {total} países",
+    "mapa_continentes": "🌎 {n} de {total} continentes",
+    "mapa_seculos": "⏳ {n} de {total} siglos",
+    "mapa_anos": "📅 Obras de {de} a {ate}",
+    "mapa_lista": "✅ {lista}",
+    "mapa_vazio": "Aún no hay sellos. Termina un libro del plan para ganar el primero.",
+    "pet_titulo": "🐾 <b>Tu mascota</b> · {fase}",
+    "pet_medidor": "{nome}: {barra}",
+    "pet_nome": "tu mascota"
+  },
+  "desafio": {
+    "titulo": "⚡ <b>Desafío de la semana</b>",
+    "periodo": "{de} a {ate}",
+    "meta": "Meta: <b>{paginas}</b>",
+    "barra": "{barra} {lidas} de {meta}",
+    "vencido": "✅ ¡Superado! Todo lo que venga ahora es ganancia.",
+    "faltam": "Faltan <b>{paginas}</b> en {dias} ({por_dia} por día).",
+    "regra": "La meta es un 10% por encima de tu promedio de las últimas 4 semanas (mínimo {minimo}).",
+    "total": "Desafíos superados hasta hoy: {n}.",
+    "venceu": "⚡ <b>¡Desafío de la semana superado!</b> {lidas} de {meta}. 💪"
+  },
+  "conquistas": {
+    "titulo": "🏆 <b>CUADRO DE LOGROS</b> · {ganhas} de {total}",
+    "gerais": "<b>Generales</b> · valen para cualquier itinerario",
+    "jornada": "<b>Del viaje</b> · de este itinerario",
+    "secreta": "logro secreto",
+    "dica": "<i>Para ver cómo ganar uno: /conquista nombre</i>",
+    "nao_achei": "No encontré ese logro. Mira el cuadro con /conquistas.",
+    "secreta_dica": "❔ Ese es un logro secreto. ¡Sigue leyendo y aparecerá!",
+    "ganha_em": "✅ Ganado el {data}.",
+    "progresso": "🔒 Progreso: {atual} de {meta}.",
+    "ainda_nao": "🔒 Todavía no.",
+    "nova": "🏆 <b>¡Logro desbloqueado!</b>\n{emoji} <b>{nome}</b> · <i>{desc}</i>",
+    "mais": "…y {n} más en el cuadro: /conquistas",
+    "data_curta": "{d}/{m}",
+    "categorias": {
+      "ritmo": "Ritmo",
+      "constancia": "Constancia",
+      "volume": "Volumen",
+      "horarios": "Horarios",
+      "superacao": "Superación",
+      "habitos": "Hábitos de lector",
+      "jogos": "Juegos",
+      "jornada": "Del viaje"
+    },
+    "itens": {
+      "inspirado": {
+        "nome": "Lector inspirado",
+        "desc": "100 páginas en 2 días"
+      },
+      "sprint": {
+        "nome": "Sprint",
+        "desc": "50 páginas en un solo registro"
+      },
+      "dia50": {
+        "nome": "Aliento",
+        "desc": "50 páginas en un día"
+      },
+      "dia100": {
+        "nome": "Banquete",
+        "desc": "100 páginas en un día"
+      },
+      "semana300": {
+        "nome": "Maratón",
+        "desc": "300 páginas en una semana"
+      },
+      "mes1000": {
+        "nome": "Marea alta",
+        "desc": "1.000 páginas en un mes"
+      },
+      "primeira": {
+        "nome": "Primera página",
+        "desc": "El primer registro de lectura"
+      },
+      "seq7": {
+        "nome": "Una semana sin fallar",
+        "desc": "7 días seguidos leyendo"
+      },
+      "habito21": {
+        "nome": "Hábito creado",
+        "desc": "21 días seguidos leyendo"
+      },
+      "seq30": {
+        "nome": "Mes de hierro",
+        "desc": "30 días seguidos leyendo"
+      },
+      "seq100": {
+        "nome": "Centenario",
+        "desc": "100 días seguidos leyendo"
+      },
+      "devagar25": {
+        "nome": "Despacio y siempre",
+        "desc": "Leer en 25 días de un mismo mes"
+      },
+      "fds4": {
+        "nome": "Fin de semana literario",
+        "desc": "Leer sábado y domingo en 4 fines de semana seguidos"
+      },
+      "pag1000": {
+        "nome": "Mil páginas",
+        "desc": "1.000 páginas en total"
+      },
+      "pag5000": {
+        "nome": "Montaña de papel",
+        "desc": "5.000 páginas en total"
+      },
+      "pag10000": {
+        "nome": "Biblioteca ambulante",
+        "desc": "10.000 páginas en total"
+      },
+      "livro1": {
+        "nome": "Primer libro",
+        "desc": "Terminar un libro"
+      },
+      "livro5": {
+        "nome": "Estante de cinco",
+        "desc": "Terminar 5 libros"
+      },
+      "livro10": {
+        "nome": "Biblioteca de diez",
+        "desc": "Terminar 10 libros"
+      },
+      "livro20": {
+        "nome": "Media estantería",
+        "desc": "Terminar 20 libros"
+      },
+      "madrugador": {
+        "nome": "Madrugador",
+        "desc": "Registrar una lectura entre las 5 y las 7 h"
+      },
+      "coruja": {
+        "nome": "Búho",
+        "desc": "Registrar una lectura entre medianoche y las 5 h"
+      },
+      "almoco": {
+        "nome": "Hora del almuerzo",
+        "desc": "Leer entre las 12 y las 14 h en 5 días diferentes"
+      },
+      "fenix": {
+        "nome": "Fénix",
+        "desc": "Volver a leer tras 7 días o más parado"
+      },
+      "voltaporcima": {
+        "nome": "Remontada",
+        "desc": "Leer más páginas que el mes anterior"
+      },
+      "relampago": {
+        "nome": "Devorado al instante",
+        "desc": "Terminar un libro en hasta 3 comidas (días de lectura)"
+      },
+      "elefante": {
+        "nome": "Paciencia de elefante",
+        "desc": "Terminar un libro después de 60 días en el plato"
+      },
+      "escriba": {
+        "nome": "Escriba",
+        "desc": "Guardar 10 notas"
+      },
+      "colecionador": {
+        "nome": "Coleccionista",
+        "desc": "Guardar 10 citas"
+      },
+      "cacador": {
+        "nome": "Cazador de subrayados",
+        "desc": "10 citas por foto del Kindle"
+      },
+      "critico": {
+        "nome": "Crítico",
+        "desc": "Valorar 5 libros"
+      },
+      "cronometro": {
+        "nome": "Contra el reloj",
+        "desc": "Cronometrar una lectura"
+      },
+      "cronometro10": {
+        "nome": "Cronometrista",
+        "desc": "Cronometrar 10 lecturas"
+      },
+      "desafio": {
+        "nome": "Desafiante",
+        "desc": "Superar un desafío semanal"
+      },
+      "desafio3": {
+        "nome": "Tricampeón",
+        "desc": "Superar 3 desafíos semanales"
+      },
+      "calhamaco": {
+        "nome": "Mamotreto",
+        "desc": "Terminar un libro de 500 páginas o más"
+      },
+      "russa": {
+        "nome": "Alma rusa",
+        "desc": "Terminar 3 libros de autores rusos"
+      },
+      "secao": {
+        "nome": "Sección cerrada",
+        "desc": "Completar una sección del itinerario"
+      },
+      "explorador": {
+        "nome": "Explorador",
+        "desc": "Leer un libro fuera del itinerario"
+      },
+      "paises5": {
+        "nome": "Pasaporte sellado",
+        "desc": "Leer autores de 5 países"
+      },
+      "paises10": {
+        "nome": "Ciudadano del mundo",
+        "desc": "Leer autores de 10 países"
+      },
+      "continentes": {
+        "nome": "Cuatro rincones",
+        "desc": "Leer todos los continentes del itinerario"
+      },
+      "seculos5": {
+        "nome": "Viajero del tiempo",
+        "desc": "Leer libros de 5 siglos diferentes"
+      },
+      "antigo": {
+        "nome": "Arqueólogo",
+        "desc": "Leer un libro escrito antes de Cristo"
+      }
+    }
+  },
+  "retro": {
+    "titulo": "🎞 <b>RETROSPECTIVA · {periodo}</b>",
+    "ate_agora": "{quando} hasta ahora",
+    "vazio": "Ninguna lectura registrada en el período. ¿Volvemos a empezar? 📖",
+    "paginas": "📄 <b>{paginas}</b> en {dias}",
+    "variacao": " ({seta} {pct}% respecto al período anterior)",
+    "melhor_dia": "🥇 Mejor día: {paginas} el {data}",
+    "terminados": "📚 Terminados: {lista}",
+    "avulso": " (suelto)",
+    "favorito": "⭐ Favorito: <b>{titulo}</b> ({nota})",
+    "mais_lido": "📖 Libro más leído: <b>{titulo}</b> ({paginas})",
+    "autor": "✍️ Autor del año: <b>{autor}</b> ({paginas})",
+    "turno": {
+      "madrugada": "🕰 Registras más lecturas de madrugada.",
+      "manha": "🕰 Registras más lecturas por la mañana.",
+      "tarde": "🕰 Registras más lecturas por la tarde.",
+      "noite": "🕰 Registras más lecturas por la noche."
+    },
+    "notas": {
+      "um": "{n} nota",
+      "outros": "{n} notas"
+    },
+    "citacoes": {
+      "um": "{n} cita",
+      "outros": "{n} citas"
+    },
+    "notas_citacoes": "📝 {notas} · 💬 {citacoes}",
+    "conquistas": "🏆 Logros: {lista}",
+    "equivale_guerra": "📏 <i>Eso equivale a {x}× Guerra y paz, o a una pila de papel de {pilha}.</i>",
+    "equivale_principe": "📏 <i>Eso equivale a {x}× El principito, o a una pila de papel de {pilha}.</i>",
+    "pilha_cm": "{n} cm",
+    "pilha_mm": "{n} mm"
   }
 }

@@ -1,10 +1,10 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import * as D from './dados.js?v=886d2a6';
-import { t, num, data, diasDaSemana } from './textos.js?v=886d2a6';
-import { esc } from './ui.js?v=886d2a6';
-import { ESPECIES } from '../../pets/especies.mjs?v=886d2a6';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=886d2a6';
+import * as D from './dados.js?v=aea665a';
+import { t, num, data, diasDaSemana } from './textos.js?v=aea665a';
+import { esc } from './ui.js?v=aea665a';
+import { ESPECIES } from '../../pets/especies.mjs?v=aea665a';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=aea665a';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -99,7 +99,7 @@ export function painel(E) {
 }
 
 // ---------- ESTANTE ----------
-export function estante(E, { filtro = 'todos', busca = '', vista = 'capas', ordem = 'titulo', dir = 1 } = {}) {
+export function estante(E, { filtro = 'todos', busca = '', vista = 'capas', ordem = 'titulo', dir = 1, sel = [] } = {}) {
   const ls = D.todosLivros(E), c = D.contagem(E), q = busca.toLowerCase();
   const chips = ['todos', 'lido', 'lendo', 'a_ler', 'abandonado', 'desejo'];
   const mostrar = (filtro === 'desejo' ? E.desejos.map((l) => ({ ...l, status: 'desejo' })) : ls.filter((l) => filtro === 'todos' || l.status === filtro)).filter((l) => !q || (l.titulo + ' ' + l.autor).toLowerCase().includes(q));
@@ -107,19 +107,21 @@ export function estante(E, { filtro = 'todos', busca = '', vista = 'capas', orde
     <label class="busca">${icone('estante', '#c9c2ff')}<input data-campo="busca" placeholder="${esc(t('app.estante.buscar'))}" value="${esc(busca)}" autocomplete="off"></label>
     <div class="chips">${chips.map((k) => `<button class="chip" aria-pressed="${filtro === k}" data-acao="filtro" data-arg="${k}">${esc(t('app.estante.filtro.' + k))} ${num(c[k])}</button>`).join('')}</div>
     ${forma === 'web' ? `<div class="seg vistas">${['capas', 'tabela'].map((k) => `<button aria-pressed="${vista === k}" data-acao="vista" data-arg="${k}">${esc(t('app.estante.vista_' + k))}</button>`).join('')}</div>` : ''}
-    ${!mostrar.length ? `<p class="fraco">${esc(t('app.estante.vazio'))}</p>` : forma === 'web' && vista === 'tabela' ? tabelaEstante(E, mostrar, ordem, dir)
+    ${!mostrar.length ? `<p class="fraco">${esc(t('app.estante.vazio'))}</p>` : forma === 'web' && vista === 'tabela' ? tabelaEstante(E, mostrar, ordem, dir, sel)
       : `<div class="capas">${mostrar.map((l) => `<button class="capa" data-acao="livro" data-arg="${l.livro_id}"><div class="c" style="background:${corDe(l.livro_id)}"><span>${esc(l.titulo.toUpperCase())}<em>${esc(l.autor)}</em></span></div>${selo(l)}</button>`).join('')}</div>`}
   </div>`;
 }
 // A estante como tabela (só web): ordena pela coluna clicada; clicar de novo inverte.
 const COLUNAS = ['titulo', 'autor', 'status', 'paginas', 'progresso', 'pais', 'roteiro'];
-function tabelaEstante(E, ls, ordem, dir) {
+function tabelaEstante(E, ls, ordem, dir, sel = []) {
   const rot = (l) => (l.rot ? nomeRoteiro(D.roteiro(E, l.rot)) : '—');
   const val = { titulo: (l) => l.titulo, autor: (l) => l.autor, status: (l) => t('app.estante.selo.' + (l.status === 'lendo' ? 'lendo' : l.status)), paginas: (l) => l.paginas || 0,
     progresso: (l) => l.progresso || 0, pais: (l) => l.pais || '', roteiro: rot };
   const linhas = ls.slice().sort((a, b) => { const x = val[ordem](a), y = val[ordem](b); return (typeof x === 'number' ? x - y : String(x).localeCompare(String(y))) * dir; });
-  return `<div class="tabela"><table><thead><tr>${COLUNAS.map((k) => `<th aria-sort="${ordem === k ? (dir > 0 ? 'ascending' : 'descending') : 'none'}"><button data-acao="ordenar" data-arg="${k}">${esc(t('app.estante.col_' + k))}${ordem === k ? (dir > 0 ? ' ▲' : ' ▼') : ''}</button></th>`).join('')}</tr></thead>
-    <tbody>${linhas.map((l) => `<tr data-acao="livro" data-arg="${l.livro_id}" tabindex="0"><td><span class="lombada" style="background:${corDe(l.livro_id)}"></span>${esc(l.titulo)}</td><td>${esc(l.autor)}</td><td>${selo(l)}</td>
+  const ids = linhas.filter((l) => l.status !== 'desejo').map((l) => l.livro_id);
+  const lote = sel.length ? `<div class="lote" role="region" aria-label="${esc(t('app.estante.lote_n', { n: num(sel.length) }, sel.length))}"><b>${esc(t('app.estante.lote_n', { n: num(sel.length) }, sel.length))}</b><span class="rot">${esc(t('app.estante.lote_marcar'))}</span>${['lendo', 'lido', 'a_ler', 'abandonado'].map((k) => `<button class="chip" data-acao="lote" data-arg="${k}">${esc(t('app.estante.filtro.' + k))}</button>`).join('')}<button class="btn ghost sm" data-acao="sel_limpar">${esc(t('app.estante.lote_limpar'))}</button></div>` : '';
+  return lote + `<div class="tabela"><table><thead><tr><th class="sel"><input type="checkbox" data-acao="sel_todos" data-arg="${esc(ids.join(','))}" ${ids.length && ids.every((i) => sel.includes(i)) ? 'checked' : ''} aria-label="${esc(t('app.estante.selecionar_todos'))}"></th>${COLUNAS.map((k) => `<th aria-sort="${ordem === k ? (dir > 0 ? 'ascending' : 'descending') : 'none'}"><button data-acao="ordenar" data-arg="${k}">${esc(t('app.estante.col_' + k))}${ordem === k ? (dir > 0 ? ' ▲' : ' ▼') : ''}</button></th>`).join('')}</tr></thead>
+    <tbody>${linhas.map((l) => `<tr data-acao="livro" data-arg="${l.livro_id}" tabindex="0"${sel.includes(l.livro_id) ? ' class="marcada"' : ''}><td class="sel">${l.status === 'desejo' ? '' : `<input type="checkbox" data-acao="sel" data-arg="${l.livro_id}" ${sel.includes(l.livro_id) ? 'checked' : ''} aria-label="${esc(t('app.estante.selecionar', { titulo: l.titulo }))}">`}</td><td class="tit"><span class="lombada" style="background:${corDe(l.livro_id)}"></span>${esc(l.titulo)}</td><td>${esc(l.autor)}</td><td>${selo(l)}</td>
       <td class="num">${num(l.paginas || 0)}</td><td><div class="barra fina"><i style="width:${Math.round((l.progresso || 0) * 100)}%"></i></div></td><td>${esc(l.pais || '—')}</td><td>${esc(rot(l))}</td></tr>`).join('')}</tbody></table></div>`;
 }
 function selo(l) {
