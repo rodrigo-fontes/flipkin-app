@@ -2,7 +2,7 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link da /traca),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=c5634a6';
+import { PAGINA_FOTO } from './exemplo.mjs?v=805e772';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -56,6 +56,13 @@ export const mudarConsole = (acesso, acao, valor, buscar = globalThis.fetch) => 
 export const registrarLeitura = (acesso, valor, buscar = globalThis.fetch) => pedir(acesso, { acao: 'registrar', valor }, buscar).then((d) => d.resultado);
 // acao: pausar | retomar | abandonar | terminar
 export const mudarLivro = (acesso, livro, acao, buscar = globalThis.fetch) => pedir(acesso, { acao: 'livro', valor: { livro, acao } }, buscar).then((d) => d.resultado);
+
+// Anotações e roteiros (#135). Mesmo formato: o resultado como o banco deu ({ ok: true, ... } ou { erro }).
+const gravar = (acao) => (acesso, valor, buscar = globalThis.fetch) => pedir(acesso, { acao, valor }, buscar).then((d) => d.resultado);
+export const anotar = gravar('nota');                // { livro, tipo: 'nota' | 'citacao', texto, pagina?, cor? }
+export const favoritar = gravar('favoritar');        // { citacao }
+export const moverLivro = gravar('mover');           // { livro, delta: -1 | 1 }
+export const criarRoteiroNoBanco = gravar('roteiro'); // { nome?, prazo?, livros: [id, ...] } → { ok, roteiro, numero }
 
 // As páginas de cada um dos 7 dias que terminam em hoje.
 function semana(leituras, hoje) {

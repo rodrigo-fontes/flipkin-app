@@ -1,14 +1,14 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=c5634a6';
-import * as T from './telas.js?v=c5634a6';
-import { carregarTextos, catalogoAtual, t, linguaAtual } from './textos.js?v=c5634a6';
-import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=c5634a6';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=c5634a6';
-import { ESPECIES } from '../../pets/especies.mjs?v=c5634a6';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=c5634a6';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=c5634a6';
-import * as Estojo from './estojo.js?v=c5634a6';
-import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro } from './banco.js?v=c5634a6';
+import * as D from './dados.js?v=805e772';
+import * as T from './telas.js?v=805e772';
+import { carregarTextos, catalogoAtual, t, linguaAtual } from './textos.js?v=805e772';
+import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=805e772';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=805e772';
+import { ESPECIES } from '../../pets/especies.mjs?v=805e772';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=805e772';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=805e772';
+import * as Estojo from './estojo.js?v=805e772';
+import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, criarRoteiroNoBanco } from './banco.js?v=805e772';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', reg: null, novo: null, nova: null, cad: null };
@@ -131,9 +131,21 @@ async function mudarStatusBanco(id, status) {
   } catch (e) { aviso(t('app.banco.registro_falhou')); }
 }
 
+// Depois de gravar no banco: espera o console, relê o estado e redesenha.
+async function reler() { await fila; if (await lerDoBanco()) desenhar(); }
+const falhou = (e) => aviso(t(e && e.codigo === 'chave' ? 'app.ajustes.chave_recusada' : 'app.banco.registro_falhou'));
+
 // ---------- roteiro novo ----------
 async function criarRoteiro() {
-  const r = D.criarRoteiro(E, V.novo); salvar();
+  let r;
+  if (comBanco()) {
+    if (gravando) return; gravando = true;
+    try {
+      const res = await criarRoteiroNoBanco(acesso, { nome: V.novo.nome.trim() || null, prazo: V.novo.prazo || null, livros: V.novo.livros.map((l) => l.id) });
+      if (res.erro) return aviso(t(res.erro === 'prazo_passado' ? 'app.banco.prazo_passado' : 'app.banco.registro_falhou'));
+      await fila; if (!(await lerDoBanco())) return; r = D.roteiro(E, res.roteiro); if (!r) return aviso(t('app.banco.registro_falhou'));
+    } catch (e) { return falhou(e); } finally { gravando = false; }
+  } else { r = D.criarRoteiro(E, V.novo); salvar(); }
   if (!E.console.pilhas) { V.novo = null; V.rot = r.id; ir('roteiro'); return aviso(t('app.novo.criado')); }
   const caixa = $('#sorteio'), btn = $('#criarBtn'); btn.disabled = true;
   for (let k = 0; k < 15; k++) {                                   // o sorteio do pet: cartuchos passando, e o lacrado fica
@@ -185,7 +197,12 @@ const ACOES = {
   ir: (a) => ir(a), sub: (a) => ir('mais', a), filtro: (a) => { V.filtro = a; desenhar(); }, fmural: (a) => { V.filtroMural = a; desenhar(); },
   rot: (a) => { V.rot = a; desenhar(); }, livro: (a) => abrirFolha(T.fichaLivro(E, a)), fechar: () => fecharFolha(),
   status: (a) => { const [id, s] = a.split(':'); if (comBanco()) return mudarStatusBanco(id, s); D.mudarStatus(E, id, s); salvar(); fecharFolha(); desenhar(); aviso(t('app.estante.atualizada')); },
-  mover: (a) => { const [id, i, d] = a.split(':'); if (D.mover(E, id, +i, +d)) { salvar(); desenhar(); } },
+  mover: async (a) => {
+    const [id, i, d] = a.split(':');
+    if (!comBanco()) { if (D.mover(E, id, +i, +d)) { salvar(); desenhar(); } return; }
+    const l = D.roteiro(E, id).estado_app.livros[+i]; if (!l || gravando) return; gravando = true;
+    try { const r = await moverLivro(acesso, { livro: l.livro_id, delta: +d }); if (r.erro && r.erro !== 'nao_pode_mover') aviso(t('app.banco.registro_falhou')); await reler(); } catch (e) { falhou(e); } finally { gravando = false; }
+  },
   por_console: (a) => { D.porNoConsole(E, a); salvar(); desenhar(); aviso(t('app.roteiro.no_console')); },
   // O estojo: guardar (o console entra no estojo, que voa para o menu) e tirar (o estojo volta, abre e o console sobe).
   guardar_console: async () => {
@@ -220,11 +237,28 @@ const ACOES = {
   escolher: (a) => { const n = V.novo, i = n.livros.findIndex((x) => x.id === a); if (i >= 0) n.livros.splice(i, 1); else { const l = D.livro(E, a), c = E.catalogo.find((x) => x.id === a), b = l || c; n.livros.push({ id: a, titulo: b.titulo, autor: b.autor, paginas: b.paginas, pais: b.pais }); } desenhar(); },
   nmover: (a) => { const [i, d] = a.split(':').map(Number), ls = V.novo.livros, j = i + d; if (j < 0 || j >= ls.length) return; [ls[i], ls[j]] = [ls[j], ls[i]]; desenhar(); },
   // notas e citações
-  fav: (a) => { const on = D.favoritar(E, a); salvar(); desenhar(); aviso(t(on ? 'app.mural.virou_favorita' : 'app.mural.deixou_favorita')); },
+  fav: async (a) => {
+    if (!comBanco()) { const on = D.favoritar(E, a); salvar(); desenhar(); return aviso(t(on ? 'app.mural.virou_favorita' : 'app.mural.deixou_favorita')); }
+    if (gravando) return; gravando = true;
+    try { const r = await favoritar(acesso, { citacao: a }); if (r.erro) return aviso(t('app.banco.registro_falhou')); await reler(); aviso(t(r.favorita ? 'app.mural.virou_favorita' : 'app.mural.deixou_favorita')); } catch (e) { falhou(e); } finally { gravando = false; }
+  },
   nova: (a) => abrirNova(a), foto: () => { V.nova.foto = true; V.nova.pagina = V.nova.pagina || 93; abrirFolha(T.novaNota(E, V.nova)); },
   cor: (a) => { V.nova.cor = a; abrirFolha(T.novaNota(E, V.nova)); },
   linha: (a, el) => { const i = +a, n = V.nova; n.linhas = n.linhas.includes(i) ? n.linhas.filter((x) => x !== i) : [...n.linhas, i].sort((x, y) => x - y); el.classList.toggle('on'); n.texto = n.linhas.map((k) => E.paginaFoto[k]).join(' '); $('[data-campo="nova_texto"]').value = n.texto; },
-  salvar_nova: () => { const n = V.nova, item = D.guardarNota(E, { tipo: n.tipo, livroId: n.livro, texto: n.texto, pagina: n.pagina, cor: n.cor }); if (!item) return aviso(t('app.nova.vazio')); salvar(); fecharFolha(); ir('mais', n.tipo === 'citacao' ? 'mural' : 'notas'); aviso(t('app.nova.guardada')); },
+  salvar_nova: async () => {
+    const n = V.nova;
+    if (comBanco()) {
+      if (!String(n.texto || '').trim()) return aviso(t('app.nova.vazio'));
+      if (!n.livro || gravando) return; gravando = true;
+      try {
+        const r = await anotar(acesso, { livro: n.livro, tipo: n.tipo, texto: n.texto, pagina: +n.pagina || null, ...(n.tipo === 'citacao' ? { cor: n.cor } : {}) });
+        if (r.erro) return aviso(t(r.erro === 'texto_vazio' ? 'app.nova.vazio' : 'app.banco.registro_falhou'));
+        fecharFolha(); await fila; await lerDoBanco(); ir('mais', n.tipo === 'citacao' ? 'mural' : 'notas'); aviso(t('app.nova.guardada'));
+      } catch (e) { falhou(e); } finally { gravando = false; }
+      return;
+    }
+    const item = D.guardarNota(E, { tipo: n.tipo, livroId: n.livro, texto: n.texto, pagina: n.pagina, cor: n.cor }); if (!item) return aviso(t('app.nova.vazio')); salvar(); fecharFolha(); ir('mais', n.tipo === 'citacao' ? 'mural' : 'notas'); aviso(t('app.nova.guardada'));
+  },
   // ajustes
   lingua: (a) => trocarLingua(a), tirar: () => abrirFolha(T.confirmarTirar()),
   tirar_sim: async () => { fecharFolha(); D.usarConsole(E, true); if (!naWeb()) { V.abaAntes = 'mais'; V.aba = 'console'; $('#abas').innerHTML = T.abas(E, V.aba, V.sub); $('#tela').style.display = 'none'; $('#registrar').classList.add('oculto'); } else desenhar(); await tirarPilhas(); },

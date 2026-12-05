@@ -124,6 +124,10 @@
     "medicoes": {
       "um": "{n} medición",
       "outros": "{n} mediciones"
+    },
+    "registros": {
+      "um": "{n} registro",
+      "outros": "{n} registros"
     }
   },
   "status_livro": {
@@ -200,19 +204,60 @@
     },
     "resumo": "🎯 Meta: {data} · {necessarias} para llegar · tu ritmo: {ritmo}",
     "mudou": "🎯 Meta nueva: terminar antes del {data}.",
-    "data_invalida": "No entendí la fecha. Ejemplo: <code>/meta 30/06/2028</code>"
+    "data_invalida": "No entendí la fecha. Ejemplo: <code>/meta 30/06/2028</code>",
+    "paginas_titulo": "🎯 <b>Meta de páginas:</b> terminar antes del <b>{data}</b>",
+    "paginas_sem_data": "🎯 <b>Meta de páginas:</b> sin fecha objetivo.",
+    "paginas_precisa": "Necesitas {ritmo}{tempo} · {situacao}",
+    "paginas_tempo": " (~{tempo} de lectura)",
+    "paginas_mudar": "Para cambiarla: <code>/meta 30/06/2028</code>",
+    "tempo_titulo": "⏱ <b>Meta de tiempo:</b> {min} min al día",
+    "tempo_semana": " · esta semana ~{semana} min/día",
+    "tempo_mudar": "Para cambiarla: <code>/meta tempo 45</code> · apagar: <code>/meta tempo off</code>",
+    "tempo_nenhuma": "⏱ <b>Meta de tiempo:</b> ninguna. Para crearla: <code>/meta tempo 40</code> (40 minutos al día)",
+    "tempo_gravada": "⏱ Meta de tiempo: <b>{min} min al día</b>.",
+    "tempo_velocidade": "A tu velocidad ({velocidade}), son ~{paginas} al día.",
+    "tempo_sem_velocidade": "Cronometra una lectura (<code>/comecar</code>) para que mida tu ritmo.",
+    "tempo_continua": "La meta de páginas (fecha objetivo) sigue vigente. Mira las dos con /meta.",
+    "tempo_desligada": "⏱ Meta de tiempo apagada. La meta de páginas continúa.",
+    "tempo_invalido": "Elige entre 5 y 480 minutos al día.",
+    "data_passada": "La meta debe ser una fecha futura.",
+    "sem_roteiro": "Aún no tienes un plan de lectura, así que no hay fecha objetivo. Arma uno en la plataforma."
   },
   "folgas": {
     "ganhou": "🛟 <b>¡Ganaste un día libre!</b> {dias} seguidos leyendo. Saldo: {saldo}.",
     "saldo_cheio": "🛟 ¡{dias} seguidos! Tu saldo de días libres ya está lleno ({maximo}).",
     "usada": "🛟 Ayer pasó sin lectura, así que usé 1 día libre. Tu racha sigue: {dias}.",
     "devolvida": "🛟 Leíste en un día marcado como libre, así que el día volvió a tu saldo ({saldo}).",
-    "sem_folgas": "Ahora no tienes días libres. Ganas uno cada {n} días seguidos leyendo."
+    "sem_folgas": "Ahora no tienes días libres. Ganas uno cada {n} días seguidos leyendo.",
+    "estado_titulo": "🛟 <b>Días de descanso</b>",
+    "estado_saldo": "Saldo: <b>{saldo}</b> (guardo hasta {maximo})",
+    "estado_sequencia": "🔥 Racha: {dias}",
+    "estado_proxima": " · próximo descanso en {dias}",
+    "estado_explica": "Ganas 1 descanso cada {n} días seguidos leyendo. ¿Pasó un día sin leer? Usa <code>/folga ontem</code> (o <code>/folga hoje</code>). Si lees ese día de todos modos, el descanso vuelve.",
+    "estado_usadas": "<b>Últimos descansos usados</b>",
+    "usada_linha": "· {data}",
+    "usar_ok": "🛟 Descanso usado el {data}. Tu racha sigue: {dias}. Saldo: {saldo}.",
+    "uso": "Dime el día: <code>/folga hoje</code>, <code>/folga ontem</code> o <code>/folga 03/12</code>.",
+    "dia_com_leitura": "Leíste el {data}, así que no necesitas descanso ese día.",
+    "ja_usada": "El descanso del {data} ya fue usado.",
+    "dia_antigo": "Solo se puede usar descanso en los últimos 7 días.",
+    "data_invalida": "No entendí el día. Ejemplo: <code>/folga ontem</code> o <code>/folga 03/12</code>.",
+    "data_futura": "Ese día aún no llegó. Usa <code>/folga hoje</code> o un día que ya pasó."
   },
   "lembrete": {
     "noite": "🔔 El día se está acabando y todavía no hay lectura. ¡Una página ya cuenta!",
     "hora": "🔔 Recordatorio a las {hora}h.",
-    "desligado": "🔕 <b>Recordatorio apagado.</b> Para volver: <code>/lembrete liga</code>"
+    "desligado": "🔕 <b>Recordatorio apagado.</b> Para volver: <code>/lembrete liga</code>",
+    "fixo": "🔔 Recordatorio fijo a las <b>{hora}h</b>.",
+    "auto_aprendido": "🔔 Recordatorio a las <b>{hora}h</b>, aprendido de tu horario: sueles registrar hasta cerca de las {fim} ({amostras} de los últimos 60 días).",
+    "auto_padrao": "🔔 Recordatorio a las <b>{hora}h</b> (por defecto). Con {faltam} más hechos justo al leer, paso a usar tu horario.",
+    "so_se_passar": "Solo aviso si el día está pasando sin lectura.",
+    "opcoes": "<i>Fijar: <code>/lembrete 20</code> · automático: <code>/lembrete auto</code> · parar: <code>/lembrete desliga</code></i>",
+    "desligado_aviso": "🔕 <b>Recordatorio apagado.</b> Ya no aviso cuando el día pase sin lectura.",
+    "desligado_volta": "<i>Para volver: <code>/lembrete liga</code></i>",
+    "hora_invalida": "Hora inválida: usa de 0 a 23.",
+    "uso": "Usa <code>/lembrete 20</code> para fijarlo a las 20h, o <code>/lembrete auto</code> para que aprenda de tu horario.",
+    "ainda_nao_envia": "ℹ️ El envío de recordatorios aún no está activado en esta versión del bot; tu elección queda guardada."
   },
   "pet": {
     "estado": {
@@ -328,7 +373,8 @@
     "progresso": "{barra} {pct} · pág. {pagina} de {total}",
     "faltam": "📄 Faltan {paginas}",
     "previsao": "🏁 Terminarás hacia el {data}",
-    "status": "📌 {status}"
+    "status": "📌 {status}",
+    "formato": "🗂 Formato: {formato}"
   },
   "app": {
     "abas": {
@@ -584,7 +630,7 @@
       "fonte_banco": "Leyendo tus datos de la base ({banco}).",
       "banco_teste": "prueba",
       "banco_producao": "producción",
-      "so_leitura": "Los registros y cambios de estado se guardan en la base. Los roteiros, notas y citas hechos aquí aún quedan en este dispositivo.",
+      "so_leitura": "Los registros, notas, citas, roteiros y el orden de los libros se guardan en la base. Lo que sea solo de este dispositivo queda aquí.",
       "desconectar": "Desconectar este dispositivo",
       "desconectado": "Desconectado. Datos de ejemplo restaurados."
     },
@@ -677,7 +723,31 @@
       "pagina_maior": "El libro tiene {total} páginas. Revisa la página.",
       "salto": "Son {paginas} páginas de una vez. Toca guardar otra vez para confirmar.",
       "registro_falhou": "No pude guardar en la base. Inténtalo de nuevo.",
-      "status_nao": "La base aún no permite eso desde aquí. Usa el bot o registra una lectura."
+      "status_nao": "La base aún no permite eso desde aquí. Usa el bot o registra una lectura.",
+      "prazo_passado": "Esa fecha ya pasó. Elige hoy o una fecha posterior."
     }
+  },
+  "avulso": {
+    "uso": "Manda el título y, si quieres, la página: <code>/avulso Sapiens 50</code>. Para un libro que ya leíste: <code>/jali Ensayos</code>. Para la lista de deseos: <code>/quero Meditaciones</code>.",
+    "tirar_vazio": "Dime cuál quitar de la lista: <code>/quero quitar Meditaciones</code>",
+    "criado_lendo": "📖 <b>{titulo}</b> entró en tus libros, en la página {pagina}.",
+    "criado_lendo_zero": "📖 <b>{titulo}</b> entró en tus libros. Manda la página cuando empieces a leer.",
+    "criado_lido": "✅ <b>{titulo}</b> entró en tu historial como leído.",
+    "criado_quero": "⭐ <b>{titulo}</b> entró en tu lista de deseos.",
+    "existente": "<b>{titulo}</b> ya está en tus libros ({status}). No cambió nada.",
+    "comecou": "▶️ Empezaste <b>{titulo}</b>. Manda la página cuando pares.",
+    "leu_existente": "✅ <b>{titulo}</b> ya estaba en tus libros y quedó como leído.",
+    "ja_lido": "<b>{titulo}</b> ya está como leído.",
+    "pergunta_formato": "¿Cuál es el formato de <b>{titulo}</b>?",
+    "formato_fisico": "Físico",
+    "formato_digital": "Digital",
+    "formato_gravado": "📚 <b>{titulo}</b> · formato {formato}.",
+    "formato_invalido": "Elige Físico o Digital.",
+    "desejos_vazia": "⭐ Tu lista de deseos está vacía. Para sumar un libro: <code>/quero Meditaciones</code>",
+    "desejos_lista": "⭐ <b>Lista de deseos</b> ({total})",
+    "desejos_mais": "… y {n} más",
+    "desejo_tirado": "🗑 <b>{titulo}</b> salió de la lista de deseos.",
+    "desejo_nao_achei": "No encontré \"{consulta}\" en tu lista de deseos.",
+    "desejo_varios": "Encontré más de uno en la lista: {lista}. Dime cuál por el título completo."
   }
 }

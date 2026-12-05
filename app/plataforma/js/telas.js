@@ -1,10 +1,10 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import * as D from './dados.js?v=c5634a6';
-import { t, num, data, diasDaSemana } from './textos.js?v=c5634a6';
-import { esc } from './ui.js?v=c5634a6';
-import { ESPECIES } from '../../pets/especies.mjs?v=c5634a6';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=c5634a6';
+import * as D from './dados.js?v=805e772';
+import { t, num, data, diasDaSemana } from './textos.js?v=805e772';
+import { esc } from './ui.js?v=805e772';
+import { ESPECIES } from '../../pets/especies.mjs?v=805e772';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=805e772';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -165,7 +165,8 @@ export function novoRoteiro(E, novo) {
     <label class="campo"><span class="rot">${esc(t('app.novo.prazo'))}</span><input class="lcdin" data-campo="novo_prazo" type="date" value="${esc(novo.prazo)}"></label>
     <button class="btn cheio" data-acao="passo" data-arg="2">${esc(t('app.novo.escolher'))}</button></div>`;
   if (novo.passo === 2) {
-    const q = novo.busca.toLowerCase(), est = D.todosLivros(E).filter((l) => l.status !== 'lido').map((l) => ({ id: l.livro_id, titulo: l.titulo, autor: l.autor, paginas: l.paginas, pais: l.pais }));
+    const q = novo.busca.toLowerCase(), est = D.todosLivros(E).filter((l) => l.status !== 'lido' && (E.fonte !== 'banco' || !l.rot))   // no banco, só os avulsos entram num roteiro novo
+      .map((l) => ({ id: l.livro_id, titulo: l.titulo, autor: l.autor, paginas: l.paginas, pais: l.pais }));
     const cat = E.catalogo.filter((c) => !est.some((x) => x.id === c.id));
     const lista = (q ? [...est, ...cat].filter((l) => (l.titulo + ' ' + l.autor).toLowerCase().includes(q)) : est).filter((l, i, a) => a.findIndex((x) => x.id === l.id) === i);
     return cab + `<div class="miolo">
