@@ -1,0 +1,125 @@
+// FlipKin · camada de dados do app. Tudo o que as telas leem ou mudam passa por aqui.
+// Sem chave do banco, o estado vem dos dados de exemplo (exemplo.mjs) e fica guardado no aparelho; com ela, vem do
+// banco pela função `plataforma` (banco.js converte a resposta de estado_plataforma neste mesmo formato).
+// As funções são puras sobre o objeto de estado (E), para rodar igual no navegador e nos testes do Node.
+
+import * as EXEMPLO from './exemplo.mjs';
+
+const copia = (x) => JSON.parse(JSON.stringify(x));
+
+// Estado inicial: os dados de exemplo, mais o estado do console (pilhas, ligado) e o switch da barra (usar).
+export function exemplo() {
+  return {
+    versao: 1, hoje: EXEMPLO.HOJE, pessoa: copia(EXEMPLO.PESSOA), roteiros: copia(EXEMPLO.ROTEIROS),
+    avulsos: copia(EXEMPLO.AVULSOS), desejos: copia(EXEMPLO.DESEJOS), notas: copia(EXEMPLO.NOTAS),
+    citacoes: copia(EXEMPLO.CITACOES), conquistas: copia(EXEMPLO.CONQUISTAS), catalogo: copia(EXEMPLO.CATALOGO),
+    paginaFoto: copia(EXEMPLO.PAGINA_FOTO), console: { pilhas: false, ligado: false, usar: true },
+  };
+}
+
+// ---------- leitura ----------
+export const roteiro = (E, id) => E.roteiros.find((r) => r.id === id);
+export const noConsole = (E) => E.roteiros.find((r) => r.cartucho.no_console) || E.roteiros[0];
+export const petLigado = (E) => E.console.pilhas && E.console.ligado;
+export function todosLivros(E) {
+  return [...E.roteiros.flatMap((r) => r.estado_app.livros.map((l) => ({ ...l, rot: r.id }))), ...E.avulsos.map((l) => ({ ...l, rot: null }))];
+}
+export function livro(E, id) {
+  return todosLivros(E).find((l) => l.livro_id === id) || E.desejos.find((l) => l.livro_id === id) || null;
+}
+// O objeto de verdade do livro (dentro do roteiro ou dos avulsos), para mudar.
+function livroReal(E, id) {
+  for (const r of E.roteiros) { const l = r.estado_app.livros.find((x) => x.livro_id === id); if (l) return { l, r }; }
+  const l = E.avulsos.find((x) => x.livro_id === id); return l ? { l, r: null } : null;
+}
+export function contagem(E) {
+  const ls = todosLivros(E), n = (s) => ls.filter((l) => l.status === s).length;
+  return { todos: ls.length, lido: n('lido'), lendo: n('lendo'), a_ler: n('a_ler'), abandonado: n('abandonado'), desejo: E.desejos.length };
+}
+// Livros para o registro: os que estão sendo lidos e o próximo do roteiro do console.
+export function paraRegistrar(E) {
+  const lendo = todosLivros(E).filter((l) => l.status === 'lendo'), r = noConsole(E);
+  const prox = r.estado_app.livros.find((l) => l.status === 'a_ler');
+  return prox && !lendo.some((l) => l.livro_id === prox.livro_id) ? [...lendo, { ...prox, rot: r.id }] : lendo;
+}
+export function passaporte(E) {
+  const ls = todosLivros(E), vistos = [...new Set(ls.filter((l) => l.status === 'lido').map((l) => l.pais).filter(Boolean))];
+  return { vistos, planejados: [...new Set(ls.map((l) => l.pais).filter(Boolean))].filter((p) => !vistos.includes(p)) };
+}
+export function secoes(r) {
+  const out = [];
+  r.estado_app.livros.forEach((l, i) => { const nome = l.secao || null; let g = out.find((x) => x.nome === nome); if (!g) out.push((g = { nome, livros: [] })); g.livros.push({ l, i }); });
+  return out.map((g) => ({ ...g, lidas: g.livros.reduce((a, x) => a + (x.l.pagina_atual || 0), 0), total: g.livros.reduce((a, x) => a + x.l.paginas, 0) }));
+}
+
+// ---------- mudanças ----------
+// Registra a página em que a pessoa parou. Devolve { n } (páginas novas) ou { erro }.
+export function registrar(E, { livroId, pagina }) {
+  const achado = livroReal(E, livroId); if (!achado) return { erro: 'livro' };
+  const { l, r } = achado, v = Math.max(0, Math.min(l.paginas, Math.round(+pagina)));
+  const n = v - (l.pagina_atual || 0);
+  if (n < 0) return { erro: 'menor', n };
+  if (n === 0) return { erro: 'igual', n };
+  l.pagina_atual = v; l.progresso = v / l.paginas; l.status = v >= l.paginas ? 'lido' : 'lendo';
+  if (l.status === 'lido') l.fim = E.hoje;
+  if (r) {
+    const p = r.estado_app.painel, e = r.estado_app;
+    p.lidas += n; p.pct = p.paginasRoteiro ? p.lidas / p.paginasRoteiro : 0;
+    p.livrosLidos = e.livros.filter((x) => x.status === 'lido').length; p.hojePaginas = (p.hojePaginas || 0) + n;
+    if (p.semana) p.semana[6] += n;
+    e.leituras.push({ dia: E.hoje, pagina: v, sessao: n, livro_id: l.livro_id, do_roteiro: true, avulso: false });
+    // Com o pet ligado, ele come e choca; hibernando (ou sem pilhas), as leituras não o alimentam.
+    if (petLigado(E)) {
+      if (r.cartucho.estado === 'vazio') { r.cartucho.estado = 'andamento'; e.pet.nFase = Math.max(1, e.pet.nFase || 0); }
+      e.pet.estado = 'feliz';
+    }
+  }
+  return { n, terminou: l.status === 'lido' };
+}
+export function mudarStatus(E, livroId, status) { const a = livroReal(E, livroId); if (a) a.l.status = status; return !!a; }
+// Muda a ordem de um livro ainda não lido dentro do roteiro.
+export function mover(E, rotId, i, d) {
+  const ls = roteiro(E, rotId).estado_app.livros, j = i + d;
+  if (j < 0 || j >= ls.length || ls[i].status !== 'a_ler' || ls[j].status !== 'a_ler') return false;
+  [ls[i], ls[j]] = [ls[j], ls[i]]; ls.forEach((l, k) => (l.posicao = k + 1)); return true;
+}
+export function porNoConsole(E, rotId) { E.roteiros.forEach((r) => (r.cartucho.no_console = r.id === rotId)); }
+// Cria um roteiro novo com cartucho lacrado (pet sorteado; a espécie só aparece quando o primeiro livro começa).
+export function criarRoteiro(E, { nome, prazo, livros }, sorteio = Math.random) {
+  const semente = 'r' + Math.floor(sorteio() * 1e9).toString(36), especies = E.especies || [];
+  const especie = especies.length ? especies[Math.floor(sorteio() * especies.length)] : 'sapo';
+  const numero = Math.max(0, ...E.roteiros.map((r) => r.cartucho.numero)) + 1;
+  const ls = livros.map((l, i) => ({ livro_id: l.id, edicao_id: l.id + '-ed', titulo: l.titulo, autor: l.autor, paginas: l.paginas, paginas_contadas: l.paginas, pais: l.pais || null,
+    status: 'a_ler', progresso: 0, pagina_atual: 0, posicao: i + 1, do_roteiro: true }));
+  const total = ls.reduce((s, l) => s + l.paginas, 0);
+  const r = { id: 'r-' + semente, nome: (nome || '').trim() || null, cartucho: { semente, especie, numero, estado: 'vazio' },
+    estado_app: { hoje: E.hoje, pet: { fase: 'ovo', nFase: 0, estado: 'dormindo' }, livros: ls, leituras: [], citacao: null,
+      painel: { pct: 0, lidas: 0, paginasRoteiro: total, livrosTotal: ls.length, livrosLidos: 0, sequencia: 0, meta: prazo || null, semana: [0, 0, 0, 0, 0, 0, 0] } } };
+  E.roteiros.push(r); return r;
+}
+export function guardarNota(E, { tipo, livroId, texto, pagina, cor }) {
+  const t = String(texto || '').trim(); if (!t) return null;
+  const a = livroReal(E, livroId);
+  const item = { id: (tipo === 'citacao' ? 'c' : 'n') + Date.now().toString(36), roteiro_id: a && a.r ? a.r.id : null, livro_id: livroId,
+    pagina: +pagina || null, dia: E.hoje, texto: t, ...(tipo === 'citacao' ? { cor: cor || 'amarelo' } : {}) };
+  (tipo === 'citacao' ? E.citacoes : E.notas).unshift(item); return item;
+}
+// Só uma citação favorita por roteiro: é ela que vai no balão do cartucho concluído.
+export function favoritar(E, id) {
+  const c = E.citacoes.find((x) => x.id === id); if (!c) return false;
+  const agora = !c.favorita; E.citacoes.filter((x) => x.roteiro_id === c.roteiro_id).forEach((x) => (x.favorita = false)); c.favorita = agora; return agora;
+}
+// Console: pilhas (só a primeira vez), switch OFF/ON (ligar = acordar; desligar = hibernar) e o switch da barra.
+export function porPilhas(E) { E.console.pilhas = true; E.console.ligado = false; }
+export function tirarPilhas(E) { E.console.pilhas = false; E.console.ligado = false; }   // o pet some do app; os dados ficam
+export function ligar(E, sim) { if (E.console.pilhas) E.console.ligado = !!sim; }
+export function usarConsole(E, sim) { E.console.usar = !!sim; }
+
+// ---------- guardar no aparelho (sem banco, ou como cópia do último estado do banco) ----------
+const CHAVE = 'flipkin.estado';
+export function carregar(armazem = globalThis.localStorage) {
+  try { const s = armazem && armazem.getItem(CHAVE); if (s) { const E = JSON.parse(s); if (E.versao === 1) return E; } } catch (e) { /* começa do exemplo */ }
+  return exemplo();
+}
+export function salvar(E, armazem = globalThis.localStorage) { try { armazem && armazem.setItem(CHAVE, JSON.stringify(E)); } catch (e) { /* sem armazenamento */ } }
+export function recomecar(armazem = globalThis.localStorage) { try { armazem && armazem.removeItem(CHAVE); } catch (e) { /* */ } return exemplo(); }

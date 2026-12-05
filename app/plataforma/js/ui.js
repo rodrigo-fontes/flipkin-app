@@ -1,0 +1,54 @@
+// FlipKin · peças de interface comuns: folha de baixo, aviso, dica retrô com seta e sons.
+export const $ = (s, r = document) => r.querySelector(s);
+export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+export const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Folha que sobe de baixo (registro, ficha do livro, nova citação, confirmações).
+export function abrirFolha(html) { const f = $('#folha'); f.innerHTML = '<div class="pega"></div>' + html; f.classList.add('on'); $('#veu').classList.add('on'); f.focus(); }
+export function fecharFolha() { $('#folha').classList.remove('on'); $('#veu').classList.remove('on'); }
+export const folhaAberta = () => $('#folha').classList.contains('on');
+
+// Aviso curto, no mesmo estilo retrô das dicas.
+export function aviso(msg) { const el = $('#aviso'); el.textContent = msg; el.classList.add('on'); clearTimeout(aviso.h); aviso.h = setTimeout(() => el.classList.remove('on'), 2800); }
+
+// DICA RETRÔ: o padrão de toda ajuda do app (decidido em 05/12). Caixa amarela com borda escura, sombra coral e letras de
+// pixel, perto do que explica, com uma seta de pixel piscando para o alvo. O alvo pode estar dentro do console (iframe).
+export function tirarDica() { document.querySelectorAll('.dica-retro').forEach((d) => d.remove()); }
+export function dica(alvo, html, lado = 'cima') {
+  tirarDica(); if (!alvo) return null;
+  const app = $('#app').getBoundingClientRect(), r = alvo.getBoundingClientRect();
+  let ox = 0, oy = 0;
+  if (alvo.ownerDocument !== document) { const f = [...document.querySelectorAll('iframe')].find((x) => x.contentDocument === alvo.ownerDocument); if (f) { const fr = f.getBoundingClientRect(); ox = fr.left; oy = fr.top; } }
+  const cx = r.left + ox + r.width / 2 - app.left, topo = r.top + oy - app.top, base = r.bottom + oy - app.top;
+  const el = document.createElement('div'); el.className = `dica-retro ${lado}`; el.setAttribute('role', 'note');
+  el.innerHTML = `<div class="caixa">${html}</div><i class="seta" aria-hidden="true"></i>`; $('#app').append(el);
+  const w = el.offsetWidth, h = el.offsetHeight, x = Math.max(10, Math.min(app.width - w - 10, cx - w / 2));
+  el.style.left = x + 'px'; el.style.top = (lado === 'cima' ? topo - h - 16 : base + 16) + 'px';
+  el.querySelector('.seta').style.left = Math.max(12, Math.min(w - 30, cx - x - 9)) + 'px';
+  return el;
+}
+
+// Sons sintetizados, no estilo do som do cartucho do console: mola da pilha, tampa e o switch da barra.
+let audio = null;
+export function som(tipo) {
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    const t = audio.currentTime;
+    const ruido = (dur, freq, vol, ini = 0) => {
+      const n = Math.floor(audio.sampleRate * dur), b = audio.createBuffer(1, n, audio.sampleRate), d = b.getChannelData(0);
+      for (let k = 0; k < n; k++) d[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / n, 4);
+      const src = audio.createBufferSource(), f = audio.createBiquadFilter(), v = audio.createGain();
+      src.buffer = b; f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = 2.5; v.gain.value = vol;
+      src.connect(f); f.connect(v); v.connect(audio.destination); src.start(t + ini);
+    };
+    const tom = (freq, dur, vol, ini = 0) => {
+      const o = audio.createOscillator(), v = audio.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(freq, t + ini);
+      o.frequency.exponentialRampToValueAtTime(freq * 0.5, t + ini + dur); v.gain.setValueAtTime(vol, t + ini); v.gain.exponentialRampToValueAtTime(0.0001, t + ini + dur);
+      o.connect(v); v.connect(audio.destination); o.start(t + ini); o.stop(t + ini + dur + 0.02);
+    };
+    if (tipo === 'clac') { ruido(0.035, 3200, 0.9); ruido(0.05, 1400, 0.5, 0.045); tom(180, 0.08, 0.25, 0.04); }
+    if (tipo === 'solta') { ruido(0.04, 2600, 0.8); tom(240, 0.06, 0.18, 0.02); }
+    if (tipo === 'tampa') { ruido(0.03, 900, 0.9); tom(110, 0.12, 0.35); ruido(0.02, 4000, 0.4, 0.06); }
+    if (tipo === 'chave') { ruido(0.025, 2200, 0.6); tom(320, 0.05, 0.15); }
+  } catch (e) { /* sem som */ }
+}

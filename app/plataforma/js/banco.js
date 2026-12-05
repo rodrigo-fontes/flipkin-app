@@ -1,0 +1,97 @@
+// FlipKin · o app lendo do banco (Issue #126). A função `plataforma` do Supabase devolve o estado de todos os roteiros
+// (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link da /traca),
+// vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
+// doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
+import { PAGINA_FOTO } from './exemplo.mjs';
+
+export const BANCOS = {
+  teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
+  producao: 'https://idgsnldpvvvnylioahox.supabase.co/functions/v1/plataforma',
+};
+const CHAVE = 'flipkin.chave', QUAL = 'flipkin.banco';
+const FASES = ['ovo', 'larvinha', 'lagarta', 'casulo', 'mariposa', 'sabia', 'campea'];   // as do motor da Traça no banco
+// Os países do banco vêm pelo nome (como na planilha); o mapa do app usa o código ISO para escrever o nome em cada língua.
+const PAISES = { 'Rússia': 'RU', 'EUA': 'US', 'Estados Unidos': 'US', 'França': 'FR', 'Tchéquia': 'CZ', 'Itália': 'IT', 'Argentina': 'AR',
+  'Reino Unido': 'GB', 'Áustria': 'AT', 'Grécia': 'GR', 'China': 'CN', 'Índia': 'IN', 'Japão': 'JP', 'Alemanha': 'DE', 'Espanha': 'ES',
+  'Brasil': 'BR', 'Colômbia': 'CO', 'México': 'MX', 'Portugal': 'PT', 'Irlanda': 'IE', 'Canadá': 'CA', 'Chile': 'CL', 'Peru': 'PE' };
+const pais = (nome) => (nome ? PAISES[nome] || nome : null);
+const ddmm = (iso) => (iso ? `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)}` : null);
+
+// A chave chega pelo link (#chave=… ou o #api=… do app de hoje, de onde sai o t=) e fica no aparelho.
+export function lerChave(local = globalThis.location, armazem = globalThis.localStorage) {
+  let chave = null, banco = null;
+  try {
+    const h = decodeURIComponent((local && local.hash) || '');
+    const m = h.match(/[#&]chave=([0-9a-f]{64})\b/) || h.match(/[?&]t=([0-9a-f]{64})\b/);
+    if (m) chave = m[1];
+    const b = h.match(/[#&]banco=(teste|producao)\b/); if (b) banco = b[1];
+    if (chave) armazem.setItem(CHAVE, chave); else chave = armazem.getItem(CHAVE);
+    if (banco) armazem.setItem(QUAL, banco); else banco = armazem.getItem(QUAL);
+  } catch (e) { /* sem armazenamento: só a chave do link, se houver */ }
+  return chave && /^[0-9a-f]{64}$/.test(chave) ? { chave, banco: BANCOS[banco] ? banco : 'teste' } : null;
+}
+// A pessoa cola em Ajustes o link que a /traca manda (ou só a chave). Devolve o acesso, ou null se não houver chave.
+export function guardarChave(texto, banco = 'teste', armazem = globalThis.localStorage) {
+  const v = String(texto || '').trim(), m = v.match(/^([0-9a-f]{64})$/) || v.match(/[?&#]t=([0-9a-f]{64})\b/) || v.match(/[#&]chave=([0-9a-f]{64})\b/);
+  if (!m) return null;
+  try { armazem.setItem(CHAVE, m[1]); armazem.setItem(QUAL, banco); } catch (e) { /* só nesta visita */ }
+  return { chave: m[1], banco: BANCOS[banco] ? banco : 'teste' };
+}
+export function esquecerChave(armazem = globalThis.localStorage) { try { armazem.removeItem(CHAVE); armazem.removeItem(QUAL); } catch (e) { /* */ } }
+
+async function pedir(acesso, corpo, buscar) {
+  const r = await buscar(BANCOS[acesso.banco], {
+    method: corpo ? 'POST' : 'GET', cache: 'no-store',
+    headers: { 'x-flipkin-chave': acesso.chave, ...(corpo ? { 'content-type': 'application/json' } : {}) },
+    ...(corpo ? { body: JSON.stringify(corpo) } : {}),
+  });
+  const dados = await r.json().catch(() => null);
+  if (!r.ok || !dados || dados.erro) throw Object.assign(new Error('banco'), { codigo: (dados && dados.erro) || 'rede', status: r.status });
+  return dados;
+}
+export const buscarEstado = (acesso, buscar = globalThis.fetch) => pedir(acesso, null, buscar).then(doBanco);
+// acao: pilhas | ligar | usar | encaixar. Devolve o console como ficou no banco.
+export const mudarConsole = (acesso, acao, valor, buscar = globalThis.fetch) => pedir(acesso, { acao, valor }, buscar).then((d) => d.console);
+
+// As páginas de cada um dos 7 dias que terminam em hoje.
+function semana(leituras, hoje) {
+  const base = Date.parse(hoje + 'T12:00:00Z');
+  return [...Array(7)].map((_, i) => {
+    const dia = new Date(base - (6 - i) * 864e5).toISOString().slice(0, 10);
+    return leituras.filter((l) => l.dia === dia).reduce((s, l) => s + Math.max(0, l.sessao || 0), 0);
+  });
+}
+function livroDoBanco(l) {
+  // A estante junta pausados e abandonados em PARADOS (o banco distingue; o app ainda não).
+  return { ...l, status: l.status === 'pausado' ? 'abandonado' : l.status, pais: pais(l.pais_autor || l.pais), pais_autor: pais(l.pais_autor),
+    paginas: l.paginas || 0, pagina_atual: l.pagina_atual || 0, progresso: Number(l.progresso) || 0 };
+}
+
+export function doBanco(b) {
+  if (!b || b.versao !== 2) throw Object.assign(new Error('banco'), { codigo: 'versao' });
+  const c = b.console || {}, pilhas = !!c.pilhas;
+  const roteiros = (b.roteiros || []).map((r) => {
+    const e = r.estado_app || {}, livros = (e.livros || []).map(livroDoBanco), leituras = e.leituras || [];
+    const sem = semana(leituras, b.hoje), p = e.painel || {};
+    const cart = r.cartucho || {};
+    const pet = pilhas && e.pet ? { ...e.pet, nFase: Math.min(4, Math.max(0, FASES.indexOf(e.pet.fase))) } : { fase: 'ovo', nFase: 0, estado: 'dormindo' };
+    return {
+      id: r.id, nome: r.nome,
+      cartucho: { semente: cart.semente || r.id, especie: cart.especie || 'mariposa', numero: cart.numero || 1, no_console: r.id === c.encaixado,
+        estado: cart.estado === 'em_andamento' ? 'andamento' : cart.estado || 'vazio', data: ddmm(cart.concluido_em || r.concluido_em) },
+      estado_app: { ...e, livros, leituras, pet,
+        painel: { ...p, paginasRoteiro: livros.reduce((s, l) => s + (l.paginas_contadas ?? l.paginas), 0), livrosTotal: p.livrosTotal ?? livros.length,
+          semana: sem, hojePaginas: sem[6], meta: p.meta || r.meta_data || null } },
+    };
+  });
+  return {
+    versao: 1, fonte: 'banco', hoje: b.hoje,
+    pessoa: { ...b.pessoa, lembrete_hora: b.pessoa && b.pessoa.lembrete_hora != null ? String(b.pessoa.lembrete_hora).padStart(2, '0') + ':00' : '—', cadastrado: true },
+    console: { pilhas, ligado: pilhas && !!c.ligado, usar: c.usar !== false, encaixado: c.encaixado || null, desligou_em: c.desligou_em || null, companheiro: c.companheiro || null },
+    roteiros, avulsos: (b.avulsos || []).map(livroDoBanco), desejos: [],
+    notas: (b.notas || []).map((n) => ({ ...n, pagina: n.pagina ?? null })),
+    citacoes: (b.citacoes || []).map((x) => ({ ...x, cor: x.cor || 'amarelo', favorita: !!x.favorita })),
+    conquistas: (b.conquistas || []).map((k) => ({ nome: k.chave.replace(/_/g, ' '), data: ddmm(k.ganha_em).slice(0, 5), cor: '#ffd23f', marca: '★', ganha: true })),
+    catalogo: [], paginaFoto: PAGINA_FOTO.slice(),
+  };
+}

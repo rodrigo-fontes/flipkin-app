@@ -1,0 +1,214 @@
+// FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
+import * as D from './dados.js';
+import * as T from './telas.js';
+import { carregarTextos, catalogoAtual, t, linguaAtual } from './textos.js';
+import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js';
+import { ESPECIES } from '../../pets/especies.mjs';
+import { cartucho } from '../../cartucho/rotulo.mjs';
+import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole } from './banco.js';
+
+let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
+const V = { aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', filtroMural: 'todas', reg: null, novo: null, nova: null, cad: null };
+let textos = { lingua: 'pt', catalogo: {} };
+let acesso = lerChave();
+// Com a chave do banco, as mudanças do console (pilhas, ligar e hibernar, usar, cartucho encaixado) vão para o banco,
+// na ordem certa; o resto ainda fica só neste aparelho (Issue #135). Sem chave, tudo fica no aparelho.
+let noBanco = null, fila = Promise.resolve();
+const retrato = () => ({ pilhas: E.console.pilhas, ligado: E.console.ligado, usar: E.console.usar,
+  encaixado: (E.roteiros.find((r) => r.cartucho.no_console) || {}).id || null });
+function sincronizar() {
+  if (E.fonte !== 'banco' || !acesso || !noBanco) return;
+  const agora = retrato(), antes = noBanco, mudas = [];
+  if (agora.pilhas !== antes.pilhas) mudas.push(['pilhas', agora.pilhas]);
+  if (agora.ligado !== (antes.ligado && agora.pilhas) && agora.pilhas) mudas.push(['ligar', agora.ligado]);
+  if (agora.usar !== antes.usar) mudas.push(['usar', agora.usar]);
+  if (agora.encaixado !== antes.encaixado) mudas.push(['encaixar', agora.encaixado]);
+  if (!mudas.length) return;
+  noBanco = agora;
+  fila = fila.then(async () => { for (const [a, v] of mudas) await mudarConsole(acesso, a, v); })
+    .catch(() => aviso(t('app.banco.console_falhou')));
+}
+const salvar = () => { D.salvar(E); sincronizar(); };
+
+async function trocarLingua(l) {
+  const lingua = await carregarTextos(l); textos = { lingua, catalogo: catalogoAtual() };
+  E.pessoa.lingua = lingua; salvar(); desenhar();
+}
+
+// ---------- desenho ----------
+function desenhar() {
+  $('#abas').innerHTML = T.abas(E, V.aba);
+  $('#registrar').classList.toggle('oculto', (V.aba === 'roteiro' && V.sub === 'novo') || (V.aba === 'console' && !E.console.pilhas));
+  $('#registrar').lastChild.textContent = t('app.registro.botao');
+  if (V.aba === 'console') { $('#tela').style.display = 'none'; mostrarConsole(); return; }
+  esconderConsole(); tirarDica(); $('#tela').style.display = '';
+  const html = { painel: () => T.painel(E), estante: () => T.estante(E, V), roteiro: () => (V.sub === 'novo' ? T.novoRoteiro(E, V.novo) : T.roteiroTela(E, V.rot, textos)),
+    mapa: () => T.mapa(E), mais: () => T.mais(E, V.sub, V) }[V.aba]();
+  $('#tela').innerHTML = html; $('#tela').scrollTop = 0; pintarMini();
+}
+function ir(aba, sub = null) {
+  fecharFolha();
+  if (aba === 'console' && !E.console.usar) { D.usarConsole(E, true); salvar(); }
+  if (aba === 'console' && V.aba !== 'console') V.abaAntes = V.aba;
+  V.aba = aba; V.sub = sub; desenhar();
+}
+// O pet pequeno na tira de LCD do Painel (o mesmo motor da tela de pontos).
+let tMini = 0;
+function pintarMini() {
+  document.querySelectorAll('.mini-lcd').forEach((cv) => {
+    const r = D.noConsole(E), esp = T.especie(r.cartucho.especie), c = cv.getContext('2d');
+    const buf = quadro(esp, E.console.pilhas ? r.estado_app.pet.nFase || 0 : 0, 'parado', tMini % 12);
+    c.fillStyle = '#c9cfa0'; c.fillRect(0, 0, 88, 64); c.fillStyle = '#2f3a1f';
+    for (let i = 0; i < buf.length; i++) if (buf[i]) c.fillRect((i % LARGURA) * 2, ((i / LARGURA) | 0) * 2, 2, 2);
+  });
+  tMini++;
+}
+setInterval(pintarMini, 500);
+
+// ---------- registro ----------
+function abrirRegistro(livroId) {
+  const op = D.paraRegistrar(E), id = livroId || (op[0] && op[0].livro_id), l = id && D.livro(E, id);
+  V.reg = { livro: id, dia: 'hoje', crono: V.reg && V.reg.crono, pagina: l ? Math.min(l.paginas, (l.pagina_atual || 0) + 10) : 0 };
+  mostrarRegistro();
+}
+function mostrarRegistro() { abrirFolha(T.registro(E, V.reg)); atualizarResumo(); }
+function atualizarResumo() { const el = $('#regResumo'); if (el) el.textContent = T.resumoRegistro(E, V.reg, +$('#pagReg').value); }
+function salvarRegistro() {
+  const res = D.registrar(E, { livroId: V.reg.livro, pagina: +$('#pagReg').value });
+  if (res.erro === 'igual') return aviso(t('app.registro.nada_novo'));
+  if (res.erro === 'menor') return aviso(t('app.registro.menor'));
+  if (res.erro) return;
+  const l = D.livro(E, V.reg.livro); salvar(); V.reg = null; fecharFolha(); desenhar();
+  const r = l && l.rot ? D.roteiro(E, l.rot) : null, pag = t('unidades.paginas', { n: res.n }, res.n);
+  aviso(D.petLigado(E) && r ? t('app.registro.salvo_pet', { paginas: pag, pet: T.especie(r.cartucho.especie).nome[linguaAtual()] }) : t('app.registro.salvo', { paginas: pag }));
+}
+
+// ---------- roteiro novo ----------
+async function criarRoteiro() {
+  const r = D.criarRoteiro(E, V.novo); salvar();
+  if (!E.console.pilhas) { V.novo = null; V.rot = r.id; ir('roteiro'); return aviso(t('app.novo.criado')); }
+  const caixa = $('#sorteio'), btn = $('#criarBtn'); btn.disabled = true;
+  for (let k = 0; k < 15; k++) {                                   // o sorteio do pet: cartuchos passando, e o lacrado fica
+    caixa.innerHTML = cartucho({ ...T.dadosCartucho(E, r, textos), especie: ESPECIES[k % ESPECIES.length], semente: r.cartucho.semente + k });
+    await new Promise((ok) => setTimeout(ok, 110));
+  }
+  caixa.innerHTML = cartucho(T.dadosCartucho(E, r, textos));
+  btn.outerHTML = `<button class="btn cheio" data-acao="ver_novo" data-arg="${r.id}">${esc(t('app.novo.ver'))}</button>`;
+  aviso(t('app.novo.lacrado', { n: String(r.cartucho.numero).padStart(3, '0') }));
+}
+
+// ---------- notas e citações ----------
+function abrirNova(tipo) {
+  const livros = D.todosLivros(E).filter((l) => l.status !== 'a_ler');
+  V.nova = { tipo, livro: (livros.find((l) => l.status === 'lendo') || livros[0] || {}).livro_id, cor: 'amarelo', linhas: [], texto: '', pagina: '' };
+  abrirFolha(T.novaNota(E, V.nova));
+}
+
+// ---------- cadastro ----------
+function abrirCadastro() {
+  V.cad = V.cad || { passo: 1, nome: '', lingua: linguaAtual(), idade: null, pet: null, termos: false };
+  let el = $('#cad'); if (!el) { el = document.createElement('div'); el.id = 'cad'; el.className = 'cad'; $('#app').append(el); }
+  const c = V.cad, passos = `<div class="passos">${[1, 2, 3, 4].map((i) => `<i class="${i <= c.passo ? 'on' : ''}"></i>`).join('')}</div>`;
+  const h1 = (k) => `<h1>${esc(t(k))}</h1>`;
+  el.innerHTML = ({
+    1: `<div class="logo"><p class="word">FlipKin</p><span class="bars"><i></i><i></i><i></i><i></i></span></div><p class="lema">${esc(t('app.cad.lema'))}</p>
+      <h1 class="grande">${esc(t('app.cad.chamada'))}</h1><p class="fraco">${esc(t('app.cad.sub'))}</p>
+      <button class="btn cheio" data-acao="cad_passo" data-arg="2">${esc(t('app.cad.google'))}</button>
+      ${c.enviado ? `<div class="aviso-lcd">${esc(t('app.cad.link_enviado'))}</div>` : `<label class="campo"><span class="rot">${esc(t('app.cad.email'))}</span><input class="lcdin" data-campo="cad_email" type="email" autocomplete="email"></label><button class="btn ghost cheio" data-acao="cad_email">${esc(t('app.cad.receber_link'))}</button>`}`,
+    2: `${passos}${h1('app.cad.sobre')}
+      <label class="campo"><span class="rot">${esc(t('app.cad.nome'))}</span><input class="lcdin" data-campo="cad_nome" value="${esc(c.nome)}"></label>
+      <div class="campo"><span class="rot">${esc(t('app.ajustes.lingua'))}</span><div class="seg">${[['pt', 'PORTUGUÊS'], ['en', 'ENGLISH'], ['es', 'ESPAÑOL']].map(([k, n]) => `<button aria-pressed="${c.lingua === k}" data-acao="cad_lingua" data-arg="${k}">${n}</button>`).join('')}</div></div>
+      <div class="campo"><span class="rot">${esc(t('app.cad.idade'))}</span><div class="seg"><button aria-pressed="${c.idade === 'adulto'}" data-acao="cad_idade" data-arg="adulto">${esc(t('app.cad.adulto'))}</button><button aria-pressed="${c.idade === 'menor'}" data-acao="cad_idade" data-arg="menor">${esc(t('app.cad.menor'))}</button></div></div>
+      ${c.idade === 'menor' ? `<div class="aviso-lcd">${esc(t('app.cad.menor_texto'))}</div>` : ''}
+      <button class="btn cheio" data-acao="cad_passo" data-arg="3" ${c.idade === 'adulto' && c.nome.trim() ? '' : 'disabled'}>${esc(t('app.geral.continuar'))}</button>`,
+    3: `${passos}${h1('app.cad.quer_pet')}<p class="fraco">${esc(t('app.cad.quer_pet_texto'))}</p>
+      <div class="escolha"><button aria-pressed="${c.pet === true}" data-acao="cad_pet" data-arg="1"><canvas class="mini-lcd" width="88" height="64"></canvas><b>${esc(t('app.cad.quero_pet'))}</b><small>${esc(t('app.cad.quero_pet_sub'))}</small></button>
+      <button aria-pressed="${c.pet === false}" data-acao="cad_pet" data-arg="0"><b>${esc(t('app.cad.so_leitura'))}</b><small>${esc(t('app.cad.so_leitura_sub'))}</small></button></div>
+      <button class="btn cheio" data-acao="cad_passo" data-arg="4" ${c.pet === null ? 'disabled' : ''}>${esc(t('app.geral.continuar'))}</button>`,
+    4: `${passos}${h1('app.cad.combinado')}<section class="cartao"><p>${esc(t('app.cad.lgpd_1'))}</p><p>${esc(t('app.cad.lgpd_2'))}</p><p>${esc(t('app.cad.lgpd_3'))}</p></section>
+      <label class="linha"><input type="checkbox" data-campo="cad_termos" ${c.termos ? 'checked' : ''}> ${esc(t('app.cad.aceito'))}</label>
+      <button class="btn cheio" data-acao="cad_fim">${esc(t('app.cad.comecar'))}</button>`,
+  })[c.passo] + (c.passo > 1 ? `<button class="btn ghost sm sem-borda" data-acao="cad_passo" data-arg="${c.passo - 1}">${esc(t('app.geral.voltar'))}</button>` : '');
+  pintarMini();
+}
+
+// ---------- cliques ----------
+const ACOES = {
+  ir: (a) => ir(a), sub: (a) => ir('mais', a), filtro: (a) => { V.filtro = a; desenhar(); }, fmural: (a) => { V.filtroMural = a; desenhar(); },
+  rot: (a) => { V.rot = a; desenhar(); }, livro: (a) => abrirFolha(T.fichaLivro(E, a)), fechar: () => fecharFolha(),
+  status: (a) => { const [id, s] = a.split(':'); D.mudarStatus(E, id, s); salvar(); fecharFolha(); desenhar(); aviso(t('app.estante.atualizada')); },
+  mover: (a) => { const [id, i, d] = a.split(':'); if (D.mover(E, id, +i, +d)) { salvar(); desenhar(); } },
+  por_console: (a) => { D.porNoConsole(E, a); salvar(); desenhar(); aviso(t('app.roteiro.no_console')); },
+  chave: () => { D.usarConsole(E, !E.console.usar); salvar(); som('chave'); if (!E.console.usar && V.aba === 'console') V.aba = 'painel'; desenhar(); },
+  agora_nao: () => { tirarDica(); ir(V.abaAntes || 'painel'); },
+  // registro
+  registrar: (a) => abrirRegistro(a), reglivro: (a) => abrirRegistro(a),
+  pag: (a) => { const p = $('#pagReg'); p.value = Math.max(0, +p.value + +a); V.reg.pagina = +p.value; atualizarResumo(); },
+  maispag: (a) => { const l = D.livro(E, V.reg.livro), p = $('#pagReg'); p.value = Math.min(l.paginas, (l.pagina_atual || 0) + +a); V.reg.pagina = +p.value; atualizarResumo(); },
+  fimlivro: () => { const p = $('#pagReg'); p.value = D.livro(E, V.reg.livro).paginas; V.reg.pagina = +p.value; atualizarResumo(); },
+  dia: (a) => { V.reg.dia = a; V.reg.pagina = +$('#pagReg').value; mostrarRegistro(); },
+  crono: () => { V.reg.pagina = +$('#pagReg').value; V.reg.crono = V.reg.crono ? null : Date.now(); mostrarRegistro(); aviso(t(V.reg.crono ? 'app.registro.crono_ligado' : 'app.registro.crono_parado')); },
+  salvar: salvarRegistro,
+  // roteiro novo
+  novo: () => { V.novo = { passo: 1, nome: '', prazo: '', livros: [], busca: '' }; ir('roteiro', 'novo'); },
+  passo: (a) => { V.novo.passo = +a; desenhar(); }, criar: criarRoteiro, ver_novo: (a) => { V.novo = null; V.rot = a; ir('roteiro'); },
+  escolher: (a) => { const n = V.novo, i = n.livros.findIndex((x) => x.id === a); if (i >= 0) n.livros.splice(i, 1); else { const l = D.livro(E, a), c = E.catalogo.find((x) => x.id === a), b = l || c; n.livros.push({ id: a, titulo: b.titulo, autor: b.autor, paginas: b.paginas, pais: b.pais }); } desenhar(); },
+  nmover: (a) => { const [i, d] = a.split(':').map(Number), ls = V.novo.livros, j = i + d; if (j < 0 || j >= ls.length) return; [ls[i], ls[j]] = [ls[j], ls[i]]; desenhar(); },
+  // notas e citações
+  fav: (a) => { const on = D.favoritar(E, a); salvar(); desenhar(); aviso(t(on ? 'app.mural.virou_favorita' : 'app.mural.deixou_favorita')); },
+  nova: (a) => abrirNova(a), foto: () => { V.nova.foto = true; V.nova.pagina = V.nova.pagina || 93; abrirFolha(T.novaNota(E, V.nova)); },
+  cor: (a) => { V.nova.cor = a; abrirFolha(T.novaNota(E, V.nova)); },
+  linha: (a, el) => { const i = +a, n = V.nova; n.linhas = n.linhas.includes(i) ? n.linhas.filter((x) => x !== i) : [...n.linhas, i].sort((x, y) => x - y); el.classList.toggle('on'); n.texto = n.linhas.map((k) => E.paginaFoto[k]).join(' '); $('[data-campo="nova_texto"]').value = n.texto; },
+  salvar_nova: () => { const n = V.nova, item = D.guardarNota(E, { tipo: n.tipo, livroId: n.livro, texto: n.texto, pagina: n.pagina, cor: n.cor }); if (!item) return aviso(t('app.nova.vazio')); salvar(); fecharFolha(); ir('mais', n.tipo === 'citacao' ? 'mural' : 'notas'); aviso(t('app.nova.guardada')); },
+  // ajustes
+  lingua: (a) => trocarLingua(a), tirar: () => abrirFolha(T.confirmarTirar()),
+  tirar_sim: async () => { fecharFolha(); D.usarConsole(E, true); V.abaAntes = 'mais'; V.aba = 'console'; $('#abas').innerHTML = T.abas(E, V.aba); $('#tela').style.display = 'none'; $('#registrar').classList.add('oculto'); await tirarPilhas(); },
+  conectar: async () => {
+    const novo = guardarChave($('#campoChave').value); $('#campoChave').value = '';
+    if (!novo) return aviso(t('app.ajustes.chave_errada'));
+    acesso = novo;
+    if (await lerDoBanco()) { alinharConsole(); V.aba = 'painel'; V.sub = null; desenhar(); aviso(t('app.ajustes.conectado')); } else { esquecerChave(); acesso = null; }
+  },
+  desconectar: () => { esquecerChave(); acesso = null; E = D.recomecar(); E.especies = ESPECIES.map((e) => e.id); noBanco = null; alinharConsole(); V.aba = 'painel'; V.sub = null; desenhar(); aviso(t('app.ajustes.desconectado')); },
+  recomecar: () => { E = D.recomecar(); E.especies = ESPECIES.map((e) => e.id); V.aba = 'painel'; V.sub = null; desenhar(); aviso(t('app.ajustes.recomecado')); },
+  // cadastro
+  cad_passo: (a) => { V.cad.passo = +a; abrirCadastro(); }, cad_email: () => { const v = ($('[data-campo="cad_email"]').value || '').trim(); if (!/.+@.+\..+/.test(v)) return aviso(t('app.cad.email_errado')); V.cad.enviado = true; abrirCadastro(); },
+  cad_lingua: async (a) => { V.cad.lingua = a; await carregarTextos(a); abrirCadastro(); }, cad_idade: (a) => { V.cad.idade = a; abrirCadastro(); }, cad_pet: (a) => { V.cad.pet = a === '1'; abrirCadastro(); },
+  cad_fim: () => { if (!V.cad.termos) return aviso(t('app.cad.falta_termos')); E.pessoa.nome = V.cad.nome.trim(); E.pessoa.lingua = V.cad.lingua; E.pessoa.cadastrado = true; salvar(); const destino = V.cad.pet ? 'console' : 'painel'; V.cad = null; $('#cad').remove(); if (location.hash === '#cadastro') history.replaceState(null, '', location.pathname); trocarLingua(E.pessoa.lingua).then(() => ir(destino)); },
+};
+document.addEventListener('click', (ev) => {
+  const el = ev.target.closest('[data-acao]'); if (!el || el.disabled) return;
+  const f = ACOES[el.dataset.acao]; if (f) { ev.preventDefault(); f(el.dataset.arg, el); }
+});
+document.addEventListener('input', (ev) => {
+  const el = ev.target.closest('[data-campo]'); if (!el) return;
+  const v = el.type === 'checkbox' ? el.checked : el.value, c = el.dataset.campo;
+  if (c === 'busca' || c === 'novo_busca') {
+    if (c === 'busca') V.busca = v; else V.novo.busca = v;
+    const pos = el.selectionStart; desenhar(); const n = $(`[data-campo="${c}"]`); n.focus(); n.setSelectionRange(pos, pos);
+  } else if (c === 'novo_nome') V.novo.nome = v; else if (c === 'novo_prazo') V.novo.prazo = v;
+  else if (c === 'pagina') { V.reg.pagina = +v; atualizarResumo(); }
+  else if (c === 'nova_livro') V.nova.livro = v; else if (c === 'nova_texto') V.nova.texto = v; else if (c === 'nova_pagina') V.nova.pagina = v;
+  else if (c === 'cad_nome') { V.cad.nome = v; const b = $('#cad [data-arg="3"]'); if (b) b.disabled = !(V.cad.idade === 'adulto' && v.trim()); }
+  else if (c === 'cad_termos') V.cad.termos = v;
+});
+$('#veu').addEventListener('click', fecharFolha);
+$('#registrar').addEventListener('click', () => abrirRegistro());
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fecharFolha(); });
+
+// Lê tudo do banco; se falhar, segue com o que o aparelho tem.
+async function lerDoBanco() {
+  try {
+    E = await buscarEstado(acesso); E.banco = acesso.banco; E.especies = ESPECIES.map((e) => e.id); noBanco = retrato(); D.salvar(E);
+    return true;
+  } catch (e) { aviso(t(e.codigo === 'chave' ? 'app.ajustes.chave_recusada' : 'app.banco.falhou')); return false; }
+}
+
+// ---------- começo ----------
+(async () => {
+  if (acesso) await lerDoBanco();
+  await trocarLingua(E.pessoa.lingua || (navigator.language || 'pt').slice(0, 2));
+  iniciarConsole({ get E() { return E; }, salvar, mudou: (o) => { desenhar(); if (o === 'ligou') aviso(t('app.pilhas.ligado')); if (o === 'hibernou') aviso(t('app.pilhas.hibernando')); if (o === 'tirou') aviso(t('app.pilhas.tirou')); } });
+  if (location.hash === '#cadastro' || E.pessoa.cadastrado === false) abrirCadastro();
+})();

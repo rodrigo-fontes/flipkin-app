@@ -1,0 +1,129 @@
+// FlipKin · a aba Console. O console é o app de hoje, sem mudar o aparelho, numa página própria (console/index.html,
+// gerada por ferramentas/console_plataforma.mjs a partir do roteiro-de-leitura-bot) carregada dentro do app.
+// Sem pilhas, ele abre de costas, com as 4 pilhas AA na mesa; tocar nelas põe uma de cada vez, a tampa fecha devagar e ele
+// desvira (virarConsole, a animação dele), desligado. O switch OFF/ON dele liga (acorda) e desliga (hiberna) o pet.
+import * as D from './dados.js';
+import { t } from './textos.js';
+import { $, esc, espera, dica, tirarDica, som } from './ui.js';
+
+const CSS_PILHAS = `
+.game .costas .tampa{transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity .6s}
+.game.abrindo .costas .tampa{transform:translateY(116%) rotate(4deg);opacity:0}
+.compart{position:absolute;left:20%;right:16%;top:63%;bottom:4%;background:#3a3742;border-radius:3px;box-shadow:inset 0 3px 6px rgba(0,0,0,.6);display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:7px}
+.compart .vaga{position:relative;border-radius:4px;background:rgba(255,255,255,.05)}
+.compart .vaga::before,.compart .vaga::after{content:'';position:absolute;left:30%;right:30%;height:4px;background:repeating-linear-gradient(90deg,#c9c9cf 0 1px,transparent 1px 3px)}
+.compart .vaga::before{top:-4px}.compart .vaga::after{bottom:-4px}
+.mesa{position:absolute;left:0;right:0;bottom:3%;display:flex;gap:14px;justify-content:center;align-items:flex-end;z-index:6}
+.mesa .aa{cursor:pointer}
+.aa{position:relative;flex:none;border-radius:5px 5px 4px 4px;background:linear-gradient(90deg,#111015 0%,#3d3b45 22%,#5a5866 30%,#2b2a32 55%,#18171c 100%);box-shadow:2px 4px 0 rgba(0,0,0,.35)}
+.aa::before{content:'';position:absolute;left:32%;right:32%;top:-5px;height:6px;border-radius:2px 2px 0 0;background:linear-gradient(90deg,#8d8c94,#e9e8ee 40%,#a8a7af)}
+.aa .rot{position:absolute;left:0;right:0;top:14%;bottom:20%;background:linear-gradient(90deg,#b9361e 0%,#e85a3c 25%,#ff8a6b 32%,#e85a3c 50%,#a8301a 100%);overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:5px}
+.aa .rot b{font:400 10px Silkscreen,monospace;color:#fff;line-height:1}
+.aa .rot i{width:100%;height:5px;background:linear-gradient(90deg,#c9a01f,#ffd23f 30%,#c9a01f)}
+.aa .rot span{font:400 7px Silkscreen,monospace;color:#fff;white-space:nowrap;writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.1em;opacity:.9}
+.aa .base{position:absolute;left:0;right:0;bottom:0;height:7px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#77767e,#d8d7de 35%,#8f8e96)}
+.compart .aa{position:absolute;inset:0;width:100%!important;height:100%!important;box-shadow:none}
+.compart .aa.invertida{transform:rotate(180deg)}`;
+const pilhaHTML = () => `<div class="aa" role="button" tabindex="0" aria-label="${esc(t('app.pilhas.pilha'))}"><span class="rot"><b>AA</b><i></i><span>FLIPKIN 1.5V</span></span><span class="base"></span></div>`;
+
+let f = null, cena = null, ctx = null;   // ctx: { E, salvar, mudou, voltar }
+export function iniciarConsole(contexto) {
+  ctx = contexto;
+  porSwitch(ctx.E.console.pilhas && ctx.E.console.ligado);   // o console nasce na posição certa do switch (sem pilhas, desligado)
+  f = document.createElement('iframe'); f.className = 'console carregando'; f.title = t('app.abas.console'); f.src = new URL('../console/index.html', import.meta.url);
+  f.addEventListener('load', () => f.classList.remove('carregando'), { once: true });
+  f.classList.add('fora'); $('#tela').after(f);   // escondido sem display:none, para o console desenhar com o tamanho certo
+  setInterval(lerSwitch, 600);
+}
+// Depois de trocar de estado de uma vez (conectar ao banco), o console recomeça na posição certa do switch.
+export function alinharConsole() {
+  if (!f || !ctx) return;
+  porSwitch(ctx.E.console.pilhas && ctx.E.console.ligado);
+  try { f.contentWindow.location.reload(); } catch (e) { /* ainda carregando */ }
+}
+const carregado = () => (f.contentWindow && f.contentWindow.virarConsole ? Promise.resolve() : new Promise((r) => f.addEventListener('load', r, { once: true })));
+export function esconderConsole() { if (f) f.classList.add('fora'); }
+
+// O switch OFF/ON do console grava em traca.ligada; o app acompanha (no banco, Issue #126).
+function lerSwitch() {
+  if (!ctx || !ctx.E.console.pilhas) return;
+  let v = null; try { v = localStorage.getItem('traca.ligada'); } catch (e) { /* */ }
+  const ligado = v !== 'false';
+  if (ligado === ctx.E.console.ligado) return;
+  D.ligar(ctx.E, ligado); ctx.salvar(); tirarDica(); ctx.mudou(ligado ? 'ligou' : 'hibernou');
+}
+const porSwitch = (v) => { try { localStorage.setItem('traca.ligada', JSON.stringify(v)); } catch (e) { /* */ } };
+
+export async function mostrarConsole() {
+  f.classList.remove('fora');
+  if (ctx.E.console.pilhas) return;
+  await carregado(); if (ctx.E.console.pilhas || f.classList.contains('fora')) return;
+  costasSemAnimar(); await espera(60);
+  const { mesa } = montar(false);
+  dica(mesa, `<b>${esc(t('app.pilhas.sem_pilhas'))}</b>${esc(t('app.pilhas.dica_pet'))}<button class="agora-nao" data-acao="agora_nao">${esc(t('app.geral.agora_nao'))}</button>`, 'cima');
+}
+function costasSemAnimar() {
+  const d = f.contentDocument, jogo = d.querySelector('.game'); if (!jogo || jogo.classList.contains('verso')) return;
+  jogo.style.transition = 'none'; jogo.classList.add('verso', 'plano'); d.getElementById('stage').classList.add('de-costas');
+  d.getElementById('costas').setAttribute('aria-hidden', 'false'); void jogo.offsetWidth; jogo.style.transition = '';
+}
+function montar(dentro) {
+  const d = f.contentDocument, jogo = d.querySelector('.game');
+  if (!d.getElementById('cssPilhas')) { const st = d.createElement('style'); st.id = 'cssPilhas'; st.textContent = CSS_PILHAS; d.head.append(st); }
+  const miolo = d.querySelector('#costas .miolo');
+  let comp = miolo.querySelector('.compart');
+  if (!comp) { comp = d.createElement('div'); comp.className = 'compart'; comp.innerHTML = '<span class="vaga"></span>'.repeat(4); miolo.insertBefore(comp, miolo.querySelector('.tampa')); }
+  let mesa = d.querySelector('.mesa'); if (!mesa) { mesa = d.createElement('div'); mesa.className = 'mesa'; d.getElementById('stage').append(mesa); }
+  if (!dentro && !mesa.children.length && !comp.querySelector('.aa')) mesa.innerHTML = pilhaHTML().repeat(4);
+  if (dentro && !comp.querySelector('.aa')) [...comp.children].forEach((v, i) => { v.innerHTML = pilhaHTML(); v.firstChild.classList.toggle('invertida', i % 2 === 1); });
+  const v = comp.children[0].getBoundingClientRect();
+  d.querySelectorAll('.aa').forEach((b) => { b.style.width = v.width + 'px'; b.style.height = v.height + 'px'; });
+  mesa.querySelectorAll('.aa').forEach((b) => { b.onclick = porPilhas; b.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') porPilhas(); }; });
+  cena = { w: f.contentWindow, d, jogo, comp, mesa };
+  return cena;
+}
+const voo = (b, de, para, inverso) => b.animate(inverso
+  ? [{ transform: `translate(${de.x}px,${de.y}px) rotate(${de.r}deg)` }, { transform: `translate(${de.x}px,${de.y - 18}px) rotate(${de.r}deg)`, offset: 0.2 }, { transform: 'translate(0,-18px) rotate(0deg)', offset: 0.8 }, { transform: 'translate(0,0) rotate(0deg)' }]
+  : [{ transform: 'translate(0,0) rotate(0deg)' }, { transform: 'translate(0,-18px) rotate(0deg)', offset: 0.2 }, { transform: `translate(${para.x}px,${para.y - 18}px) rotate(${para.r}deg)`, offset: 0.8 }, { transform: `translate(${para.x}px,${para.y}px) rotate(${para.r}deg)` }],
+  { duration: 1100, easing: 'cubic-bezier(.45,.05,.3,1)', fill: inverso ? 'none' : 'forwards' }).finished;
+
+// Uma pilha de cada vez: sobe da mesa, vai até a vaga e desce no lugar (clac), com pausa; no fim a tampa fecha devagar.
+async function porPilhas() {
+  if (!cena || cena.ocupado) return; cena.ocupado = true; tirarDica();
+  const { jogo, comp, mesa, w, d } = cena;
+  jogo.classList.add('abrindo'); som('solta'); await espera(1100);
+  const pilhas = [...mesa.children], vagas = [...comp.children];
+  for (let i = 0; i < pilhas.length; i++) {
+    const b = pilhas[i], a = b.getBoundingClientRect(), v = vagas[i].getBoundingClientRect(), r = i % 2 ? 180 : 0;
+    await voo(b, null, { x: v.left - a.left, y: v.top - a.top, r }, false);
+    b.getAnimations().forEach((x) => x.cancel()); b.onclick = null; b.classList.toggle('invertida', r === 180); vagas[i].append(b); som('clac');
+    await espera(420);
+  }
+  await espera(500); jogo.classList.remove('abrindo'); await espera(950); som('tampa'); await espera(600);
+  D.porPilhas(ctx.E); porSwitch(false); ctx.salvar(); cena = null;
+  w.virarConsole(); await espera(1200);
+  ctx.mudou('pilhas');
+  dica(d.getElementById('sLiga'), `<b>${esc(t('app.pilhas.ligue_aqui'))}</b>${esc(t('app.pilhas.ligue_texto'))}`, 'baixo');
+}
+// Tirar as pilhas (depois da confirmação): vira de costas, a tampa abre e as pilhas saem. O pet some; os dados ficam.
+export async function tirarPilhas() {
+  f.classList.remove('fora'); await carregado();
+  const jogo = f.contentDocument.querySelector('.game');
+  if (!jogo.classList.contains('verso')) { f.contentWindow.virarConsole(); await espera(1200); }
+  const { comp, mesa } = montar(true); cena.ocupado = true;
+  await espera(400); jogo.classList.add('abrindo'); som('solta'); await espera(1100);
+  const vagas = [...comp.children];
+  for (let i = 0; i < vagas.length; i++) {
+    const b = vagas[i].querySelector('.aa'); if (!b) continue;
+    const a = b.getBoundingClientRect(); b.classList.remove('invertida'); mesa.append(b);
+    const c = b.getBoundingClientRect(); som('clac');
+    await voo(b, { x: a.left - c.left, y: a.top - c.top, r: i % 2 ? 180 : 0 }, null, true);
+    b.onclick = porPilhas; await espera(420);
+  }
+  await espera(500); jogo.classList.remove('abrindo'); await espera(950); som('tampa');
+  D.tirarPilhas(ctx.E); try { localStorage.removeItem('traca.ligada'); } catch (e) { /* */ } ctx.salvar();
+  cena.ocupado = false; ctx.mudou('tirou');
+  dica(mesa, `<b>${esc(t('app.pilhas.sem_pilhas'))}</b>${esc(t('app.pilhas.dica_guardado'))}`, 'cima');
+}
+// O pet pequeno na tira de LCD do Painel usa o mesmo motor da tela de pontos.
+export { quadro, LARGURA } from '../../pets/motor.mjs';

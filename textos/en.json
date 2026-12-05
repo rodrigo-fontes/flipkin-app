@@ -1,0 +1,537 @@
+{
+  "_lingua": "en",
+  "marca": {
+    "nome": "FlipKin",
+    "slogan": "Your reading console"
+  },
+  "comandos": {
+    "li": "Log the page you stopped at (e.g. /li 120 yesterday)",
+    "status": "Summary: book, pet stage, pace, goal and week",
+    "livro": "Book card: progress, forecast and synopsis",
+    "comecar": "Start the reading timer",
+    "parar": "Stop the timer (e.g. /parar 150 or /parar 35%)",
+    "pet": "Your pet: meters, stage and what it ate today",
+    "fase": "Your pet's stage and stripes",
+    "mapa": "Passport: countries and centuries visited",
+    "conquistas": "Achievements board and your progress",
+    "desafio": "This week's challenge",
+    "estatisticas": "All your numbers and records",
+    "terminei": "Mark the current book as read",
+    "pausei": "Pause the current book",
+    "retomar": "Go back to a paused or abandoned book",
+    "abandonei": "Give up on the book (leaves the totals)",
+    "desfazer": "Undo the last action",
+    "avulso": "Book outside your reading plan (e.g. /avulso Sapiens 50)",
+    "avulsos": "List the books outside your reading plan",
+    "jali": "Book read in the past (history only)",
+    "quero": "Wishlist (e.g. /quero Meditations)",
+    "nota": "Save a note about the current book",
+    "notas": "See a book's notes",
+    "citacao": "Save a quote (or send a photo of the passage)",
+    "citacoes": "Your latest quotes",
+    "avaliar": "Rate a book from 0 to 100",
+    "pergunta": "Ask your notes and quotes",
+    "cronometro": "Reading speed and time left",
+    "meta": "See or change your goal (date or minutes per day)",
+    "folga": "Rest days for your streak",
+    "lembrete": "Reminder time (fixed, auto, off, on)",
+    "retrospectiva": "Month in review (or /retrospectiva year)",
+    "ajuda": "Every command explained"
+  },
+  "teclado": {
+    "livro_atual": "📖 Current book",
+    "comecar_leitura": "⏱ Start reading",
+    "parar_leitura": "⏹ Stop reading",
+    "status": "📊 Status",
+    "pet": "🐾 Pet",
+    "conquistas": "🏆 Achievements",
+    "mapa": "🗺 Map",
+    "ajuda": "❓ Help",
+    "dica_campo": "Type the page you stopped at…"
+  },
+  "boas_vindas": {
+    "titulo": "📚 <b>{marca}</b>",
+    "ola": "Hi, {nome}! 👋",
+    "intro": "I keep track of your reading and feed your pet with the pages you read.",
+    "o_que_faco": "<b>WHAT I DO</b>",
+    "faco_registro": "✏️ Log where you stopped, in seconds",
+    "faco_ritmo": "📈 Work out progress, pace and finish date",
+    "faco_meta": "🎯 Tell you if you're ahead of or behind your goal",
+    "faco_audio": "🎙 Turn your voice messages into notes or commands",
+    "faco_foto": "📸 Turn a photo of a passage into a quote",
+    "faco_pet": "🐾 Feed your pet: it eats what you read and grows with you",
+    "faco_lembrete": "🔔 Remind you at night if a day goes by without reading",
+    "comece": "<b>START NOW</b>",
+    "comece_exemplo": "Read up to page 40? Just send:",
+    "fim": "<i>Happy reading!</i>"
+  },
+  "ajuda": {
+    "titulo": "📚 <b>{marca} · help</b>",
+    "fale": "💬 Talk your way, by text, voice or photo: <code>read up to 150 of stoner</code>, <code>already read sapiens</code>. Commands with / are just shortcuts.",
+    "registrar": "<b>LOGGING</b>",
+    "registrar_pagina": "<code>120</code> · stopped at page 120 of the current book (<code>120 yesterday</code> and <code>120 28/11</code>, day/month, work too)",
+    "registrar_porcentagem": "<code>35%</code> · page from your e-reader's percentage · <code>/li 120 hamlet</code> · picking the book",
+    "registrar_estados": "/terminei · book finished · /pausei · /retomar · /abandonei · /desfazer · undo the last action",
+    "cronometro": "<b>TIMER</b>",
+    "cronometro_uso": "/comecar · start · <code>/parar 150</code> · stop and measure · /cronometro · speed and time left",
+    "fora": "<b>OUTSIDE THE PLAN</b>",
+    "fora_uso": "<code>/avulso Sapiens 50</code> · book outside your plan · <code>/jali Essays</code> · read in the past · <code>/quero Meditations</code> · wishlist",
+    "notas": "<b>NOTES AND QUOTES</b>",
+    "notas_uso": "<code>/nota text</code> · /notas · <code>/citacao text</code> · /citacoes · <code>/avaliar 92</code> · 📸 photo of a passage → quote",
+    "pet": "<b>PET 🐾</b>",
+    "pet_uso": "/pet · meters and stage · 🎙 voice message starting with its name: it answers out loud · <code>/pet desliga</code> · focus mode",
+    "jornada": "<b>JOURNEY</b>",
+    "jornada_uso": "/status · /estatisticas · /livro · /mapa · /conquistas · /desafio · /retrospectiva",
+    "metas": "<b>GOALS AND REMINDERS</b>",
+    "metas_uso": "<code>/meta 30/06/2028</code> · <code>/meta tempo 40</code> · /folga · <code>/lembrete 20</code> · <code>/lembrete desliga</code>",
+    "dica": "<i>Tip: send the page you stopped at, not how many pages you read.</i>"
+  },
+  "unidades": {
+    "paginas": {
+      "um": "{n} page",
+      "outros": "{n} pages"
+    },
+    "dias": {
+      "um": "{n} day",
+      "outros": "{n} days"
+    },
+    "livros": {
+      "um": "{n} book",
+      "outros": "{n} books"
+    },
+    "folgas": {
+      "um": "{n} rest day",
+      "outros": "{n} rest days"
+    },
+    "minutos": {
+      "um": "{n} minute",
+      "outros": "{n} minutes"
+    },
+    "horas": {
+      "um": "{n} hour",
+      "outros": "{n} hours"
+    },
+    "paginas_por_hora": "{n} pages/hour",
+    "paginas_por_dia": "{n} pages/day"
+  },
+  "status_livro": {
+    "a_ler": "To read",
+    "lendo": "Reading",
+    "pausado": "Paused",
+    "lido": "Read",
+    "abandonado": "Abandoned"
+  },
+  "registro": {
+    "salvo": "✅ <b>{titulo}</b> · page {pagina} of {total} ({progresso})",
+    "sessao": "📖 {paginas} today",
+    "salvo_outro_dia": "✅ Logged on {data}: <b>{titulo}</b>, page {pagina}.",
+    "terminou": "🏁 <b>You finished {titulo}!</b> {dias_lendo}",
+    "pausado": "⏸ <b>{titulo}</b> paused at page {pagina}. To pick it up again: /retomar",
+    "retomado": "▶️ Back to <b>{titulo}</b>, at page {pagina}.",
+    "abandonado": "🏳 <b>{titulo}</b> is out of your totals. The pages you read still count.",
+    "desfeito": "↩️ Undone: {o_que}.",
+    "nada_para_desfazer": "There's nothing to undo.",
+    "pagina_invalida": "I didn't get the page. Just send the number, for example: <code>120</code>",
+    "pagina_maior_que_livro": "<b>{titulo}</b> has {total} pages. Could you check the page you sent?",
+    "pagina_menor": "You were already on page {atual} of <b>{titulo}</b>. Do you really want to go back to {pagina}?",
+    "salto_suspeito": "That's {paginas} in one go. Is that right?",
+    "livro_nao_encontrado": "I couldn't find \"{consulta}\" in your books. If it's a new book, use <code>/avulso</code>.",
+    "varios_lendo": "You're reading more than one book: {lista}. Tell me which, for example: <code>/li 120 {exemplo}</code>",
+    "varios_encontrados": "I found more than one: {lista}. Tell me which by its full title.",
+    "nenhum_livro": "You don't have any books yet. Build a reading plan on the platform or send <code>/avulso Title</code>.",
+    "data_futura": "That date hasn't come yet. Send today's page or one from a day that has passed.",
+    "data_invalida": "I didn't get the date. Example: <code>120 28/11</code>",
+    "desfeito_leitura": "page {pagina} of <b>{titulo}</b>",
+    "porcentagem": "📐 {pct} ≈ p. {pagina}",
+    "avaliado": "⭐ You rated <b>{titulo}</b> {nota}.",
+    "nota_invalida": "Ratings go from 0 to 100. Example: <code>/avaliar 85</code>",
+    "nada_pausado": "There's no paused book to resume.",
+    "ja_pausado": "<b>{titulo}</b> was already paused. To pick it up again: /retomar",
+    "nao_esta_lendo": "You're not reading <b>{titulo}</b> right now."
+  },
+  "meta": {
+    "situacao": {
+      "adiantado": "Ahead",
+      "no_ritmo": "On track",
+      "atrasado": "Behind",
+      "concluido": "Done",
+      "prazo_vencido": "Deadline passed",
+      "sem_registros": "No entries yet"
+    },
+    "resumo": "🎯 Goal: {data} · {necessarias} to get there · your pace: {ritmo}",
+    "mudou": "🎯 New goal: finish by {data}.",
+    "data_invalida": "I didn't get the date. Example: <code>/meta 06/30/2028</code>"
+  },
+  "folgas": {
+    "ganhou": "🛟 <b>You earned a rest day!</b> {dias} in a row of reading. Balance: {saldo}.",
+    "saldo_cheio": "🛟 {dias} in a row! Your rest-day balance is already full ({maximo}).",
+    "usada": "🛟 Yesterday went by without reading, so I used 1 rest day. Your streak lives on: {dias}.",
+    "devolvida": "🛟 You read on a day marked as a rest day, so it went back to your balance ({saldo}).",
+    "sem_folgas": "You don't have any rest days right now. You earn one every {n} days in a row of reading."
+  },
+  "lembrete": {
+    "noite": "🔔 The day is almost over and there's no reading yet. Even one page counts!",
+    "hora": "🔔 Reminder at {hora}:00.",
+    "desligado": "🔕 <b>Reminder off.</b> To turn it back on: <code>/lembrete liga</code>"
+  },
+  "pet": {
+    "estado": {
+      "bem": "😊 Full belly",
+      "fome": "🍽 Hungry",
+      "doente": "🤒 Low health: 2 days without reading",
+      "hiberna": "💤 Hibernating",
+      "ovo": "🥚 Waiting for the first reading"
+    },
+    "medidores": {
+      "fome": "hunger",
+      "energia": "energy",
+      "humor": "mood",
+      "sabedoria": "wisdom"
+    },
+    "comeu_hoje": "🍽 {nome} ate {paginas} today.",
+    "metamorfose": "🦋 <b>METAMORPHOSIS!</b> {nome} became <b>{fase}</b>.",
+    "listra_nova": "New stripe! {faltam} to go until the next stage.",
+    "desligado": "💤 <b>{nome} is in focus mode.</b> Your reading still counts as usual. To bring it back: <code>/pet liga</code>",
+    "acordou": "{nome} is back! Meanwhile, you read {paginas}."
+  },
+  "cronometro": {
+    "ligado": "⏱ Timer on. When you stop, send <code>/parar</code> with the page.",
+    "medido": "⏱ {minutos} · {paginas} · {velocidade}",
+    "nao_ligado": "The timer isn't on. To start: /comecar"
+  },
+  "erros": {
+    "interno": "😕 Something went wrong on my end. I've logged it, so please try again in a moment.",
+    "nao_entendi": "I didn't get that. Send the page you stopped at, or /ajuda to see the commands.",
+    "limite_audio": "You've used today's {n} voice messages. More tomorrow; text still works.",
+    "sem_conta": "I don't know you yet. Create your account on the platform and use the link there to connect Telegram."
+  },
+  "aguarde": {
+    "pensando": "Thinking…",
+    "registrando": "✏️ Logging…",
+    "buscando_livro": "🔎 Looking for the book…",
+    "montando_status": "📊 Gathering your numbers…"
+  },
+  "cartucho": {
+    "de": "{nome}'s cartridge",
+    "serie": "No. {n}",
+    "lacrado": "Sealed",
+    "edicao_especial": "Special edition",
+    "concluido_em": "Finished {data}",
+    "temas": {
+      "amor": "Love",
+      "aventura": "Adventure",
+      "misterio": "Mystery",
+      "fantasia": "Fantasy",
+      "ciencia": "Science",
+      "historia": "History",
+      "familia": "Family",
+      "natureza": "Nature",
+      "viagem": "Travel",
+      "guerra": "War",
+      "poesia": "Poetry",
+      "humor": "Humor"
+    },
+    "feito_para_ler": "Made for reading"
+  },
+  "status": {
+    "titulo": "📊 <b>Status</b>",
+    "roteiro": "📚 <b>Reading plan:</b> {pct} · {lidas}",
+    "lidas": {
+      "um": "{n} page read",
+      "outros": "{n} pages read"
+    },
+    "lendo": "📖 {titulo}: {pct} (p. {pagina} of {total})",
+    "proximo": "📖 Next book: {titulo}",
+    "pausados": "⏸ Paused: {titulos}",
+    "ritmo": "⏱ Pace: {ritmo} (last 30 days)",
+    "previsao": "🏁 Expected finish: {data}",
+    "sem_previsao": "🏁 Expected finish: read for a few days so I can work it out",
+    "meta": "🎯 Goal {data}: {necessarias} · {situacao}",
+    "meta_situacao": "🎯 Goal {data}: {situacao}",
+    "sem_meta": "🎯 No goal date yet. Set one with <code>/meta 30/06/2027</code>",
+    "sequencia": "🔥 Streak: {dias}",
+    "sequencia_folgas": "🔥 Streak: {dias} · 🛟 {folgas}",
+    "semana": "📅 <b>Last 7 days:</b> {paginas}",
+    "dias_semana": "M T W T F S S",
+    "sem_livros": "📚 Your reading plan has no books yet. Build one on the platform or send <code>/avulso Title</code>."
+  },
+  "ficha": {
+    "titulo": "📖 <b>{titulo}</b>",
+    "autor": "✍️ {autor}",
+    "progresso": "{barra} {pct} · p. {pagina} of {total}",
+    "faltam": "📄 {paginas} to go",
+    "previsao": "🏁 You should finish around {data}",
+    "status": "📌 {status}"
+  },
+  "app": {
+    "geral": {
+      "voltar": "‹ Back",
+      "continuar": "Continue",
+      "salvar": "Save",
+      "cancelar": "Cancel",
+      "agora_nao": "Not now"
+    },
+    "abas": {
+      "console": "CONSOLE",
+      "painel": "HOME",
+      "estante": "SHELF",
+      "roteiro": "PLAN",
+      "mapa": "MAP",
+      "mais": "MORE",
+      "usando": "IN USE",
+      "guardado": "STORED",
+      "chave_usando": "Console in use. Tap to put it away.",
+      "chave_guardado": "Console put away. Tap to use it."
+    },
+    "painel": {
+      "titulo": "Home",
+      "roteiro": "PLAN",
+      "pct_roteiro": "{pct}% of the plan read",
+      "livros_de": "{lidos} of {total} books",
+      "paginas_de": "{lidas} of {total} pages",
+      "termina_em": "Done by {data}",
+      "comece": "Log your first reading to see the forecast",
+      "lendo_agora": "READING NOW",
+      "proximo": "UP NEXT",
+      "pagina_de": "Page {pagina} of {total}",
+      "sequencia": "STREAK",
+      "hoje": "TODAY",
+      "ritmo": "PACE",
+      "meta": "GOAL",
+      "semana": "THIS WEEK",
+      "convite_titulo": "A pet to read with?",
+      "convite_texto": "Optional. It grows with your reading. Tap to see the console.",
+      "abrir_console": "Open the console",
+      "sem_roteiro": "No plan yet",
+      "sem_roteiro_texto": "Build your first one: pick the books and a deadline."
+    },
+    "estante": {
+      "titulo": "Shelf",
+      "sub": "{n} books · {lidos} read",
+      "buscar": "Search your shelf",
+      "filtro": {
+        "todos": "ALL",
+        "lido": "READ",
+        "lendo": "READING",
+        "a_ler": "TO READ",
+        "abandonado": "SHELVED",
+        "desejo": "WISHLIST"
+      },
+      "selo": {
+        "lido": "READ",
+        "a_ler": "TO READ",
+        "abandonado": "SHELVED",
+        "desejo": "WISH"
+      },
+      "vazio": "No books here.",
+      "atualizada": "Shelf updated"
+    },
+    "livro": {
+      "autor_paginas": "{autor} · {n} pages",
+      "no_roteiro": "In the plan {nome}",
+      "avulso": "Not in a plan",
+      "registrar": "Log reading",
+      "notas": {
+        "um": "{n} note or quote",
+        "outros": "{n} notes and quotes"
+      }
+    },
+    "roteiro": {
+      "titulo": "Plan",
+      "sub": "{nome} · {n} books",
+      "sem_nome": "Untitled plan",
+      "termina": "DONE BY",
+      "meta": "GOAL",
+      "precisa": "NEEDS",
+      "concluido": "Finished",
+      "livros": "Books",
+      "lido_em": "read in {mes}",
+      "subir": "Move up",
+      "descer": "Move down",
+      "por_no_console": "Insert in console",
+      "novo": "New plan",
+      "no_console": "Cartridge inserted"
+    },
+    "novo": {
+      "titulo": "New plan",
+      "passo": "Step {n} of {total} · {nome}",
+      "passo_nome": "name and deadline",
+      "passo_livros": "books",
+      "passo_confira": "review",
+      "nome": "PLAN NAME",
+      "nome_exemplo": "E.g. Around the world",
+      "prazo": "I WANT TO FINISH BY",
+      "escolher": "Pick the books",
+      "buscar": "Search book or author",
+      "resultados": "RESULTS",
+      "da_estante": "FROM YOUR SHELF",
+      "escolhidos": "{n} PICKED",
+      "ordem": "READING ORDER",
+      "resumo": "SUMMARY",
+      "resumo_linha": "{n} books · {paginas} pages · by {data} · about {ritmo} pages/day",
+      "ovo_titulo": "A NEW EGG",
+      "ovo_texto": "Each plan comes in a sealed cartridge with a random pet inside.",
+      "criar": "Create plan",
+      "criar_cartucho": "Create and seal the cartridge",
+      "criado": "Plan created",
+      "lacrado": "Cartridge No. {n} sealed!",
+      "ver": "See the plan"
+    },
+    "mapa": {
+      "titulo": "Map",
+      "sub": "The countries in your books",
+      "paises": "COUNTRIES",
+      "passaporte": "PASSPORT",
+      "no_roteiro": "PLANNED"
+    },
+    "mais": {
+      "titulo": "More"
+    },
+    "mural": {
+      "titulo": "Quote wall",
+      "sub": {
+        "um": "{n} quote",
+        "outros": "{n} quotes"
+      },
+      "todas": "ALL",
+      "favoritas": "FAVORITES",
+      "favorita": "Plan favorite",
+      "virou_favorita": "Plan favorite",
+      "deixou_favorita": "Removed from favorites",
+      "foto": "Snap a page and highlight the passage"
+    },
+    "notas": {
+      "titulo": "Notes",
+      "sub": {
+        "um": "{n} note",
+        "outros": "{n} notes"
+      },
+      "pagina": "P. {n}",
+      "nova": "New note"
+    },
+    "conquistas": {
+      "titulo": "Achievements",
+      "sub": "Badges from your reading",
+      "de": "{n} of {total} achievements"
+    },
+    "ajustes": {
+      "titulo": "Settings",
+      "sub": "Pet, language, Telegram and your data",
+      "pet": "PET",
+      "pet_sem_pilhas": "No batteries. The app works the same without the pet.",
+      "pet_ligado": "On: it eats with your reading and sends alerts.",
+      "pet_hibernando": "Hibernating: no alerts and no eating until you turn it on.",
+      "abrir_console": "Open the console",
+      "tirar_pilhas": "Remove batteries",
+      "lingua": "LANGUAGE",
+      "telegram": "TELEGRAM",
+      "telegram_texto": "Optional: log reading by chatting with the bot.",
+      "meta": "DAILY GOAL",
+      "meta_texto": "{min} minutes a day · reminder at {hora}",
+      "sem_meta": "No daily goal set.",
+      "conectar_titulo": "CONNECT YOUR DATA",
+      "conectar_texto": "Paste the link that /traca sends you on Telegram.",
+      "conectar": "Connect",
+      "chave_errada": "That link has no key. Ask for a new one with /traca on Telegram.",
+      "chave_recusada": "The database did not recognize that key. Ask for a new link with /traca.",
+      "conectado": "Connected: your data is here!",
+      "dados": "YOUR DATA",
+      "recomecar": "Start over with sample data",
+      "recomecado": "Sample data restored",
+      "fonte_exemplo": "Sample data, stored only on this device.",
+      "fonte_banco": "Reading your data from the database ({banco}).",
+      "banco_teste": "test",
+      "banco_producao": "production",
+      "so_leitura": "For now, only the console saves to the database. Logs, plans and notes made here stay on this device.",
+      "desconectar": "Disconnect this device",
+      "desconectado": "Disconnected. Sample data restored."
+    },
+    "registro": {
+      "botao": "LOG",
+      "titulo": "Log reading",
+      "sem_livro": "No book in progress. Pick one on your Shelf.",
+      "outro": "OTHER…",
+      "estava": "You were on page {pagina} of {total}. Where did you stop?",
+      "pagina": "Page",
+      "menos": "One page less",
+      "mais": "One page more",
+      "fim": "END OF BOOK",
+      "dia_hoje": "TODAY",
+      "dia_ontem": "YESTERDAY",
+      "dia_outro": "OTHER DAY",
+      "resumo": "{paginas} · {pct}% of the book",
+      "termina": "finishes the book!",
+      "igual": "Same page as before",
+      "menor": "That page is before the last one",
+      "nada_novo": "Nothing new to log",
+      "cronometro": "Timer",
+      "parar": "Stop",
+      "crono_ligado": "Timer on",
+      "crono_parado": "Session saved. Where did you stop?",
+      "salvo": "+{paginas} logged",
+      "salvo_pet": "+{paginas} · {pet} ate!"
+    },
+    "nova": {
+      "citacao": "New quote",
+      "nota": "New note",
+      "livro": "BOOK",
+      "foto": "Snap the page",
+      "foto_dica": "Tap the lines to highlight the passage.",
+      "cor_amarelo": "YELLOW",
+      "cor_verde": "GREEN",
+      "cor_rosa": "PINK",
+      "cor_azul": "BLUE",
+      "trecho": "PASSAGE",
+      "sua_nota": "YOUR NOTE",
+      "pagina": "PAGE",
+      "vazio": "Write or highlight the passage",
+      "guardada": "Saved"
+    },
+    "pilhas": {
+      "pilha": "AA battery: tap to insert",
+      "sem_pilhas": "NO BATTERIES",
+      "dica_pet": "An optional pet lives here and grows with your reading. Tap the batteries to insert them.",
+      "dica_guardado": "Your pet is stored with everything it lived. Tap the batteries to insert them again.",
+      "ligue_aqui": "TURN ON HERE",
+      "ligue_texto": "Slide the switch to ON and the pet hatches.",
+      "ligado": "Pet on!",
+      "hibernando": "Pet hibernating: no alerts, no eating",
+      "tirou": "Batteries out. Your pet is stored.",
+      "tirar_titulo": "Remove the batteries?",
+      "tirar_texto": "The pet leaves the app and the bot. Your reading stays, and the pet comes back the same when you insert the batteries again."
+    },
+    "cad": {
+      "lema": "PORTABLE READING SYSTEM",
+      "chamada": "The app that gets you reading more.",
+      "sub": "Shelf, plans, goals, world map and a quote wall. Want more? Switch on the little pet.",
+      "google": "Sign in with Google",
+      "email": "OR WITH YOUR EMAIL",
+      "receber_link": "Get a sign-in link",
+      "link_enviado": "We sent a link to your email. Open it on your phone to sign in.",
+      "email_errado": "Check your email address",
+      "sobre": "About you",
+      "nome": "WHAT SHOULD WE CALL YOU",
+      "idade": "AGE",
+      "adulto": "18 OR OVER",
+      "menor": "UNDER 18",
+      "menor_texto": "Under 18s join by invitation from a responsible adult, who approves the sign-up.",
+      "quer_pet": "Want a pet?",
+      "quer_pet_texto": "A little creature that grows with your reading, in a retro console. The app works the same without it, and you can change this later in More.",
+      "quero_pet": "I want the pet",
+      "quero_pet_sub": "Opens the console to insert batteries",
+      "so_leitura": "Just reading",
+      "so_leitura_sub": "Opens on Home",
+      "combinado": "Deal?",
+      "lgpd_1": "Your reading data is yours: only you see it until you choose to share.",
+      "lgpd_2": "You can export everything or delete your account anytime.",
+      "lgpd_3": "Voice from chats is never stored.",
+      "aceito": "I have read and accept the terms of use and privacy policy",
+      "falta_termos": "Please accept the terms",
+      "comecar": "Start"
+    },
+    "banco": {
+      "falhou": "Could not reach the database. Showing the last data on this device.",
+      "console_falhou": "The console was not saved to the database. Try again."
+    }
+  }
+}

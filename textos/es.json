@@ -1,0 +1,537 @@
+{
+  "_lingua": "es",
+  "marca": {
+    "nome": "FlipKin",
+    "slogan": "Tu consola de lectura"
+  },
+  "comandos": {
+    "li": "Registrar la página donde te quedaste (ej.: /li 120 ayer)",
+    "status": "Resumen: libro, fase de la mascota, ritmo, meta y semana",
+    "livro": "Ficha del libro: progreso, previsión y sinopsis",
+    "comecar": "Encender el cronómetro de lectura",
+    "parar": "Parar el cronómetro (ej.: /parar 150 o /parar 35%)",
+    "pet": "Tu mascota: medidores, fase y lo que comió hoy",
+    "fase": "La fase de la mascota y sus rayas",
+    "mapa": "Pasaporte: países y siglos visitados",
+    "conquistas": "Tablero de logros y tu progreso",
+    "desafio": "El desafío de la semana",
+    "estatisticas": "Todos tus números y récords",
+    "terminei": "Marcar el libro actual como leído",
+    "pausei": "Pausar el libro actual",
+    "retomar": "Volver a un libro pausado o abandonado",
+    "abandonei": "Dejar el libro (sale de las cuentas)",
+    "desfazer": "Deshacer la última acción",
+    "avulso": "Libro fuera de tu ruta (ej.: /avulso Sapiens 50)",
+    "avulsos": "Listar las lecturas fuera de tu ruta",
+    "jali": "Libro leído en el pasado (solo historial)",
+    "quero": "Lista de deseos (ej.: /quero Meditaciones)",
+    "nota": "Guardar una nota sobre el libro actual",
+    "notas": "Ver las notas de un libro",
+    "citacao": "Guardar una cita (o envía la foto del fragmento)",
+    "citacoes": "Tus últimas citas",
+    "avaliar": "Calificar un libro de 0 a 100",
+    "pergunta": "Preguntar a tus notas y citas",
+    "cronometro": "Velocidad y cuánto tiempo falta",
+    "meta": "Ver o cambiar la meta (fecha o minutos por día)",
+    "folga": "Días libres de la racha",
+    "lembrete": "Hora del recordatorio (fija, auto, apagar, encender)",
+    "retrospectiva": "Resumen del mes (o /retrospectiva año)",
+    "ajuda": "Todos los comandos explicados"
+  },
+  "teclado": {
+    "livro_atual": "📖 Libro actual",
+    "comecar_leitura": "⏱ Empezar a leer",
+    "parar_leitura": "⏹ Dejar de leer",
+    "status": "📊 Estado",
+    "pet": "🐾 Mascota",
+    "conquistas": "🏆 Logros",
+    "mapa": "🗺 Mapa",
+    "ajuda": "❓ Ayuda",
+    "dica_campo": "Escribe la página donde te quedaste…"
+  },
+  "boas_vindas": {
+    "titulo": "📚 <b>{marca}</b>",
+    "ola": "¡Hola, {nome}! 👋",
+    "intro": "Acompaño tus lecturas y alimento a tu mascota con las páginas que lees.",
+    "o_que_faco": "<b>LO QUE HAGO</b>",
+    "faco_registro": "✏️ Anoto dónde te quedaste, en segundos",
+    "faco_ritmo": "📈 Calculo tu progreso, tu ritmo y cuándo terminarás",
+    "faco_meta": "🎯 Te digo si vas adelantado o atrasado con tu meta",
+    "faco_audio": "🎙 Convierto tus audios en notas o en comandos",
+    "faco_foto": "📸 Convierto la foto de un fragmento en una cita",
+    "faco_pet": "🐾 Alimento a tu mascota: come lo que lees y crece contigo",
+    "faco_lembrete": "🔔 Te aviso por la noche si pasa un día sin lectura",
+    "comece": "<b>EMPIEZA AHORA</b>",
+    "comece_exemplo": "¿Leíste hasta la página 40? Solo envíame:",
+    "fim": "<i>¡Buena lectura!</i>"
+  },
+  "ajuda": {
+    "titulo": "📚 <b>{marca} · ayuda</b>",
+    "fale": "💬 Habla a tu manera, por texto, audio o foto: <code>leí hasta la 150 de stoner</code>, <code>ya leí sapiens</code>. Los comandos con / son solo atajos.",
+    "registrar": "<b>REGISTRAR</b>",
+    "registrar_pagina": "<code>120</code> · me quedé en la página 120 del libro actual (<code>120 ayer</code> y <code>120 28/11</code> también sirven)",
+    "registrar_porcentagem": "<code>35%</code> · página según el porcentaje del lector digital · <code>/li 120 hamlet</code> · eligiendo el libro",
+    "registrar_estados": "/terminei · fin del libro · /pausei · /retomar · /abandonei · /desfazer · deshace la última acción",
+    "cronometro": "<b>CRONÓMETRO</b>",
+    "cronometro_uso": "/comecar · lo inicia · <code>/parar 150</code> · para y mide · /cronometro · velocidad y cuánto falta",
+    "fora": "<b>FUERA DE LA RUTA</b>",
+    "fora_uso": "<code>/avulso Sapiens 50</code> · libro fuera de tu ruta · <code>/jali Ensayos</code> · leído en el pasado · <code>/quero Meditaciones</code> · lista de deseos",
+    "notas": "<b>NOTAS Y CITAS</b>",
+    "notas_uso": "<code>/nota texto</code> · /notas · <code>/citacao texto</code> · /citacoes · <code>/avaliar 92</code> · 📸 foto de un fragmento → cita",
+    "pet": "<b>MASCOTA 🐾</b>",
+    "pet_uso": "/pet · medidores y fase · 🎙 audio que empieza con su nombre: te responde con su voz · <code>/pet desliga</code> · modo concentración",
+    "jornada": "<b>RECORRIDO</b>",
+    "jornada_uso": "/status · /estatisticas · /livro · /mapa · /conquistas · /desafio · /retrospectiva",
+    "metas": "<b>METAS Y AVISOS</b>",
+    "metas_uso": "<code>/meta 30/06/2028</code> · <code>/meta tempo 40</code> · /folga · <code>/lembrete 20</code> · <code>/lembrete desliga</code>",
+    "dica": "<i>Consejo: indica la página donde te quedaste, no cuántas páginas leíste.</i>"
+  },
+  "unidades": {
+    "paginas": {
+      "um": "{n} página",
+      "outros": "{n} páginas"
+    },
+    "dias": {
+      "um": "{n} día",
+      "outros": "{n} días"
+    },
+    "livros": {
+      "um": "{n} libro",
+      "outros": "{n} libros"
+    },
+    "folgas": {
+      "um": "{n} día libre",
+      "outros": "{n} días libres"
+    },
+    "minutos": {
+      "um": "{n} minuto",
+      "outros": "{n} minutos"
+    },
+    "horas": {
+      "um": "{n} hora",
+      "outros": "{n} horas"
+    },
+    "paginas_por_hora": "{n} págs./hora",
+    "paginas_por_dia": "{n} págs./día"
+  },
+  "status_livro": {
+    "a_ler": "Por leer",
+    "lendo": "Leyendo",
+    "pausado": "En pausa",
+    "lido": "Leído",
+    "abandonado": "Abandonado"
+  },
+  "registro": {
+    "salvo": "✅ <b>{titulo}</b> · página {pagina} de {total} ({progresso})",
+    "sessao": "📖 {paginas} hoy",
+    "salvo_outro_dia": "✅ Registrado el {data}: <b>{titulo}</b>, página {pagina}.",
+    "terminou": "🏁 <b>¡Terminaste {titulo}!</b> {dias_lendo}",
+    "pausado": "⏸ <b>{titulo}</b> en pausa en la página {pagina}. Cuando quieras volver: /retomar",
+    "retomado": "▶️ De vuelta a <b>{titulo}</b>, en la página {pagina}.",
+    "abandonado": "🏳 <b>{titulo}</b> ya no cuenta en tus totales. Las páginas leídas siguen contando.",
+    "desfeito": "↩️ Deshecho: {o_que}.",
+    "nada_para_desfazer": "No hay nada que deshacer.",
+    "pagina_invalida": "No entendí la página. Envía solo el número, por ejemplo: <code>120</code>",
+    "pagina_maior_que_livro": "<b>{titulo}</b> tiene {total} páginas. ¿Puedes revisar la página que enviaste?",
+    "pagina_menor": "Ya estabas en la página {atual} de <b>{titulo}</b>. ¿De verdad quieres volver a la {pagina}?",
+    "salto_suspeito": "Son {paginas} de una vez. ¿Es correcto?",
+    "livro_nao_encontrado": "No encontré \"{consulta}\" en tus libros. Si es un libro nuevo, usa <code>/avulso</code>.",
+    "varios_lendo": "Estás leyendo más de un libro: {lista}. Dime cuál, por ejemplo: <code>/li 120 {exemplo}</code>",
+    "varios_encontrados": "Encontré más de uno: {lista}. Dime cuál por el título completo.",
+    "nenhum_livro": "Todavía no tienes libros. Arma una ruta en la plataforma o envía <code>/avulso Título</code>.",
+    "data_futura": "Esa fecha todavía no llegó. Envía la página de hoy o de un día que ya pasó.",
+    "data_invalida": "No entendí la fecha. Ejemplo: <code>120 28/11</code>",
+    "desfeito_leitura": "la página {pagina} de <b>{titulo}</b>",
+    "porcentagem": "📐 {pct} ≈ pág. {pagina}",
+    "avaliado": "⭐ Nota {nota} para <b>{titulo}</b>.",
+    "nota_invalida": "La nota va de 0 a 100. Ejemplo: <code>/avaliar 85</code>",
+    "nada_pausado": "No hay ningún libro en pausa para retomar.",
+    "ja_pausado": "<b>{titulo}</b> ya estaba en pausa. Para volver: /retomar",
+    "nao_esta_lendo": "No estás leyendo <b>{titulo}</b> ahora."
+  },
+  "meta": {
+    "situacao": {
+      "adiantado": "Adelantado",
+      "no_ritmo": "Al día",
+      "atrasado": "Atrasado",
+      "concluido": "Completado",
+      "prazo_vencido": "Plazo vencido",
+      "sem_registros": "Sin registros"
+    },
+    "resumo": "🎯 Meta: {data} · {necessarias} para llegar · tu ritmo: {ritmo}",
+    "mudou": "🎯 Meta nueva: terminar antes del {data}.",
+    "data_invalida": "No entendí la fecha. Ejemplo: <code>/meta 30/06/2028</code>"
+  },
+  "folgas": {
+    "ganhou": "🛟 <b>¡Ganaste un día libre!</b> {dias} seguidos leyendo. Saldo: {saldo}.",
+    "saldo_cheio": "🛟 ¡{dias} seguidos! Tu saldo de días libres ya está lleno ({maximo}).",
+    "usada": "🛟 Ayer pasó sin lectura, así que usé 1 día libre. Tu racha sigue: {dias}.",
+    "devolvida": "🛟 Leíste en un día marcado como libre, así que el día volvió a tu saldo ({saldo}).",
+    "sem_folgas": "Ahora no tienes días libres. Ganas uno cada {n} días seguidos leyendo."
+  },
+  "lembrete": {
+    "noite": "🔔 El día se está acabando y todavía no hay lectura. ¡Una página ya cuenta!",
+    "hora": "🔔 Recordatorio a las {hora}h.",
+    "desligado": "🔕 <b>Recordatorio apagado.</b> Para volver: <code>/lembrete liga</code>"
+  },
+  "pet": {
+    "estado": {
+      "bem": "😊 Panza llena",
+      "fome": "🍽 Con hambre",
+      "doente": "🤒 Salud baja: 2 días sin lectura",
+      "hiberna": "💤 Hibernando",
+      "ovo": "🥚 Esperando la primera lectura"
+    },
+    "medidores": {
+      "fome": "hambre",
+      "energia": "energía",
+      "humor": "ánimo",
+      "sabedoria": "sabiduría"
+    },
+    "comeu_hoje": "🍽 {nome} comió {paginas} hoy.",
+    "metamorfose": "🦋 <b>¡METAMORFOSIS!</b> {nome} se convirtió en <b>{fase}</b>.",
+    "listra_nova": "¡Raya nueva! Faltan {faltam} para la próxima fase.",
+    "desligado": "💤 <b>{nome} está en modo concentración.</b> Tu lectura sigue contando como siempre. Para volver: <code>/pet liga</code>",
+    "acordou": "¡{nome} volvió! Mientras tanto, leíste {paginas}."
+  },
+  "cronometro": {
+    "ligado": "⏱ Cronómetro encendido. Cuando pares, envía <code>/parar</code> con la página.",
+    "medido": "⏱ {minutos} · {paginas} · {velocidade}",
+    "nao_ligado": "El cronómetro no está encendido. Para empezar: /comecar"
+  },
+  "erros": {
+    "interno": "😕 Algo salió mal de mi lado. Ya lo anoté; inténtalo de nuevo en un momento.",
+    "nao_entendi": "No entendí. Envía la página donde te quedaste o /ajuda para ver los comandos.",
+    "limite_audio": "Ya usaste los {n} audios de hoy. Mañana hay más; el texto sigue funcionando.",
+    "sem_conta": "Todavía no te conozco. Crea tu cuenta en la plataforma y usa el enlace de allí para conectar Telegram."
+  },
+  "aguarde": {
+    "pensando": "Pensando…",
+    "registrando": "✏️ Registrando…",
+    "buscando_livro": "🔎 Buscando el libro…",
+    "montando_status": "📊 Reuniendo tus números…"
+  },
+  "cartucho": {
+    "de": "Cartucho de {nome}",
+    "serie": "N.º {n}",
+    "lacrado": "Sellado",
+    "edicao_especial": "Edición especial",
+    "concluido_em": "Terminado el {data}",
+    "temas": {
+      "amor": "Amor",
+      "aventura": "Aventura",
+      "misterio": "Misterio",
+      "fantasia": "Fantasía",
+      "ciencia": "Ciencia",
+      "historia": "Historia",
+      "familia": "Familia",
+      "natureza": "Naturaleza",
+      "viagem": "Viajes",
+      "guerra": "Guerra",
+      "poesia": "Poesía",
+      "humor": "Humor"
+    },
+    "feito_para_ler": "Hecho para leer"
+  },
+  "status": {
+    "titulo": "📊 <b>Estado</b>",
+    "roteiro": "📚 <b>Ruta:</b> {pct} · {lidas}",
+    "lidas": {
+      "um": "{n} página leída",
+      "outros": "{n} páginas leídas"
+    },
+    "lendo": "📖 {titulo}: {pct} (pág. {pagina} de {total})",
+    "proximo": "📖 Próximo libro: {titulo}",
+    "pausados": "⏸ En pausa: {titulos}",
+    "ritmo": "⏱ Ritmo: {ritmo} (últimos 30 días)",
+    "previsao": "🏁 Fin previsto: {data}",
+    "sem_previsao": "🏁 Fin previsto: lee unos días para que pueda calcularlo",
+    "meta": "🎯 Meta {data}: {necessarias} · {situacao}",
+    "meta_situacao": "🎯 Meta {data}: {situacao}",
+    "sem_meta": "🎯 Sin fecha meta. Defínela con <code>/meta 30/06/2027</code>",
+    "sequencia": "🔥 Racha: {dias}",
+    "sequencia_folgas": "🔥 Racha: {dias} · 🛟 {folgas}",
+    "semana": "📅 <b>Últimos 7 días:</b> {paginas}",
+    "dias_semana": "L M M J V S D",
+    "sem_livros": "📚 Tu ruta todavía no tiene libros. Arma una en la plataforma o envía <code>/avulso Título</code>."
+  },
+  "ficha": {
+    "titulo": "📖 <b>{titulo}</b>",
+    "autor": "✍️ {autor}",
+    "progresso": "{barra} {pct} · pág. {pagina} de {total}",
+    "faltam": "📄 Faltan {paginas}",
+    "previsao": "🏁 Terminarás hacia el {data}",
+    "status": "📌 {status}"
+  },
+  "app": {
+    "geral": {
+      "voltar": "‹ Volver",
+      "continuar": "Continuar",
+      "salvar": "Guardar",
+      "cancelar": "Cancelar",
+      "agora_nao": "Ahora no"
+    },
+    "abas": {
+      "console": "CONSOLA",
+      "painel": "PANEL",
+      "estante": "ESTANTE",
+      "roteiro": "RUTA",
+      "mapa": "MAPA",
+      "mais": "MÁS",
+      "usando": "EN USO",
+      "guardado": "GUARDADA",
+      "chave_usando": "Consola en uso. Toca para guardarla.",
+      "chave_guardado": "Consola guardada. Toca para usarla."
+    },
+    "painel": {
+      "titulo": "Panel",
+      "roteiro": "RUTA",
+      "pct_roteiro": "{pct}% de la ruta leída",
+      "livros_de": "{lidos} de {total} libros",
+      "paginas_de": "{lidas} de {total} páginas",
+      "termina_em": "Terminas el {data}",
+      "comece": "Registra tu primera lectura para ver la previsión",
+      "lendo_agora": "LEYENDO AHORA",
+      "proximo": "SIGUIENTE",
+      "pagina_de": "Página {pagina} de {total}",
+      "sequencia": "RACHA",
+      "hoje": "HOY",
+      "ritmo": "RITMO",
+      "meta": "META",
+      "semana": "ESTA SEMANA",
+      "convite_titulo": "¿Una mascota para leer contigo?",
+      "convite_texto": "Opcional. Crece con tus lecturas. Toca para ver la consola.",
+      "abrir_console": "Abrir la consola",
+      "sem_roteiro": "Ninguna ruta todavía",
+      "sem_roteiro_texto": "Arma la primera: elige los libros y un plazo."
+    },
+    "estante": {
+      "titulo": "Estante",
+      "sub": "{n} libros · {lidos} leídos",
+      "buscar": "Buscar en la estante",
+      "filtro": {
+        "todos": "TODOS",
+        "lido": "LEÍDOS",
+        "lendo": "LEYENDO",
+        "a_ler": "POR LEER",
+        "abandonado": "PAUSADOS",
+        "desejo": "DESEOS"
+      },
+      "selo": {
+        "lido": "LEÍDO",
+        "a_ler": "POR LEER",
+        "abandonado": "PAUSADO",
+        "desejo": "DESEO"
+      },
+      "vazio": "Ningún libro aquí.",
+      "atualizada": "Estante actualizada"
+    },
+    "livro": {
+      "autor_paginas": "{autor} · {n} páginas",
+      "no_roteiro": "En la ruta {nome}",
+      "avulso": "Fuera de ruta",
+      "registrar": "Registrar lectura",
+      "notas": {
+        "um": "{n} nota o cita",
+        "outros": "{n} notas y citas"
+      }
+    },
+    "roteiro": {
+      "titulo": "Ruta",
+      "sub": "{nome} · {n} libros",
+      "sem_nome": "Ruta sin nombre",
+      "termina": "TERMINA",
+      "meta": "META",
+      "precisa": "NECESITA",
+      "concluido": "Terminada",
+      "livros": "Libros",
+      "lido_em": "leído en {mes}",
+      "subir": "Subir",
+      "descer": "Bajar",
+      "por_no_console": "Poner en la consola",
+      "novo": "Nueva ruta",
+      "no_console": "Cartucho en la consola"
+    },
+    "novo": {
+      "titulo": "Nueva ruta",
+      "passo": "Paso {n} de {total} · {nome}",
+      "passo_nome": "nombre y plazo",
+      "passo_livros": "libros",
+      "passo_confira": "revisa",
+      "nome": "NOMBRE DE LA RUTA",
+      "nome_exemplo": "Ej.: Vuelta al mundo",
+      "prazo": "QUIERO TERMINAR EL",
+      "escolher": "Elegir los libros",
+      "buscar": "Buscar libro o autor",
+      "resultados": "RESULTADOS",
+      "da_estante": "DE TU ESTANTE",
+      "escolhidos": "{n} ELEGIDOS",
+      "ordem": "ORDEN DE LECTURA",
+      "resumo": "RESUMEN",
+      "resumo_linha": "{n} libros · {paginas} páginas · hasta el {data} · unas {ritmo} págs./día",
+      "ovo_titulo": "UN HUEVO NUEVO",
+      "ovo_texto": "Cada ruta viene en un cartucho sellado, con una mascota sorteada dentro.",
+      "criar": "Crear ruta",
+      "criar_cartucho": "Crear y sellar el cartucho",
+      "criado": "Ruta creada",
+      "lacrado": "¡Cartucho N.º {n} sellado!",
+      "ver": "Ver la ruta"
+    },
+    "mapa": {
+      "titulo": "Mapa",
+      "sub": "Los países de tus lecturas",
+      "paises": "PAÍSES",
+      "passaporte": "PASAPORTE",
+      "no_roteiro": "EN LA RUTA"
+    },
+    "mais": {
+      "titulo": "Más"
+    },
+    "mural": {
+      "titulo": "Mural de citas",
+      "sub": {
+        "um": "{n} cita",
+        "outros": "{n} citas"
+      },
+      "todas": "TODAS",
+      "favoritas": "FAVORITAS",
+      "favorita": "Favorita de la ruta",
+      "virou_favorita": "Favorita de la ruta",
+      "deixou_favorita": "Quitada de favoritas",
+      "foto": "Fotografiar una página y marcar el pasaje"
+    },
+    "notas": {
+      "titulo": "Notas",
+      "sub": {
+        "um": "{n} nota",
+        "outros": "{n} notas"
+      },
+      "pagina": "PÁG. {n}",
+      "nova": "Nueva nota"
+    },
+    "conquistas": {
+      "titulo": "Logros",
+      "sub": "Medallas de tus lecturas",
+      "de": "{n} de {total} logros"
+    },
+    "ajustes": {
+      "titulo": "Ajustes",
+      "sub": "Mascota, idioma, Telegram y tus datos",
+      "pet": "MASCOTA",
+      "pet_sem_pilhas": "Sin pilas. La app funciona igual sin la mascota.",
+      "pet_ligado": "Encendida: come con tus lecturas y envía avisos.",
+      "pet_hibernando": "Hibernando: sin avisos ni comida hasta que la enciendas.",
+      "abrir_console": "Abrir la consola",
+      "tirar_pilhas": "Quitar las pilas",
+      "lingua": "IDIOMA",
+      "telegram": "TELEGRAM",
+      "telegram_texto": "Opcional: registra lecturas hablando con el bot.",
+      "meta": "META DIARIA",
+      "meta_texto": "{min} minutos al día · recordatorio a las {hora}",
+      "sem_meta": "Sin meta diaria definida.",
+      "conectar_titulo": "CONECTAR TUS DATOS",
+      "conectar_texto": "Pega aquí el enlace que /traca te envía en Telegram.",
+      "conectar": "Conectar",
+      "chave_errada": "Ese enlace no tiene la clave. Pide uno nuevo con /traca en Telegram.",
+      "chave_recusada": "La base no reconoció esa clave. Pide un enlace nuevo con /traca.",
+      "conectado": "¡Conectado: tus datos llegaron!",
+      "dados": "TUS DATOS",
+      "recomecar": "Empezar de nuevo con datos de ejemplo",
+      "recomecado": "Datos de ejemplo restaurados",
+      "fonte_exemplo": "Datos de ejemplo, guardados solo en este dispositivo.",
+      "fonte_banco": "Leyendo tus datos de la base ({banco}).",
+      "banco_teste": "prueba",
+      "banco_producao": "producción",
+      "so_leitura": "Por ahora, solo la consola guarda en la base. Registros, rutas y notas hechos aquí quedan en este dispositivo.",
+      "desconectar": "Desconectar este dispositivo",
+      "desconectado": "Desconectado. Datos de ejemplo restaurados."
+    },
+    "registro": {
+      "botao": "REGISTRAR",
+      "titulo": "Registrar lectura",
+      "sem_livro": "Ningún libro en lectura. Elige uno en la Estante.",
+      "outro": "OTRO…",
+      "estava": "Estabas en la página {pagina} de {total}. ¿En qué página paraste?",
+      "pagina": "Página",
+      "menos": "Una página menos",
+      "mais": "Una página más",
+      "fim": "FIN DEL LIBRO",
+      "dia_hoje": "HOY",
+      "dia_ontem": "AYER",
+      "dia_outro": "OTRO DÍA",
+      "resumo": "{paginas} · {pct}% del libro",
+      "termina": "¡terminas el libro!",
+      "igual": "La misma página de antes",
+      "menor": "La página es menor que la anterior",
+      "nada_novo": "Nada nuevo que registrar",
+      "cronometro": "Cronómetro",
+      "parar": "Parar",
+      "crono_ligado": "Cronómetro en marcha",
+      "crono_parado": "Sesión guardada. ¿En qué página paraste?",
+      "salvo": "+{paginas} registradas",
+      "salvo_pet": "+{paginas} · ¡{pet} comió!"
+    },
+    "nova": {
+      "citacao": "Nueva cita",
+      "nota": "Nueva nota",
+      "livro": "LIBRO",
+      "foto": "Fotografiar la página",
+      "foto_dica": "Toca las líneas para marcar el pasaje.",
+      "cor_amarelo": "AMARILLO",
+      "cor_verde": "VERDE",
+      "cor_rosa": "ROSA",
+      "cor_azul": "AZUL",
+      "trecho": "PASAJE",
+      "sua_nota": "TU NOTA",
+      "pagina": "PÁGINA",
+      "vazio": "Escribe o marca el pasaje",
+      "guardada": "Guardada"
+    },
+    "pilhas": {
+      "pilha": "Pila AA: toca para ponerla",
+      "sem_pilhas": "SIN PILAS",
+      "dica_pet": "Aquí vive una mascota opcional que crece con tus lecturas. Toca las pilas para ponerlas.",
+      "dica_guardado": "La mascota está guardada con todo lo que vivió. Toca las pilas para ponerlas de nuevo.",
+      "ligue_aqui": "ENCIENDE AQUÍ",
+      "ligue_texto": "Desliza el interruptor a ON y nace la mascota.",
+      "ligado": "¡Mascota encendida!",
+      "hibernando": "Mascota hibernando: sin avisos, sin comer",
+      "tirou": "Pilas fuera. La mascota está guardada.",
+      "tirar_titulo": "¿Quitar las pilas?",
+      "tirar_texto": "La mascota sale de la app y del bot. Tus lecturas quedan, y la mascota vuelve igual cuando pongas las pilas de nuevo."
+    },
+    "cad": {
+      "lema": "SISTEMA PORTÁTIL DE LECTURA",
+      "chamada": "La app que te hace leer más.",
+      "sub": "Estante, rutas, metas, mapamundi y mural de citas. ¿Quieres más? Enciende la mascota.",
+      "google": "Entrar con Google",
+      "email": "O CON TU CORREO",
+      "receber_link": "Recibir enlace de acceso",
+      "link_enviado": "Te enviamos un enlace al correo. Ábrelo en el móvil para entrar.",
+      "email_errado": "Revisa el correo",
+      "sobre": "Sobre ti",
+      "nome": "CÓMO QUIERES QUE TE LLAMEMOS",
+      "idade": "EDAD",
+      "adulto": "18 O MÁS",
+      "menor": "MENOS DE 18",
+      "menor_texto": "Los menores de 18 entran por invitación de un adulto responsable, que aprueba el registro.",
+      "quer_pet": "¿Quieres una mascota?",
+      "quer_pet_texto": "Una mascota que crece con tus lecturas, en una consola retro. La app funciona igual sin ella, y puedes cambiarlo después en Más.",
+      "quero_pet": "Quiero la mascota",
+      "quero_pet_sub": "Abre la consola para poner las pilas",
+      "so_leitura": "Solo lectura",
+      "so_leitura_sub": "Abre en el Panel",
+      "combinado": "¿De acuerdo?",
+      "lgpd_1": "Tus datos de lectura son tuyos: solo tú los ves, hasta que decidas mostrarlos.",
+      "lgpd_2": "Puedes exportarlo todo o borrar la cuenta cuando quieras.",
+      "lgpd_3": "La voz de las conversaciones no se guarda.",
+      "aceito": "He leído y acepto los términos de uso y la política de privacidad",
+      "falta_termos": "Falta aceptar los términos",
+      "comecar": "Empezar"
+    },
+    "banco": {
+      "falhou": "No pude leer la base ahora. Mostrando los últimos datos de este dispositivo.",
+      "console_falhou": "La consola no se guardó en la base. Inténtalo de nuevo."
+    }
+  }
+}
