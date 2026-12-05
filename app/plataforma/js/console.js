@@ -57,7 +57,10 @@ const porSwitch = (v) => { try { localStorage.setItem('traca.ligada', JSON.strin
 // comDica: mostra a dica "Sem pilhas" (na web, o console fica sempre à vista, e a dica só aparece na primeira vez).
 export async function mostrarConsole(comDica = true) {
   if (!f) return;
+  const voltou = f.classList.contains('fora');
   f.classList.remove('fora');
+  // O console de hoje tem páginas (o aparelho e as antigas Card, Mapa e Painel, escondidas aqui): volta sempre ao aparelho.
+  if (voltou) try { f.contentWindow.ir(0, false); } catch (e) { /* ainda carregando */ }
   if (ctx.E.console.pilhas) return;
   await carregado(); if (ctx.E.console.pilhas || f.classList.contains('fora')) return;
   costasSemAnimar(); await espera(60);
