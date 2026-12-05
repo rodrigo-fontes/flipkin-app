@@ -120,6 +120,10 @@
     "citacoes": {
       "um": "{n} quote",
       "outros": "{n} quotes"
+    },
+    "medicoes": {
+      "um": "{n} measurement",
+      "outros": "{n} measurements"
     }
   },
   "status_livro": {
@@ -158,7 +162,8 @@
     "nao_esta_lendo": "You're not reading <b>{titulo}</b> right now.",
     "confirmar_sim": "✅ Yes, page {pagina}",
     "confirmar_cancelar": "✖️ Cancel",
-    "cancelado": "OK, cancelled. Nothing was saved."
+    "cancelado": "OK, cancelled. Nothing was saved.",
+    "desfeito_medicao": "and the time measurement"
   },
   "ritual": {
     "inicio": "🎬 <b>End-of-book ritual</b> · 3 questions (/pular to skip)",
@@ -230,9 +235,30 @@
     "acordou": "{nome} is back! Meanwhile, you read {paginas}."
   },
   "cronometro": {
-    "ligado": "⏱ Timer on. When you stop, send <code>/parar</code> with the page.",
-    "medido": "⏱ {minutos} · {paginas} · {velocidade}",
-    "nao_ligado": "The timer isn't on. To start: /comecar"
+    "ligado": "⏱ <b>Timer on</b> · {titulo} · from p. {pagina} · {hora}\n\nWhen you stop, send the page (<code>{exemplo}</code>) or the percentage (<code>35%</code>).\n<i>To discard: /parar cancelar</i>",
+    "descartado_antes": "🔄 The previous timer ({titulo}) was discarded.",
+    "ja_lido": "<b>{titulo}</b> is already finished. Name another book: <code>/comecar #2</code>",
+    "nao_ligado": "The timer isn't on. To start it: /comecar",
+    "descartado": "⏹ Timer discarded, nothing measured.",
+    "falta_pagina": "⏸ Timer stopped at <b>{tempo}</b>. How far did you get in <b>{titulo}</b>? Send the page (<code>{exemplo}</code>) or the percentage (<code>35%</code>).\n<i>To discard: /parar cancelar</i>",
+    "pagina_nao_passa": "The final page ({pagina}) doesn't go past the starting page ({inicial}), so I can't measure it. Check the numbers.",
+    "sem_total": "I don't know how many pages <b>{titulo}</b> has, so I can't convert the percentage. Send the page number.",
+    "parar_invalido": "I didn't get that. Use <code>/parar 120</code>, <code>/parar 35%</code> or <code>/parar cancelar</code>.",
+    "medida": "⏱ <b>Timed reading:</b> {paginas} in {minutos} min · {velocidade}",
+    "estranha_longo": "🤔 Odd measurement: that's {tempo} of reading. Did the timer stay on? I can use it anyway or just log page {pagina}.",
+    "estranha_curto": "🤔 Odd measurement: {tempo} is too short to measure. I can use it anyway or just log page {pagina}.",
+    "estranha_rapido": "🤔 Odd measurement: that would be {velocidade}, too fast. I can use it anyway or just log page {pagina}.",
+    "botao_usar": "✅ Use it anyway",
+    "botao_registrar": "📖 Just log it",
+    "botao_descartar": "✖️ Discard",
+    "estado_titulo": "⏱ <b>Timer and speed</b>",
+    "estado_ligado": "▶️ On for {tempo} · {titulo} (from p. {pagina})",
+    "estado_parar": "To stop: <code>/parar {exemplo}</code> or <code>/parar 35%</code>",
+    "estado_desligado": "Off. To time a reading: /comecar",
+    "sem_medicoes": "No measurements yet. Time a reading or two and I'll work out your speed.",
+    "velocidade": "🚀 Average speed: <b>{velocidade}</b> · {medicoes}",
+    "ultimas": "<b>Latest measurements</b>",
+    "ultima_linha": "{data} · {titulo}: {paginas} in {minutos} min · {velocidade}"
   },
   "erros": {
     "interno": "😕 Something went wrong on my end. I've logged it, so please try again in a moment.",

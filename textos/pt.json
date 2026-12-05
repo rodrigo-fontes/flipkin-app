@@ -120,6 +120,10 @@
     "citacoes": {
       "um": "{n} citação",
       "outros": "{n} citações"
+    },
+    "medicoes": {
+      "um": "{n} medição",
+      "outros": "{n} medições"
     }
   },
   "status_livro": {
@@ -158,7 +162,8 @@
     "nao_esta_lendo": "Você não está lendo <b>{titulo}</b> agora.",
     "confirmar_sim": "✅ Sim, página {pagina}",
     "confirmar_cancelar": "✖️ Cancelar",
-    "cancelado": "Ok, cancelei. Nada foi gravado."
+    "cancelado": "Ok, cancelei. Nada foi gravado.",
+    "desfeito_medicao": "e a medição de tempo"
   },
   "ritual": {
     "inicio": "🎬 <b>Ritual de fim de livro</b> · 3 perguntas (/pular para sair)",
@@ -230,9 +235,30 @@
     "acordou": "{nome} voltou! Enquanto isso, você leu {paginas}."
   },
   "cronometro": {
-    "ligado": "⏱ Cronômetro ligado. Quando parar, mande <code>/parar</code> com a página.",
-    "medido": "⏱ {minutos} · {paginas} · {velocidade}",
-    "nao_ligado": "O cronômetro não está ligado. Para começar: /comecar"
+    "ligado": "⏱ <b>Cronômetro ligado</b> · {titulo} · desde a pág. {pagina} · {hora}\n\nQuando parar, mande a página (<code>{exemplo}</code>) ou a porcentagem (<code>35%</code>).\n<i>Para descartar: /parar cancelar</i>",
+    "descartado_antes": "🔄 O cronômetro anterior ({titulo}) foi descartado.",
+    "ja_lido": "<b>{titulo}</b> já está lido. Diga outro livro: <code>/comecar #2</code>",
+    "nao_ligado": "O cronômetro não está ligado. Para ligar: /comecar",
+    "descartado": "⏹ Cronômetro descartado, sem medição.",
+    "falta_pagina": "⏸ Cronômetro parado em <b>{tempo}</b>. Até onde você foi em <b>{titulo}</b>? Mande a página (<code>{exemplo}</code>) ou a porcentagem (<code>35%</code>).\n<i>Para descartar: /parar cancelar</i>",
+    "pagina_nao_passa": "A página final ({pagina}) não passa da inicial ({inicial}), então não dá para medir. Confira os números.",
+    "sem_total": "Não sei o total de páginas de <b>{titulo}</b>, então não dá para converter a porcentagem. Mande o número da página.",
+    "parar_invalido": "Não entendi. Use <code>/parar 120</code>, <code>/parar 35%</code> ou <code>/parar cancelar</code>.",
+    "medida": "⏱ <b>Leitura cronometrada:</b> {paginas} em {minutos} min · {velocidade}",
+    "estranha_longo": "🤔 Medição estranha: foram {tempo} de leitura. Será que o cronômetro ficou ligado? Posso usar mesmo assim ou só registrar a página {pagina}.",
+    "estranha_curto": "🤔 Medição estranha: {tempo} é curto demais para medir. Posso usar mesmo assim ou só registrar a página {pagina}.",
+    "estranha_rapido": "🤔 Medição estranha: daria {velocidade}, rápido demais. Posso usar mesmo assim ou só registrar a página {pagina}.",
+    "botao_usar": "✅ Usar mesmo assim",
+    "botao_registrar": "📖 Só registrar",
+    "botao_descartar": "✖️ Descartar",
+    "estado_titulo": "⏱ <b>Cronômetro e velocidade</b>",
+    "estado_ligado": "▶️ Ligado há {tempo} · {titulo} (desde a pág. {pagina})",
+    "estado_parar": "Para parar: <code>/parar {exemplo}</code> ou <code>/parar 35%</code>",
+    "estado_desligado": "Desligado. Para medir uma leitura: /comecar",
+    "sem_medicoes": "Ainda não há medições. Cronometre uma ou duas leituras e eu passo a calcular sua velocidade.",
+    "velocidade": "🚀 Velocidade média: <b>{velocidade}</b> · {medicoes}",
+    "ultimas": "<b>Últimas medições</b>",
+    "ultima_linha": "{data} · {titulo}: {paginas} em {minutos} min · {velocidade}"
   },
   "erros": {
     "interno": "😕 Algo deu errado do meu lado. Já anotei; tente de novo em instantes.",

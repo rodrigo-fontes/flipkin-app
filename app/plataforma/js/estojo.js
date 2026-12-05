@@ -1,7 +1,7 @@
-// FlipKin · o estojo do console (decidido em 05/12): guardar o console tem animação (ele desce para dentro do estojo,
-// a tampa fecha com a trava e o estojo voa para o menu) e tirar também (o estojo vem do menu, abre, o console sobe
-// e a tela liga com estática). Quem pede menos movimento no aparelho vê só a troca, sem animação.
-import { $, espera, som } from './ui.js?v=5d9c225';
+// FlipKin · o estojo do console (decidido em 05/12): o próprio botão "Guardar no estojo" cresce e vira o estojo, abre a
+// tampa, o console diminui e entra, a tampa fecha e o estojo desliza até o menu. Tirar é o mesmo caminho ao contrário:
+// o estojo sai do menu, abre, o console cresce, a tampa fecha e o estojo encolhe de volta no botão; a tela liga com estática. Quem pede menos movimento no aparelho vê só a troca, sem animação.
+import { $, espera, som } from './ui.js?v=4be3274';
 
 const calmo = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const noApp = (el) => { const a = $('#app').getBoundingClientRect(), r = el.getBoundingClientRect(); return { x: r.left - a.left, y: r.top - a.top, w: r.width, h: r.height }; };
@@ -11,28 +11,36 @@ function criarEstojo() {
   $('#app').append(el); return el;
 }
 const voar = (el, de, para, ms) => el.animate([
-  { transform: `translate(${de.x}px,${de.y}px) scale(${de.s})` }, { transform: `translate(${para.x}px,${para.y}px) scale(${para.s})` }],
+  { transform: `translate(${de.x}px,${de.y}px) scale(${de.sx ?? de.s},${de.sy ?? de.s})` }, { transform: `translate(${para.x}px,${para.y}px) scale(${para.sx ?? para.s},${para.sy ?? para.s})` }],
   { duration: ms, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' }).finished;
 
 // Guardar: `console` é o iframe; `depois()` troca o estado (o estojo aparece no menu); `destino()` acha o estojo do menu.
 export async function guardar(console, depois, destino) {
   if (calmo() || !console) { depois(); return; }
   const r = noApp(console), W = Math.min(220, r.w * 0.62), H = W * 0.6;
-  const caixa = criarEstojo(); caixa.style.width = W + 'px'; caixa.style.height = H + 'px';
+  const botao = $('#guardarConsole'), bb = botao && botao.offsetParent ? noApp(botao) : null;
+  const caixa = criarEstojo(); caixa.classList.remove('aberto'); caixa.style.width = W + 'px'; caixa.style.height = H + 'px';
   const base = { x: r.x + (r.w - W) / 2, y: r.y + r.h - H - 24, s: 1 };
-  caixa.style.transform = `translate(${base.x}px,${base.y}px)`;
-  await caixa.animate([{ opacity: 0, transform: `translate(${base.x}px,${base.y + 40}px)` }, { opacity: 1, transform: `translate(${base.x}px,${base.y}px)` }], { duration: 260, easing: 'steps(4)', fill: 'forwards' }).finished;
-  som('solta');
+  const deBotao = bb ? { x: bb.x, y: bb.y, sx: bb.w / W, sy: bb.h / H } : { x: base.x, y: base.y + 40, s: 0.2 };
+  // 1. o botão cresce e vira o estojo
+  if (botao) botao.style.visibility = 'hidden';
+  caixa.style.transform = `translate(${deBotao.x}px,${deBotao.y}px) scale(${deBotao.sx ?? deBotao.s},${deBotao.sy ?? deBotao.s})`;
+  await voar(caixa, deBotao, base, 420); som('solta');
+  // 2. a tampa abre e o console diminui até entrar
+  caixa.classList.add('aberto'); await espera(260);
   const s = (W * 0.7) / r.w, alvoY = base.y + H * 0.15 - (r.h * (1 - s)) / 2 - r.y;
-  await console.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(0,${alvoY}px) scale(${s})`, opacity: 1, offset: 0.85 }, { transform: `translate(0,${alvoY + H * 0.3}px) scale(${s})`, opacity: 0 }],
-    { duration: 750, easing: 'cubic-bezier(.45,0,.4,1)', fill: 'forwards' }).finished;
+  await console.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(0,${alvoY}px) scale(${s})`, opacity: 1, offset: 0.8 }, { transform: `translate(0,${alvoY + H * 0.3}px) scale(${s})`, opacity: 0 }],
+    { duration: 800, easing: 'cubic-bezier(.45,0,.4,1)', fill: 'forwards' }).finished;
+  // 3. a tampa fecha com a trava
   caixa.classList.remove('aberto'); som('tampa'); await espera(260); som('clac'); await espera(260);
   depois(); console.getAnimations().forEach((a) => a.cancel());
+  if (botao) botao.style.visibility = '';
+  // 4. o estojo desliza até o menu
   const d = destino();
   if (d) {
     const q = noApp(d), s2 = Math.min(q.h / H, 0.5);
     d.style.visibility = 'hidden';
-    await voar(caixa, base, { x: q.x + q.w / 2 - W / 2, y: q.y + q.h / 2 - H / 2, s: s2 }, 560);
+    await voar(caixa, base, { x: q.x + q.w / 2 - W / 2, y: q.y + q.h / 2 - H / 2, s: s2 }, 620);
     d.style.visibility = ''; d.classList.add('chegou'); setTimeout(() => d.classList.remove('chegou'), 700);
   }
   caixa.remove();
@@ -44,17 +52,26 @@ export async function tirar(origem, depois, console) {
   const o = noApp(origem); depois();
   const c = console(); if (!c) return;
   c.style.opacity = '0';
+  const botao = $('#guardarConsole'), bb = botao && botao.offsetParent ? noApp(botao) : null;
+  if (botao) botao.style.visibility = 'hidden';
   const r = noApp(c), W = Math.min(220, r.w * 0.62), H = W * 0.6;
   const caixa = criarEstojo(); caixa.classList.remove('aberto'); caixa.style.width = W + 'px'; caixa.style.height = H + 'px';
   const base = { x: r.x + (r.w - W) / 2, y: r.y + r.h - H - 24, s: 1 };
-  await voar(caixa, { x: o.x + o.w / 2 - W / 2, y: o.y + o.h / 2 - H / 2, s: Math.min(o.h / H, 0.5) }, base, 560);
-  som('clac'); await espera(200); caixa.classList.add('aberto'); som('solta'); await espera(250);
+  // 1. o estojo desliza do menu até o lugar do console
+  await voar(caixa, { x: o.x + o.w / 2 - W / 2, y: o.y + o.h / 2 - H / 2, s: Math.min(o.h / H, 0.5) }, base, 620);
+  som('clac'); await espera(200); caixa.classList.add('aberto'); som('solta'); await espera(260);
+  // 2. o console cresce de dentro do estojo
   const s = (W * 0.7) / r.w, deY = base.y + H * 0.15 - (r.h * (1 - s)) / 2 - r.y;
   c.style.opacity = '';
   await c.animate([{ transform: `translate(0,${deY + H * 0.3}px) scale(${s})`, opacity: 0 }, { transform: `translate(0,${deY}px) scale(${s})`, opacity: 1, offset: 0.2 }, { transform: 'none', opacity: 1 }],
-    { duration: 750, easing: 'cubic-bezier(.45,0,.4,1)' }).finished;
-  caixa.animate([{ opacity: 1 }, { opacity: 0, transform: `translate(${base.x}px,${base.y + 40}px)` }], { duration: 260, easing: 'steps(4)', fill: 'forwards' }).finished.then(() => caixa.remove());
+    { duration: 800, easing: 'cubic-bezier(.45,0,.4,1)' }).finished;
   // A tela liga com estática, como os portáteis antigos.
   const ruido = document.createElement('div'); ruido.className = 'estatica'; Object.assign(ruido.style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px' });
-  $('#app').append(ruido); som('estatica'); await espera(420); ruido.remove();
+  $('#app').append(ruido); som('estatica'); setTimeout(() => ruido.remove(), 420);
+  // 3. a tampa fecha e o estojo encolhe de volta no botão
+  caixa.classList.remove('aberto'); som('tampa'); await espera(260);
+  const paraBotao = bb ? { x: bb.x, y: bb.y, sx: bb.w / W, sy: bb.h / H } : { x: base.x, y: base.y + 40, s: 0.2 };
+  await voar(caixa, base, paraBotao, 420);
+  if (botao) botao.style.visibility = '';
+  caixa.remove();
 }
