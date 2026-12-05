@@ -1,17 +1,17 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=62129d1';
-import * as T from './telas.js?v=62129d1';
-import { carregarTextos, catalogoAtual, t, linguaAtual } from './textos.js?v=62129d1';
-import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=62129d1';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=62129d1';
-import { ESPECIES } from '../../pets/especies.mjs?v=62129d1';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=62129d1';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=62129d1';
-import * as Estojo from './estojo.js?v=62129d1';
-import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, editarRoteiroNoBanco, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados } from './banco.js?v=62129d1';
+import * as D from './dados.js?v=f606013';
+import * as T from './telas.js?v=f606013';
+import { carregarTextos, catalogoAtual, t, linguaAtual } from './textos.js?v=f606013';
+import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=f606013';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=f606013';
+import { ESPECIES } from '../../pets/especies.mjs?v=f606013';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=f606013';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=f606013';
+import * as Estojo from './estojo.js?v=f606013';
+import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, editarRoteiroNoBanco, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados } from './banco.js?v=f606013';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
-const V = { aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, reg: null, novo: null, nova: null, cad: null };
+const V = { aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, ano: null, reg: null, novo: null, nova: null, cad: null };
 let textos = { lingua: 'pt', catalogo: {} };
 let acesso = lerChave();
 // Com a chave do banco, as mudanças do console (pilhas, ligar e hibernar, usar, cartucho encaixado) vão para o banco,
@@ -194,7 +194,7 @@ function abrirCadastro() {
 
 // ---------- cliques ----------
 const ACOES = {
-  ir: (a) => ir(a), sub: (a) => ir('mais', a), filtro: (a) => { V.filtro = a; desenhar(); }, fmural: (a) => { V.filtroMural = a; desenhar(); },
+  ir: (a) => ir(a), sub: (a) => ir('mais', a), filtro: (a) => { V.filtro = a; desenhar(); }, fmural: (a) => { V.filtroMural = a; desenhar(); }, ano: (a) => { V.ano = a; desenhar(); },
   rot: (a) => { V.rot = a; desenhar(); }, livro: (a) => abrirFolha(T.fichaLivro(E, a)), fechar: () => fecharFolha(),
   status: (a) => { const [id, s] = a.split(':'); if (comBanco()) return mudarStatusBanco(id, s); D.mudarStatus(E, id, s); salvar(); fecharFolha(); desenhar(); aviso(t('app.estante.atualizada')); },
   mover: async (a) => {

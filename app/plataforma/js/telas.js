@@ -1,10 +1,10 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import * as D from './dados.js?v=62129d1';
-import { t, num, data, diasDaSemana } from './textos.js?v=62129d1';
-import { esc } from './ui.js?v=62129d1';
-import { ESPECIES } from '../../pets/especies.mjs?v=62129d1';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=62129d1';
+import * as D from './dados.js?v=f606013';
+import { t, num, data, diasDaSemana } from './textos.js?v=f606013';
+import { esc } from './ui.js?v=f606013';
+import { ESPECIES } from '../../pets/especies.mjs?v=f606013';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=f606013';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -24,6 +24,7 @@ export const ICONES = {
   roteiro: 'M4 0h1v1h-1zM4 1h4v4H4zM4 4h1v1h-1zM2 5h1v1H2zM4 5h1v1H4zM1 6h1v1H1zM4 6h1v1H4zM0 7h1v1H0zM1 8h1v1H1zM3 8h1v1H3zM5 8h1v1H5z',
   mapa: 'M2 0h6v1H2zM1 1h1v1H1zM8 1h1v1H8zM0 2h1v6H0zM9 2h1v6H9zM1 8h1v1H1zM8 8h1v1H8zM2 9h6v1H2zM3 2h2v2H3zM5 4h3v2H5zM3 6h1v2H3z',
   mais: 'M1 4h2v2H1zM4 4h2v2H4zM7 4h2v2H7z',
+  retrospectiva: 'M2 0h6v1H2zM1 1h1v2H1zM8 1h1v2H8zM2 3h6v1H2zM0 5h10v5H0zM2 6v3h6V6z',
   estatisticas: 'M0 9h10v1H0zM1 5h2v4H1zM4 2h2v7H4zM7 6h2v3H7z',
   mural: 'M1 2h3v3H3v1H2v1H1zM6 2h3v3H8v1H7v1H6z',
   notas: 'M2 0h6v10H2zM3 2v1h4V2zM3 4v1h4V4zM3 6v1h3V6z',
@@ -54,15 +55,53 @@ export function topo(E, titulo, sub, voltar) {
 
 // Menu. Celular: a barra de baixo (o estojo ou a aba Console primeiro, e o Mais com Mural, Notas, Conquistas e Ajustes).
 // Web: a barra lateral com tudo à vista; o console fica fixo à direita e, guardado, vira o estojo no fim do menu.
-const MAIS = ['mural', 'notas', 'conquistas', 'ajustes'];
+const MAIS = ['mural', 'notas', 'conquistas', 'retrospectiva', 'ajustes'];
 const itemMenu = (k, sel) => `<button role="tab" data-acao="${MAIS.includes(k) ? 'sub' : 'ir'}" data-arg="${k}" aria-selected="${sel}">${icone(k, sel ? '#ffd23f' : '#9d97d9')}<span>${esc(t('app.abas.' + k))}</span></button>`;
 export const botaoEstojo = () => `<button class="estojo" data-acao="tirar_console" aria-label="${esc(t('app.estojo.tirar'))}" title="${esc(t('app.estojo.tirar'))}">${icone('estojo', '#ffd23f')}<span><b>${esc(t('app.estojo.console'))}</b>${esc(t('app.estojo.no_estojo'))}</span></button>`;
+// Retrospectiva do ano (só web): o que foi lido, quanto, e o que ficou guardado no mural. Só lê o que o app já tem.
+export function anosDaRetrospectiva(E) {
+  const anos = new Set([E.hoje.slice(0, 4)]);
+  D.todosLivros(E).forEach((l) => l.fim && anos.add(l.fim.slice(0, 4)));
+  E.roteiros.forEach((r) => (r.estado_app.leituras || []).forEach((x) => x.dia && anos.add(x.dia.slice(0, 4))));
+  E.citacoes.concat(E.notas).forEach((x) => x.dia && anos.add(x.dia.slice(0, 4)));
+  return [...anos].sort().reverse();
+}
+export function retrospectiva(E, anoEscolhido) {
+  const anos = anosDaRetrospectiva(E), ano = anos.includes(String(anoEscolhido)) ? String(anoEscolhido) : anos[0];
+  const lidos = D.todosLivros(E).filter((l) => l.status === 'lido' && l.fim && l.fim.startsWith(ano));
+  const leituras = E.roteiros.flatMap((r) => r.estado_app.leituras || []).filter((l) => l.dia && l.dia.startsWith(ano));
+  const porMes = {}; leituras.forEach((l) => { const m = l.dia.slice(5, 7); porMes[m] = (porMes[m] || 0) + Math.max(0, l.sessao || 0); });
+  const paginas = Object.values(porMes).reduce((a, b) => a + b, 0), dias = new Set(leituras.map((l) => l.dia)).size;
+  const melhor = Object.entries(porMes).sort((a, b) => b[1] - a[1])[0];
+  const maior = [...lidos].sort((a, b) => b.paginas - a.paginas)[0];
+  const contar = (f) => Object.entries(lidos.reduce((o, l) => { const k = f(l); if (k) o[k] = (o[k] || 0) + 1; return o; }, {})).sort((a, b) => b[1] - a[1]);
+  const autor = contar((l) => l.autor)[0], paises = contar((l) => l.pais);
+  const citacoes = E.citacoes.filter((c) => c.dia && c.dia.startsWith(ano)), notas = E.notas.filter((n) => n.dia && n.dia.startsWith(ano));
+  const tit = (id) => (D.livro(E, id) || {}).titulo || '';
+  const tile = (rot, v) => `<div class="tile"><p class="rot">${esc(rot)}</p><b>${esc(v)}</b></div>`;
+  const vazio = !lidos.length && !paginas && !citacoes.length && !notas.length;
+  const destaque = (rot, texto, sub) => `<section class="cartao"><p class="rot">${esc(rot)}</p><p class="forte">${esc(texto)}</p>${sub ? `<p class="fraco">${esc(sub)}</p>` : ''}</section>`;
+  return topo(E, t('app.retro.titulo'), t('app.retro.sub', { ano })) + `<div class="miolo estat">
+    <div class="chips" role="group" aria-label="${esc(t('app.retro.ano'))}">${anos.map((a) => `<button class="chip" aria-pressed="${a === ano}" data-acao="ano" data-arg="${a}">${esc(a)}</button>`).join('')}</div>
+    ${vazio ? `<section class="cartao"><p class="forte">${esc(t('app.retro.vazio', { ano }))}</p></section>` : `
+    <div class="grade4">${tile(t('app.retro.terminados'), num(lidos.length))}${tile(t('app.estatisticas.paginas'), num(paginas))}${tile(t('app.estatisticas.dias'), num(dias))}${tile(t('app.estatisticas.paises'), num(paises.length))}</div>
+    <div class="par">
+      ${melhor ? destaque(t('app.retro.melhor_mes'), data(`${ano}-${melhor[0]}-15`, 'mesano'), t('unidades.paginas', { n: num(melhor[1]) }, melhor[1])) : ''}
+      ${maior ? destaque(t('app.retro.maior'), maior.titulo, t('unidades.paginas', { n: num(maior.paginas) }, maior.paginas)) : ''}
+      ${autor ? destaque(t('app.retro.autor'), autor[0], t('app.estatisticas.livros_n', { n: num(autor[1]) }, autor[1])) : ''}
+    </div>
+    ${lidos.length ? `<section class="cartao"><p class="rot">${esc(t('app.retro.lista'))}</p>${[...lidos].sort((a, b) => a.fim.localeCompare(b.fim)).map((l) => `<div class="item"><span class="lombada" style="background:${corDe(l.livro_id)}"></span><span style="flex:1">${esc(l.titulo)}</span><span class="fraco">${esc(data(l.fim, 'curta'))}</span></div>`).join('')}</section>` : ''}
+    <section class="cartao"><p class="rot">${esc(t('app.retro.mural'))}</p>
+      <p class="fraco">${esc(t('app.retro.citacoes', { n: num(citacoes.length) }, citacoes.length) + ' · ' + t('app.retro.notas', { n: num(notas.length) }, notas.length))}</p>
+      ${citacoes.filter((c) => c.favorita).slice(0, 3).map((c) => `<blockquote class="citacao"><p>${esc(c.texto)}</p><p class="fraco">${esc(tit(c.livro_id))}</p></blockquote>`).join('')}</section>`}
+  </div>`;
+}
 export function abas(E, aba, sub) {
   const sel = (k) => (MAIS.includes(k) ? aba === 'mais' && sub === k : aba === k);
   if (forma === 'web') {
     return `<div class="marca"><p class="palavra">FlipKin</p><span class="bars"><i></i><i></i><i></i><i></i></span></div>`
       + ['painel', 'estante', 'roteiro', 'mapa', 'estatisticas'].map((k) => itemMenu(k, sel(k))).join('') + '<hr>'
-      + ['mural', 'notas', 'conquistas'].map((k) => itemMenu(k, sel(k))).join('')
+      + ['mural', 'notas', 'conquistas', 'retrospectiva'].map((k) => itemMenu(k, sel(k))).join('')
       + `<div class="nav-fim">${itemMenu('ajustes', sel('ajustes'))}${E.console.usar ? '' : botaoEstojo()}</div>`;
   }
   return (E.console.usar ? itemMenu('console', aba === 'console') : botaoEstojo())
@@ -220,12 +259,13 @@ export function mais(E, sub, estado = {}) {
     <section class="cartao linha" style="gap:14px"><b class="grande">${num(g)}</b><p class="forte">${esc(t('app.conquistas.de', { n: num(g), total: num(E.conquistas.length) }))}</p></section>
     <div class="conq">${E.conquistas.map((c) => `<div><div class="ic ${c.ganha ? '' : 'nao'}" style="background:${c.cor}">${esc(c.marca)}</div><div class="nome">${esc(c.nome)}</div><small>${esc(c.ganha ? c.data : c.progresso)}</small></div>`).join('')}</div></div>`; }
   if (sub === 'ajustes') return ajustes(E);
+  if (sub === 'retrospectiva') return forma === 'web' ? retrospectiva(E, estado.ano) : soWeb(E, t('app.retro.titulo'));
   if (sub === 'estatisticas') return forma === 'web' ? estatisticas(E) : soWeb(E, t('app.estatisticas.titulo'));
   const it = (k, a, d) => `<button class="cartao largo" data-acao="sub" data-arg="${k}"><p class="forte">${esc(a)}</p><p class="fraco">${esc(d)}</p></button>`;
   return topo(E, t('app.mais.titulo'), E.pessoa.nome) + `<div class="miolo">
     ${it('mural', t('app.mural.titulo'), t('app.mural.sub', { n: num(E.citacoes.length) }, E.citacoes.length))}${it('notas', t('app.notas.titulo'), t('app.notas.sub', { n: num(E.notas.length) }, E.notas.length))}
     ${it('conquistas', t('app.conquistas.titulo'), t('app.conquistas.de', { n: num(E.conquistas.filter((c) => c.ganha).length), total: num(E.conquistas.length) }))}
-    ${forma === 'web' ? '' : it('estatisticas', t('app.estatisticas.titulo'), t('app.estatisticas.so_web'))}${it('ajustes', t('app.ajustes.titulo'), t('app.ajustes.sub'))}</div>`;
+    ${forma === 'web' ? '' : it('retrospectiva', t('app.retro.titulo'), t('app.retro.so_web'))}${forma === 'web' ? '' : it('estatisticas', t('app.estatisticas.titulo'), t('app.estatisticas.so_web'))}${it('ajustes', t('app.ajustes.titulo'), t('app.ajustes.sub'))}</div>`;
 }
 function mural(E, filtro) {
   const fitas = { amarelo: '#ffd23f', verde: '#4fae32', rosa: '#ff6fae', azul: '#3aa6e8' };

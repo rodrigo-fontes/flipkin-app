@@ -176,7 +176,15 @@
     "desfeito_avaliacao": "a nota de <b>{titulo}</b>, que voltou a {nota}",
     "desfeito_avaliacao_sem": "a nota de <b>{titulo}</b>, que voltou a ficar sem nota",
     "desfeito_avulso": "o livro <b>{titulo}</b>, que você tinha acabado de incluir",
-    "desfeito_desejo": "o desejo <b>{titulo}</b>, que você tinha acabado de incluir"
+    "desfeito_desejo": "o desejo <b>{titulo}</b>, que você tinha acabado de incluir",
+    "previsao": "📅 Previsão para terminar: {data}",
+    "prato_limpo": "🍽 <b>Prato limpo!</b>",
+    "mordida": "🍽 Mordida de {paginas} · refeição nº {n}",
+    "roteiro_linha": "📚 Roteiro: {pct} · {paginas} lidas",
+    "secao_concluida": "🏅 <b>Seção concluída: {secao}!</b>",
+    "listra_ganha": "➕ <b>O pet ganhou uma listra!</b>",
+    "metade": "🚩 <b>Metade do roteiro!</b> Daqui para a frente, falta menos do que já foi.",
+    "roteiro_fim": "🏆 <b>Roteiro concluído!</b> Você leu todos os livros. Que jornada!"
   },
   "ritual": {
     "inicio": "🎬 <b>Ritual de fim de livro</b> · 3 perguntas (/pular para sair)",
@@ -416,7 +424,8 @@
       "usando": "USANDO",
       "guardado": "GUARDADO",
       "chave_usando": "Console em uso. Toque para guardar.",
-      "chave_guardado": "Console guardado. Toque para usar."
+      "chave_guardado": "Console guardado. Toque para usar.",
+      "retrospectiva": "RETROSPECTIVA"
     },
     "so_web": {
       "rot": "SÓ NA WEB",
@@ -777,6 +786,27 @@
       "sem_nome": "Dê um nome ao roteiro",
       "recusado": "Não foi possível mudar o roteiro",
       "paginas": "{n} páginas"
+    },
+    "retro": {
+      "titulo": "Retrospectiva",
+      "sub": "Seu {ano} em leitura",
+      "so_web": "O seu ano em leitura (na web)",
+      "ano": "Ano",
+      "vazio": "Ainda não há leituras em {ano}.",
+      "terminados": "LIVROS TERMINADOS",
+      "melhor_mes": "SEU MELHOR MÊS",
+      "maior": "MAIOR LIVRO TERMINADO",
+      "autor": "AUTOR MAIS LIDO",
+      "lista": "LIVROS TERMINADOS NO ANO",
+      "mural": "O QUE FICOU GUARDADO",
+      "citacoes": {
+        "um": "{n} citação guardada",
+        "outros": "{n} citações guardadas"
+      },
+      "notas": {
+        "um": "{n} nota",
+        "outros": "{n} notas"
+      }
     }
   },
   "avulso": {

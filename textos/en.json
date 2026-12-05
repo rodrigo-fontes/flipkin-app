@@ -176,7 +176,15 @@
     "desfeito_avaliacao": "the rating of <b>{titulo}</b>, which went back to {nota}",
     "desfeito_avaliacao_sem": "the rating of <b>{titulo}</b>, which went back to unrated",
     "desfeito_avulso": "the book <b>{titulo}</b> you had just added",
-    "desfeito_desejo": "the wish <b>{titulo}</b> you had just added"
+    "desfeito_desejo": "the wish <b>{titulo}</b> you had just added",
+    "previsao": "📅 Expected finish: {data}",
+    "prato_limpo": "🍽 <b>Clean plate!</b>",
+    "mordida": "🍽 A bite of {paginas} · meal #{n}",
+    "roteiro_linha": "📚 Reading plan: {pct} · {paginas} read",
+    "secao_concluida": "🏅 <b>Section complete: {secao}!</b>",
+    "listra_ganha": "➕ <b>Your pet earned a stripe!</b>",
+    "metade": "🚩 <b>Halfway through the plan!</b> From here on, less is left than what you have read.",
+    "roteiro_fim": "🏆 <b>Reading plan complete!</b> You read every book. What a journey!"
   },
   "ritual": {
     "inicio": "🎬 <b>End-of-book ritual</b> · 3 questions (/pular to skip)",
@@ -416,7 +424,8 @@
       "usando": "IN USE",
       "guardado": "STORED",
       "chave_usando": "Console in use. Tap to put it away.",
-      "chave_guardado": "Console put away. Tap to use it."
+      "chave_guardado": "Console put away. Tap to use it.",
+      "retrospectiva": "REVIEW"
     },
     "so_web": {
       "rot": "WEB ONLY",
@@ -777,6 +786,27 @@
       "sem_nome": "Give the roadmap a name",
       "recusado": "The roadmap couldn't be changed",
       "paginas": "{n} pages"
+    },
+    "retro": {
+      "titulo": "Year in review",
+      "sub": "Your {ano} in reading",
+      "so_web": "Your year in reading (on the web)",
+      "ano": "Year",
+      "vazio": "No reading yet in {ano}.",
+      "terminados": "BOOKS FINISHED",
+      "melhor_mes": "YOUR BEST MONTH",
+      "maior": "LONGEST BOOK FINISHED",
+      "autor": "MOST READ AUTHOR",
+      "lista": "BOOKS FINISHED THIS YEAR",
+      "mural": "WHAT YOU KEPT",
+      "citacoes": {
+        "um": "{n} quote saved",
+        "outros": "{n} quotes saved"
+      },
+      "notas": {
+        "um": "{n} note",
+        "outros": "{n} notes"
+      }
     }
   },
   "avulso": {
