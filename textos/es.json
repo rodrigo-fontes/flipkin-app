@@ -112,7 +112,15 @@
       "outros": "{n} horas"
     },
     "paginas_por_hora": "{n} págs./hora",
-    "paginas_por_dia": "{n} págs./día"
+    "paginas_por_dia": "{n} págs./día",
+    "notas": {
+      "um": "{n} nota",
+      "outros": "{n} notas"
+    },
+    "citacoes": {
+      "um": "{n} cita",
+      "outros": "{n} citas"
+    }
   },
   "status_livro": {
     "a_ler": "Por leer",
@@ -163,6 +171,18 @@
     "fim": "Todo guardado. ¡Que venga el siguiente!",
     "encerrado": "Ritual cerrado. Puedes valorarlo después con <code>/avaliar 90</code>.",
     "sem_ritual": "No hay ningún ritual en curso."
+  },
+  "anotacoes": {
+    "nota_salva": "📝 Nota guardada en <b>{titulo}</b>. Tienes {notas} sobre él.",
+    "citacao_salva": "💬 Cita de <b>{titulo}</b> guardada en el mural. El mural tiene {citacoes}.",
+    "nota_vazia": "Escribe la nota después del comando, por ejemplo: <code>/nota El aburrimiento empuja a la diversión.</code>",
+    "citacao_vazia": "Escribe el fragmento después del comando: <code>/citacao texto</code>. O manda la foto del subrayado.",
+    "notas_titulo": "📝 <b>{titulo}</b> · {notas}",
+    "sem_notas": "Todavía no hay notas sobre <b>{titulo}</b>. Usa <code>/nota texto</code>.",
+    "mural_titulo": "💬 <b>Mural de citas</b> · {citacoes}",
+    "mural_vazio": "El mural todavía está vacío. Usa <code>/citacao texto</code> o manda la foto de un subrayado.",
+    "desfeita_nota": "↩️ Borré la nota de <b>{titulo}</b>:\n<i>{trecho}</i>",
+    "desfeita_citacao": "↩️ Quité la cita de <b>{titulo}</b> del mural:\n<i>{trecho}</i>"
   },
   "meta": {
     "situacao": {
@@ -281,6 +301,10 @@
   "app": {
     "abas": {
       "estatisticas": "NÚMEROS",
+      "mural": "MURAL",
+      "notas": "NOTAS",
+      "conquistas": "LOGROS",
+      "ajustes": "AJUSTES",
       "console": "CONSOLA",
       "painel": "PANEL",
       "estante": "ESTANTE",
@@ -369,7 +393,19 @@
       "console_t": "TU CONSOLA",
       "console": "La mascota vive aquí, al lado de todo. Sin pilas, espera de espaldas.",
       "ajuda_t": "AYUDA",
-      "ajuda": "Toca el ? cuando quieras ver este recorrido otra vez."
+      "ajuda": "Toca el ? cuando quieras ver este recorrido otra vez.",
+      "estojo_t": "LA MASCOTA ES OPCIONAL",
+      "estojo": "Una mascota que crece con tus lecturas. ¿Ahora no? Guarda la consola en el estuche; queda en el menú hasta que la saques.",
+      "mural_t": "MURAL, NOTAS Y LOGROS",
+      "mural": "Las citas que guardaste, tus notas y las medallas de tus lecturas.",
+      "ajustes_menu_t": "AJUSTES",
+      "ajustes_menu": "Idioma, meta, Telegram, pilas de la mascota y la conexión con tus datos."
+    },
+    "estojo": {
+      "guardar": "GUARDAR EN EL ESTUCHE",
+      "console": "CONSOLA",
+      "no_estojo": "EN EL ESTUCHE",
+      "tirar": "Sacar la consola del estuche"
     },
     "geral": {
       "voltar": "‹ Volver",

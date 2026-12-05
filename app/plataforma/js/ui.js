@@ -56,6 +56,7 @@ export function som(tipo) {
     if (tipo === 'clac') { ruido(0.035, 3200, 0.9); ruido(0.05, 1400, 0.5, 0.045); tom(180, 0.08, 0.25, 0.04); }
     if (tipo === 'solta') { ruido(0.04, 2600, 0.8); tom(240, 0.06, 0.18, 0.02); }
     if (tipo === 'tampa') { ruido(0.03, 900, 0.9); tom(110, 0.12, 0.35); ruido(0.02, 4000, 0.4, 0.06); }
+    if (tipo === 'estatica') { ruido(0.4, 5200, 0.3); ruido(0.25, 900, 0.15, 0.1); }
     if (tipo === 'chave') { ruido(0.025, 2200, 0.6); tom(320, 0.05, 0.15); }
   } catch (e) { /* sem som */ }
 }

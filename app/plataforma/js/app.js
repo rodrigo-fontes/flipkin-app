@@ -1,13 +1,14 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=b1ca260';
-import * as T from './telas.js?v=b1ca260';
-import { carregarTextos, catalogoAtual, t, linguaAtual } from './textos.js?v=b1ca260';
-import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=b1ca260';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=b1ca260';
-import { ESPECIES } from '../../pets/especies.mjs?v=b1ca260';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=b1ca260';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=b1ca260';
-import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole } from './banco.js?v=b1ca260';
+import * as D from './dados.js?v=5d9c225';
+import * as T from './telas.js?v=5d9c225';
+import { carregarTextos, catalogoAtual, t, linguaAtual } from './textos.js?v=5d9c225';
+import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=5d9c225';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=5d9c225';
+import { ESPECIES } from '../../pets/especies.mjs?v=5d9c225';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=5d9c225';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=5d9c225';
+import * as Estojo from './estojo.js?v=5d9c225';
+import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole } from './banco.js?v=5d9c225';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', reg: null, novo: null, nova: null, cad: null };
@@ -41,14 +42,16 @@ async function trocarLingua(l) {
 // Web (tela larga) ou celular: o mesmo app, em duas formas. Na web, o console fica fixo à direita quando em uso.
 const LARGA = matchMedia('(min-width: 1100px)');
 const naWeb = () => LARGA.matches;
-let dicaWeb = true;
+let dicaWeb = true, ocupado = false;
 LARGA.addEventListener('change', () => { if (V.aba === 'console' && naWeb()) V.aba = V.abaAntes || 'painel'; desenhar(); });
 
 function desenhar() {
   const web = naWeb(); T.usarForma(web ? 'web' : 'celular'); document.body.classList.toggle('web', web);
   if (web && V.aba === 'console') V.aba = V.abaAntes || 'painel';
   if (!web && V.aba === 'estatisticas') { V.aba = 'mais'; V.sub = 'estatisticas'; }
-  $('#abas').innerHTML = T.abas(E, V.aba);
+  $('#abas').innerHTML = T.abas(E, V.aba, V.sub);
+  $('#guardarConsole').lastChild.textContent = t('app.estojo.guardar');
+  document.body.classList.toggle('aba-console', !web && V.aba === 'console');
   $('#registrar').classList.toggle('oculto', (V.aba === 'roteiro' && V.sub === 'novo' && !web) || (V.aba === 'console' && !E.console.pilhas));
   $('#registrar').lastChild.textContent = t('app.registro.botao');
   if (V.aba === 'console') { $('#tela').style.display = 'none'; mostrarConsole(); return; }
@@ -152,7 +155,21 @@ const ACOES = {
   status: (a) => { const [id, s] = a.split(':'); D.mudarStatus(E, id, s); salvar(); fecharFolha(); desenhar(); aviso(t('app.estante.atualizada')); },
   mover: (a) => { const [id, i, d] = a.split(':'); if (D.mover(E, id, +i, +d)) { salvar(); desenhar(); } },
   por_console: (a) => { D.porNoConsole(E, a); salvar(); desenhar(); aviso(t('app.roteiro.no_console')); },
-  chave: () => { D.usarConsole(E, !E.console.usar); salvar(); som('chave'); if (!E.console.usar && V.aba === 'console') V.aba = 'painel'; desenhar(); },
+  // O estojo: guardar (o console entra no estojo, que voa para o menu) e tirar (o estojo volta, abre e o console sobe).
+  guardar_console: async () => {
+    if (ocupado) return; ocupado = true; tirarDica();
+    await Estojo.guardar(document.querySelector('iframe.console:not(.fora)'), () => {
+      D.usarConsole(E, false); salvar(); if (V.aba === 'console') V.aba = V.abaAntes && V.abaAntes !== 'console' ? V.abaAntes : 'painel'; desenhar();
+    }, () => document.querySelector('nav.abas .estojo'));
+    ocupado = false;
+  },
+  tirar_console: async (a, el) => {
+    if (ocupado) return; ocupado = true;
+    await Estojo.tirar(el, () => {
+      D.usarConsole(E, true); salvar(); if (!naWeb()) { V.abaAntes = V.aba; V.aba = 'console'; } desenhar();
+    }, () => document.querySelector('iframe.console:not(.fora)'));
+    ocupado = false;
+  },
   ajuda: () => passeio(),
   agora_nao: () => { tirarDica(); if (!naWeb()) ir(V.abaAntes || 'painel'); },
   vista: (a) => { V.vista = a; desenhar(); },
@@ -178,7 +195,7 @@ const ACOES = {
   salvar_nova: () => { const n = V.nova, item = D.guardarNota(E, { tipo: n.tipo, livroId: n.livro, texto: n.texto, pagina: n.pagina, cor: n.cor }); if (!item) return aviso(t('app.nova.vazio')); salvar(); fecharFolha(); ir('mais', n.tipo === 'citacao' ? 'mural' : 'notas'); aviso(t('app.nova.guardada')); },
   // ajustes
   lingua: (a) => trocarLingua(a), tirar: () => abrirFolha(T.confirmarTirar()),
-  tirar_sim: async () => { fecharFolha(); D.usarConsole(E, true); if (!naWeb()) { V.abaAntes = 'mais'; V.aba = 'console'; $('#abas').innerHTML = T.abas(E, V.aba); $('#tela').style.display = 'none'; $('#registrar').classList.add('oculto'); } else desenhar(); await tirarPilhas(); },
+  tirar_sim: async () => { fecharFolha(); D.usarConsole(E, true); if (!naWeb()) { V.abaAntes = 'mais'; V.aba = 'console'; $('#abas').innerHTML = T.abas(E, V.aba, V.sub); $('#tela').style.display = 'none'; $('#registrar').classList.add('oculto'); } else desenhar(); await tirarPilhas(); },
   conectar: async () => {
     const novo = guardarChave($('#campoChave').value); $('#campoChave').value = '';
     if (!novo) return aviso(t('app.ajustes.chave_errada'));
@@ -233,8 +250,8 @@ function passeio() {
     p(() => $('#registrar'), 'registrar', web ? 'direita' : 'cima'),
     p(aba('estante'), 'estante'), p(aba('roteiro'), 'roteiro'), p(aba('mapa'), 'mapa'),
     ...(web ? [p(aba('estatisticas'), 'numeros')] : []),
-    p(aba('mais'), 'mais'),
-    p(() => document.querySelector('nav.abas .chave'), 'chave'),
+    ...(web ? [p(aba('mural'), 'mural'), p(aba('ajustes'), 'ajustes_menu')] : [p(aba('mais'), 'mais')]),
+    p(() => document.querySelector('nav.abas .estojo') || (web ? $('#guardarConsole') : document.querySelector('nav.abas [data-arg="console"]')), 'estojo', web && E.console.usar ? 'esquerda' : lado),
     ...(web && E.console.usar ? [p(() => document.querySelector('iframe.console:not(.fora)'), 'console', 'esquerda')] : []),
     p(() => $('#ajuda'), 'ajuda', 'baixo'),
   ]);

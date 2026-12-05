@@ -280,3 +280,34 @@ textarea.lcdin{height:auto;padding:10px 12px;resize:vertical}
 @media (prefers-reduced-motion:reduce){.tut-holofote{transition:none}.dica-retro .seta{animation:none}}
 /* escondido, o console guarda a largura da coluna (mais largo, o app de hoje troca de página e mostra o Card) */
 @media (min-width:1100px){iframe.console.fora{left:auto;right:0;width:400px}}
+
+/* ---------- estojo do console ---------- */
+nav.abas .estojo{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;padding:0 4px;font:8px var(--pixel);letter-spacing:.06em;color:var(--am)}
+nav.abas .estojo svg{width:22px;height:22px;shape-rendering:crispEdges}
+nav.abas .estojo span b{display:none}
+nav.abas .estojo.chegou svg,nav.abas .estojo.chegou{animation:chegou .6s steps(3)}
+@keyframes chegou{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
+.guardar-console{display:none;position:absolute;z-index:9;align-items:center;gap:8px;border:2px solid #1d1b3a;border-radius:8px;background:#2e2b6e;color:var(--am);font:10px var(--pixel);letter-spacing:.08em;padding:8px 12px;box-shadow:3px 3px 0 #0f0e22}
+.guardar-console:hover{background:#3a3690}
+.guardar-console:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #0f0e22}
+body.aba-console .guardar-console{display:flex;top:12px;right:12px}
+.estojo-anim{position:absolute;left:0;top:0;z-index:36;pointer-events:none;transform-origin:0 0}
+.estojo-anim .corpo{position:absolute;left:0;right:0;bottom:0;height:72%;border-radius:10px 10px 14px 14px;background:linear-gradient(180deg,#3a3690,#2e2b6e 60%,#1f1c55);border:3px solid #0f0e22;box-shadow:inset 0 3px 0 rgba(255,255,255,.12),4px 6px 0 rgba(0,0,0,.35)}
+.estojo-anim .corpo b{position:absolute;left:0;right:0;bottom:14%;text-align:center;font:9px var(--pixel);letter-spacing:.2em;color:var(--am)}
+.estojo-anim .ziper{position:absolute;left:6%;right:6%;top:10%;height:4px;background:repeating-linear-gradient(90deg,#c9c2ff 0 3px,transparent 3px 6px)}
+.estojo-anim .trava{position:absolute;left:50%;top:-6px;width:22px;height:12px;margin-left:-11px;border-radius:3px;background:var(--am);border:2px solid #0f0e22}
+.estojo-anim .tampa{position:absolute;left:0;right:0;top:0;height:34%;border-radius:14px 14px 6px 6px;background:linear-gradient(180deg,#4a45a8,#3a3690);border:3px solid #0f0e22;transform-origin:50% 100%;transition:transform .25s steps(3);z-index:2}
+.estojo-anim.aberto .tampa{transform:translateY(-10%) rotateX(0) rotate(-14deg) translate(-12%,-55%)}
+.estojo-anim .alca{position:absolute;left:35%;right:35%;top:-12px;height:12px;border:3px solid #0f0e22;border-bottom:0;border-radius:8px 8px 0 0}
+.estatica{position:absolute;z-index:37;pointer-events:none;mix-blend-mode:screen;opacity:.85;background:repeating-linear-gradient(0deg,rgba(255,255,255,.35) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(201,207,160,.25) 0 2px,transparent 2px 5px);animation:estatica .42s steps(6) forwards}
+@keyframes estatica{0%{opacity:.9;background-position:0 0}50%{opacity:.6;background-position:3px 7px}100%{opacity:0;background-position:-4px 13px}}
+nav.abas hr{display:none}
+@media (min-width:1100px){
+  nav.abas hr{display:block;width:100%;margin:10px 0;border:0;border-top:1.5px solid rgba(201,194,255,.14)}
+  nav.abas .nav-fim{margin-top:auto;display:flex;flex-direction:column;gap:6px}
+  nav.abas .estojo{flex-direction:row;gap:12px;padding:10px 12px;border-radius:10px;border:1.5px dashed rgba(255,210,63,.45);font-size:10px;text-align:left;line-height:1.5}
+  nav.abas .estojo:hover{background:rgba(255,210,63,.08)}
+  nav.abas .estojo span b{display:block;font-weight:400;color:#fff}
+  body.com-console .guardar-console{display:flex;right:calc(200px - 90px);bottom:18px;width:180px;justify-content:center}
+  body.com-console iframe.console:not(.fora){height:calc(100% - 64px);align-self:start}
+}

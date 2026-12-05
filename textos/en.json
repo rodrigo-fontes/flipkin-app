@@ -112,7 +112,15 @@
       "outros": "{n} hours"
     },
     "paginas_por_hora": "{n} pages/hour",
-    "paginas_por_dia": "{n} pages/day"
+    "paginas_por_dia": "{n} pages/day",
+    "notas": {
+      "um": "{n} note",
+      "outros": "{n} notes"
+    },
+    "citacoes": {
+      "um": "{n} quote",
+      "outros": "{n} quotes"
+    }
   },
   "status_livro": {
     "a_ler": "To read",
@@ -163,6 +171,18 @@
     "fim": "All saved. On to the next one!",
     "encerrado": "Ritual closed. You can rate it later with <code>/avaliar 90</code>.",
     "sem_ritual": "There's no ritual in progress."
+  },
+  "anotacoes": {
+    "nota_salva": "📝 Note saved to <b>{titulo}</b>. You have {notas} on it.",
+    "citacao_salva": "💬 Quote from <b>{titulo}</b> saved to your wall. The wall has {citacoes}.",
+    "nota_vazia": "Write the note after the command, for example: <code>/nota Boredom pushes us toward amusement.</code>",
+    "citacao_vazia": "Write the passage after the command: <code>/citacao text</code>. Or send a photo of the highlight.",
+    "notas_titulo": "📝 <b>{titulo}</b> · {notas}",
+    "sem_notas": "No notes on <b>{titulo}</b> yet. Use <code>/nota text</code>.",
+    "mural_titulo": "💬 <b>Quote wall</b> · {citacoes}",
+    "mural_vazio": "Your quote wall is still empty. Use <code>/citacao text</code> or send a photo of a highlight.",
+    "desfeita_nota": "↩️ Deleted the note on <b>{titulo}</b>:\n<i>{trecho}</i>",
+    "desfeita_citacao": "↩️ Removed the quote from <b>{titulo}</b> from your wall:\n<i>{trecho}</i>"
   },
   "meta": {
     "situacao": {
@@ -281,6 +301,10 @@
   "app": {
     "abas": {
       "estatisticas": "STATS",
+      "mural": "QUOTES",
+      "notas": "NOTES",
+      "conquistas": "ACHIEVEMENTS",
+      "ajustes": "SETTINGS",
       "console": "CONSOLE",
       "painel": "HOME",
       "estante": "SHELF",
@@ -369,7 +393,19 @@
       "console_t": "YOUR CONSOLE",
       "console": "Your pet lives here, next to everything. Without batteries, it waits face down.",
       "ajuda_t": "HELP",
-      "ajuda": "Tap ? whenever you want this tour again."
+      "ajuda": "Tap ? whenever you want this tour again.",
+      "estojo_t": "THE PET IS OPTIONAL",
+      "estojo": "A little creature that grows with your reading. Not now? Put the console in its case; it waits in the menu until you take it out.",
+      "mural_t": "QUOTES, NOTES AND ACHIEVEMENTS",
+      "mural": "The quotes you saved, your notes and your reading badges.",
+      "ajustes_menu_t": "SETTINGS",
+      "ajustes_menu": "Language, goal, Telegram, the pet’s batteries and the link to your data."
+    },
+    "estojo": {
+      "guardar": "PUT IN THE CASE",
+      "console": "CONSOLE",
+      "no_estojo": "IN THE CASE",
+      "tirar": "Take the console out of the case"
     },
     "geral": {
       "voltar": "‹ Back",

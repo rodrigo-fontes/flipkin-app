@@ -112,7 +112,15 @@
       "outros": "{n} horas"
     },
     "paginas_por_hora": "{n} págs./hora",
-    "paginas_por_dia": "{n} págs./dia"
+    "paginas_por_dia": "{n} págs./dia",
+    "notas": {
+      "um": "{n} nota",
+      "outros": "{n} notas"
+    },
+    "citacoes": {
+      "um": "{n} citação",
+      "outros": "{n} citações"
+    }
   },
   "status_livro": {
     "a_ler": "A ler",
@@ -163,6 +171,18 @@
     "fim": "Tudo guardado. Que venha o próximo!",
     "encerrado": "Ritual encerrado. Dá para avaliar depois com <code>/avaliar 90</code>.",
     "sem_ritual": "Não há ritual em andamento."
+  },
+  "anotacoes": {
+    "nota_salva": "📝 Nota guardada em <b>{titulo}</b>. Você tem {notas} sobre ele.",
+    "citacao_salva": "💬 Citação guardada no mural, de <b>{titulo}</b>. O mural tem {citacoes}.",
+    "nota_vazia": "Escreva a nota depois do comando, por exemplo: <code>/nota O tédio empurra para o divertimento.</code>",
+    "citacao_vazia": "Escreva o trecho depois do comando: <code>/citacao texto</code>. Ou mande a foto do destaque.",
+    "notas_titulo": "📝 <b>{titulo}</b> · {notas}",
+    "sem_notas": "Ainda não há notas sobre <b>{titulo}</b>. Use <code>/nota texto</code>.",
+    "mural_titulo": "💬 <b>Mural de citações</b> · {citacoes}",
+    "mural_vazio": "O mural ainda está vazio. Use <code>/citacao texto</code> ou mande a foto de um destaque.",
+    "desfeita_nota": "↩️ Apaguei a nota de <b>{titulo}</b>:\n<i>{trecho}</i>",
+    "desfeita_citacao": "↩️ Apaguei a citação de <b>{titulo}</b> do mural:\n<i>{trecho}</i>"
   },
   "meta": {
     "situacao": {
@@ -281,6 +301,10 @@
   "app": {
     "abas": {
       "estatisticas": "NÚMEROS",
+      "mural": "MURAL",
+      "notas": "NOTAS",
+      "conquistas": "CONQUISTAS",
+      "ajustes": "AJUSTES",
       "console": "CONSOLE",
       "painel": "PAINEL",
       "estante": "ESTANTE",
@@ -369,7 +393,19 @@
       "console_t": "SEU CONSOLE",
       "console": "O pet mora aqui, ao lado de tudo. Sem pilhas, ele espera de costas.",
       "ajuda_t": "AJUDA",
-      "ajuda": "Toque no ? quando quiser ver este passeio de novo."
+      "ajuda": "Toque no ? quando quiser ver este passeio de novo.",
+      "estojo_t": "O PET É OPCIONAL",
+      "estojo": "Um bichinho que cresce com as suas leituras. Não quer agora? Guarde o console no estojo; ele fica no menu até você tirar.",
+      "mural_t": "MURAL, NOTAS E CONQUISTAS",
+      "mural": "As citações que você guardou, suas notas e as medalhas das leituras.",
+      "ajustes_menu_t": "AJUSTES",
+      "ajustes_menu": "Língua, meta, Telegram, pilhas do pet e a conexão com os seus dados."
+    },
+    "estojo": {
+      "guardar": "GUARDAR NO ESTOJO",
+      "console": "CONSOLE",
+      "no_estojo": "NO ESTOJO",
+      "tirar": "Tirar o console do estojo"
     },
     "geral": {
       "voltar": "‹ Voltar",
