@@ -281,7 +281,7 @@ textarea.lcdin{height:auto;padding:10px 12px;resize:vertical}
   .barras{height:140px}
   .miolo.roteiro.com-cartuchos{display:grid;grid-template-columns:168px minmax(0,1fr);align-items:start;column-gap:24px}
   .miolo.roteiro.com-cartuchos>*{grid-column:2}
-  .miolo.roteiro.com-cartuchos>.cartuchos{grid-column:1;grid-row:1 / span 30;flex-direction:column;overflow:visible;position:sticky;top:0;padding:0;gap:18px}
+  .miolo.roteiro.com-cartuchos>.cartuchos{grid-column:1;grid-row:1 / span 30;flex-direction:column;position:sticky;top:0;padding:0 6px 0 0;gap:18px;max-height:calc(100vh - 24px);overflow-y:auto;scrollbar-width:thin}
   .miolo.roteiro.com-cartuchos>.cartuchos button{flex:none;width:100%;justify-items:center;gap:8px}
   .miolo.roteiro.com-cartuchos>.cartuchos button svg{width:100%;max-width:168px}
   .carimbos{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
