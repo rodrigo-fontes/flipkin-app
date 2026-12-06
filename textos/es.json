@@ -582,6 +582,10 @@
       "ajustes_menu_t": "AJUSTES",
       "ajustes_menu": "Idioma, meta, Telegram, pilas de la mascota y la conexión con tus datos."
     },
+    "console": {
+      "recolher": "Recoger la consola",
+      "expandir": "Expandir la consola"
+    },
     "estojo": {
       "guardar": "GUARDAR EN EL ESTUCHE",
       "console": "CONSOLA",

@@ -1,8 +1,8 @@
 // FlipKin · o passeio do app (primeira entrada, e de novo pelo botão ?). Cada passo acende uma parte do app, escurece o
 // resto e explica em uma dica retrô (a caixa amarela com seta de pixel, o padrão de toda ajuda do app).
 // Os passos são uma lista de { alvo: () => elemento, titulo, texto, lado }; um alvo que não está na tela é pulado.
-import { $, esc, dica, tirarDica, som } from './ui.js?v=fcee7a5';
-import { t } from './textos.js?v=fcee7a5';
+import { $, esc, dica, tirarDica, som } from './ui.js?v=572f254';
+import { t } from './textos.js?v=572f254';
 
 const VISTO = 'flipkin.tutorial';
 export const jaViu = () => { try { return localStorage.getItem(VISTO) === '1'; } catch (e) { return true; } };

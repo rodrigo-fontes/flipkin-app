@@ -582,6 +582,10 @@
       "ajustes_menu_t": "SETTINGS",
       "ajustes_menu": "Language, goal, Telegram, the pet’s batteries and the link to your data."
     },
+    "console": {
+      "recolher": "Collapse the console",
+      "expandir": "Expand the console"
+    },
     "estojo": {
       "guardar": "PUT IN THE CASE",
       "console": "CONSOLE",

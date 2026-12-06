@@ -1,18 +1,18 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=fcee7a5';
-import * as T from './telas.js?v=fcee7a5';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=fcee7a5';
-import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=fcee7a5';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=fcee7a5';
-import { ESPECIES } from '../../pets/especies.mjs?v=fcee7a5';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=fcee7a5';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=fcee7a5';
-import * as Estojo from './estojo.js?v=fcee7a5';
-import * as C from './conta.js?v=fcee7a5';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=fcee7a5';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=fcee7a5';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=fcee7a5';
-import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados } from './banco.js?v=fcee7a5';
+import * as D from './dados.js?v=572f254';
+import * as T from './telas.js?v=572f254';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=572f254';
+import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=572f254';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=572f254';
+import { ESPECIES } from '../../pets/especies.mjs?v=572f254';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=572f254';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=572f254';
+import * as Estojo from './estojo.js?v=572f254';
+import * as C from './conta.js?v=572f254';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=572f254';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=572f254';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=572f254';
+import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados } from './banco.js?v=572f254';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null };
@@ -575,6 +575,13 @@ function passeio() {
   else if (link.telegram && !acesso) await entrarPeloTelegram(link);
   else if (acesso) { await lerDoBanco(); await resgatarVincular(); }
   await trocarLingua(E.pessoa.lingua || (navigator.language || 'pt').slice(0, 2));
+  { // alça do console (web): recolhe e expande a sobreposição; o estado fica só neste navegador
+    const alca = $('#alcaConsole'); let recolhido = false;
+    try { recolhido = localStorage.getItem('flipkin.console_recolhido') === '1'; } catch (e) { /* sem armazenamento */ }
+    const aplicar = () => { document.body.classList.toggle('console-recolhido', recolhido); alca.setAttribute('aria-expanded', String(!recolhido)); alca.setAttribute('aria-label', t(recolhido ? 'app.console.expandir' : 'app.console.recolher')); alca.title = alca.getAttribute('aria-label'); };
+    alca.addEventListener('click', () => { recolhido = !recolhido; try { localStorage.setItem('flipkin.console_recolhido', recolhido ? '1' : '0'); } catch (e) { /* sem armazenamento */ } aplicar(); });
+    aplicar();
+  }
   iniciarConsole({ get E() { return E; }, salvar, mudou: (o) => { desenhar(); if (o === 'ligou') aviso(t('app.pilhas.ligado')); if (o === 'hibernou') aviso(t('app.pilhas.hibernando')); if (o === 'tirou') aviso(t('app.pilhas.tirou')); } });
   desenhar();   // de novo, agora com o console carregado (na web ele fica à direita)
   if (location.hash === '#cadastro' || E.pessoa.cadastrado === false || V.cad || (link.vincular && !acesso) || (!acesso && !exemploEscolhido())) abrirCadastro();

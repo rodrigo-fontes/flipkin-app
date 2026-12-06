@@ -237,7 +237,7 @@ textarea.lcdin{height:auto;padding:10px 12px;resize:vertical}
 @media (min-width:1100px){
   body{height:100dvh;min-height:0}
   #app{max-width:none;width:100%;height:100dvh;margin:0;border:0;border-radius:0;box-shadow:none;display:grid;grid-template-columns:236px minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
-  body.com-console #app{grid-template-columns:236px minmax(0,1fr) 400px}
+  /* o console é uma sobreposição à direita (recolhível), não uma terceira coluna: as tabelas usam a largura toda */
   #app::after{display:none}
   nav.abas{grid-column:1;grid-row:1;height:auto;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:4px;padding:22px 14px 110px;border-top:0;border-right:1.5px solid rgba(201,194,255,.14);overflow-y:auto}
   nav.abas .marca{display:flex;align-items:center;gap:8px;padding:2px 10px 18px}
@@ -251,7 +251,8 @@ textarea.lcdin{height:auto;padding:10px 12px;resize:vertical}
   nav.abas .chave{order:99;margin-top:auto;min-width:0;flex-direction:row}
   .registrar{left:14px;bottom:22px;right:auto;width:208px;justify-content:center}
   main#tela{grid-column:2;grid-row:1}
-  iframe.console:not(.fora){grid-column:3;grid-row:1;width:400px;border-left:1.5px solid rgba(201,194,255,.14)}
+  iframe.console:not(.fora){position:fixed;right:0;top:0;z-index:20;width:400px;border-left:1.5px solid rgba(201,194,255,.14);box-shadow:-10px 0 24px rgba(8,7,26,.45);transition:transform .35s cubic-bezier(.45,.05,.25,1)}
+  body.console-recolhido iframe.console:not(.fora){transform:translateX(100%);box-shadow:none;pointer-events:none}
   .topo{max-width:1180px;margin:0 auto;padding:30px 36px 14px}
   .topo h1{font-size:28px}
   .topo .av{display:none}
@@ -320,6 +321,21 @@ nav.abas hr{display:none}
   nav.abas .estojo{flex-direction:row;gap:12px;padding:10px 12px;border-radius:10px;border:1.5px dashed rgba(255,210,63,.45);font-size:10px;text-align:left;line-height:1.5}
   nav.abas .estojo:hover{background:rgba(255,210,63,.08)}
   nav.abas .estojo span b{display:block;font-weight:400;color:#fff}
-  body.com-console .guardar-console{display:flex;right:calc(200px - 90px);bottom:18px;width:180px;justify-content:center}
+  body.com-console .guardar-console{display:flex;position:fixed;z-index:21;right:calc(200px - 90px);bottom:18px;width:180px;justify-content:center;transition:transform .35s cubic-bezier(.45,.05,.25,1)}
+  body.com-console.console-recolhido .guardar-console{transform:translateX(420px)}
   body.com-console iframe.console:not(.fora){height:calc(100% - 64px);align-self:start}
 }
+
+/* alça do console no web: coluna fina com setinha retrô, na borda esquerda do console (ou da tela, recolhido) */
+.alca-console{display:none}
+@media (min-width:1100px){
+  body.com-console .alca-console{display:flex;position:fixed;z-index:22;top:50%;right:400px;width:22px;height:92px;margin-top:-46px;align-items:center;justify-content:center;padding:0;cursor:pointer;
+    border:2px solid #1d1b3a;border-right:0;border-radius:8px 0 0 8px;background:#2e2b6e;box-shadow:-3px 3px 0 #0f0e22;transition:right .35s cubic-bezier(.45,.05,.25,1),background .15s}
+  body.com-console .alca-console:hover{background:#3a3690}
+  body.com-console .alca-console:focus-visible{outline:2px solid var(--am);outline-offset:2px}
+  body.com-console .alca-console .seta{transition:transform .35s}
+  body.com-console.console-recolhido .alca-console{right:0}
+  body.com-console.console-recolhido .alca-console .seta{transform:scaleX(-1);transform-origin:center}
+  body.com-console .alca-console svg{transform-origin:center}
+}
+@media (prefers-reduced-motion:reduce){iframe.console,.guardar-console,.alca-console,.alca-console .seta{transition:none!important}}

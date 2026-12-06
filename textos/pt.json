@@ -582,6 +582,10 @@
       "ajustes_menu_t": "AJUSTES",
       "ajustes_menu": "Língua, meta, Telegram, pilhas do pet e a conexão com os seus dados."
     },
+    "console": {
+      "recolher": "Recolher o console",
+      "expandir": "Expandir o console"
+    },
     "estojo": {
       "guardar": "GUARDAR NO ESTOJO",
       "console": "CONSOLE",
