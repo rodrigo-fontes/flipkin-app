@@ -846,6 +846,7 @@
       "ordem": "ORDEN DE LECTURA",
       "resumo": "RESUMEN",
       "resumo_linha": "{n} libros · {paginas} páginas · hasta el {data} · unas {ritmo} págs./día",
+      "resumo_sem_prazo": "{n} libros · {paginas} páginas · sin plazo",
       "ovo_titulo": "UN HUEVO NUEVO",
       "ovo_texto": "Cada ruta viene en un cartucho sellado, con una mascota sorteada dentro.",
       "criar": "Crear ruta",

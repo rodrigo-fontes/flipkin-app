@@ -733,8 +733,10 @@ body.web .cp-berco{width:min(200px,80%)}
   body.web .cartucho-pg .cp-aberta{grid-template-columns:1fr 24px 1fr;max-width:680px}
   body.web .cartucho-pg .cp-berco{width:min(228px,84%)}
   body.web .cartucho-pg .cp-bolso{padding:20px}
-  /* o console fica por cima da página (400px): a página reserva a faixa dele enquanto ele está aberto */
-  body.com-console:not(.console-recolhido) main#tela:has(.cartucho-pg){padding-right:416px}
+  /* o console fica por cima da página (400px): a tela reserva a faixa dele enquanto ele está aberto (#667) */
+  body.com-console:not(.console-recolhido) main#tela{padding-right:416px}
+  /* com a faixa do console reservada, sobram ~630px em notebook: os cartões em 4 colunas viram 2x2 até a tela largar espaço (1800px) */
+  body.com-console:not(.console-recolhido) .grade2,body.com-console:not(.console-recolhido) .grade4{grid-template-columns:1fr 1fr}
 }
 /* coluna "Neste roteiro" ao lado da capinha só quando cabe (sem console aberto: 1360px; com console aberto: 1760px) */
 @media (min-width:1360px){
@@ -753,3 +755,5 @@ body.web .cp-berco{width:min(200px,80%)}
 .sinopse-mais svg{transition:transform .15s}
 .sinopse-caixa:not(.recolhida) .sinopse-mais svg{transform:rotate(180deg)}
 .sinopse-caixa.recolhida .sinopse-mais{margin-top:-14px;position:relative}
+
+@media (min-width:1800px){body.com-console:not(.console-recolhido) .grade2,body.com-console:not(.console-recolhido) .grade4{grid-template-columns:repeat(4,1fr)}}

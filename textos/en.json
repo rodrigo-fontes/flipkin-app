@@ -846,6 +846,7 @@
       "ordem": "READING ORDER",
       "resumo": "SUMMARY",
       "resumo_linha": "{n} books · {paginas} pages · by {data} · about {ritmo} pages/day",
+      "resumo_sem_prazo": "{n} books · {paginas} pages · no deadline",
       "ovo_titulo": "A NEW EGG",
       "ovo_texto": "Each plan comes in a sealed cartridge with a random pet inside.",
       "criar": "Create plan",

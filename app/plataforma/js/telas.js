@@ -1,15 +1,15 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=371d5c4';
-import * as D from './dados.js?v=371d5c4';
-import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=371d5c4';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=371d5c4';
-import { t, num, data, diasDaSemana } from './textos.js?v=371d5c4';
-import { esc } from './ui.js?v=371d5c4';
-import { ESPECIES } from '../../pets/especies.mjs?v=371d5c4';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=371d5c4';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=371d5c4';
-import { VERSAO_APP } from './versoes.mjs?v=371d5c4';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=98c1b01';
+import * as D from './dados.js?v=98c1b01';
+import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=98c1b01';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=98c1b01';
+import { t, num, data, diasDaSemana } from './textos.js?v=98c1b01';
+import { esc } from './ui.js?v=98c1b01';
+import { ESPECIES } from '../../pets/especies.mjs?v=98c1b01';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=98c1b01';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=98c1b01';
+import { VERSAO_APP } from './versoes.mjs?v=98c1b01';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -715,7 +715,7 @@ export function novoRoteiro(E, novo) {
   }
   const pags = novo.livros.reduce((s, l) => s + l.paginas, 0), dias = Math.max(1, Math.round((new Date(novo.prazo) - new Date(E.hoje)) / 864e5));
   return cab + `<div class="miolo">
-    <section class="cartao"><p class="rot">${esc(t('app.novo.resumo'))}</p><p class="forte">${esc(novo.nome || t('app.roteiro.sem_nome'))}</p><p class="fraco">${esc(t('app.novo.resumo_linha', { n: num(novo.livros.length), paginas: num(pags), data: data(novo.prazo), ritmo: num(Math.ceil(pags / dias)) }))}</p></section>
+    <section class="cartao"><p class="rot">${esc(t('app.novo.resumo'))}</p><p class="forte">${esc(novo.nome || t('app.roteiro.sem_nome'))}</p><p class="fraco">${esc(novo.prazo && Number.isFinite(dias) ? t('app.novo.resumo_linha', { n: num(novo.livros.length), paginas: num(pags), data: data(novo.prazo), ritmo: num(Math.ceil(pags / dias)) }) : t('app.novo.resumo_sem_prazo', { n: num(novo.livros.length), paginas: num(pags) }))}</p></section>
     ${E.console.pilhas ? `<div class="aviso-lcd"><b>${esc(t('app.novo.ovo_titulo'))}</b>${esc(t('app.novo.ovo_texto'))}</div>` : ''}
     <div id="sorteio" class="sorteio"></div>
     <button class="btn cheio" data-acao="criar" id="criarBtn">${esc(t(E.console.pilhas ? 'app.novo.criar_cartucho' : 'app.novo.criar'))}</button></div>`;

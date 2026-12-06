@@ -846,6 +846,7 @@
       "ordem": "ORDEM DE LEITURA",
       "resumo": "RESUMO",
       "resumo_linha": "{n} livros · {paginas} páginas · até {data} · cerca de {ritmo} págs./dia",
+      "resumo_sem_prazo": "{n} livros · {paginas} páginas · sem prazo",
       "ovo_titulo": "UM OVO NOVO",
       "ovo_texto": "Cada roteiro vem num cartucho lacrado, com um pet sorteado dentro.",
       "criar": "Criar roteiro",
