@@ -2,7 +2,7 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link da /traca),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=749451d';
+import { PAGINA_FOTO } from './exemplo.mjs?v=59cef02';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -103,7 +103,7 @@ function semana(leituras, hoje) {
 function livroDoBanco(l) {
   // A estante junta pausados e abandonados em PARADOS (o banco distingue; o app ainda não).
   return { ...l, status: l.status === 'pausado' ? 'abandonado' : l.status, pais: pais(l.pais_autor || l.pais), pais_autor: pais(l.pais_autor),
-    forma: l.forma || 'livro', paginas: l.paginas || 0, pagina_atual: l.pagina_atual || 0, pagina_feita: l.pagina_feita ?? l.pagina_atual ?? 0, progresso: Number(l.progresso) || 0 };
+    forma: l.forma || 'livro', capa: l.capa || null, paginas: l.paginas || 0, pagina_atual: l.pagina_atual || 0, pagina_feita: l.pagina_feita ?? l.pagina_atual ?? 0, progresso: Number(l.progresso) || 0 };
 }
 
 export function doBanco(b) {
@@ -113,7 +113,7 @@ export function doBanco(b) {
     const e = r.estado_app || {}, leituras = e.leituras || [];
     const porLivro = new Map((r.unidades || []).map((u) => [u.livro, u]));   // intervalo de páginas por livro do roteiro (#473)
     const formas = r.formas || {};
-    const livros = (e.livros || []).map(livroDoBanco).map((l) => ({ ...l, forma: formas[l.livro_id] || 'livro' })).map((l) => { const u = porLivro.get(l.livro_id); return u ? { ...l, pag_de: u.de, pag_ate: u.ate, lidas_int: u.lidas, total_int: u.total } : l; });
+    const livros = (e.livros || []).map(livroDoBanco).map((l) => ({ ...l, forma: formas[l.livro_id] || 'livro', capa: (r.capas || {})[l.livro_id] || null })).map((l) => { const u = porLivro.get(l.livro_id); return u ? { ...l, pag_de: u.de, pag_ate: u.ate, lidas_int: u.lidas, total_int: u.total } : l; });
     const sem = semana(leituras, b.hoje), p = e.painel || {};
     const cart = r.cartucho || {};
     const pet = pilhas && e.pet ? { ...e.pet, nFase: Math.min(4, Math.max(0, FASES.indexOf(e.pet.fase))) } : { fase: 'ovo', nFase: 0, estado: 'dormindo' };

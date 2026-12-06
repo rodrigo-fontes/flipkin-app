@@ -1,11 +1,11 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import * as D from './dados.js?v=749451d';
-import { t, num, data, diasDaSemana } from './textos.js?v=749451d';
-import { esc } from './ui.js?v=749451d';
-import { ESPECIES } from '../../pets/especies.mjs?v=749451d';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=749451d';
-import { VERSAO_APP } from './versoes.mjs?v=749451d';
+import * as D from './dados.js?v=59cef02';
+import { t, num, data, diasDaSemana } from './textos.js?v=59cef02';
+import { esc } from './ui.js?v=59cef02';
+import { ESPECIES } from '../../pets/especies.mjs?v=59cef02';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=59cef02';
+import { VERSAO_APP } from './versoes.mjs?v=59cef02';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -60,7 +60,12 @@ const ico = (k, cor) => `<span class="ico">${icone(k, cor)}</span>`;
 const vazio = (k, cor, texto) => `<div class="vazio">${icone(k, cor)}<p class="fraco">${esc(texto)}</p></div>`;
 const bandeira = (c) => (/^[A-Za-z]{2}$/.test(c || '') ? String.fromCodePoint(...[...c.toUpperCase()].map((x) => 127397 + x.charCodeAt(0))) : '');
 const tileIco = (k, cor, rot, v, cls = '') => `<div class="tile com-icone">${ico(k, cor)}<div><p class="rot">${esc(rot)}</p><b${cls ? ` class="${cls}"` : ''}>${esc(v)}</b></div></div>`;
-const capaMini = (id, w = 46, h = 64) => `<span class="capa-mini" style="width:${w}px;height:${h}px;background:${corDe(id)}"></span>`;
+// Capa real (exceção à regra #150, Issue #506): só a imagem do Open Library, só pelo endereço dele, que o banco já filtrou (capa_para_mostrar).
+// "?default=false" faz o Open Library responder 404 em vez de uma imagem vazia: aí a imagem cai (app.js) e vale a capa gerada.
+const URL_CAPA = /^https:\/\/covers\.openlibrary\.org\/[\w\-./]+$/;
+const capaReal = (l) => (l && typeof l.capa === 'string' && URL_CAPA.test(l.capa) ? l.capa : null);
+const capaImg = (l) => (capaReal(l) ? `<img class="capa-img" src="${esc(capaReal(l) + '?default=false')}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : '');
+const capaMini = (id, w = 46, h = 64, l = null) => `<span class="capa-mini${capaReal(l) ? ' com-foto' : ''}" style="width:${w}px;height:${h}px;background:${corDe(id)}">${capaImg(l)}</span>`;
 
 export function dadosCartucho(E, r, textos) {
   const e = r.estado_app, c = r.cartucho, fav = E.citacoes.find((x) => x.roteiro_id === r.id && x.favorita);
@@ -231,7 +236,7 @@ export function painel(E, recebidos = 0) {
       <p class="fraco">${esc(t('app.painel.paginas_de', { lidas: num(p.lidas), total: num(p.paginasRoteiro) }))}</p>
       <p class="fraco">${p.previsao ? esc(t('app.painel.termina_em', { data: data(p.previsao) })) : esc(t('app.painel.comece'))}</p>
       ${faltaLiv || faltaPag ? `<p class="faltam">${esc(t('app.painel.faltam', { paginas: t('unidades.paginas', { n: num(faltaPag) }, faltaPag), livros: t('unidades.livros', { n: num(faltaLiv) }, faltaLiv) }))}</p>` : ''}</div></section>
-    ${lendo ? `<button class="cartao linha largo lendo-agora" data-acao="livro" data-arg="${lendo.livro_id}">${capaMini(lendo.livro_id, 64, 90)}
+    ${lendo ? `<button class="cartao linha largo lendo-agora" data-acao="livro" data-arg="${lendo.livro_id}">${capaMini(lendo.livro_id, 64, 90, lendo)}
       <div style="flex:1"><p class="rot">${esc(t(lendo.status === 'lendo' ? 'app.painel.lendo_agora' : 'app.painel.proximo'))}</p><p class="forte">${esc(lendo.titulo)}</p>
       <p class="fraco">${esc(t('app.painel.pagina_de', { pagina: num(lendo.pagina_atual || 0), total: num(lendo.paginas) }))}</p><div class="barra"><i style="width:${Math.round((lendo.progresso || 0) * 100)}%"></i></div></div></button>` : ''}</div>
     <div class="grade2">
@@ -261,7 +266,7 @@ export function estante(E, { filtro = 'todos', busca = '', vista = 'capas', orde
     ${forma === 'web' ? `<div class="seg vistas">${['capas', 'tabela'].map((k) => `<button aria-pressed="${vista === k}" data-acao="vista" data-arg="${k}">${esc(t('app.estante.vista_' + k))}</button>`).join('')}</div>` : ''}</div>
     ${filtro === 'desejo' && E.fonte === 'banco' ? `<div class="linha" style="gap:8px;margin:8px 0"><input class="lcdin" data-campo="desejo_titulo" aria-label="${esc(t('app.desejos.placeholder'))}" maxlength="200" style="flex:1" placeholder="${esc(t('app.desejos.placeholder'))}" autocomplete="off"><button class="btn sm" data-acao="desejo_add">${esc(t('app.desejos.adicionar'))}</button></div>` : ''}
     ${!mostrar.length ? vazio('estante', '#8f82ff', t('app.estante.vazio')) : forma === 'web' && vista === 'tabela' ? tabelaEstante(E, mostrar, ordem, dir, sel)
-      : `<div class="capas">${mostrar.map((l) => `<button class="capa" data-acao="livro" data-arg="${l.livro_id}"><div class="c" style="background:${corDe(l.livro_id)}"><span>${esc(l.titulo.toUpperCase())}<em>${esc(l.autor)}</em></span>${l.status === 'lendo' ? `<i class="prog" style="width:${Math.round((l.progresso || 0) * 100)}%"></i>` : ''}</div>${selo(l)}</button>`).join('')}</div>`}
+      : `<div class="capas">${mostrar.map((l) => `<button class="capa" data-acao="livro" data-arg="${l.livro_id}" aria-label="${esc(l.titulo)}"><div class="c${capaReal(l) ? ' com-foto' : ''}" style="background:${corDe(l.livro_id)}">${capaImg(l)}<span>${esc(l.titulo.toUpperCase())}<em>${esc(l.autor)}</em></span>${l.status === 'lendo' ? `<i class="prog" style="width:${Math.round((l.progresso || 0) * 100)}%"></i>` : ''}</div>${selo(l)}</button>`).join('')}</div>${mostrar.some(capaReal) ? `<p class="fraco credito-capas">${esc(t('app.capas.credito'))} <a href="https://openlibrary.org" target="_blank" rel="noopener noreferrer">Open Library</a></p>` : ''}`}
   </div>`;
 }
 // A estante como tabela (só web): ordena pela coluna clicada; clicar de novo inverte.
@@ -285,7 +290,7 @@ function selo(l) {
 export function fichaLivro(E, id) {
   const l = D.livro(E, id); if (!l) return '';
   const r = l.rot ? D.roteiro(E, l.rot) : null, n = E.notas.filter((x) => x.livro_id === id).length + E.citacoes.filter((x) => x.livro_id === id).length;
-  return `<div class="linha" style="align-items:flex-start;gap:14px">${capaMini(id, 70, 96)}
+  return `<div class="linha" style="align-items:flex-start;gap:14px">${capaMini(id, 70, 96, l)}
     <div><h2>${esc(l.titulo)}</h2><p class="fraco">${esc(t('app.livro.autor_paginas', { autor: l.autor, n: num(l.paginas) }))}</p>
     <p class="fraco">${r ? esc(t('app.livro.no_roteiro', { nome: nomeRoteiro(r) })) : esc(t('app.livro.avulso'))}</p>
     ${l.pagina_atual != null ? `<div class="barra" style="margin-top:8px"><i style="width:${Math.round((l.progresso || 0) * 100)}%"></i></div><p class="fraco">${esc(t('app.painel.pagina_de', { pagina: num(l.pagina_atual), total: num(l.paginas) }))}</p>` : ''}</div></div>

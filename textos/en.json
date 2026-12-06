@@ -768,6 +768,9 @@
       "nova": "New note",
       "vazio": "No notes yet. Write the first one on a book you are reading."
     },
+    "capas": {
+      "credito": "Covers: "
+    },
     "conquistas": {
       "titulo": "Achievements",
       "sub": "Badges from your reading",

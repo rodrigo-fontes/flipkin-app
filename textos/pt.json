@@ -768,6 +768,9 @@
       "nova": "Nova nota",
       "vazio": "Nenhuma nota ainda. Escreva a primeira num livro que você está lendo."
     },
+    "capas": {
+      "credito": "Capas: "
+    },
     "conquistas": {
       "titulo": "Conquistas",
       "sub": "Medalhas das suas leituras",
