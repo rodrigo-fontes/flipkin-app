@@ -599,7 +599,7 @@
       }
     },
     "tutorial": {
-      "abrir": "Help: app tour",
+      "abrir": "Help for this screen",
       "pular": "SKIP",
       "voltar": "Back",
       "proximo": "NEXT ▶",
@@ -623,7 +623,7 @@
       "console_t": "YOUR CONSOLE",
       "console": "Your pet lives here, next to everything. Without batteries, it waits face down.",
       "ajuda_t": "HELP",
-      "ajuda": "Tap ? whenever you want this tour again.",
+      "ajuda": "Tap ? to see help for the screen you are on. You can also replay this tour from there.",
       "estojo_t": "THE PET IS OPTIONAL",
       "estojo": "A little creature that grows with your reading. Not now? Put the console in its case; it waits in the menu until you take it out.",
       "mural_t": "QUOTES, NOTES AND ACHIEVEMENTS",
@@ -1353,6 +1353,308 @@
       "explica": "Paste the link you received, or the 64-character code. The cartridge goes to your Received box.",
       "campo": "Link or code",
       "abrir": "Open cartridge"
+    },
+    "ajuda": {
+      "passeio": "Take the app tour",
+      "fechar": "Close",
+      "em_todas": "ON EVERY SCREEN",
+      "titulo_ajuda": "Help: {tela}",
+      "tela": {
+        "painel": {
+          "t": "Dashboard",
+          "intro": "Here you see at a glance how your reading is going today and in your current roadmap."
+        },
+        "estante": {
+          "t": "Bookshelf",
+          "intro": "All your books in one place: the ones you read, are reading, want to read or paused."
+        },
+        "roteiro": {
+          "t": "Roadmap",
+          "intro": "A roadmap is a list of books with a deadline. FlipKin works out the pace so you get there."
+        },
+        "roteiro_novo": {
+          "t": "New roadmap",
+          "intro": "Building a roadmap takes three steps: name, books and reading order."
+        },
+        "mapa": {
+          "t": "Map",
+          "intro": "Each book you read stamps the author’s country in your passport."
+        },
+        "estatisticas": {
+          "t": "Numbers",
+          "intro": "All your reading in charts. Available on the computer."
+        },
+        "retrospectiva": {
+          "t": "Year in review",
+          "intro": "Your reading year, ready to look at and compare. Available on the computer."
+        },
+        "mais": {
+          "t": "More",
+          "intro": "From here you reach the Wall, Notes, Achievements and Settings."
+        },
+        "mural": {
+          "t": "Quote wall",
+          "intro": "The passages that stayed with you, saved with the book and page."
+        },
+        "notas": {
+          "t": "Notes",
+          "intro": "Your thoughts on each book, kept where you will find them."
+        },
+        "conquistas": {
+          "t": "Achievements",
+          "intro": "The medals your reading earns."
+        },
+        "perfil": {
+          "t": "Your profile",
+          "intro": "Who you are in FlipKin: account, level and your reading journey."
+        },
+        "ajustes": {
+          "t": "Settings",
+          "intro": "Everything you can configure: account, language, pet, goal, Telegram and your data."
+        }
+      },
+      "item": {
+        "p_roteiro": {
+          "t": "Your roadmap",
+          "d": "Shows how much of the roadmap you have read, how many books and pages are left and when you finish at your pace. Tap the current book to open its sheet."
+        },
+        "p_ritmo": {
+          "t": "Streak, today and pace",
+          "d": "Streak is the days in a row you read. Today shows what you read today, Pace is your average pages per day and This week sums up the last seven days."
+        },
+        "p_meta": {
+          "t": "Yearly goal",
+          "d": "Choose how many books or pages you want to read this year. The card shows progress and how much is left per week. Tap Change goal to switch the type, the number or delete it."
+        },
+        "p_compartilhar": {
+          "t": "Share my progress",
+          "d": "Makes an image of your progress to send to anyone you like. Nothing is published on its own."
+        },
+        "p_sem_roteiro": {
+          "t": "No roadmap yet",
+          "d": "When you have no roadmap yet, the dashboard invites you to create one or to receive a cartridge a friend sent."
+        },
+        "p_caixa": {
+          "t": "A box is waiting",
+          "d": "If someone sent you a cartridge, a notice appears here. Tap it to open the box and decide what to do."
+        },
+        "p_pet": {
+          "t": "The pet is optional",
+          "d": "Without the console the app works just the same. If you want the pet, open the console from the dashboard invitation or from Settings."
+        },
+        "e_busca": {
+          "t": "Search",
+          "d": "Type part of the title or author to find a book right away."
+        },
+        "e_filtros": {
+          "t": "Filters, views and order",
+          "d": "The buttons at the top filter by status: reading, to read, read, abandoned or wishlist. You switch between covers and table and, in the table, tap a column title to sort."
+        },
+        "e_desejo": {
+          "t": "Wishlist",
+          "d": "Write the title of a book you want to read and tap Add. It stays on the shelf as a wish, without joining the roadmap."
+        },
+        "e_ficha": {
+          "t": "Book sheet",
+          "d": "Tap a book to open its sheet: synopsis, year, pages and its roadmap. There you change the status (reading, to read, read, abandoned), log a reading or remove the book from the wishlist."
+        },
+        "e_pais": {
+          "t": "Author’s country",
+          "d": "If the book has no author’s country yet, the sheet lets you pick one. Only books with a country show on the Map."
+        },
+        "e_lote": {
+          "t": "Change several at once",
+          "d": "In the table (computer), tick the boxes and use MARK AS to change the status of every ticked book. Clear undoes the selection."
+        },
+        "r_resumo": {
+          "t": "Roadmap summary",
+          "d": "Shows the current roadmap, when it ends, how many pages a day you need to read and what is already read. If you have other roadmaps, tap their names to see one at a time."
+        },
+        "r_livros": {
+          "t": "Roadmap books",
+          "d": "The list in reading order, with each unit’s pages and when you finished. Tap a book to open its sheet and use the arrows to move it up or down."
+        },
+        "r_editar": {
+          "t": "Edit roadmap",
+          "d": "Change the name, name the units (chapter, topic) with their page range, add loose books and remove those you have not started. Tap Save to apply."
+        },
+        "r_revisao": {
+          "t": "Review",
+          "d": "Shows, per unit, only what you highlighted or recorded in this roadmap: passages, notes and voice notes. It stays only with you."
+        },
+        "r_instalar": {
+          "t": "Install on the console",
+          "d": "Installing makes this the current roadmap. The previous one stays on the shelf with everything you read. You can turn the notice off in Settings."
+        },
+        "r_novo": {
+          "t": "New roadmap",
+          "d": "Starts building another roadmap, with a sealed cartridge and a random pet inside."
+        },
+        "r_lixeira": {
+          "t": "Trash",
+          "d": "Under More options you put the roadmap in the trash. It stays for 60 days and can be restored; then it is gone for good. You can also delete it earlier from the trash itself."
+        },
+        "r_enviar": {
+          "t": "Send this cartridge",
+          "d": "Send the roadmap to a friend: empty, at the current point or complete. You create a link you can copy or send, and see active links to cancel any of them."
+        },
+        "r_receber": {
+          "t": "Receive cartridges",
+          "d": "Received holds the boxes friends sent: keep it on the shelf, decline, or decline and block the sender. My friend code is what you give to receive. You can turn the sound on or off in the box."
+        },
+        "n_nome": {
+          "t": "Step 1 · Name",
+          "d": "Give the roadmap a name, like Around the world. It is what you will see on the dashboard and menu."
+        },
+        "n_escolher": {
+          "t": "Step 2 · Books",
+          "d": "Search by book or author and tap to choose. For a handout, list or article, create it with just a name, author and pages: FlipKin does not keep the file or the text."
+        },
+        "n_ordem": {
+          "t": "Step 3 · Order",
+          "d": "Use the arrows to put the books in the order you want to read them."
+        },
+        "n_resumo": {
+          "t": "Summary and create",
+          "d": "Before creating, the summary shows total books and pages, the end date and the approximate daily pace. Tapping Create seals the cartridge with a random pet."
+        },
+        "m_pontos": {
+          "t": "Dot world map",
+          "d": "Each country you have read lights up on the map. The counter shows how many countries you have visited by reading."
+        },
+        "m_legenda": {
+          "t": "Legend colors",
+          "d": "READ is a country of a book you finished, IN THE ROADMAP is one you still will read, NOT YET is a country with no reading and YOU marks where you are."
+        },
+        "m_passaporte": {
+          "t": "Passport",
+          "d": "Lists the countries with books read and those in the roadmap. A book without an author’s country does not count: fill in the country on the book sheet, in the Bookshelf."
+        },
+        "s_cartoes": {
+          "t": "Totals",
+          "d": "Books read, pages read, countries and days with reading, adding up everything you logged."
+        },
+        "s_mes": {
+          "t": "Pages per month",
+          "d": "Bars with the pages read in each of the last 12 months."
+        },
+        "s_paises": {
+          "t": "Books per country",
+          "d": "How many books you read by authors from each country."
+        },
+        "s_autores": {
+          "t": "Most-read authors",
+          "d": "The authors you read the most."
+        },
+        "t_ano": {
+          "t": "Choose the year",
+          "d": "Tap a year to see its review."
+        },
+        "t_destaques": {
+          "t": "Year highlights",
+          "d": "Books finished, pages, days with reading, countries, your best month, the longest book finished and the most-read author."
+        },
+        "t_lista": {
+          "t": "Books of the year and what you kept",
+          "d": "The list of books you finished that year, with the quotes and notes you saved."
+        },
+        "x_menu": {
+          "t": "Wall, Notes, Achievements, Settings",
+          "d": "Each card opens a part of the app. On the phone, Year in review and Numbers appear here only to say they are on the computer."
+        },
+        "u_filtros": {
+          "t": "All and Favorites",
+          "d": "Switch between all quotes and only the favorites."
+        },
+        "u_fav": {
+          "t": "Favorite",
+          "d": "Tap a quote’s star to mark or unmark it as a favorite."
+        },
+        "u_nova": {
+          "t": "New quote",
+          "d": "Pick the book and page, write the passage or photograph the page and tap lines to highlight them. Choose the color and save."
+        },
+        "o_lista": {
+          "t": "Your notes",
+          "d": "Each note shows the book, the page and what you wrote."
+        },
+        "o_nova": {
+          "t": "New note",
+          "d": "Pick the book, the page and write. You can also photograph the page and highlight the passage."
+        },
+        "q_medalhas": {
+          "t": "The medals",
+          "d": "The colored ones you have earned, with the date. The faded ones are still to come, so you can see what you can earn. Secret ones only show after you earn them."
+        },
+        "f_dados": {
+          "t": "Your details",
+          "d": "Name, display name, e-mail, how you signed in, time zone, sign-up date and whether Telegram is connected."
+        },
+        "f_editar": {
+          "t": "Edit profile",
+          "d": "Tap Edit profile to change the name, display name, language, time zone, daily goal and reminder time. Tap Save to apply."
+        },
+        "f_nivel": {
+          "t": "Level and points",
+          "d": "Finished books, reading days, roadmaps, notes and achievements add points. The card shows how many are left for the next level."
+        },
+        "f_jornada": {
+          "t": "Your journey",
+          "d": "Totals of books read, achievements, notes and quotes. Tap a number to jump straight to the Bookshelf, Achievements, Notes or Wall."
+        },
+        "j_conta": {
+          "t": "Account",
+          "d": "At the top: your name, level and points, with the Open my profile button. Signing out only disconnects this device; your data stays in your account. Without an account you see sample data and can restart with it from scratch."
+        },
+        "j_lingua": {
+          "t": "Language",
+          "d": "Changes the language of the whole app right away: Portuguese, English or Spanish."
+        },
+        "j_pet": {
+          "t": "Pet",
+          "d": "Opens the console and shows whether the pet has batteries. Taking them out puts the pet in hibernation, with no notices and no eating, until you switch it on again."
+        },
+        "j_meta": {
+          "t": "Daily goal",
+          "d": "Tap one of the options to choose how many minutes a day you want to read (or none). The text below shows the goal and the reminder time; change the time in your profile."
+        },
+        "j_telegram": {
+          "t": "Telegram",
+          "d": "Links your account to the FlipKin Telegram bot, or unlinks it. If you already used the bot, paste here the link it sent to connect to your data."
+        },
+        "j_dados": {
+          "t": "Your data",
+          "d": "Export downloads a file with everything FlipKin keeps about you (on the computer). Import brings books from a spreadsheet. See your data shows what is kept and lets you delete your account. Licenses lists the fonts and libraries used."
+        },
+        "j_avisos": {
+          "t": "Notices",
+          "d": "Turns on or off the notice the app shows before installing a roadmap as the current one."
+        },
+        "j_instalar": {
+          "t": "Install the app",
+          "d": "Shows how to put FlipKin on the device home screen, on Android or iPhone."
+        },
+        "g_registrar": {
+          "t": "Log reading",
+          "d": "The yellow LOG button, from any screen: pick the book, say the page you stopped on (or add +5, +10, +20, +50, or END OF BOOK), mark today, yesterday or another day, and save. The timer measures your reading time."
+        },
+        "g_menu": {
+          "t": "Menu",
+          "d": "The bar with Dashboard, Bookshelf, Roadmap and Map takes you to each part of the app. On the phone, More holds Wall, Notes, Achievements and Settings; on the computer they are in the side menu."
+        },
+        "g_conta": {
+          "t": "Your account",
+          "d": "Tap your level and name to open the account menu: profile, settings and sign out."
+        },
+        "g_estojo": {
+          "t": "Console and case",
+          "d": "The pet is optional. To hide the console, put it in the case; to bring it back, tap the case."
+        },
+        "g_ajuda": {
+          "t": "Help and tour",
+          "d": "The ? opens this help, always for the screen you are on. The button below replays the full tour of the app."
+        }
+      }
     }
   },
   "avulso": {

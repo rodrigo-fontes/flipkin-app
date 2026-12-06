@@ -1,13 +1,14 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=757f62f';
-import * as D from './dados.js?v=757f62f';
-import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=757f62f';
-import { t, num, data, diasDaSemana } from './textos.js?v=757f62f';
-import { esc } from './ui.js?v=757f62f';
-import { ESPECIES } from '../../pets/especies.mjs?v=757f62f';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=757f62f';
-import { VERSAO_APP } from './versoes.mjs?v=757f62f';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=f2f6833';
+import * as D from './dados.js?v=f2f6833';
+import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=f2f6833';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=f2f6833';
+import { t, num, data, diasDaSemana } from './textos.js?v=f2f6833';
+import { esc } from './ui.js?v=f2f6833';
+import { ESPECIES } from '../../pets/especies.mjs?v=f2f6833';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=f2f6833';
+import { VERSAO_APP } from './versoes.mjs?v=f2f6833';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -413,6 +414,14 @@ export function fichaLivro(E, id) {
     <p class="fraco">${esc(t('app.livro.notas', { n: num(n) }, n))}</p>
     ${paisAutorCampo(E, l)}
     ${E.fonte === 'banco' && E.desejos.some((x) => x.livro_id === id) ? `<button class="btn ghost cheio" data-acao="desejo_tirar" data-arg="${id}">${esc(t('app.desejos.tirar'))}</button>` : ''}`;
+}
+
+// ---------- AJUDA DA TELA (#588): o [?] abre a ajuda da tela em que a pessoa está; "Em todas as telas" fecha com o que vale em qualquer uma ----------
+export function ajudaFolha(tela) {
+  const itens = (ids) => ids.map((i) => `<div class="ajuda-item"><p class="forte">${esc(t('app.ajuda.item.' + i + '.t'))}</p><p class="fraco">${esc(t('app.ajuda.item.' + i + '.d'))}</p></div>`).join('');
+  return `<h2>${esc(t('app.ajuda.titulo_ajuda', { tela: t('app.ajuda.tela.' + tela + '.t') }))}</h2><p class="fraco">${esc(t('app.ajuda.tela.' + tela + '.intro'))}</p>
+    ${itens(AJUDA_TELAS[tela] || [])}<p class="rot" style="margin-top:12px">${esc(t('app.ajuda.em_todas'))}</p>${itens(AJUDA_GLOBAIS)}
+    <button class="btn cheio" data-acao="passeio_ver">${esc(t('app.ajuda.passeio'))}</button><button class="btn ghost cheio" data-acao="fechar">${esc(t('app.ajuda.fechar'))}</button>`;
 }
 
 // ---------- CARTUCHOS COMPARTILHADOS (#443) ----------

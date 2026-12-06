@@ -26,6 +26,7 @@ main::-webkit-scrollbar{display:none}
 .rot{margin:0 0 6px;font:10px var(--pixel);letter-spacing:.14em;color:var(--lc)}
 .forte{font-weight:600;font-size:15px}
 .fraco{font-size:12.5px;color:var(--tx2)}
+.ajuda-item{padding:9px 0;border-top:2px solid rgba(201,194,255,.18)}.ajuda-item p{margin:0}.ajuda-item .fraco{font-size:13px;margin-top:3px}   /* ajuda do [?] (#588) */
 .fraco a,.linha a{color:var(--am);text-decoration:underline;text-underline-offset:2px}   /* links de texto (política de privacidade): o azul padrão some no fundo escuro */
 .barra{height:8px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}.barra i{display:block;height:100%;background:var(--am);border-radius:999px}
 .grade2{display:grid;grid-template-columns:1fr 1fr;gap:10px}

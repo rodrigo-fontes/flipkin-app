@@ -599,7 +599,7 @@
       }
     },
     "tutorial": {
-      "abrir": "Ajuda: passeio pelo app",
+      "abrir": "Ajuda desta tela",
       "pular": "PULAR",
       "voltar": "Voltar",
       "proximo": "PRÓXIMO ▶",
@@ -623,7 +623,7 @@
       "console_t": "SEU CONSOLE",
       "console": "O pet mora aqui, ao lado de tudo. Sem pilhas, ele espera de costas.",
       "ajuda_t": "AJUDA",
-      "ajuda": "Toque no ? quando quiser ver este passeio de novo.",
+      "ajuda": "Toque no ? para ver a ajuda da tela em que estiver. Lá dentro também dá para rever este passeio.",
       "estojo_t": "O PET É OPCIONAL",
       "estojo": "Um bichinho que cresce com as suas leituras. Não quer agora? Guarde o console no estojo; ele fica no menu até você tirar.",
       "mural_t": "MURAL, NOTAS E CONQUISTAS",
@@ -1353,6 +1353,308 @@
       "explica": "Cole aqui o link que você recebeu, ou o código de 64 letras e números. O cartucho vai para os seus Recebidos.",
       "campo": "Link ou código",
       "abrir": "Abrir cartucho"
+    },
+    "ajuda": {
+      "passeio": "Ver o passeio pelo app",
+      "fechar": "Fechar",
+      "em_todas": "EM TODAS AS TELAS",
+      "titulo_ajuda": "Ajuda: {tela}",
+      "tela": {
+        "painel": {
+          "t": "Painel",
+          "intro": "Aqui você vê, de relance, como está a sua leitura de hoje e do roteiro atual."
+        },
+        "estante": {
+          "t": "Estante",
+          "intro": "Todos os seus livros num só lugar: os que você leu, está lendo, quer ler e os que pausou."
+        },
+        "roteiro": {
+          "t": "Roteiro",
+          "intro": "Um roteiro é uma lista de livros com prazo. O FlipKin calcula o ritmo para você chegar lá."
+        },
+        "roteiro_novo": {
+          "t": "Novo roteiro",
+          "intro": "Montar um roteiro leva três passos: nome, livros e ordem de leitura."
+        },
+        "mapa": {
+          "t": "Mapa",
+          "intro": "Cada livro lido carimba o país do autor no seu passaporte."
+        },
+        "estatisticas": {
+          "t": "Números",
+          "intro": "Toda a sua leitura em gráficos. Disponível no computador."
+        },
+        "retrospectiva": {
+          "t": "Retrospectiva",
+          "intro": "O seu ano em leitura, pronto para ver e comparar. Disponível no computador."
+        },
+        "mais": {
+          "t": "Mais",
+          "intro": "Daqui você chega ao Mural, às Notas, às Conquistas e aos Ajustes."
+        },
+        "mural": {
+          "t": "Mural de citações",
+          "intro": "Os trechos que te marcaram, guardados com o livro e a página."
+        },
+        "notas": {
+          "t": "Notas",
+          "intro": "Seus pensamentos sobre cada livro, no lugar onde você lembra deles."
+        },
+        "conquistas": {
+          "t": "Conquistas",
+          "intro": "As medalhas que a sua leitura vai ganhando."
+        },
+        "perfil": {
+          "t": "Seu perfil",
+          "intro": "Quem você é no FlipKin: conta, nível e a sua jornada de leitura."
+        },
+        "ajustes": {
+          "t": "Ajustes",
+          "intro": "Tudo o que você pode configurar: conta, língua, pet, meta, Telegram e os seus dados."
+        }
+      },
+      "item": {
+        "p_roteiro": {
+          "t": "Seu roteiro",
+          "d": "Mostra quanto do roteiro você já leu, quantos livros e páginas faltam e quando termina no seu ritmo. Toque no livro atual para abrir a ficha dele."
+        },
+        "p_ritmo": {
+          "t": "Sequência, hoje e ritmo",
+          "d": "Sequência são os dias seguidos com leitura. Hoje mostra o que você leu hoje, Ritmo é a média de páginas por dia e Esta semana é o resumo dos últimos sete dias."
+        },
+        "p_meta": {
+          "t": "Meta do ano",
+          "d": "Escolha quantos livros ou páginas quer ler no ano. O cartão mostra o progresso e quanto falta por semana. Toque em Mudar meta para trocar o tipo, o número ou apagar a meta."
+        },
+        "p_compartilhar": {
+          "t": "Compartilhar meu progresso",
+          "d": "Gera uma imagem do seu progresso para você mandar a quem quiser. Nada é publicado sozinho."
+        },
+        "p_sem_roteiro": {
+          "t": "Sem roteiro ainda",
+          "d": "Quando você ainda não tem roteiro, o painel convida a criar um novo ou a receber um cartucho que um amigo mandou."
+        },
+        "p_caixa": {
+          "t": "Caixa chegando",
+          "d": "Se alguém te enviou um cartucho, um aviso aparece aqui. Toque nele para abrir a caixa e decidir o que fazer."
+        },
+        "p_pet": {
+          "t": "O pet é opcional",
+          "d": "Sem o console, o app funciona igual. Se quiser o bichinho, abra o console pelo convite do painel ou pelos Ajustes."
+        },
+        "e_busca": {
+          "t": "Buscar",
+          "d": "Digite parte do título ou do autor para achar um livro na hora."
+        },
+        "e_filtros": {
+          "t": "Filtros, vistas e ordem",
+          "d": "Os botões do alto filtram por situação: lendo, a ler, lidos, parados ou desejos. Você alterna entre capas e tabela e, na tabela, toca no título da coluna para ordenar."
+        },
+        "e_desejo": {
+          "t": "Lista de desejos",
+          "d": "Escreva o título de um livro que quer ler e toque em Adicionar. Ele fica na estante como desejo, sem entrar no roteiro."
+        },
+        "e_ficha": {
+          "t": "Ficha do livro",
+          "d": "Toque num livro para abrir a ficha: sinopse, ano, páginas e o roteiro dele. Ali você muda a situação (lendo, a ler, lido, parado), registra uma leitura ou tira o livro dos desejos."
+        },
+        "e_pais": {
+          "t": "País do autor",
+          "d": "Se o livro ainda não tem país do autor, a ficha deixa você escolher. Só livro com país aparece no Mapa."
+        },
+        "e_lote": {
+          "t": "Mudar vários de uma vez",
+          "d": "Na tabela (computador), marque as caixinhas e use MARCAR COMO para mudar a situação de todos os livros marcados. Limpar desfaz a seleção."
+        },
+        "r_resumo": {
+          "t": "Resumo do roteiro",
+          "d": "Mostra o roteiro atual, quando ele termina, quantas páginas por dia você precisa ler e o que já foi lido. Se você tem outros roteiros, toque no nome deles para ver um de cada vez."
+        },
+        "r_livros": {
+          "t": "Livros do roteiro",
+          "d": "A lista na ordem de leitura, com as páginas de cada unidade e quando você terminou. Toque num livro para abrir a ficha e use as setas para subir ou descer na ordem."
+        },
+        "r_editar": {
+          "t": "Editar roteiro",
+          "d": "Muda o nome, dá nome às unidades (capítulo, tópico) com o intervalo de páginas, inclui livros avulsos e tira os que você ainda não começou. Toque em Salvar para valer."
+        },
+        "r_revisao": {
+          "t": "Revisão",
+          "d": "Mostra, por unidade, só o que você marcou ou gravou neste roteiro: trechos, notas e notas de voz. Fica só com você."
+        },
+        "r_instalar": {
+          "t": "Instalar no console",
+          "d": "Instalar faz deste o roteiro atual. O anterior fica guardado na estante, com tudo o que você leu. O aviso pode ser desligado em Ajustes."
+        },
+        "r_novo": {
+          "t": "Novo roteiro",
+          "d": "Começa a montar outro roteiro, com um cartucho lacrado e um pet sorteado dentro."
+        },
+        "r_lixeira": {
+          "t": "Lixeira",
+          "d": "Em Mais opções você coloca o roteiro na lixeira. Ele fica 60 dias e pode ser restaurado; depois some de vez. Dá também para apagar de vez antes, na própria lixeira."
+        },
+        "r_enviar": {
+          "t": "Enviar este cartucho",
+          "d": "Manda o roteiro a um amigo, vazio, no ponto atual ou completo. Você gera um link que pode copiar ou enviar, e vê os links ativos para cancelar qualquer um."
+        },
+        "r_receber": {
+          "t": "Receber cartuchos",
+          "d": "Em Recebidos ficam as caixas que amigos mandaram: guarde na estante, recuse, ou recuse e bloqueie quem enviou. Meu código de amigo é o que você passa para receber. O som pode ser ligado ou desligado na caixa."
+        },
+        "n_nome": {
+          "t": "Passo 1 · Nome",
+          "d": "Dê um nome ao roteiro, como Volta ao mundo. É o que você vai ver no painel e no menu."
+        },
+        "n_escolher": {
+          "t": "Passo 2 · Livros",
+          "d": "Busque por livro ou autor e toque para escolher. Se for uma apostila, lista ou artigo, crie só com nome, autor e páginas: o FlipKin não guarda o arquivo nem o texto."
+        },
+        "n_ordem": {
+          "t": "Passo 3 · Ordem",
+          "d": "Use as setas para pôr os livros na ordem em que quer ler."
+        },
+        "n_resumo": {
+          "t": "Resumo e criar",
+          "d": "Antes de criar, o resumo mostra o total de livros e páginas, a data final e o ritmo diário aproximado. Tocar em Criar lacra o cartucho com um pet sorteado."
+        },
+        "m_pontos": {
+          "t": "Mapa-múndi de pontos",
+          "d": "Cada país com leitura acende no mapa. O contador mostra quantos países você já visitou lendo."
+        },
+        "m_legenda": {
+          "t": "Cores da legenda",
+          "d": "LIDO é país de livro que você terminou, NO ROTEIRO é de livro que ainda vai ler, AINDA NÃO é país sem leitura e VOCÊ marca o país em que você está."
+        },
+        "m_passaporte": {
+          "t": "Passaporte",
+          "d": "Lista dos países com livros lidos e dos que estão no roteiro. Livro sem país do autor não conta: preencha o país na ficha do livro, na Estante."
+        },
+        "s_cartoes": {
+          "t": "Totais",
+          "d": "Livros lidos, páginas lidas, países e dias com leitura, somando tudo o que você registrou."
+        },
+        "s_mes": {
+          "t": "Páginas por mês",
+          "d": "Barras com as páginas lidas em cada um dos últimos 12 meses."
+        },
+        "s_paises": {
+          "t": "Livros por país",
+          "d": "Quantos livros você leu de autores de cada país."
+        },
+        "s_autores": {
+          "t": "Autores mais lidos",
+          "d": "Os autores de quem você mais leu."
+        },
+        "t_ano": {
+          "t": "Escolher o ano",
+          "d": "Toque num ano para ver a retrospectiva dele."
+        },
+        "t_destaques": {
+          "t": "Destaques do ano",
+          "d": "Livros terminados, páginas, dias com leitura, países, o seu melhor mês, o maior livro terminado e o autor mais lido."
+        },
+        "t_lista": {
+          "t": "Livros do ano e o que ficou guardado",
+          "d": "A lista dos livros que você terminou naquele ano, com as citações e notas que guardou."
+        },
+        "x_menu": {
+          "t": "Mural, Notas, Conquistas, Ajustes",
+          "d": "Cada cartão abre uma parte do app. No celular, Retrospectiva e Números aparecem aqui só para avisar que estão no computador."
+        },
+        "u_filtros": {
+          "t": "Todas e Favoritas",
+          "d": "Alterne entre todas as citações e só as favoritas."
+        },
+        "u_fav": {
+          "t": "Favoritar",
+          "d": "Toque na estrela de uma citação para marcá-la ou desmarcá-la como favorita."
+        },
+        "u_nova": {
+          "t": "Nova citação",
+          "d": "Escolha o livro e a página, escreva o trecho ou fotografe a página e toque nas linhas para marcar com o marca-texto. Escolha a cor e salve."
+        },
+        "o_lista": {
+          "t": "Suas notas",
+          "d": "Cada nota mostra o livro, a página e o que você escreveu."
+        },
+        "o_nova": {
+          "t": "Nova nota",
+          "d": "Escolha o livro, a página e escreva. Dá também para fotografar a página e marcar o trecho."
+        },
+        "q_medalhas": {
+          "t": "As medalhas",
+          "d": "As coloridas você já ganhou, com a data. As apagadas ainda faltam, para você ver o que dá para ganhar. As secretas só aparecem depois de ganhas."
+        },
+        "f_dados": {
+          "t": "Seus dados",
+          "d": "Nome, nome de exibição, e-mail, forma de entrada, fuso horário, data do cadastro e se o Telegram está conectado."
+        },
+        "f_editar": {
+          "t": "Editar perfil",
+          "d": "Toque em Editar perfil para mudar o nome, o nome de exibição, a língua, o fuso, a meta diária e o horário do lembrete. Toque em Salvar para valer."
+        },
+        "f_nivel": {
+          "t": "Nível e pontos",
+          "d": "Livros terminados, dias de leitura, roteiros, notas e conquistas somam pontos. O cartão mostra quantos faltam para o próximo nível."
+        },
+        "f_jornada": {
+          "t": "Sua jornada",
+          "d": "Os totais de livros lidos, conquistas, notas e citações. Toque num número para ir direto à Estante, às Conquistas, às Notas ou ao Mural."
+        },
+        "j_conta": {
+          "t": "Conta",
+          "d": "No alto: o seu nome, nível e pontos, com o botão Abrir meu perfil. Sair só desconecta este aparelho; seus dados continuam na sua conta. Sem conta, você vê dados de exemplo e pode recomeçar com eles do zero."
+        },
+        "j_lingua": {
+          "t": "Língua",
+          "d": "Troca a língua de todo o app na hora: português, inglês ou espanhol."
+        },
+        "j_pet": {
+          "t": "Pet",
+          "d": "Abre o console e mostra se o pet está com pilhas. Tirar as pilhas deixa o pet hibernando, sem avisos e sem comer, até você ligar de novo."
+        },
+        "j_meta": {
+          "t": "Meta diária",
+          "d": "Toque numa das opções para escolher quantos minutos por dia quer ler (ou nenhuma). O texto abaixo mostra a meta e a hora do lembrete; a hora se muda no perfil."
+        },
+        "j_telegram": {
+          "t": "Telegram",
+          "d": "Liga a sua conta ao bot do FlipKin no Telegram, ou desliga. Quem já usava o bot cola aqui o link que ele mandou para conectar aos seus dados."
+        },
+        "j_dados": {
+          "t": "Seus dados",
+          "d": "Exportar baixa um arquivo com tudo o que o FlipKin guarda de você (no computador). Importar traz livros de uma planilha. Ver seus dados mostra o que fica guardado e deixa apagar a conta. Licenças lista as fontes e bibliotecas usadas."
+        },
+        "j_avisos": {
+          "t": "Avisos",
+          "d": "Liga ou desliga o aviso que o app dá antes de instalar um roteiro como o atual."
+        },
+        "j_instalar": {
+          "t": "Instalar o app",
+          "d": "Mostra como pôr o FlipKin na tela inicial do aparelho, no Android ou no iPhone."
+        },
+        "g_registrar": {
+          "t": "Registrar leitura",
+          "d": "O botão amarelo REGISTRAR, de qualquer tela: escolha o livro, diga a página em que parou (ou some +5, +10, +20, +50, ou FIM DO LIVRO), marque hoje, ontem ou outro dia, e salve. O cronômetro mede o tempo da leitura."
+        },
+        "g_menu": {
+          "t": "Menu",
+          "d": "A barra com Painel, Estante, Roteiro e Mapa leva a cada parte do app. No celular, Mais guarda Mural, Notas, Conquistas e Ajustes; no computador eles ficam no menu lateral."
+        },
+        "g_conta": {
+          "t": "Sua conta",
+          "d": "Toque no seu nível e nome para abrir o menu da conta: perfil, ajustes e sair."
+        },
+        "g_estojo": {
+          "t": "Console e estojo",
+          "d": "O pet é opcional. Para esconder o console, guarde-o no estojo; para tê-lo de volta, toque no estojo."
+        },
+        "g_ajuda": {
+          "t": "Ajuda e passeio",
+          "d": "O ? abre esta ajuda, sempre da tela em que você está. O botão abaixo refaz o passeio completo pelo app."
+        }
+      }
     }
   },
   "avulso": {
