@@ -1324,6 +1324,14 @@
       "feito": "Account deleted.",
       "falhou": "I could not delete right now. Nothing was deleted; try again."
     },
+    "uso": {
+      "titulo": "Usage panel (only you see it)",
+      "ativas": "Logged reading: {n7} in the last 7 days and {n30} in the last 30, out of {total} people.",
+      "novas": "New sign-ups: {n7} in 7 days and {n30} in 30.",
+      "retencao": "Accounts 30 days old or more: {n} of {total} still log reading.",
+      "ia": "AI this month: R$ {reais}. Last 7 days: {audios} voice messages and {fotos} photos.",
+      "so_numeros": "Counts only: no names, no readings."
+    },
     "conta": {
       "titulo": "ACCOUNT",
       "dentro": "You are signed in as {nome}. Signing out only disconnects this device; your data stays in your account.",

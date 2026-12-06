@@ -1324,6 +1324,14 @@
       "feito": "Conta apagada.",
       "falhou": "Não consegui apagar agora. Nada foi apagado; tente de novo."
     },
+    "uso": {
+      "titulo": "Painel de uso (só você vê)",
+      "ativas": "Registraram leitura: {n7} nos últimos 7 dias e {n30} nos últimos 30, de {total} pessoas.",
+      "novas": "Cadastros novos: {n7} em 7 dias e {n30} em 30.",
+      "retencao": "Com 30 dias de conta ou mais: {n} de {total} ainda registram leitura.",
+      "ia": "IA no mês: R$ {reais}. Em 7 dias: {audios} áudios e {fotos} fotos.",
+      "so_numeros": "Só contagens: nada de nomes nem de leituras."
+    },
     "conta": {
       "titulo": "CONTA",
       "dentro": "Você entrou como {nome}. Sair só desconecta este aparelho; seus dados continuam na sua conta.",

@@ -1324,6 +1324,14 @@
       "feito": "Cuenta borrada.",
       "falhou": "No pude borrar ahora. No se borró nada; inténtalo de nuevo."
     },
+    "uso": {
+      "titulo": "Panel de uso (solo tú lo ves)",
+      "ativas": "Registraron lectura: {n7} en los últimos 7 días y {n30} en los últimos 30, de {total} personas.",
+      "novas": "Altas nuevas: {n7} en 7 días y {n30} en 30.",
+      "retencao": "Con 30 días de cuenta o más: {n} de {total} aún registran lectura.",
+      "ia": "IA este mes: R$ {reais}. En 7 días: {audios} audios y {fotos} fotos.",
+      "so_numeros": "Solo conteos: sin nombres ni lecturas."
+    },
     "conta": {
       "titulo": "CUENTA",
       "dentro": "Entraste como {nome}. Salir solo desconecta este aparato; tus datos siguen en tu cuenta.",
