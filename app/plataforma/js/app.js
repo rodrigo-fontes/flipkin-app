@@ -1,23 +1,23 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=3eba7e9';
-import * as T from './telas.js?v=3eba7e9';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=3eba7e9';
-import { cartuchosLiberados } from './recursos.mjs?v=3eba7e9';
-import { apelidoValido } from './apelido.mjs?v=3eba7e9';
-import { abrirCaixa } from './caixa.mjs?v=3eba7e9';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=3eba7e9';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=3eba7e9';
-import { ESPECIES } from '../../pets/especies.mjs?v=3eba7e9';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=3eba7e9';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=3eba7e9';
-import * as Estojo from './estojo.js?v=3eba7e9';
-import * as C from './conta.js?v=3eba7e9';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=3eba7e9';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=3eba7e9';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=3eba7e9';
-import { telaDaAjuda } from './ajuda.mjs?v=3eba7e9';
-import { passosDaTela } from './guia.mjs?v=3eba7e9';
-import { trocarEncarte, definirPaisAutor, lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, painelDeUso, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=3eba7e9';
+import * as D from './dados.js?v=67727bb';
+import * as T from './telas.js?v=67727bb';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=67727bb';
+import { cartuchosLiberados } from './recursos.mjs?v=67727bb';
+import { apelidoValido } from './apelido.mjs?v=67727bb';
+import { abrirCaixa } from './caixa.mjs?v=67727bb';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=67727bb';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=67727bb';
+import { ESPECIES } from '../../pets/especies.mjs?v=67727bb';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=67727bb';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=67727bb';
+import * as Estojo from './estojo.js?v=67727bb';
+import * as C from './conta.js?v=67727bb';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=67727bb';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=67727bb';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=67727bb';
+import { telaDaAjuda } from './ajuda.mjs?v=67727bb';
+import { passosDaTela } from './guia.mjs?v=67727bb';
+import { trocarEncarte, definirPaisAutor, lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, painelDeUso, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=67727bb';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -599,7 +599,7 @@ const ACOES = {
   perfil_pagina: () => { fecharFolha(); ir('mais', 'perfil'); },
   ajustes_abrir: () => { fecharFolha(); ir('mais', 'ajustes'); },
   sair_menu: () => { fecharFolha(); contaInfo = null; ACOES.sair(); },
-  perfil_abrir: () => { const p = E.pessoa; V.pf = { nome: p.nome || '', apelido: p.apelido || '', apelidoAntes: p.apelido || '', lingua: p.lingua, fuso: p.fuso || 'America/Sao_Paulo', meta: p.meta_minutos_dia || '', lembrete: D.horaDoLembrete(p) ?? '' }; abrirFolha(T.perfilFolha(E, V.pf)); },
+  perfil_abrir: () => { const p = E.pessoa; V.pf = { nome: p.nome || '', apelido: p.apelido || '', apelidoAntes: p.apelido || '', nascimento: p.nascimento || '', pais: p.pais || '', cidade: p.cidade || '', lingua: p.lingua, fuso: p.fuso || 'America/Sao_Paulo', meta: p.meta_minutos_dia || '', lembrete: D.horaDoLembrete(p) ?? '' }; abrirFolha(T.perfilFolha(E, V.pf)); },
   pf_lingua: (a) => { V.pf.lingua = a; abrirFolha(T.perfilFolha(E, V.pf)); },
   pf_meta_rapida: (a) => { V.pf.meta = Number(a) ? String(a) : ''; abrirFolha(T.perfilFolha(E, V.pf)); },
   // Meta diária nos Ajustes: um toque e vale (sem Salvar); na tela aparece na hora e, se o banco recusar, volta como estava.
@@ -630,6 +630,8 @@ const ACOES = {
       if (novoApelido) { const a = await trocarApelido(acesso, { apelido: pf.apelido }); if (a.erro) return aviso(t(a.erro === 'apelido_em_uso' ? 'app.perfil.apelido_em_uso' : 'app.perfil.apelido_invalido')); }
       const r = await editarPerfilNoBanco(acesso, v);
       if (r.erro) return aviso(t('app.perfil.recusado'));
+      const cad = await editarCadastroNoBanco(acesso, { nascimento: pf.nascimento || '', pais: (pf.pais || '').trim(), cidade: (pf.cidade || '').trim() });
+      if (cad.erro) return aviso(t(cad.erro === 'nascimento' ? 'app.perfil.nascimento_invalido' : 'app.perfil.recusado'));
       await reler(); if (mudouLingua) await trocarLingua(v.lingua); fecharFolha(); desenhar(); aviso(t('app.perfil.salvo'));
     } catch (e) { falhou(e); } finally { gravando = false; }
   },
@@ -896,7 +898,7 @@ document.addEventListener('input', (ev) => {
     const pos = el.selectionStart; desenhar(); const n = $(`[data-campo="${c}"]`); n.focus(); n.setSelectionRange(pos, pos);
   } else if (c === 'novo_nome') V.novo.nome = v; else if (c === 'novo_prazo') V.novo.prazo = v;
   else if (c === 'novo_materia' || c === 'novo_curso' || c === 'novo_semestre') V.novo[c.slice(5)] = v; else if (c === 'ed_materia' || c === 'ed_curso' || c === 'ed_semestre') { if (V.ed) V.ed[c.slice(3)] = v; }
-  else if (c === 'pf_nome') V.pf.nome = v; else if (c === 'pf_fuso') V.pf.fuso = v; else if (c === 'pf_meta') V.pf.meta = v; else if (c === 'pf_lembrete') V.pf.lembrete = v; else if (c === 'pf_apelido') { V.pf.apelido = v; conferirApelido(); }
+  else if (c === 'pf_nascimento' || c === 'pf_cidade' || c === 'pf_pais') V.pf[c.slice(3)] = v; else if (c === 'pf_nome') V.pf.nome = v; else if (c === 'pf_fuso') V.pf.fuso = v; else if (c === 'pf_meta') V.pf.meta = v; else if (c === 'pf_lembrete') V.pf.lembrete = v; else if (c === 'pf_apelido') { V.pf.apelido = v; conferirApelido(); }
   else if (c === 'ap_palavra') { if (V.ap) V.ap.palavra = v; }
   else if (c === 'inst_nao_avisar') V.instNaoAvisar = v;
   else if (c === 'ficha_pais') V.fichaPais = v;

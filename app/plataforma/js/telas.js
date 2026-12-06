@@ -1,15 +1,15 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=3eba7e9';
-import * as D from './dados.js?v=3eba7e9';
-import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=3eba7e9';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=3eba7e9';
-import { t, num, data, diasDaSemana } from './textos.js?v=3eba7e9';
-import { esc } from './ui.js?v=3eba7e9';
-import { ESPECIES } from '../../pets/especies.mjs?v=3eba7e9';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=3eba7e9';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=3eba7e9';
-import { VERSAO_APP } from './versoes.mjs?v=3eba7e9';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=67727bb';
+import * as D from './dados.js?v=67727bb';
+import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=67727bb';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=67727bb';
+import { t, num, data, diasDaSemana } from './textos.js?v=67727bb';
+import { esc } from './ui.js?v=67727bb';
+import { ESPECIES } from '../../pets/especies.mjs?v=67727bb';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=67727bb';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=67727bb';
+import { VERSAO_APP } from './versoes.mjs?v=67727bb';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -207,6 +207,8 @@ export function perfilTela(E, conta, banco = 'teste') {
   const conta_ = `<section class="cartao aj-lista"><p class="rot">${esc(t('app.perfil.conta'))}</p>
       ${logado ? dado('email', t('app.perfil.email'), quem) + dado('chave', t('app.perfil.entrada'), entrada) + dado('mapa', t('app.perfil.ambiente'), t('app.conta_menu.ambiente_' + (banco === 'producao' ? 'producao' : 'teste'))) + dado('calendario', t('app.perfil.cadastro'), cad) : `<p class="fraco">${esc(t('app.conta.exemplo'))}</p>`}
       ${dado('relogio', t('app.perfil.fuso'), p.fuso || '—')}
+      ${p.nascimento ? dado('relogio', t('app.perfil.nascimento'), new Date(p.nascimento + 'T00:00:00Z').toLocaleDateString(undefined, { timeZone: 'UTC' })) : ''}
+      ${p.pais || p.cidade ? dado('mapa', t('app.perfil.cidade') + ' · ' + t('app.perfil.pais'), [p.cidade, p.pais].filter(Boolean).join(', ')) : ''}
       ${dado('painel', t('app.perfil.telegram'), '', `<span class="st ${tgOk ? 'on' : 'off'}">${esc(t(tgOk ? 'app.perfil.telegram_sim' : 'app.perfil.telegram_nao'))}</span>`)}</section>`;
   return topo(E, t('app.perfil.titulo'), nome, 'mais') + `<div class="miolo aj">${heroi}${numeros}
     ${conta_}
@@ -233,7 +235,10 @@ export function perfilFolha(E, pf) {
   return `<div class="pf-cab">${seloNivel(n ? n.nivel : 1, 56)}<div><h2>${esc(t('app.perfil.titulo'))}</h2><p class="fraco">${esc(nome)}</p></div></div>
     <div class="pf-bloco"><p class="rot">${ico('lapis', '#c9c2ff')}${esc(t('app.perfil.conta'))}</p>
     <label class="campo"><span class="rot">${esc(t('app.perfil.nome'))}</span><input class="lcdin" data-campo="pf_nome" maxlength="60" value="${esc(pf.nome)}"></label>
-    ${E.fonte === 'banco' ? `<label class="campo"><span class="rot">${esc(t('app.perfil.apelido'))}</span><input class="lcdin" data-campo="pf_apelido" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="pf_apelido_msg" value="${esc(pf.apelido || '')}"><small id="pf_apelido_msg" class="fraco" role="status">${esc(t('app.perfil.apelido_dica'))}</small></label>` : ''}</div>
+    ${E.fonte === 'banco' ? `<label class="campo"><span class="rot">${esc(t('app.perfil.apelido'))}</span><input class="lcdin" data-campo="pf_apelido" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="pf_apelido_msg" value="${esc(pf.apelido || '')}"><small id="pf_apelido_msg" class="fraco" role="status">${esc(t('app.perfil.apelido_dica'))}</small></label>` : ''}
+    ${E.fonte === 'banco' ? `<label class="campo"><span class="rot">${esc(t('app.perfil.nascimento'))}</span><input class="lcdin" data-campo="pf_nascimento" type="date" min="1900-01-01" autocomplete="bday" value="${esc(pf.nascimento || '')}"></label>
+    <label class="campo"><span class="rot">${esc(t('app.perfil.cidade'))}</span><input class="lcdin" data-campo="pf_cidade" maxlength="80" autocomplete="address-level2" value="${esc(pf.cidade || '')}"></label>
+    <label class="campo"><span class="rot">${esc(t('app.perfil.pais'))}</span><input class="lcdin" data-campo="pf_pais" maxlength="60" autocomplete="country-name" value="${esc(pf.pais || '')}"></label>` : ''}</div>
     <div class="pf-bloco"><p class="rot">${ico('globo', '#c9c2ff')}${esc(t('app.ajustes.lingua'))}</p>${escolhaLingua(pf.lingua, 'pf_lingua')}
     <label class="campo"><span class="rot">${esc(t('app.perfil.fuso'))}</span><select class="lcdin" data-campo="pf_fuso">${zonas.map((z) => `<option value="${esc(z)}"${z === pf.fuso ? ' selected' : ''}>${esc(z)}</option>`).join('')}</select></label></div>
     <div class="pf-bloco"><p class="rot">${ico('alvo', '#ffd23f')}${esc(t('app.perfil.meta'))}</p>${escolhaMeta(pf.meta, 'pf_meta_rapida')}

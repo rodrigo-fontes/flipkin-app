@@ -2,7 +2,7 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link da /traca),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=3eba7e9';
+import { PAGINA_FOTO } from './exemplo.mjs?v=67727bb';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -91,6 +91,7 @@ export const tirarDoRoteiro = gravar('roteiro_tirar');         // { livro } → 
 export const importarLivros = gravar('importar');             // { fonte, itens, importacao?, arquivo? } → { ok, importacao, lidos, quero, existentes, invalidos }
 export const trocarApelido = gravar('apelido');                // { apelido } → { ok, apelido } ou { erro: apelido_invalido | apelido_em_uso } (#525)
 export const apelidoLivre = gravar('apelido_livre');          // { apelido } → { valido, livre } (só confere, não grava)
+export const editarCadastroNoBanco = gravar('cadastro');       // { nascimento?: 'AAAA-MM-DD' | '', pais?, cidade? } → { ok } ou { erro: nascimento | pais }
 export const editarPerfilNoBanco = gravar('perfil');           // { nome, lingua, fuso, meta?, lembrete? } → { ok } ou { erro }
 export const lerRevisao = gravar('revisao');                  // { roteiro } → { roteiro, nome, tipo, materia, unidades: [{ unidade, livros: [{ livro, titulo, itens }] }] } ou { erro } (#475); só leitura
 export const criarItem = gravar('item');                     // { forma: 'apostila' | 'lista' | 'artigo', titulo, autor?, paginas } → { ok, livro } ou { erro, livro? } (#474)
