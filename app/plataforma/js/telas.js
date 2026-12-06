@@ -1,12 +1,12 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=e86520f';
-import * as D from './dados.js?v=e86520f';
-import { t, num, data, diasDaSemana } from './textos.js?v=e86520f';
-import { esc } from './ui.js?v=e86520f';
-import { ESPECIES } from '../../pets/especies.mjs?v=e86520f';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=e86520f';
-import { VERSAO_APP } from './versoes.mjs?v=e86520f';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=d18c89d';
+import * as D from './dados.js?v=d18c89d';
+import { t, num, data, diasDaSemana } from './textos.js?v=d18c89d';
+import { esc } from './ui.js?v=d18c89d';
+import { ESPECIES } from '../../pets/especies.mjs?v=d18c89d';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=d18c89d';
+import { VERSAO_APP } from './versoes.mjs?v=d18c89d';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -149,9 +149,30 @@ export function contaFolha(E, conta, banco = 'teste') {
     return `<div class="barra-nivel" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${esc(t('app.nivel.titulo'))}"><i style="width:${pct}%"></i></div>`; })() : '';
   return `<div class="conta-topo">${seloNivel(n ? n.nivel : 1, 54)}<div><h2>${esc(nome)}</h2>${n ? `<p class="fraco">${esc(t('app.nivel.valor', { n: n.nivel }))} · ${esc(t('app.nivel.faixa.' + faixaDoNivel(n.nivel)[1]))}</p>` : ''}</div></div>${barra}
     ${logado ? `<p class="fraco conta-linha">${esc([quem, entrada, t('app.conta_menu.ambiente_' + (banco === 'producao' ? 'producao' : 'teste'))].filter(Boolean).join(' · '))}</p>` : `<p class="fraco conta-linha">${esc(t('app.conta.exemplo'))}</p>`}
-    <div class="conta-itens">${logado ? `<button class="btn cheio" data-acao="perfil_abrir">${esc(t('app.conta_menu.perfil'))}</button>` : ''}
+    <div class="conta-itens">${logado ? `<button class="btn cheio" data-acao="perfil_pagina">${esc(t('app.conta_menu.perfil'))}</button>` : ''}
     <button class="btn cheio ghost" data-acao="ajustes_abrir">${esc(t('app.conta_menu.ajustes'))}</button>
     <button class="btn cheio ghost" data-acao="sair_menu">${esc(t(logado ? 'app.conta.sair' : 'app.conta.entrar'))}</button></div>`;
+}
+
+// Meu perfil (#572): quem sou, nível com a barra, dados da conta e o que já fiz. Editar abre a folha do perfil.
+export function perfilTela(E, conta, banco = 'teste') {
+  const p = E.pessoa, n = E.nivel, logado = E.fonte === 'banco', nome = p.apelido || p.nome || '—';
+  const lidos = D.todosLivros(E).filter((l) => l.status === 'lido').length;
+  const linha = (rot, val) => `<div class="perfil-linha"><span class="rot">${esc(rot)}</span><span class="perfil-valor">${esc(val)}</span></div>`;
+  const entrada = conta && conta.entrada ? t('app.conta_menu.entrada_' + conta.entrada) : '—';
+  const quem = conta ? (conta.email || t('app.conta_menu.entrada_telegram')) : '—';
+  const cad = p.criado_em ? data(String(p.criado_em).slice(0, 10)) : '—';
+  const heroi = `<section class="cartao heroi perfil-heroi">${seloNivel(n ? n.nivel : 1, 72)}<div style="flex:1;min-width:0"><h2>${esc(nome)}</h2>${n ? `<p class="fraco">${esc(t('app.nivel.valor', { n: n.nivel }))} · ${esc(t('app.nivel.faixa.' + faixaDoNivel(n.nivel)[1]))} · ${esc(t('app.perfil.pontos', { n: num(n.pontos) }))}</p>` : ''}${n ? `<div class="barra-nivel" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${n.ate == null ? 100 : Math.max(0, Math.min(100, Math.round(((n.pontos - n.de) / Math.max(1, n.ate - n.de)) * 100)))}" aria-label="${esc(t('app.nivel.titulo'))}"><i style="width:${n.ate == null ? 100 : Math.max(0, Math.min(100, Math.round(((n.pontos - n.de) / Math.max(1, n.ate - n.de)) * 100)))}%"></i></div><p class="fraco">${esc(n.ate == null ? t('app.nivel.maximo') : t('app.nivel.falta', { falta: num(n.ate - n.pontos), prox: n.nivel + 1 }))}</p>` : ''}</div></section>`;
+  return topo(E, t('app.perfil.titulo'), nome, 'mais') + `<div class="miolo">${heroi}
+    <div class="par">
+    <section class="cartao"><p class="rot">${esc(t('app.perfil.conta'))}</p>
+      ${linha(t('app.perfil.nome'), p.nome || '—')}${linha(t('app.perfil.apelido'), p.apelido || '—')}${logado ? linha(t('app.perfil.email'), quem) + linha(t('app.perfil.entrada'), entrada) + linha(t('app.perfil.ambiente'), t('app.conta_menu.ambiente_' + (banco === 'producao' ? 'producao' : 'teste'))) + linha(t('app.perfil.cadastro'), cad) : `<p class="fraco">${esc(t('app.conta.exemplo'))}</p>`}
+      ${linha(t('app.perfil.fuso'), p.fuso || '—')}${linha(t('app.perfil.telegram'), p.telegram ? t('app.perfil.telegram_sim') : t('app.perfil.telegram_nao'))}
+      ${logado || forma === 'web' ? `<button class="btn cheio" data-acao="perfil_abrir">${esc(t('app.perfil.editar'))}</button>` : ''}</section>
+    <section class="cartao"><p class="rot">${esc(t('app.perfil.jornada'))}</p>
+      ${linha(t('app.perfil.livros_lidos'), num(lidos))}${linha(t('app.perfil.conquistas'), num(E.conquistas.filter((c) => c.ganha).length))}${linha(t('app.perfil.notas'), num(E.notas.length))}${linha(t('app.perfil.citacoes'), num(E.citacoes.length))}
+      <p class="rot" style="margin-top:14px">${esc(t('app.perfil.como_pontos'))}</p><p class="fraco">${esc(t('app.nivel.regra'))}</p></section></div>
+    <button class="btn cheio ghost" data-acao="sub" data-arg="ajustes">${esc(t('app.conta_menu.ajustes'))}</button></div>`;
 }
 
 // Nível da pessoa (1 a 999), calculado no banco: número, barra até o próximo e quantos pontos faltam.
@@ -586,6 +607,7 @@ const descConquista = (c) => textoConquista(c, 'desc') || c.progresso || '';
 // ---------- MAIS ----------
 export function mais(E, sub, estado = {}) {
   if (sub === 'mural') return mural(E, estado.filtroMural || 'todas');
+  if (sub === 'perfil') return perfilTela(E, estado.conta || null, estado.banco || 'teste');
   if (sub === 'notas') return topo(E, t('app.notas.titulo'), t('app.notas.sub', { n: num(E.notas.length) }, E.notas.length), 'mais') + `<div class="miolo">
     ${E.notas.length ? `<div class="notas-grade">${E.notas.map((n) => { const l = D.livro(E, n.livro_id) || { titulo: '' }; return `<section class="cartao nota"><span class="lombada" style="background:${corDe(n.livro_id)}"></span><div><p class="rot">${esc(l.titulo.toUpperCase())}${n.pagina ? ' · ' + esc(t('app.notas.pagina', { n: num(n.pagina) })) : ''}</p><p>${esc(n.texto)}</p></div></section>`; }).join('')}</div>` : vazio('notas', '#8f82ff', t('app.notas.vazio'))}
     <button class="btn cheio" data-acao="nova" data-arg="nota">${esc(t('app.notas.nova'))}</button></div>`;
@@ -620,7 +642,7 @@ function ajustes(E) {
     ${nivelCartao(E.nivel)}
     <section class="cartao"><p class="rot">${esc(t('app.ajustes.pet'))}</p><p class="fraco">${esc(estadoPet)}</p>
       <div class="linha" style="gap:8px;margin-top:10px"><button class="btn sm" data-acao="ir" data-arg="console" style="flex:1">${esc(t('app.ajustes.abrir_console'))}</button>${c.pilhas ? `<button class="btn ghost sm" data-acao="tirar" style="flex:1">${esc(t('app.ajustes.tirar_pilhas'))}</button>` : ''}</div></section>
-    ${forma === 'web' ? `<section class="cartao"><p class="rot">${esc(t('app.perfil.titulo'))}</p><p class="fraco">${esc(t('app.perfil.resumo', { nome: E.pessoa.nome || '—', fuso: E.pessoa.fuso || '—' }))}</p><button class="btn sm" data-acao="perfil_abrir">${esc(t('app.perfil.editar'))}</button></section>` : ''}
+    <section class="cartao"><p class="rot">${esc(t('app.perfil.titulo'))}</p><p class="fraco">${esc(t('app.perfil.resumo', { nome: E.pessoa.apelido || E.pessoa.nome || '—', fuso: E.pessoa.fuso || '—' }))}</p><button class="btn sm" data-acao="sub" data-arg="perfil">${esc(t('app.perfil.abrir'))}</button></section>
     <section class="cartao"><p class="rot">${esc(t('app.ajustes.lingua'))}</p><div class="seg">${[['pt', '🇧🇷 PORTUGUÊS'], ['en', '🇺🇸 ENGLISH'], ['es', '🇪🇸 ESPAÑOL']].map(([k, n]) => `<button aria-pressed="${E.pessoa.lingua === k}" data-acao="lingua" data-arg="${k}">${n}</button>`).join('')}</div></section>
     ${cartaoTelegram()}
     <section class="cartao"><p class="rot">${esc(t('app.ajustes.meta'))}</p><p class="fraco">${esc(E.pessoa.meta_minutos_dia ? t('app.ajustes.meta_texto', { min: num(E.pessoa.meta_minutos_dia), hora: E.pessoa.lembrete_hora }) : t('app.ajustes.sem_meta'))}</p></section>

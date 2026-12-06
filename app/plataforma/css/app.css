@@ -553,3 +553,9 @@ blockquote.citacao p{margin:0}
 .mundo-leg .c{background:#fff;border-radius:50%}
 @keyframes pino-pisca{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(1.5)}}
 @media (prefers-reduced-motion:reduce){.mundo .anel{animation:none}}
+
+/* Meu perfil (#572) */
+.perfil-heroi{display:flex;align-items:center;gap:16px}
+.perfil-heroi h2{margin:0 0 4px;overflow-wrap:anywhere}
+.perfil-linha{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.perfil-valor{text-align:right;overflow-wrap:anywhere;color:var(--lc)}
