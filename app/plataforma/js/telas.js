@@ -1,11 +1,11 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import * as D from './dados.js?v=cfbcf05';
-import { t, num, data, diasDaSemana } from './textos.js?v=cfbcf05';
-import { esc } from './ui.js?v=cfbcf05';
-import { ESPECIES } from '../../pets/especies.mjs?v=cfbcf05';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=cfbcf05';
-import { VERSAO_APP } from './versoes.mjs?v=cfbcf05';
+import * as D from './dados.js?v=e0eda5d';
+import { t, num, data, diasDaSemana } from './textos.js?v=e0eda5d';
+import { esc } from './ui.js?v=e0eda5d';
+import { ESPECIES } from '../../pets/especies.mjs?v=e0eda5d';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=e0eda5d';
+import { VERSAO_APP } from './versoes.mjs?v=e0eda5d';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -283,12 +283,12 @@ export function fichaLivro(E, id) {
 // ---------- CARTUCHOS COMPARTILHADOS (#443) ----------
 const MODOS_CARTUCHO = ['vazio', 'atual', 'completo'];
 // Cartão no fim da tela do roteiro (só com o banco): enviar este cartucho, abrir os Recebidos e ver o código de amigo.
-export const cartuchosCartao = (E, rotId, recebidos) => (E.fonte !== 'banco' ? '' : `<section class="cartao"><p class="rot">${esc(t('app.cartucho.titulo'))}</p>
+export const cartuchosCartao = (E, rotId, recebidos) => (E.fonte !== 'banco' || !E.cartuchos ? '' : `<section class="cartao"><p class="rot">${esc(t('app.cartucho.titulo'))}</p>
   <div class="linha" style="gap:8px;flex-wrap:wrap"><button class="btn sm" data-acao="cart_enviar_abrir" data-arg="${esc(rotId)}">${esc(t('app.cartucho.enviar'))}</button>
   <button class="btn sm ghost" data-acao="cart_recebidos">${esc(t('app.cartucho.recebidos'))}${recebidos ? ` (${num(recebidos)})` : ''}</button>
   <button class="btn sm ghost" data-acao="cart_codigo">${esc(t('app.cartucho.codigo_botao'))}</button></div></section>`);
 // Aviso no painel: só aparece quando há cartucho esperando.
-export const cartuchoAviso = (E, recebidos) => (E.fonte !== 'banco' || !recebidos ? '' : `<button class="cartao linha largo" data-acao="cart_recebidos"><span class="forte">${esc(t('app.cartucho.recebidos_n', { n: num(recebidos) }))}</span></button>`);
+export const cartuchoAviso = (E, recebidos) => (E.fonte !== 'banco' || !E.cartuchos || !recebidos ? '' : `<button class="cartao linha largo" data-acao="cart_recebidos"><span class="forte">${esc(t('app.cartucho.recebidos_n', { n: num(recebidos) }))}</span></button>`);
 export function enviarCartucho(E, c) {
   const r = D.roteiro(E, c.rot); if (!r) return '';
   const concluido = r.cartucho.estado === 'concluido';
@@ -301,9 +301,30 @@ export const meuCodigo = (codigo) => `<h2>${esc(t('app.cartucho.codigo_titulo'))
   <p class="forte amarelo" style="font-size:28px;letter-spacing:4px;text-align:center" aria-label="${esc(codigo.split('').join(' '))}">${esc(codigo)}</p>`;
 export const recebidosFolha = (lista) => `<h2>${esc(t('app.cartucho.recebidos'))}</h2>${lista.length ? lista.map((x) => `<section class="cartao"><p class="forte">${esc(x.nome || '')}</p>
   <p class="fraco">${esc(t('app.cartucho.de', { nome: x.de_nome || t('app.cartucho.anonimo') }))} · ${esc(t('app.cartucho.livros_n', { n: num(x.livros) }))}</p>
-  <div class="linha" style="gap:8px;flex-wrap:wrap"><button class="btn sm" data-acao="cart_aceitar" data-arg="${esc(x.id)}">${esc(t('app.cartucho.guardar'))}</button>
-  <button class="btn sm ghost" data-acao="cart_recusar" data-arg="${esc(x.id)}">${esc(t('app.cartucho.recusar'))}</button>
-  <button class="btn sm ghost" data-acao="cart_bloquear" data-arg="${esc(x.id)}">${esc(t('app.cartucho.bloquear'))}</button></div></section>`).join('') : `<p class="fraco">${esc(t('app.cartucho.recebidos_vazio'))}</p>`}`;
+  <button class="btn sm" data-acao="cart_abrir" data-arg="${esc(x.id)}">${esc(t('app.cartucho.abrir'))}</button></section>`).join('') : `<p class="fraco">${esc(t('app.cartucho.recebidos_vazio'))}</p>`}`;
+
+const primeiro = (n) => String(n || '').trim().split(/\s+/)[0] || '';
+// A caixa de papelão com fita (Recebidos). O cartucho dentro é o de verdade: o pet e a semente já vêm sorteados no pacote, e é esse que a pessoa guarda.
+export function caixaFolha(E, c, textos, aberta) {
+  const pk = c.pacote || {}, estado = pk.estado_arte === 'em_andamento' ? 'andamento' : (pk.estado_arte || 'vazio');
+  const livros = pk.livros || [], de = c.de_nome || t('app.cartucho.anonimo');
+  const svg = cartucho({ semente: pk.semente || 1, especie: especie(pk.especie), estado, numero: 0, roteiro: String(pk.nome || '').slice(0, 60), pessoa: E.pessoa.nome || '',
+    livros: livros.length, paginas: livros.reduce((a, l) => a + (+l.paginas || 0), 0), paises: [], paisesTotal: 0, tema: 'aventura', data: null, citacao: null,
+    lingua: textos.lingua, textos: textos.catalogo });
+  return `<h2>${esc(t('app.cartucho.caixa_titulo'))}</h2>
+    <div class="cx-palco${aberta ? ' saiu' : ''}" id="cxPalco"><div class="cx-brilho"></div><div class="cx-faiscas" aria-hidden="true"></div>
+      <div class="cx-cart" aria-label="${esc(pk.nome || '')}">${svg}</div>
+      <div class="cx-caixa${aberta ? ' rasgada aberta' : ''}" aria-hidden="${aberta}"><div class="cx-corpo"></div><div class="cx-fita-v"></div>
+        <div class="cx-etiqueta"><b>${esc(t('app.cartucho.caixa_de'))}</b>${esc(primeiro(de))}<b>${esc(t('app.cartucho.caixa_para'))}</b>${esc(primeiro(E.pessoa.nome))}</div>
+        <div class="cx-aba e"></div><div class="cx-aba d"></div><div class="cx-fita-t"></div></div></div>
+    <p class="fraco" style="text-align:center">${esc(t('app.cartucho.de', { nome: primeiro(de) }))} · ${esc(pk.nome || '')} · ${esc(t('app.cartucho.livros_n', { n: num(livros.length) }))}</p>
+    ${aberta ? `<div class="linha" style="gap:8px;flex-wrap:wrap"><button class="btn sm" data-acao="cart_aceitar" data-arg="${esc(c.id)}">${esc(t('app.cartucho.guardar'))}</button>
+      <button class="btn sm ghost" data-acao="cart_recusar" data-arg="${esc(c.id)}">${esc(t('app.cartucho.recusar'))}</button>
+      <button class="btn sm ghost" data-acao="cart_bloquear" data-arg="${esc(c.id)}">${esc(t('app.cartucho.bloquear'))}</button>
+      <button class="btn sm ghost" data-acao="cart_recebidos">${esc(t('app.cartucho.caixa_depois'))}</button></div>`
+    : `<button class="btn cheio" data-acao="cart_caixa_abrir" id="cxAbrir">${esc(t('app.cartucho.caixa_abrir'))}</button>
+      <button class="btn ghost cheio" data-acao="cart_som" aria-pressed="${c.som !== false}">${esc(t(c.som !== false ? 'app.cartucho.caixa_som_on' : 'app.cartucho.caixa_som_off'))}</button>`}`;
+}
 
 // ---------- ROTEIRO ----------
 export function roteiroTela(E, rotId, textos, recebidos = 0) {

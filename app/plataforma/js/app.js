@@ -1,18 +1,20 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=cfbcf05';
-import * as T from './telas.js?v=cfbcf05';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=cfbcf05';
-import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=cfbcf05';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=cfbcf05';
-import { ESPECIES } from '../../pets/especies.mjs?v=cfbcf05';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=cfbcf05';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=cfbcf05';
-import * as Estojo from './estojo.js?v=cfbcf05';
-import * as C from './conta.js?v=cfbcf05';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=cfbcf05';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=cfbcf05';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=cfbcf05';
-import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho } from './banco.js?v=cfbcf05';
+import * as D from './dados.js?v=e0eda5d';
+import * as T from './telas.js?v=e0eda5d';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=e0eda5d';
+import { cartuchosLiberados } from './recursos.mjs?v=e0eda5d';
+import { abrirCaixa } from './caixa.mjs?v=e0eda5d';
+import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=e0eda5d';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=e0eda5d';
+import { ESPECIES } from '../../pets/especies.mjs?v=e0eda5d';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=e0eda5d';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=e0eda5d';
+import * as Estojo from './estojo.js?v=e0eda5d';
+import * as C from './conta.js?v=e0eda5d';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=e0eda5d';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=e0eda5d';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=e0eda5d';
+import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho } from './banco.js?v=e0eda5d';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null };
@@ -106,7 +108,7 @@ const comBanco = () => E.fonte === 'banco' && !!acesso;
 let gravando = false, salto = null;
 let recebidos = [];   // cartuchos esperando abrir (só com o banco); lidos junto com o estado
 const recebidosN = () => recebidos.length;
-async function lerRecebidos() { try { const r = await cartuchosRecebidos(acesso); recebidos = (r && r.pendentes) || []; } catch (e) { recebidos = []; } }
+async function lerRecebidos() { if (!E.cartuchos) { recebidos = []; return; } try { const r = await cartuchosRecebidos(acesso); recebidos = (r && r.pendentes) || []; } catch (e) { recebidos = []; } }
 // Com a chave, o registro vale no banco (as regras do bot); o app relê o estado e mostra o que o banco calculou.
 async function salvarRegistroBanco(livroId, pagina) {
   if (gravando) return; gravando = true;
@@ -315,6 +317,23 @@ const ACOES = {
   cart_recebidos: async () => {
     if (!comBanco() || gravando) return; gravando = true;
     try { await lerRecebidos(); abrirFolha(T.recebidosFolha(recebidos)); } catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  cart_abrir: async (a) => {
+    if (!comBanco() || gravando) return; gravando = true;
+    try {
+      const r = await verCartucho(acesso, { entrega: a });
+      if (r.erro) { aviso(t('app.cartucho.nao_achou')); await lerRecebidos(); abrirFolha(T.recebidosFolha(recebidos)); return; }
+      V.caixa = { id: a, de_nome: r.de_nome, pacote: r.pacote, som: V.caixa ? V.caixa.som : true, cancelar: null };
+      abrirFolha(T.caixaFolha(E, V.caixa, textos, false));
+    } catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  cart_som: () => { const c = V.caixa; if (!c) return; c.som = c.som === false; abrirFolha(T.caixaFolha(E, c, textos, false)); },
+  cart_caixa_abrir: () => {
+    const c = V.caixa; if (!c) return;
+    const raiz = $('#folha'), reduz = !!(globalThis.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const botao = $('#cxAbrir'); if (botao) botao.disabled = true;
+    c.cancelar = abrirCaixa(raiz, { estado: c.pacote.estado_arte === 'em_andamento' ? 'andamento' : c.pacote.estado_arte, som: c.som !== false, reduz, aoTerminar: () => {
+      if (!V.caixa || V.caixa !== c || !$('#cxPalco')) return; abrirFolha(T.caixaFolha(E, c, textos, true)); aviso(t('app.cartucho.caixa_aberta')); } });
   },
   cart_aceitar: async (a) => {
     if (!comBanco() || gravando) return; gravando = true;
@@ -581,7 +600,7 @@ function abrirAceite() {
 
 async function lerDoBanco() {
   try {
-    E = await buscarEstado(acesso); E.banco = acesso.banco; E.especies = ESPECIES.map((e) => e.id); noBanco = retrato(); D.salvar(E);
+    E = await buscarEstado(acesso); E.banco = acesso.banco; E.especies = ESPECIES.map((e) => e.id); noBanco = retrato(); D.salvar(E); E.cartuchos = cartuchosLiberados();
     await lerRecebidos();
     conferirAceite();
     return true;

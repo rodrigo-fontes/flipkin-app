@@ -929,6 +929,15 @@
       "bloqueado": "Rechazado. Esa persona ya no puede enviarte cartuchos.",
       "todos_em_roteiro": "Todos los libros ya están en tus rutas.",
       "nao_achou": "Esa entrega ya no está aquí.",
+            "abrir": "Abrir",
+      "caixa_titulo": "Llegó una caja para ti",
+      "caixa_de": "DE:",
+      "caixa_para": "PARA:",
+      "caixa_abrir": "Abrir la caja",
+      "caixa_som_on": "Sonido: activado",
+      "caixa_som_off": "Sonido: desactivado",
+      "caixa_depois": "Decidir después",
+      "caixa_aberta": "El cartucho salió de la caja.",
       "falhou": "No se pudo abrir ahora."
     },
     "compartilhar": {

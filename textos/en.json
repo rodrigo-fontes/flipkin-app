@@ -929,6 +929,15 @@
       "bloqueado": "Declined. That person can no longer send you cartridges.",
       "todos_em_roteiro": "All the books are already in your plans.",
       "nao_achou": "That delivery is no longer here.",
+            "abrir": "Open",
+      "caixa_titulo": "A box arrived for you",
+      "caixa_de": "FROM:",
+      "caixa_para": "TO:",
+      "caixa_abrir": "Open the box",
+      "caixa_som_on": "Sound: on",
+      "caixa_som_off": "Sound: off",
+      "caixa_depois": "Decide later",
+      "caixa_aberta": "The cartridge came out of the box.",
       "falhou": "Couldn't open right now."
     },
     "compartilhar": {

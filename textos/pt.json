@@ -929,6 +929,15 @@
       "bloqueado": "Recusado. Essa pessoa não consegue mais te enviar cartuchos.",
       "todos_em_roteiro": "Todos os livros já estão em roteiros seus.",
       "nao_achou": "Essa entrega não está mais aqui.",
+            "abrir": "Abrir",
+      "caixa_titulo": "Chegou uma caixa para você",
+      "caixa_de": "DE:",
+      "caixa_para": "PARA:",
+      "caixa_abrir": "Abrir a caixa",
+      "caixa_som_on": "Som: ligado",
+      "caixa_som_off": "Som: desligado",
+      "caixa_depois": "Decidir depois",
+      "caixa_aberta": "O cartucho saiu da caixa.",
       "falhou": "Não deu para abrir agora."
     },
     "compartilhar": {
