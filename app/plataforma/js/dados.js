@@ -3,7 +3,7 @@
 // banco pela função `plataforma` (banco.js converte a resposta de estado_plataforma neste mesmo formato).
 // As funções são puras sobre o objeto de estado (E), para rodar igual no navegador e nos testes do Node.
 
-import * as EXEMPLO from './exemplo.mjs?v=4a32d67';
+import * as EXEMPLO from './exemplo.mjs?v=97dae13';
 
 const copia = (x) => JSON.parse(JSON.stringify(x));
 
@@ -49,7 +49,7 @@ export function passaporte(E) {
 export function secoes(r) {
   const out = [];
   r.estado_app.livros.forEach((l, i) => { const nome = l.secao || null; let g = out.find((x) => x.nome === nome); if (!g) out.push((g = { nome, livros: [] })); g.livros.push({ l, i }); });
-  return out.map((g) => ({ ...g, lidas: g.livros.reduce((a, x) => a + (x.l.pagina_atual || 0), 0), total: g.livros.reduce((a, x) => a + x.l.paginas, 0) }));
+  return out.map((g) => ({ ...g, lidas: g.livros.reduce((a, x) => a + (x.l.pagina_feita ?? x.l.pagina_atual ?? 0), 0), total: g.livros.reduce((a, x) => a + (x.l.paginas_contadas ?? x.l.paginas), 0) }));
 }
 
 // ---------- mudanças ----------
