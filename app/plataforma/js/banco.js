@@ -2,7 +2,7 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link da /traca),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=7ecb5a2';
+import { PAGINA_FOTO } from './exemplo.mjs?v=371d5c4';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -77,7 +77,7 @@ export const completarCapasDoBanco = (acesso, livros, lingua, buscar = globalThi
 // Painel do administrador (#652), só do dono: valor { secao: 'ping' | 'painel' | 'pessoas', busca?, limite?, desloc? } → { secao, dados, servidor_ms, frio }.
 export const painelAdmin = (acesso, valor, buscar = globalThis.fetch) => pedir(acesso, { acao: 'admin', valor }, buscar).then((d) => d.resultado);
 export const painelDeUso = (acesso, buscar = globalThis.fetch) => pedir(acesso, { acao: 'painel_uso' }, buscar).then((d) => d.resultado);
-// acao: pausar | retomar | abandonar | terminar
+// acao: pausar | retomar | abandonar | terminar | comecar
 export const mudarLivro = (acesso, livro, acao, buscar = globalThis.fetch) => pedir(acesso, { acao: 'livro', valor: { livro, acao } }, buscar).then((d) => d.resultado);
 
 // Anotações e roteiros (#135). Mesmo formato: o resultado como o banco deu ({ ok: true, ... } ou { erro }).
