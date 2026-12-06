@@ -499,6 +499,7 @@
     "ano_ia": "📅 Year: {ano} (AI estimate)",
     "paginas_ia": "📄 About {paginas} (AI estimate)",
     "fonte_ia": "AI (generated summary, may contain errors)",
+    "resumo_ia": "🤖 <b>Short summary (AI)</b>\n{resumo}\n<i>AI-generated, may contain errors.</i>",
     "fonte": "Source: {fonte}"
   },
   "app": {
@@ -689,6 +690,8 @@
       "ano_ia": "Year: {ano} (AI estimate)",
       "paginas_ia": "About {n} pages (AI estimate)",
       "fonte_ia": "AI (generated summary, may contain errors)",
+      "resumo_ia": "Short summary (AI)",
+      "resumo_ia_aviso": "AI-generated, may contain errors.",
       "fonte": "Source: {fonte}"
     },
     "lixeira": {

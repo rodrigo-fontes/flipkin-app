@@ -1,12 +1,12 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=9d656a1';
-import * as D from './dados.js?v=9d656a1';
-import { t, num, data, diasDaSemana } from './textos.js?v=9d656a1';
-import { esc } from './ui.js?v=9d656a1';
-import { ESPECIES } from '../../pets/especies.mjs?v=9d656a1';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=9d656a1';
-import { VERSAO_APP } from './versoes.mjs?v=9d656a1';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=643113f';
+import * as D from './dados.js?v=643113f';
+import { t, num, data, diasDaSemana } from './textos.js?v=643113f';
+import { esc } from './ui.js?v=643113f';
+import { ESPECIES } from '../../pets/especies.mjs?v=643113f';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=643113f';
+import { VERSAO_APP } from './versoes.mjs?v=643113f';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -363,7 +363,7 @@ export function fichaExtra(f) {
   const nome = esc(t('app.livro.fonte_' + (f.fonte === 'google' ? 'google' : f.fonte === 'ia' ? 'ia' : 'openlibrary')));
   const fonte = /^https:\/\//.test(String(f.link || '')) ? `<a href="${esc(f.link)}" target="_blank" rel="noopener noreferrer">${nome}</a>` : nome;
   return ano + `<p class="rot" style="margin-top:8px">${esc(t('app.livro.sinopse_titulo'))}</p><p class="sinopse" style="white-space:pre-line;font-size:14px;line-height:1.45">${esc(f.sinopse)}</p>
-    <p class="fraco">${esc(t('app.livro.fonte', { fonte: '\u0000' })).replace('\u0000', fonte)}</p>`;
+    <p class="fraco">${esc(t('app.livro.fonte', { fonte: '\u0000' })).replace('\u0000', fonte)}</p>${f.resumo_ia && f.fonte !== 'ia' ? `<p class="rot" style="margin-top:8px">${esc(t('app.livro.resumo_ia'))}</p><p class="sinopse" style="white-space:pre-line;font-size:14px;line-height:1.45">${esc(f.resumo_ia)}</p><p class="fraco">${esc(t('app.livro.resumo_ia_aviso'))}</p>` : ''}`;
 }
 export function fichaLivro(E, id) {
   const l = D.livro(E, id); if (!l) return '';
