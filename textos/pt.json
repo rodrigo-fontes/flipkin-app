@@ -1294,6 +1294,7 @@
   },
   "conquistas": {
     "titulo": "🏆 <b>QUADRO DE CONQUISTAS</b> · {ganhas} de {total}",
+    "regra": "<i>Conta só o que você lê a partir de agora; o que foi lido antes não vale para conquistas.</i>",
     "gerais": "<b>Gerais</b> · valem para qualquer roteiro",
     "jornada": "<b>Da jornada</b> · deste roteiro",
     "secreta": "conquista secreta",

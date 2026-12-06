@@ -1294,6 +1294,7 @@
   },
   "conquistas": {
     "titulo": "🏆 <b>CUADRO DE LOGROS</b> · {ganhas} de {total}",
+    "regra": "<i>Cuenta solo lo que leas de ahora en adelante; lo leído antes no vale para los logros.</i>",
     "gerais": "<b>Generales</b> · valen para cualquier itinerario",
     "jornada": "<b>Del viaje</b> · de este itinerario",
     "secreta": "logro secreto",

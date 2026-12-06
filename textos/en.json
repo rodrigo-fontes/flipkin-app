@@ -1294,6 +1294,7 @@
   },
   "conquistas": {
     "titulo": "🏆 <b>ACHIEVEMENT BOARD</b> · {ganhas} of {total}",
+    "regra": "<i>Only what you read from now on counts; earlier reading doesn't earn achievements.</i>",
     "gerais": "<b>General</b> · valid for any reading list",
     "jornada": "<b>Journey</b> · this reading list",
     "secreta": "secret achievement",
