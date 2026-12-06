@@ -217,15 +217,17 @@ const nivel = () => {
 let falaAte = 0, proxFala = 20, boca = null;
 const esc_ = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const balao = document.getElementById('balao');
+// Dentro de uma função do aparelho (Refeições, Medidor, Jogo...) o balão não fica nem aparece (#671): a tela é da função.
+function calaBalao() { balao.classList.remove('on'); falaAte = 0; posBalao(); }
 function fala(chave) {
-  if (ocupadaFalando()) return;
+  if (ocupadaFalando() || tela2 !== null) return;
   const lg = lingua(), f = FRASES[lg][CHAVE[chave]]; if (!f) return;
   const [orig, pron] = f, trad = TRAD[CHAVE[chave]];
   balao.innerHTML = '<b lang="' + esc_(lg) + '">' + esc_(orig) + '</b>' + (pron ? ' <span class="pron">' + esc_(pron) + '</span>' : '') + (lg === 'pt' ? '' : ' · ' + esc_(trad));
   balao.classList.add('on'); falaAte = tick + 12; bip(2600, 30, 2); requestAnimationFrame(posBalao);
 }
 function citacao() {
-  if (ocupadaFalando()) return;
+  if (ocupadaFalando() || tela2 !== null) return;
   if (!s.cit) return fala(saudacao());
   balao.innerHTML = '<span class="tit">Uma citação sua</span>“' + esc_(s.cit.texto.length > 160 ? s.cit.texto.slice(0, 157) + '…' : s.cit.texto) + '” <span class="pron">— ' + esc_(s.cit.livro) + '</span>';
   balao.classList.add('on'); falaAte = tick + 24; bip(2200, 40, 3); requestAnimationFrame(posBalao);
@@ -581,7 +583,7 @@ function apertar(b) {
   else if (b === 'B') { sel = -1; balao.classList.remove('on'); }
   else if (b === 'A' && sel >= 0) {
     if (sel === 2) { const dormindo = nivel() === 'dorme'; s.luz = dormindo; s.luzAuto = false; bip(s.luz ? 2200 : 900, 80, 2); fala(s.luz ? 'dia' : 'dormir'); }
-    else { tela2 = sel; pag = 0; }
+    else { tela2 = sel; pag = 0; calaBalao(); }
   }
   if (tela2 === null) quadro(); else desenharTela();
   pintar(); marcarIcones();
@@ -1656,5 +1658,5 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) desli
 aplicar(guarda.ler('ultimo') || FOTO, 'foto');
 atual = Number(guarda.ler('aba')) || 0;
 arrumar(); passo(); ligar(); carregar();
-window.__traca = { estado: () => s, buf, quadro, desenharTela, ir, tela: (t, p) => { tela2 = t; pag = p || 0; }, set: (o) => Object.assign(s, o), evento: (e) => { evento = e; } };
+window.__traca = { fala: (c) => fala(c), balaoLigado: () => balao.classList.contains('on'), estado: () => s, buf, quadro, desenharTela, ir, tela: (t, p) => { tela2 = t; pag = p || 0; }, set: (o) => Object.assign(s, o), evento: (e) => { evento = e; } };
 }
