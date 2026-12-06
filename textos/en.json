@@ -624,8 +624,8 @@
       "estojo": "A little creature that grows with your reading. Not now? Put the console in its case; it waits in the menu until you take it out.",
       "mural_t": "QUOTES, NOTES AND ACHIEVEMENTS",
       "mural": "The quotes you saved, your notes and your reading badges.",
-      "ajustes_menu_t": "SETTINGS",
-      "ajustes_menu": "Language, goal, Telegram, the pet’s batteries and the link to your data."
+      "ajustes_menu_t": "YOUR ACCOUNT",
+      "ajustes_menu": "Your level and name live here. Tap to open your profile, settings (language, goal, Telegram, pet batteries and data) and to sign out."
     },
     "console": {
       "recolher": "Collapse the console",
@@ -1218,8 +1218,30 @@
       "andamento": "Importing... {feito} of {total}",
       "feito": "Imported: {lidos} read and {quero} to read"
     },
+    "conta_menu": {
+      "abrir": "{nome}'s account menu",
+      "perfil": "My profile",
+      "ajustes": "Settings",
+      "entrada_google": "Google",
+      "entrada_email": "Email",
+      "entrada_telegram": "Telegram",
+      "ambiente_teste": "test environment",
+      "ambiente_producao": "production"
+    },
     "nivel": {
       "titulo": "Level",
+      "selo": "Level {n}, {faixa} tier",
+      "faixa": {
+        "cinza": "gray",
+        "bronze": "bronze",
+        "prata": "silver",
+        "ouro": "gold",
+        "esmeralda": "emerald",
+        "safira": "sapphire",
+        "rubi": "ruby",
+        "ametista": "amethyst",
+        "arcoiris": "rainbow"
+      },
       "valor": "Level {n}",
       "falta": "{falta} points to level {prox}",
       "maximo": "Max level",
@@ -1235,6 +1257,12 @@
       "sem_meta": "no goal",
       "lembrete": "Daily reminder",
       "sem_lembrete": "No reminder",
+      "apelido": "Display name",
+      "apelido_dica": "3 to 20 letters without accents, numbers, _ or -, no spaces. This is the name others see.",
+      "apelido_invalido": "Use 3 to 20 characters: letters without accents, numbers, _ and -, no spaces, starting with a letter or _.",
+      "apelido_em_uso": "That name is already taken. Pick another.",
+      "apelido_livre": "That name is available.",
+      "apelido_conferindo": "Checking…",
       "salvar": "Save",
       "salvo": "Profile updated",
       "sem_nome": "Write your name",

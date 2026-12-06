@@ -1,12 +1,12 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=3dfd58c';
-import * as D from './dados.js?v=3dfd58c';
-import { t, num, data, diasDaSemana } from './textos.js?v=3dfd58c';
-import { esc } from './ui.js?v=3dfd58c';
-import { ESPECIES } from '../../pets/especies.mjs?v=3dfd58c';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=3dfd58c';
-import { VERSAO_APP } from './versoes.mjs?v=3dfd58c';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=2c41c4b';
+import * as D from './dados.js?v=2c41c4b';
+import { t, num, data, diasDaSemana } from './textos.js?v=2c41c4b';
+import { esc } from './ui.js?v=2c41c4b';
+import { ESPECIES } from '../../pets/especies.mjs?v=2c41c4b';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=2c41c4b';
+import { VERSAO_APP } from './versoes.mjs?v=2c41c4b';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -83,7 +83,7 @@ export function topo(E, titulo, sub, voltar) {
   return `<header class="topo"><div class="t">${voltar ? `<button class="voltar" data-acao="ir" data-arg="${voltar}" aria-label="${esc(t('app.geral.voltar'))}">‹</button>` : EMBLEMA}
     <div><h1>${esc(titulo)}</h1>${sub ? `<small>${esc(sub)}</small>` : ''}</div></div>
     <div class="acoes"><button class="ajuda" id="ajuda" data-acao="ajuda" aria-label="${esc(t('app.tutorial.abrir'))}" title="${esc(t('app.tutorial.abrir'))}">?</button>
-    <button class="av" data-acao="sub" data-arg="ajustes" aria-label="${esc(t('app.abas.ajustes'))}" title="${esc(t('app.abas.ajustes'))}"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></button></div></header>`;
+    ${forma === 'web' ? '' : contaChip(E)}</div></header>`;   // na web o botão fica na barra lateral: o console cobre o canto de cima
 }
 
 // Menu. Celular: a barra de baixo (o estojo ou a aba Console primeiro, e o Mais com Mural, Notas, Conquistas e Ajustes).
@@ -121,6 +121,39 @@ export function apagarFolha(E, ap) {
     <button class="btn cheio" data-acao="apagar_confirmar" ${ap && ap.fazendo ? 'disabled' : ''}>${esc(t('app.apagar.confirmar'))}</button>
     <button class="btn ghost cheio" data-acao="fechar">${esc(t('app.apagar.cancelar'))}</button>`;
 }
+// Selo do nível (#525): escudo em pixel art com o número, uma cor por faixa (estilo patente de jogo retrô) e um enfeite a mais a cada faixa,
+// para não depender só da cor. O número e o nome da faixa também vão em texto.
+const FAIXAS = [[999, 'arcoiris', '#ff6fae', '#7a2a5c'], [700, 'ametista', '#b07cff', '#4b2a8a'], [400, 'rubi', '#e8453c', '#7a1a14'], [200, 'safira', '#3a7be8', '#143a7a'],
+  [100, 'esmeralda', '#2fbf71', '#11602f'], [50, 'ouro', '#ffd23f', '#8a6a00'], [25, 'prata', '#d7dbe6', '#6a7084'], [10, 'bronze', '#d08a4e', '#6a3a14'], [1, 'cinza', '#9a96b8', '#4a4670']];
+export const faixaDoNivel = (n) => FAIXAS.find(([min]) => n >= min) || FAIXAS[FAIXAS.length - 1];
+export function seloNivel(n, tam = 30) {
+  const nivel = Math.max(1, Math.min(999, Math.round(Number(n) || 1))), [, id, cor, borda] = faixaDoNivel(nivel), i = FAIXAS.length - 1 - FAIXAS.findIndex((f) => f[1] === id);
+  const arco = id === 'arcoiris', fill = arco ? 'url(#fkArco)' : cor, dig = String(nivel).length;
+  return `<svg class="selo-nivel" width="${tam}" height="${Math.round(tam * 1.14)}" viewBox="0 0 14 16" role="img" aria-label="${esc(t('app.nivel.selo', { n: nivel, faixa: t('app.nivel.faixa.' + id) }))}" shape-rendering="crispEdges">
+    ${arco ? '<defs><linearGradient id="fkArco" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6fae"/><stop offset=".35" stop-color="#ffd23f"/><stop offset=".7" stop-color="#4fd2b0"/><stop offset="1" stop-color="#7a8cff"/></linearGradient></defs>' : ''}
+    <path d="M1 2h12v7h-1v2h-1v1h-1v1H9v1H8v1H6v-1H5v-1H4v-1H3v-1H2V9H1z" fill="${fill}" stroke="${borda}" stroke-width="1" stroke-linejoin="miter"/>
+    ${i >= 2 ? '<rect x="6" y="0" width="2" height="2" fill="#fdfaf0" stroke="' + borda + '" stroke-width=".5"/>' : ''}${i >= 4 ? '<rect x="1" y="0" width="2" height="2" fill="' + cor + '" stroke="' + borda + '" stroke-width=".5"/><rect x="11" y="0" width="2" height="2" fill="' + cor + '" stroke="' + borda + '" stroke-width=".5"/>' : ''}${i >= 6 ? '<path d="M3 3h8v6H3z" fill="none" stroke="#fdfaf0" stroke-opacity=".7" stroke-width=".6"/>' : ''}
+    <text x="7" y="${dig > 2 ? 9.4 : 9.8}" text-anchor="middle" font-size="${dig > 2 ? 4.2 : dig > 1 ? 5.4 : 6.4}" style="font-family:var(--pixel)" fill="#14122e">${nivel}</text></svg>`;
+}
+// O botão da conta, no canto de cada tela: selo do nível e nome de exibição. Abre o menu da conta.
+export function contaChip(E) {
+  const nome = E.pessoa.apelido || E.pessoa.nome || '?', nivel = E.nivel ? E.nivel.nivel : 1;
+  return `<button class="conta-chip" data-acao="conta_menu" aria-haspopup="dialog" aria-label="${esc(t('app.conta_menu.abrir', { nome }))}">${seloNivel(nivel, 26)}<span class="conta-nome">${esc(nome)}</span><span class="conta-seta" aria-hidden="true">▾</span></button>`;
+}
+// O menu da conta (folha): quem sou, nível, onde entrei e para onde ir. `conta` = { email, entrada } ou null (ainda carregando ou sem sessão).
+export function contaFolha(E, conta, banco = 'teste') {
+  const logado = E.fonte === 'banco', nome = E.pessoa.apelido || E.pessoa.nome || '—', n = E.nivel;
+  const entrada = conta && conta.entrada ? t('app.conta_menu.entrada_' + conta.entrada) : '';
+  const quem = conta ? (conta.email || t('app.conta_menu.entrada_telegram')) : '';
+  const barra = n ? (() => { const max = n.ate == null, pct = max ? 100 : Math.max(0, Math.min(100, Math.round(((n.pontos - n.de) / Math.max(1, n.ate - n.de)) * 100)));
+    return `<div class="barra-nivel" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${esc(t('app.nivel.titulo'))}"><i style="width:${pct}%"></i></div>`; })() : '';
+  return `<div class="conta-topo">${seloNivel(n ? n.nivel : 1, 54)}<div><h2>${esc(nome)}</h2>${n ? `<p class="fraco">${esc(t('app.nivel.valor', { n: n.nivel }))} · ${esc(t('app.nivel.faixa.' + faixaDoNivel(n.nivel)[1]))}</p>` : ''}</div></div>${barra}
+    ${logado ? `<p class="fraco conta-linha">${esc([quem, entrada, t('app.conta_menu.ambiente_' + (banco === 'producao' ? 'producao' : 'teste'))].filter(Boolean).join(' · '))}</p>` : `<p class="fraco conta-linha">${esc(t('app.conta.exemplo'))}</p>`}
+    <div class="conta-itens">${logado ? `<button class="btn cheio" data-acao="perfil_abrir">${esc(t('app.conta_menu.perfil'))}</button>` : ''}
+    <button class="btn cheio ghost" data-acao="ajustes_abrir">${esc(t('app.conta_menu.ajustes'))}</button>
+    <button class="btn cheio ghost" data-acao="sair_menu">${esc(t(logado ? 'app.conta.sair' : 'app.conta.entrar'))}</button></div>`;
+}
+
 // Nível da pessoa (1 a 999), calculado no banco: número, barra até o próximo e quantos pontos faltam.
 export function nivelCartao(n) {
   if (!n) return '';
@@ -138,6 +171,7 @@ export function perfilFolha(E, pf) {
   const horas = [...Array(24).keys()];
   return `<h2>${esc(t('app.perfil.titulo'))}</h2>
     <label class="campo"><span class="rot">${esc(t('app.perfil.nome'))}</span><input class="lcdin" data-campo="pf_nome" maxlength="60" value="${esc(pf.nome)}"></label>
+    ${E.fonte === 'banco' ? `<label class="campo"><span class="rot">${esc(t('app.perfil.apelido'))}</span><input class="lcdin" data-campo="pf_apelido" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="pf_apelido_msg" value="${esc(pf.apelido || '')}"><small id="pf_apelido_msg" class="fraco" role="status">${esc(t('app.perfil.apelido_dica'))}</small></label>` : ''}
     <p class="rot">${esc(t('app.ajustes.lingua'))}</p><div class="seg">${[['pt', '🇧🇷 PORTUGUÊS'], ['en', '🇺🇸 ENGLISH'], ['es', '🇪🇸 ESPAÑOL']].map(([k, n]) => `<button aria-pressed="${pf.lingua === k}" data-acao="pf_lingua" data-arg="${k}">${n}</button>`).join('')}</div>
     <label class="campo"><span class="rot">${esc(t('app.perfil.fuso'))}</span><select class="lcdin" data-campo="pf_fuso">${zonas.map((z) => `<option value="${esc(z)}"${z === pf.fuso ? ' selected' : ''}>${esc(z)}</option>`).join('')}</select></label>
     <label class="campo"><span class="rot">${esc(t('app.perfil.meta'))}</span><input class="lcdin" data-campo="pf_meta" type="number" min="1" max="1440" inputmode="numeric" placeholder="${esc(t('app.perfil.sem_meta'))}" value="${esc(pf.meta)}"></label>
@@ -206,7 +240,7 @@ export function abas(E, aba, sub) {
     return `<div class="marca"><p class="palavra">FlipKin</p><span class="bars"><i></i><i></i><i></i><i></i></span></div>`
       + ['painel', 'estante', 'roteiro', 'mapa', 'estatisticas'].map((k) => itemMenu(k, sel(k))).join('') + '<hr>'
       + ['mural', 'notas', 'conquistas', 'retrospectiva'].map((k) => itemMenu(k, sel(k))).join('')
-      + `<div class="nav-fim">${itemMenu('ajustes', sel('ajustes'))}${E.console.usar ? '' : botaoEstojo()}</div>`;
+      + `<div class="nav-fim">${contaChip(E)}${E.console.usar ? '' : botaoEstojo()}</div>`;
   }
   return (E.console.usar ? itemMenu('console', aba === 'console') : botaoEstojo())
     + ['painel', 'estante', 'roteiro', 'mapa'].map((k) => itemMenu(k, sel(k))).join('')
@@ -562,7 +596,7 @@ export function mais(E, sub, estado = {}) {
   return topo(E, t('app.mais.titulo'), E.pessoa.nome) + `<div class="miolo">
     ${it('mural', t('app.mural.titulo'), t('app.mural.sub', { n: num(E.citacoes.length) }, E.citacoes.length))}${it('notas', t('app.notas.titulo'), t('app.notas.sub', { n: num(E.notas.length) }, E.notas.length))}
     ${it('conquistas', t('app.conquistas.titulo'), t('app.conquistas.de', { n: num(E.conquistas.filter((c) => c.ganha).length), total: num(E.conquistas.length) }))}
-    ${forma === 'web' ? '' : it('retrospectiva', t('app.retro.titulo'), t('app.retro.so_web'))}${forma === 'web' ? '' : it('estatisticas', t('app.estatisticas.titulo'), t('app.estatisticas.so_web'))}${it('ajustes', t('app.ajustes.titulo'), t('app.ajustes.sub'))}</div>`;
+    ${forma === 'web' ? '' : it('retrospectiva', t('app.retro.titulo'), t('app.retro.so_web'))}${forma === 'web' ? '' : it('estatisticas', t('app.estatisticas.titulo'), t('app.estatisticas.so_web'))}</div>`;
 }
 function mural(E, filtro) {
   const fitas = { amarelo: '#ffd23f', verde: '#4fae32', rosa: '#ff6fae', azul: '#3aa6e8' };

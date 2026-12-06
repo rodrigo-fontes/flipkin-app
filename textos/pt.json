@@ -624,8 +624,8 @@
       "estojo": "Um bichinho que cresce com as suas leituras. Não quer agora? Guarde o console no estojo; ele fica no menu até você tirar.",
       "mural_t": "MURAL, NOTAS E CONQUISTAS",
       "mural": "As citações que você guardou, suas notas e as medalhas das leituras.",
-      "ajustes_menu_t": "AJUSTES",
-      "ajustes_menu": "Língua, meta, Telegram, pilhas do pet e a conexão com os seus dados."
+      "ajustes_menu_t": "SUA CONTA",
+      "ajustes_menu": "Aqui ficam o seu nível e o seu nome. Toque para abrir o perfil, os ajustes (língua, meta, Telegram, pilhas do pet e dados) e sair."
     },
     "console": {
       "recolher": "Recolher o console",
@@ -1218,8 +1218,30 @@
       "andamento": "Importando... {feito} de {total}",
       "feito": "Importados: {lidos} lidos e {quero} para ler"
     },
+    "conta_menu": {
+      "abrir": "Menu da conta de {nome}",
+      "perfil": "Meu perfil",
+      "ajustes": "Ajustes",
+      "entrada_google": "Google",
+      "entrada_email": "E-mail",
+      "entrada_telegram": "Telegram",
+      "ambiente_teste": "ambiente de teste",
+      "ambiente_producao": "produção"
+    },
     "nivel": {
       "titulo": "Nível",
+      "selo": "Nível {n}, faixa {faixa}",
+      "faixa": {
+        "cinza": "cinza",
+        "bronze": "bronze",
+        "prata": "prata",
+        "ouro": "ouro",
+        "esmeralda": "esmeralda",
+        "safira": "safira",
+        "rubi": "rubi",
+        "ametista": "ametista",
+        "arcoiris": "arco-íris"
+      },
       "valor": "Nível {n}",
       "falta": "{falta} pontos para o nível {prox}",
       "maximo": "Nível máximo",
@@ -1235,6 +1257,12 @@
       "sem_meta": "sem meta",
       "lembrete": "Lembrete diário",
       "sem_lembrete": "Sem lembrete",
+      "apelido": "Nome de exibição",
+      "apelido_dica": "3 a 20 letras sem acento, números, _ ou -, sem espaço. É o nome que os outros veem.",
+      "apelido_invalido": "Use 3 a 20 caracteres: letras sem acento, números, _ e -, sem espaço, começando por letra ou _.",
+      "apelido_em_uso": "Esse nome já está em uso. Escolha outro.",
+      "apelido_livre": "Esse nome está livre.",
+      "apelido_conferindo": "Conferindo…",
       "salvar": "Salvar",
       "salvo": "Perfil atualizado",
       "sem_nome": "Escreva o seu nome",

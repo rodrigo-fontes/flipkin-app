@@ -2,7 +2,7 @@
 // token de uso único no fragmento do endereço (#entrar=…), o app o troca por uma sessão (função `conta`) e a guarda só neste
 // aparelho. O bot e o app se ligam por um botão: o app pede um código curto (função `vinculo`) e abre o Telegram com ele.
 // Tudo aqui é puro: o `fetch` e o armazenamento entram como argumento, para testar sem rede.
-import { BANCOS } from './banco.js?v=3dfd58c';
+import { BANCOS } from './banco.js?v=2c41c4b';
 
 const SESSAO = 'flipkin.sessao', QUAL = 'flipkin.banco', VINCULAR = 'flipkin.vincular';
 const LINGUAS = ['pt', 'en', 'es'];
@@ -129,6 +129,8 @@ export const VERSAO_POLITICA = '2026-12-05';
 export const criarPessoa = (acesso, { nome, lingua, maior }, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'conta', { acao: 'criar', nome, lingua, maior: maior === true, politica: VERSAO_POLITICA }, buscar, armazem);
 
 // Conta antiga (criada antes do aceite): o app lê qual versão da política a conta aceitou e, se faltar ou for mais velha, pede o aceite (#356).
+// Quem é a conta (#525): { email, entrada: 'google' | 'email' | 'telegram' } ou null.
+export const minhaConta = (acesso, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'conta', { acao: 'eu' }, buscar, armazem).then((d) => (d && d.conta ? { email: d.conta.email || null, entrada: d.conta.entrada || null } : null));
 export const situacaoAceite = (acesso, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'conta', { acao: 'aceite' }, buscar, armazem);
 export const aceitarPolitica = (acesso, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'conta', { acao: 'aceitar', politica: VERSAO_POLITICA }, buscar, armazem);
 // Apagar a conta e tudo o que é da pessoa (LGPD, #178). Sem volta: quem chama já confirmou na tela.

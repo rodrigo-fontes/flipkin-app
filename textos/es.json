@@ -624,8 +624,8 @@
       "estojo": "Una mascota que crece con tus lecturas. ¿Ahora no? Guarda la consola en el estuche; queda en el menú hasta que la saques.",
       "mural_t": "MURAL, NOTAS Y LOGROS",
       "mural": "Las citas que guardaste, tus notas y las medallas de tus lecturas.",
-      "ajustes_menu_t": "AJUSTES",
-      "ajustes_menu": "Idioma, meta, Telegram, pilas de la mascota y la conexión con tus datos."
+      "ajustes_menu_t": "TU CUENTA",
+      "ajustes_menu": "Aquí están tu nivel y tu nombre. Toca para abrir tu perfil, los ajustes (idioma, meta, Telegram, pilas del pet y datos) y salir."
     },
     "console": {
       "recolher": "Recoger la consola",
@@ -1218,8 +1218,30 @@
       "andamento": "Importando... {feito} de {total}",
       "feito": "Importados: {lidos} leídos y {quero} por leer"
     },
+    "conta_menu": {
+      "abrir": "Menú de la cuenta de {nome}",
+      "perfil": "Mi perfil",
+      "ajustes": "Ajustes",
+      "entrada_google": "Google",
+      "entrada_email": "Correo",
+      "entrada_telegram": "Telegram",
+      "ambiente_teste": "entorno de prueba",
+      "ambiente_producao": "producción"
+    },
     "nivel": {
       "titulo": "Nivel",
+      "selo": "Nivel {n}, rango {faixa}",
+      "faixa": {
+        "cinza": "gris",
+        "bronze": "bronce",
+        "prata": "plata",
+        "ouro": "oro",
+        "esmeralda": "esmeralda",
+        "safira": "zafiro",
+        "rubi": "rubí",
+        "ametista": "amatista",
+        "arcoiris": "arcoíris"
+      },
       "valor": "Nivel {n}",
       "falta": "{falta} puntos para el nivel {prox}",
       "maximo": "Nivel máximo",
@@ -1235,6 +1257,12 @@
       "sem_meta": "sin meta",
       "lembrete": "Recordatorio diario",
       "sem_lembrete": "Sin recordatorio",
+      "apelido": "Nombre visible",
+      "apelido_dica": "3 a 20 letras sin acento, números, _ o -, sin espacios. Es el nombre que ven los demás.",
+      "apelido_invalido": "Usa de 3 a 20 caracteres: letras sin acento, números, _ y -, sin espacios, empezando por letra o _.",
+      "apelido_em_uso": "Ese nombre ya está en uso. Elige otro.",
+      "apelido_livre": "Ese nombre está libre.",
+      "apelido_conferindo": "Comprobando…",
       "salvar": "Guardar",
       "salvo": "Perfil actualizado",
       "sem_nome": "Escribe tu nombre",

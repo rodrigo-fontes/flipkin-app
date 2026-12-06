@@ -272,7 +272,7 @@ textarea.lcdin{height:auto;padding:10px 12px;resize:vertical}
   body.console-recolhido iframe.console:not(.fora){transform:translateX(100%);box-shadow:none;pointer-events:none}
   .topo{max-width:1180px;margin:0 auto;padding:30px 36px 14px}
   .topo h1{font-size:28px}
-  .topo .av{display:none}
+
   .miolo{max-width:1180px;margin:0 auto;padding:6px 36px 48px;gap:16px}
   .par{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .grade2,.grade4{grid-template-columns:repeat(4,1fr);gap:16px}
@@ -518,6 +518,21 @@ blockquote.citacao p{margin:0}
 .lixeira-btn:focus-visible{outline:2px solid #ffd23f;outline-offset:2px}
 .lixeira-ico{display:block}.lixeira-btn:active .lixeira-ico{transform:translateY(1px) scale(.96)}
 .lixeira-n{position:absolute;top:0;right:-2px;min-width:16px;height:16px;padding:0 3px;border-radius:8px;background:#ffd23f;color:#1d1b3a;font:400 9px/16px var(--pixel);text-align:center}
+
+
+/* menu da conta (#525) */
+.conta-chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;max-width:220px;padding:4px 10px 4px 6px;border-radius:12px;background:var(--tinta);border:1px solid rgba(255,255,255,.16);color:var(--lc);font:11px var(--pixel);cursor:pointer}
+.conta-chip:hover,.conta-chip:focus-visible{border-color:var(--am)}
+.conta-nome{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:130px}
+.conta-seta{opacity:.7}
+.selo-nivel{flex:none;display:block}
+.conta-topo{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.conta-topo h2{margin:0 0 2px}
+.conta-linha{margin:6px 0 14px;overflow-wrap:anywhere}
+.conta-itens{display:grid;gap:8px}
+@media (max-width:480px){.conta-nome{max-width:84px}}
+.nav-fim .conta-chip{width:100%;max-width:none;margin-bottom:10px;justify-content:flex-start}
+.nav-fim .conta-nome{flex:1;text-align:left;max-width:none}
 
 /* Folha de detalhe do roteiro (#518): capa grande, selo de edição especial e rodapé fixo com o Instalar. */
 .capa-grande{display:grid;justify-items:center;gap:8px;padding:6px 0}
