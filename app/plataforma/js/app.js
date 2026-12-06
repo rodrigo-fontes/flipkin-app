@@ -1,23 +1,23 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=da4db15';
-import * as T from './telas.js?v=da4db15';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=da4db15';
-import { cartuchosLiberados } from './recursos.mjs?v=da4db15';
-import { apelidoValido } from './apelido.mjs?v=da4db15';
-import { abrirCaixa } from './caixa.mjs?v=da4db15';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=da4db15';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=da4db15';
-import { ESPECIES } from '../../pets/especies.mjs?v=da4db15';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=da4db15';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=da4db15';
-import * as Estojo from './estojo.js?v=da4db15';
-import * as C from './conta.js?v=da4db15';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=da4db15';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=da4db15';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=da4db15';
-import { telaDaAjuda } from './ajuda.mjs?v=da4db15';
-import { passosDaTela } from './guia.mjs?v=da4db15';
-import { trocarEncarte, definirPaisAutor, lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, painelDeUso, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=da4db15';
+import * as D from './dados.js?v=c88d721';
+import * as T from './telas.js?v=c88d721';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=c88d721';
+import { cartuchosLiberados } from './recursos.mjs?v=c88d721';
+import { apelidoValido } from './apelido.mjs?v=c88d721';
+import { abrirCaixa } from './caixa.mjs?v=c88d721';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=c88d721';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=c88d721';
+import { ESPECIES } from '../../pets/especies.mjs?v=c88d721';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=c88d721';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=c88d721';
+import * as Estojo from './estojo.js?v=c88d721';
+import * as C from './conta.js?v=c88d721';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=c88d721';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=c88d721';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=c88d721';
+import { telaDaAjuda } from './ajuda.mjs?v=c88d721';
+import { passosDaTela } from './guia.mjs?v=c88d721';
+import { trocarEncarte, definirPaisAutor, lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, painelDeUso, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=c88d721';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -158,6 +158,7 @@ function avisoSalvo(livroId, n) {
 }
 const comBanco = () => E.fonte === 'banco' && !!acesso;
 let filaMover = Promise.resolve(), pendentesMover = 0;
+let sessaoCaiu = false;   // a sessão guardada foi recusada: a entrada explica (#436)
 let gravando = false, salto = null, contaInfo = null, apelidoTimer = null;
 // Confere o nome de exibição enquanto a pessoa digita: a regra na hora, e "em uso" no banco depois de uma pausa.
 function conferirApelido() {
@@ -391,6 +392,7 @@ function abrirCadastro() {
   el.innerHTML = ({
     1: `<div class="logo"><p class="word">FlipKin</p><span class="bars"><i></i><i></i><i></i><i></i></span></div><p class="lema">${esc(t('app.cad.lema'))}</p>
       <h1 class="grande">${esc(t('app.cad.chamada'))}</h1><p class="fraco">${esc(t('app.cad.sub'))}</p>
+      ${sessaoCaiu && !c.enviado ? `<div class="aviso-lcd" role="status">${esc(t('app.cad.sessao_caiu'))}</div>` : ''}
       ${c.enviado ? `<div class="aviso-lcd" role="status">${esc(t('app.cad.link_enviado'))}</div>` : `<button class="btn cheio" data-acao="cad_google"><span class="g-selo"><svg class="g-logo" viewBox="0 0 48 48" width="22" height="22" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.3.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg></span>${esc(t('app.cad.google'))}</button>
       <p class="ou" aria-hidden="true"><span>${esc(t('app.cad.ou'))}</span></p>
       <label class="campo"><span class="rot">${esc(t('app.cad.email'))}</span><input class="lcdin" data-campo="cad_email" type="email" autocomplete="email" inputmode="email"></label>
@@ -1007,13 +1009,13 @@ function abrirAceite() {
 
 async function lerDoBanco() {
   try {
-    E = await buscarEstado(acesso); E.banco = acesso.banco; E.especies = ESPECIES.map((e) => e.id); noBanco = retrato(); D.salvar(E); E.cartuchos = cartuchosLiberados();
+    E = await buscarEstado(acesso); sessaoCaiu = false; E.banco = acesso.banco; E.especies = ESPECIES.map((e) => e.id); noBanco = retrato(); D.salvar(E); E.cartuchos = cartuchosLiberados();
     await lerRecebidos();
     conferirAceite();
     return true;
   } catch (e) {
     if (acesso && acesso.sessao && e.codigo === 'sem_conta') { V.cad = V.cad || cadastroNovo(); return false; }   // entrou, mas ainda falta o cadastro
-    if (acesso && acesso.sessao && e.codigo === 'sessao') { C.esquecerSessao(); acesso = null; return false; }      // sessão que não vale mais: volta ao começo
+    if (acesso && acesso.sessao && e.codigo === 'sessao') { C.esquecerSessao(); acesso = null; sessaoCaiu = true; return false; }      // sessão que não vale mais (a renovação já foi tentada uma vez): volta ao começo, explicando
     aviso(t(e.codigo === 'chave' ? 'app.ajustes.chave_recusada' : 'app.banco.falhou')); return false;
   }
 }

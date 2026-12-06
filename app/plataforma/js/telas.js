@@ -1,15 +1,15 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=da4db15';
-import * as D from './dados.js?v=da4db15';
-import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=da4db15';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=da4db15';
-import { t, num, data, diasDaSemana } from './textos.js?v=da4db15';
-import { esc } from './ui.js?v=da4db15';
-import { ESPECIES } from '../../pets/especies.mjs?v=da4db15';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=da4db15';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=da4db15';
-import { VERSAO_APP } from './versoes.mjs?v=da4db15';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=c88d721';
+import * as D from './dados.js?v=c88d721';
+import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=c88d721';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=c88d721';
+import { t, num, data, diasDaSemana } from './textos.js?v=c88d721';
+import { esc } from './ui.js?v=c88d721';
+import { ESPECIES } from '../../pets/especies.mjs?v=c88d721';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=c88d721';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=c88d721';
+import { VERSAO_APP } from './versoes.mjs?v=c88d721';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';

@@ -1170,6 +1170,7 @@
       "receber_link": "Enviar enlace a mi correo",
       "google": "Continuar con Google",
       "google_falhou": "No se pudo entrar con Google. Inténtalo de nuevo o usa el enlace por correo.",
+      "sessao_caiu": "Tu sesión terminó. Entra de nuevo: tu mascota y tus libros están guardados.",
       "ver_exemplo": "Solo mirar la app de ejemplo, sin cuenta",
       "link_enviado": "Te enviamos un enlace al correo. Ábrelo en el móvil para entrar.",
       "link_erro": "No pude enviar el enlace ahora. Revisa el correo e inténtalo de nuevo.",

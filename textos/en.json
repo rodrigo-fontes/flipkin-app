@@ -1170,6 +1170,7 @@
       "receber_link": "Email me a sign-in link",
       "google": "Continue with Google",
       "google_falhou": "Could not sign in with Google. Try again or use the e-mail link.",
+      "sessao_caiu": "Your session ended. Sign in again: your pet and your books are safe.",
       "ver_exemplo": "Just look at the example app, no account",
       "link_enviado": "We sent a link to your email. Open it on your phone to sign in.",
       "link_erro": "I couldn’t send the link right now. Check your email and try again.",
