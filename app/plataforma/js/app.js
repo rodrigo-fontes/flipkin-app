@@ -1,20 +1,20 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=083f2a4';
-import * as T from './telas.js?v=083f2a4';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=083f2a4';
-import { cartuchosLiberados } from './recursos.mjs?v=083f2a4';
-import { abrirCaixa } from './caixa.mjs?v=083f2a4';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=083f2a4';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=083f2a4';
-import { ESPECIES } from '../../pets/especies.mjs?v=083f2a4';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=083f2a4';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=083f2a4';
-import * as Estojo from './estojo.js?v=083f2a4';
-import * as C from './conta.js?v=083f2a4';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=083f2a4';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=083f2a4';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=083f2a4';
-import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=083f2a4';
+import * as D from './dados.js?v=2fbb227';
+import * as T from './telas.js?v=2fbb227';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=2fbb227';
+import { cartuchosLiberados } from './recursos.mjs?v=2fbb227';
+import { abrirCaixa } from './caixa.mjs?v=2fbb227';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=2fbb227';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=2fbb227';
+import { ESPECIES } from '../../pets/especies.mjs?v=2fbb227';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=2fbb227';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=2fbb227';
+import * as Estojo from './estojo.js?v=2fbb227';
+import * as C from './conta.js?v=2fbb227';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=2fbb227';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=2fbb227';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=2fbb227';
+import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=2fbb227';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null };
@@ -789,6 +789,8 @@ function passeio() {
 // ---------- começo ----------
 (async () => {
   const link = C.lerLink();
+  const erroLogin = /[?#&]error(_description)?=/.test(location.search + location.hash);   // o Google/Supabase devolveu erro: avisa em vez de ficar parado
+  if (erroLogin) C.limparEndereco();
   if (link.vincular) C.guardarVincular(link.vincular);
   if (link.cartucho) { C.guardarCartucho(link.cartucho); cartuchosLiberados(); }   // o ?r2=1 do link fica guardado antes de o endereço ser limpo
   if (link.entrar || link.vincular || link.telegram || link.google || link.cartucho) C.limparEndereco();
@@ -799,6 +801,7 @@ function passeio() {
   else if (link.telegram && !acesso) await entrarPeloTelegram(link);
   else if (acesso) { await lerDoBanco(); await resgatarVincular(); }
   await trocarLingua(E.pessoa.lingua || (navigator.language || 'pt').slice(0, 2));
+  if (erroLogin) aviso(t('app.cad.google_falhou'));
   { // alça do console (web): recolhe e expande a sobreposição; o estado fica só neste navegador
     const alca = $('#alcaConsole'); let recolhido = false;
     try { recolhido = localStorage.getItem('flipkin.console_recolhido') === '1'; } catch (e) { /* sem armazenamento */ }

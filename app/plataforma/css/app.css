@@ -121,7 +121,13 @@ nav.abas button[aria-selected=true]{color:var(--am)}
 .cartuchos .selo-atual{justify-self:center;margin:0}
 .cartuchos button[aria-pressed=true] svg{filter:drop-shadow(0 0 0 var(--am)) drop-shadow(0 0 6px var(--am))}
 /* cadastro */
-.cad{position:absolute;inset:0;z-index:35;overflow-y:auto;background:linear-gradient(180deg,#14122e 0%,#2a2270 40%,#5b3fc4 100%);padding:28px 20px;display:flex;flex-direction:column;gap:14px}
+.cad{position:absolute;inset:0;z-index:35;overflow-y:auto;background:linear-gradient(180deg,#14122e 0%,#2a2270 40%,#5b3fc4 100%);padding:28px max(20px,calc(50% - 190px));display:flex;flex-direction:column;gap:12px}
+.cad>:first-child{margin-top:auto}.cad>:last-child{margin-bottom:auto}   /* centrada na vertical; se não couber, rola do topo */
+.cad .logo{align-self:center;margin:auto 0 2px;transform:skewX(-12deg) scale(.78)}
+.cad .lema{text-align:center;font-size:9px;letter-spacing:.26em;margin:0 0 6px}
+.cad h1,.cad .fraco{text-align:center}
+.cad .fraco{font-size:14px;margin:0}
+.cad .btn{min-height:44px;font-size:11px}
 .logo{display:flex;align-items:center;gap:12px;transform:skewX(-12deg);margin:6px 0 0 6px}
 .word{margin:0;font:58px/1 var(--titulo);letter-spacing:-2px;background:linear-gradient(180deg,#fff 0%,#e9e6ff 44%,#8f82ff 46%,#c9c2ff 72%,#fff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(4px 4px 0 #2e2b6e) drop-shadow(4px 4px 0 #e85a3c)}
 .bars{display:flex;gap:5px;height:44px}.bars i{display:block;width:9px}
@@ -196,7 +202,7 @@ button.cartao{cursor:pointer}
 .cad .ou{display:flex;align-items:center;gap:12px;margin:4px 0;color:#c9c3f0;font:12px var(--pixel,inherit);letter-spacing:2px;text-transform:uppercase}
 .cad .ou::before,.cad .ou::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.25)}
 .cad-exemplo{margin-top:10px;background:none;border:0;color:#d8d3f7;font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:4px;padding:14px 8px;min-height:44px;cursor:pointer;align-self:center}
-.cad h1{margin:0;font:24px var(--titulo);color:#fff}.cad h1.grande{font-size:30px;line-height:1.15}
+.cad h1{margin:0;font:24px var(--titulo);color:#fff}.cad h1.grande{font-size:24px;line-height:1.15}
 .cad input[type=checkbox]{width:20px;height:20px;accent-color:var(--am)}
 select.lcdin{appearance:none}
 textarea.lcdin{height:auto;padding:10px 12px;resize:vertical}
@@ -281,7 +287,6 @@ textarea.lcdin{height:auto;padding:10px 12px;resize:vertical}
   .folha.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
   .folha .pega{display:none}
   #aviso{bottom:40px}
-  .cad{padding:56px max(24px,calc(50% - 260px))}
 }
 @media (min-width:1100px){iframe.console:not(.fora){height:100%}}
 .colunas .col:nth-last-child(-n+3):hover::after{left:auto;right:0;transform:none}
