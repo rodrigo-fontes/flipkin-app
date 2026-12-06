@@ -1,15 +1,15 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=5df2f47';
-import * as D from './dados.js?v=5df2f47';
-import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=5df2f47';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=5df2f47';
-import { t, num, data, diasDaSemana } from './textos.js?v=5df2f47';
-import { esc } from './ui.js?v=5df2f47';
-import { ESPECIES } from '../../pets/especies.mjs?v=5df2f47';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=5df2f47';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=5df2f47';
-import { VERSAO_APP } from './versoes.mjs?v=5df2f47';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=639744d';
+import * as D from './dados.js?v=639744d';
+import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=639744d';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=639744d';
+import { t, num, data, diasDaSemana } from './textos.js?v=639744d';
+import { esc } from './ui.js?v=639744d';
+import { ESPECIES } from '../../pets/especies.mjs?v=639744d';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=639744d';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=639744d';
+import { VERSAO_APP } from './versoes.mjs?v=639744d';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -409,6 +409,13 @@ function selo(l) {
   const txt = l.status === 'lendo' ? `▶ ${Math.round((l.progresso || 0) * 100)}%` : t('app.estante.selo.' + l.status);
   return cor ? `<span class="selo" style="background:${cor};${['lendo', 'lido', 'desejo'].includes(l.status) ? 'color:#14122e' : ''}">${esc(txt)}</span>` : '';
 }
+// Sinopse (#628): inteira, mas recolhida num trecho com degradê e um botão V para abrir; texto curto aparece todo, sem botão.
+const SINOPSE_CURTA = 240;
+function sinopseCaixa(texto) {
+  const longa = String(texto).length > SINOPSE_CURTA || String(texto).includes('\n');
+  return `<div class="sinopse-caixa${longa ? ' recolhida' : ''}"><p class="sinopse" style="white-space:pre-line;font-size:14px;line-height:1.45">${esc(texto)}</p>${longa
+    ? `<button class="sinopse-mais" data-acao="sinopse_abrir" aria-expanded="false" aria-label="${esc(t('app.livro.sinopse_expandir'))}" data-aria-abrir="${esc(t('app.livro.sinopse_expandir'))}" data-aria-fechar="${esc(t('app.livro.sinopse_recolher'))}"><svg viewBox="0 0 16 10" width="16" height="10" aria-hidden="true" shape-rendering="crispEdges"><path d="M1 1h2v2h2v2h2v2h2V5h2V3h2V1h2v2h-2v2h-2v2h-2v2H7V9H5V7H3V5H1z" fill="currentColor"/></svg></button>` : ''}</div>`;
+}
 // Ano, sinopse e a fonte com link (#537), no lugar que a ficha reservou. `f` é o resultado da ação ficha ({ ano, sinopse, fonte, link } ou { erro }).
 export function fichaExtra(f) {
   if (!f || f.erro) return '';
@@ -417,7 +424,7 @@ export function fichaExtra(f) {
   if (!f.sinopse) return ano + `<p class="fraco">${esc(t('app.livro.sinopse_vazia'))}</p>` + credCapa;
   const nome = esc(t('app.livro.fonte_' + (f.fonte === 'google' ? 'google' : f.fonte === 'ia' ? 'ia' : 'openlibrary')));
   const fonte = /^https:\/\//.test(String(f.link || '')) ? `<a href="${esc(f.link)}" target="_blank" rel="noopener noreferrer">${nome}</a>` : nome;
-  return ano + `<p class="rot" style="margin-top:8px">${esc(t('app.livro.sinopse_titulo'))}</p><p class="sinopse" style="white-space:pre-line;font-size:14px;line-height:1.45">${esc(f.sinopse)}</p>
+  return ano + `<p class="rot" style="margin-top:8px">${esc(t('app.livro.sinopse_titulo'))}</p>${sinopseCaixa(f.sinopse)}
     <p class="fraco">${esc(t('app.livro.fonte', { fonte: '\u0000' })).replace('\u0000', fonte)}</p>${credCapa}${f.resumo_ia && f.fonte !== 'ia' ? `<p class="rot" style="margin-top:8px">${esc(t('app.livro.resumo_ia'))}</p><p class="sinopse" style="white-space:pre-line;font-size:14px;line-height:1.45">${esc(f.resumo_ia)}</p><p class="fraco">${esc(t('app.livro.resumo_ia_aviso'))}</p>` : ''}`;
 }
 // País do autor (#578): só quando o livro ainda não tem. A pessoa escolhe na lista (nomes na língua dela); o banco só preenche obra sem país.

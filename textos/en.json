@@ -721,6 +721,8 @@
       "sinopse_carregando": "Looking up the synopsis…",
       "sinopse_vazia": "No synopsis in the databases searched.",
       "sinopse_titulo": "Synopsis",
+      "sinopse_expandir": "Read the full synopsis",
+      "sinopse_recolher": "Collapse the synopsis",
       "fonte_google": "Google Books",
       "fonte_openlibrary": "Open Library",
       "ano_ia": "Year: {ano} (AI estimate)",
@@ -1572,6 +1574,10 @@
         "e_ficha": {
           "t": "Book sheet",
           "d": "Tap a book to open its sheet: synopsis, year, pages and its roadmap. There you change the status (reading, to read, read, abandoned), log a reading or remove the book from the wishlist."
+        },
+        "e_sinopse": {
+          "t": "Collapsed synopsis",
+          "d": "If the synopsis is long, the sheet shows just an excerpt that fades out. Tap the V arrow to read the full synopsis, and tap again to collapse it."
         },
         "e_pais": {
           "t": "Author’s country",

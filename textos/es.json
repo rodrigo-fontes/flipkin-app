@@ -721,6 +721,8 @@
       "sinopse_carregando": "Buscando la sinopsis…",
       "sinopse_vazia": "Sin sinopsis en las bases consultadas.",
       "sinopse_titulo": "Sinopsis",
+      "sinopse_expandir": "Leer la sinopsis completa",
+      "sinopse_recolher": "Contraer la sinopsis",
       "fonte_google": "Google Books",
       "fonte_openlibrary": "Open Library",
       "ano_ia": "Año: {ano} (estimado por la IA)",
@@ -1572,6 +1574,10 @@
         "e_ficha": {
           "t": "Ficha del libro",
           "d": "Toca un libro para abrir su ficha: sinopsis, año, páginas y su hoja de ruta. Allí cambias la situación (leyendo, por leer, leído, parado), registras una lectura o quitas el libro de los deseos."
+        },
+        "e_sinopse": {
+          "t": "Sinopsis contraída",
+          "d": "Si la sinopsis es larga, la ficha muestra solo un fragmento que se desvanece. Toca la flecha V para leer la sinopsis completa y vuelve a tocar para contraerla."
         },
         "e_pais": {
           "t": "País del autor",

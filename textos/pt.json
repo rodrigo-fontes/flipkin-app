@@ -721,6 +721,8 @@
       "sinopse_carregando": "Buscando a sinopse…",
       "sinopse_vazia": "Sem sinopse nas bases consultadas.",
       "sinopse_titulo": "Sinopse",
+      "sinopse_expandir": "Ler a sinopse completa",
+      "sinopse_recolher": "Recolher a sinopse",
       "fonte_google": "Google Books",
       "fonte_openlibrary": "Open Library",
       "ano_ia": "Ano: {ano} (estimado pela IA)",
@@ -1572,6 +1574,10 @@
         "e_ficha": {
           "t": "Ficha do livro",
           "d": "Toque num livro para abrir a ficha: sinopse, ano, páginas e o roteiro dele. Ali você muda a situação (lendo, a ler, lido, parado), registra uma leitura ou tira o livro dos desejos."
+        },
+        "e_sinopse": {
+          "t": "Sinopse recolhida",
+          "d": "Se a sinopse for longa, a ficha mostra só um trecho com degradê. Toque na seta V para ler a sinopse completa e toque de novo para recolher."
         },
         "e_pais": {
           "t": "País do autor",

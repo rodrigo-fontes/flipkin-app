@@ -745,3 +745,11 @@ body.web .cp-berco{width:min(200px,80%)}
   body.com-console:not(.console-recolhido) .cartucho-pg .cp-topo{grid-template-columns:minmax(0,1fr) 330px;gap:28px;align-items:start}
   body.com-console:not(.console-recolhido) .cp-col{grid-template-columns:1fr}
 }
+
+/* Sinopse recolhida (#628): um trecho com degradê e o botão V; aberta, aparece inteira. */
+.sinopse-caixa{position:relative}
+.sinopse-caixa.recolhida .sinopse{max-height:6.6em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
+.sinopse-mais{display:flex;align-items:center;justify-content:center;margin:2px auto 0;width:44px;height:30px;border:0;border-radius:6px;background:rgba(20,18,46,.1);color:inherit;cursor:pointer}
+.sinopse-mais svg{transition:transform .15s}
+.sinopse-caixa:not(.recolhida) .sinopse-mais svg{transform:rotate(180deg)}
+.sinopse-caixa.recolhida .sinopse-mais{margin-top:-14px;position:relative}
