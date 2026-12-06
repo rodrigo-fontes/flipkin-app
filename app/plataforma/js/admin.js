@@ -1,12 +1,12 @@
 // FlipKin · painel do administrador (#652). Página só do dono: o servidor confere o e-mail (ação `admin`); aqui só desenha.
 // Usa a mesma sessão do app (entrar no app primeiro). Atualiza sozinho: ping a cada 10 s, o painel a cada 60 s.
-import * as C from './conta.js?v=e2b7b12';
-import { painelAdmin, BANCOS } from './banco.js?v=e2b7b12';
-import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv } from './admin_vis.mjs?v=e2b7b12';
+import * as C from './conta.js?v=e6a4db6';
+import { painelAdmin, lerChave, BANCOS } from './banco.js?v=e6a4db6';
+import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv } from './admin_vis.mjs?v=e6a4db6';
 
 const $ = (s) => document.querySelector(s);
-const acesso = C.lerSessao();
-if (acesso) acesso.renovar = () => C.renovar(acesso);
+const acesso = lerChave() || C.lerSessao();   // a mesma entrada do app: a chave do Telegram ou a sessão de e-mail
+if (acesso && acesso.sessao) acesso.renovar = () => C.renovar(acesso);
 const estado = { painel: null, pings: [], servidorMs: [], pessoas: null, busca: '', pag: 0, erro: null };
 const POR_PAGINA = 25;
 
@@ -111,7 +111,7 @@ async function carregarPessoas() {
   desenhar();
 }
 let parou = false;
-function naoDono() { parou = true; clearInterval(ping.t); clearInterval(carregarPainel.t); bloqueio('Acesso restrito', 'Esta página é só do administrador. Entre no app com a conta do administrador e abra a página de novo.'); }
+function naoDono() { parou = true; clearInterval(ping.t); clearInterval(carregarPainel.t); bloqueio('Acesso restrito', 'Esta página é só do administrador. A conta com que você entrou no app precisa ter o e-mail do administrador, confirmado. Entre com esse e-mail e abra a página de novo.'); }
 
 (async () => {
   if (!acesso) return bloqueio('Entre primeiro', 'Para ver o painel, entre no app com a conta do administrador e volte aqui.');
