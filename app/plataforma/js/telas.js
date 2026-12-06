@@ -1,12 +1,12 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=1b4c4fb';
-import * as D from './dados.js?v=1b4c4fb';
-import { t, num, data, diasDaSemana } from './textos.js?v=1b4c4fb';
-import { esc } from './ui.js?v=1b4c4fb';
-import { ESPECIES } from '../../pets/especies.mjs?v=1b4c4fb';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=1b4c4fb';
-import { VERSAO_APP } from './versoes.mjs?v=1b4c4fb';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=9d656a1';
+import * as D from './dados.js?v=9d656a1';
+import { t, num, data, diasDaSemana } from './textos.js?v=9d656a1';
+import { esc } from './ui.js?v=9d656a1';
+import { ESPECIES } from '../../pets/especies.mjs?v=9d656a1';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=9d656a1';
+import { VERSAO_APP } from './versoes.mjs?v=9d656a1';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -640,11 +640,11 @@ function ajustes(E) {
     <section class="cartao"><p class="rot">${esc(t('app.conta.titulo'))}</p><p class="fraco">${esc(E.fonte === 'banco' ? t('app.conta.dentro', { nome: E.pessoa.nome || '' }) : t('app.conta.exemplo'))}</p>
       <button class="btn cheio${E.fonte === 'banco' ? ' ghost' : ''}" data-acao="sair">${esc(t(E.fonte === 'banco' ? 'app.conta.sair' : 'app.conta.entrar'))}</button></section>
     ${nivelCartao(E.nivel)}
-    <section class="cartao"><p class="rot">${esc(t('app.ajustes.pet'))}</p><p class="fraco">${esc(estadoPet)}</p>
-      <div class="linha" style="gap:8px;margin-top:10px"><button class="btn sm" data-acao="ir" data-arg="console" style="flex:1">${esc(t('app.ajustes.abrir_console'))}</button>${c.pilhas ? `<button class="btn ghost sm" data-acao="tirar" style="flex:1">${esc(t('app.ajustes.tirar_pilhas'))}</button>` : ''}</div></section>
     <section class="cartao"><p class="rot">${esc(t('app.perfil.titulo'))}</p><p class="fraco">${esc(t('app.perfil.resumo', { nome: E.pessoa.apelido || E.pessoa.nome || '—', fuso: E.pessoa.fuso || '—' }))}</p><button class="btn sm" data-acao="sub" data-arg="perfil">${esc(t('app.perfil.abrir'))}</button></section>
     <section class="cartao"><p class="rot">${esc(t('app.ajustes.lingua'))}</p><div class="seg">${[['pt', '🇧🇷 PORTUGUÊS'], ['en', '🇺🇸 ENGLISH'], ['es', '🇪🇸 ESPAÑOL']].map(([k, n]) => `<button aria-pressed="${E.pessoa.lingua === k}" data-acao="lingua" data-arg="${k}">${n}</button>`).join('')}</div></section>
     ${cartaoTelegram()}
+    <section class="cartao"><p class="rot">${esc(t('app.ajustes.pet'))}</p><p class="fraco">${esc(estadoPet)}</p>
+      <div class="linha" style="gap:8px;margin-top:10px"><button class="btn sm" data-acao="ir" data-arg="console" style="flex:1">${esc(t('app.ajustes.abrir_console'))}</button>${c.pilhas ? `<button class="btn ghost sm" data-acao="tirar" style="flex:1">${esc(t('app.ajustes.tirar_pilhas'))}</button>` : ''}</div></section>
     <section class="cartao"><p class="rot">${esc(t('app.ajustes.meta'))}</p><p class="fraco">${esc(E.pessoa.meta_minutos_dia ? t('app.ajustes.meta_texto', { min: num(E.pessoa.meta_minutos_dia), hora: E.pessoa.lembrete_hora }) : t('app.ajustes.sem_meta'))}</p></section>
     <section class="cartao"><p class="rot">${esc(t('app.ajustes.dados'))}</p>${E.fonte === 'banco'
       ? `<p class="fraco">${esc(t('app.ajustes.fonte_banco', { banco: t('app.ajustes.banco_' + (E.banco || 'teste')) }))}</p><p class="fraco">${esc(t('app.ajustes.so_leitura'))}</p>${forma === 'web' ? `<p class="fraco">${esc(t('app.ajustes.exportar_texto'))}</p><button class="btn sm" data-acao="exportar">${esc(t('app.ajustes.exportar'))}</button><p class="fraco">${esc(t('app.importar.texto_ajustes'))}</p><button class="btn sm" data-acao="importar_abrir">${esc(t('app.importar.botao'))}</button>` : `<p class="fraco">${esc(t('app.ajustes.exportar_celular'))}</p>`}<button class="btn ghost sm" data-acao="desconectar">${esc(t('app.ajustes.desconectar'))}</button>`
