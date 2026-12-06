@@ -1,20 +1,20 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=b0ffebe';
-import * as T from './telas.js?v=b0ffebe';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=b0ffebe';
-import { cartuchosLiberados } from './recursos.mjs?v=b0ffebe';
-import { abrirCaixa } from './caixa.mjs?v=b0ffebe';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=b0ffebe';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=b0ffebe';
-import { ESPECIES } from '../../pets/especies.mjs?v=b0ffebe';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=b0ffebe';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=b0ffebe';
-import * as Estojo from './estojo.js?v=b0ffebe';
-import * as C from './conta.js?v=b0ffebe';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=b0ffebe';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=b0ffebe';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=b0ffebe';
-import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=b0ffebe';
+import * as D from './dados.js?v=c45fd79';
+import * as T from './telas.js?v=c45fd79';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=c45fd79';
+import { cartuchosLiberados } from './recursos.mjs?v=c45fd79';
+import { abrirCaixa } from './caixa.mjs?v=c45fd79';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=c45fd79';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=c45fd79';
+import { ESPECIES } from '../../pets/especies.mjs?v=c45fd79';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=c45fd79';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=c45fd79';
+import * as Estojo from './estojo.js?v=c45fd79';
+import * as C from './conta.js?v=c45fd79';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=c45fd79';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=c45fd79';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=c45fd79';
+import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=c45fd79';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null };

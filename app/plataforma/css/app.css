@@ -118,6 +118,7 @@ nav.abas button[aria-selected=true]{color:var(--am)}
 .cartuchos{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 6px}
 .cartuchos button{flex:0 0 104px;border:0;background:none;padding:0;display:grid;gap:4px;text-align:center;font:8px var(--pixel);letter-spacing:.06em;color:var(--lc)}
 .cartuchos button svg{width:104px;height:auto}
+.cartuchos .selo-atual{justify-self:center;margin:0}
 .cartuchos button[aria-pressed=true] svg{filter:drop-shadow(0 0 0 var(--am)) drop-shadow(0 0 6px var(--am))}
 /* cadastro */
 .cad{position:absolute;inset:0;z-index:35;overflow-y:auto;background:linear-gradient(180deg,#14122e 0%,#2a2270 40%,#5b3fc4 100%);padding:28px 20px;display:flex;flex-direction:column;gap:14px}
@@ -269,9 +270,11 @@ textarea.lcdin{height:auto;padding:10px 12px;resize:vertical}
   .grade2,.grade4{grid-template-columns:repeat(4,1fr);gap:16px}
   .capas{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:22px 16px}
   .barras{height:140px}
-  .miolo.roteiro.com-cartuchos{display:grid;grid-template-columns:200px minmax(0,1fr);align-items:start;column-gap:24px}
+  .miolo.roteiro.com-cartuchos{display:grid;grid-template-columns:168px minmax(0,1fr);align-items:start;column-gap:24px}
   .miolo.roteiro.com-cartuchos>*{grid-column:2}
-  .miolo.roteiro.com-cartuchos>.cartuchos{grid-column:1;grid-row:1 / span 30;flex-direction:column;overflow:visible;position:sticky;top:0}
+  .miolo.roteiro.com-cartuchos>.cartuchos{grid-column:1;grid-row:1 / span 30;flex-direction:column;overflow:visible;position:sticky;top:0;padding:0;gap:18px}
+  .miolo.roteiro.com-cartuchos>.cartuchos button{flex:none;width:100%;justify-items:center;gap:8px}
+  .miolo.roteiro.com-cartuchos>.cartuchos button svg{width:100%;max-width:168px}
   .carimbos{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
   .conq{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
   .folha{left:50%;right:auto;top:50%;bottom:auto;width:min(560px,92%);max-height:86vh;border:1.5px solid rgba(201,194,255,.3);border-radius:22px;transform:translate(-50%,-46%);opacity:0;pointer-events:none;transition:transform .25s,opacity .2s}
@@ -463,7 +466,7 @@ blockquote.citacao p{margin:0}
   .miolo>.btn.cheio{width:auto;align-self:flex-start;min-width:220px}
   .miolo>.btn.ghost.cheio{min-width:0}
   .lista-2{grid-template-columns:1fr 1fr}
-  .secoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:16px;align-items:start}
+  .secoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:16px;align-items:stretch}
   .secoes .secao{margin-bottom:8px}
   .item .seta{opacity:0;transition:opacity .12s}
   .item:hover .seta,.item:focus-within .seta{opacity:1}
