@@ -1191,6 +1191,14 @@
       "palavra_errada": "The word does not match. Nothing was deleted.",
       "feito": "Account deleted.",
       "falhou": "I could not delete right now. Nothing was deleted; try again."
+    },
+    "conta": {
+      "titulo": "ACCOUNT",
+      "dentro": "You are signed in as {nome}. Signing out only disconnects this device; your data stays in your account.",
+      "exemplo": "You are looking at example data, without an account.",
+      "sair": "Sign out",
+      "entrar": "Sign in or create an account",
+      "saiu": "You signed out. Sign in again whenever you like."
     }
   },
   "avulso": {

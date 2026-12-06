@@ -1191,6 +1191,14 @@
       "palavra_errada": "A palavra não confere. Nada foi apagado.",
       "feito": "Conta apagada.",
       "falhou": "Não consegui apagar agora. Nada foi apagado; tente de novo."
+    },
+    "conta": {
+      "titulo": "CONTA",
+      "dentro": "Você entrou como {nome}. Sair só desconecta este aparelho; seus dados continuam na sua conta.",
+      "exemplo": "Você está vendo dados de exemplo, sem conta.",
+      "sair": "Sair da conta",
+      "entrar": "Entrar ou criar conta",
+      "saiu": "Você saiu. Entre de novo quando quiser."
     }
   },
   "avulso": {

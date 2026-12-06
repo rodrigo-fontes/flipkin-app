@@ -1,20 +1,20 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=59cef02';
-import * as T from './telas.js?v=59cef02';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=59cef02';
-import { cartuchosLiberados } from './recursos.mjs?v=59cef02';
-import { abrirCaixa } from './caixa.mjs?v=59cef02';
-import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=59cef02';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=59cef02';
-import { ESPECIES } from '../../pets/especies.mjs?v=59cef02';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=59cef02';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=59cef02';
-import * as Estojo from './estojo.js?v=59cef02';
-import * as C from './conta.js?v=59cef02';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=59cef02';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=59cef02';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=59cef02';
-import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=59cef02';
+import * as D from './dados.js?v=1cacd42';
+import * as T from './telas.js?v=1cacd42';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=1cacd42';
+import { cartuchosLiberados } from './recursos.mjs?v=1cacd42';
+import { abrirCaixa } from './caixa.mjs?v=1cacd42';
+import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=1cacd42';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=1cacd42';
+import { ESPECIES } from '../../pets/especies.mjs?v=1cacd42';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=1cacd42';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=1cacd42';
+import * as Estojo from './estojo.js?v=1cacd42';
+import * as C from './conta.js?v=1cacd42';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=1cacd42';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=1cacd42';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=1cacd42';
+import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=1cacd42';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null };
@@ -627,6 +627,12 @@ const ACOES = {
       a.href = url; a.download = `flipkin-meus-dados-${E.hoje}.json`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000);
       aviso(t('app.ajustes.exportado'));
     } catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  // Sair (ou, no exemplo, entrar): esquece a conta deste aparelho e mostra a tela de entrada.
+  sair: () => {
+    const estava = !!acesso;
+    ACOES.desconectar(); try { sessionStorage.removeItem('fk_exemplo'); } catch (e) { /* sem armazenamento */ }
+    V.cad = null; abrirCadastro(); if (estava) aviso(t('app.conta.saiu'));
   },
   desconectar: () => { esquecerChave(); C.esquecerSessao(); tgEstado.ligado = null; tgEstado.esperando = false; clearInterval(tgTimer); acesso = null; E = D.recomecar(); E.especies = ESPECIES.map((e) => e.id); noBanco = null; alinharConsole(); V.aba = 'painel'; V.sub = null; desenhar(); aviso(t('app.ajustes.desconectado')); },
   recomecar: () => { E = D.recomecar(); E.especies = ESPECIES.map((e) => e.id); V.aba = 'painel'; V.sub = null; desenhar(); aviso(t('app.ajustes.recomecado')); },

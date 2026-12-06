@@ -1,11 +1,11 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import * as D from './dados.js?v=59cef02';
-import { t, num, data, diasDaSemana } from './textos.js?v=59cef02';
-import { esc } from './ui.js?v=59cef02';
-import { ESPECIES } from '../../pets/especies.mjs?v=59cef02';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=59cef02';
-import { VERSAO_APP } from './versoes.mjs?v=59cef02';
+import * as D from './dados.js?v=1cacd42';
+import { t, num, data, diasDaSemana } from './textos.js?v=1cacd42';
+import { esc } from './ui.js?v=1cacd42';
+import { ESPECIES } from '../../pets/especies.mjs?v=1cacd42';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=1cacd42';
+import { VERSAO_APP } from './versoes.mjs?v=1cacd42';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -487,6 +487,8 @@ function mural(E, filtro) {
 function ajustes(E) {
   const c = E.console, estadoPet = !c.pilhas ? t('app.ajustes.pet_sem_pilhas') : c.ligado ? t('app.ajustes.pet_ligado') : t('app.ajustes.pet_hibernando');
   return topo(E, t('app.ajustes.titulo'), E.pessoa.nome, 'mais') + `<div class="miolo">
+    <section class="cartao"><p class="rot">${esc(t('app.conta.titulo'))}</p><p class="fraco">${esc(E.fonte === 'banco' ? t('app.conta.dentro', { nome: E.pessoa.nome || '' }) : t('app.conta.exemplo'))}</p>
+      <button class="btn cheio${E.fonte === 'banco' ? ' ghost' : ''}" data-acao="sair">${esc(t(E.fonte === 'banco' ? 'app.conta.sair' : 'app.conta.entrar'))}</button></section>
     <section class="cartao"><p class="rot">${esc(t('app.ajustes.pet'))}</p><p class="fraco">${esc(estadoPet)}</p>
       <div class="linha" style="gap:8px;margin-top:10px"><button class="btn sm" data-acao="ir" data-arg="console" style="flex:1">${esc(t('app.ajustes.abrir_console'))}</button>${c.pilhas ? `<button class="btn ghost sm" data-acao="tirar" style="flex:1">${esc(t('app.ajustes.tirar_pilhas'))}</button>` : ''}</div></section>
     ${forma === 'web' ? `<section class="cartao"><p class="rot">${esc(t('app.perfil.titulo'))}</p><p class="fraco">${esc(t('app.perfil.resumo', { nome: E.pessoa.nome || '—', fuso: E.pessoa.fuso || '—' }))}</p><button class="btn sm" data-acao="perfil_abrir">${esc(t('app.perfil.editar'))}</button></section>` : ''}

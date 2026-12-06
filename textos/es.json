@@ -1191,6 +1191,14 @@
       "palavra_errada": "La palabra no coincide. No se borró nada.",
       "feito": "Cuenta borrada.",
       "falhou": "No pude borrar ahora. No se borró nada; inténtalo de nuevo."
+    },
+    "conta": {
+      "titulo": "CUENTA",
+      "dentro": "Entraste como {nome}. Salir solo desconecta este aparato; tus datos siguen en tu cuenta.",
+      "exemplo": "Estás viendo datos de ejemplo, sin cuenta.",
+      "sair": "Salir de la cuenta",
+      "entrar": "Entrar o crear cuenta",
+      "saiu": "Saliste. Entra de nuevo cuando quieras."
     }
   },
   "avulso": {

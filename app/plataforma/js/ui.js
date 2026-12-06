@@ -22,10 +22,16 @@ export function dica(alvo, html, lado = 'cima') {
   const cx = r.left + ox + r.width / 2 - app.left, topo = r.top + oy - app.top, base = r.bottom + oy - app.top;
   const el = document.createElement('div'); el.className = `dica-retro ${lado}`; el.setAttribute('role', 'note');
   el.innerHTML = `<div class="caixa">${html}</div><i class="seta" aria-hidden="true"></i>`; $('#app').append(el);
+  const largura = Math.min(el.offsetWidth, Math.max(160, app.width - 20));
+  el.style.boxSizing = 'border-box'; el.style.width = largura + 'px';   // largura fixada antes de posicionar: perto da borda o texto não se espreme nem a caixa cresce para fora
   const w = el.offsetWidth, h = el.offsetHeight, seta = el.querySelector('.seta');
   if (lado === 'direita' || lado === 'esquerda') {          // ao lado do alvo (na web, a barra lateral e o console)
     const cy = r.top + oy + r.height / 2 - app.top, y = Math.max(10, Math.min(app.height - h - 10, cy - h / 2));
-    el.style.left = (lado === 'direita' ? r.right + ox - app.left + 18 : r.left + ox - app.left - w - 18) + 'px'; el.style.top = y + 'px';
+    const aDireita = r.right + ox - app.left + 18, aEsquerda = r.left + ox - app.left - w - 18;
+    let esq = lado === 'direita' ? aDireita : aEsquerda;
+    if (lado === 'direita' && esq + w > app.width - 10 && aEsquerda >= 10) esq = aEsquerda;       // não cabe à direita: vai para a esquerda do alvo
+    if (lado === 'esquerda' && esq < 10 && aDireita + w <= app.width - 10) esq = aDireita;
+    el.style.left = Math.max(10, Math.min(app.width - w - 10, esq)) + 'px'; el.style.top = y + 'px';
     seta.style.top = Math.max(8, Math.min(h - 26, cy - y - 9)) + 'px';
     return el;
   }
