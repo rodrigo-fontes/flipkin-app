@@ -504,3 +504,5 @@ blockquote.citacao p{margin:0}
 .nivel-num{font:22px var(--titulo);color:var(--am);margin:4px 0 8px}
 .barra-nivel{height:10px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:8px}
 .barra-nivel i{display:block;height:100%;background:var(--am);border-radius:6px}
+.mais-roteiro{position:relative}.mais-roteiro summary{list-style:none;cursor:pointer;padding:6px 12px;border:2px solid var(--borda,#1d1b3a);border-radius:8px;font:400 14px var(--pixel)}
+.mais-roteiro summary::-webkit-details-marker{display:none}.mais-roteiro[open] .btn{position:absolute;right:0;bottom:calc(100% + 6px);white-space:nowrap;z-index:5}

@@ -1,23 +1,23 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=3992063';
-import * as T from './telas.js?v=3992063';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=3992063';
-import { cartuchosLiberados } from './recursos.mjs?v=3992063';
-import { abrirCaixa } from './caixa.mjs?v=3992063';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=3992063';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=3992063';
-import { ESPECIES } from '../../pets/especies.mjs?v=3992063';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=3992063';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=3992063';
-import * as Estojo from './estojo.js?v=3992063';
-import * as C from './conta.js?v=3992063';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=3992063';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=3992063';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=3992063';
-import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=3992063';
+import * as D from './dados.js?v=083f2a4';
+import * as T from './telas.js?v=083f2a4';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=083f2a4';
+import { cartuchosLiberados } from './recursos.mjs?v=083f2a4';
+import { abrirCaixa } from './caixa.mjs?v=083f2a4';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=083f2a4';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=083f2a4';
+import { ESPECIES } from '../../pets/especies.mjs?v=083f2a4';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=083f2a4';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=083f2a4';
+import * as Estojo from './estojo.js?v=083f2a4';
+import * as C from './conta.js?v=083f2a4';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=083f2a4';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=083f2a4';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=083f2a4';
+import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=083f2a4';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
-const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null };
+const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null };
 let textos = { lingua: 'pt', catalogo: {} };
 // Duas formas de ter conta: a chave do app de hoje (só quem já tem) ou a sessão de quem entrou por e-mail (Issue #268).
 // Livro que folheia na tela de espera (SVG pixelado; só se mexe para quem não pediu menos movimento, ver .livro-anim no CSS).
@@ -512,6 +512,39 @@ const ACOES = {
       if (imp.msg) { imp.fazendo = false; imp.pre = null; abrirFolha(T.importar(E, imp)); } else { fecharFolha(); aviso(t('app.importar.feito', { lidos: num(lidos), quero: num(quero) })); }
     } catch (e) { imp.fazendo = false; falhou(e); } finally { gravando = false; imp.fazendo = false; }
   },
+  // Lixeira de roteiros (#518): colocar (com DESFAZER), ver, restaurar e apagar de vez (digitando a palavra).
+  lixeira_abrir: (a) => abrirFolha(T.lixeiraConfirmar(E, a)),
+  lixeira_ok: async (a) => {
+    if (gravando) return; const r = D.roteiro(E, a); if (!r) return;
+    try {
+      gravando = true;
+      if (comBanco()) { const x = await roteiroParaLixeira(acesso, { roteiro: a }); if (x.erro) { aviso(t('app.lixeira.falhou')); return; } await reler(); }
+      else { D.colocarNaLixeira(E, a); salvar(); }
+      V.rot = null; fecharFolha(); desenhar();
+      avisoComAcao(t('app.lixeira.colocado', { nome: nomeDe(r) }), t('app.lixeira.desfazer'), () => ACOES.lixeira_restaurar(a, null, true));
+    } catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  lixeira_ver: () => abrirFolha(T.lixeiraFolha(E)),
+  lixeira_restaurar: async (a, _el, calado) => {
+    if (gravando) return; const r = D.roteiro(E, a); if (!r) return;
+    try {
+      gravando = true;
+      if (comBanco()) { const x = await roteiroRestaurar(acesso, { roteiro: a }); if (x.erro) { aviso(t('app.lixeira.falhou')); return; } await reler(); }
+      else { D.restaurarDaLixeira(E, a); salvar(); }
+      if (!calado) fecharFolha(); desenhar(); aviso(t('app.lixeira.restaurado', { nome: nomeDe(r) }));
+    } catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  lixeira_apagar_abrir: (a) => { V.lx = { id: a, palavra: '', fazendo: false }; abrirFolha(T.lixeiraApagarFolha(E, V.lx)); },
+  lixeira_apagar_ok: async () => {
+    const ap = V.lx; if (!ap || ap.fazendo || gravando) return;
+    if (ap.palavra.trim().toLocaleUpperCase(linguaAtual()) !== t('app.lixeira.palavra').toLocaleUpperCase(linguaAtual())) return aviso(t('app.lixeira.palavra_errada'));
+    try {
+      gravando = true; ap.fazendo = true;
+      if (comBanco()) { const x = await roteiroApagar(acesso, { roteiro: ap.id }); if (x.erro) { ap.fazendo = false; aviso(t('app.lixeira.falhou')); return; } await reler(); }
+      else { D.apagarDeVez(E, ap.id); salvar(); }
+      V.lx = null; desenhar(); abrirFolha(T.lixeiraFolha(E)); aviso(t('app.lixeira.apagado'));
+    } catch (e) { ap.fazendo = false; falhou(e); } finally { gravando = false; }
+  },
   // Instalar (#518): vira o roteiro atual (o cartucho encaixado). Primeira vez, avisa que o atual fica guardado; depois, só DESFAZER.
   instalar: (a) => { if (naoAvisarInstalar()) instalarRoteiro(a); else abrirFolha(T.instalarFolha(E, a)); },
   instalar_ok: (a) => { if (V.instNaoAvisar) { try { localStorage.setItem(CHAVE_NAO_AVISAR, '1'); } catch (e) { /* sem armazenamento */ } } V.instNaoAvisar = false; fecharFolha(); instalarRoteiro(a); },
@@ -689,6 +722,7 @@ document.addEventListener('input', (ev) => {
   else if (c === 'pf_nome') V.pf.nome = v; else if (c === 'pf_fuso') V.pf.fuso = v; else if (c === 'pf_meta') V.pf.meta = v; else if (c === 'pf_lembrete') V.pf.lembrete = v;
   else if (c === 'ap_palavra') { if (V.ap) V.ap.palavra = v; }
   else if (c === 'inst_nao_avisar') V.instNaoAvisar = v;
+  else if (c === 'lx_palavra') { if (V.lx) V.lx.palavra = v; }
   else if (c === 'desejo_titulo') V.desejo = v;
   else if (c === 'ma_valor') V.ma.valor = v;
   else if (c === 'cart_codigo') { if (V.cart) V.cart.codigo = String(v).toUpperCase().replace(/[^A-Z0-9]/g, ''); } else if (c === 'ed_nome') V.ed.nome = v; else if (c === 'ed_prazo') V.ed.prazo = v;

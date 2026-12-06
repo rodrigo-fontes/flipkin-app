@@ -673,6 +673,32 @@
         "outros": "{n} notas y citas"
       }
     },
+    "lixeira": {
+      "mais": "Más opciones",
+      "colocar": "Mover a la papelera",
+      "cancelar": "Cancelar",
+      "fechar": "Cerrar",
+      "confirmar_titulo": "¿Mover a la papelera?",
+      "confirmar_texto": "El plan sale del estante, con {livros} sin leer. Queda en la papelera {dias} días y se puede restaurar. Lo que ya leíste sigue contando.",
+      "atual_aviso": "Este es tu plan actual. Instala otro plan antes de mover este a la papelera.",
+      "colocado": "{nome} está en la papelera.",
+      "desfazer": "DESHACER",
+      "abrir": "Papelera ({n})",
+      "titulo": "Papelera",
+      "explica": "Los planes quedan aquí {dias} días y luego se borran para siempre. Los libros y lo que leíste quedan en tu estante.",
+      "restam": "{n} días restantes",
+      "vazia": "La papelera está vacía.",
+      "restaurar": "Restaurar",
+      "apagar_de_vez": "Borrar para siempre",
+      "restaurado": "{nome} volvió al estante.",
+      "apagar_titulo": "¿Borrar para siempre?",
+      "apagar_texto": "El plan y su cartucho se borrarán y no se puede volver atrás. Los libros y lo que leíste quedan en tu estante, como sueltos.",
+      "apagar_instrucao": "Para confirmar, escribe {palavra}.",
+      "palavra": "BORRAR",
+      "palavra_errada": "Escribe la palabra exactamente para confirmar.",
+      "apagado": "Plan borrado.",
+      "falhou": "No pude. Inténtalo de nuevo."
+    },
     "roteiro": {
       "titulo": "Ruta",
       "sub": "{nome} · {n} libros",

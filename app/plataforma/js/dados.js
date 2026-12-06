@@ -3,7 +3,7 @@
 // banco pela função `plataforma` (banco.js converte a resposta de estado_plataforma neste mesmo formato).
 // As funções são puras sobre o objeto de estado (E), para rodar igual no navegador e nos testes do Node.
 
-import * as EXEMPLO from './exemplo.mjs?v=3992063';
+import * as EXEMPLO from './exemplo.mjs?v=083f2a4';
 
 const copia = (x) => JSON.parse(JSON.stringify(x));
 
@@ -19,10 +19,15 @@ export function exemplo() {
 
 // ---------- leitura ----------
 export const roteiro = (E, id) => E.roteiros.find((r) => r.id === id);
-export const noConsole = (E) => E.roteiros.find((r) => r.cartucho.no_console) || E.roteiros[0];
+// Lixeira (#518): o roteiro na lixeira some da estante, do painel e do console, mas o que já foi lido continua contando.
+export const vivos = (E) => E.roteiros.filter((r) => !r.lixeira_em);
+export const naLixeira = (E) => E.roteiros.filter((r) => r.lixeira_em);
+export const noConsole = (E) => vivos(E).find((r) => r.cartucho.no_console) || vivos(E)[0];
+export const DIAS_NA_LIXEIRA = 60;
+export function diasRestantes(r, hoje) { const d = Math.floor((Date.parse(hoje + 'T12:00:00Z') - Date.parse(String(r.lixeira_em).slice(0, 10) + 'T12:00:00Z')) / 864e5); return Math.max(0, DIAS_NA_LIXEIRA - (Number.isFinite(d) ? d : 0)); }
 export const petLigado = (E) => E.console.pilhas && E.console.ligado;
 export function todosLivros(E) {
-  return [...E.roteiros.flatMap((r) => r.estado_app.livros.map((l) => ({ ...l, rot: r.id }))), ...E.avulsos.map((l) => ({ ...l, rot: null }))];
+  return [...E.roteiros.flatMap((r) => r.estado_app.livros.filter((l) => !r.lixeira_em || l.status !== 'a_ler').map((l) => ({ ...l, rot: r.id }))), ...E.avulsos.map((l) => ({ ...l, rot: null }))];
 }
 export function livro(E, id) {
   return todosLivros(E).find((l) => l.livro_id === id) || E.desejos.find((l) => l.livro_id === id) || null;
@@ -98,6 +103,17 @@ export function editarRoteiro(E, rotId, { nome, prazo }) {
   const r = roteiro(E, rotId), n = (nome || '').trim().slice(0, 60); if (!r || !n) return { erro: 'nome_vazio' };
   if (prazo && prazo !== r.estado_app.painel.meta && prazo < E.hoje) return { erro: 'prazo_passado' };
   r.nome = n; r.estado_app.painel.meta = prazo || null; return { ok: true };
+}
+// Modo local (sem banco): colocar na lixeira, restaurar e apagar de vez. O banco faz o mesmo nas funções app_roteiro_*.
+export function colocarNaLixeira(E, rotId) {
+  const r = roteiro(E, rotId); if (!r) return { erro: 'roteiro' }; if (r.lixeira_em) return { erro: 'ja' };
+  r.lixeira_em = E.hoje; r.cartucho.no_console = false; return { ok: true };
+}
+export function restaurarDaLixeira(E, rotId) { const r = roteiro(E, rotId); if (!r || !r.lixeira_em) return { erro: 'roteiro' }; r.lixeira_em = null; return { ok: true }; }
+export function apagarDeVez(E, rotId) {
+  const r = roteiro(E, rotId); if (!r || !r.lixeira_em) return { erro: 'roteiro' };
+  E.avulsos.push(...r.estado_app.livros.map((l) => ({ ...l, do_roteiro: false })));   // os livros ficam como avulsos, com a história
+  E.roteiros = E.roteiros.filter((x) => x.id !== rotId); return { ok: true };
 }
 export function porNoConsole(E, rotId) { E.roteiros.forEach((r) => (r.cartucho.no_console = r.id === rotId)); }
 // Cria um roteiro novo com cartucho lacrado (pet sorteado; a espécie só aparece quando o primeiro livro começa).

@@ -673,6 +673,32 @@
         "outros": "{n} notes and quotes"
       }
     },
+    "lixeira": {
+      "mais": "More options",
+      "colocar": "Move to trash",
+      "cancelar": "Cancel",
+      "fechar": "Close",
+      "confirmar_titulo": "Move to trash?",
+      "confirmar_texto": "The plan leaves the shelf, with {livros} not yet read. It stays in the trash for {dias} days and can be restored. What you already read keeps counting.",
+      "atual_aviso": "This is your current plan. Install another plan before moving this one to the trash.",
+      "colocado": "{nome} is in the trash.",
+      "desfazer": "UNDO",
+      "abrir": "Trash ({n})",
+      "titulo": "Trash",
+      "explica": "Plans stay here for {dias} days and are then deleted for good. The books and what you read stay on your shelf.",
+      "restam": "{n} days left",
+      "vazia": "The trash is empty.",
+      "restaurar": "Restore",
+      "apagar_de_vez": "Delete for good",
+      "restaurado": "{nome} is back on the shelf.",
+      "apagar_titulo": "Delete for good?",
+      "apagar_texto": "The plan and its cartridge will be deleted and can't be brought back. The books and what you read stay on your shelf, as standalone books.",
+      "apagar_instrucao": "To confirm, type {palavra}.",
+      "palavra": "DELETE",
+      "palavra_errada": "Type the word exactly to confirm.",
+      "apagado": "Plan deleted.",
+      "falhou": "Couldn't do it. Try again."
+    },
     "roteiro": {
       "titulo": "Plan",
       "sub": "{nome} · {n} books",

@@ -673,6 +673,32 @@
         "outros": "{n} notas e citações"
       }
     },
+    "lixeira": {
+      "mais": "Mais opções",
+      "colocar": "Colocar na lixeira",
+      "cancelar": "Cancelar",
+      "fechar": "Fechar",
+      "confirmar_titulo": "Colocar na lixeira?",
+      "confirmar_texto": "O roteiro sai da estante, com {livros} ainda não lidos. Fica na lixeira por {dias} dias e dá para restaurar. O que você já leu continua contando.",
+      "atual_aviso": "Este é o seu roteiro atual. Instale outro roteiro antes de colocar este na lixeira.",
+      "colocado": "{nome} está na lixeira.",
+      "desfazer": "DESFAZER",
+      "abrir": "Lixeira ({n})",
+      "titulo": "Lixeira",
+      "explica": "Os roteiros ficam aqui por {dias} dias e depois são apagados de vez. Os livros e o que você leu ficam na sua estante.",
+      "restam": "{n} dias restantes",
+      "vazia": "A lixeira está vazia.",
+      "restaurar": "Restaurar",
+      "apagar_de_vez": "Apagar de vez",
+      "restaurado": "{nome} voltou para a estante.",
+      "apagar_titulo": "Apagar de vez?",
+      "apagar_texto": "O roteiro e o cartucho dele serão apagados e não dá para voltar. Os livros e o que você leu ficam na estante, como avulsos.",
+      "apagar_instrucao": "Para confirmar, digite {palavra}.",
+      "palavra": "APAGAR",
+      "palavra_errada": "Digite a palavra exatamente para confirmar.",
+      "apagado": "Roteiro apagado.",
+      "falhou": "Não consegui. Tente de novo."
+    },
     "roteiro": {
       "titulo": "Roteiro",
       "sub": "{nome} · {n} livros",
