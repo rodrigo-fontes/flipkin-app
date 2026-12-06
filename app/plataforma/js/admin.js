@@ -1,0 +1,125 @@
+// FlipKin · painel do administrador (#652). Página só do dono: o servidor confere o e-mail (ação `admin`); aqui só desenha.
+// Usa a mesma sessão do app (entrar no app primeiro). Atualiza sozinho: ping a cada 10 s, o painel a cada 60 s.
+import * as C from './conta.js?v=e2b7b12';
+import { painelAdmin, BANCOS } from './banco.js?v=e2b7b12';
+import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv } from './admin_vis.mjs?v=e2b7b12';
+
+const $ = (s) => document.querySelector(s);
+const acesso = C.lerSessao();
+if (acesso) acesso.renovar = () => C.renovar(acesso);
+const estado = { painel: null, pings: [], servidorMs: [], pessoas: null, busca: '', pag: 0, erro: null };
+const POR_PAGINA = 25;
+
+const chamar = (valor) => painelAdmin(acesso, valor);
+const kpi = (rot, n, sub = '') => `<div class="cartao kpi"><p class="rot">${esc(rot)}</p><p class="n">${esc(n)}</p><p class="sub">${esc(sub)}</p></div>`;
+
+function saude() {   // só o miolo: o ping redesenha este bloco sem mexer no resto da página
+  const u = estado.pings.length ? estado.pings[estado.pings.length - 1] : null, sv = estado.servidorMs.length ? estado.servidorMs[estado.servidorMs.length - 1] : null;
+  const st = estadoPing(u, sv), a = estatPing(estado.pings), b = estatPing(estado.servidorMs), p = estado.painel && estado.painel.banco;
+  return `<h2>Saúde</h2><div class="grade">
+    <div class="cartao kpi"><p class="rot">Servidor</p><p class="n"><span class="estado ${st}">${ROTULO_ESTADO[st]}</span></p><p class="sub">${estado.erro ? esc(estado.erro) : 'medido a cada 10 s'}</p></div>
+    ${kpi('Ping do app ao servidor', u == null ? '—' : `${num(Math.round(u))} ms`, a.n ? `mediana ${num(Math.round(a.mediana))} · p95 ${num(Math.round(a.p95))} ms (${a.n} medidas)` : '')}
+    ${kpi('Servidor ao banco', sv == null ? '—' : `${num(sv)} ms`, b.n ? `mediana ${num(Math.round(b.mediana))} · p95 ${num(Math.round(b.p95))} ms` : '')}
+    ${kpi('Banco de dados', p ? `Postgres ${p.versao}` : '—', p ? `ligado ${haQuanto(p.ligado_desde).replace('há ', 'há ')}` : '')}
+  </div><div class="cartao" style="margin-top:12px"><p class="fraco" style="margin:0 0 4px">Ping do app ao servidor (ms), mais recente à direita; a linha pontilhada é a mediana</p>${linha(estado.pings)}</div>`;
+}
+function visaoGeral(p) {
+  const pe = p.pessoas, at = p.atividade;
+  return `<section><h2>Pessoas</h2><div class="grade">
+    ${kpi('Cadastradas', num(pe.total), `${num(pe.novas_hoje)} hoje · ${num(pe.novas_7d)} em 7 dias · ${num(pe.novas_30d)} em 30`)}
+    ${kpi('Leram hoje', num(at.leu_hoje), `${num(at.leu_7d)} em 7 dias · ${num(at.leu_30d)} em 30 dias`)}
+    ${kpi('Entraram no app', num(at.entrou_24h), `nas últimas 24 h · ${num(at.entrou_7d)} em 7 dias · ${num(at.entrou_30d)} em 30`)}
+    ${kpi('Adesão à leitura', pct(at.leu_7d, pe.total), `${num(at.leu_7d)} de ${num(pe.total)} leram em 7 dias`)}
+    ${kpi('Fixação', pct(at.leu_hoje, at.leu_30d), 'quem leu hoje ÷ quem leu em 30 dias')}
+    ${kpi('Páginas na semana', num(at.paginas_7d), `${num(at.leituras_7d)} registros de leitura`)}
+    ${kpi('Telegram conectado', pct(pe.com_telegram, pe.total), `${num(pe.com_telegram)} pessoas`)}
+    ${kpi('Menores de 18', num(pe.menores), 'pela data de nascimento informada')}
+  </div></section>
+  <section><h2>Últimos 30 dias</h2><div class="grade larga">
+    <div class="cartao"><p class="fraco" style="margin:0">Novos cadastros por dia</p>${barras(p.serie_30d, 'cadastros', { rotulo: 'cadastros' })}${tabelaSerie(p.serie_30d, [['cadastros', 'Cadastros'], ['leram', 'Leram'], ['leituras', 'Registros'], ['paginas', 'Páginas']])}</div>
+    <div class="cartao"><p class="fraco" style="margin:0">Pessoas que leram por dia</p>${barras(p.serie_30d, 'leram', { cor: 'var(--lc)', rotulo: 'pessoas' })}</div>
+    <div class="cartao"><p class="fraco" style="margin:0">Páginas lidas por dia</p>${barras(p.serie_30d, 'paginas', { cor: 'var(--az)', rotulo: 'páginas' })}</div></div></section>
+  <section><h2>Do cadastro ao hábito</h2><div class="grade larga"><div class="cartao"><p class="fraco" style="margin:0 0 6px">Quantas pessoas chegaram a cada etapa (e quanto isso é do total)</p>${funil(p.funil)}</div>
+    <div class="cartao"><p class="fraco" style="margin:0 0 6px">Retenção por semana de cadastro: quem leu na semana, de cada turma</p>${coortes(p.coortes)}</div></div></section>`;
+}
+function uso(p) {
+  const c = p.conteudo, o = p.origem_leituras_30d || {}, cs = p.consentimentos || {}, pe = p.pessoas, ia = p.ia, bc = p.banco;
+  const lista = Object.entries(o).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ rotulo: k, valor: v }));
+  return `<section><h2>Conteúdo e uso</h2><div class="grade">
+    ${kpi('Livros nas estantes', num(c.livros), `${num(c.obras)} obras no catálogo`)}${kpi('Roteiros', num(c.roteiros), `${num(c.cartuchos_com_encarte)} cartuchos com encarte`)}
+    ${kpi('Registros de leitura', num(c.leituras))}${kpi('Notas e citações', num(c.notas + c.citacoes), `${num(c.notas)} notas · ${num(c.citacoes)} citações · ${num(c.notas_voz)} de voz`)}
+    ${kpi('Conquistas', num(c.conquistas))}${kpi('Cartuchos enviados', num(c.cartuchos_enviados), `${num(c.cartuchos_aceitos)} aceitos`)}
+    ${kpi('Lista de espera', num(p.lista_espera.total), `${num(p.lista_espera.novos_7d)} nos últimos 7 dias`)}
+  </div><div class="grade larga" style="margin-top:12px">
+    <div class="cartao"><p class="fraco" style="margin:0 0 6px">De onde vêm os registros (30 dias)</p>${lista.length ? hbarras(lista) : '<p class="fraco">Sem registros no período.</p>'}</div>
+    <div class="cartao"><p class="fraco" style="margin:0 0 6px">Línguas e consentimentos</p>${hbarras([{ rotulo: 'Português', valor: pe.pt }, { rotulo: 'English', valor: pe.en }, { rotulo: 'Español', valor: pe.es }, { rotulo: 'Voz (consentida)', valor: cs.voz || 0 }, { rotulo: 'IA (consentida)', valor: cs.ia || 0 }, { rotulo: 'Memória (consentida)', valor: cs.memoria || 0 }], { cor: 'var(--lc)' })}</div></div></section>
+  <section><h2>Inteligência artificial</h2><div class="grade larga"><div class="grade">${kpi('Custo do mês', reais(ia.custo_mes_centavos))}${kpi('Áudios na semana', num(ia.audios_7d))}${kpi('Fotos na semana', num(ia.fotos_7d))}</div>
+    <div class="cartao"><p class="fraco" style="margin:0">Custo por dia (14 dias, em centavos)</p>${barras(ia.serie_14d, 'centavos', { cor: 'var(--coral)', rotulo: 'centavos', altura: 120 })}</div></div></section>
+  <section><h2>Banco de dados</h2><div class="grade">
+    ${kpi('Tamanho', bytes(bc.tamanho_bytes))}${kpi('Conexões', `${num(bc.conexoes)} / ${num(bc.conexoes_max)}`, pct(bc.conexoes, bc.conexoes_max) + ' do limite')}${kpi('Acerto de cache', bc.cache_hit == null ? '—' : String(bc.cache_hit).replace('.', ',') + '%', 'quanto mais perto de 100%, melhor')}${kpi('Ligado desde', dataHora(bc.ligado_desde), haQuanto(bc.ligado_desde))}</div>
+    <div class="cartao" style="margin-top:12px"><p class="fraco" style="margin:0 0 6px">Maiores tabelas (espaço em disco)</p>${hbarras(bc.maiores_tabelas.map((t) => ({ rotulo: t.tabela, valor: t.bytes, texto: `${bytes(t.bytes)} · ${num(t.linhas)} linhas` })), { cor: 'var(--az)' })}</div></section>`;
+}
+function pessoas() {
+  const d = estado.pessoas, total = d ? d.total : 0, de = total ? estado.pag * POR_PAGINA + 1 : 0, ate = Math.min(total, (estado.pag + 1) * POR_PAGINA);
+  const linhas = (d ? d.itens : []).map((x) => `<tr><td><b>${esc(x.nome || '(sem nome)')}</b>${x.apelido ? `<br><span class="fraco">@${esc(x.apelido)}</span>` : ''}</td><td>${esc(x.email || '—')}<br><span class="fraco">${esc(x.provedor || '')}</span></td>
+    <td>${esc(dataHora(x.criado_em))}<br><span class="fraco">${esc(haQuanto(x.criado_em))}</span></td><td>${esc(dataHora(x.ultimo_acesso))}<br><span class="fraco">${esc(haQuanto(x.ultimo_acesso))}</span></td>
+    <td><span class="chip">${esc(String(x.lingua || '').toUpperCase())}</span></td><td class="num">${num(x.livros)}</td><td class="num">${num(x.roteiros)}</td><td class="num">${num(x.leituras)}</td><td>${esc(x.ultima_leitura || '—')}</td><td>${x.telegram ? 'sim' : '—'}</td></tr>`).join('');
+  return `<section><h2>Quem se cadastrou</h2><div class="cartao"><div class="busca"><input type="search" id="busca" placeholder="Buscar por nome, apelido ou e-mail" value="${esc(estado.busca)}" aria-label="Buscar pessoas"><button class="btn ghost" id="baixar">Baixar esta página (CSV)</button></div>
+    <div class="rolagem"><table><thead><tr><th>Pessoa</th><th>E-mail</th><th>Cadastro</th><th>Último acesso</th><th>Língua</th><th class="num">Livros</th><th class="num">Roteiros</th><th class="num">Leituras</th><th>Última leitura</th><th>Telegram</th></tr></thead>
+    <tbody>${linhas || `<tr><td colspan="10" class="fraco">${d ? 'Ninguém encontrado.' : 'Carregando…'}</td></tr>`}</tbody></table></div>
+    <div class="pag"><span class="fraco">${total ? `${num(de)}–${num(ate)} de ${num(total)}` : ''}</span><button class="btn ghost" id="ant" ${estado.pag ? '' : 'disabled'}>‹ Anteriores</button><button class="btn ghost" id="prox" ${ate < total ? '' : 'disabled'}>Próximas ›</button></div></div></section>`;
+}
+function desenhar() {
+  const alvo = $('#conteudo'), foco = document.activeElement && document.activeElement.id, pos = document.activeElement && document.activeElement.selectionStart;
+  const p = estado.painel;
+  alvo.innerHTML = '<section id="saude"></section>' + (p ? visaoGeral(p) + pessoas() + uso(p) : '<p class="aviso">Carregando os números…</p>');
+  desenharSaude();
+  if (foco === 'busca') { const b = $('#busca'); b.focus(); try { b.setSelectionRange(pos, pos); } catch (e) { /* */ } }
+  if ($('#busca')) { $('#busca').oninput = (e) => { clearTimeout(desenhar.t); desenhar.t = setTimeout(() => { estado.busca = e.target.value; estado.pag = 0; carregarPessoas(); }, 300); }; }
+  if ($('#ant')) $('#ant').onclick = () => { estado.pag = Math.max(0, estado.pag - 1); carregarPessoas(); };
+  if ($('#prox')) $('#prox').onclick = () => { estado.pag += 1; carregarPessoas(); };
+  if ($('#baixar')) $('#baixar').onclick = baixar;
+}
+function desenharSaude() { const e = $('#saude'); if (e) e.innerHTML = saude(); }
+function baixar() {
+  const d = estado.pessoas; if (!d) return;
+  const texto = csv([['nome', 'apelido', 'email', 'cadastro', 'ultimo_acesso', 'lingua', 'livros', 'roteiros', 'leituras', 'ultima_leitura', 'telegram']].concat(d.itens.map((x) => [x.nome, x.apelido, x.email, x.criado_em, x.ultimo_acesso, x.lingua, x.livros, x.roteiros, x.leituras, x.ultima_leitura, x.telegram ? 'sim' : 'nao'])));
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + texto], { type: 'text/csv;charset=utf-8' })); a.download = 'flipkin-pessoas.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function bloqueio(titulo, texto) { $('#conteudo').innerHTML = `<section class="cartao"><h2>${esc(titulo)}</h2><p>${esc(texto)}</p><p><a class="btn" href="./">Ir para o app</a></p></section>`; }
+
+async function ping() {
+  const ini = performance.now();
+  try {
+    const r = await chamar({ secao: 'ping' });
+    estado.pings.push(performance.now() - ini); estado.servidorMs.push(r.servidor_ms); estado.erro = r.frio ? 'a função acabou de acordar (partida a frio)' : null;
+  } catch (e) {
+    estado.pings.push(NaN); estado.servidorMs.push(NaN); estado.erro = e && e.codigo === 'acao' ? null : 'sem resposta do servidor';
+    if (e && e.codigo === 'acao') return naoDono();
+  }
+  estado.pings = estado.pings.slice(-40); estado.servidorMs = estado.servidorMs.slice(-40);
+  desenharSaude();
+}
+async function carregarPainel() {
+  try { const r = await chamar({ secao: 'painel' }); estado.painel = r.dados; $('#atualizado').textContent = 'Atualizado às ' + new Intl.DateTimeFormat('pt-BR', { timeStyle: 'medium', timeZone: 'America/Sao_Paulo' }).format(new Date()); }
+  catch (e) { if (e && e.codigo === 'acao') return naoDono(); estado.erro = 'não consegui ler o painel'; }
+  desenhar();
+}
+async function carregarPessoas() {
+  try { const r = await chamar({ secao: 'pessoas', busca: estado.busca || undefined, limite: POR_PAGINA, desloc: estado.pag * POR_PAGINA }); estado.pessoas = r.dados; }
+  catch (e) { if (e && e.codigo === 'acao') return naoDono(); }
+  desenhar();
+}
+let parou = false;
+function naoDono() { parou = true; clearInterval(ping.t); clearInterval(carregarPainel.t); bloqueio('Acesso restrito', 'Esta página é só do administrador. Entre no app com a conta do administrador e abra a página de novo.'); }
+
+(async () => {
+  if (!acesso) return bloqueio('Entre primeiro', 'Para ver o painel, entre no app com a conta do administrador e volte aqui.');
+  const b = $('#banco'); b.hidden = false; b.textContent = acesso.banco === 'producao' ? 'Produção' : 'Teste'; b.classList.toggle('prod', acesso.banco === 'producao');
+  void BANCOS;
+  $('#atualizar').onclick = () => { ping(); carregarPainel(); carregarPessoas(); };
+  desenhar();
+  await Promise.all([ping(), carregarPainel(), carregarPessoas()]);
+  if (parou) return;
+  ping.t = setInterval(ping, 10000); carregarPainel.t = setInterval(() => { carregarPainel(); }, 60000);
+})();

@@ -1396,7 +1396,8 @@
       "novas": "Altas nuevas: {n7} en 7 días y {n30} en 30.",
       "retencao": "Con 30 días de cuenta o más: {n} de {total} aún registran lectura.",
       "ia": "IA este mes: R$ {reais}. En 7 días: {audios} audios y {fotos} fotos.",
-      "so_numeros": "Solo conteos: sin nombres ni lecturas."
+      "so_numeros": "Aquí, solo conteos. Nombres, registros y salud del servidor están en el panel de administración.",
+      "abrir_admin": "Abrir el panel de administración"
     },
     "conta": {
       "titulo": "CUENTA",

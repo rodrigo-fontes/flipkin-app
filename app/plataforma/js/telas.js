@@ -1,15 +1,15 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=639744d';
-import * as D from './dados.js?v=639744d';
-import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=639744d';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=639744d';
-import { t, num, data, diasDaSemana } from './textos.js?v=639744d';
-import { esc } from './ui.js?v=639744d';
-import { ESPECIES } from '../../pets/especies.mjs?v=639744d';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=639744d';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=639744d';
-import { VERSAO_APP } from './versoes.mjs?v=639744d';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=e2b7b12';
+import * as D from './dados.js?v=e2b7b12';
+import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=e2b7b12';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=e2b7b12';
+import { t, num, data, diasDaSemana } from './textos.js?v=e2b7b12';
+import { esc } from './ui.js?v=e2b7b12';
+import { ESPECIES } from '../../pets/especies.mjs?v=e2b7b12';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=e2b7b12';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=e2b7b12';
+import { VERSAO_APP } from './versoes.mjs?v=e2b7b12';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -782,7 +782,7 @@ function cartaoPainel() {
     ${linha('novas', { n7: num(p.novas_7d), n30: num(p.novas_30d) })}
     ${linha('retencao', { n: num(p.com_30_dias_ativas), total: num(p.com_30_dias) })}
     ${linha('ia', { reais: reais(p.ia && p.ia.custo_mes_centavos), audios: num(p.ia && p.ia.audios_7d), fotos: num(p.ia && p.ia.fotos_7d) })}
-    <p class="fraco">${esc(t('app.uso.so_numeros'))}</p></section>`;
+    <p class="fraco">${esc(t('app.uso.so_numeros'))}</p><a class="btn sm" href="admin.html">${esc(t('app.uso.abrir_admin'))}</a></section>`;
 }
 const chevron = '<span class="aj-seta" aria-hidden="true">›</span>';
 // Uma linha de lista: ícone num quadradinho, título, explicação curta e a seta. `perigo` pinta de coral (sair, desconectar).

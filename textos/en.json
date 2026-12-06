@@ -1396,7 +1396,8 @@
       "novas": "New sign-ups: {n7} in 7 days and {n30} in 30.",
       "retencao": "Accounts 30 days old or more: {n} of {total} still log reading.",
       "ia": "AI this month: R$ {reais}. Last 7 days: {audios} voice messages and {fotos} photos.",
-      "so_numeros": "Counts only: no names, no readings."
+      "so_numeros": "Counts only here. Names, sign-ups and server health are in the admin panel.",
+      "abrir_admin": "Open the admin panel"
     },
     "conta": {
       "titulo": "ACCOUNT",
