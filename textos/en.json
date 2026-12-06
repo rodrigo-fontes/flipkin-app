@@ -1412,6 +1412,8 @@
       "erro": "Could not save the insert. Try again."
     },
     "ajuda": {
+      "entendi": "GOT IT",
+      "ver_texto": "See as text",
       "passeio": "Take the app tour",
       "fechar": "Close",
       "em_todas": "ON EVERY SCREEN",

@@ -1412,6 +1412,8 @@
       "erro": "No pude guardar la carátula. Inténtalo de nuevo."
     },
     "ajuda": {
+      "entendi": "ENTENDIDO",
+      "ver_texto": "Ver en texto",
       "passeio": "Ver el recorrido por la app",
       "fechar": "Cerrar",
       "em_todas": "EN TODAS LAS PANTALLAS",

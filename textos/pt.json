@@ -1412,6 +1412,8 @@
       "erro": "Não consegui salvar o encarte. Tente de novo."
     },
     "ajuda": {
+      "entendi": "ENTENDI",
+      "ver_texto": "Ver em texto",
       "passeio": "Ver o passeio pelo app",
       "fechar": "Fechar",
       "em_todas": "EM TODAS AS TELAS",
