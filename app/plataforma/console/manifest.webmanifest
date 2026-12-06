@@ -1,0 +1,16 @@
+{
+  "name": "FlipKin · console de leitura",
+  "short_name": "FlipKin",
+  "description": "O console de leitura onde a Traça come os livros que você lê.",
+  "lang": "pt-BR",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f2c94c",
+  "theme_color": "#f2c94c",
+  "icons": [
+    { "src": "icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1129,7 +1129,7 @@ function ctxAudio() {
 // ---------- diagnóstico (Ajustes › Copiar diagnóstico) ----------
 // Guarda no aparelho os últimos acontecimentos de som, microfone e conversa (sem endereço nem chave), para
 // colar no chat quando algo der errado: assim a correção vem de dados, não de palpite.
-const APP_VERSAO = 'traca-v51';
+const APP_VERSAO = 'traca-v52';
 const DIAG = (() => { try { return JSON.parse(localStorage.getItem('traca_diag') || '[]'); } catch (e) { return []; } })();
 function diag(ev, dados) {
   try {
@@ -2339,7 +2339,7 @@ let bancoRespondeu = false;
 function mostrarVersao() {
   const el = typeof document !== 'undefined' && document.getElementById('versaoApp'); if (!el) return;
   el.textContent = 'v' + APP_VERSAO.replace(/\D+/g, '') + (bancoRespondeu ? ' · BD' : '');
-  el.title = bancoRespondeu ? 'Estado também lido do banco do FlipKin' : 'Estado lido da planilha';
+  el.title = bancoRespondeu ? 'Estado lido do banco do FlipKin' : 'Estado lido da planilha (pode estar desatualizada)';
 }
 mostrarVersao();
 function chaveBanco(api) { const m = String(api || '').match(/[?&]t=([0-9a-f]{64})(?:[&#]|$)/); return m ? m[1] : null; }
@@ -2360,17 +2360,27 @@ async function carregar(tentativa = 0) {
   const ctrl = new AbortController();
   consulta = ctrl;
   const limite = setTimeout(() => ctrl.abort(), 12000);
-  const cb = !tentativa && chaveBanco(url);
+  // Depois da troca do bot (#254) a fonte do estado é o banco do FlipKin; a planilha parou de ser atualizada. Com a chave do
+  // app no endereço, o banco é a única fonte; a planilha só entra como último recurso, com aviso de que está antiga.
+  const cb = chaveBanco(url);
   const t0Banco = Date.now();
-  if (cb) jsonComPrazo(BANCO, { cache: 'no-store', headers: { 'x-flipkin-chave': cb } }, 8000).then((b) => {
-    const valido = !b?.erro && estadoValido(b);
-    diag(valido ? 'banco respondeu' : 'banco recusou', { ms: Date.now() - t0Banco, erro: b?.erro || null, antesDaPlanilha: consulta === ctrl });
-    if (valido) { bancoRespondeu = true; mostrarVersao(); }
-    if (consulta !== ctrl || !valido) return;   // a planilha já respondeu, ou o banco não serve: segue como antes
-    aplicar(b, 'api'); guarda.por('ultimo', b); exemplo(false);
-    fonte('Ao vivo pelo banco · conferindo a planilha…', true);
-    diag('estado pelo banco', {});
-  }).catch((e) => diag('banco indisponível; seguindo pela planilha', { erro: String(e && e.message || e) }));
+  if (cb) {
+    let b = null, falhou = null;
+    try { b = await jsonComPrazo(BANCO, { cache: 'no-store', headers: { 'x-flipkin-chave': cb } }, 8000); } catch (e) { falhou = String(e && e.message || e); }
+    if (consulta !== ctrl) { clearTimeout(limite); return; }
+    const valido = !falhou && !b?.erro && estadoValido(b);
+    diag(valido ? 'banco respondeu' : 'banco recusou', { ms: Date.now() - t0Banco, erro: falhou || b?.erro || null });
+    if (valido) {
+      bancoRespondeu = true; mostrarVersao();
+      aplicar(b, 'api'); guarda.por('ultimo', b); exemplo(false);
+      fonte('Ao vivo pelo banco · atualizado ' + hhmm(new Date()), true);
+      sinc('ok');
+      clearTimeout(limite); consulta = null;
+      return;
+    }
+    if (b?.erro === 'chave') { sinc('erro'); fonte('A chave não confere. Mande /traca link de novo.' + salvoEm, false); clearTimeout(limite); consulta = null; return; }
+    fonte('O banco não respondeu · tentando a planilha (pode estar desatualizada)…' + salvoEm, false);
+  }
   try {
     const d = await jsonComPrazo(url, { cache: 'no-store', signal: ctrl.signal });
     if (consulta !== ctrl) return;
