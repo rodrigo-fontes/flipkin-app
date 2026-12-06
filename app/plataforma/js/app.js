@@ -1,23 +1,23 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=0e1aa92';
-import * as T from './telas.js?v=0e1aa92';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=0e1aa92';
-import { cartuchosLiberados } from './recursos.mjs?v=0e1aa92';
-import { apelidoValido } from './apelido.mjs?v=0e1aa92';
-import { abrirCaixa } from './caixa.mjs?v=0e1aa92';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=0e1aa92';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=0e1aa92';
-import { ESPECIES } from '../../pets/especies.mjs?v=0e1aa92';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=0e1aa92';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=0e1aa92';
-import * as Estojo from './estojo.js?v=0e1aa92';
-import * as C from './conta.js?v=0e1aa92';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=0e1aa92';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=0e1aa92';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=0e1aa92';
-import { telaDaAjuda } from './ajuda.mjs?v=0e1aa92';
-import { passosDaTela } from './guia.mjs?v=0e1aa92';
-import { trocarEncarte, definirPaisAutor, lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, painelDeUso, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=0e1aa92';
+import * as D from './dados.js?v=5df2f47';
+import * as T from './telas.js?v=5df2f47';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=5df2f47';
+import { cartuchosLiberados } from './recursos.mjs?v=5df2f47';
+import { apelidoValido } from './apelido.mjs?v=5df2f47';
+import { abrirCaixa } from './caixa.mjs?v=5df2f47';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=5df2f47';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=5df2f47';
+import { ESPECIES } from '../../pets/especies.mjs?v=5df2f47';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=5df2f47';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=5df2f47';
+import * as Estojo from './estojo.js?v=5df2f47';
+import * as C from './conta.js?v=5df2f47';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=5df2f47';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=5df2f47';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=5df2f47';
+import { telaDaAjuda } from './ajuda.mjs?v=5df2f47';
+import { passosDaTela } from './guia.mjs?v=5df2f47';
+import { trocarEncarte, definirPaisAutor, lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, completarCapasDoBanco, painelDeUso, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=5df2f47';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -109,6 +109,7 @@ function desenhar(manterRolagem = false) {
   const html = { painel: () => T.painel(E, recebidosN()), estante: () => T.estante(E, V), roteiro: () => (V.sub === 'novo' ? T.novoRoteiro(E, V.novo) : V.sub === 'cartucho' && T.cartuchoPagina(E, V.rot, textos, V.capa, recebidosN()) ? T.cartuchoPagina(E, V.rot, textos, V.capa, recebidosN()) : T.roteiroTela(E, V.rot, textos, recebidosN())),
     mapa: () => T.mapa(E), estatisticas: () => T.estatisticas(E), mais: () => T.mais(E, V.sub, { ...V, conta: contaInfo, banco: bancoDoLink() }) }[V.aba]();
   $('#tela').innerHTML = html; $('#tela').scrollTop = rolagem; pintarMini();
+  if (V.aba === 'estante') completarCapas();
 }
 function ir(aba, sub = null) {
   fecharFolha();
@@ -117,6 +118,33 @@ function ir(aba, sub = null) {
   V.aba = aba; V.sub = sub; desenhar();
   if (sub === 'ajustes') { lerTelegram(); lerPainel(); }
   if (sub === 'perfil') lerConta();
+}
+// Capas da estante (#628): livros sem capa (ou com a imagem que não carregou) são completados pelo servidor, poucos por vez e em segundo plano.
+// Cada livro é tentado uma vez a cada 3 dias neste aparelho; livro que nenhuma fonte tem fica com a capa gerada.
+const CAPAS_TENTADAS = 'flipkin.capas.tentadas';
+const TRES_DIAS = 3 * 24 * 3600 * 1000;
+const capasQuebradas = new Set();
+let completandoCapas = false;
+const lerTentadas = () => { try { const o = JSON.parse(localStorage.getItem(CAPAS_TENTADAS) || '{}'); return o && typeof o === 'object' ? o : {}; } catch { return {}; } };
+const gravarTentadas = (o) => { try { localStorage.setItem(CAPAS_TENTADAS, JSON.stringify(o)); } catch { /* sem armazenamento: tenta de novo na próxima visita */ } };
+async function completarCapas() {
+  if (completandoCapas || !comBanco()) return;
+  const tentadas = lerTentadas(), agora = Date.now();
+  const ids = D.todosLivros(E).filter((l) => l.livro_id && (!l.capa || capasQuebradas.has(l.livro_id)) && !(tentadas[l.livro_id] > agora - TRES_DIAS)).map((l) => l.livro_id).slice(0, 4);
+  if (!ids.length) return;
+  completandoCapas = true;
+  for (const id of ids) tentadas[id] = agora;
+  gravarTentadas(tentadas);
+  try {
+    const r = await completarCapasDoBanco(acesso, ids, linguaAtual());
+    for (const id of ids) capasQuebradas.delete(id);
+    if (r && r.guardadas > 0) await reler(true);
+  } catch {
+    const t2 = lerTentadas(); for (const id of ids) delete t2[id]; gravarTentadas(t2);   // falha de rede não conta como tentativa
+    completandoCapas = false; return;
+  }
+  completandoCapas = false;
+  if (V.aba === 'estante') setTimeout(completarCapas, 1500);   // os que sobraram; cada livro só é tentado uma vez, então termina
 }
 // Painel de uso (#574): só o dono recebe os números; para os demais o servidor responde como ação desconhecida e o cartão não aparece.
 let painelLido = false;
@@ -939,7 +967,7 @@ const ACOES = {
 // Capa real que não carrega (404, sem rede): tira a imagem e vale a capa gerada (#506). O erro de imagem não borbulha: escuta na captura.
 // A capa chegou: some a espera das barras (e, se não vier, o 'error' abaixo tira a foto e a capa gerada fica).
 document.addEventListener('load', (ev) => { const im = ev.target; if (im && im.tagName === 'IMG' && im.classList.contains('capa-img')) im.parentElement?.classList.add('carregada'); }, true);
-document.addEventListener('error', (ev) => { const im = ev.target; if (im && im.tagName === 'IMG' && im.classList.contains('capa-img')) { im.parentElement?.classList.remove('com-foto'); im.remove(); } }, true);
+document.addEventListener('error', (ev) => { const im = ev.target; if (im && im.tagName === 'IMG' && im.classList.contains('capa-img')) { const id = im.closest('[data-arg]')?.dataset.arg; if (id) capasQuebradas.add(id); im.parentElement?.classList.remove('com-foto'); im.remove(); } }, true);
 document.addEventListener('click', (ev) => {
   const el = ev.target.closest('[data-acao]'); if (!el || el.disabled) return;
   const f = ACOES[el.dataset.acao]; if (f) { ev.preventDefault(); f(el.dataset.arg, el); }

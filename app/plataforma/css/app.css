@@ -59,6 +59,11 @@ main::-webkit-scrollbar{display:none}
 .capa .c::after{content:'';position:absolute;left:12px;right:7px;top:10px;height:2px;background:#fff;opacity:.6}
 .capa .c span{position:absolute;left:10px;right:5px;bottom:7px;padding:4px 5px;border-radius:3px;background:rgba(20,18,46,.78);font:8px/1.25 var(--pixel);color:#fff}
 .capa .c span em{display:block;margin-top:3px;font:8px var(--corpo);font-style:normal;color:#e2deff}
+/* Título e autor ao passar o mouse ou focar (#628): as capas nem sempre deixam ler o nome. Só onde há mouse. */
+.capa .dica{display:none;position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);z-index:30;width:max-content;min-width:120px;max-width:240px;padding:9px 12px;border-radius:7px;background:#3f3935;color:#fff;box-shadow:0 3px 10px rgba(0,0,0,.35);text-align:left;pointer-events:none}
+.capa .dica b{display:block;font:10px/1.35 var(--pixel);letter-spacing:.08em;overflow-wrap:anywhere}
+.capa .dica i{display:block;margin-top:5px;font:14px/1.3 var(--corpo);font-style:normal;color:#e9e6ff;overflow-wrap:anywhere}
+@media (hover:hover){.capa:hover .dica,.capa:focus-visible .dica{display:block}}
 .selo{position:absolute;top:6px;right:4px;padding:3px 6px;border-radius:6px;font:8px var(--pixel);letter-spacing:.04em;color:#fff}
 .lombada{width:8px;height:22px;border-radius:2px;flex:none}
 .linha{display:flex;align-items:center;gap:10px}
