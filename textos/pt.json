@@ -2203,6 +2203,7 @@
     "linha_ativo": "✅ {recurso} · ligado desde {data}",
     "linha_desligado": "⛔ {recurso} · desligado",
     "rodape": "Cada um só liga com o seu aceite (<code>/aceitar voz</code>) e você retira quando quiser (<code>/retirar voz</code>), sem dar motivo. Retirar apaga o que o recurso guardou; sua conta e suas leituras ficam.",
+    "politica": "Ler a política de privacidade",
     "aceitou": "✅ Ligado: <b>{recurso}</b>. Para retirar quando quiser: <code>/retirar</code> e o nome.",
     "ja_aceito": "✅ <b>{recurso}</b> já estava ligado.",
     "menor": "Este recurso só vale para maiores de 18 anos.",

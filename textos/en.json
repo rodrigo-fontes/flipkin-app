@@ -2203,6 +2203,7 @@
     "linha_ativo": "✅ {recurso} · on since {data}",
     "linha_desligado": "⛔ {recurso} · off",
     "rodape": "Each one only turns on with your consent (<code>/accept voice</code>) and you can withdraw any time (<code>/withdraw voice</code>), no reason needed. Withdrawing deletes what the feature stored; your account and readings stay.",
+    "politica": "Read the privacy policy",
     "aceitou": "✅ Turned on: <b>{recurso}</b>. To withdraw any time: <code>/withdraw</code> and the name.",
     "ja_aceito": "✅ <b>{recurso}</b> was already on.",
     "menor": "This feature is only for people over 18.",

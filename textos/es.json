@@ -2203,6 +2203,7 @@
     "linha_ativo": "✅ {recurso} · activada desde {data}",
     "linha_desligado": "⛔ {recurso} · desactivada",
     "rodape": "Cada una solo se activa con tu consentimiento (<code>/aceptar voz</code>) y puedes retirarlo cuando quieras (<code>/revocar voz</code>), sin dar motivo. Retirar borra lo que la función guardó; tu cuenta y tus lecturas se quedan.",
+    "politica": "Leer la política de privacidad",
     "aceitou": "✅ Activada: <b>{recurso}</b>. Para retirarla cuando quieras: <code>/revocar</code> y el nombre.",
     "ja_aceito": "✅ <b>{recurso}</b> ya estaba activada.",
     "menor": "Esta función solo vale para mayores de 18 años.",
