@@ -92,7 +92,8 @@
     "metas": "🎯 <b>METAS Y AVISOS</b>",
     "metas_uso": "▪️ <code>/meta 30/06/2028</code> · fecha para terminar la ruta\n▪️ <code>/meta tempo 40</code> · minutos al día\n▪️ <code>/meta año 12</code> · libros en el año\n▪️ /folga · días de descanso de la racha\n▪️ <code>/lembrete 20</code> · hora del recordatorio · <code>/lembrete desliga</code>",
     "menu": "🔘 /menu · muestra los botones de abajo",
-    "dica": "💡 <i>Consejo: indica la página donde te quedaste, no cuántas páginas leíste.</i>"
+    "dica": "💡 <i>Consejo: indica la página donde te quedaste, no cuántas páginas leíste.</i>",
+    "versao": "🔖 Versión {versao}"
   },
   "menu": {
     "texto": "🔘 <b>Menú</b>\nToca un botón de abajo, o escribe a tu manera. Para ver todo lo que hago: /ajuda.",
@@ -744,6 +745,7 @@
       "chave_errada": "Ese enlace no funciona. Pide uno nuevo al bot de Telegram.",
       "chave_recusada": "Ese enlace no fue reconocido. Pide uno nuevo al bot de Telegram.",
       "conectado": "¡Conectado: tus datos llegaron!",
+      "versao": "VERSIÓN",
       "dados": "TUS DATOS",
       "recomecar": "Empezar de nuevo con datos de ejemplo",
       "recomecado": "Datos de ejemplo restaurados",

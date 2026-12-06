@@ -92,7 +92,8 @@
     "metas": "🎯 <b>GOALS AND REMINDERS</b>",
     "metas_uso": "▪️ <code>/meta 30/06/2028</code> · finish date for the plan\n▪️ <code>/meta tempo 40</code> · minutes a day\n▪️ <code>/meta year 12</code> · books this year\n▪️ /folga · streak rest days\n▪️ <code>/lembrete 20</code> · reminder time · <code>/lembrete desliga</code>",
     "menu": "🔘 /menu · shows the buttons below",
-    "dica": "💡 <i>Tip: send the page you stopped at, not how many pages you read.</i>"
+    "dica": "💡 <i>Tip: send the page you stopped at, not how many pages you read.</i>",
+    "versao": "🔖 Version {versao}"
   },
   "menu": {
     "texto": "🔘 <b>Menu</b>\nTap a button below, or just write your way. To see everything I can do: /ajuda.",
@@ -744,6 +745,7 @@
       "chave_errada": "That link doesn’t work. Ask the Telegram bot for a new one.",
       "chave_recusada": "That link wasn’t recognized. Ask the Telegram bot for a new one.",
       "conectado": "Connected: your data is here!",
+      "versao": "VERSION",
       "dados": "YOUR DATA",
       "recomecar": "Start over with sample data",
       "recomecado": "Sample data restored",
