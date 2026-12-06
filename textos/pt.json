@@ -884,7 +884,8 @@
       "ligou_agora": "Telegram conectado! Pode mandar a página em que parou.",
       "erro": "Não consegui falar com o Telegram agora. Tente de novo.",
       "duas_contas": "Este Telegram já tem leituras em outra conta. Para não misturar nada, não juntei as duas.",
-      "codigo_invalido": "Esse botão venceu. Toque em Conectar ao Telegram de novo."
+      "codigo_invalido": "Esse botão venceu. Toque em Conectar ao Telegram de novo.",
+      "via_telegram": "Você entrou pelo link do bot, então o Telegram já está conectado."
     },
     "ajustes": {
       "titulo": "Ajustes",
@@ -1538,13 +1539,13 @@
           "t": "Revisão",
           "d": "Mostra, por unidade, só o que você marcou ou gravou neste roteiro: trechos, notas e notas de voz. Fica só com você."
         },
-        "r_capinha": {
-          "t": "Capinha e encarte",
-          "d": "Ao abrir um cartucho na estante, ele aparece numa capinha. Sem encarte, ela é transparente e mostra só a parte de dentro: a ficha do roteiro e o cartucho. Com encarte, Frente, Verso e Aberta mostram a capa, os livros com o progresso e o cartucho encaixado; toque na capa para virar. Criar encarte deixa escolher uma de quatro artes; dá para trocar a arte ou tirar o encarte."
-        },
         "r_instalar": {
           "t": "Instalar no console",
           "d": "Instalar faz deste o roteiro atual. O anterior fica guardado na estante, com tudo o que você leu. O aviso pode ser desligado em Ajustes."
+        },
+        "r_capinha": {
+          "t": "Capinha e encarte",
+          "d": "A folha do cartucho mostra uma capinha. Com encarte (uma das quatro artes), você alterna Frente, Verso e Aberta, ou toca na capa para virar. Criar encarte, Trocar a arte e Tirar o encarte mudam a arte; sem encarte, a capinha é transparente."
         },
         "r_novo": {
           "t": "Novo roteiro",
@@ -1680,7 +1681,7 @@
         },
         "j_telegram": {
           "t": "Telegram",
-          "d": "Liga a sua conta ao bot do FlipKin no Telegram, ou desliga. Quem já usava o bot cola aqui o link que ele mandou para conectar aos seus dados."
+          "d": "Liga a sua conta ao bot do FlipKin no Telegram, ou desliga. Quem entrou pelo link do bot já aparece como conectado. Quem já usava o bot cola aqui o link que ele mandou para conectar aos seus dados."
         },
         "j_dados": {
           "t": "Seus dados",

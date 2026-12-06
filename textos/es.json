@@ -884,7 +884,8 @@
       "ligou_agora": "¡Telegram conectado! Ya puedes mandar la página en la que te quedaste.",
       "erro": "No pude hablar con Telegram ahora. Inténtalo de nuevo.",
       "duas_contas": "Este Telegram ya tiene lecturas en otra cuenta. Para no mezclar nada, no las uní.",
-      "codigo_invalido": "Ese botón venció. Toca Conectar con Telegram otra vez."
+      "codigo_invalido": "Ese botón venció. Toca Conectar con Telegram otra vez.",
+      "via_telegram": "Entraste por el enlace del bot, así que Telegram ya está conectado."
     },
     "ajustes": {
       "titulo": "Ajustes",
@@ -1538,13 +1539,13 @@
           "t": "Revisión",
           "d": "Muestra, por unidad, solo lo que marcaste o grabaste en esta hoja de ruta: fragmentos, notas y notas de voz. Queda solo contigo."
         },
-        "r_capinha": {
-          "t": "Funda e inserto",
-          "d": "Al abrir un cartucho en la estantería, aparece en una funda. Sin inserto es transparente y solo muestra el interior: la ficha del itinerario y el cartucho. Con inserto, Frente, Reverso y Abierta muestran la portada, los libros con su progreso y el cartucho encajado; toca la portada para darle la vuelta. Crear inserto permite elegir una de cuatro artes; puedes cambiar la arte o quitar el inserto."
-        },
         "r_instalar": {
           "t": "Instalar en la consola",
           "d": "Instalar convierte esta en la hoja de ruta actual. La anterior queda en la estante con todo lo que leíste. Puedes apagar el aviso en Ajustes."
+        },
+        "r_capinha": {
+          "t": "Carcasa y encarte",
+          "d": "La hoja del cartucho muestra una carcasa. Con encarte (una de cuatro artes) alternas entre Frente, Reverso y Abierta, o tocas la portada para darle la vuelta. Crear encarte, Cambiar el arte y Quitar el encarte cambian el arte; sin encarte, la carcasa es transparente."
         },
         "r_novo": {
           "t": "Nueva hoja de ruta",
@@ -1680,7 +1681,7 @@
         },
         "j_telegram": {
           "t": "Telegram",
-          "d": "Vincula tu cuenta al bot de FlipKin en Telegram, o la desvincula. Quien ya usaba el bot pega aquí el enlace que le envió para conectar con sus datos."
+          "d": "Vincula tu cuenta al bot de FlipKin en Telegram, o la desvincula. Quien entró por el enlace del bot ya aparece como conectado. Quien ya usaba el bot pega aquí el enlace que le envió para conectar con sus datos."
         },
         "j_dados": {
           "t": "Tus datos",
