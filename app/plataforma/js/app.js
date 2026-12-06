@@ -1,21 +1,21 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=0b008d5';
-import * as T from './telas.js?v=0b008d5';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=0b008d5';
-import { cartuchosLiberados } from './recursos.mjs?v=0b008d5';
-import { apelidoValido } from './apelido.mjs?v=0b008d5';
-import { abrirCaixa } from './caixa.mjs?v=0b008d5';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=0b008d5';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=0b008d5';
-import { ESPECIES } from '../../pets/especies.mjs?v=0b008d5';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=0b008d5';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=0b008d5';
-import * as Estojo from './estojo.js?v=0b008d5';
-import * as C from './conta.js?v=0b008d5';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=0b008d5';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=0b008d5';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=0b008d5';
-import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=0b008d5';
+import * as D from './dados.js?v=4c345c6';
+import * as T from './telas.js?v=4c345c6';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=4c345c6';
+import { cartuchosLiberados } from './recursos.mjs?v=4c345c6';
+import { apelidoValido } from './apelido.mjs?v=4c345c6';
+import { abrirCaixa } from './caixa.mjs?v=4c345c6';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=4c345c6';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=4c345c6';
+import { ESPECIES } from '../../pets/especies.mjs?v=4c345c6';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=4c345c6';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=4c345c6';
+import * as Estojo from './estojo.js?v=4c345c6';
+import * as C from './conta.js?v=4c345c6';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=4c345c6';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=4c345c6';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=4c345c6';
+import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=4c345c6';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null };
