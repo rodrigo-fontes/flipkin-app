@@ -647,6 +647,7 @@
       "sub": "{nome} · {n} livros",
       "sem_nome": "Roteiro sem nome",
       "estudo_tag": "ESTUDO",
+      "intervalo": "págs. {de}–{ate} · {lidas}/{total}",
       "prova": "PROVA",
       "termina": "TERMINA",
       "meta": "META",
@@ -1024,6 +1025,12 @@
       "sem_nome": "Dê um nome ao roteiro",
       "sem_materia": "Escreva a matéria do estudo",
       "recusado": "Não foi possível mudar o roteiro",
+      "unidades": "Unidades e páginas",
+      "unidades_texto": "Para cada livro, dê um nome à unidade (capítulo, tópico) e, se quiser, o intervalo de páginas que o roteiro pede.",
+      "unidade": "Unidade",
+      "pag_de": "De a página",
+      "pag_ate": "Até a página",
+      "intervalo_invalido": "Preencha as duas páginas, na ordem certa",
       "paginas": "{n} páginas"
     },
     "retro": {

@@ -647,6 +647,7 @@
       "sub": "{nome} · {n} libros",
       "sem_nome": "Ruta sin nombre",
       "estudo_tag": "ESTUDIO",
+      "intervalo": "págs. {de}–{ate} · {lidas}/{total}",
       "prova": "EXAMEN",
       "termina": "TERMINA",
       "meta": "META",
@@ -1024,6 +1025,12 @@
       "sem_nome": "Ponle nombre a la ruta",
       "sem_materia": "Escribe la materia del estudio",
       "recusado": "No se pudo cambiar la ruta",
+      "unidades": "Unidades y páginas",
+      "unidades_texto": "Para cada libro, nombra la unidad (capítulo, tema) y, si quieres, el rango de páginas que pide el plan de estudio.",
+      "unidade": "Unidad",
+      "pag_de": "Desde la página",
+      "pag_ate": "Hasta la página",
+      "intervalo_invalido": "Completa las dos páginas, en el orden correcto",
       "paginas": "{n} páginas"
     },
     "retro": {

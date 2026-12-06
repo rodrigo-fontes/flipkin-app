@@ -647,6 +647,7 @@
       "sub": "{nome} · {n} books",
       "sem_nome": "Untitled plan",
       "estudo_tag": "STUDY",
+      "intervalo": "pp. {de}–{ate} · {lidas}/{total}",
       "prova": "EXAM",
       "termina": "DONE BY",
       "meta": "GOAL",
@@ -1024,6 +1025,12 @@
       "sem_nome": "Give the roadmap a name",
       "sem_materia": "Write the subject of the study path",
       "recusado": "The roadmap couldn't be changed",
+      "unidades": "Units and pages",
+      "unidades_texto": "For each book, name the unit (chapter, topic) and, if you like, the page range the study path asks for.",
+      "unidade": "Unit",
+      "pag_de": "From page",
+      "pag_ate": "To page",
+      "intervalo_invalido": "Fill in both pages, in the right order",
       "paginas": "{n} pages"
     },
     "retro": {

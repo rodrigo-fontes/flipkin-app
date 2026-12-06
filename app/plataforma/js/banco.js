@@ -2,7 +2,7 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link da /traca),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=6974824';
+import { PAGINA_FOTO } from './exemplo.mjs?v=17f00da';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -75,6 +75,7 @@ export const incluirNoRoteiro = gravar('roteiro_incluir');     // { roteiro, liv
 export const tirarDoRoteiro = gravar('roteiro_tirar');         // { livro } → { ok } ou { erro }
 export const importarLivros = gravar('importar');             // { fonte, itens, importacao?, arquivo? } → { ok, importacao, lidos, quero, existentes, invalidos }
 export const editarPerfilNoBanco = gravar('perfil');           // { nome, lingua, fuso, meta?, lembrete? } → { ok } ou { erro }
+export const mudarUnidadeLivro = gravar('roteiro_unidade');   // { livro, unidade?, de?, ate? } → { ok } ou { erro: intervalo | alem_das_paginas | livro_nao_encontrado } (#473)
 export const mudarTipoRoteiro = gravar('roteiro_tipo');       // { roteiro, tipo: 'leitura' | 'estudo', materia?, curso?, semestre? } → { ok } ou { erro } (#471)
 export const criarRoteiroNoBanco = gravar('roteiro'); // { nome?, prazo?, livros: [id, ...] } → { ok, roteiro, numero }
 // Cartuchos compartilhados (#443). Quem chama vem da chave ou da sessão; o destinatário só se acha pelo código de amigo.
@@ -103,7 +104,9 @@ export function doBanco(b) {
   if (!b || b.versao !== 2) throw Object.assign(new Error('banco'), { codigo: 'versao' });
   const c = b.console || {}, pilhas = !!c.pilhas;
   const roteiros = (b.roteiros || []).map((r) => {
-    const e = r.estado_app || {}, livros = (e.livros || []).map(livroDoBanco), leituras = e.leituras || [];
+    const e = r.estado_app || {}, leituras = e.leituras || [];
+    const porLivro = new Map((r.unidades || []).map((u) => [u.livro, u]));   // intervalo de páginas por livro do roteiro (#473)
+    const livros = (e.livros || []).map(livroDoBanco).map((l) => { const u = porLivro.get(l.livro_id); return u ? { ...l, pag_de: u.de, pag_ate: u.ate, lidas_int: u.lidas, total_int: u.total } : l; });
     const sem = semana(leituras, b.hoje), p = e.painel || {};
     const cart = r.cartucho || {};
     const pet = pilhas && e.pet ? { ...e.pet, nFase: Math.min(4, Math.max(0, FASES.indexOf(e.pet.fase))) } : { fase: 'ovo', nFase: 0, estado: 'dormindo' };

@@ -1,11 +1,11 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import * as D from './dados.js?v=6974824';
-import { t, num, data, diasDaSemana } from './textos.js?v=6974824';
-import { esc } from './ui.js?v=6974824';
-import { ESPECIES } from '../../pets/especies.mjs?v=6974824';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=6974824';
-import { VERSAO_APP } from './versoes.mjs?v=6974824';
+import * as D from './dados.js?v=17f00da';
+import { t, num, data, diasDaSemana } from './textos.js?v=17f00da';
+import { esc } from './ui.js?v=17f00da';
+import { ESPECIES } from '../../pets/especies.mjs?v=17f00da';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=17f00da';
+import { VERSAO_APP } from './versoes.mjs?v=17f00da';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -341,7 +341,7 @@ export function roteiroTela(E, rotId, textos, recebidos = 0) {
     ${D.secoes(r).map((s, k) => `<section class="cartao"><div class="linha secao"><span class="romano">${romanos[k] || k + 1}</span><span class="forte">${esc(s.nome || t('app.roteiro.livros'))}</span><span class="pct">${Math.round((s.lidas / (s.total || 1)) * 100)}%</span></div>
       <div class="barra fina"><i style="width:${Math.round((s.lidas / (s.total || 1)) * 100)}%"></i></div>
       ${s.livros.map(({ l, i }) => `<div class="item"><span class="lombada" style="background:${corDe(l.livro_id)}"></span><button class="titulo-livro" data-acao="livro" data-arg="${l.livro_id}">${esc(l.titulo)}</button>
-        <span class="fraco">${l.status === 'lido' && l.fim ? esc(t('app.roteiro.lido_em', { mes: data(l.fim, 'mes') })) : l.status === 'lendo' ? Math.round(l.progresso * 100) + '%' : ''}</span>
+        ${l.pag_de ? `<span class="fraco">${esc(t('app.roteiro.intervalo', { de: num(l.pag_de), ate: num(l.pag_ate), lidas: num(l.lidas_int), total: num(l.total_int) }))}</span>` : ''}<span class="fraco">${l.status === 'lido' && l.fim ? esc(t('app.roteiro.lido_em', { mes: data(l.fim, 'mes') })) : l.status === 'lendo' ? Math.round(l.progresso * 100) + '%' : ''}</span>
         ${l.status === 'a_ler' && r.cartucho.estado !== 'concluido' ? `<button class="seta" data-acao="mover" data-arg="${r.id}:${i}:-1" aria-label="${esc(t('app.roteiro.subir'))}">▲</button><button class="seta" data-acao="mover" data-arg="${r.id}:${i}:1" aria-label="${esc(t('app.roteiro.descer'))}">▼</button>` : ''}
         <span class="check ${l.status === 'lido' ? 'ok' : ''}">${l.status === 'lido' ? '✓' : l.status === 'lendo' ? '▶' : ''}</span></div>`).join('')}</section>`).join('')}
     <div class="linha" style="gap:10px">${forma === 'web' ? `<button class="btn sm ghost" data-acao="editar_roteiro" data-arg="${r.id}">${esc(t('app.editor.editar'))}</button>` : ''}${pilhas && !r.cartucho.no_console ? `<button class="btn sm" data-acao="por_console" data-arg="${r.id}" style="flex:1">${esc(t('app.roteiro.por_no_console'))}</button>` : ''}<button class="btn sm ghost" data-acao="novo" style="flex:1">${esc(t('app.roteiro.novo'))}</button></div>
@@ -364,6 +364,10 @@ export function editarRoteiro(E, ed) {
     <label class="campo"><span class="rot">${esc(t('app.novo.nome'))}</span><input class="lcdin" data-campo="ed_nome" maxlength="60" value="${esc(ed.nome)}"></label>
     <label class="campo"><span class="rot">${esc(t(ed.tipo === 'estudo' ? 'app.novo.prazo_prova' : 'app.novo.prazo'))}</span><input class="lcdin" data-campo="ed_prazo" type="date" value="${esc(ed.prazo || '')}"></label>
     ${banco ? camposEstudo(ed, 'ed') : ''}
+    ${banco && ed.tipo === 'estudo' && ed.unidades ? `<p class="rot">${esc(t('app.editor.unidades'))}</p><p class="fraco">${esc(t('app.editor.unidades_texto'))}</p>${livros.map((l) => { const u = ed.unidades[l.livro_id] || {}; return `<div class="item" style="flex-wrap:wrap"><span style="flex:1 1 100%">${esc(l.titulo)} <span class="fraco">${esc(t('app.editor.paginas', { n: num(l.paginas) }))}</span></span>
+      <input class="lcdin" style="flex:2 1 120px" data-campo="ed_u:${l.livro_id}:unidade" maxlength="60" placeholder="${esc(t('app.editor.unidade'))}" aria-label="${esc(t('app.editor.unidade'))}" value="${esc(u.unidade || '')}">
+      <input class="lcdin" style="flex:1 1 70px" data-campo="ed_u:${l.livro_id}:de" inputmode="numeric" placeholder="${esc(t('app.editor.pag_de'))}" aria-label="${esc(t('app.editor.pag_de'))}" value="${esc(u.de || '')}">
+      <input class="lcdin" style="flex:1 1 70px" data-campo="ed_u:${l.livro_id}:ate" inputmode="numeric" placeholder="${esc(t('app.editor.pag_ate'))}" aria-label="${esc(t('app.editor.pag_ate'))}" value="${esc(u.ate || '')}"></div>`; }).join('')}` : ''}
     ${banco && !concluido ? `<p class="rot">${esc(t('app.editor.incluir'))}</p>${avulsos.length ? avulsos.map((l) => `<label class="item"><input type="checkbox" data-acao="ed_marcar" data-arg="${l.livro_id}" ${ed.incluir.includes(l.livro_id) ? 'checked' : ''}><span style="flex:1">${esc(l.titulo)}</span><span class="fraco">${esc(t('app.editor.paginas', { n: num(l.paginas) }))}</span></label>`).join('') : `<p class="fraco">${esc(t('app.editor.sem_avulsos'))}</p>`}` : ''}
     ${podeTirar ? `<p class="rot">${esc(t('app.editor.tirar'))}</p>${livros.filter((l) => l.status === 'a_ler').map((l) => `<div class="item"><span style="flex:1">${esc(l.titulo)}</span><button class="btn sm ghost" data-acao="ed_tirar" data-arg="${l.livro_id}">${esc(t('app.editor.tirar_botao'))}</button></div>`).join('') || `<p class="fraco">${esc(t('app.editor.nada_a_tirar'))}</p>`}` : ''}
     <button class="btn cheio" data-acao="ed_salvar">${esc(t('app.editor.salvar'))}</button>`;
