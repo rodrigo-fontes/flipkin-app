@@ -1,18 +1,18 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=02e2daf';
-import * as T from './telas.js?v=02e2daf';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=02e2daf';
-import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=02e2daf';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=02e2daf';
-import { ESPECIES } from '../../pets/especies.mjs?v=02e2daf';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=02e2daf';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=02e2daf';
-import * as Estojo from './estojo.js?v=02e2daf';
-import * as C from './conta.js?v=02e2daf';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=02e2daf';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=02e2daf';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=02e2daf';
-import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados } from './banco.js?v=02e2daf';
+import * as D from './dados.js?v=d35b3df';
+import * as T from './telas.js?v=d35b3df';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=d35b3df';
+import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=d35b3df';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=d35b3df';
+import { ESPECIES } from '../../pets/especies.mjs?v=d35b3df';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=d35b3df';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=d35b3df';
+import * as Estojo from './estojo.js?v=d35b3df';
+import * as C from './conta.js?v=d35b3df';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=d35b3df';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=d35b3df';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=d35b3df';
+import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados } from './banco.js?v=d35b3df';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null };
@@ -557,6 +557,8 @@ function passeio() {
   const link = C.lerLink();
   if (link.vincular) C.guardarVincular(link.vincular);
   if (link.entrar || link.vincular || link.telegram) C.limparEndereco();
+  // Com login guardado (ou link de entrada), ler o banco leva alguns segundos: até lá a tela não pode ficar vazia (relato do Rodrigo, 06/12).
+  if (acesso || link.entrar) $('#tela').innerHTML = '<div class="abrindo" role="status" aria-label="FlipKin"><div class="logo"><p class="word">FlipKin</p><span class="bars"><i></i><i></i><i></i><i></i></span></div></div>';
   if (link.entrar) await entrarPeloLink(link.entrar);
   else if (link.telegram && !acesso) await entrarPeloTelegram(link);
   else if (acesso) { await lerDoBanco(); await resgatarVincular(); }
