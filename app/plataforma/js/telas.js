@@ -1,11 +1,11 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import * as D from './dados.js?v=301032c';
-import { t, num, data, diasDaSemana } from './textos.js?v=301032c';
-import { esc } from './ui.js?v=301032c';
-import { ESPECIES } from '../../pets/especies.mjs?v=301032c';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=301032c';
-import { VERSAO_APP } from './versoes.mjs?v=301032c';
+import * as D from './dados.js?v=4a32d67';
+import { t, num, data, diasDaSemana } from './textos.js?v=4a32d67';
+import { esc } from './ui.js?v=4a32d67';
+import { ESPECIES } from '../../pets/especies.mjs?v=4a32d67';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=4a32d67';
+import { VERSAO_APP } from './versoes.mjs?v=4a32d67';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -291,14 +291,26 @@ export const cartuchosCartao = (E, rotId, recebidos) => (E.fonte !== 'banco' || 
   <button class="btn sm ghost" data-acao="cart_codigo">${esc(t('app.cartucho.codigo_botao'))}</button></div></section>`);
 // Aviso no painel: só aparece quando há cartucho esperando.
 export const cartuchoAviso = (E, recebidos) => (E.fonte !== 'banco' || !E.cartuchos || !recebidos ? '' : `<button class="cartao linha largo" data-acao="cart_recebidos"><span class="forte">${esc(t('app.cartucho.recebidos_n', { n: num(recebidos) }))}</span></button>`);
+const dataCurta = (iso) => { const d = new Date(iso); return Number.isNaN(+d) ? '' : d.toLocaleDateString(undefined, { day: '2-digit', month: '2-digit' }); };
 export function enviarCartucho(E, c) {
   const r = D.roteiro(E, c.rot); if (!r) return '';
   const concluido = r.cartucho.estado === 'concluido';
   return `<h2>${esc(t('app.cartucho.enviar'))}</h2><p class="fraco">${esc(nomeRoteiro(r))}</p><p class="fraco">${esc(t('app.cartucho.enviar_explica'))}</p>
     <label class="campo"><span class="rot">${esc(t('app.cartucho.campo_codigo'))}</span><input class="lcdin" data-campo="cart_codigo" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(c.codigo)}"></label>
     <div class="seg" style="flex-direction:column;align-items:stretch">${MODOS_CARTUCHO.map((k) => `<button aria-pressed="${c.modo === k}" data-acao="cart_modo" data-arg="${k}" ${k === 'completo' && !concluido ? 'disabled' : ''}>${esc(t('app.cartucho.modo_' + k))}</button>`).join('')}</div>
-    <button class="btn cheio" data-acao="cart_enviar">${esc(t('app.cartucho.enviar_botao'))}</button>`;
+    <button class="btn cheio" data-acao="cart_enviar">${esc(t('app.cartucho.enviar_botao'))}</button>
+    <button class="btn cheio ghost" data-acao="cart_link">${esc(t('app.cartucho.link_botao'))}</button>
+    <button class="btn sm" data-acao="cart_links">${esc(t('app.cartucho.links_botao'))}</button>`;
 }
+export const linkFolha = (url, expira) => `<h2>${esc(t('app.cartucho.link_titulo'))}</h2><p class="fraco">${esc(t('app.cartucho.link_explica'))}</p>
+  <label class="campo"><input class="lcdin" readonly data-campo="cart_url" value="${esc(url)}" aria-label="${esc(t('app.cartucho.link_titulo'))}"></label>
+  <p class="fraco">${esc(t('app.cartucho.link_valido', { data: dataCurta(expira), usos: 0, max: 5 }))}</p>
+  <button class="btn cheio" data-acao="cart_link_copiar" data-arg="${esc(url)}">${esc(t('app.cartucho.link_copiar'))}</button>
+  <button class="btn cheio ghost" data-acao="cart_link_enviar" data-arg="${esc(url)}">${esc(t('app.cartucho.link_compartilhar'))}</button>`;
+export const linksFolha = (lista) => `<h2>${esc(t('app.cartucho.links_titulo'))}</h2>${lista.length ? lista.map((x) => `<section class="cartao"><p class="forte">${esc(x.nome || '')}</p>
+  <p class="fraco">${esc(t('app.cartucho.link_valido', { data: dataCurta(x.expira_em), usos: num(x.usos), max: num(x.usos_max) }))}</p>
+  <button class="btn sm" data-acao="cart_link_cancelar" data-arg="${esc(x.id)}">${esc(t('app.cartucho.link_cancelar'))}</button></section>`).join('') : `<p class="fraco">${esc(t('app.cartucho.links_vazio'))}</p>`}`;
+
 export const meuCodigo = (codigo) => `<h2>${esc(t('app.cartucho.codigo_titulo'))}</h2><p class="fraco">${esc(t('app.cartucho.codigo_explica'))}</p>
   <p class="forte amarelo" style="font-size:28px;letter-spacing:4px;text-align:center" aria-label="${esc(codigo.split('').join(' '))}">${esc(codigo)}</p>`;
 export const recebidosFolha = (lista) => `<h2>${esc(t('app.cartucho.recebidos'))}</h2>${lista.length ? lista.map((x) => `<section class="cartao"><p class="forte">${esc(x.nome || '')}</p>

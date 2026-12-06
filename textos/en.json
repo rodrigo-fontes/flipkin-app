@@ -324,7 +324,11 @@
     "data_futura": "That day hasn't come yet. Use <code>/folga today</code> or a day that has passed."
   },
   "lingua": {
-    "nome": { "pt": "Português", "en": "English", "es": "Español" },
+    "nome": {
+      "pt": "Português",
+      "en": "English",
+      "es": "Español"
+    },
     "atual": "🌐 Current language: <b>{nome}</b>.\nChange it any time: <code>/lingua pt</code>, <code>/lingua en</code> or <code>/lingua es</code>. It also applies in the app.",
     "trocada": "🌐 Done! I now speak <b>{nome}</b>. Change it again any time: <code>/lingua</code>.",
     "uso": "Use <code>/lingua pt</code> (português), <code>/lingua en</code> (English) or <code>/lingua es</code> (español)."
@@ -957,9 +961,11 @@
         "ja_enviado": "You already sent this cartridge to that person and they haven't opened it yet.",
         "roteiro_nao_concluido": "Only a finished plan can go complete.",
         "muitos_envios": "Too many sends today. Try again tomorrow.",
-        "caixa_cheia": "That person's inbox is full.",
+        "caixa_cheia": "Your Received box is full.",
         "roteiro_nao_encontrado": "I couldn't find that plan.",
-        "geral": "Couldn't send right now."
+        "geral": "Could not create the link right now.",
+        "muitos_links": "You already have 10 active links. Cancel one.",
+        "link_invalido": "This link is no longer valid (expired, cancelled, or already used by 5 people)."
       },
       "recebidos": "Received",
       "recebidos_n": "Cartridges waiting for you: {n}",
@@ -976,7 +982,7 @@
       "bloqueado": "Declined. That person can no longer send you cartridges.",
       "todos_em_roteiro": "All the books are already in your plans.",
       "nao_achou": "That delivery is no longer here.",
-            "abrir": "Open",
+      "abrir": "Open",
       "caixa_titulo": "A box arrived for you",
       "caixa_de": "FROM:",
       "caixa_para": "TO:",
@@ -985,7 +991,20 @@
       "caixa_som_off": "Sound: off",
       "caixa_depois": "Decide later",
       "caixa_aberta": "The cartridge came out of the box.",
-      "falhou": "Couldn't open right now."
+      "falhou": "Couldn't open right now.",
+      "link_botao": "Create link (valid 7 days, up to 5 people)",
+      "link_titulo": "Cartridge link",
+      "link_explica": "Whoever opens the link gets a copy in Received. It is valid for 7 days and up to 5 people. You can cancel it any time.",
+      "link_copiar": "Copy link",
+      "link_copiado": "Link copied.",
+      "link_compartilhar": "Share",
+      "link_valido": "Valid until {data} · used {usos} of {max}",
+      "links_botao": "My links",
+      "links_titulo": "Your active links",
+      "links_vazio": "No active links.",
+      "link_cancelar": "Cancel link",
+      "link_cancelado": "Link cancelled.",
+      "link_aberto": "You received a cartridge by link."
     },
     "compartilhar": {
       "botao": "Share my progress",

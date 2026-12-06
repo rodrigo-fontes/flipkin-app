@@ -1,20 +1,20 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=301032c';
-import * as T from './telas.js?v=301032c';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=301032c';
-import { cartuchosLiberados } from './recursos.mjs?v=301032c';
-import { abrirCaixa } from './caixa.mjs?v=301032c';
-import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=301032c';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=301032c';
-import { ESPECIES } from '../../pets/especies.mjs?v=301032c';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=301032c';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=301032c';
-import * as Estojo from './estojo.js?v=301032c';
-import * as C from './conta.js?v=301032c';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=301032c';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=301032c';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=301032c';
-import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho } from './banco.js?v=301032c';
+import * as D from './dados.js?v=4a32d67';
+import * as T from './telas.js?v=4a32d67';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=4a32d67';
+import { cartuchosLiberados } from './recursos.mjs?v=4a32d67';
+import { abrirCaixa } from './caixa.mjs?v=4a32d67';
+import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=4a32d67';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=4a32d67';
+import { ESPECIES } from '../../pets/especies.mjs?v=4a32d67';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=4a32d67';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=4a32d67';
+import * as Estojo from './estojo.js?v=4a32d67';
+import * as C from './conta.js?v=4a32d67';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=4a32d67';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=4a32d67';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=4a32d67';
+import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=4a32d67';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null };
@@ -232,6 +232,17 @@ async function resgatarVincular() {
     else aviso(t(r && r.erro === 'duas_contas' ? 'app.tg.duas_contas' : 'app.tg.codigo_invalido'));
   } catch (e) { aviso(t('app.tg.erro')); }
 }
+// Link de cartucho: espera a pessoa entrar (guardado na aba); aí vira uma entrega nos Recebidos e a caixa já abre.
+async function resgatarCartucho() {
+  const seg = C.lerCartucho();
+  if (!seg || !acesso || !acesso.sessao || !E.cartuchos) return;
+  C.esquecerCartucho();
+  try {
+    const r = await abrirLinkCartucho(acesso, { segredo: seg });
+    if (r.erro) return aviso(t('app.cartucho.erro.' + (r.erro === 'caixa_cheia' ? 'caixa_cheia' : 'link_invalido')));
+    await lerRecebidos(); desenhar(); aviso(t('app.cartucho.link_aberto')); await ACOES.cart_abrir(r.entrega);
+  } catch (e) { aviso(t('app.cartucho.erro.link_invalido')); }
+}
 const bancoDoLink = () => (acesso && acesso.banco) || C.bancoSalvo();
 const cadastroNovo = (lingua) => ({ passo: 2, nome: '', lingua: lingua || linguaAtual(), idade: null, pet: null, termos: false });
 // A pessoa tocou no link do e-mail: troca o token por sessão. Conta que já existe entra direto; conta nova faz o cadastro.
@@ -239,7 +250,7 @@ async function entrarPeloLink(l) {
   try {
     const r = await C.verificarLink(l);
     acesso = comRenovacao(r.acesso);
-    if (r.pessoa) { await lerDoBanco(); await resgatarVincular(); aviso(t('app.cad.entrou')); }
+    if (r.pessoa) { await lerDoBanco(); await resgatarVincular(); await resgatarCartucho(); aviso(t('app.cad.entrou')); }
     else V.cad = cadastroNovo(l.lingua || (r.pessoa && r.pessoa.lingua));
   } catch (e) { aviso(t(e.codigo === 'rede' ? 'app.banco.falhou' : 'app.cad.link_velho')); }
 }
@@ -332,6 +343,34 @@ const ACOES = {
       const r = await enviarCartucho(acesso, { codigo: c.codigo.trim(), roteiro: c.rot, modo: c.modo });
       if (r.erro) return aviso(t('app.cartucho.erro.' + (['codigo_invalido', 'ja_enviado', 'roteiro_nao_concluido', 'muitos_envios', 'caixa_cheia', 'roteiro_nao_encontrado'].includes(r.erro) ? r.erro : 'geral')));
       fecharFolha(); aviso(t('app.cartucho.enviado'));
+    } catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  // Envio por link: gera o segredo (só aparece agora), monta o endereço com ?r2=1 e deixa copiar ou compartilhar.
+  cart_link: async () => {
+    const c = V.cart; if (!c || gravando || !comBanco()) return;
+    gravando = true;
+    try {
+      const r = await criarLinkCartucho(acesso, { roteiro: c.rot, modo: c.modo });
+      if (r.erro) return aviso(t('app.cartucho.erro.' + (['muitos_links', 'roteiro_nao_concluido', 'roteiro_nao_encontrado'].includes(r.erro) ? r.erro : 'geral')));
+      const url = `${location.origin}${location.pathname}?r2=1#cartucho=${r.segredo}`;
+      abrirFolha(T.linkFolha(url, r.expira_em));
+    } catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  cart_link_copiar: async (a) => {
+    try { await navigator.clipboard.writeText(a); aviso(t('app.cartucho.link_copiado')); } catch (e) { const i = $('[data-campo="cart_url"]'); if (i) { i.focus(); i.select(); } }
+  },
+  cart_link_enviar: async (a) => {
+    try { if (navigator.share) await navigator.share({ title: 'FlipKin', url: a }); else await ACOES.cart_link_copiar(a); } catch (e) { /* a pessoa fechou a folha de compartilhar */ }
+  },
+  cart_links: async () => {
+    if (!comBanco() || gravando) return; gravando = true;
+    try { const r = await linksCartucho(acesso); abrirFolha(T.linksFolha((r && r.links) || [])); } catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  cart_link_cancelar: async (a) => {
+    if (!comBanco() || gravando) return; gravando = true;
+    try {
+      const r = await cancelarLinkCartucho(acesso, { link: a }); if (r.erro) aviso(t('app.cartucho.erro.geral')); else aviso(t('app.cartucho.link_cancelado'));
+      abrirFolha(T.linksFolha(((await linksCartucho(acesso)) || {}).links || []));
     } catch (e) { falhou(e); } finally { gravando = false; }
   },
   cart_codigo: async () => {
@@ -584,7 +623,7 @@ const ACOES = {
   aceite_ok: async () => { if (!$('#aceite [data-campo="aceite_marca"]').checked) return aviso(t('app.cad.falta_termos')); try { await C.aceitarPolitica(acesso); } catch (e) { return aviso(t('app.banco.falhou')); } const el = $('#aceite'); if (el) el.remove(); },
   cad_passo: (a) => { V.cad.passo = +a; abrirCadastro(); }, cad_email: async () => { const v = ($('[data-campo="cad_email"]').value || '').trim(); if (!/.+@.+\..+/.test(v)) return aviso(t('app.cad.email_errado')); try { await C.pedirLink(v, V.cad.lingua, bancoDoLink()); V.cad.enviado = true; abrirCadastro(); } catch (e) { aviso(t('app.cad.link_erro')); } },
   cad_lingua: async (a) => { V.cad.lingua = a; await carregarTextos(a); abrirCadastro(); }, cad_idade: (a) => { V.cad.idade = a; abrirCadastro(); }, cad_pet: (a) => { V.cad.pet = a === '1'; abrirCadastro(); },
-  cad_fim: async () => { if (!V.cad.termos) return aviso(t('app.cad.falta_termos')); if (acesso && acesso.sessao) { try { await C.criarPessoa(acesso, { nome: V.cad.nome.trim(), lingua: V.cad.lingua, maior: V.cad.idade === 'adulto' }); } catch (e) { return aviso(t('app.banco.falhou')); } if (!(await lerDoBanco())) return; await resgatarVincular(); } else { E.pessoa.nome = V.cad.nome.trim(); E.pessoa.lingua = V.cad.lingua; E.pessoa.cadastrado = true; salvar(); } const destino = V.cad.pet ? 'console' : 'painel'; V.cad = null; $('#cad').remove(); if (location.hash === '#cadastro') history.replaceState(null, '', location.pathname); trocarLingua(E.pessoa.lingua).then(() => { ir(destino); if (!jaViu()) setTimeout(passeio, 500); }); },
+  cad_fim: async () => { if (!V.cad.termos) return aviso(t('app.cad.falta_termos')); if (acesso && acesso.sessao) { try { await C.criarPessoa(acesso, { nome: V.cad.nome.trim(), lingua: V.cad.lingua, maior: V.cad.idade === 'adulto' }); } catch (e) { return aviso(t('app.banco.falhou')); } if (!(await lerDoBanco())) return; await resgatarVincular(); await resgatarCartucho(); } else { E.pessoa.nome = V.cad.nome.trim(); E.pessoa.lingua = V.cad.lingua; E.pessoa.cadastrado = true; salvar(); } const destino = V.cad.pet ? 'console' : 'painel'; V.cad = null; $('#cad').remove(); if (location.hash === '#cadastro') history.replaceState(null, '', location.pathname); trocarLingua(E.pessoa.lingua).then(() => { ir(destino); if (!jaViu()) setTimeout(passeio, 500); }); },
 };
 document.addEventListener('click', (ev) => {
   const el = ev.target.closest('[data-acao]'); if (!el || el.disabled) return;
@@ -681,7 +720,8 @@ function passeio() {
 (async () => {
   const link = C.lerLink();
   if (link.vincular) C.guardarVincular(link.vincular);
-  if (link.entrar || link.vincular || link.telegram) C.limparEndereco();
+  if (link.cartucho) { C.guardarCartucho(link.cartucho); cartuchosLiberados(); }   // o ?r2=1 do link fica guardado antes de o endereço ser limpo
+  if (link.entrar || link.vincular || link.telegram || link.cartucho) C.limparEndereco();
   // Com login guardado (ou link de entrada), ler o banco leva alguns segundos: até lá a tela não pode ficar vazia (relato do Rodrigo, 06/12).
   if (acesso || link.entrar) $('#tela').innerHTML = '<div class="abrindo" role="status" aria-label="FlipKin"><div class="logo"><p class="word">FlipKin</p><span class="bars"><i></i><i></i><i></i><i></i></span></div></div>';
   if (link.entrar) await entrarPeloLink(link.entrar);
@@ -697,6 +737,7 @@ function passeio() {
   }
   iniciarConsole({ get E() { return E; }, salvar, mudou: (o) => { desenhar(); if (o === 'ligou') aviso(t('app.pilhas.ligado')); if (o === 'hibernou') aviso(t('app.pilhas.hibernando')); if (o === 'tirou') aviso(t('app.pilhas.tirou')); } });
   desenhar();   // de novo, agora com o console carregado (na web ele fica à direita)
+  if (acesso && acesso.sessao && C.lerCartucho() && E.pessoa.cadastrado !== false) await resgatarCartucho();   // link de cartucho de quem já estava entrado
   if (location.hash === '#cadastro' || E.pessoa.cadastrado === false || V.cad || (link.vincular && !acesso) || (!acesso && !exemploEscolhido())) abrirCadastro();
   else if (!jaViu()) setTimeout(passeio, 700);   // primeira entrada: o passeio pelo app
 })();

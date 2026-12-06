@@ -324,7 +324,11 @@
     "data_futura": "Esse dia ainda não chegou. Use <code>/folga hoje</code> ou um dia que já passou."
   },
   "lingua": {
-    "nome": { "pt": "Português", "en": "English", "es": "Español" },
+    "nome": {
+      "pt": "Português",
+      "en": "English",
+      "es": "Español"
+    },
     "atual": "🌐 Língua de agora: <b>{nome}</b>.\nPara trocar a qualquer momento: <code>/lingua pt</code>, <code>/lingua en</code> ou <code>/lingua es</code>. Vale também no app.",
     "trocada": "🌐 Pronto! Agora eu falo em <b>{nome}</b>. Para trocar de novo, a qualquer momento: <code>/lingua</code>.",
     "uso": "Use <code>/lingua pt</code> (português), <code>/lingua en</code> (English) ou <code>/lingua es</code> (español)."
@@ -957,9 +961,11 @@
         "ja_enviado": "Você já enviou este cartucho a essa pessoa e ela ainda não abriu.",
         "roteiro_nao_concluido": "Só um roteiro concluído pode ir completo.",
         "muitos_envios": "Muitos envios hoje. Tente de novo amanhã.",
-        "caixa_cheia": "A caixa dessa pessoa está cheia.",
+        "caixa_cheia": "Sua caixa de Recebidos está cheia.",
         "roteiro_nao_encontrado": "Não achei esse roteiro.",
-        "geral": "Não deu para enviar agora."
+        "geral": "Não deu para gerar o link agora.",
+        "muitos_links": "Você já tem 10 links ativos. Cancele algum.",
+        "link_invalido": "Este link não vale mais (venceu, foi cancelado ou já foi usado por 5 pessoas)."
       },
       "recebidos": "Recebidos",
       "recebidos_n": "Cartuchos esperando por você: {n}",
@@ -976,7 +982,7 @@
       "bloqueado": "Recusado. Essa pessoa não consegue mais te enviar cartuchos.",
       "todos_em_roteiro": "Todos os livros já estão em roteiros seus.",
       "nao_achou": "Essa entrega não está mais aqui.",
-            "abrir": "Abrir",
+      "abrir": "Abrir",
       "caixa_titulo": "Chegou uma caixa para você",
       "caixa_de": "DE:",
       "caixa_para": "PARA:",
@@ -985,7 +991,20 @@
       "caixa_som_off": "Som: desligado",
       "caixa_depois": "Decidir depois",
       "caixa_aberta": "O cartucho saiu da caixa.",
-      "falhou": "Não deu para abrir agora."
+      "falhou": "Não deu para abrir agora.",
+      "link_botao": "Gerar link (vale 7 dias, até 5 pessoas)",
+      "link_titulo": "Link do cartucho",
+      "link_explica": "Quem abrir o link recebe uma cópia nos Recebidos. Vale 7 dias e até 5 pessoas. Você pode cancelar quando quiser.",
+      "link_copiar": "Copiar link",
+      "link_copiado": "Link copiado.",
+      "link_compartilhar": "Compartilhar",
+      "link_valido": "Vale até {data} · usado {usos} de {max}",
+      "links_botao": "Meus links",
+      "links_titulo": "Seus links ativos",
+      "links_vazio": "Nenhum link ativo.",
+      "link_cancelar": "Cancelar link",
+      "link_cancelado": "Link cancelado.",
+      "link_aberto": "Você recebeu um cartucho por link."
     },
     "compartilhar": {
       "botao": "Compartilhar meu progresso",

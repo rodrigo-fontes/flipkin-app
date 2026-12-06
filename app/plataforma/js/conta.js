@@ -2,7 +2,7 @@
 // token de uso único no fragmento do endereço (#entrar=…), o app o troca por uma sessão (função `conta`) e a guarda só neste
 // aparelho. O bot e o app se ligam por um botão: o app pede um código curto (função `vinculo`) e abre o Telegram com ele.
 // Tudo aqui é puro: o `fetch` e o armazenamento entram como argumento, para testar sem rede.
-import { BANCOS } from './banco.js?v=301032c';
+import { BANCOS } from './banco.js?v=4a32d67';
 
 const SESSAO = 'flipkin.sessao', QUAL = 'flipkin.banco', VINCULAR = 'flipkin.vincular';
 const LINGUAS = ['pt', 'en', 'es'];
@@ -11,7 +11,7 @@ const erro = (codigo, status) => Object.assign(new Error('conta'), { codigo, sta
 
 // O que o endereço traz: o token do e-mail (#entrar=…&tipo=…&l=pt&b=teste) e o código do botão do bot (?vincular=…).
 export function lerLink(local = globalThis.location) {
-  const r = { entrar: null, vincular: null, telegram: null, banco: null };
+  const r = { entrar: null, vincular: null, telegram: null, banco: null, cartucho: null };
   try {
     const h = new URLSearchParams(String(local.hash || '').replace(/^#/, ''));
     const token = h.get('entrar'), tipo = h.get('tipo'), l = h.get('l'), b = h.get('b');
@@ -19,6 +19,8 @@ export function lerLink(local = globalThis.location) {
       r.entrar = { token, tipo, lingua: LINGUAS.includes(l) ? l : null, banco: BANCOS[b] ? b : null };
     }
     // Aberto dentro do Telegram, o endereço traz a assinatura do Telegram (tgWebAppData); o app só a repassa para a função conta conferir.
+    const ct = h.get('cartucho');
+    if (ct && /^[0-9a-f]{64}$/.test(ct)) r.cartucho = ct;
     const tg = h.get('tgWebAppData');
     if (tg && tg.length >= 20 && tg.length <= 3500) r.telegram = tg;
     const busca = new URLSearchParams(String(local.search || ''));
@@ -53,6 +55,11 @@ export function esquecerSessao(armazem = globalThis.localStorage) { try { armaze
 export function guardarVincular(codigo, armazem = globalThis.sessionStorage) { try { armazem.setItem(VINCULAR, codigo); } catch (e) { /* */ } }
 export function lerVincular(armazem = globalThis.sessionStorage) { try { const c = armazem.getItem(VINCULAR); return /^[0-9a-f]{24}$/.test(c || '') ? c : null; } catch (e) { return null; } }
 export function esquecerVincular(armazem = globalThis.sessionStorage) { try { armazem.removeItem(VINCULAR); } catch (e) { /* */ } }
+
+// O link de cartucho (7 dias, 5 usos) também espera a pessoa entrar: fica na aba até valer.
+export function guardarCartucho(segredo, armazem = globalThis.sessionStorage) { try { armazem.setItem('flipkin.cartucho', segredo); } catch (e) { /* */ } }
+export function lerCartucho(armazem = globalThis.sessionStorage) { try { const c = armazem.getItem('flipkin.cartucho'); return /^[0-9a-f]{64}$/.test(c || '') ? c : null; } catch (e) { return null; } }
+export function esquecerCartucho(armazem = globalThis.sessionStorage) { try { armazem.removeItem('flipkin.cartucho'); } catch (e) { /* */ } }
 
 async function chamar(banco, funcao, corpo, sessao, buscar) {
   let r;
