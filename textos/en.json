@@ -171,6 +171,16 @@
     "abandonado": "Abandoned"
   },
   "registro": {
+    "estudo_unidade": "📚 {unidade}: {lidas} of {total} pages",
+    "estudo_unidade_fim": "✅ {unidade}: unit done ({total} pages)",
+    "estudo_tudo": "🎓 You have read all the material for {materia}. Good luck!",
+    "estudo_falta": "🗓 {paginas} left until the exam, on {data} ({dias}).",
+    "estudo_falta_sem_prova": "{paginas} left in the study path.",
+    "unidade_inexistente": "I couldn't find unit {n}. This study path has {total} with a page range.",
+    "unidade_ja_lida": "You are already past the end of <b>{unidade}</b>.",
+    "sem_unidades": "This study path has no units with a page range yet. Set them in the app, under Edit study path.",
+    "nao_e_estudo": "The active path is not a study path. Use /li with the page, for example: <code>/li 120</code>",
+    "sem_roteiro": "You have no active path.",
     "salvo": "✅ <b>{titulo}</b> · page {pagina} of {total} ({progresso})",
     "sessao": "📖 {paginas} today",
     "salvo_outro_dia": "✅ Logged on {data}: <b>{titulo}</b>, page {pagina}.",

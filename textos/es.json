@@ -171,6 +171,16 @@
     "abandonado": "Abandonado"
   },
   "registro": {
+    "estudo_unidade": "📚 {unidade}: {lidas} de {total} páginas",
+    "estudo_unidade_fim": "✅ {unidade}: unidad completada ({total} páginas)",
+    "estudo_tudo": "🎓 Leíste todo el material de {materia}. ¡Mucho éxito!",
+    "estudo_falta": "🗓 Faltan {paginas} para el examen, el {data} ({dias}).",
+    "estudo_falta_sem_prova": "Faltan {paginas} en el plan.",
+    "unidade_inexistente": "No encontré la unidad {n}. Este plan tiene {total} con rango de páginas.",
+    "unidade_ja_lida": "Ya pasaste el final de <b>{unidade}</b>.",
+    "sem_unidades": "Este plan aún no tiene unidades con rango de páginas. Defínelas en la app, en Editar plan.",
+    "nao_e_estudo": "El plan activo no es de estudio. Usa /li con la página, por ejemplo: <code>/li 120</code>",
+    "sem_roteiro": "No tienes un plan activo.",
     "salvo": "✅ <b>{titulo}</b> · página {pagina} de {total} ({progresso})",
     "sessao": "📖 {paginas} hoy",
     "salvo_outro_dia": "✅ Registrado el {data}: <b>{titulo}</b>, página {pagina}.",

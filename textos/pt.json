@@ -171,6 +171,16 @@
     "abandonado": "Abandonado"
   },
   "registro": {
+    "estudo_unidade": "📚 {unidade}: {lidas} de {total} páginas",
+    "estudo_unidade_fim": "✅ {unidade}: unidade concluída ({total} páginas)",
+    "estudo_tudo": "🎓 Você leu todo o material de {materia}. Bons estudos!",
+    "estudo_falta": "🗓 Faltam {paginas} até a prova, em {data} ({dias}).",
+    "estudo_falta_sem_prova": "Faltam {paginas} no roteiro.",
+    "unidade_inexistente": "Não achei a unidade {n}. Este roteiro tem {total} com intervalo de páginas.",
+    "unidade_ja_lida": "Você já passou do fim de <b>{unidade}</b>.",
+    "sem_unidades": "Este roteiro ainda não tem unidades com intervalo de páginas. Defina no app, em Editar roteiro.",
+    "nao_e_estudo": "O roteiro ativo não é de estudo. Use /li com a página, por exemplo: <code>/li 120</code>",
+    "sem_roteiro": "Você não tem um roteiro ativo.",
     "salvo": "✅ <b>{titulo}</b> · página {pagina} de {total} ({progresso})",
     "sessao": "📖 {paginas} hoje",
     "salvo_outro_dia": "✅ Registrado em {data}: <b>{titulo}</b>, página {pagina}.",
