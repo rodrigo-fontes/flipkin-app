@@ -1,21 +1,21 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=4c345c6';
-import * as T from './telas.js?v=4c345c6';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=4c345c6';
-import { cartuchosLiberados } from './recursos.mjs?v=4c345c6';
-import { apelidoValido } from './apelido.mjs?v=4c345c6';
-import { abrirCaixa } from './caixa.mjs?v=4c345c6';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=4c345c6';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=4c345c6';
-import { ESPECIES } from '../../pets/especies.mjs?v=4c345c6';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=4c345c6';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=4c345c6';
-import * as Estojo from './estojo.js?v=4c345c6';
-import * as C from './conta.js?v=4c345c6';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=4c345c6';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=4c345c6';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=4c345c6';
-import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=4c345c6';
+import * as D from './dados.js?v=e86520f';
+import * as T from './telas.js?v=e86520f';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=e86520f';
+import { cartuchosLiberados } from './recursos.mjs?v=e86520f';
+import { apelidoValido } from './apelido.mjs?v=e86520f';
+import { abrirCaixa } from './caixa.mjs?v=e86520f';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=e86520f';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=e86520f';
+import { ESPECIES } from '../../pets/especies.mjs?v=e86520f';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=e86520f';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=e86520f';
+import * as Estojo from './estojo.js?v=e86520f';
+import * as C from './conta.js?v=e86520f';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=e86520f';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=e86520f';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=e86520f';
+import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=e86520f';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null };
@@ -24,7 +24,11 @@ let textos = { lingua: 'pt', catalogo: {} };
 // Livro que folheia na tela de espera (SVG pixelado; só se mexe para quem não pediu menos movimento, ver .livro-anim no CSS).
 const LIVRO_ABRINDO = '<svg class="livro-anim" viewBox="0 0 64 40" width="128" height="80" aria-hidden="true" style="shape-rendering:crispEdges"><rect x="1" y="5" width="62" height="32" fill="#2a2270"/><rect x="4" y="7" width="27" height="28" fill="#e9e6ff"/><rect x="33" y="7" width="27" height="28" fill="#c9c2ff"/><rect x="31" y="5" width="2" height="32" fill="#14122e"/>' + [0, 1, 2].map((i) => `<g class="fl" style="animation-delay:${i * 0.45}s"><rect x="33" y="7" width="27" height="28" fill="#fff"/><rect x="36" y="12" width="18" height="2" fill="#8f82ff"/><rect x="36" y="17" width="21" height="2" fill="#c9c2ff"/><rect x="36" y="22" width="15" height="2" fill="#c9c2ff"/></g>`).join('') + '</svg>';
 const comRenovacao = (a) => { if (a && a.sessao) a.renovar = () => C.renovar(a); return a; };
+// ?b=producao (ou ?b=teste) no endereço pede aquele banco: o acesso guardado de OUTRO banco não vale nele, então esta visita começa
+// pela tela de entrada daquele banco (o que está guardado no aparelho não é apagado) (#562).
+const bancoPedido = C.lerLink().banco || null;
 let acesso = lerChave() || comRenovacao(C.lerSessao());
+if (acesso && bancoPedido && acesso.banco !== bancoPedido) acesso = null;
 const tgEstado = { ligado: null, esperando: false }; let tgTimer = null;
 // Com a chave do banco, as mudanças do console (pilhas, ligar e hibernar, usar, cartucho encaixado) vão para o banco,
 // na ordem certa; o resto ainda fica só neste aparelho (Issue #135). Sem chave, tudo fica no aparelho.
@@ -287,7 +291,7 @@ async function resgatarCartucho() {
     await lerRecebidos(); desenhar(); aviso(t('app.cartucho.link_aberto')); await ACOES.cart_abrir(r.entrega);
   } catch (e) { aviso(t('app.cartucho.erro.link_invalido')); }
 }
-const bancoDoLink = () => (acesso && acesso.banco) || C.bancoSalvo();
+const bancoDoLink = () => (acesso && acesso.banco) || bancoPedido || C.bancoSalvo();
 const cadastroNovo = (lingua) => ({ passo: 2, nome: '', lingua: lingua || linguaAtual(), idade: null, pet: null, termos: false });
 // A pessoa tocou no link do e-mail: troca o token por sessão. Conta que já existe entra direto; conta nova faz o cadastro.
 async function entrarPeloGoogle(g) {

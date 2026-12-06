@@ -2,7 +2,7 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link da /traca),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=4c345c6';
+import { PAGINA_FOTO } from './exemplo.mjs?v=e86520f';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -14,6 +14,17 @@ const FASES = ['ovo', 'larvinha', 'lagarta', 'casulo', 'mariposa', 'sabia', 'cam
 const PAISES = { 'Rússia': 'RU', 'EUA': 'US', 'Estados Unidos': 'US', 'França': 'FR', 'Tchéquia': 'CZ', 'Itália': 'IT', 'Argentina': 'AR',
   'Reino Unido': 'GB', 'Áustria': 'AT', 'Grécia': 'GR', 'China': 'CN', 'Índia': 'IN', 'Japão': 'JP', 'Alemanha': 'DE', 'Espanha': 'ES',
   'Brasil': 'BR', 'Colômbia': 'CO', 'México': 'MX', 'Portugal': 'PT', 'Irlanda': 'IE', 'Canadá': 'CA', 'Chile': 'CL', 'Peru': 'PE' };
+// O quadro de conquistas (as mesmas 44 do bot, na ordem de bot_conquistas): as ganhas com a data e as que faltam, para a pessoa
+// ver o que dá para ganhar. As secretas só aparecem depois de ganhas, como no bot. O nome vem de conquistas.itens.<chave>.nome.
+export const CONQUISTAS = ['inspirado', 'sprint', 'dia50', 'dia100', 'semana300', 'mes1000', 'primeira', 'seq7', 'habito21', 'seq30', 'seq100', 'devagar25', 'fds4', 'pag1000', 'pag5000', 'pag10000', 'livro1', 'livro5', 'livro10', 'livro20', 'madrugador', 'coruja', 'almoco', 'fenix', 'voltaporcima', 'relampago', 'elefante', 'escriba', 'colecionador', 'cacador', 'critico', 'cronometro', 'cronometro10', 'desafio', 'desafio3', 'calhamaco', 'russa', 'secao', 'explorador', 'paises5', 'paises10', 'continentes', 'seculos5', 'antigo'];
+export const CONQUISTAS_SECRETAS = ['madrugador', 'coruja', 'fenix'];
+export function conquistasDoQuadro(ganhas) {
+  const porChave = new Map((ganhas || []).map((k) => [k.chave, k]));
+  const linha = (chave, k) => ({ chave, nome: chave.replace(/_/g, ' '), data: k ? ddmm(k.ganha_em).slice(0, 5) : '', cor: '#ffd23f', marca: k ? '★' : '🔒', ganha: !!k });
+  const conhecidas = CONQUISTAS.filter((c) => porChave.has(c) || !CONQUISTAS_SECRETAS.includes(c)).map((c) => linha(c, porChave.get(c)));
+  const outras = [...porChave.keys()].filter((c) => !CONQUISTAS.includes(c)).map((c) => linha(c, porChave.get(c)));   // chave que o app ainda não conhece
+  return [...conhecidas, ...outras];
+}
 const pais = (nome) => (nome ? PAISES[nome] || nome : null);
 const ddmm = (iso) => (iso ? `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)}` : null);
 
@@ -145,7 +156,7 @@ export function doBanco(b) {
     nivel: b.nivel && Number.isInteger(b.nivel.nivel) ? { nivel: b.nivel.nivel, pontos: b.nivel.pontos, de: b.nivel.de, ate: b.nivel.ate } : null,
     notas: (b.notas || []).map((n) => ({ ...n, pagina: n.pagina ?? null })),
     citacoes: (b.citacoes || []).map((x) => ({ ...x, cor: x.cor || 'amarelo', favorita: !!x.favorita })),
-    conquistas: (b.conquistas || []).map((k) => ({ nome: k.chave.replace(/_/g, ' '), data: ddmm(k.ganha_em).slice(0, 5), cor: '#ffd23f', marca: '★', ganha: true })),
+    conquistas: conquistasDoQuadro(b.conquistas || []),
     catalogo: [], paginaFoto: PAGINA_FOTO.slice(),
   };
 }

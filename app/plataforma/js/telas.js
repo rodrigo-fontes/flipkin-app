@@ -1,12 +1,12 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=4c345c6';
-import * as D from './dados.js?v=4c345c6';
-import { t, num, data, diasDaSemana } from './textos.js?v=4c345c6';
-import { esc } from './ui.js?v=4c345c6';
-import { ESPECIES } from '../../pets/especies.mjs?v=4c345c6';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=4c345c6';
-import { VERSAO_APP } from './versoes.mjs?v=4c345c6';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=e86520f';
+import * as D from './dados.js?v=e86520f';
+import { t, num, data, diasDaSemana } from './textos.js?v=e86520f';
+import { esc } from './ui.js?v=e86520f';
+import { ESPECIES } from '../../pets/especies.mjs?v=e86520f';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=e86520f';
+import { VERSAO_APP } from './versoes.mjs?v=e86520f';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -564,13 +564,14 @@ export function novoRoteiro(E, novo) {
 
 // ---------- MAPA ----------
 export function mapa(E) {
-  const { vistos, planejados } = D.passaporte(E), cores = ['#ffd23f', '#e85a3c', '#3aa6e8', '#fdfaf0', '#4fae32'];
+  const { vistos, planejados } = D.passaporte(E), semPais = D.todosLivros(E).filter((l) => l.status === 'lido' && !l.pais).length, cores = ['#ffd23f', '#e85a3c', '#3aa6e8', '#fdfaf0', '#4fae32'];
   const nomePais = (c) => { try { return new Intl.DisplayNames([E.pessoa.lingua], { type: 'region' }).of(c); } catch (e) { return c; } };
   const total = vistos.length + planejados.length, pct = total ? Math.round((vistos.length / total) * 100) : 0;
   const pais = (p, i, visto) => `<div class="pais${visto ? '' : ' nao'}" style="--cor:${visto ? cores[i % 5] : '#c9c2ff'}"><span class="bandeira" aria-hidden="true">${bandeira(p) || esc(p)}</span><b>${esc(nomePais(p))}</b><small>${esc(visto ? t('app.estante.selo.lido') : t('app.mapa.no_roteiro'))}</small></div>`;
   return topo(E, t('app.mapa.titulo'), t('app.mapa.sub')) + `<div class="miolo">
     <section class="cartao heroi linha" style="gap:16px">${ico('mapa', '#ffd23f')}<div style="flex:1"><p class="rot">${esc(t('app.mapa.paises'))}</p><b class="grande">${vistos.length}/${total}</b>
       <div class="barra" role="img" aria-label="${pct}%"><i style="width:${pct}%"></i></div></div></section>
+    ${semPais ? `<p class="fraco">${esc(t('app.mapa.sem_pais', { n: num(semPais) }, semPais))}</p>` : ''}
     <section class="cartao mundo-cartao">${mundoSvg(vistos, planejados, paisDoFuso(E.pessoa.fuso), t('app.mapa.mundo_alt', { lidos: num(vistos.length), total: num(total) }))}
       <p class="mundo-leg"><span><i class="l"></i>${esc(t('app.mapa.leg_lido'))}</span><span><i class="r"></i>${esc(t('app.mapa.leg_roteiro'))}</span><span><i class="o"></i>${esc(t('app.mapa.leg_outro'))}</span>${paisDoFuso(E.pessoa.fuso) ? `<span><i class="c"></i>${esc(t('app.mapa.leg_casa'))}</span>` : ''}</p></section>
     <p class="rot">${esc(t('app.mapa.passaporte'))}</p>
@@ -578,6 +579,10 @@ export function mapa(E) {
   </div>`;
 }
 
+// Nome e descrição de uma conquista do banco: os textos do bot (conquistas.itens.<chave>), na língua da pessoa.
+const textoConquista = (c, campo) => { if (!c.chave) return null; const k = `conquistas.itens.${c.chave}.${campo}`, v = t(k); return v && v !== k ? v : null; };
+const nomeConquista = (c) => textoConquista(c, 'nome') || c.nome;
+const descConquista = (c) => textoConquista(c, 'desc') || c.progresso || '';
 // ---------- MAIS ----------
 export function mais(E, sub, estado = {}) {
   if (sub === 'mural') return mural(E, estado.filtroMural || 'todas');
@@ -587,7 +592,7 @@ export function mais(E, sub, estado = {}) {
   if (sub === 'conquistas') { const g = E.conquistas.filter((c) => c.ganha).length; return topo(E, t('app.conquistas.titulo'), t('app.conquistas.sub'), 'mais') + `<div class="miolo">
     ${E.conquistas.length ? `<section class="cartao heroi linha" style="gap:14px">${ico('conquistas', '#ffd23f')}<div style="flex:1"><span class="forte">${esc(t('app.conquistas.de', { n: num(g), total: num(E.conquistas.length) }))}</span>
       <div class="barra"><i style="width:${Math.round((g / E.conquistas.length) * 100)}%"></i></div></div></section>
-    <div class="conq">${E.conquistas.map((c) => `<div class="medalha${c.ganha ? ' ganha' : ''}"><div class="ic ${c.ganha ? '' : 'nao'}" style="background:${c.cor}">${esc(c.marca)}</div><div class="nome">${esc(c.nome)}</div><small>${esc(c.ganha ? c.data : c.progresso)}</small></div>`).join('')}</div>`
+    <div class="conq">${E.conquistas.map((c) => `<div class="medalha${c.ganha ? ' ganha' : ''}"><div class="ic ${c.ganha ? '' : 'nao'}" style="background:${c.cor}">${esc(c.marca)}</div><div class="nome">${esc(nomeConquista(c))}</div><small>${esc(c.ganha ? c.data : descConquista(c))}</small></div>`).join('')}</div>`
       : vazio('conquistas', '#ffd23f', t('app.conquistas.vazio'))}</div>`; }
   if (sub === 'ajustes') return ajustes(E);
   if (sub === 'retrospectiva') return forma === 'web' ? retrospectiva(E, estado.ano) : soWeb(E, t('app.retro.titulo'));

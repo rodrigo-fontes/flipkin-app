@@ -796,6 +796,10 @@
       "passaporte": "PASSPORT",
       "no_roteiro": "PLANNED",
       "mundo_alt": "Dot world map: {lidos} of {total} countries with reading",
+      "sem_pais": {
+        "um": "{n} read book still has no author country, so it is not on the map.",
+        "outros": "{n} read books still have no author country, so they are not on the map."
+      },
       "leg_lido": "READ",
       "leg_roteiro": "IN A ROUTE",
       "leg_outro": "NOT YET",

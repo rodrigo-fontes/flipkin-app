@@ -796,6 +796,10 @@
       "passaporte": "PASSAPORTE",
       "no_roteiro": "NO ROTEIRO",
       "mundo_alt": "Mapa-múndi de pontos: {lidos} de {total} países com leitura",
+      "sem_pais": {
+        "um": "{n} livro lido ainda sem país do autor: ele não aparece no mapa.",
+        "outros": "{n} livros lidos ainda sem país do autor: eles não aparecem no mapa."
+      },
       "leg_lido": "LIDO",
       "leg_roteiro": "NO ROTEIRO",
       "leg_outro": "AINDA NÃO",
