@@ -8,7 +8,7 @@
 // Textos vêm do catálogo (textos/<lingua>.json, seções `cartucho` e `unidades`), passado por quem chama.
 // Fonte das letras de gibi: Bangers (quem mostra o SVG carrega a fonte; sem ela, cai em Impact).
 
-import { ilustrar, tomDaEspecie } from './ilustracoes.mjs?v=a880791';
+import { ilustrar, tomDaEspecie } from './ilustracoes.mjs?v=2d2a61e';
 
 export const LARGURA_ROTULO = 200, ALTURA_ROTULO = 190;
 export const CENARIOS = ['raios', 'ceu', 'mar', 'montanhas', 'cidade', 'floresta', 'espaco'];
@@ -199,10 +199,12 @@ const ARTE = { y0: 34, y1: 166, horizonte: 140 };
 const K = 200 / 168, CENA = `translate(${(-16 * K).toFixed(2)} ${(ARTE.horizonte - 168 * K).toFixed(2)}) scale(${K.toFixed(4)})`;
 const PIXEL = "Silkscreen, 'Courier New', monospace";
 
-// dados: { semente, especie, estado, roteiro, pessoa, numero, livros, paginas, paises: ['BR', …], paisesTotal,
+// dados: { semente, especie, estado, roteiro, materia?, pessoa, numero, livros, paginas, paises: ['BR', …], paisesTotal,
 //          tema, data, citacao, lingua, textos }
+// `materia` (roteiro de estudo, #476): quando vem, a faixa do título mostra a matéria no lugar do nome do roteiro. Sem desenho novo.
 export function rotulo(dados) {
   const { semente, especie, roteiro = '', pessoa = '', numero = 1, livros = 0, paginas = 0, tema = null, lingua = 'pt', textos: cat = {} } = dados;
+  const titulo = String(dados.materia || '').trim() || roteiro;      // o que vai na faixa e na descrição (#476)
   const estado = ESTADOS.includes(dados.estado) ? dados.estado : 'andamento';
   const a = arte(semente, especie.id);
   const p = a.paleta;
@@ -211,7 +213,7 @@ export function rotulo(dados) {
   const num = new Intl.NumberFormat(lingua);
   const out = [];
 
-  out.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 190" width="200" height="190" role="img" aria-label="${esc(caber(roteiro, 60))}">`);
+  out.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 190" width="200" height="190" role="img" aria-label="${esc(caber(titulo, 60))}">`);
   out.push(`<defs><clipPath id="${id}c"><rect x="0" y="${ARTE.y0}" width="200" height="${ARTE.y1 - ARTE.y0}"/></clipPath>` +
     `<pattern id="${id}retc" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="2" cy="2" r="1.1" fill="#fff" opacity=".6"/></pattern></defs>`);
   out.push('<rect width="200" height="190" fill="#fdfaf0"/>');
@@ -279,7 +281,7 @@ export function rotulo(dados) {
   const faixa = estado === 'concluido' ? ouro : p.faixa;
   const corNome = estado === 'concluido' || p.faixa === '#ffd23f' ? '#fff' : '#ffd23f';
   out.push(`<rect x="0" y="0" width="200" height="${ARTE.y0}" fill="${faixa}"/>`);
-  const nome = caber(roteiro, 30).toUpperCase(), n_ = [...nome].length;
+  const nome = caber(titulo, 30).toUpperCase(), n_ = [...nome].length;
   const tam = n_ > 22 ? 14 : n_ > 14 ? 18 : 23, yNome = 17 + tam * 0.36;
   out.push(`<text x="101.5" y="${yNome + 1.5}" text-anchor="middle" font-family="${LETRA}" font-size="${tam}" letter-spacing=".8" fill="#111" stroke="#111" stroke-width="4.5" stroke-linejoin="round"${ajustar(nome, tam, 188, 0.68)}>${esc(nome)}</text>` +
     `<text x="100" y="${yNome}" text-anchor="middle" font-family="${LETRA}" font-size="${tam}" letter-spacing=".8" fill="${corNome}" stroke="#111" stroke-width="3.2" stroke-linejoin="round" paint-order="stroke"${ajustar(nome, tam, 188, 0.68)}>${esc(nome)}</text>`);
@@ -309,7 +311,7 @@ export function cartucho(dados) {
   const pad = 1.2 * u, iw = rw - 2 * pad, ih = ry1 - ry0 - 2 * pad;
   const lw = Math.min(iw, ih * 200 / 190), lh = lw * 190 / 200;      // o SVG do rótulo encaixa como no app (meet)
   const out = [];
-  out.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(caber(dados.roteiro, 60))}">`);
+  out.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(caber(String(dados.materia || '').trim() || dados.roteiro, 60))}">`);
   out.push(`<defs><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>`);
   const r1 = 0.6 * u, r2 = 1.4 * u;
   out.push(`<path d="M${r1} 0 H${W - r1} Q${W} 0 ${W} ${r1} V${H - r2} Q${W} ${H} ${W - r2} ${H} H${r2} Q0 ${H} 0 ${H - r2} V${r1} Q0 0 ${r1} 0Z" fill="url(#${id}g)"/>`);

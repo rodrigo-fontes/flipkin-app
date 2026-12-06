@@ -1,11 +1,11 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import * as D from './dados.js?v=a880791';
-import { t, num, data, diasDaSemana } from './textos.js?v=a880791';
-import { esc } from './ui.js?v=a880791';
-import { ESPECIES } from '../../pets/especies.mjs?v=a880791';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=a880791';
-import { VERSAO_APP } from './versoes.mjs?v=a880791';
+import * as D from './dados.js?v=2d2a61e';
+import { t, num, data, diasDaSemana } from './textos.js?v=2d2a61e';
+import { esc } from './ui.js?v=2d2a61e';
+import { ESPECIES } from '../../pets/especies.mjs?v=2d2a61e';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=2d2a61e';
+import { VERSAO_APP } from './versoes.mjs?v=2d2a61e';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -54,7 +54,7 @@ const capaMini = (id, w = 46, h = 64) => `<span class="capa-mini" style="width:$
 
 export function dadosCartucho(E, r, textos) {
   const e = r.estado_app, c = r.cartucho, fav = E.citacoes.find((x) => x.roteiro_id === r.id && x.favorita);
-  return { semente: c.semente, especie: especie(c.especie), estado: c.estado, numero: c.numero, roteiro: nomeRoteiro(r), pessoa: E.pessoa.nome,
+  return { semente: c.semente, especie: especie(c.especie), estado: c.estado, numero: c.numero, roteiro: nomeRoteiro(r), materia: r.tipo === 'estudo' ? r.materia || '' : '', pessoa: E.pessoa.nome,
     livros: e.livros.length, paginas: e.painel.paginasRoteiro, paises: e.livros.filter((l) => l.status !== 'a_ler').map((l) => l.pais).filter(Boolean),
     paisesTotal: new Set(e.livros.map((l) => l.pais).filter(Boolean)).size, tema: c.tema || 'aventura', data: c.data, citacao: fav && fav.texto,
     lingua: textos.lingua, textos: textos.catalogo };
