@@ -1029,11 +1029,11 @@
       "lema": "PORTABLE READING SYSTEM",
       "chamada": "The app that gets you reading more.",
       "sub": "Shelf, plans, goals, world map and a quote wall. Want more? Switch on the little pet.",
-      "email": "SIGN IN OR CREATE YOUR ACCOUNT WITH EMAIL",
-      "receber_link": "Get a sign-in link",
-      "google": "Sign in with Google",
+      "email": "E-MAIL",
+      "receber_link": "Email me a sign-in link",
+      "google": "Continue with Google",
       "google_falhou": "Could not sign in with Google. Try again or use the e-mail link.",
-      "ver_exemplo": "Just look at the demo app",
+      "ver_exemplo": "Just look at the example app, no account",
       "link_enviado": "We sent a link to your email. Open it on your phone to sign in.",
       "link_erro": "I couldn’t send the link right now. Check your email and try again.",
       "link_velho": "That link has expired or was already used. Ask for a new one with your email.",
@@ -1059,7 +1059,9 @@
       "aceito": "I have read and accept the ",
       "aceito_link": "privacy policy",
       "falta_termos": "Please accept the privacy policy",
-      "comecar": "Start"
+      "comecar": "Start",
+      "ou": "or",
+      "email_ajuda": "You get a link by email. Tap it to sign in; if it is your first time, your account is created right away."
     },
     "banco": {
       "falhou": "Could not reach the database. Showing the last data on this device.",

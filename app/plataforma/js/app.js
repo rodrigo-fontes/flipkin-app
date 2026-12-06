@@ -1,20 +1,20 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=ac66b9c';
-import * as T from './telas.js?v=ac66b9c';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=ac66b9c';
-import { cartuchosLiberados } from './recursos.mjs?v=ac66b9c';
-import { abrirCaixa } from './caixa.mjs?v=ac66b9c';
-import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=ac66b9c';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=ac66b9c';
-import { ESPECIES } from '../../pets/especies.mjs?v=ac66b9c';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=ac66b9c';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=ac66b9c';
-import * as Estojo from './estojo.js?v=ac66b9c';
-import * as C from './conta.js?v=ac66b9c';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=ac66b9c';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=ac66b9c';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=ac66b9c';
-import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=ac66b9c';
+import * as D from './dados.js?v=749451d';
+import * as T from './telas.js?v=749451d';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=749451d';
+import { cartuchosLiberados } from './recursos.mjs?v=749451d';
+import { abrirCaixa } from './caixa.mjs?v=749451d';
+import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=749451d';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=749451d';
+import { ESPECIES } from '../../pets/especies.mjs?v=749451d';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=749451d';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=749451d';
+import * as Estojo from './estojo.js?v=749451d';
+import * as C from './conta.js?v=749451d';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=749451d';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=749451d';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=749451d';
+import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=749451d';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null };
@@ -284,9 +284,12 @@ function abrirCadastro() {
   el.innerHTML = ({
     1: `<div class="logo"><p class="word">FlipKin</p><span class="bars"><i></i><i></i><i></i><i></i></span></div><p class="lema">${esc(t('app.cad.lema'))}</p>
       <h1 class="grande">${esc(t('app.cad.chamada'))}</h1><p class="fraco">${esc(t('app.cad.sub'))}</p>
-      ${c.enviado ? `<div class="aviso-lcd">${esc(t('app.cad.link_enviado'))}</div>` : `<label class="campo"><span class="rot">${esc(t('app.cad.email'))}</span><input class="lcdin" data-campo="cad_email" type="email" autocomplete="email"></label><button class="btn cheio" data-acao="cad_email">${esc(t('app.cad.receber_link'))}</button>`}
-      ${c.enviado ? '' : `<button class="btn cheio" data-acao="cad_google">${esc(t('app.cad.google'))}</button>`}
-      <button class="btn ghost cheio" data-acao="cad_exemplo">${esc(t('app.cad.ver_exemplo'))}</button>`,
+      ${c.enviado ? `<div class="aviso-lcd" role="status">${esc(t('app.cad.link_enviado'))}</div>` : `<button class="btn cheio" data-acao="cad_google"><span class="g-selo"><svg class="g-logo" viewBox="0 0 48 48" width="22" height="22" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.3.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg></span>${esc(t('app.cad.google'))}</button>
+      <p class="ou" aria-hidden="true"><span>${esc(t('app.cad.ou'))}</span></p>
+      <label class="campo"><span class="rot">${esc(t('app.cad.email'))}</span><input class="lcdin" data-campo="cad_email" type="email" autocomplete="email" inputmode="email"></label>
+      <p class="fraco">${esc(t('app.cad.email_ajuda'))}</p>
+      <button class="btn cheio ghost" data-acao="cad_email">${esc(t('app.cad.receber_link'))}</button>`}
+      <button class="cad-exemplo" data-acao="cad_exemplo">${esc(t('app.cad.ver_exemplo'))}</button>`,
     2: `${passos}${h1('app.cad.sobre')}
       <label class="campo"><span class="rot">${esc(t('app.cad.nome'))}</span><input class="lcdin" data-campo="cad_nome" value="${esc(c.nome)}"></label>
       <div class="campo"><span class="rot">${esc(t('app.ajustes.lingua'))}</span><div class="seg">${[['pt', 'PORTUGUÊS'], ['en', 'ENGLISH'], ['es', 'ESPAÑOL']].map(([k, n]) => `<button aria-pressed="${c.lingua === k}" data-acao="cad_lingua" data-arg="${k}">${n}</button>`).join('')}</div></div>

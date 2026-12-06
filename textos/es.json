@@ -1029,11 +1029,11 @@
       "lema": "SISTEMA PORTÁTIL DE LECTURA",
       "chamada": "La app que te hace leer más.",
       "sub": "Estante, rutas, metas, mapamundi y mural de citas. ¿Quieres más? Enciende la mascota.",
-      "email": "ENTRA O CREA TU CUENTA CON EL CORREO",
-      "receber_link": "Recibir enlace de acceso",
-      "google": "Entrar con Google",
+      "email": "CORREO ELECTRÓNICO",
+      "receber_link": "Enviar enlace a mi correo",
+      "google": "Continuar con Google",
       "google_falhou": "No se pudo entrar con Google. Inténtalo de nuevo o usa el enlace por correo.",
-      "ver_exemplo": "Solo ver la app de ejemplo",
+      "ver_exemplo": "Solo mirar la app de ejemplo, sin cuenta",
       "link_enviado": "Te enviamos un enlace al correo. Ábrelo en el móvil para entrar.",
       "link_erro": "No pude enviar el enlace ahora. Revisa el correo e inténtalo de nuevo.",
       "link_velho": "Ese enlace venció o ya se usó. Pide uno nuevo con tu correo.",
@@ -1059,7 +1059,9 @@
       "aceito": "He leído y acepto la ",
       "aceito_link": "política de privacidad",
       "falta_termos": "Falta aceptar la política de privacidad",
-      "comecar": "Empezar"
+      "comecar": "Empezar",
+      "ou": "o",
+      "email_ajuda": "Recibes un enlace por correo. Tócalo para entrar; si es la primera vez, la cuenta se crea al instante."
     },
     "banco": {
       "falhou": "No pude leer la base ahora. Mostrando los últimos datos de este dispositivo.",
