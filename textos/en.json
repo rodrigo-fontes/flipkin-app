@@ -737,7 +737,9 @@
       "desfazer": "UNDO",
       "desfeito": "Back to {nome}.",
       "novo": "New plan",
-      "no_console": "Cartridge inserted"
+      "no_console": "Cartridge inserted",
+      "edicao_especial": "Special edition",
+      "voltar_a_este": "Go back to this roteiro"
     },
     "novo": {
       "titulo": "New plan",
@@ -945,6 +947,7 @@
       "quem": "Telegram, if you use the bot. Google (Gemini), only if you use voice, photo or ask the AI a question. Resend, for the sign-in emails.",
       "prazo_t": "How long each one keeps it",
       "p_supabase": "Supabase: while your account exists.",
+      "p_lixeira": "Roteiro trash: a roteiro you put in the trash is kept for 60 days and then permanently deleted (sooner, if you delete it yourself).",
       "p_gemini": "Google Gemini: up to 55 days, only to detect abuse and meet legal duties, and not used to train models.",
       "p_telegram": "Telegram: until you delete the messages or the account, under Telegram’s own policy.",
       "p_resend": "Resend: 30 days of email history.",
@@ -1260,6 +1263,13 @@
       "instalar_ligar": "Warn me again",
       "instalar_desligar": "Stop warning me",
       "falhou": "Couldn't save that choice right now."
+    },
+    "receber": {
+      "botao": "Receive a cartridge",
+      "titulo": "Receive a cartridge",
+      "explica": "Paste the link you received, or the 64-character code. The cartridge goes to your Received box.",
+      "campo": "Link or code",
+      "abrir": "Open cartridge"
     }
   },
   "avulso": {

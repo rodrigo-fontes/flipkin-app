@@ -1,11 +1,11 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import * as D from './dados.js?v=8bd2a82';
-import { t, num, data, diasDaSemana } from './textos.js?v=8bd2a82';
-import { esc } from './ui.js?v=8bd2a82';
-import { ESPECIES } from '../../pets/especies.mjs?v=8bd2a82';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=8bd2a82';
-import { VERSAO_APP } from './versoes.mjs?v=8bd2a82';
+import * as D from './dados.js?v=075a387';
+import { t, num, data, diasDaSemana } from './textos.js?v=075a387';
+import { esc } from './ui.js?v=075a387';
+import { ESPECIES } from '../../pets/especies.mjs?v=075a387';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=075a387';
+import { VERSAO_APP } from './versoes.mjs?v=075a387';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -105,7 +105,7 @@ export function privacidadeFolha(E) {
   return `<h2>${esc(t('app.privacidade.titulo'))}</h2><p class="fraco">${esc(t('app.privacidade.selo'))}</p>
     <section class="cartao"><p class="rot">${esc(t('app.privacidade.onde_t'))}</p><p class="fraco">${esc(t('app.privacidade.onde'))}</p></section>
     <section class="cartao"><p class="rot">${esc(t('app.privacidade.quem_t'))}</p><p class="fraco">${esc(t('app.privacidade.quem'))}</p></section>
-    <section class="cartao"><p class="rot">${esc(t('app.privacidade.prazo_t'))}</p>${['supabase', 'gemini', 'telegram', 'resend'].map((k) => `<p class="fraco">${esc(t('app.privacidade.p_' + k))}</p>`).join('')}<p class="fraco">${esc(t('app.privacidade.prazo_nota'))}</p></section>
+    <section class="cartao"><p class="rot">${esc(t('app.privacidade.prazo_t'))}</p>${['supabase', 'lixeira', 'gemini', 'telegram', 'resend'].map((k) => `<p class="fraco">${esc(t('app.privacidade.p_' + k))}</p>`).join('')}<p class="fraco">${esc(t('app.privacidade.prazo_nota'))}</p></section>
     <section class="cartao"><p class="rot">${esc(t('app.privacidade.pedir_t'))}</p><p class="fraco">${esc(t('app.privacidade.pedir'))}</p>${E && E.fonte === 'banco' ? `<button class="btn ghost sm" data-acao="apagar_abrir">${esc(t('app.apagar.botao'))}</button>` : ''}</section>
     <p class="fraco"><a href="https://flipkin.com.br/privacidade.html?lang=${esc(lingua)}" target="_blank" rel="noopener">${esc(t('app.privacidade.politica'))}</a></p>
     <button class="btn cheio" data-acao="fechar">${esc(t('app.geral.voltar'))}</button>`;
@@ -211,7 +211,7 @@ export function abas(E, aba, sub) {
 }
 
 // ---------- PAINEL ----------
-const semRoteiro = (E, titulo) => topo(E, titulo, '') + `<div class="miolo"><section class="cartao"><p class="forte">${esc(t('app.painel.sem_roteiro'))}</p><p class="fraco">${esc(t('app.painel.sem_roteiro_texto'))}</p></section><button class="btn cheio" data-acao="novo">${esc(t('app.roteiro.novo'))}</button></div>`;
+const semRoteiro = (E, titulo) => topo(E, titulo, '') + `<div class="miolo"><section class="cartao"><p class="forte">${esc(t('app.painel.sem_roteiro'))}</p><p class="fraco">${esc(t('app.painel.sem_roteiro_texto'))}</p></section><button class="btn cheio" data-acao="novo">${esc(t('app.roteiro.novo'))}</button>${E.fonte === 'banco' && E.cartuchos ? `<button class="btn cheio ghost" data-acao="receber_abrir">${esc(t('app.receber.botao'))}</button>` : ''}</div>`;
 
 // Meta do ano (#363): só com os dados do banco. Sem meta, um convite; com meta, o progresso, a situação e o ritmo que falta.
 const unidadeMeta = (tipo, n) => t(tipo === 'livros' ? 'unidades.livros' : 'unidades.paginas', { n: num(n) }, n);
@@ -429,10 +429,33 @@ export function lixeiraApagarFolha(E, ap) {
     <button class="btn ghost cheio" data-acao="lixeira_ver">${esc(t('app.lixeira.cancelar'))}</button>`;
 }
 // Aviso do Instalar (#518): só na primeira troca; "Não avisar de novo" vale neste aparelho.
+// Folha de detalhe do roteiro (#518): o roteiro só para ler, com o Instalar fixo no rodapé. Cartucho concluído é edição especial:
+// a arte inteira do FlipKin (gerada pelo app, nunca imagem de terceiros) e o selo. Já lido: "Voltar a este roteiro".
+export function roteiroFolha(E, rotId, textos) {
+  const r = D.roteiro(E, rotId); if (!r || r.lixeira_em) return '';
+  const e = r.estado_app, p = e.painel, especial = r.cartucho.estado === 'concluido', atual = !!r.cartucho.no_console;
+  const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+  return `<h2>${esc(nomeRoteiro(r))}</h2>${rotuloEstudo(r) ? `<p class="fraco">${esc(rotuloEstudo(r).replace(/^ · /, ''))}</p>` : ''}
+    <div class="capa-grande">${cartucho(dadosCartucho(E, r, textos))}${especial ? `<span class="selo-especial">${esc(t('app.roteiro.edicao_especial'))}</span>` : ''}</div>
+    <p class="fraco">${esc(t('app.roteiro.sub', { nome: nomeRoteiro(r), n: num(e.livros.length) }))} · ${esc(t('app.roteiro.termina'))}: ${esc(p.previsao ? data(p.previsao) : especial ? t('app.roteiro.concluido') : '—')}</p>
+    ${D.secoes(r).map((sc, k) => `<section class="cartao"><div class="linha secao"><span class="romano">${romanos[k] || k + 1}</span><span class="forte">${esc(sc.nome || t('app.roteiro.livros'))}</span><span class="pct">${Math.round((sc.lidas / (sc.total || 1)) * 100)}%</span></div>
+      <div class="barra fina"><i style="width:${Math.round((sc.lidas / (sc.total || 1)) * 100)}%"></i></div>
+      ${sc.livros.map(({ l }) => `<div class="item ${l.status}"><span class="lombada" style="background:${corDe(l.livro_id)}"></span><span class="titulo-livro">${esc(l.titulo)}</span>
+        ${l.paginas ? `<span class="fraco">${esc(t('unidades.paginas', { n: num(l.paginas) }, l.paginas))}</span>` : ''}<span class="fraco">${l.status === 'lendo' ? Math.round(l.progresso * 100) + '%' : ''}</span>
+        <span class="check ${l.status === 'lido' ? 'ok' : ''}">${l.status === 'lido' ? '✓' : l.status === 'lendo' ? '▶' : ''}</span></div>`).join('')}</section>`).join('')}
+    <div class="rodape-fixo">${atual ? `<p class="fraco">${esc(t('app.roteiro.atual'))}</p>` : `<button class="btn cheio" data-acao="instalar" data-arg="${esc(rotId)}">${esc(t(especial ? 'app.roteiro.voltar_a_este' : 'app.roteiro.instalar'))}</button>`}
+      <div class="linha" style="gap:8px">${forma === 'web' ? `<button class="btn ghost sm" data-acao="editar_roteiro" data-arg="${esc(rotId)}">${esc(t('app.editor.editar'))}</button>` : ''}<button class="btn ghost sm" data-acao="fechar">${esc(t('app.geral.voltar'))}</button></div></div>`;
+}
+// Estante vazia: receber um cartucho colando o link ou o código que a pessoa recebeu.
+export const receberFolha = (c) => `<h2>${esc(t('app.receber.titulo'))}</h2><p class="fraco">${esc(t('app.receber.explica'))}</p>
+  <label class="campo"><span class="rot">${esc(t('app.receber.campo'))}</span><input class="lcdin" data-campo="rc_texto" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc((c && c.texto) || '')}"></label>
+  <button class="btn cheio" data-acao="receber_ok">${esc(t('app.receber.abrir'))}</button>
+  <button class="btn cheio ghost" data-acao="cart_codigo">${esc(t('app.cartucho.codigo_botao'))}</button>
+  <button class="btn cheio ghost" data-acao="fechar">${esc(t('app.geral.voltar'))}</button>`;
 export function instalarFolha(E, rotId) {
   const novo = D.roteiro(E, rotId), atual = D.noConsole(E);
   if (!novo) return '';
-  return `<h2>${esc(t('app.roteiro.instalar_titulo'))}</h2><p class="forte">${esc(nomeRoteiro(novo))}</p>
+  return `<h2>${esc(t('app.roteiro.instalar_titulo'))}</h2><p class="forte">${esc(nomeRoteiro(novo))}</p>${novo.cartucho.estado === 'concluido' ? `<span class="selo-especial">${esc(t('app.roteiro.edicao_especial'))}</span>` : ''}
     <p class="fraco">${esc(t('app.roteiro.instalar_texto', { atual: nomeRoteiro(atual) }))}</p>
     <label class="campo marca"><input type="checkbox" data-campo="inst_nao_avisar"> <span>${esc(t('app.roteiro.instalar_nao_avisar'))}</span></label>
     <button class="btn cheio" data-acao="instalar_ok" data-arg="${esc(rotId)}">${esc(t('app.roteiro.instalar_confirmar'))}</button>

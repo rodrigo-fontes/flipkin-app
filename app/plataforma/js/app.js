@@ -1,20 +1,20 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=8bd2a82';
-import * as T from './telas.js?v=8bd2a82';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=8bd2a82';
-import { cartuchosLiberados } from './recursos.mjs?v=8bd2a82';
-import { abrirCaixa } from './caixa.mjs?v=8bd2a82';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=8bd2a82';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=8bd2a82';
-import { ESPECIES } from '../../pets/especies.mjs?v=8bd2a82';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=8bd2a82';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=8bd2a82';
-import * as Estojo from './estojo.js?v=8bd2a82';
-import * as C from './conta.js?v=8bd2a82';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=8bd2a82';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=8bd2a82';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=8bd2a82';
-import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=8bd2a82';
+import * as D from './dados.js?v=075a387';
+import * as T from './telas.js?v=075a387';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=075a387';
+import { cartuchosLiberados } from './recursos.mjs?v=075a387';
+import { abrirCaixa } from './caixa.mjs?v=075a387';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=075a387';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=075a387';
+import { ESPECIES } from '../../pets/especies.mjs?v=075a387';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=075a387';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=075a387';
+import * as Estojo from './estojo.js?v=075a387';
+import * as C from './conta.js?v=075a387';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=075a387';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=075a387';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=075a387';
+import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=075a387';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null };
@@ -340,7 +340,7 @@ function abrirCadastro() {
 // ---------- cliques ----------
 const ACOES = {
   ir: (a) => ir(a), sub: (a) => ir('mais', a), filtro: (a) => { V.filtro = a; desenhar(); }, fmural: (a) => { V.filtroMural = a; desenhar(); }, ano: (a) => { V.ano = a; desenhar(); },
-  rot: (a) => { V.rot = a; desenhar(); }, livro: (a) => {
+  rot: (a) => { const r = D.roteiro(E, a); V.rot = a; desenhar(); if (r && !r.cartucho.no_console && E.console.pilhas) abrirFolha(T.roteiroFolha(E, a, textos)); }, livro: (a) => {
     abrirFolha(T.fichaLivro(E, a));
     if (!comBanco()) return;
     // Ano e sinopse chegam depois da ficha abrir (#537); se a pessoa já fechou ou abriu outro livro, o lugar não existe mais e nada acontece.
@@ -419,6 +419,19 @@ const ACOES = {
     try {
       const r = await cancelarLinkCartucho(acesso, { link: a }); if (r.erro) aviso(t('app.cartucho.erro.geral')); else aviso(t('app.cartucho.link_cancelado'));
       abrirFolha(T.linksFolha(((await linksCartucho(acesso)) || {}).links || []));
+    } catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  // Estante vazia (#518): receber um cartucho colando o link (…#cartucho=…) ou o código de 64 letras e números.
+  receber_abrir: () => { if (!comBanco()) return; V.rc = { texto: '' }; abrirFolha(T.receberFolha(V.rc)); },
+  receber_ok: async () => {
+    if (!comBanco() || gravando || !V.rc) return;
+    const m = String(V.rc.texto || '').toLowerCase().match(/[0-9a-f]{64}/);
+    if (!m) return aviso(t('app.cartucho.erro.link_invalido'));
+    gravando = true;
+    try {
+      const r = await abrirLinkCartucho(acesso, { segredo: m[0] });
+      if (r.erro) return aviso(t('app.cartucho.erro.' + (r.erro === 'caixa_cheia' ? 'caixa_cheia' : 'link_invalido')));
+      fecharFolha(); V.rc = null; await lerRecebidos(); desenhar(); aviso(t('app.cartucho.link_aberto')); await ACOES.cart_abrir(r.entrega);
     } catch (e) { falhou(e); } finally { gravando = false; }
   },
   cart_codigo: async () => {
@@ -748,6 +761,7 @@ document.addEventListener('input', (ev) => {
   else if (c === 'pf_nome') V.pf.nome = v; else if (c === 'pf_fuso') V.pf.fuso = v; else if (c === 'pf_meta') V.pf.meta = v; else if (c === 'pf_lembrete') V.pf.lembrete = v;
   else if (c === 'ap_palavra') { if (V.ap) V.ap.palavra = v; }
   else if (c === 'inst_nao_avisar') V.instNaoAvisar = v;
+  else if (c === 'rc_texto' && V.rc) V.rc.texto = v;
   else if (c === 'lx_palavra') { if (V.lx) V.lx.palavra = v; }
   else if (c === 'desejo_titulo') V.desejo = v;
   else if (c === 'ma_valor') V.ma.valor = v;

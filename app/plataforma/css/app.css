@@ -516,3 +516,9 @@ blockquote.citacao p{margin:0}
 .lixeira-btn:focus-visible{outline:2px solid #ffd23f;outline-offset:2px}
 .lixeira-ico{display:block}.lixeira-btn:active .lixeira-ico{transform:translateY(1px) scale(.96)}
 .lixeira-n{position:absolute;top:0;right:-2px;min-width:16px;height:16px;padding:0 3px;border-radius:8px;background:#ffd23f;color:#1d1b3a;font:400 9px/16px var(--pixel);text-align:center}
+
+/* Folha de detalhe do roteiro (#518): capa grande, selo de edição especial e rodapé fixo com o Instalar. */
+.capa-grande{display:grid;justify-items:center;gap:8px;padding:6px 0}
+.capa-grande svg{width:min(220px,60%);height:auto}
+.selo-especial{display:inline-block;justify-self:center;font:8px var(--pixel);letter-spacing:.08em;background:#ffd23f;color:#1d1b3a;border-radius:6px;padding:4px 8px}
+.rodape-fixo{position:sticky;bottom:-1px;display:grid;gap:8px;padding:12px 0 4px;background:linear-gradient(180deg,rgba(29,27,58,0),var(--noite) 28%)}

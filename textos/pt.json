@@ -737,7 +737,9 @@
       "desfazer": "DESFAZER",
       "desfeito": "Voltou para {nome}.",
       "novo": "Novo roteiro",
-      "no_console": "Cartucho no console"
+      "no_console": "Cartucho no console",
+      "edicao_especial": "Edição especial",
+      "voltar_a_este": "Voltar a este roteiro"
     },
     "novo": {
       "titulo": "Novo roteiro",
@@ -945,6 +947,7 @@
       "quem": "O Telegram, se você usa o bot. O Google (Gemini), só se você usar voz, foto ou uma pergunta à IA. O Resend, para os e-mails de entrada.",
       "prazo_t": "Por quanto tempo cada um guarda",
       "p_supabase": "Supabase: enquanto a sua conta existir.",
+      "p_lixeira": "Lixeira de roteiros: um roteiro colocado na lixeira fica guardado por 60 dias e depois é apagado de vez (ou antes, se você apagar).",
       "p_gemini": "Google Gemini: até 55 dias, só para detectar abuso e cumprir a lei, sem usar para treinar modelos.",
       "p_telegram": "Telegram: até você apagar as mensagens ou a conta, pela política do próprio Telegram.",
       "p_resend": "Resend: 30 dias de histórico dos e-mails.",
@@ -1260,6 +1263,13 @@
       "instalar_ligar": "Voltar a avisar",
       "instalar_desligar": "Não avisar mais",
       "falhou": "Não consegui guardar essa escolha agora."
+    },
+    "receber": {
+      "botao": "Receber um cartucho",
+      "titulo": "Receber um cartucho",
+      "explica": "Cole aqui o link que você recebeu, ou o código de 64 letras e números. O cartucho vai para os seus Recebidos.",
+      "campo": "Link ou código",
+      "abrir": "Abrir cartucho"
     }
   },
   "avulso": {
