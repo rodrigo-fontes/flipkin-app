@@ -902,7 +902,13 @@
       "exportar": "Exportar meus dados",
       "exportar_texto": "Baixa um arquivo com tudo o que o FlipKin guarda sobre você.",
       "exportar_celular": "Para exportar seus dados, abra o FlipKin no computador.",
-      "exportado": "Arquivo baixado"
+      "exportado": "Arquivo baixado",
+      "g_sobre": "SOBRE",
+      "min": "{min} min",
+      "meta_salva": "Meta atualizada",
+      "st_pet_on": "Ligado",
+      "st_pet_off": "Hibernando",
+      "st_pet_none": "Sem pilhas"
     },
     "registro": {
       "botao": "LI HOJE",

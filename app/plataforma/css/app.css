@@ -559,3 +559,69 @@ blockquote.citacao p{margin:0}
 .perfil-heroi h2{margin:0 0 4px;overflow-wrap:anywhere}
 .perfil-linha{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)}
 .perfil-valor{text-align:right;overflow-wrap:anywhere;color:var(--lc)}
+
+/* ---------- Ajustes e Perfil: cartões com ícone, chips de estado, listas de ações, interruptor ---------- */
+.aj>*{animation:aj-entra .35s ease both}
+.aj>*:nth-child(2){animation-delay:.04s}.aj>*:nth-child(3){animation-delay:.08s}.aj>*:nth-child(4){animation-delay:.12s}.aj>*:nth-child(n+5){animation-delay:.16s}
+@keyframes aj-entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.aj>*{animation:none}.sw i,.aj-linha,.pf-num,.aj-lingua button,.aj-metas button{transition:none!important}}
+.aj-heroi{display:flex;align-items:center;gap:18px;padding:18px 18px;background:linear-gradient(135deg,rgba(91,63,196,.45),rgba(255,255,255,.05))}
+.aj-heroi .selo,.aj-heroi>svg{flex:none}
+.aj-quem{flex:1;min-width:0}.aj-quem h2{margin:0 0 4px;overflow-wrap:anywhere}
+.aj-quem .barra-nivel{margin:8px 0 6px}
+.aj-acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.aj-acoes .btn{gap:8px}.aj-acoes .ico{width:20px;height:20px;background:none}.aj-acoes .ico svg{width:16px;height:16px}
+.aj-grade{display:grid;gap:11px;grid-template-columns:1fr}
+.aj-cx{display:flex;flex-direction:column;gap:10px}
+.aj-cab{display:flex;align-items:center;gap:10px}.aj-cab .rot{flex:1;margin:0}
+.aj-cx .fraco{margin:0}.aj-cx .btn{align-self:flex-start}
+.aj-botoes{display:flex;gap:8px;flex-wrap:wrap}
+.tg-ico{background:rgba(10,110,168,.35)}.tg-ico svg{width:22px;height:22px}
+.st{flex:none;font:10px var(--pixel);letter-spacing:.06em;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.12);color:#e2deff;display:inline-flex;align-items:center;gap:6px}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:#9d97d9}
+.st.on{background:#7be0a4;color:#0e2a1a}.st.on::before{background:#0e7a43;box-shadow:0 0 0 0 rgba(14,122,67,.5);animation:aj-pulso 2s infinite}
+@keyframes aj-pulso{70%{box-shadow:0 0 0 6px rgba(14,122,67,0)}100%{box-shadow:0 0 0 0 rgba(14,122,67,0)}}
+.aj-lingua{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.aj-lingua button{border:2px solid transparent;border-radius:12px;padding:10px 4px;background:rgba(255,255,255,.08);color:#e2deff;font:10px var(--pixel);letter-spacing:.05em;display:grid;justify-items:center;gap:6px;transition:transform .15s,background .15s,border-color .15s}
+.aj-lingua .bd{font-size:28px;line-height:1;filter:saturate(.7);transition:transform .2s,filter .2s}
+.aj-lingua button:hover .bd{transform:scale(1.12) rotate(-4deg)}
+.aj-lingua button[aria-pressed=true]{background:rgba(255,210,63,.16);border-color:var(--am);color:#fff}
+.aj-lingua button[aria-pressed=true] .bd{filter:none;transform:scale(1.1)}
+.aj-lingua button:active{transform:scale(.96)}
+.aj-metas{display:flex;flex-wrap:wrap;gap:7px}
+.aj-metas button{border:0;border-radius:999px;padding:9px 13px;background:rgba(255,255,255,.08);color:#e2deff;font:10px var(--pixel);letter-spacing:.05em;transition:transform .15s,background .15s}
+.aj-metas button[aria-pressed=true]{background:var(--am);color:var(--noite);transform:scale(1.05)}
+.aj-metas button:active{transform:scale(.95)}
+.aj-lista{display:flex;flex-direction:column;gap:2px}
+.aj-lista>.rot{margin-bottom:6px}.aj-lista>.fraco{margin:0 0 6px}
+.aj-linha{display:flex;align-items:center;gap:12px;width:100%;padding:10px 8px;border:0;border-radius:12px;background:transparent;color:inherit;font:inherit;text-align:left;text-decoration:none;cursor:pointer;transition:background .15s,transform .15s}
+.aj-linha:hover{background:rgba(255,255,255,.07)}.aj-linha:active{transform:scale(.99);background:rgba(255,255,255,.11)}
+.aj-linha.info{cursor:default}.aj-linha.info:hover{background:transparent}
+.aj-txt{flex:1;min-width:0;display:grid;gap:2px}
+.aj-txt b{font:600 15px var(--corpo);color:#fff}
+.aj-txt small{font:13px/1.35 var(--corpo);color:#cfcaf7}
+.aj-seta{flex:none;font:22px/1 var(--corpo);color:#c9c2ff;transition:transform .15s}
+.aj-linha:hover .aj-seta{transform:translateX(3px)}
+.aj-valor{flex:none;max-width:55%;text-align:right;overflow-wrap:anywhere;color:var(--lc,#e2deff);font:14px var(--corpo)}
+.aj-linha.perigo .aj-txt b{color:#ffb4a3}
+.sw{flex:none;width:46px;height:26px;border-radius:999px;background:rgba(255,255,255,.18);position:relative;transition:background .2s}
+.sw i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+[aria-checked=true] .sw{background:#7be0a4}[aria-checked=true] .sw i{transform:translateX(20px);background:#0e2a1a}
+.aj-instalar summary{list-style:none;display:flex;align-items:center;gap:12px;cursor:pointer;padding:10px 8px;border-radius:12px}
+.aj-instalar summary::-webkit-details-marker{display:none}
+.aj-instalar[open] .aj-seta{transform:rotate(90deg)}
+.aj-instalar>p{padding:0 8px 6px}
+.pf-nums{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.pf-num{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 12px;text-align:left;padding:12px 14px;border:1.5px solid rgba(201,194,255,.18);border-radius:16px;background:rgba(255,255,255,.06);color:inherit;font:inherit;cursor:pointer;transition:transform .15s,background .15s,border-color .15s}
+.pf-num .ico{grid-row:span 2;width:42px;height:42px}
+.pf-num b{font:24px var(--titulo);color:#fff;line-height:1}.pf-num span:last-child{font:10px var(--pixel);letter-spacing:.06em;color:#cfcaf7;text-transform:uppercase}
+.pf-num:hover{background:rgba(255,255,255,.1);border-color:rgba(255,210,63,.5);transform:translateY(-2px)}.pf-num:active{transform:scale(.97)}
+.pf-cab{display:flex;align-items:center;gap:14px;margin-bottom:6px}.pf-cab h2{margin:0}.pf-cab .fraco{margin:2px 0 0}
+.pf-bloco{display:grid;gap:10px;padding:12px 0;border-top:1px solid rgba(255,255,255,.1)}
+.pf-bloco>.rot{display:flex;align-items:center;gap:8px;margin:0}.pf-bloco>.rot .ico{width:24px;height:24px}.pf-bloco>.rot .ico svg{width:16px;height:16px}
+.pf-salvar{position:sticky;bottom:0}
+@media(min-width:1100px){
+  .aj-grade{grid-template-columns:1fr 1fr}
+  .pf-nums{grid-template-columns:repeat(4,1fr)}
+  .aj-heroi{padding:22px 26px}
+}

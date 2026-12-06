@@ -1,13 +1,13 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=5fedff7';
-import * as D from './dados.js?v=5fedff7';
-import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=5fedff7';
-import { t, num, data, diasDaSemana } from './textos.js?v=5fedff7';
-import { esc } from './ui.js?v=5fedff7';
-import { ESPECIES } from '../../pets/especies.mjs?v=5fedff7';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=5fedff7';
-import { VERSAO_APP } from './versoes.mjs?v=5fedff7';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=e0cf37a';
+import * as D from './dados.js?v=e0cf37a';
+import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=e0cf37a';
+import { t, num, data, diasDaSemana } from './textos.js?v=e0cf37a';
+import { esc } from './ui.js?v=e0cf37a';
+import { ESPECIES } from '../../pets/especies.mjs?v=e0cf37a';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=e0cf37a';
+import { VERSAO_APP } from './versoes.mjs?v=e0cf37a';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -24,7 +24,9 @@ export function cartaoTelegram() {
     : tg.ligado === true
       ? `<p class="fraco">${esc(t('app.tg.conectado'))}</p><button class="btn tg" data-acao="tg_desligar" aria-label="${esc(t('app.tg.desconectar'))}" title="${esc(t('app.tg.desconectar'))}">${ICONE_TG}Telegram</button>`
       : `<p class="fraco">${esc(t('app.tg.texto_conectar'))}</p>${tg.esperando ? `<div class="aviso-lcd" role="status">${esc(t('app.tg.aguardando'))}</div>` : ''}<button class="btn ghost" data-acao="tg_conectar" aria-label="${esc(t('app.tg.conectar'))}" title="${esc(t('app.tg.conectar'))}">${ICONE_TG}Telegram</button>`;
-  return `<section class="cartao" id="cartaoTelegram"><p class="rot">${esc(t('app.ajustes.telegram'))}</p>${corpo}</section>`;
+  const estado = tg.logado ? (tg.ligado === true ? 'on' : 'off') : 'off';
+  const chip = tg.logado ? `<span class="st ${estado}">${esc(t(tg.ligado === true ? 'app.perfil.telegram_sim' : 'app.perfil.telegram_nao'))}</span>` : '';
+  return `<section class="cartao aj-cx" id="cartaoTelegram"><div class="aj-cab"><span class="ico tg-ico">${ICONE_TG}</span><p class="rot">${esc(t('app.ajustes.telegram'))}</p>${chip}</div>${corpo}</section>`;
 }
 const SITE = 'https://rodrigo-fontes.github.io/flipkin-app/';
 // O que é só da web aparece no celular como este aviso, nunca como tela quebrada.
@@ -54,6 +56,16 @@ export const ICONES = {
   relogio: 'M3 0h4v1H3zM1 1h2v1H1zM7 1h2v1H7zM0 3h1v4H0zM9 3h1v4H9zM1 8h2v1H1zM7 8h2v1H7zM3 9h4v1H3zM5 2h1v3h2v1H5z',
   calendario: 'M1 2h8v7H1zM2 4v4h6V4zM3 0h1v3H3zM6 0h1v3H6z',
   pagina: 'M2 0h5v1h1v1h1v8H2zM3 3v1h4V3zM3 5v1h4V5zM3 7v1h3V7z',
+  baixar: 'M4 0h2v5h2v1H7v1H6v1H4V7H3V6H2V5h2zM1 9h8v1H1z',
+  subir: 'M4 0h2v1h1v1h1v1h1v1H6v4H4V4H1V3h1V2h1V1h1zM1 9h8v1H1z',
+  sair: 'M0 0h6v1H1v8h5v1H0zM7 3h1v1h2v2H8v1H7V6H4V4h3z',
+  cadeado: 'M3 0h4v1h1v3h1v6H1V4h1V1h1zM3 1v3h4V1zM4 6h2v2H4z',
+  sino: 'M4 0h2v1h1v1h1v3h1v2H1V5h1V2h1V1h1zM4 8h2v1H4z',
+  email: 'M0 1h10v8H0zM1 3v5h8V3L5 6z',
+  info: 'M4 1h2v2H4zM3 4h3v5h1v1H3V9h1V5H3z',
+  chave: 'M0 3h3v1h1v1h4v1H7v1H6V6H4v1H3v1H0zM1 4v2h1V4z',
+  lapis: 'M7 0h2v1h1v2H9v1H8V3H7zM6 2h1v1h1v1H7v1H6zM1 6h4v1h1v1H5v1H4v1H1z',
+  globo: 'M3 0h4v1H3zM1 1h2v1H1zM7 1h2v1H7zM0 3h1v4H0zM9 3h1v4H9zM4 1h1v8H4zM1 8h2v1H1zM7 8h2v1H7zM3 9h4v1H3zM1 4h8v1H1z',
 };
 export const icone = (k, cor) => `<svg viewBox="0 0 10 10" aria-hidden="true"><path fill="${cor}" fill-rule="evenodd" d="${ICONES[k]}"/></svg>`;
 // Roteiro de estudo (#471): ' · ESTUDO Cálculo I · Engenharia · 2027.1' para o subtítulo; vazio no roteiro de leitura.
@@ -155,25 +167,31 @@ export function contaFolha(E, conta, banco = 'teste') {
     <button class="btn cheio ghost" data-acao="sair_menu">${esc(t(logado ? 'app.conta.sair' : 'app.conta.entrar'))}</button></div>`;
 }
 
-// Meu perfil (#572): quem sou, nível com a barra, dados da conta e o que já fiz. Editar abre a folha do perfil.
+// Meu perfil (#572): quem sou, nível com a barra, o que já fiz (números que levam à tela de cada coisa) e dados da conta. Editar abre a folha do perfil.
 export function perfilTela(E, conta, banco = 'teste') {
   const p = E.pessoa, n = E.nivel, logado = E.fonte === 'banco', nome = p.apelido || p.nome || '—';
   const lidos = D.todosLivros(E).filter((l) => l.status === 'lido').length;
-  const linha = (rot, val) => `<div class="perfil-linha"><span class="rot">${esc(rot)}</span><span class="perfil-valor">${esc(val)}</span></div>`;
   const entrada = conta && conta.entrada ? t('app.conta_menu.entrada_' + conta.entrada) : '—';
   const quem = conta ? (conta.email || t('app.conta_menu.entrada_telegram')) : '—';
   const cad = p.criado_em ? data(String(p.criado_em).slice(0, 10)) : '—';
-  const heroi = `<section class="cartao heroi perfil-heroi">${seloNivel(n ? n.nivel : 1, 72)}<div style="flex:1;min-width:0"><h2>${esc(nome)}</h2>${n ? `<p class="fraco">${esc(t('app.nivel.valor', { n: n.nivel }))} · ${esc(t('app.nivel.faixa.' + faixaDoNivel(n.nivel)[1]))} · ${esc(t('app.perfil.pontos', { n: num(n.pontos) }))}</p>` : ''}${n ? `<div class="barra-nivel" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${n.ate == null ? 100 : Math.max(0, Math.min(100, Math.round(((n.pontos - n.de) / Math.max(1, n.ate - n.de)) * 100)))}" aria-label="${esc(t('app.nivel.titulo'))}"><i style="width:${n.ate == null ? 100 : Math.max(0, Math.min(100, Math.round(((n.pontos - n.de) / Math.max(1, n.ate - n.de)) * 100)))}%"></i></div><p class="fraco">${esc(n.ate == null ? t('app.nivel.maximo') : t('app.nivel.falta', { falta: num(n.ate - n.pontos), prox: n.nivel + 1 }))}</p>` : ''}</div></section>`;
-  return topo(E, t('app.perfil.titulo'), nome, 'mais') + `<div class="miolo">${heroi}
-    <div class="par">
-    <section class="cartao"><p class="rot">${esc(t('app.perfil.conta'))}</p>
-      ${linha(t('app.perfil.nome'), p.nome || '—')}${linha(t('app.perfil.apelido'), p.apelido || '—')}${logado ? linha(t('app.perfil.email'), quem) + linha(t('app.perfil.entrada'), entrada) + linha(t('app.perfil.ambiente'), t('app.conta_menu.ambiente_' + (banco === 'producao' ? 'producao' : 'teste'))) + linha(t('app.perfil.cadastro'), cad) : `<p class="fraco">${esc(t('app.conta.exemplo'))}</p>`}
-      ${linha(t('app.perfil.fuso'), p.fuso || '—')}${linha(t('app.perfil.telegram'), p.telegram ? t('app.perfil.telegram_sim') : t('app.perfil.telegram_nao'))}
-      ${logado || forma === 'web' ? `<button class="btn cheio" data-acao="perfil_abrir">${esc(t('app.perfil.editar'))}</button>` : ''}</section>
-    <section class="cartao"><p class="rot">${esc(t('app.perfil.jornada'))}</p>
-      ${linha(t('app.perfil.livros_lidos'), num(lidos))}${linha(t('app.perfil.conquistas'), num(E.conquistas.filter((c) => c.ganha).length))}${linha(t('app.perfil.notas'), num(E.notas.length))}${linha(t('app.perfil.citacoes'), num(E.citacoes.length))}
-      <p class="rot" style="margin-top:14px">${esc(t('app.perfil.como_pontos'))}</p><p class="fraco">${esc(t('app.nivel.regra'))}</p></section></div>
-    <button class="btn cheio ghost" data-acao="sub" data-arg="ajustes">${esc(t('app.conta_menu.ajustes'))}</button></div>`;
+  const pct = n ? (n.ate == null ? 100 : Math.max(0, Math.min(100, Math.round(((n.pontos - n.de) / Math.max(1, n.ate - n.de)) * 100)))) : 0;
+  const heroi = `<section class="cartao aj-heroi perfil-heroi">${seloNivel(n ? n.nivel : 1, 88)}<div class="aj-quem"><h2>${esc(nome)}</h2>
+      ${p.nome && p.apelido && p.nome !== p.apelido ? `<p class="fraco">${esc(p.nome)}</p>` : ''}
+      ${n ? `<p class="fraco">${esc(t('app.nivel.valor', { n: n.nivel }))} · ${esc(t('app.nivel.faixa.' + faixaDoNivel(n.nivel)[1]))} · ${esc(t('app.perfil.pontos', { n: num(n.pontos) }))}</p>
+      <div class="barra-nivel" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${esc(t('app.nivel.titulo'))}"><i style="width:${pct}%"></i></div>
+      <p class="fraco">${esc(n.ate == null ? t('app.nivel.maximo') : t('app.nivel.falta', { falta: n.ate - n.pontos, prox: n.nivel + 1 }))}</p>` : ''}
+      ${logado || forma === 'web' ? `<div class="aj-acoes"><button class="btn sm" data-acao="perfil_abrir">${ico('lapis', '#14122e')}${esc(t('app.perfil.editar'))}</button></div>` : ''}</div></section>`;
+  const numero = (k, cor, v, rot, acao, arg) => `<button class="pf-num" data-acao="${acao}" data-arg="${arg}">${ico(k, cor)}<b>${esc(num(v))}</b><span>${esc(rot)}</span></button>`;
+  const numeros = `<div class="pf-nums">${numero('estante', '#7be0a4', lidos, t('app.perfil.livros_lidos'), 'ir', 'estante')}${numero('conquistas', '#ffd23f', E.conquistas.filter((c) => c.ganha).length, t('app.perfil.conquistas'), 'sub', 'conquistas')}${numero('notas', '#9ad0ff', E.notas.length, t('app.perfil.notas'), 'sub', 'notas')}${numero('mural', '#ff9bb0', E.citacoes.length, t('app.perfil.citacoes'), 'sub', 'mural')}</div>`;
+  const dado = (k, rot, val, extra = '') => `<div class="aj-linha info">${ico(k, '#c9c2ff')}<span class="aj-txt"><b>${esc(rot)}</b></span><span class="aj-valor">${extra || esc(val)}</span></div>`;
+  const conta_ = `<section class="cartao aj-lista"><p class="rot">${esc(t('app.perfil.conta'))}</p>
+      ${logado ? dado('email', t('app.perfil.email'), quem) + dado('chave', t('app.perfil.entrada'), entrada) + dado('mapa', t('app.perfil.ambiente'), t('app.conta_menu.ambiente_' + (banco === 'producao' ? 'producao' : 'teste'))) + dado('calendario', t('app.perfil.cadastro'), cad) : `<p class="fraco">${esc(t('app.conta.exemplo'))}</p>`}
+      ${dado('relogio', t('app.perfil.fuso'), p.fuso || '—')}
+      ${dado('painel', t('app.perfil.telegram'), '', `<span class="st ${p.telegram ? 'on' : 'off'}">${esc(t(p.telegram ? 'app.perfil.telegram_sim' : 'app.perfil.telegram_nao'))}</span>`)}</section>`;
+  return topo(E, t('app.perfil.titulo'), nome, 'mais') + `<div class="miolo aj">${heroi}${numeros}
+    ${conta_}
+    <details class="cartao aj-instalar"><summary><span class="aj-txt"><b>${esc(t('app.perfil.como_pontos'))}</b></span>${chevron}</summary><p class="fraco">${esc(t('app.nivel.regra'))}</p></details>
+    <button class="btn cheio ghost" data-acao="sub" data-arg="ajustes">${ico('ajustes', '#fff')}${esc(t('app.conta_menu.ajustes'))}</button></div>`;
 }
 
 // Nível da pessoa (1 a 999), calculado no banco: número, barra até o próximo e quantos pontos faltam.
@@ -191,14 +209,17 @@ export function perfilFolha(E, pf) {
   const zonas = typeof Intl.supportedValuesOf === 'function' ? Intl.supportedValuesOf('timeZone') : [];
   if (pf.fuso && !zonas.includes(pf.fuso)) zonas.unshift(pf.fuso);
   const horas = [...Array(24).keys()];
-  return `<h2>${esc(t('app.perfil.titulo'))}</h2>
+  const n = E.nivel, nome = pf.nome || E.pessoa.nome || '—';
+  return `<div class="pf-cab">${seloNivel(n ? n.nivel : 1, 56)}<div><h2>${esc(t('app.perfil.titulo'))}</h2><p class="fraco">${esc(nome)}</p></div></div>
+    <div class="pf-bloco"><p class="rot">${ico('lapis', '#c9c2ff')}${esc(t('app.perfil.conta'))}</p>
     <label class="campo"><span class="rot">${esc(t('app.perfil.nome'))}</span><input class="lcdin" data-campo="pf_nome" maxlength="60" value="${esc(pf.nome)}"></label>
-    ${E.fonte === 'banco' ? `<label class="campo"><span class="rot">${esc(t('app.perfil.apelido'))}</span><input class="lcdin" data-campo="pf_apelido" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="pf_apelido_msg" value="${esc(pf.apelido || '')}"><small id="pf_apelido_msg" class="fraco" role="status">${esc(t('app.perfil.apelido_dica'))}</small></label>` : ''}
-    <p class="rot">${esc(t('app.ajustes.lingua'))}</p><div class="seg">${[['pt', '🇧🇷 PORTUGUÊS'], ['en', '🇺🇸 ENGLISH'], ['es', '🇪🇸 ESPAÑOL']].map(([k, n]) => `<button aria-pressed="${pf.lingua === k}" data-acao="pf_lingua" data-arg="${k}">${n}</button>`).join('')}</div>
-    <label class="campo"><span class="rot">${esc(t('app.perfil.fuso'))}</span><select class="lcdin" data-campo="pf_fuso">${zonas.map((z) => `<option value="${esc(z)}"${z === pf.fuso ? ' selected' : ''}>${esc(z)}</option>`).join('')}</select></label>
-    <label class="campo"><span class="rot">${esc(t('app.perfil.meta'))}</span><input class="lcdin" data-campo="pf_meta" type="number" min="1" max="1440" inputmode="numeric" placeholder="${esc(t('app.perfil.sem_meta'))}" value="${esc(pf.meta)}"></label>
-    <label class="campo"><span class="rot">${esc(t('app.perfil.lembrete'))}</span><select class="lcdin" data-campo="pf_lembrete"><option value="">${esc(t('app.perfil.sem_lembrete'))}</option>${horas.map((h) => `<option value="${h}"${String(h) === String(pf.lembrete) ? ' selected' : ''}>${String(h).padStart(2, '0')}:00</option>`).join('')}</select></label>
-    <button class="btn cheio" data-acao="pf_salvar">${esc(t('app.perfil.salvar'))}</button>`;
+    ${E.fonte === 'banco' ? `<label class="campo"><span class="rot">${esc(t('app.perfil.apelido'))}</span><input class="lcdin" data-campo="pf_apelido" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="pf_apelido_msg" value="${esc(pf.apelido || '')}"><small id="pf_apelido_msg" class="fraco" role="status">${esc(t('app.perfil.apelido_dica'))}</small></label>` : ''}</div>
+    <div class="pf-bloco"><p class="rot">${ico('globo', '#c9c2ff')}${esc(t('app.ajustes.lingua'))}</p>${escolhaLingua(pf.lingua, 'pf_lingua')}
+    <label class="campo"><span class="rot">${esc(t('app.perfil.fuso'))}</span><select class="lcdin" data-campo="pf_fuso">${zonas.map((z) => `<option value="${esc(z)}"${z === pf.fuso ? ' selected' : ''}>${esc(z)}</option>`).join('')}</select></label></div>
+    <div class="pf-bloco"><p class="rot">${ico('alvo', '#ffd23f')}${esc(t('app.perfil.meta'))}</p>${escolhaMeta(pf.meta, 'pf_meta_rapida')}
+    <label class="campo"><input class="lcdin" data-campo="pf_meta" type="number" min="1" max="1440" inputmode="numeric" aria-label="${esc(t('app.perfil.meta'))}" placeholder="${esc(t('app.perfil.sem_meta'))}" value="${esc(pf.meta)}"></label>
+    <label class="campo"><span class="rot">${esc(t('app.perfil.lembrete'))}</span><select class="lcdin" data-campo="pf_lembrete"><option value="">${esc(t('app.perfil.sem_lembrete'))}</option>${horas.map((h) => `<option value="${h}"${String(h) === String(pf.lembrete) ? ' selected' : ''}>${String(h).padStart(2, '0')}:00</option>`).join('')}</select></label></div>
+    <button class="btn cheio pf-salvar" data-acao="pf_salvar">${esc(t('app.perfil.salvar'))}</button>`;
 }
 // Folha de importação (só web, com os dados conectados): escolher o arquivo, ver a prévia, confirmar.
 export function importar(E, imp) {
@@ -644,31 +665,54 @@ function mural(E, filtro) {
     <button class="convite" data-acao="nova" data-arg="citacao">📷 <span class="fraco">${esc(t('app.mural.foto'))}</span></button></div>`;
 }
 const naoAvisarInstalarE = (E) => E.fonte === 'banco' ? ((E.pessoa && E.pessoa.avisos_dispensados) || []).includes('instalar_roteiro') : (() => { try { return localStorage.getItem('flipkin.nao_avisar_instalar') === '1'; } catch (e) { return false; } })();
+const chevron = '<span class="aj-seta" aria-hidden="true">›</span>';
+// Uma linha de lista: ícone num quadradinho, título, explicação curta e a seta. `perigo` pinta de coral (sair, desconectar).
+const linhaAcao = (k, titulo, desc, acao, arg = '', perigo = false) => `<button class="aj-linha${perigo ? ' perigo' : ''}" data-acao="${acao}"${arg ? ` data-arg="${esc(arg)}"` : ''}>${ico(k, perigo ? '#ff8a73' : '#c9c2ff')}<span class="aj-txt"><b>${esc(titulo)}</b>${desc ? `<small>${esc(desc)}</small>` : ''}</span>${chevron}</button>`;
+const linhaInfo = (k, titulo, valor, id = '') => `<div class="aj-linha info">${ico(k, '#c9c2ff')}<span class="aj-txt"><b>${esc(titulo)}</b></span><span class="aj-valor"${id ? ` id="${id}"` : ''}>${esc(valor)}</span></div>`;
+const METAS = [0, 15, 30, 45, 60, 90];
+const LINGUAS_BANDEIRA = [['pt', '🇧🇷', 'Português'], ['en', '🇺🇸', 'English'], ['es', '🇪🇸', 'Español']];
+export const escolhaLingua = (atual, acao) => `<div class="aj-lingua" role="group" aria-label="${esc(t('app.ajustes.lingua'))}">${LINGUAS_BANDEIRA.map(([k, f, n]) => `<button aria-pressed="${atual === k}" data-acao="${acao}" data-arg="${k}"><span class="bd" aria-hidden="true">${f}</span><span>${n}</span></button>`).join('')}</div>`;
+export const escolhaMeta = (atual, acao) => `<div class="aj-metas" role="group" aria-label="${esc(t('app.ajustes.meta'))}">${METAS.map((m) => `<button aria-pressed="${Number(atual || 0) === m}" data-acao="${acao}" data-arg="${m}">${esc(m ? t('app.ajustes.min', { min: m }) : t('app.perfil.sem_meta'))}</button>`).join('')}</div>`;
 function ajustes(E) {
-  const c = E.console, estadoPet = !c.pilhas ? t('app.ajustes.pet_sem_pilhas') : c.ligado ? t('app.ajustes.pet_ligado') : t('app.ajustes.pet_hibernando');
-  return topo(E, t('app.ajustes.titulo'), E.pessoa.nome, 'mais') + `<div class="miolo">
-    <section class="cartao"><p class="rot">${esc(t('app.conta.titulo'))}</p><p class="fraco">${esc(E.fonte === 'banco' ? t('app.conta.dentro', { nome: E.pessoa.nome || '' }) : t('app.conta.exemplo'))}</p>
-      <button class="btn cheio${E.fonte === 'banco' ? ' ghost' : ''}" data-acao="sair">${esc(t(E.fonte === 'banco' ? 'app.conta.sair' : 'app.conta.entrar'))}</button></section>
-    ${nivelCartao(E.nivel)}
-    <section class="cartao"><p class="rot">${esc(t('app.perfil.titulo'))}</p><p class="fraco">${esc(t('app.perfil.resumo', { nome: E.pessoa.apelido || E.pessoa.nome || '—', fuso: E.pessoa.fuso || '—' }))}</p><button class="btn sm" data-acao="sub" data-arg="perfil">${esc(t('app.perfil.abrir'))}</button></section>
-    <section class="cartao"><p class="rot">${esc(t('app.ajustes.lingua'))}</p><div class="seg">${[['pt', '🇧🇷 PORTUGUÊS'], ['en', '🇺🇸 ENGLISH'], ['es', '🇪🇸 ESPAÑOL']].map(([k, n]) => `<button aria-pressed="${E.pessoa.lingua === k}" data-acao="lingua" data-arg="${k}">${n}</button>`).join('')}</div></section>
-    ${cartaoTelegram()}
-    <section class="cartao"><p class="rot">${esc(t('app.ajustes.pet'))}</p><p class="fraco">${esc(estadoPet)}</p>
-      <div class="linha" style="gap:8px;margin-top:10px"><button class="btn sm" data-acao="ir" data-arg="console" style="flex:1">${esc(t('app.ajustes.abrir_console'))}</button>${c.pilhas ? `<button class="btn ghost sm" data-acao="tirar" style="flex:1">${esc(t('app.ajustes.tirar_pilhas'))}</button>` : ''}</div></section>
-    <section class="cartao"><p class="rot">${esc(t('app.ajustes.meta'))}</p><p class="fraco">${esc(E.pessoa.meta_minutos_dia ? t('app.ajustes.meta_texto', { min: num(E.pessoa.meta_minutos_dia), hora: E.pessoa.lembrete_hora }) : t('app.ajustes.sem_meta'))}</p></section>
-    <section class="cartao"><p class="rot">${esc(t('app.ajustes.dados'))}</p>${E.fonte === 'banco'
-      ? `<p class="fraco">${esc(t('app.ajustes.fonte_banco', { banco: t('app.ajustes.banco_' + (E.banco || 'teste')) }))}</p><p class="fraco">${esc(t('app.ajustes.so_leitura'))}</p>${forma === 'web' ? `<p class="fraco">${esc(t('app.ajustes.exportar_texto'))}</p><button class="btn sm" data-acao="exportar">${esc(t('app.ajustes.exportar'))}</button><p class="fraco">${esc(t('app.importar.texto_ajustes'))}</p><button class="btn sm" data-acao="importar_abrir">${esc(t('app.importar.botao'))}</button>` : `<p class="fraco">${esc(t('app.ajustes.exportar_celular'))}</p>`}<button class="btn ghost sm" data-acao="desconectar">${esc(t('app.ajustes.desconectar'))}</button>`
-      : `<p class="fraco">${esc(t('app.ajustes.fonte_exemplo'))}</p><button class="btn ghost sm" data-acao="recomecar">${esc(t('app.ajustes.recomecar'))}</button>`}</section>
-    <section class="cartao"><p class="rot">${esc(t('app.ajustes.contato'))}</p><p class="fraco"><a href="mailto:contato@flipkin.com.br">${esc(t('app.ajustes.contato_texto'))}</a></p></section>
-    <section class="cartao"><p class="rot">${esc(t('app.ajustes.versao'))}</p><p class="fraco" id="versaoDoApp">v${esc(VERSAO_APP)}</p></section>
-    <section class="cartao"><p class="rot">${esc(t('app.instalar.titulo'))}</p><p class="fraco">${esc(t('app.instalar.texto'))}</p></section>
-    <section class="cartao"><p class="rot">${esc(t('app.aviso.titulo'))}</p><p class="fraco">${esc(t('app.aviso.instalar_texto'))}</p>
-      <button class="btn ghost sm" role="switch" aria-checked="${!naoAvisarInstalarE(E)}" data-acao="aviso_instalar_alternar">${esc(t(naoAvisarInstalarE(E) ? 'app.aviso.instalar_ligar' : 'app.aviso.instalar_desligar'))}</button></section>
-    <section class="cartao"><p class="rot">${esc(t('app.privacidade.titulo'))}</p><button class="btn ghost sm" data-acao="privacidade">${esc(t('app.privacidade.botao'))}</button></section>
-    <section class="cartao"><p class="rot">${esc(t('app.licencas.titulo'))}</p><button class="btn ghost sm" data-acao="licencas">${esc(t('app.licencas.botao'))}</button></section>
-    ${E.fonte === 'banco' ? '' : `<section class="cartao"><p class="rot">${esc(t('app.ajustes.conectar_titulo'))}</p><p class="fraco">${esc(t('app.ajustes.conectar_texto'))}</p>
+  const c = E.console, banco = E.fonte === 'banco', n = E.nivel, nome = E.pessoa.apelido || E.pessoa.nome || '—';
+  const petSt = !c.pilhas ? ['none', 'app.ajustes.st_pet_none', 'app.ajustes.pet_sem_pilhas'] : c.ligado ? ['on', 'app.ajustes.st_pet_on', 'app.ajustes.pet_ligado'] : ['off', 'app.ajustes.st_pet_off', 'app.ajustes.pet_hibernando'];
+  const pct = n ? (n.ate == null ? 100 : Math.max(0, Math.min(100, Math.round(((n.pontos - n.de) / Math.max(1, n.ate - n.de)) * 100)))) : 0;
+  const heroi = `<section class="cartao aj-heroi">${seloNivel(n ? n.nivel : 1, 76)}<div class="aj-quem"><h2>${esc(nome)}</h2>
+      <p class="fraco">${esc(banco ? (n ? t('app.nivel.valor', { n: n.nivel }) + ' · ' + t('app.nivel.faixa.' + faixaDoNivel(n.nivel)[1]) : '') : t('app.conta.exemplo'))}</p>
+      ${n && banco ? `<div class="barra-nivel" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${esc(t('app.nivel.titulo'))}"><i style="width:${pct}%"></i></div><p class="fraco">${esc(n.ate == null ? t('app.nivel.maximo') : t('app.nivel.falta', { falta: n.ate - n.pontos, prox: n.nivel + 1 }))}</p>` : ''}
+      <div class="aj-acoes"><button class="btn sm" data-acao="sub" data-arg="perfil">${ico('lapis', '#14122e')}${esc(t('app.perfil.abrir'))}</button><button class="btn ghost sm" data-acao="sair">${esc(t(banco ? 'app.conta.sair' : 'app.conta.entrar'))}</button></div></div></section>`;
+  const pet = `<section class="cartao aj-cx"><div class="aj-cab"><span class="ico">${icone('console', '#c9c2ff')}</span><p class="rot">${esc(t('app.ajustes.pet'))}</p><span class="st ${petSt[0]}">${esc(t(petSt[1]))}</span></div>
+      <p class="fraco">${esc(t(petSt[2]))}</p>
+      <div class="aj-botoes"><button class="btn sm" data-acao="ir" data-arg="console">${esc(t('app.ajustes.abrir_console'))}</button>${c.pilhas ? `<button class="btn ghost sm" data-acao="tirar">${esc(t('app.ajustes.tirar_pilhas'))}</button>` : ''}</div></section>`;
+  const meta = `<section class="cartao aj-cx"><div class="aj-cab"><span class="ico">${icone('alvo', '#ffd23f')}</span><p class="rot">${esc(t('app.ajustes.meta'))}</p></div>
+      ${escolhaMeta(E.pessoa.meta_minutos_dia, 'meta_rapida')}
+      <p class="fraco" id="metaTexto">${esc(E.pessoa.meta_minutos_dia ? t('app.ajustes.meta_texto', { min: num(E.pessoa.meta_minutos_dia), hora: E.pessoa.lembrete_hora }) : t('app.ajustes.sem_meta'))}</p></section>`;
+  const dados = `<section class="cartao aj-lista"><p class="rot">${esc(t('app.ajustes.dados'))}</p>${banco
+      ? `<p class="fraco">${esc(t('app.ajustes.fonte_banco', { banco: t('app.ajustes.banco_' + (E.banco || 'teste')) }))}</p>${forma === 'web'
+        ? linhaAcao('baixar', t('app.ajustes.exportar'), t('app.ajustes.exportar_texto'), 'exportar') + linhaAcao('subir', t('app.importar.botao'), t('app.importar.texto_ajustes'), 'importar_abrir')
+        : `<p class="fraco">${esc(t('app.ajustes.exportar_celular'))}</p>`}${linhaAcao('sair', t('app.ajustes.desconectar'), t('app.ajustes.so_leitura'), 'desconectar', '', true)}`
+      : `<p class="fraco">${esc(t('app.ajustes.fonte_exemplo'))}</p>${linhaAcao('sair', t('app.ajustes.recomecar'), '', 'recomecar', '', true)}`}</section>`;
+  const avisoInstalar = naoAvisarInstalarE(E);
+  const sobre = `<section class="cartao aj-lista"><p class="rot">${esc(t('app.ajustes.g_sobre'))}</p>
+      <a class="aj-linha" href="mailto:contato@flipkin.com.br">${ico('email', '#c9c2ff')}<span class="aj-txt"><b>${esc(t('app.ajustes.contato'))}</b><small>${esc(t('app.ajustes.contato_texto'))}</small></span>${chevron}</a>
+      ${linhaAcao('cadeado', t('app.privacidade.titulo'), t('app.privacidade.botao'), 'privacidade')}${linhaAcao('info', t('app.licencas.titulo'), t('app.licencas.botao'), 'licencas')}
+      <button class="aj-linha" role="switch" aria-checked="${!avisoInstalar}" data-acao="aviso_instalar_alternar">${ico('sino', '#c9c2ff')}<span class="aj-txt"><b>${esc(t('app.aviso.titulo'))}</b><small>${esc(t('app.aviso.instalar_texto'))}</small></span><span class="sw" aria-hidden="true"><i></i></span></button>
+      ${linhaInfo('mais', t('app.ajustes.versao'), 'v' + VERSAO_APP, 'versaoDoApp')}
+      <details class="aj-instalar"><summary>${ico('baixar', '#c9c2ff')}<span class="aj-txt"><b>${esc(t('app.instalar.titulo'))}</b></span>${chevron}</summary><p class="fraco">${esc(t('app.instalar.texto'))}</p></details></section>`;
+  const chave = banco ? '' : `<section class="cartao"><p class="rot">${esc(t('app.ajustes.conectar_titulo'))}</p><p class="fraco">${esc(t('app.ajustes.conectar_texto'))}</p>
       <label class="campo"><input class="lcdin" id="campoChave" type="password" autocomplete="off" spellcheck="false" aria-label="${esc(t('app.ajustes.conectar_titulo'))}"></label>
-      <button class="btn cheio" data-acao="conectar">${esc(t('app.ajustes.conectar'))}</button></section>`}</div>`;
+      <button class="btn cheio" data-acao="conectar">${esc(t('app.ajustes.conectar'))}</button></section>`;
+  return topo(E, t('app.ajustes.titulo'), E.pessoa.nome, 'mais') + `<div class="miolo aj">
+    ${heroi}
+    <div class="aj-grade">
+      <section class="cartao aj-cx"><div class="aj-cab"><span class="ico">${icone('globo', '#c9c2ff')}</span><p class="rot">${esc(t('app.ajustes.lingua'))}</p></div>${escolhaLingua(E.pessoa.lingua, 'lingua')}</section>
+      ${meta}
+      ${cartaoTelegram()}
+      ${pet}
+    </div>
+    ${dados}
+    ${sobre}
+    ${chave}</div>`;
 }
 
 // ---------- REGISTRAR (sem pet e sem Telegram) ----------

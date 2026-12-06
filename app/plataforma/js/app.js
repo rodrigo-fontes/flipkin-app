@@ -1,21 +1,21 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=5fedff7';
-import * as T from './telas.js?v=5fedff7';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=5fedff7';
-import { cartuchosLiberados } from './recursos.mjs?v=5fedff7';
-import { apelidoValido } from './apelido.mjs?v=5fedff7';
-import { abrirCaixa } from './caixa.mjs?v=5fedff7';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=5fedff7';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=5fedff7';
-import { ESPECIES } from '../../pets/especies.mjs?v=5fedff7';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=5fedff7';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=5fedff7';
-import * as Estojo from './estojo.js?v=5fedff7';
-import * as C from './conta.js?v=5fedff7';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=5fedff7';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=5fedff7';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=5fedff7';
-import { definirPaisAutor, lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=5fedff7';
+import * as D from './dados.js?v=e0cf37a';
+import * as T from './telas.js?v=e0cf37a';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=e0cf37a';
+import { cartuchosLiberados } from './recursos.mjs?v=e0cf37a';
+import { apelidoValido } from './apelido.mjs?v=e0cf37a';
+import { abrirCaixa } from './caixa.mjs?v=e0cf37a';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=e0cf37a';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=e0cf37a';
+import { ESPECIES } from '../../pets/especies.mjs?v=e0cf37a';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=e0cf37a';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=e0cf37a';
+import * as Estojo from './estojo.js?v=e0cf37a';
+import * as C from './conta.js?v=e0cf37a';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=e0cf37a';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=e0cf37a';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=e0cf37a';
+import { definirPaisAutor, lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=e0cf37a';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null };
@@ -565,6 +565,21 @@ const ACOES = {
   sair_menu: () => { fecharFolha(); contaInfo = null; ACOES.sair(); },
   perfil_abrir: () => { const p = E.pessoa; V.pf = { nome: p.nome || '', apelido: p.apelido || '', apelidoAntes: p.apelido || '', lingua: p.lingua, fuso: p.fuso || 'America/Sao_Paulo', meta: p.meta_minutos_dia || '', lembrete: D.horaDoLembrete(p) ?? '' }; abrirFolha(T.perfilFolha(E, V.pf)); },
   pf_lingua: (a) => { V.pf.lingua = a; abrirFolha(T.perfilFolha(E, V.pf)); },
+  pf_meta_rapida: (a) => { V.pf.meta = Number(a) ? String(a) : ''; abrirFolha(T.perfilFolha(E, V.pf)); },
+  // Meta diária nos Ajustes: um toque e vale (sem Salvar); na tela aparece na hora e, se o banco recusar, volta como estava.
+  meta_rapida: async (a) => {
+    const m = Number(a) || null, p = E.pessoa; if ((p.meta_minutos_dia || null) === m || gravando) return;
+    const rol = $('#tela').scrollTop, antes = p.meta_minutos_dia ?? null;
+    const v = { nome: p.nome || '', lingua: p.lingua, fuso: p.fuso || 'America/Sao_Paulo', meta: m, lembrete: D.horaDoLembrete(p) ?? null };
+    const redesenhar = () => { desenhar(); $('#tela').scrollTop = rol; };
+    if (!comBanco()) { if (D.editarPerfil(E, v).erro) return; salvar(); redesenhar(); return aviso(t('app.ajustes.meta_salva')); }
+    p.meta_minutos_dia = m; redesenhar(); gravando = true;
+    try {
+      const r = await editarPerfilNoBanco(acesso, v);
+      if (r.erro) { p.meta_minutos_dia = antes; redesenhar(); return aviso(t('app.perfil.recusado')); }
+      aviso(t('app.ajustes.meta_salva'));
+    } catch (e) { p.meta_minutos_dia = antes; redesenhar(); falhou(e); } finally { gravando = false; }
+  },
   pf_salvar: async () => {
     const pf = V.pf; if (!pf || gravando) return;
     const v = { nome: pf.nome.trim(), lingua: pf.lingua, fuso: pf.fuso, meta: pf.meta === '' ? null : Number(pf.meta), lembrete: pf.lembrete === '' ? null : Number(pf.lembrete) };
