@@ -1,22 +1,22 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=b06a9cf';
-import * as T from './telas.js?v=b06a9cf';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=b06a9cf';
-import { cartuchosLiberados } from './recursos.mjs?v=b06a9cf';
-import { apelidoValido } from './apelido.mjs?v=b06a9cf';
-import { abrirCaixa } from './caixa.mjs?v=b06a9cf';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=b06a9cf';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=b06a9cf';
-import { ESPECIES } from '../../pets/especies.mjs?v=b06a9cf';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=b06a9cf';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=b06a9cf';
-import * as Estojo from './estojo.js?v=b06a9cf';
-import * as C from './conta.js?v=b06a9cf';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=b06a9cf';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=b06a9cf';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=b06a9cf';
-import { telaDaAjuda } from './ajuda.mjs?v=b06a9cf';
-import { trocarEncarte, definirPaisAutor, lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, painelDeUso, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=b06a9cf';
+import * as D from './dados.js?v=114ce12';
+import * as T from './telas.js?v=114ce12';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=114ce12';
+import { cartuchosLiberados } from './recursos.mjs?v=114ce12';
+import { apelidoValido } from './apelido.mjs?v=114ce12';
+import { abrirCaixa } from './caixa.mjs?v=114ce12';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=114ce12';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=114ce12';
+import { ESPECIES } from '../../pets/especies.mjs?v=114ce12';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=114ce12';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=114ce12';
+import * as Estojo from './estojo.js?v=114ce12';
+import * as C from './conta.js?v=114ce12';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=114ce12';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=114ce12';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=114ce12';
+import { telaDaAjuda } from './ajuda.mjs?v=114ce12';
+import { trocarEncarte, definirPaisAutor, lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, painelDeUso, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=114ce12';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -89,7 +89,8 @@ const naWeb = () => LARGA.matches;
 let dicaWeb = true, ocupado = false;
 LARGA.addEventListener('change', () => { if (V.aba === 'console' && naWeb()) V.aba = V.abaAntes || 'painel'; desenhar(); });
 
-function desenhar() {
+function desenhar(manterRolagem = false) {
+  const rolagem = manterRolagem ? $('#tela').scrollTop : 0;   // mexer na ordem não pode levar a pessoa de volta ao topo
   sincronizarCartuchoDoConsole();   // o cartucho de trás do console é sempre o instalado
   T.usarTelegram({ logado: !!(acesso && acesso.sessao), ligado: tgEstado.ligado, esperando: tgEstado.esperando });
   const web = naWeb(); T.usarForma(web ? 'web' : 'celular'); document.body.classList.toggle('web', web);
@@ -106,7 +107,7 @@ function desenhar() {
   document.body.classList.toggle('com-console', web && E.console.usar);
   const html = { painel: () => T.painel(E, recebidosN()), estante: () => T.estante(E, V), roteiro: () => (V.sub === 'novo' ? T.novoRoteiro(E, V.novo) : T.roteiroTela(E, V.rot, textos, recebidosN())),
     mapa: () => T.mapa(E), estatisticas: () => T.estatisticas(E), mais: () => T.mais(E, V.sub, { ...V, conta: contaInfo, banco: bancoDoLink() }) }[V.aba]();
-  $('#tela').innerHTML = html; $('#tela').scrollTop = 0; pintarMini();
+  $('#tela').innerHTML = html; $('#tela').scrollTop = rolagem; pintarMini();
 }
 function ir(aba, sub = null) {
   fecharFolha();
@@ -155,6 +156,7 @@ function avisoSalvo(livroId, n) {
   aviso(D.petLigado(E) && r ? t('app.registro.salvo_pet', { paginas: pag, pet: T.especie(r.cartucho.especie).nome[linguaAtual()] }) : t('app.registro.salvo', { paginas: pag }));
 }
 const comBanco = () => E.fonte === 'banco' && !!acesso;
+let filaMover = Promise.resolve(), pendentesMover = 0;
 let gravando = false, salto = null, contaInfo = null, apelidoTimer = null;
 // Confere o nome de exibição enquanto a pessoa digita: a regra na hora, e "em uso" no banco depois de uma pausa.
 function conferirApelido() {
@@ -230,7 +232,7 @@ async function gravarUnidades(ed) {
   }
   return ult;
 }
-async function reler() { await fila; if (await lerDoBanco()) desenhar(); }
+async function reler(manterRolagem = false) { await fila; if (await lerDoBanco()) desenhar(manterRolagem); }
 const falhou = (e) => aviso(t(e && e.codigo === 'chave' ? 'app.ajustes.chave_recusada' : e && e.codigo === 'somente_leitura' ? 'app.banco.somente_leitura' : 'app.banco.registro_falhou'));
 
 // ---------- roteiro novo ----------
@@ -395,11 +397,22 @@ const ACOES = {
     }).catch(() => { const l = lugar(); if (l) l.innerHTML = ''; });
   }, fechar: () => fecharFolha(),
   status: (a) => { const [id, s] = a.split(':'); if (comBanco()) return mudarStatusBanco(id, s); D.mudarStatus(E, id, s); salvar(); fecharFolha(); desenhar(); aviso(t('app.estante.atualizada')); },
-  mover: async (a) => {
+  // Ordem do roteiro (#598): a tela muda NA HORA (otimista) e o banco é avisado em seguida, uma troca de cada vez e na ordem dos toques.
+  // Se o banco recusar ou falhar, a tela volta ao que o banco tem. A rolagem não se mexe.
+  mover: (a) => {
     const [id, i, d] = a.split(':');
-    if (!comBanco()) { if (D.mover(E, id, +i, +d)) { salvar(); desenhar(); } return; }
-    const l = D.roteiro(E, id).estado_app.livros[+i]; if (!l || gravando) return; gravando = true;
-    try { const r = await moverLivro(acesso, { livro: l.livro_id, delta: +d }); if (r.erro && r.erro !== 'nao_pode_mover') aviso(t('app.banco.registro_falhou')); await reler(); } catch (e) { falhou(e); } finally { gravando = false; }
+    if (!comBanco()) { if (D.mover(E, id, +i, +d)) { salvar(); desenhar(true); } return; }
+    const l = D.roteiro(E, id).estado_app.livros[+i]; if (!l) return;
+    const livro = l.livro_id;
+    if (!D.mover(E, id, +i, +d)) return;
+    desenhar(true);
+    pendentesMover++;
+    filaMover = filaMover.then(async () => {
+      let sync = false;
+      try { const r = await moverLivro(acesso, { livro, delta: +d }); if (r.erro) { sync = true; if (r.erro !== 'nao_pode_mover') aviso(t('app.banco.registro_falhou')); } } catch (e) { sync = true; falhou(e); }
+      pendentesMover--;
+      if (sync || !pendentesMover) await reler(true);   // sem erro, relê só quando a fila esvazia (para não desfazer toques que ainda estão a caminho)
+    });
   },
   // Editor do roteiro (só web)
   editar_roteiro: (a) => { const r = D.roteiro(E, a); V.ed = { id: a, nome: r.nome || '', prazo: r.estado_app.painel.meta || '', incluir: [], tipo: r.tipo || 'leitura', materia: r.materia || '', curso: r.curso || '', semestre: r.semestre || '',
@@ -762,7 +775,7 @@ const ACOES = {
   novo: () => { V.novo = { passo: 1, nome: '', prazo: '', livros: [], busca: '', tipo: 'leitura', materia: '', curso: '', semestre: '', item: null }; ir('roteiro', 'novo'); },
   passo: (a) => { V.novo.passo = +a; desenhar(); }, criar: criarRoteiro, ver_novo: (a) => { V.novo = null; V.rot = a; ir('roteiro'); },
   escolher: (a) => { const n = V.novo, i = n.livros.findIndex((x) => x.id === a); if (i >= 0) n.livros.splice(i, 1); else { const l = D.livro(E, a), c = E.catalogo.find((x) => x.id === a), b = l || c; n.livros.push({ id: a, titulo: b.titulo, autor: b.autor, paginas: b.paginas, pais: b.pais }); } desenhar(); },
-  nmover: (a) => { const [i, d] = a.split(':').map(Number), ls = V.novo.livros, j = i + d; if (j < 0 || j >= ls.length) return; [ls[i], ls[j]] = [ls[j], ls[i]]; desenhar(); },
+  nmover: (a) => { const [i, d] = a.split(':').map(Number), ls = V.novo.livros, j = i + d; if (j < 0 || j >= ls.length) return; [ls[i], ls[j]] = [ls[j], ls[i]]; desenhar(true); },
   // notas e citações
   fav: async (a) => {
     if (!comBanco()) { const on = D.favoritar(E, a); salvar(); desenhar(); return aviso(t(on ? 'app.mural.virou_favorita' : 'app.mural.deixou_favorita')); }
