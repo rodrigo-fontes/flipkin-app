@@ -1561,7 +1561,7 @@
   },
   "foto": {
     "olhando": "🔎 Mirando la foto…",
-    "nao_reconheci": "No reconocí la foto. Entiendo la <b>pantalla del Kindle con un pasaje subrayado</b> (se vuelve cita) o con la <b>página o el porcentaje</b> (registra la lectura). Para una cita también puedes escribir: <code>/citacao texto</code>.",
+    "nao_reconheci": "No reconocí la foto. Entiendo la <b>pantalla del Kindle con un pasaje subrayado</b> (se vuelve cita), con la <b>página o el porcentaje</b> (registra la lectura) o la <b>portada de un libro</b> (te ofrezco guardarlo en tu lista de deseos). Para una cita también puedes escribir: <code>/citacao texto</code>.",
     "so_posicao": "Veo la pantalla del Kindle, pero solo con la posición (Loc), que no puede volverse página. Toca el pie hasta que aparezca \"Página\" o el porcentaje, o envía el número de la página.",
     "indisponivel": "Las fotos aún no están activadas aquí. Para una cita, escribe: <code>/citacao texto</code>.",
     "erro": "No pude leer la foto ahora. Inténtalo en un momento, o escribe: <code>/citacao texto</code>.",
@@ -1569,6 +1569,8 @@
     "nota_igual": "📷 Página {pagina}, leída en la foto.",
     "nota_convertida": "📷 En el Kindle: página {de_pagina} de {de_total}. En tu edición: página {pagina} de {paginas}.",
     "nota_pct": "📷 En el Kindle: {pct}%. En tu edición: página {pagina} de {paginas}.",
-    "limite": "Ya enviaste {n} fotos hoy, que es el límite diario. Mañana hay más. Para una cita, escribe: <code>/citacao texto</code>."
+    "limite": "Ya enviaste {n} fotos hoy, que es el límite diario. Mañana hay más. Para una cita, escribe: <code>/citacao texto</code>.",
+    "capa": "📚 Vi la portada de <b>{titulo}</b>, de {autor}. Para guardarlo en tu <b>lista de deseos</b>, toca para copiar y envía: <code>/quero {titulo}</code>",
+    "capa_sem_autor": "📚 Vi la portada de <b>{titulo}</b>. Para guardarlo en tu <b>lista de deseos</b>, toca para copiar y envía: <code>/quero {titulo}</code>"
   }
 }

@@ -1561,7 +1561,7 @@
   },
   "foto": {
     "olhando": "🔎 Looking at the photo…",
-    "nao_reconheci": "I didn't recognize the photo. I understand a <b>Kindle screen with a highlighted passage</b> (it becomes a quote) or with the <b>page or percentage</b> (it logs your reading). For a quote you can also type: <code>/citacao text</code>.",
+    "nao_reconheci": "I didn't recognize the photo. I understand a <b>Kindle screen with a highlighted passage</b> (it becomes a quote), with the <b>page or percentage</b> (it logs your reading) or a <b>book cover</b> (I offer to save it to your wishlist). For a quote you can also type: <code>/citacao text</code>.",
     "so_posicao": "I can see the Kindle screen, but only the position (Loc), which can't become a page. Tap the footer until it shows \"Page\" or the percentage, or send the page number.",
     "indisponivel": "Photos aren't turned on here yet. For a quote, type: <code>/citacao text</code>.",
     "erro": "I couldn't read the photo right now. Try again in a moment, or type: <code>/citacao text</code>.",
@@ -1569,6 +1569,8 @@
     "nota_igual": "📷 Page {pagina}, read from the photo.",
     "nota_convertida": "📷 On the Kindle: page {de_pagina} of {de_total}. In your edition: page {pagina} of {paginas}.",
     "nota_pct": "📷 On the Kindle: {pct}%. In your edition: page {pagina} of {paginas}.",
-    "limite": "You've already sent {n} photos today, which is the daily limit. More tomorrow. For a quote, type: <code>/citacao text</code>."
+    "limite": "You've already sent {n} photos today, which is the daily limit. More tomorrow. For a quote, type: <code>/citacao text</code>.",
+    "capa": "📚 I saw the cover of <b>{titulo}</b>, by {autor}. To save it to your <b>wishlist</b>, tap to copy and send: <code>/quero {titulo}</code>",
+    "capa_sem_autor": "📚 I saw the cover of <b>{titulo}</b>. To save it to your <b>wishlist</b>, tap to copy and send: <code>/quero {titulo}</code>"
   }
 }
