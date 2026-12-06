@@ -1,20 +1,20 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=1cacd42';
-import * as T from './telas.js?v=1cacd42';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=1cacd42';
-import { cartuchosLiberados } from './recursos.mjs?v=1cacd42';
-import { abrirCaixa } from './caixa.mjs?v=1cacd42';
-import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=1cacd42';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=1cacd42';
-import { ESPECIES } from '../../pets/especies.mjs?v=1cacd42';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=1cacd42';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=1cacd42';
-import * as Estojo from './estojo.js?v=1cacd42';
-import * as C from './conta.js?v=1cacd42';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=1cacd42';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=1cacd42';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=1cacd42';
-import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=1cacd42';
+import * as D from './dados.js?v=75c22e4';
+import * as T from './telas.js?v=75c22e4';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=75c22e4';
+import { cartuchosLiberados } from './recursos.mjs?v=75c22e4';
+import { abrirCaixa } from './caixa.mjs?v=75c22e4';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=75c22e4';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=75c22e4';
+import { ESPECIES } from '../../pets/especies.mjs?v=75c22e4';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=75c22e4';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=75c22e4';
+import * as Estojo from './estojo.js?v=75c22e4';
+import * as C from './conta.js?v=75c22e4';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=75c22e4';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=75c22e4';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=75c22e4';
+import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=75c22e4';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null };
@@ -41,6 +41,16 @@ function sincronizar() {
     .catch(() => aviso(t('app.banco.console_falhou')));
 }
 const salvar = () => { D.salvar(E); sincronizar(); };
+const CHAVE_NAO_AVISAR = 'flipkin.nao_avisar_instalar';
+const naoAvisarInstalar = () => { try { return localStorage.getItem(CHAVE_NAO_AVISAR) === '1'; } catch (e) { return false; } };
+const nomeDe = (r) => (r && r.nome) || t('app.roteiro.sem_nome');
+function instalarRoteiro(id) {
+  const antes = D.noConsole(E), novo = D.roteiro(E, id); if (!novo || antes.id === id) return;
+  D.porNoConsole(E, id); V.rot = id; salvar(); desenhar();
+  avisoComAcao(t('app.roteiro.instalado', { nome: nomeDe(novo) }), t('app.roteiro.desfazer'), () => {
+    D.porNoConsole(E, antes.id); V.rot = antes.id; salvar(); desenhar(); aviso(t('app.roteiro.desfeito', { nome: nomeDe(antes) }));
+  });
+}
 
 async function trocarLingua(l) {
   const lingua = await carregarTextos(l); textos = { lingua, catalogo: catalogoAtual() };
@@ -500,7 +510,9 @@ const ACOES = {
       if (imp.msg) { imp.fazendo = false; imp.pre = null; abrirFolha(T.importar(E, imp)); } else { fecharFolha(); aviso(t('app.importar.feito', { lidos: num(lidos), quero: num(quero) })); }
     } catch (e) { imp.fazendo = false; falhou(e); } finally { gravando = false; imp.fazendo = false; }
   },
-  por_console: (a) => { D.porNoConsole(E, a); salvar(); desenhar(); aviso(t('app.roteiro.no_console')); },
+  // Instalar (#518): vira o roteiro atual (o cartucho encaixado). Primeira vez, avisa que o atual fica guardado; depois, só DESFAZER.
+  instalar: (a) => { if (naoAvisarInstalar()) instalarRoteiro(a); else abrirFolha(T.instalarFolha(E, a)); },
+  instalar_ok: (a) => { if (V.instNaoAvisar) { try { localStorage.setItem(CHAVE_NAO_AVISAR, '1'); } catch (e) { /* sem armazenamento */ } } V.instNaoAvisar = false; fecharFolha(); instalarRoteiro(a); },
   // O estojo: guardar (o console entra no estojo, que voa para o menu) e tirar (o estojo volta, abre e o console sobe).
   guardar_console: async () => {
     if (ocupado) return; ocupado = true; tirarDica();
@@ -674,6 +686,7 @@ document.addEventListener('input', (ev) => {
   else if (c === 'novo_materia' || c === 'novo_curso' || c === 'novo_semestre') V.novo[c.slice(5)] = v; else if (c === 'ed_materia' || c === 'ed_curso' || c === 'ed_semestre') { if (V.ed) V.ed[c.slice(3)] = v; }
   else if (c === 'pf_nome') V.pf.nome = v; else if (c === 'pf_fuso') V.pf.fuso = v; else if (c === 'pf_meta') V.pf.meta = v; else if (c === 'pf_lembrete') V.pf.lembrete = v;
   else if (c === 'ap_palavra') { if (V.ap) V.ap.palavra = v; }
+  else if (c === 'inst_nao_avisar') V.instNaoAvisar = v;
   else if (c === 'desejo_titulo') V.desejo = v;
   else if (c === 'ma_valor') V.ma.valor = v;
   else if (c === 'cart_codigo') { if (V.cart) V.cart.codigo = String(v).toUpperCase().replace(/[^A-Z0-9]/g, ''); } else if (c === 'ed_nome') V.ed.nome = v; else if (c === 'ed_prazo') V.ed.prazo = v;

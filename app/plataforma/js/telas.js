@@ -1,11 +1,11 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import * as D from './dados.js?v=1cacd42';
-import { t, num, data, diasDaSemana } from './textos.js?v=1cacd42';
-import { esc } from './ui.js?v=1cacd42';
-import { ESPECIES } from '../../pets/especies.mjs?v=1cacd42';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=1cacd42';
-import { VERSAO_APP } from './versoes.mjs?v=1cacd42';
+import * as D from './dados.js?v=75c22e4';
+import { t, num, data, diasDaSemana } from './textos.js?v=75c22e4';
+import { esc } from './ui.js?v=75c22e4';
+import { ESPECIES } from '../../pets/especies.mjs?v=75c22e4';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=75c22e4';
+import { VERSAO_APP } from './versoes.mjs?v=75c22e4';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -365,8 +365,8 @@ export function roteiroTela(E, rotId, textos, recebidos = 0) {
   const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI'];
   const caixa = (rot, valor, amarela) => `<span class="caixinha${amarela ? ' amarela' : ''}"><span>${esc(rot)}</span><b>${esc(valor)}</b></span>`;
   return topo(E, t('app.roteiro.titulo'), t('app.roteiro.sub', { nome: nomeRoteiro(r), n: num(e.livros.length) }) + rotuloEstudo(r)) + `<div class="miolo roteiro${pilhas ? ' com-cartuchos' : ''}">
-    ${pilhas ? `<div class="cartuchos">${E.roteiros.map((x) => `<button aria-pressed="${x.id === r.id}" data-acao="rot" data-arg="${x.id}">${cartucho(dadosCartucho(E, x, textos))}${esc(nomeRoteiro(x).toUpperCase())}</button>`).join('')}</div>`
-      : `<div class="chips">${E.roteiros.map((x) => `<button class="chip" aria-pressed="${x.id === r.id}" data-acao="rot" data-arg="${x.id}">${esc(nomeRoteiro(x).toUpperCase())}</button>`).join('')}</div>`}
+    ${pilhas ? `<div class="cartuchos">${E.roteiros.map((x) => `<button aria-pressed="${x.id === r.id}" data-acao="rot" data-arg="${x.id}">${cartucho(dadosCartucho(E, x, textos))}${esc(nomeRoteiro(x).toUpperCase())}${x.cartucho.no_console ? `<span class="selo-atual">${esc(t('app.roteiro.atual'))}</span>` : ''}</button>`).join('')}</div>`
+      : `<div class="chips">${E.roteiros.map((x) => `<button class="chip" aria-pressed="${x.id === r.id}" data-acao="rot" data-arg="${x.id}">${esc(nomeRoteiro(x).toUpperCase())}${x.cartucho.no_console ? ` · ${esc(t('app.roteiro.atual'))}` : ''}</button>`).join('')}</div>`}
     <div class="linha" style="gap:8px">${caixa(t('app.roteiro.termina'), p.previsao ? data(p.previsao) : r.cartucho.estado === 'concluido' ? t('app.roteiro.concluido') : '—', true)}${caixa(t(r.tipo === 'estudo' ? 'app.roteiro.prova' : 'app.roteiro.meta'), p.meta ? data(p.meta) : '—')}${caixa(t('app.roteiro.precisa'), p.necessarias ? t('unidades.paginas_por_dia', { n: num(Math.ceil(p.necessarias)) }) : '—')}</div>
     <div class="secoes">${D.secoes(r).map((s, k) => `<section class="cartao"><div class="linha secao"><span class="romano">${romanos[k] || k + 1}</span><span class="forte">${esc(s.nome || t('app.roteiro.livros'))}</span><span class="pct">${Math.round((s.lidas / (s.total || 1)) * 100)}%</span></div>
       <div class="barra fina"><i style="width:${Math.round((s.lidas / (s.total || 1)) * 100)}%"></i></div>
@@ -374,9 +374,19 @@ export function roteiroTela(E, rotId, textos, recebidos = 0) {
         ${l.pag_de ? `<span class="fraco">${esc(t('app.roteiro.intervalo', { de: num(l.pag_de), ate: num(l.pag_ate), lidas: num(l.lidas_int), total: num(l.total_int) }))}</span>` : ''}<span class="fraco">${l.status === 'lido' && l.fim ? esc(t('app.roteiro.lido_em', { mes: data(l.fim, 'mes') })) : l.status === 'lendo' ? Math.round(l.progresso * 100) + '%' : ''}</span>
         ${l.status === 'a_ler' && r.cartucho.estado !== 'concluido' ? `<button class="seta" data-acao="mover" data-arg="${r.id}:${i}:-1" aria-label="${esc(t('app.roteiro.subir'))}">▲</button><button class="seta" data-acao="mover" data-arg="${r.id}:${i}:1" aria-label="${esc(t('app.roteiro.descer'))}">▼</button>` : ''}
         <span class="check ${l.status === 'lido' ? 'ok' : ''}">${l.status === 'lido' ? '✓' : l.status === 'lendo' ? '▶' : ''}</span></div>`).join('')}</section>`).join('')}</div>
-    <div class="linha" style="gap:10px">${E.fonte === 'banco' && r.tipo === 'estudo' ? `<button class="btn sm ghost" data-acao="revisao" data-arg="${r.id}">${esc(t('app.revisao.abrir'))}</button>` : ''}${forma === 'web' ? `<button class="btn sm ghost" data-acao="editar_roteiro" data-arg="${r.id}">${esc(t('app.editor.editar'))}</button>` : ''}${pilhas && !r.cartucho.no_console ? `<button class="btn sm" data-acao="por_console" data-arg="${r.id}" style="flex:1">${esc(t('app.roteiro.por_no_console'))}</button>` : ''}<button class="btn sm ghost" data-acao="novo" style="flex:1">${esc(t('app.roteiro.novo'))}</button></div>
+    <div class="linha" style="gap:10px">${E.fonte === 'banco' && r.tipo === 'estudo' ? `<button class="btn sm ghost" data-acao="revisao" data-arg="${r.id}">${esc(t('app.revisao.abrir'))}</button>` : ''}${forma === 'web' ? `<button class="btn sm ghost" data-acao="editar_roteiro" data-arg="${r.id}">${esc(t('app.editor.editar'))}</button>` : ''}${!r.cartucho.no_console ? `<button class="btn sm" data-acao="instalar" data-arg="${r.id}" style="flex:1">${esc(t('app.roteiro.instalar'))}</button>` : ''}<button class="btn sm ghost" data-acao="novo" style="flex:1">${esc(t('app.roteiro.novo'))}</button></div>
     ${cartuchosCartao(E, r.id, recebidos)}
   </div>`;
+}
+// Aviso do Instalar (#518): só na primeira troca; "Não avisar de novo" vale neste aparelho.
+export function instalarFolha(E, rotId) {
+  const novo = D.roteiro(E, rotId), atual = D.noConsole(E);
+  if (!novo) return '';
+  return `<h2>${esc(t('app.roteiro.instalar_titulo'))}</h2><p class="forte">${esc(nomeRoteiro(novo))}</p>
+    <p class="fraco">${esc(t('app.roteiro.instalar_texto', { atual: nomeRoteiro(atual) }))}</p>
+    <label class="campo marca"><input type="checkbox" data-campo="inst_nao_avisar"> <span>${esc(t('app.roteiro.instalar_nao_avisar'))}</span></label>
+    <button class="btn cheio" data-acao="instalar_ok" data-arg="${esc(rotId)}">${esc(t('app.roteiro.instalar_confirmar'))}</button>
+    <button class="btn ghost cheio" data-acao="fechar">${esc(t('app.roteiro.instalar_cancelar'))}</button>`;
 }
 // Tipo do roteiro (#471): leitura ou estudo; o estudo pede a matéria e aceita curso e semestre. `pre` é 'novo' ou 'ed'.
 const camposEstudo = (o, pre) => `<div class="campo"><span class="rot">${esc(t('app.novo.tipo'))}</span><div class="linha" style="gap:8px">

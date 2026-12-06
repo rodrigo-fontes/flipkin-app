@@ -11,6 +11,14 @@ export const folhaAberta = () => $('#folha').classList.contains('on');
 // Aviso curto, no mesmo estilo retrô das dicas.
 export function aviso(msg) { const el = $('#aviso'); el.textContent = msg; el.classList.add('on'); clearTimeout(aviso.h); aviso.h = setTimeout(() => el.classList.remove('on'), 2800); }
 
+// Aviso com um botão (ex.: DESFAZER): fica mais tempo na tela e chama `fazer` uma vez.
+export function avisoComAcao(msg, rotulo, fazer) {
+  const el = $('#aviso'); el.textContent = msg + ' ';
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'aviso-acao'; b.textContent = rotulo;
+  b.addEventListener('click', () => { el.classList.remove('on'); clearTimeout(aviso.h); fazer(); });
+  el.append(b); el.classList.add('on'); clearTimeout(aviso.h); aviso.h = setTimeout(() => el.classList.remove('on'), 7000);
+}
+
 // DICA RETRÔ: o padrão de toda ajuda do app (decidido em 05/12). Caixa amarela com borda escura, sombra coral e letras de
 // pixel, perto do que explica, com uma seta de pixel piscando para o alvo. O alvo pode estar dentro do console (iframe).
 export function tirarDica() { document.querySelectorAll('.dica-retro').forEach((d) => d.remove()); }

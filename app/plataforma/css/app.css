@@ -488,3 +488,8 @@ blockquote.citacao p{margin:0}
 .capa-mini{position:relative;overflow:hidden}
 .credito-capas{margin-top:14px;font-size:11.5px}
 .capa .selo{z-index:4}
+/* Estante de cartuchos (#518): selo do roteiro atual, botão do aviso e caixa de marcar */
+.selo-atual{display:inline-block;margin-left:6px;background:#ffd23f;color:#1d1b3a;border-radius:4px;padding:1px 5px;font:400 9px var(--pixel);letter-spacing:.08em;vertical-align:middle}
+#aviso .aviso-acao{margin-left:8px;background:#1d1b3a;color:#ffd23f;border:0;border-radius:4px;padding:3px 8px;font:inherit;letter-spacing:inherit;cursor:pointer}
+.campo.marca{display:flex;align-items:center;gap:8px;margin:10px 0 14px}
+.campo.marca input{width:20px;height:20px;accent-color:#e85a3c}
