@@ -1,11 +1,11 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import * as D from './dados.js?v=2992d65';
-import { t, num, data, diasDaSemana } from './textos.js?v=2992d65';
-import { esc } from './ui.js?v=2992d65';
-import { ESPECIES } from '../../pets/especies.mjs?v=2992d65';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=2992d65';
-import { VERSAO_APP } from './versoes.mjs?v=2992d65';
+import * as D from './dados.js?v=6974824';
+import { t, num, data, diasDaSemana } from './textos.js?v=6974824';
+import { esc } from './ui.js?v=6974824';
+import { ESPECIES } from '../../pets/especies.mjs?v=6974824';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=6974824';
+import { VERSAO_APP } from './versoes.mjs?v=6974824';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -226,7 +226,7 @@ export function painel(E, recebidos = 0) {
       <div class="tile"><p class="rot">${esc(t('app.painel.sequencia'))}</p><b class="amarelo">${esc(t('unidades.dias', { n: num(p.sequencia || 0) }, p.sequencia || 0))}</b></div>
       <div class="tile"><p class="rot">${esc(t('app.painel.hoje'))}</p><b>${esc(t('unidades.paginas', { n: num(p.hojePaginas || 0) }, p.hojePaginas || 0))}</b></div>
       <div class="tile"><p class="rot">${esc(t('app.painel.ritmo'))}</p><b>${esc(t('unidades.paginas_por_dia', { n: num(Math.round(p.media || 0)) }))}</b></div>
-      <div class="tile"><p class="rot">${esc(t('app.painel.meta'))}${p.meta ? ' · ' + esc(data(p.meta, 'curta')) : ''}</p><b class="verde">${esc(p.situacao || '—')}</b></div>
+      <div class="tile"><p class="rot">${esc(t(r.tipo === 'estudo' ? 'app.painel.prova' : 'app.painel.meta'))}${p.meta ? ' · ' + esc(data(p.meta, 'curta')) : ''}</p><b class="verde">${esc(p.situacao || '—')}</b></div>
     </div>
     ${cartuchoAviso(E, recebidos)}
     ${metaAnoCartao(E)}
@@ -337,7 +337,7 @@ export function roteiroTela(E, rotId, textos, recebidos = 0) {
   return topo(E, t('app.roteiro.titulo'), t('app.roteiro.sub', { nome: nomeRoteiro(r), n: num(e.livros.length) }) + rotuloEstudo(r)) + `<div class="miolo roteiro${pilhas ? ' com-cartuchos' : ''}">
     ${pilhas ? `<div class="cartuchos">${E.roteiros.map((x) => `<button aria-pressed="${x.id === r.id}" data-acao="rot" data-arg="${x.id}">${cartucho(dadosCartucho(E, x, textos))}${esc(nomeRoteiro(x).toUpperCase())}</button>`).join('')}</div>`
       : `<div class="chips">${E.roteiros.map((x) => `<button class="chip" aria-pressed="${x.id === r.id}" data-acao="rot" data-arg="${x.id}">${esc(nomeRoteiro(x).toUpperCase())}</button>`).join('')}</div>`}
-    <div class="linha" style="gap:8px">${caixa(t('app.roteiro.termina'), p.previsao ? data(p.previsao) : r.cartucho.estado === 'concluido' ? t('app.roteiro.concluido') : '—', true)}${caixa(t('app.roteiro.meta'), p.meta ? data(p.meta) : '—')}${caixa(t('app.roteiro.precisa'), p.necessarias ? t('unidades.paginas_por_dia', { n: num(Math.ceil(p.necessarias)) }) : '—')}</div>
+    <div class="linha" style="gap:8px">${caixa(t('app.roteiro.termina'), p.previsao ? data(p.previsao) : r.cartucho.estado === 'concluido' ? t('app.roteiro.concluido') : '—', true)}${caixa(t(r.tipo === 'estudo' ? 'app.roteiro.prova' : 'app.roteiro.meta'), p.meta ? data(p.meta) : '—')}${caixa(t('app.roteiro.precisa'), p.necessarias ? t('unidades.paginas_por_dia', { n: num(Math.ceil(p.necessarias)) }) : '—')}</div>
     ${D.secoes(r).map((s, k) => `<section class="cartao"><div class="linha secao"><span class="romano">${romanos[k] || k + 1}</span><span class="forte">${esc(s.nome || t('app.roteiro.livros'))}</span><span class="pct">${Math.round((s.lidas / (s.total || 1)) * 100)}%</span></div>
       <div class="barra fina"><i style="width:${Math.round((s.lidas / (s.total || 1)) * 100)}%"></i></div>
       ${s.livros.map(({ l, i }) => `<div class="item"><span class="lombada" style="background:${corDe(l.livro_id)}"></span><button class="titulo-livro" data-acao="livro" data-arg="${l.livro_id}">${esc(l.titulo)}</button>
@@ -362,7 +362,7 @@ export function editarRoteiro(E, ed) {
   const podeTirar = banco && !concluido && livros.length > 1;
   return `<h2>${esc(t('app.editor.titulo'))}</h2>
     <label class="campo"><span class="rot">${esc(t('app.novo.nome'))}</span><input class="lcdin" data-campo="ed_nome" maxlength="60" value="${esc(ed.nome)}"></label>
-    <label class="campo"><span class="rot">${esc(t('app.novo.prazo'))}</span><input class="lcdin" data-campo="ed_prazo" type="date" value="${esc(ed.prazo || '')}"></label>
+    <label class="campo"><span class="rot">${esc(t(ed.tipo === 'estudo' ? 'app.novo.prazo_prova' : 'app.novo.prazo'))}</span><input class="lcdin" data-campo="ed_prazo" type="date" value="${esc(ed.prazo || '')}"></label>
     ${banco ? camposEstudo(ed, 'ed') : ''}
     ${banco && !concluido ? `<p class="rot">${esc(t('app.editor.incluir'))}</p>${avulsos.length ? avulsos.map((l) => `<label class="item"><input type="checkbox" data-acao="ed_marcar" data-arg="${l.livro_id}" ${ed.incluir.includes(l.livro_id) ? 'checked' : ''}><span style="flex:1">${esc(l.titulo)}</span><span class="fraco">${esc(t('app.editor.paginas', { n: num(l.paginas) }))}</span></label>`).join('') : `<p class="fraco">${esc(t('app.editor.sem_avulsos'))}</p>`}` : ''}
     ${podeTirar ? `<p class="rot">${esc(t('app.editor.tirar'))}</p>${livros.filter((l) => l.status === 'a_ler').map((l) => `<div class="item"><span style="flex:1">${esc(l.titulo)}</span><button class="btn sm ghost" data-acao="ed_tirar" data-arg="${l.livro_id}">${esc(t('app.editor.tirar_botao'))}</button></div>`).join('') || `<p class="fraco">${esc(t('app.editor.nada_a_tirar'))}</p>`}` : ''}
@@ -372,7 +372,7 @@ export function novoRoteiro(E, novo) {
   const passos = ['nome', 'livros', 'confira'], cab = topo(E, t('app.novo.titulo'), t('app.novo.passo', { n: novo.passo, total: 3, nome: t('app.novo.passo_' + passos[novo.passo - 1]) }), 'roteiro');
   if (novo.passo === 1) return cab + `<div class="miolo">
     <label class="campo"><span class="rot">${esc(t('app.novo.nome'))}</span><input class="lcdin" data-campo="novo_nome" maxlength="60" placeholder="${esc(t('app.novo.nome_exemplo'))}" value="${esc(novo.nome)}"></label>
-    <label class="campo"><span class="rot">${esc(t('app.novo.prazo'))}</span><input class="lcdin" data-campo="novo_prazo" type="date" value="${esc(novo.prazo)}"></label>
+    <label class="campo"><span class="rot">${esc(t(novo.tipo === 'estudo' ? 'app.novo.prazo_prova' : 'app.novo.prazo'))}</span><input class="lcdin" data-campo="novo_prazo" type="date" value="${esc(novo.prazo)}"></label>
     ${E.fonte === 'banco' ? camposEstudo(novo, 'novo') : ''}
     <button class="btn cheio" data-acao="passo" data-arg="2">${esc(t('app.novo.escolher'))}</button></div>`;
   if (novo.passo === 2) {
