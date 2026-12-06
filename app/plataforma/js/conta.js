@@ -2,7 +2,7 @@
 // token de uso único no fragmento do endereço (#entrar=…), o app o troca por uma sessão (função `conta`) e a guarda só neste
 // aparelho. O bot e o app se ligam por um botão: o app pede um código curto (função `vinculo`) e abre o Telegram com ele.
 // Tudo aqui é puro: o `fetch` e o armazenamento entram como argumento, para testar sem rede.
-import { BANCOS } from './banco.js?v=d08ec39';
+import { BANCOS } from './banco.js?v=20c34c5';
 
 const SESSAO = 'flipkin.sessao', QUAL = 'flipkin.banco', VINCULAR = 'flipkin.vincular';
 const LINGUAS = ['pt', 'en', 'es'];
@@ -66,12 +66,12 @@ export function guardarCartucho(segredo, armazem = globalThis.sessionStorage) { 
 export function lerCartucho(armazem = globalThis.sessionStorage) { try { const c = armazem.getItem('flipkin.cartucho'); return /^[0-9a-f]{64}$/.test(c || '') ? c : null; } catch (e) { return null; } }
 export function esquecerCartucho(armazem = globalThis.sessionStorage) { try { armazem.removeItem('flipkin.cartucho'); } catch (e) { /* */ } }
 
-async function chamar(banco, funcao, corpo, sessao, buscar) {
+async function chamar(banco, funcao, corpo, sessao, buscar, chave = null) {
   let r;
   try {
     r = await buscar(`${baseDe(banco)}/${funcao}`, {
       method: 'POST', cache: 'no-store',
-      headers: { 'content-type': 'application/json', ...(sessao ? { authorization: 'Bearer ' + sessao.access_token } : {}) },
+      headers: { 'content-type': 'application/json', ...(chave ? { 'x-flipkin-chave': chave } : sessao ? { authorization: 'Bearer ' + sessao.access_token } : {}) },
       body: JSON.stringify(corpo),
     });
   } catch (e) { throw erro('rede', 0); }
@@ -134,8 +134,10 @@ export const criarPessoa = (acesso, { nome, lingua, maior }, buscar = globalThis
 // Quem é a conta (#525): { email, entrada: 'google' | 'email' | 'telegram' } ou null.
 export const minhaConta = (acesso, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'conta', { acao: 'eu' }, buscar, armazem).then((d) => (d && d.conta ? { email: d.conta.email || null, entrada: d.conta.entrada || null } : null));
 // Pôr um e-mail real numa conta que entrou pelo Telegram (#626): pedir manda o link de confirmação; confirmar (com o token do link) troca o e-mail.
-export const pedirEmail = (acesso, email, lingua, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'conta', { acao: 'email_pedir', email, lingua }, buscar, armazem);
-export const confirmarEmail = (acesso, token, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'conta', { acao: 'email_confirmar', token }, buscar, armazem);
+// Quem entra pela chave do app (sem login) prova a pessoa pelo cabeçalho x-flipkin-chave; quem entrou por conta, pela sessão.
+const comAcesso = (acesso, corpo, buscar, armazem) => (acesso.chave ? chamar(acesso.banco, 'conta', corpo, null, buscar, acesso.chave) : comSessao(acesso, 'conta', corpo, buscar, armazem));
+export const pedirEmail = (acesso, email, lingua, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comAcesso(acesso, { acao: 'email_pedir', email, lingua }, buscar, armazem);
+export const confirmarEmail = (acesso, token, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comAcesso(acesso, { acao: 'email_confirmar', token }, buscar, armazem);
 export const situacaoAceite = (acesso, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'conta', { acao: 'aceite' }, buscar, armazem);
 export const aceitarPolitica = (acesso, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'conta', { acao: 'aceitar', politica: VERSAO_POLITICA }, buscar, armazem);
 // Apagar a conta e tudo o que é da pessoa (LGPD, #178). Sem volta: quem chama já confirmou na tela.

@@ -1,23 +1,23 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=d08ec39';
-import * as T from './telas.js?v=d08ec39';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=d08ec39';
-import { cartuchosLiberados } from './recursos.mjs?v=d08ec39';
-import { apelidoValido } from './apelido.mjs?v=d08ec39';
-import { abrirCaixa } from './caixa.mjs?v=d08ec39';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=d08ec39';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=d08ec39';
-import { ESPECIES } from '../../pets/especies.mjs?v=d08ec39';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=d08ec39';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=d08ec39';
-import * as Estojo from './estojo.js?v=d08ec39';
-import * as C from './conta.js?v=d08ec39';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=d08ec39';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=d08ec39';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=d08ec39';
-import { telaDaAjuda } from './ajuda.mjs?v=d08ec39';
-import { passosDaTela } from './guia.mjs?v=d08ec39';
-import { trocarEncarte, definirPaisAutor, lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, painelDeUso, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=d08ec39';
+import * as D from './dados.js?v=20c34c5';
+import * as T from './telas.js?v=20c34c5';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=20c34c5';
+import { cartuchosLiberados } from './recursos.mjs?v=20c34c5';
+import { apelidoValido } from './apelido.mjs?v=20c34c5';
+import { abrirCaixa } from './caixa.mjs?v=20c34c5';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=20c34c5';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=20c34c5';
+import { ESPECIES } from '../../pets/especies.mjs?v=20c34c5';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=20c34c5';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=20c34c5';
+import * as Estojo from './estojo.js?v=20c34c5';
+import * as C from './conta.js?v=20c34c5';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=20c34c5';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=20c34c5';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=20c34c5';
+import { telaDaAjuda } from './ajuda.mjs?v=20c34c5';
+import { passosDaTela } from './guia.mjs?v=20c34c5';
+import { trocarEncarte, definirPaisAutor, lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, painelDeUso, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=20c34c5';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -358,7 +358,7 @@ async function entrarPeloGoogle(g) {
 }
 // Link de confirmação do e-mail novo (#626): só vale para a mesma pessoa, já logada neste aparelho.
 async function confirmarEmailDoLink(token) {
-  if (!acesso || !acesso.sessao) return aviso(t('app.email.abra_logado'));
+  if (!acesso || !(acesso.sessao || acesso.chave)) return aviso(t('app.email.abra_logado'));
   try { await C.confirmarEmail(acesso, token); lerConta(); aviso(t('app.email.confirmado')); }
   catch (e) { aviso(t(e.codigo === 'em_uso' ? 'app.email.em_uso' : e.codigo === 'rede' ? 'app.banco.falhou' : 'app.email.link_velho')); }
 }
@@ -579,7 +579,7 @@ const ACOES = {
   privacidade: () => abrirFolha(T.privacidadeFolha(E)),
   // Apagar a conta e os dados (#178): confirma digitando a palavra; apaga no servidor; some a sessão e o app volta ao começo.
   // Adicionar e-mail real à conta do Telegram (#626): o servidor manda o link; ao tocar nele neste aparelho, o e-mail é confirmado.
-  email_abrir: () => { if (!comBanco() || !acesso || !acesso.sessao) return; V.em = { email: '', enviado: false, fazendo: false }; abrirFolha(T.emailFolha(V.em)); },
+  email_abrir: () => { if (!comBanco() || !acesso || !(acesso.sessao || acesso.chave)) return; V.em = { email: '', enviado: false, fazendo: false }; abrirFolha(T.emailFolha(V.em)); },
   email_enviar: async () => {
     const em = V.em; if (!em || em.fazendo || !acesso) return;
     const email = (em.email || '').trim();
