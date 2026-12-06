@@ -1,11 +1,11 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import * as D from './dados.js?v=e0eda5d';
-import { t, num, data, diasDaSemana } from './textos.js?v=e0eda5d';
-import { esc } from './ui.js?v=e0eda5d';
-import { ESPECIES } from '../../pets/especies.mjs?v=e0eda5d';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=e0eda5d';
-import { VERSAO_APP } from './versoes.mjs?v=e0eda5d';
+import * as D from './dados.js?v=2992d65';
+import { t, num, data, diasDaSemana } from './textos.js?v=2992d65';
+import { esc } from './ui.js?v=2992d65';
+import { ESPECIES } from '../../pets/especies.mjs?v=2992d65';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=2992d65';
+import { VERSAO_APP } from './versoes.mjs?v=2992d65';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -47,6 +47,8 @@ export const ICONES = {
   console: 'M2 0h6v10H2zM3 1v4h4V1zM3 7h1v1H3zM6 6h1v1H6zM5 7h1v1H5z',
 };
 export const icone = (k, cor) => `<svg viewBox="0 0 10 10" aria-hidden="true"><path fill="${cor}" fill-rule="evenodd" d="${ICONES[k]}"/></svg>`;
+// Roteiro de estudo (#471): ' · ESTUDO Cálculo I · Engenharia · 2027.1' para o subtítulo; vazio no roteiro de leitura.
+const rotuloEstudo = (r) => (r.tipo === 'estudo' ? ' · ' + t('app.roteiro.estudo_tag') + ' ' + [r.materia, r.curso, r.semestre].filter(Boolean).join(' · ') : '');
 const nomeRoteiro = (r) => r.nome || t('app.roteiro.sem_nome');
 const capaMini = (id, w = 46, h = 64) => `<span class="capa-mini" style="width:${w}px;height:${h}px;background:${corDe(id)}"></span>`;
 
@@ -332,7 +334,7 @@ export function roteiroTela(E, rotId, textos, recebidos = 0) {
   const r = D.roteiro(E, rotId) || D.noConsole(E), e = r.estado_app, p = e.painel, pilhas = E.console.pilhas;
   const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI'];
   const caixa = (rot, valor, amarela) => `<span class="caixinha${amarela ? ' amarela' : ''}"><span>${esc(rot)}</span><b>${esc(valor)}</b></span>`;
-  return topo(E, t('app.roteiro.titulo'), t('app.roteiro.sub', { nome: nomeRoteiro(r), n: num(e.livros.length) })) + `<div class="miolo roteiro${pilhas ? ' com-cartuchos' : ''}">
+  return topo(E, t('app.roteiro.titulo'), t('app.roteiro.sub', { nome: nomeRoteiro(r), n: num(e.livros.length) }) + rotuloEstudo(r)) + `<div class="miolo roteiro${pilhas ? ' com-cartuchos' : ''}">
     ${pilhas ? `<div class="cartuchos">${E.roteiros.map((x) => `<button aria-pressed="${x.id === r.id}" data-acao="rot" data-arg="${x.id}">${cartucho(dadosCartucho(E, x, textos))}${esc(nomeRoteiro(x).toUpperCase())}</button>`).join('')}</div>`
       : `<div class="chips">${E.roteiros.map((x) => `<button class="chip" aria-pressed="${x.id === r.id}" data-acao="rot" data-arg="${x.id}">${esc(nomeRoteiro(x).toUpperCase())}</button>`).join('')}</div>`}
     <div class="linha" style="gap:8px">${caixa(t('app.roteiro.termina'), p.previsao ? data(p.previsao) : r.cartucho.estado === 'concluido' ? t('app.roteiro.concluido') : '—', true)}${caixa(t('app.roteiro.meta'), p.meta ? data(p.meta) : '—')}${caixa(t('app.roteiro.precisa'), p.necessarias ? t('unidades.paginas_por_dia', { n: num(Math.ceil(p.necessarias)) }) : '—')}</div>
@@ -346,6 +348,12 @@ export function roteiroTela(E, rotId, textos, recebidos = 0) {
     ${cartuchosCartao(E, r.id, recebidos)}
   </div>`;
 }
+// Tipo do roteiro (#471): leitura ou estudo; o estudo pede a matéria e aceita curso e semestre. `pre` é 'novo' ou 'ed'.
+const camposEstudo = (o, pre) => `<div class="campo"><span class="rot">${esc(t('app.novo.tipo'))}</span><div class="linha" style="gap:8px">
+    ${['leitura', 'estudo'].map((k) => `<button class="chip" data-acao="${pre}_tipo" data-arg="${k}" aria-pressed="${o.tipo === k}">${esc(t('app.novo.tipo_' + k))}</button>`).join('')}</div></div>
+  ${o.tipo === 'estudo' ? `<label class="campo"><span class="rot">${esc(t('app.novo.materia'))}</span><input class="lcdin" data-campo="${pre}_materia" maxlength="60" placeholder="${esc(t('app.novo.materia_exemplo'))}" value="${esc(o.materia || '')}"></label>
+    <label class="campo"><span class="rot">${esc(t('app.novo.curso'))}</span><input class="lcdin" data-campo="${pre}_curso" maxlength="60" value="${esc(o.curso || '')}"></label>
+    <label class="campo"><span class="rot">${esc(t('app.novo.semestre'))}</span><input class="lcdin" data-campo="${pre}_semestre" maxlength="20" placeholder="${esc(t('app.novo.semestre_exemplo'))}" value="${esc(o.semestre || '')}"></label>` : ''}`;
 // Editor do roteiro (só na web): nome, prazo, incluir livros avulsos e tirar livros que ainda não foram começados.
 export function editarRoteiro(E, ed) {
   const r = D.roteiro(E, ed.id); if (!r) return '';
@@ -355,6 +363,7 @@ export function editarRoteiro(E, ed) {
   return `<h2>${esc(t('app.editor.titulo'))}</h2>
     <label class="campo"><span class="rot">${esc(t('app.novo.nome'))}</span><input class="lcdin" data-campo="ed_nome" maxlength="60" value="${esc(ed.nome)}"></label>
     <label class="campo"><span class="rot">${esc(t('app.novo.prazo'))}</span><input class="lcdin" data-campo="ed_prazo" type="date" value="${esc(ed.prazo || '')}"></label>
+    ${banco ? camposEstudo(ed, 'ed') : ''}
     ${banco && !concluido ? `<p class="rot">${esc(t('app.editor.incluir'))}</p>${avulsos.length ? avulsos.map((l) => `<label class="item"><input type="checkbox" data-acao="ed_marcar" data-arg="${l.livro_id}" ${ed.incluir.includes(l.livro_id) ? 'checked' : ''}><span style="flex:1">${esc(l.titulo)}</span><span class="fraco">${esc(t('app.editor.paginas', { n: num(l.paginas) }))}</span></label>`).join('') : `<p class="fraco">${esc(t('app.editor.sem_avulsos'))}</p>`}` : ''}
     ${podeTirar ? `<p class="rot">${esc(t('app.editor.tirar'))}</p>${livros.filter((l) => l.status === 'a_ler').map((l) => `<div class="item"><span style="flex:1">${esc(l.titulo)}</span><button class="btn sm ghost" data-acao="ed_tirar" data-arg="${l.livro_id}">${esc(t('app.editor.tirar_botao'))}</button></div>`).join('') || `<p class="fraco">${esc(t('app.editor.nada_a_tirar'))}</p>`}` : ''}
     <button class="btn cheio" data-acao="ed_salvar">${esc(t('app.editor.salvar'))}</button>`;
@@ -364,6 +373,7 @@ export function novoRoteiro(E, novo) {
   if (novo.passo === 1) return cab + `<div class="miolo">
     <label class="campo"><span class="rot">${esc(t('app.novo.nome'))}</span><input class="lcdin" data-campo="novo_nome" maxlength="60" placeholder="${esc(t('app.novo.nome_exemplo'))}" value="${esc(novo.nome)}"></label>
     <label class="campo"><span class="rot">${esc(t('app.novo.prazo'))}</span><input class="lcdin" data-campo="novo_prazo" type="date" value="${esc(novo.prazo)}"></label>
+    ${E.fonte === 'banco' ? camposEstudo(novo, 'novo') : ''}
     <button class="btn cheio" data-acao="passo" data-arg="2">${esc(t('app.novo.escolher'))}</button></div>`;
   if (novo.passo === 2) {
     const q = novo.busca.toLowerCase(), est = D.todosLivros(E).filter((l) => l.status !== 'lido' && (E.fonte !== 'banco' || !l.rot))   // no banco, só os avulsos entram num roteiro novo

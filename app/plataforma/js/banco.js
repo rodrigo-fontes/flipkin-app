@@ -2,7 +2,7 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link da /traca),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=e0eda5d';
+import { PAGINA_FOTO } from './exemplo.mjs?v=2992d65';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -75,6 +75,7 @@ export const incluirNoRoteiro = gravar('roteiro_incluir');     // { roteiro, liv
 export const tirarDoRoteiro = gravar('roteiro_tirar');         // { livro } → { ok } ou { erro }
 export const importarLivros = gravar('importar');             // { fonte, itens, importacao?, arquivo? } → { ok, importacao, lidos, quero, existentes, invalidos }
 export const editarPerfilNoBanco = gravar('perfil');           // { nome, lingua, fuso, meta?, lembrete? } → { ok } ou { erro }
+export const mudarTipoRoteiro = gravar('roteiro_tipo');       // { roteiro, tipo: 'leitura' | 'estudo', materia?, curso?, semestre? } → { ok } ou { erro } (#471)
 export const criarRoteiroNoBanco = gravar('roteiro'); // { nome?, prazo?, livros: [id, ...] } → { ok, roteiro, numero }
 // Cartuchos compartilhados (#443). Quem chama vem da chave ou da sessão; o destinatário só se acha pelo código de amigo.
 export const codigoDeAmigo = (acesso, buscar = globalThis.fetch) => pedir(acesso, { acao: 'cartucho_codigo' }, buscar).then((d) => d.resultado);   // → 'ABCD2345'
@@ -107,7 +108,7 @@ export function doBanco(b) {
     const cart = r.cartucho || {};
     const pet = pilhas && e.pet ? { ...e.pet, nFase: Math.min(4, Math.max(0, FASES.indexOf(e.pet.fase))) } : { fase: 'ovo', nFase: 0, estado: 'dormindo' };
     return {
-      id: r.id, nome: r.nome,
+      id: r.id, nome: r.nome, tipo: r.tipo === 'estudo' ? 'estudo' : 'leitura', materia: r.materia || '', curso: r.curso || '', semestre: r.semestre || '',
       cartucho: { semente: cart.semente || r.id, especie: cart.especie || 'mariposa', numero: cart.numero || 1, no_console: r.id === c.encaixado,
         estado: cart.estado === 'em_andamento' ? 'andamento' : cart.estado || 'vazio', data: ddmm(cart.concluido_em || r.concluido_em) },
       estado_app: { ...e, livros, leituras, pet,

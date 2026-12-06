@@ -1,20 +1,20 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=e0eda5d';
-import * as T from './telas.js?v=e0eda5d';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=e0eda5d';
-import { cartuchosLiberados } from './recursos.mjs?v=e0eda5d';
-import { abrirCaixa } from './caixa.mjs?v=e0eda5d';
-import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=e0eda5d';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=e0eda5d';
-import { ESPECIES } from '../../pets/especies.mjs?v=e0eda5d';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=e0eda5d';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=e0eda5d';
-import * as Estojo from './estojo.js?v=e0eda5d';
-import * as C from './conta.js?v=e0eda5d';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=e0eda5d';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=e0eda5d';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=e0eda5d';
-import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho } from './banco.js?v=e0eda5d';
+import * as D from './dados.js?v=2992d65';
+import * as T from './telas.js?v=2992d65';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=2992d65';
+import { cartuchosLiberados } from './recursos.mjs?v=2992d65';
+import { abrirCaixa } from './caixa.mjs?v=2992d65';
+import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=2992d65';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=2992d65';
+import { ESPECIES } from '../../pets/especies.mjs?v=2992d65';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=2992d65';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=2992d65';
+import * as Estojo from './estojo.js?v=2992d65';
+import * as C from './conta.js?v=2992d65';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=2992d65';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=2992d65';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=2992d65';
+import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho } from './banco.js?v=2992d65';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null };
@@ -162,10 +162,16 @@ const falhou = (e) => aviso(t(e && e.codigo === 'chave' ? 'app.ajustes.chave_rec
 async function criarRoteiro() {
   let r;
   if (comBanco()) {
-    if (gravando) return; gravando = true;
+    if (gravando) return;
+    if (V.novo.tipo === 'estudo' && !V.novo.materia.trim()) return aviso(t('app.editor.sem_materia'));
+    gravando = true;
     try {
       const res = await criarRoteiroNoBanco(acesso, { nome: V.novo.nome.trim() || null, prazo: V.novo.prazo || null, livros: V.novo.livros.map((l) => l.id) });
       if (res.erro) return aviso(t(res.erro === 'prazo_passado' ? 'app.banco.prazo_passado' : 'app.banco.registro_falhou'));
+      if (V.novo.tipo === 'estudo') {   // #471: o tipo vai logo depois de criar (a matéria é obrigatória no estudo)
+        const ti = await mudarTipoRoteiro(acesso, { roteiro: res.roteiro, tipo: 'estudo', materia: V.novo.materia.trim(), curso: V.novo.curso.trim() || null, semestre: V.novo.semestre.trim() || null });
+        if (ti.erro) aviso(t('app.banco.registro_falhou'));
+      }
       await fila; if (!(await lerDoBanco())) return; r = D.roteiro(E, res.roteiro); if (!r) return aviso(t('app.banco.registro_falhou'));
     } catch (e) { return falhou(e); } finally { gravando = false; }
   } else { r = D.criarRoteiro(E, V.novo); salvar(); }
@@ -278,7 +284,7 @@ const ACOES = {
     try { const r = await moverLivro(acesso, { livro: l.livro_id, delta: +d }); if (r.erro && r.erro !== 'nao_pode_mover') aviso(t('app.banco.registro_falhou')); await reler(); } catch (e) { falhou(e); } finally { gravando = false; }
   },
   // Editor do roteiro (só web)
-  editar_roteiro: (a) => { const r = D.roteiro(E, a); V.ed = { id: a, nome: r.nome || '', prazo: r.estado_app.painel.meta || '', incluir: [] }; abrirFolha(T.editarRoteiro(E, V.ed)); },
+  editar_roteiro: (a) => { const r = D.roteiro(E, a); V.ed = { id: a, nome: r.nome || '', prazo: r.estado_app.painel.meta || '', incluir: [], tipo: r.tipo || 'leitura', materia: r.materia || '', curso: r.curso || '', semestre: r.semestre || '' }; abrirFolha(T.editarRoteiro(E, V.ed)); },
   ed_marcar: (a) => { const i = V.ed.incluir.indexOf(a); if (i < 0) V.ed.incluir.push(a); else V.ed.incluir.splice(i, 1); },
   ed_tirar: async (a) => {
     if (!comBanco() || gravando) return; gravando = true;
@@ -288,9 +294,11 @@ const ACOES = {
     const ed = V.ed; if (!ed || gravando) return;
     if (!ed.nome.trim()) return aviso(t('app.editor.sem_nome'));
     if (!comBanco()) { const r = D.editarRoteiro(E, ed.id, ed); if (r.erro) return aviso(t(r.erro === 'prazo_passado' ? 'app.banco.prazo_passado' : 'app.editor.sem_nome')); salvar(); fecharFolha(); desenhar(); return aviso(t('app.editor.salvo')); }
+    if (comBanco() && ed.tipo === 'estudo' && !ed.materia.trim()) return aviso(t('app.editor.sem_materia'));
     gravando = true;
     try {
       let r = await editarRoteiroNoBanco(acesso, { roteiro: ed.id, nome: ed.nome.trim(), prazo: ed.prazo || null });
+      if (!r.erro) r = await mudarTipoRoteiro(acesso, { roteiro: ed.id, tipo: ed.tipo, materia: ed.materia.trim() || null, curso: ed.curso.trim() || null, semestre: ed.semestre.trim() || null });
       if (!r.erro && ed.incluir.length) r = await incluirNoRoteiro(acesso, { roteiro: ed.id, livros: ed.incluir });
       if (r.erro) { aviso(t(r.erro === 'prazo_passado' ? 'app.banco.prazo_passado' : 'app.editor.recusado')); if (r.erro !== 'prazo_passado') await reler(); return; }
       await reler(); fecharFolha(); aviso(t('app.editor.salvo'));
@@ -472,7 +480,9 @@ const ACOES = {
   crono: () => { V.reg.pagina = +$('#pagReg').value; V.reg.crono = V.reg.crono ? null : Date.now(); mostrarRegistro(); aviso(t(V.reg.crono ? 'app.registro.crono_ligado' : 'app.registro.crono_parado')); },
   salvar: salvarRegistro,
   // roteiro novo
-  novo: () => { V.novo = { passo: 1, nome: '', prazo: '', livros: [], busca: '' }; ir('roteiro', 'novo'); },
+  novo_tipo: (a) => { V.novo.tipo = a === 'estudo' ? 'estudo' : 'leitura'; desenhar(); },
+  ed_tipo: (a) => { if (!V.ed) return; V.ed.tipo = a === 'estudo' ? 'estudo' : 'leitura'; abrirFolha(T.editarRoteiro(E, V.ed)); },
+  novo: () => { V.novo = { passo: 1, nome: '', prazo: '', livros: [], busca: '', tipo: 'leitura', materia: '', curso: '', semestre: '' }; ir('roteiro', 'novo'); },
   passo: (a) => { V.novo.passo = +a; desenhar(); }, criar: criarRoteiro, ver_novo: (a) => { V.novo = null; V.rot = a; ir('roteiro'); },
   escolher: (a) => { const n = V.novo, i = n.livros.findIndex((x) => x.id === a); if (i >= 0) n.livros.splice(i, 1); else { const l = D.livro(E, a), c = E.catalogo.find((x) => x.id === a), b = l || c; n.livros.push({ id: a, titulo: b.titulo, autor: b.autor, paginas: b.paginas, pais: b.pais }); } desenhar(); },
   nmover: (a) => { const [i, d] = a.split(':').map(Number), ls = V.novo.livros, j = i + d; if (j < 0 || j >= ls.length) return; [ls[i], ls[j]] = [ls[j], ls[i]]; desenhar(); },
@@ -565,6 +575,7 @@ document.addEventListener('input', (ev) => {
     if (c === 'busca') V.busca = v; else V.novo.busca = v;
     const pos = el.selectionStart; desenhar(); const n = $(`[data-campo="${c}"]`); n.focus(); n.setSelectionRange(pos, pos);
   } else if (c === 'novo_nome') V.novo.nome = v; else if (c === 'novo_prazo') V.novo.prazo = v;
+  else if (c === 'novo_materia' || c === 'novo_curso' || c === 'novo_semestre') V.novo[c.slice(5)] = v; else if (c === 'ed_materia' || c === 'ed_curso' || c === 'ed_semestre') { if (V.ed) V.ed[c.slice(3)] = v; }
   else if (c === 'pf_nome') V.pf.nome = v; else if (c === 'pf_fuso') V.pf.fuso = v; else if (c === 'pf_meta') V.pf.meta = v; else if (c === 'pf_lembrete') V.pf.lembrete = v;
   else if (c === 'ap_palavra') { if (V.ap) V.ap.palavra = v; }
   else if (c === 'desejo_titulo') V.desejo = v;
