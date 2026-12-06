@@ -677,7 +677,7 @@ const quandoTxt = (q) => { const d = new Date(q); return d.toLocaleDateString('p
 function atualizarFita() {
   document.getElementById('sFalar').hidden = !(chaveDoApp() && navigator.mediaDevices && window.MediaRecorder);
   const f = dados && dados.ultimaFala, pg = dados && dados.ultimaPergunta, el = document.getElementById('fita');
-  const mostrar = !!(f && f.quando && chaveDoApp());
+  const mostrar = !!(f && f.quando && chaveDoApp()) && guarda.ler('fitaFechada') !== f.quando;   // "esconder" vale até chegar outra fala
   if (el.hidden === mostrar) { el.hidden = !mostrar; requestAnimationFrame(() => { try { caber(); } catch (e) { /* ainda montando */ } }); }
   if (!mostrar) return;
   const ouvida = guarda.ler('falaVista') === f.quando || (falaAudio && falaQuando === f.quando && !falaAudio.paused);   // a fala só aparece depois de ouvida (surpresa)
@@ -688,6 +688,14 @@ function atualizarFita() {
   preBaixar('1', f.quando, 'fPlay', guarda.ler('falaVista') === f.quando);
   if (pg && pg.quando && !envBlob) preBaixar('enviado', pg.quando, 'ePlay', true);
   if (temEnv) document.getElementById('eInfo').textContent = 'você · ' + quandoTxt((pg && pg.quando) || f.quando) + ' · “' + ((pg && pg.texto) || f.pergunta || '') + '”';
+}
+// Controles da fita (compacta por padrão): expandir mostra os textos; esconder some até a próxima fala. A escolha de expandir fica guardada.
+{
+  const fita = document.getElementById('fita'), mais = document.getElementById('fMais'), fecha = document.getElementById('fFecha');
+  const aplicar = (aberta) => { fita.classList.toggle('compacta', !aberta); mais.setAttribute('aria-expanded', String(aberta)); requestAnimationFrame(() => { try { caber(); } catch (e) { /* ainda montando */ } }); };
+  aplicar(guarda.ler('fitaAberta') === true);
+  mais.addEventListener('click', () => { const aberta = fita.classList.contains('compacta'); guarda.por('fitaAberta', aberta); aplicar(aberta); });
+  fecha.addEventListener('click', () => { const f = dados && dados.ultimaFala; if (f && f.quando) guarda.por('fitaFechada', f.quando); atualizarFita(); });
 }
 // iPhone/Safari: um áudio só pode tocar sozinho se o MESMO elemento já tocou dentro de um toque do usuário.
 // Por isso há um elemento único para as falas dela, "destravado" (com um silêncio) no primeiro toque em qualquer botão.

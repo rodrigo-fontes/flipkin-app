@@ -403,6 +403,22 @@ nav.abas button[aria-selected=true]{color:#a83117!important}
 .fita-info em{font-style:normal;background:#ff5a3c;color:#fff;border-radius:4px;padding:0 4px;font-size:9px;box-shadow:0 0 6px #ff5a3c}
 .fita-info em[hidden]{display:none}
 .fita-info span{font-size:12px;font-weight:700;color:#e9dfc8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fita-linha .rot{text-decoration:none}
+.fita-ctl{display:flex;gap:4px;justify-self:end}
+.fita-bt{width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.08);cursor:pointer;display:grid;place-items:center;padding:0}
+.fita-bt svg{width:16px;height:16px;fill:none;stroke:#e9dfc8;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:rotate .2s}
+.fita-bt:active{background:rgba(255,255,255,.18)}
+.fita:not(.compacta) #fMais svg{rotate:180deg}
+/* compacto (padrão): uma linha só, com os botões de tocar, o progresso e os controles; o texto aparece ao expandir */
+.fita.compacta{display:flex;align-items:center;gap:8px;padding:5px 8px 5px 5px}
+.fita.compacta .fita-linha{flex:1 1 0;min-width:0;display:flex;gap:7px;padding:0;border:0}
+.fita.compacta .fita-linha.enviado .fita-play{margin-left:0}
+.fita.compacta .fita-play{width:34px;height:34px;flex:none}.fita.compacta .fita-linha.enviado .fita-play{width:28px;height:28px}
+.fita.compacta .fita-info{flex:1;min-width:0;display:flex;align-items:center;gap:6px}
+.fita.compacta .fita-info b{display:contents}.fita.compacta .fita-info .rot,.fita.compacta .fita-info>span{display:none}
+.fita.compacta .fita-barra{flex:1;min-width:24px}
+.fita.compacta .fita-info em{order:2;font-size:8px;line-height:14px}
+.fita.compacta .fita-ctl{flex:none}
 .fita-barra{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.15);overflow:hidden}.fita-barra i{display:block;height:100%;width:0;background:#3ddc6e;box-shadow:0 0 6px #3ddc6e}
 #t0{grid-template-rows:minmax(0,1fr) auto auto}
 @media(min-width:600px) and (min-aspect-ratio:5/4){#t0{grid-template-rows:auto auto auto!important;align-content:center}}

@@ -15,8 +15,8 @@
 <title>FlipKin</title>
 <!-- Fontes do próprio app (../css/fontes.css, OFL, arquivos em ../fonts): nada é pedido ao Google (#400, #555) -->
 <link rel="stylesheet" href="../css/fontes.css">
-<script src="erro.js?v=acf55f9"></script>
-<link rel="stylesheet" href="console.css?v=acf55f9">
+<script src="erro.js?v=5fedff7"></script>
+<link rel="stylesheet" href="console.css?v=5fedff7">
 
 
 
@@ -143,14 +143,18 @@
           </div></div>
         </div>
       </div>
-      <div class="fita" id="fita" hidden>
+      <div class="fita compacta" id="fita" hidden>
         <div class="fita-linha enviado" id="eLinha" hidden>
           <button class="fita-play" id="ePlay" type="button" aria-label="Tocar o último áudio que você enviou"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="eIco" d="M8 5l11 7-11 7z"/></svg></button>
-          <div class="fita-info"><b>Último enviado</b><span id="eInfo"></span><i class="fita-barra"><i id="eProg"></i></i></div>
+          <div class="fita-info"><b><u class="rot">Último enviado</u></b><span id="eInfo"></span><i class="fita-barra"><i id="eProg"></i></i></div>
         </div>
         <div class="fita-linha" id="fLinha">
           <button class="fita-play" id="fPlay" type="button" aria-label="Tocar a última resposta da Traça"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="fIco" d="M8 5l11 7-11 7z"/></svg></button>
-          <div class="fita-info"><b>Último recebido <em id="fNova">NOVO</em></b><span id="fInfo"></span><i class="fita-barra"><i id="fProg"></i></i></div>
+          <div class="fita-info"><b><u class="rot">Último recebido</u> <em id="fNova">NOVO</em></b><span id="fInfo"></span><i class="fita-barra"><i id="fProg"></i></i></div>
+        </div>
+        <div class="fita-ctl">
+          <button class="fita-bt" id="fMais" type="button" aria-expanded="false" aria-label="Mostrar detalhes dos áudios" title="Detalhes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <button class="fita-bt" id="fFecha" type="button" aria-label="Esconder os áudios (voltam no próximo)" title="Esconder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
         </div>
       </div>
       <p class="estado-linha" id="estadoLinha" aria-live="polite"></p>
@@ -233,7 +237,7 @@
     <button id="aba-3" role="tab" aria-controls="t3" data-i="3" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Painel</button>
   </nav>
 </div>
-<script src="console.js?v=acf55f9"></script>
+<script src="console.js?v=5fedff7"></script>
 
 </body>
 </html>
