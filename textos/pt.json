@@ -1742,7 +1742,13 @@
     "nota_convertida": "📷 No Kindle: página {de_pagina} de {de_total}. Na sua edição: página {pagina} de {paginas}.",
     "nota_pct": "📷 No Kindle: {pct}%. Na sua edição: página {pagina} de {paginas}.",
     "limite": "Você já mandou {n} fotos hoje, que é o limite por dia. Amanhã tem mais. Para uma citação, digite: <code>/citacao texto</code>.",
-    "capa": "📚 Vi a capa de <b>{titulo}</b>, de {autor}. Para guardar na <b>lista de desejos</b>, toque para copiar e mande: <code>/quero {titulo}</code>",
-    "capa_sem_autor": "📚 Vi a capa de <b>{titulo}</b>. Para guardar na <b>lista de desejos</b>, toque para copiar e mande: <code>/quero {titulo}</code>"
+    "capa_candidato": "📚 É este livro?\n\n<b>{titulo}</b>{linha}\n\nO que você quer fazer?",
+    "capa_quero": "Quero!",
+    "capa_lendo": "Estou lendo",
+    "capa_jali": "Já li",
+    "capa_outro": "Não é esse livro",
+    "capa_cancelar": "Cancelar",
+    "capa_acabou": "Não achei mais candidatos. Para guardar, mande: <code>/quero título do livro</code>",
+    "capa_cancelada": "Certo, não guardei nada."
   }
 }

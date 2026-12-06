@@ -1742,7 +1742,13 @@
     "nota_convertida": "📷 On the Kindle: page {de_pagina} of {de_total}. In your edition: page {pagina} of {paginas}.",
     "nota_pct": "📷 On the Kindle: {pct}%. In your edition: page {pagina} of {paginas}.",
     "limite": "You've already sent {n} photos today, which is the daily limit. More tomorrow. For a quote, type: <code>/citacao text</code>.",
-    "capa": "📚 I saw the cover of <b>{titulo}</b>, by {autor}. To save it to your <b>wishlist</b>, tap to copy and send: <code>/quero {titulo}</code>",
-    "capa_sem_autor": "📚 I saw the cover of <b>{titulo}</b>. To save it to your <b>wishlist</b>, tap to copy and send: <code>/quero {titulo}</code>"
+    "capa_candidato": "📚 Is this the book?\n\n<b>{titulo}</b>{linha}\n\nWhat would you like to do?",
+    "capa_quero": "I want it!",
+    "capa_lendo": "Reading it",
+    "capa_jali": "Read it",
+    "capa_outro": "Not this book",
+    "capa_cancelar": "Cancel",
+    "capa_acabou": "I have no more candidates. To save it, send: <code>/quero book title</code>",
+    "capa_cancelada": "OK, nothing was saved."
   }
 }
