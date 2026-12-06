@@ -615,7 +615,7 @@
       "convite_texto": "Opcional. Crece con tus lecturas. Toca para ver la consola.",
       "abrir_console": "Abrir la consola",
       "sem_roteiro": "Ninguna ruta todavía",
-      "sem_roteiro_texto": "Arma la primera: elige los libros y un plazo. Si ya usas FlipKin en Telegram, abre la app con el comando /app del bot: tu plan ya está allí."
+      "sem_roteiro_texto": "Arma la primera: elige los libros y un plazo."
     },
     "livro": {
       "autor_paginas": "{autor} · {n} páginas",
