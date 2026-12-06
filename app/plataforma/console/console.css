@@ -416,6 +416,10 @@ nav.abas button[aria-selected=true]{color:#a83117!important}
 .fita.compacta .fita-play{width:34px;height:34px;flex:none}.fita.compacta .fita-linha.enviado .fita-play{width:28px;height:28px}
 .fita.compacta .fita-info{flex:1;min-width:0;display:flex;align-items:center;gap:6px}
 .fita.compacta .fita-info b{display:contents}.fita.compacta .fita-info .rot,.fita.compacta .fita-info>span{display:none}
+.fita .tag{display:none}.fita.compacta .tag{display:inline-block;text-decoration:none;font:400 9px Silkscreen,monospace;letter-spacing:.05em;border-radius:4px;padding:2px 5px;color:#1c1a17}
+.fita.compacta .tag.eu{background:#6fa8ff}.fita.compacta .tag.traca{background:#3ddc6e}
+.fita-reabrir{display:flex;align-items:center;gap:6px;margin:6px auto 0;border:0;border-radius:999px;background:#3b3530;color:#f3ead6;font:400 10px Silkscreen,monospace;letter-spacing:.06em;padding:6px 12px 6px 8px;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.fita-reabrir[hidden]{display:none}.fita-reabrir svg{width:14px;height:14px;fill:#e0c99c}.fita-reabrir:active{translate:0 1px}
 .fita.compacta .fita-barra{flex:1;min-width:24px}
 .fita.compacta .fita-info em{order:2;font-size:8px;line-height:14px}
 .fita.compacta .fita-ctl{flex:none}

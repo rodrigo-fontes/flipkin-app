@@ -1,14 +1,14 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=f2f6833';
-import * as D from './dados.js?v=f2f6833';
-import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=f2f6833';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=f2f6833';
-import { t, num, data, diasDaSemana } from './textos.js?v=f2f6833';
-import { esc } from './ui.js?v=f2f6833';
-import { ESPECIES } from '../../pets/especies.mjs?v=f2f6833';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=f2f6833';
-import { VERSAO_APP } from './versoes.mjs?v=f2f6833';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=c68f28b';
+import * as D from './dados.js?v=c68f28b';
+import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=c68f28b';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=c68f28b';
+import { t, num, data, diasDaSemana } from './textos.js?v=c68f28b';
+import { esc } from './ui.js?v=c68f28b';
+import { ESPECIES } from '../../pets/especies.mjs?v=c68f28b';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=c68f28b';
+import { VERSAO_APP } from './versoes.mjs?v=c68f28b';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -85,9 +85,11 @@ const tileIco = (k, cor, rot, v, cls = '') => `<div class="tile com-icone">${ico
 // Capa real (exceção à regra #150, Issue #506): só a imagem do Open Library, só pelo endereço dele, que o banco já filtrou (capa_para_mostrar).
 // "?default=false" faz o Open Library responder 404 em vez de uma imagem vazia: aí a imagem cai (app.js) e vale a capa gerada.
 const URL_CAPA = /^https:\/\/covers\.openlibrary\.org\/[\w\-./]+$/;
-const capaReal = (l) => (l && typeof l.capa === 'string' && URL_CAPA.test(l.capa) ? l.capa : null);
-const capaImg = (l) => (capaReal(l) ? `<img class="capa-img" src="${esc(capaReal(l) + '?default=false')}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : '');
-const capaMini = (id, w = 46, h = 64, l = null) => `<span class="capa-mini${capaReal(l) ? ' com-foto' : ''}" style="width:${w}px;height:${h}px;background:${corDe(id)}">${capaReal(l) ? `<span class="espera-fk mini" aria-hidden="true">${BARRAS_FK}</span>` : ''}${capaImg(l)}</span>`;
+// Capa do Google Books (autorizada pelo Rodrigo, com crédito e link na ficha): também só pelo endereço, nunca guardada nem repassada.
+const URL_CAPA_GOOGLE = /^https:\/\/books\.google\.com\/books\/content\?[\w\-=&.%]+$/;
+const capaReal = (l) => (l && typeof l.capa === 'string' && (URL_CAPA.test(l.capa) || URL_CAPA_GOOGLE.test(l.capa)) ? l.capa : null);
+const capaImg = (l) => (capaReal(l) ? `<img class="capa-img" src="${esc(URL_CAPA.test(capaReal(l)) ? capaReal(l) + '?default=false' : capaReal(l))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : '');
+export const capaMini = (id, w = 46, h = 64, l = null) => `<span class="capa-mini${capaReal(l) ? ' com-foto' : ''}" style="width:${w}px;height:${h}px;background:${corDe(id)}">${capaReal(l) ? `<span class="espera-fk mini" aria-hidden="true">${BARRAS_FK}</span>` : ''}${capaImg(l)}</span>`;
 
 export function dadosCartucho(E, r, textos) {
   const e = r.estado_app, c = r.cartucho, fav = E.citacoes.find((x) => x.roteiro_id === r.id && x.favorita);
@@ -386,12 +388,13 @@ function selo(l) {
 // Ano, sinopse e a fonte com link (#537), no lugar que a ficha reservou. `f` é o resultado da ação ficha ({ ano, sinopse, fonte, link } ou { erro }).
 export function fichaExtra(f) {
   if (!f || f.erro) return '';
+  const credCapa = f.capa && /^https:\/\//.test(String(f.capa_link || '')) ? `<p class="fraco">${esc(t('app.livro.capa_fonte', { fonte: '\u0000' })).replace('\u0000', `<a href="${esc(f.capa_link)}" target="_blank" rel="noopener noreferrer">${esc(t('app.livro.fonte_google'))}</a>`)}</p>` : '';
   const ano = (f.ano ? `<p class="fraco">${esc(t(f.ano_ia ? 'app.livro.ano_ia' : 'app.livro.ano', { ano: f.ano }))}</p>` : '') + (f.paginas ? `<p class="fraco">${esc(t('app.livro.paginas_ia', { n: num(f.paginas) }))}</p>` : '');
-  if (!f.sinopse) return ano + `<p class="fraco">${esc(t('app.livro.sinopse_vazia'))}</p>`;
+  if (!f.sinopse) return ano + `<p class="fraco">${esc(t('app.livro.sinopse_vazia'))}</p>` + credCapa;
   const nome = esc(t('app.livro.fonte_' + (f.fonte === 'google' ? 'google' : f.fonte === 'ia' ? 'ia' : 'openlibrary')));
   const fonte = /^https:\/\//.test(String(f.link || '')) ? `<a href="${esc(f.link)}" target="_blank" rel="noopener noreferrer">${nome}</a>` : nome;
   return ano + `<p class="rot" style="margin-top:8px">${esc(t('app.livro.sinopse_titulo'))}</p><p class="sinopse" style="white-space:pre-line;font-size:14px;line-height:1.45">${esc(f.sinopse)}</p>
-    <p class="fraco">${esc(t('app.livro.fonte', { fonte: '\u0000' })).replace('\u0000', fonte)}</p>${f.resumo_ia && f.fonte !== 'ia' ? `<p class="rot" style="margin-top:8px">${esc(t('app.livro.resumo_ia'))}</p><p class="sinopse" style="white-space:pre-line;font-size:14px;line-height:1.45">${esc(f.resumo_ia)}</p><p class="fraco">${esc(t('app.livro.resumo_ia_aviso'))}</p>` : ''}`;
+    <p class="fraco">${esc(t('app.livro.fonte', { fonte: '\u0000' })).replace('\u0000', fonte)}</p>${credCapa}${f.resumo_ia && f.fonte !== 'ia' ? `<p class="rot" style="margin-top:8px">${esc(t('app.livro.resumo_ia'))}</p><p class="sinopse" style="white-space:pre-line;font-size:14px;line-height:1.45">${esc(f.resumo_ia)}</p><p class="fraco">${esc(t('app.livro.resumo_ia_aviso'))}</p>` : ''}`;
 }
 // País do autor (#578): só quando o livro ainda não tem. A pessoa escolhe na lista (nomes na língua dela); o banco só preenche obra sem país.
 function paisAutorCampo(E, l) {

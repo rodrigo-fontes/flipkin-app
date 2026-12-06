@@ -693,6 +693,7 @@
       "resumo_ia": "Resumo curto (IA)",
       "resumo_ia_aviso": "Gerado por IA, pode conter erros.",
       "fonte": "Fonte: {fonte}",
+      "capa_fonte": "Capa: {fonte}",
       "pais_titulo": "País do autor",
       "pais_ajuda": "O Mapa só conta livro lido que tenha país do autor. Escolha o país e o livro entra no mapa.",
       "pais_escolha": "Escolher o país",

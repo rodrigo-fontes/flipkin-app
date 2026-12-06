@@ -693,6 +693,7 @@
       "resumo_ia": "Short summary (AI)",
       "resumo_ia_aviso": "AI-generated, may contain errors.",
       "fonte": "Source: {fonte}",
+      "capa_fonte": "Cover: {fonte}",
       "pais_titulo": "Author’s country",
       "pais_ajuda": "The map only counts read books that have an author’s country. Pick the country and the book joins the map.",
       "pais_escolha": "Choose the country",

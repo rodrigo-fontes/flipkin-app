@@ -678,6 +678,7 @@ function atualizarFita() {
   document.getElementById('sFalar').hidden = !(temAcesso() && navigator.mediaDevices && window.MediaRecorder);
   const f = dados && dados.ultimaFala, pg = dados && dados.ultimaPergunta, el = document.getElementById('fita');
   const mostrar = !!(f && f.quando && temAcesso()) && guarda.ler('fitaFechada') !== f.quando;   // "esconder" vale até chegar outra fala
+  const reabrir = document.getElementById('fReabrir'); reabrir.hidden = !(f && f.quando && temAcesso()) || mostrar;   // escondida: um botão discreto traz de volta
   if (el.hidden === mostrar) { el.hidden = !mostrar; requestAnimationFrame(() => { try { caber(); } catch (e) { /* ainda montando */ } }); }
   if (!mostrar) return;
   const ouvida = guarda.ler('falaVista') === f.quando || (falaAudio && falaQuando === f.quando && !falaAudio.paused);   // a fala só aparece depois de ouvida (surpresa)
@@ -689,6 +690,7 @@ function atualizarFita() {
   if (pg && pg.quando && !envBlob) preBaixar('enviado', pg.quando, 'ePlay', true);
   if (temEnv) document.getElementById('eInfo').textContent = 'você · ' + quandoTxt((pg && pg.quando) || f.quando) + ' · “' + ((pg && pg.texto) || f.pergunta || '') + '”';
 }
+document.getElementById('fReabrir').addEventListener('click', () => { guarda.por('fitaFechada', null); atualizarFita(); });
 // Controles da fita (compacta por padrão): expandir mostra os textos; esconder some até a próxima fala. A escolha de expandir fica guardada.
 {
   const fita = document.getElementById('fita'), mais = document.getElementById('fMais'), fecha = document.getElementById('fFecha');
