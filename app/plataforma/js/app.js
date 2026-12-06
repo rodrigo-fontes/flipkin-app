@@ -1,18 +1,18 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=1c256f5';
-import * as T from './telas.js?v=1c256f5';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=1c256f5';
-import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=1c256f5';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=1c256f5';
-import { ESPECIES } from '../../pets/especies.mjs?v=1c256f5';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=1c256f5';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=1c256f5';
-import * as Estojo from './estojo.js?v=1c256f5';
-import * as C from './conta.js?v=1c256f5';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=1c256f5';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=1c256f5';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=1c256f5';
-import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados } from './banco.js?v=1c256f5';
+import * as D from './dados.js?v=09a1add';
+import * as T from './telas.js?v=09a1add';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=09a1add';
+import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=09a1add';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=09a1add';
+import { ESPECIES } from '../../pets/especies.mjs?v=09a1add';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=09a1add';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=09a1add';
+import * as Estojo from './estojo.js?v=09a1add';
+import * as C from './conta.js?v=09a1add';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=09a1add';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=09a1add';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=09a1add';
+import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho } from './banco.js?v=09a1add';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null };
@@ -66,7 +66,7 @@ function desenhar() {
   tirarDica(); $('#tela').style.display = '';
   if (web && E.console.usar) { mostrarConsole(dicaWeb); dicaWeb = false; } else esconderConsole();
   document.body.classList.toggle('com-console', web && E.console.usar);
-  const html = { painel: () => T.painel(E), estante: () => T.estante(E, V), roteiro: () => (V.sub === 'novo' ? T.novoRoteiro(E, V.novo) : T.roteiroTela(E, V.rot, textos)),
+  const html = { painel: () => T.painel(E, recebidosN()), estante: () => T.estante(E, V), roteiro: () => (V.sub === 'novo' ? T.novoRoteiro(E, V.novo) : T.roteiroTela(E, V.rot, textos, recebidosN())),
     mapa: () => T.mapa(E), estatisticas: () => T.estatisticas(E), mais: () => T.mais(E, V.sub, V) }[V.aba]();
   $('#tela').innerHTML = html; $('#tela').scrollTop = 0; pintarMini();
 }
@@ -104,6 +104,9 @@ function avisoSalvo(livroId, n) {
 }
 const comBanco = () => E.fonte === 'banco' && !!acesso;
 let gravando = false, salto = null;
+let recebidos = [];   // cartuchos esperando abrir (só com o banco); lidos junto com o estado
+const recebidosN = () => recebidos.length;
+async function lerRecebidos() { try { const r = await cartuchosRecebidos(acesso); recebidos = (r && r.pendentes) || []; } catch (e) { recebidos = []; } }
 // Com a chave, o registro vale no banco (as regras do bot); o app relê o estado e mostra o que o banco calculou.
 async function salvarRegistroBanco(livroId, pagina) {
   if (gravando) return; gravando = true;
@@ -141,6 +144,15 @@ async function mudarStatusBanco(id, status) {
 }
 
 // Depois de gravar no banco: espera o console, relê o estado e redesenha.
+async function recusarEntrega(id, bloquear) {
+  if (!comBanco() || gravando) return; gravando = true;
+  try {
+    const r = await recusarCartucho(acesso, { entrega: id, bloquear });
+    await lerRecebidos(); desenhar();
+    if (recebidos.length) abrirFolha(T.recebidosFolha(recebidos)); else fecharFolha();
+    aviso(t(r.erro ? 'app.cartucho.nao_achou' : bloquear ? 'app.cartucho.bloqueado' : 'app.cartucho.recusado'));
+  } catch (e) { falhou(e); } finally { gravando = false; }
+}
 async function reler() { await fila; if (await lerDoBanco()) desenhar(); }
 const falhou = (e) => aviso(t(e && e.codigo === 'chave' ? 'app.ajustes.chave_recusada' : e && e.codigo === 'somente_leitura' ? 'app.banco.somente_leitura' : 'app.banco.registro_falhou'));
 
@@ -283,6 +295,38 @@ const ACOES = {
     } catch (e) { falhou(e); } finally { gravando = false; }
   },
   // Perfil (só web)
+  // Cartuchos compartilhados (#443)
+  cart_enviar_abrir: (a) => { if (!comBanco()) return; V.cart = { rot: a, codigo: '', modo: 'vazio' }; abrirFolha(T.enviarCartucho(E, V.cart)); },
+  cart_modo: (a) => { if (!V.cart) return; V.cart.modo = a; abrirFolha(T.enviarCartucho(E, V.cart)); },
+  cart_enviar: async () => {
+    const c = V.cart; if (!c || gravando || !comBanco()) return;
+    if (!c.codigo.trim()) return aviso(t('app.cartucho.sem_codigo'));
+    gravando = true;
+    try {
+      const r = await enviarCartucho(acesso, { codigo: c.codigo.trim(), roteiro: c.rot, modo: c.modo });
+      if (r.erro) return aviso(t('app.cartucho.erro.' + (['codigo_invalido', 'ja_enviado', 'roteiro_nao_concluido', 'muitos_envios', 'caixa_cheia', 'roteiro_nao_encontrado'].includes(r.erro) ? r.erro : 'geral')));
+      fecharFolha(); aviso(t('app.cartucho.enviado'));
+    } catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  cart_codigo: async () => {
+    if (!comBanco() || gravando) return; gravando = true;
+    try { abrirFolha(T.meuCodigo(await codigoDeAmigo(acesso))); } catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  cart_recebidos: async () => {
+    if (!comBanco() || gravando) return; gravando = true;
+    try { await lerRecebidos(); abrirFolha(T.recebidosFolha(recebidos)); } catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  cart_aceitar: async (a) => {
+    if (!comBanco() || gravando) return; gravando = true;
+    try {
+      const r = await aceitarCartucho(acesso, { entrega: a });
+      if (r.erro) { aviso(t(r.erro === 'todos_ja_em_roteiro' ? 'app.cartucho.todos_em_roteiro' : 'app.cartucho.nao_achou')); await lerRecebidos(); abrirFolha(T.recebidosFolha(recebidos)); return; }
+      await reler(); await lerRecebidos(); fecharFolha();
+      aviso(t('app.cartucho.guardado') + (r.ficaram_de_fora ? ' ' + t('app.cartucho.fora', { n: r.ficaram_de_fora }) : ''));
+    } catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  cart_recusar: (a) => recusarEntrega(a, false),
+  cart_bloquear: (a) => recusarEntrega(a, true),
   licencas: () => abrirFolha(T.licencas()),
   privacidade: () => abrirFolha(T.privacidadeFolha(E)),
   // Apagar a conta e os dados (#178): confirma digitando a palavra; apaga no servidor; some a sessão e o app volta ao começo.
@@ -506,7 +550,7 @@ document.addEventListener('input', (ev) => {
   else if (c === 'ap_palavra') { if (V.ap) V.ap.palavra = v; }
   else if (c === 'desejo_titulo') V.desejo = v;
   else if (c === 'ma_valor') V.ma.valor = v;
-  else if (c === 'ed_nome') V.ed.nome = v; else if (c === 'ed_prazo') V.ed.prazo = v;
+  else if (c === 'cart_codigo') { if (V.cart) V.cart.codigo = String(v).toUpperCase().replace(/[^A-Z0-9]/g, ''); } else if (c === 'ed_nome') V.ed.nome = v; else if (c === 'ed_prazo') V.ed.prazo = v;
   else if (c === 'pagina') { V.reg.pagina = +v; atualizarResumo(); }
   else if (c === 'nova_livro') V.nova.livro = v; else if (c === 'nova_texto') V.nova.texto = v; else if (c === 'nova_pagina') V.nova.pagina = v;
   else if (c === 'cad_nome') { V.cad.nome = v; const b = $('#cad [data-arg="3"]'); if (b) b.disabled = !(V.cad.idade === 'adulto' && v.trim()); }
@@ -538,6 +582,7 @@ function abrirAceite() {
 async function lerDoBanco() {
   try {
     E = await buscarEstado(acesso); E.banco = acesso.banco; E.especies = ESPECIES.map((e) => e.id); noBanco = retrato(); D.salvar(E);
+    await lerRecebidos();
     conferirAceite();
     return true;
   } catch (e) {

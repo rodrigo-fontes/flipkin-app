@@ -2,7 +2,7 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link da /traca),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=1c256f5';
+import { PAGINA_FOTO } from './exemplo.mjs?v=09a1add';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -76,6 +76,13 @@ export const tirarDoRoteiro = gravar('roteiro_tirar');         // { livro } → 
 export const importarLivros = gravar('importar');             // { fonte, itens, importacao?, arquivo? } → { ok, importacao, lidos, quero, existentes, invalidos }
 export const editarPerfilNoBanco = gravar('perfil');           // { nome, lingua, fuso, meta?, lembrete? } → { ok } ou { erro }
 export const criarRoteiroNoBanco = gravar('roteiro'); // { nome?, prazo?, livros: [id, ...] } → { ok, roteiro, numero }
+// Cartuchos compartilhados (#443). Quem chama vem da chave ou da sessão; o destinatário só se acha pelo código de amigo.
+export const codigoDeAmigo = (acesso, buscar = globalThis.fetch) => pedir(acesso, { acao: 'cartucho_codigo' }, buscar).then((d) => d.resultado);   // → 'ABCD2345'
+export const enviarCartucho = gravar('cartucho_enviar');           // { codigo, roteiro, modo: 'vazio' | 'atual' | 'completo', notas?, citacoes? } → { ok, entrega } ou { erro }
+export const cartuchosRecebidos = (acesso, buscar = globalThis.fetch) => pedir(acesso, { acao: 'cartucho_recebidos' }, buscar).then((d) => d.resultado);   // → { pendentes: [...] }
+export const verCartucho = gravar('cartucho_ver');                 // { entrega } → { ok, de_nome, pacote } ou { erro }
+export const aceitarCartucho = gravar('cartucho_aceitar');         // { entrega } → { ok, roteiro, livros, ficaram_de_fora } ou { erro }
+export const recusarCartucho = gravar('cartucho_recusar');         // { entrega, bloquear? } → { ok, bloqueou } ou { erro }
 
 // As páginas de cada um dos 7 dias que terminam em hoje.
 function semana(leituras, hoje) {
