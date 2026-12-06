@@ -1,27 +1,32 @@
 // FlipKin · painel do administrador (#652). Página só do dono: o servidor confere o e-mail (ação `admin`); aqui só desenha.
 // Usa a mesma sessão do app (entrar no app primeiro). Atualiza sozinho: ping a cada 10 s, o painel a cada 60 s.
-import * as C from './conta.js?v=e6a4db6';
-import { painelAdmin, lerChave, BANCOS } from './banco.js?v=e6a4db6';
-import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv } from './admin_vis.mjs?v=e6a4db6';
+import * as C from './conta.js?v=7ecb5a2';
+import { painelAdmin, lerChave, BANCOS } from './banco.js?v=7ecb5a2';
+import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv } from './admin_vis.mjs?v=7ecb5a2';
 
 const $ = (s) => document.querySelector(s);
 const acesso = lerChave() || C.lerSessao();   // a mesma entrada do app: a chave do Telegram ou a sessão de e-mail
 if (acesso && acesso.sessao) acesso.renovar = () => C.renovar(acesso);
-const estado = { painel: null, pings: [], servidorMs: [], pessoas: null, busca: '', pag: 0, erro: null };
+const estado = { painel: null, pings: [], servidorMs: [], redeMs: [], authMs: [], pessoas: null, busca: '', pag: 0, erro: null };
 const POR_PAGINA = 25;
 
 const chamar = (valor) => painelAdmin(acesso, valor);
 const kpi = (rot, n, sub = '') => `<div class="cartao kpi"><p class="rot">${esc(rot)}</p><p class="n">${esc(n)}</p><p class="sub">${esc(sub)}</p></div>`;
 
+const cauda = (v) => (v.length ? v[v.length - 1] : null);
+const resumo = (st) => (st.n ? `mediana ${num(Math.round(st.mediana))} ms · ${st.p95 == null ? `máx ${num(Math.round(st.max))}` : `p95 ${num(Math.round(st.p95))}`} (${st.n} ${st.n === 1 ? 'medida' : 'medidas'})` : '');
 function saude() {   // só o miolo: o ping redesenha este bloco sem mexer no resto da página
-  const u = estado.pings.length ? estado.pings[estado.pings.length - 1] : null, sv = estado.servidorMs.length ? estado.servidorMs[estado.servidorMs.length - 1] : null;
-  const st = estadoPing(u, sv), a = estatPing(estado.pings), b = estatPing(estado.servidorMs), p = estado.painel && estado.painel.banco;
+  const u = cauda(estado.pings), bn = cauda(estado.servidorMs), rd = cauda(estado.redeMs), au = cauda(estado.authMs);
+  const st = estadoPing(u, bn), p = estado.painel && estado.painel.banco;
+  const f = (x) => (x == null || !Number.isFinite(x) ? '—' : `${num(Math.round(x))} ms`);
   return `<h2>Saúde</h2><div class="grade">
-    <div class="cartao kpi"><p class="rot">Servidor</p><p class="n"><span class="estado ${st}">${ROTULO_ESTADO[st]}</span></p><p class="sub">${estado.erro ? esc(estado.erro) : 'medido a cada 10 s'}</p></div>
-    ${kpi('Ping do app ao servidor', u == null ? '—' : `${num(Math.round(u))} ms`, a.n ? `mediana ${num(Math.round(a.mediana))} · p95 ${num(Math.round(a.p95))} ms (${a.n} medidas)` : '')}
-    ${kpi('Servidor ao banco', sv == null ? '—' : `${num(sv)} ms`, b.n ? `mediana ${num(Math.round(b.mediana))} · p95 ${num(Math.round(b.p95))} ms` : '')}
-    ${kpi('Banco de dados', p ? `Postgres ${p.versao}` : '—', p ? `ligado ${haQuanto(p.ligado_desde).replace('há ', 'há ')}` : '')}
-  </div><div class="cartao" style="margin-top:12px"><p class="fraco" style="margin:0 0 4px">Ping do app ao servidor (ms), mais recente à direita; a linha pontilhada é a mediana</p>${linha(estado.pings)}</div>`;
+    <div class="cartao kpi"><p class="rot">Servidor</p><p class="n"><span class="estado ${st}">${ROTULO_ESTADO[st]}</span></p><p class="sub">${estado.erro ? esc(estado.erro) : 'medido a cada 10 s; a primeira medida de cada visita é descartada (aquecimento)'}</p></div>
+    ${kpi('Total do pedido', f(u), resumo(estatPing(estado.pings)))}
+    ${kpi('Rede (app ↔ servidor)', f(rd), resumo(estatPing(estado.redeMs)) || 'o que sobra do total depois do tempo dentro da função')}
+    ${kpi('Dentro da função', f(au), resumo(estatPing(estado.authMs)) || 'achar a pessoa e conferir o dono, antes de tocar no banco')}
+    ${kpi('Banco (ida e volta)', f(bn), resumo(estatPing(estado.servidorMs)) || 'uma consulta com a conexão já aberta')}
+    ${kpi('Banco de dados', p ? `Postgres ${p.versao}` : '—', p ? `ligado ${haQuanto(p.ligado_desde)}` : '')}
+  </div><div class="cartao" style="margin-top:12px"><p class="fraco" style="margin:0 0 4px">Total do pedido (ms), mais recente à direita; a linha pontilhada é a mediana</p>${linha(estado.pings)}</div>`;
 }
 function visaoGeral(p) {
   const pe = p.pessoas, at = p.atividade;
@@ -88,16 +93,20 @@ function baixar() {
 }
 function bloqueio(titulo, texto) { $('#conteudo').innerHTML = `<section class="cartao"><h2>${esc(titulo)}</h2><p>${esc(texto)}</p><p><a class="btn" href="./">Ir para o app</a></p></section>`; }
 
-async function ping() {
+async function ping(aquecimento = false) {   // aquecimento: a primeira medida paga DNS, TLS e a função acordar; não entra nas contas
   const ini = performance.now();
   try {
     const r = await chamar({ secao: 'ping' });
-    estado.pings.push(performance.now() - ini); estado.servidorMs.push(r.servidor_ms); estado.erro = r.frio ? 'a função acabou de acordar (partida a frio)' : null;
+    const total = performance.now() - ini;
+    if (aquecimento) return;
+    estado.pings.push(total); estado.servidorMs.push(r.banco_ms); estado.authMs.push(r.auth_ms);
+    estado.redeMs.push(Math.max(0, total - r.servidor_ms)); estado.erro = r.frio ? 'a função acabou de acordar (partida a frio)' : null;
   } catch (e) {
-    estado.pings.push(NaN); estado.servidorMs.push(NaN); estado.erro = e && e.codigo === 'acao' ? null : 'sem resposta do servidor';
     if (e && e.codigo === 'acao') return naoDono();
+    if (aquecimento) return;
+    estado.pings.push(NaN); estado.servidorMs.push(NaN); estado.authMs.push(NaN); estado.redeMs.push(NaN); estado.erro = 'sem resposta do servidor';
   }
-  estado.pings = estado.pings.slice(-40); estado.servidorMs = estado.servidorMs.slice(-40);
+  for (const k of ['pings', 'servidorMs', 'authMs', 'redeMs']) estado[k] = estado[k].slice(-40);
   desenharSaude();
 }
 async function carregarPainel() {
@@ -117,8 +126,10 @@ function naoDono() { parou = true; clearInterval(ping.t); clearInterval(carregar
   if (!acesso) return bloqueio('Entre primeiro', 'Para ver o painel, entre no app com a conta do administrador e volte aqui.');
   const b = $('#banco'); b.hidden = false; b.textContent = acesso.banco === 'producao' ? 'Produção' : 'Teste'; b.classList.toggle('prod', acesso.banco === 'producao');
   void BANCOS;
-  $('#atualizar').onclick = () => { ping(); carregarPainel(); carregarPessoas(); };
+  $('#atualizar').onclick = () => { ping(false); carregarPainel(); carregarPessoas(); };
   desenhar();
+  await ping(true);
+  if (parou) return;
   await Promise.all([ping(), carregarPainel(), carregarPessoas()]);
   if (parou) return;
   ping.t = setInterval(ping, 10000); carregarPainel.t = setInterval(() => { carregarPainel(); }, 60000);

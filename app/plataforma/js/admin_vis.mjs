@@ -20,13 +20,14 @@ export function haQuanto(iso, agora = Date.now()) {
   const d = Math.round(s / 86400); return d === 1 ? 'há 1 dia' : `há ${d} dias`;
 }
 // Ping: mediana e p95 das últimas medidas (ms) e o estado (ok, lento, fora) pela última medida.
+export const PISO_P95 = 20;
 export function estatPing(medidas) {
   const v = medidas.filter((x) => Number.isFinite(x)).sort((a, b) => a - b);
   if (!v.length) return { n: 0, mediana: null, p95: null, max: null };
   const q = (p) => v[Math.min(v.length - 1, Math.ceil(p * v.length) - 1)];
-  return { n: v.length, mediana: q(0.5), p95: q(0.95), max: v[v.length - 1] };
+  return { n: v.length, mediana: q(0.5), p95: v.length >= PISO_P95 ? q(0.95) : null, max: v[v.length - 1] };   // p95 com poucas medidas é só o maior valor: não se mostra
 }
-export const estadoPing = (rtt, servidorMs) => (rtt == null ? 'fora' : rtt > 2000 || servidorMs > 1000 ? 'lento' : rtt > 800 || servidorMs > 400 ? 'lento' : 'ok');
+export const estadoPing = (rtt, servidorMs) => (!Number.isFinite(rtt) ? 'fora' : rtt > 2000 || servidorMs > 1000 ? 'lento' : rtt > 800 || servidorMs > 400 ? 'lento' : 'ok');
 export const ROTULO_ESTADO = { ok: 'No ar', lento: 'Lento', fora: 'Fora do ar' };
 
 const W = 640;   // largura da linha do ping (a caixa toda)
