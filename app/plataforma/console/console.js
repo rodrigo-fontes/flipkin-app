@@ -266,7 +266,7 @@ function ctxAudio() {
 // Guarda no aparelho os últimos acontecimentos de som, microfone e conversa (sem endereço nem chave), para
 // colar no chat quando algo der errado: assim a correção vem de dados, não de palpite.
 // Versão do pet (maior.menor.correção, Issue #452): o número que a pessoa vê. Igual a VERSAO_PET em js/versoes.mjs (teste confere).
-const VERSAO_PET = '1.1.0';
+const VERSAO_PET = '1.2.0';
 const DIAG = (() => { try { return JSON.parse(localStorage.getItem('traca_diag') || '[]'); } catch (e) { return []; } })();
 function diag(ev, dados) {
   try {
@@ -675,9 +675,9 @@ const VOZ_FASE = { 'bebê': 'ovo', 'criança': 'larvinha', 'adolescente': 'lagar
 const faseDaFala = (f) => FASE_FALA[f.fase] || FASE_FALA[VOZ_FASE[f.estagio]] || (s && s.faseNome) || 'Traça';
 const quandoTxt = (q) => { const d = new Date(q); return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); };
 function atualizarFita() {
-  document.getElementById('sFalar').hidden = !(chaveDoApp() && navigator.mediaDevices && window.MediaRecorder);
+  document.getElementById('sFalar').hidden = !(temAcesso() && navigator.mediaDevices && window.MediaRecorder);
   const f = dados && dados.ultimaFala, pg = dados && dados.ultimaPergunta, el = document.getElementById('fita');
-  const mostrar = !!(f && f.quando && chaveDoApp()) && guarda.ler('fitaFechada') !== f.quando;   // "esconder" vale até chegar outra fala
+  const mostrar = !!(f && f.quando && temAcesso()) && guarda.ler('fitaFechada') !== f.quando;   // "esconder" vale até chegar outra fala
   if (el.hidden === mostrar) { el.hidden = !mostrar; requestAnimationFrame(() => { try { caber(); } catch (e) { /* ainda montando */ } }); }
   if (!mostrar) return;
   const ouvida = guarda.ler('falaVista') === f.quando || (falaAudio && falaQuando === f.quando && !falaAudio.paused);   // a fala só aparece depois de ouvida (surpresa)
@@ -974,7 +974,7 @@ document.querySelectorAll('#game .btn, #game .pilulas button').forEach((b) => {
 // ---------- microfone: pede uma vez só, na primeira abertura com o app ligado ----------
 const pedeMic = document.getElementById('pedeMic');
 async function talvezPedirMic() {
-  if (guarda.ler('micPedido') || !chaveDoApp() || !(navigator.mediaDevices && window.MediaRecorder)) return;
+  if (guarda.ler('micPedido') || !temAcesso() || !(navigator.mediaDevices && window.MediaRecorder)) return;
   try { const st = await navigator.permissions.query({ name: 'microphone' }); if (st.state === 'granted') { guarda.por('micPedido', true); return; } } catch (e) { /* Safari antigo: pergunta */ }
   pedeMic.hidden = false;
 }
@@ -1155,7 +1155,7 @@ async function jsonComPrazo(url, opcoes, ms = 45000) {
 async function enviarGravacao() {
   const dur = Date.now() - inicioGrav; gravador = null;
   if (dur < 600 || !pedacos.length) { conversando = false; aviso('Segure o botão enquanto fala 🙂', 6); return; }
-  const lig = ligacao(); if (!lig) { conversando = false; return; }
+  if (!ligacao()) { conversando = false; return; }
   const origem = conexao;
   bFalar.classList.add('enviando'); progresso(true);
   try {
@@ -1163,7 +1163,9 @@ async function enviarGravacao() {
     // Um pedido só: a função conversa devolve o texto e a voz juntos (o banco guarda só o texto).
     const tEnv = Date.now(); diag('enviando', { kb: Math.round(b64.length * .75 / 1024) });
     if (origem !== conexao) return;
-    const j = await jsonComPrazo(lig.base + 'conversa', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-flipkin-chave': lig.chave }, body: JSON.stringify({ audio: b64, mime: 'audio/wav' }) }, 60000);
+    const chamarConversa = () => { const l = ligacao(); return jsonComPrazo(l.base + 'conversa', { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, cabecalho(l)), body: JSON.stringify({ audio: b64, mime: 'audio/wav' }) }, 60000); };
+    let j = await chamarConversa();
+    if (j.sessao && await pedirRenovacao()) j = await chamarConversa();   // login vencido: o app renova e tenta uma vez mais
     if (origem !== conexao) return;
     diag('resposta', { ms: Date.now() - tEnv, ok: !!j.b64, vazio: !!j.vazio, erro: j.erro || '' });
     if (j.vazio || /não ouvi nada/.test(j.erro || '')) { const e = new Error('não ouvi nada'); e.vazio = true; throw e; }   // ela não ouviu fala: cancela
@@ -1303,7 +1305,7 @@ async function checarVersao() {
   if (Date.now() - checouVersao < 120000 || location.protocol !== 'https:' || /claude|anthropic/.test(location.hostname)) return;
   checouVersao = Date.now();
   try {
-    const t = await (await fetch('index.html?c=' + Date.now(), { cache: 'no-store' })).text();
+    const t = await (await fetch('console.js?c=' + Date.now(), { cache: 'no-store' })).text();
     const v = (t.match(/const VERSAO_PET = '(\d+\.\d+\.\d+)'/) || [])[1];
     if (v && v !== VERSAO_PET) {
       diag('versão nova disponível', { nova: v });
@@ -1382,21 +1384,39 @@ function sinc(estado, texto, grande) {
   led.classList.add(estado === 'ok' ? 'sincronizou' : 'falhou');      // aceso por um instante: deu certo (verde) ou não (âmbar)
   sincFim = setTimeout(() => led.classList.remove('sincronizou', 'falhou'), estado === 'ok' ? 1500 : 6000);
 }
-// O console lê o estado (função estado) e conversa (função conversa) do banco do app. A chave e o banco são os do app, que
-// vive na mesma origem: flipkin.chave e flipkin.banco. O banco só guarda o SHA-256 da chave, e ela vai num cabeçalho, não
-// no endereço, para não ficar em registros de acesso (FlipKin, Issue #41).
+// O console lê o estado (função estado) e conversa (função conversa) do banco do app. Quem entrou com a chave manda x-flipkin-chave;
+// quem entrou por conta manda a sessão (Authorization: Bearer). Tudo vem do app, que vive na mesma origem: flipkin.chave,
+// flipkin.sessao e flipkin.banco. Vai em cabeçalho, não no endereço, para não ficar em registros de acesso (FlipKin, Issue #41).
 const FUNCOES = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/',
   producao: 'https://idgsnldpvvvnylioahox.supabase.co/functions/v1/',
 };
 function ligacao() {
-  let chave = null, qual = null;
-  try { chave = localStorage.getItem('flipkin.chave'); qual = localStorage.getItem('flipkin.banco'); } catch (e) { /* sem armazenamento */ }
-  if (/^[0-9a-f]{64}$/.test(chave || '')) return { chave, base: FUNCOES[qual] || FUNCOES.teste };
+  let chave = null, qual = null, sessao = null;
+  try { chave = localStorage.getItem('flipkin.chave'); qual = localStorage.getItem('flipkin.banco'); sessao = JSON.parse(localStorage.getItem('flipkin.sessao') || 'null'); } catch (e) { /* sem armazenamento */ }
+  const base = FUNCOES[qual] || FUNCOES.teste;
+  if (/^[0-9a-f]{64}$/.test(chave || '')) return { chave, base };
   const antiga = chaveBanco(guarda.ler('api'));                  // aparelho que já tinha o link da planilha: só a chave é aproveitada (produção)
-  return antiga ? { chave: antiga, base: FUNCOES.producao } : null;
+  if (antiga) return { chave: antiga, base: FUNCOES.producao };
+  if (sessao && typeof sessao.access_token === 'string' && sessao.access_token) return { sessao: sessao.access_token, base };
+  return null;
 }
-const chaveDoApp = () => { const l = ligacao(); return l && l.chave; };
+const cabecalho = (lig) => (lig.chave ? { 'x-flipkin-chave': lig.chave } : { Authorization: 'Bearer ' + lig.sessao });
+const temAcesso = () => !!ligacao();
+// A sessão de quem entrou por conta dura pouco e quem a renova é o app (se os dois renovassem, o refresh de um invalidaria o do outro):
+// o console pede por mensagem, o app renova, guarda a nova no aparelho e responde.
+function pedirRenovacao() {
+  return new Promise((ok) => {
+    if (window.parent === window) return ok(false);              // console sozinho: não há quem renove
+    const fim = setTimeout(() => { removeEventListener('message', ouvir); ok(false); }, 8000);
+    function ouvir(e) {
+      if (e.origin !== location.origin || !e.data || e.data.tipo !== 'flipkin-sessao-renovada') return;
+      clearTimeout(fim); removeEventListener('message', ouvir); ok(!!e.data.ok);
+    }
+    addEventListener('message', ouvir);
+    parent.postMessage({ tipo: 'flipkin-renovar-sessao' }, location.origin);
+  });
+}
 // Versão do app no console (canto oposto ao OFF/ON). Ganha "· BD" quando o banco do FlipKin respondeu nesta abertura.
 let bancoRespondeu = false;
 function mostrarVersao() {
@@ -1407,7 +1427,7 @@ function mostrarVersao() {
 }
 mostrarVersao();
 function chaveBanco(api) { const m = String(api || '').match(/[?&]t=([0-9a-f]{64})(?:[&#]|$)/); return m ? m[1] : null; }
-async function carregar(tentativa = 0) {
+async function carregar(tentativa = 0, renovada = false) {
   if (consulta) return;
   clearTimeout(retentativa);
   const lig = ligacao();
@@ -1421,8 +1441,9 @@ async function carregar(tentativa = 0) {
   consulta = ctrl;
   const limite = setTimeout(() => ctrl.abort(), 12000);
   const t0 = Date.now();
+  let reabrir = false;
   try {
-    const d = await jsonComPrazo(lig.base + 'estado', { cache: 'no-store', headers: { 'x-flipkin-chave': lig.chave }, signal: ctrl.signal });
+    const d = await jsonComPrazo(lig.base + 'estado', { cache: 'no-store', headers: cabecalho(lig), signal: ctrl.signal });
     if (consulta !== ctrl) return;
     if (!estadoValido(d)) throw new Error('resposta inválida do banco');
     bancoRespondeu = true; mostrarVersao();
@@ -1434,22 +1455,27 @@ async function carregar(tentativa = 0) {
     sinc('ok');
   } catch (e) {
     if (consulta !== ctrl) return;
-    if (/HTTP 401/.test(e.message || '')) {                         // o banco não reconhece a chave: tentar de novo não adianta
-      sinc('erro'); fonte('A chave não confere. Entre no app de novo.' + salvoEm, false);
-      return;
-    }
-    mostrarCopia();
-    if (tentativa < RETENTATIVAS.length) {
-      fonte('O banco está demorando… tentando de novo' + salvoEm, false);
-      sinc('on', 'BANCO DEMORANDO…', !copia);
-      retentativa = setTimeout(() => carregar(tentativa + 1), RETENTATIVAS[tentativa]);
+    if (/HTTP 401/.test(e.message || '')) {                         // o banco não reconhece quem pede: tentar de novo igual não adianta
+      if (lig.sessao && !renovada) reabrir = true;                  // login vencido: o app renova e tenta uma vez mais
+      else { sinc('erro'); fonte('Entre no app de novo.' + salvoEm, false); return; }
     } else {
-      fonte('Sem conexão com o banco' + salvoEm + '. Toque em Atualizar agora, nos Ajustes.', false);
-      sinc('erro');
+      mostrarCopia();
+      if (tentativa < RETENTATIVAS.length) {
+        fonte('O banco está demorando… tentando de novo' + salvoEm, false);
+        sinc('on', 'BANCO DEMORANDO…', !copia);
+        retentativa = setTimeout(() => carregar(tentativa + 1), RETENTATIVAS[tentativa]);
+      } else {
+        fonte('Sem conexão com o banco' + salvoEm + '. Toque em Atualizar agora, nos Ajustes.', false);
+        sinc('erro');
+      }
     }
   } finally {
     clearTimeout(limite);
     if (consulta === ctrl) consulta = null;
+  }
+  if (reabrir) {
+    if (await pedirRenovacao()) return carregar(tentativa, true);
+    sinc('erro'); fonte('Entre no app de novo.' + salvoEm, false);
   }
 }
 

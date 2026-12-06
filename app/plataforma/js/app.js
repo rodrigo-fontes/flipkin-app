@@ -1,21 +1,21 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=e0cf37a';
-import * as T from './telas.js?v=e0cf37a';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=e0cf37a';
-import { cartuchosLiberados } from './recursos.mjs?v=e0cf37a';
-import { apelidoValido } from './apelido.mjs?v=e0cf37a';
-import { abrirCaixa } from './caixa.mjs?v=e0cf37a';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=e0cf37a';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=e0cf37a';
-import { ESPECIES } from '../../pets/especies.mjs?v=e0cf37a';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=e0cf37a';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=e0cf37a';
-import * as Estojo from './estojo.js?v=e0cf37a';
-import * as C from './conta.js?v=e0cf37a';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=e0cf37a';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=e0cf37a';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=e0cf37a';
-import { definirPaisAutor, lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=e0cf37a';
+import * as D from './dados.js?v=96d62c3';
+import * as T from './telas.js?v=96d62c3';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=96d62c3';
+import { cartuchosLiberados } from './recursos.mjs?v=96d62c3';
+import { apelidoValido } from './apelido.mjs?v=96d62c3';
+import { abrirCaixa } from './caixa.mjs?v=96d62c3';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=96d62c3';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=96d62c3';
+import { ESPECIES } from '../../pets/especies.mjs?v=96d62c3';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=96d62c3';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=96d62c3';
+import * as Estojo from './estojo.js?v=96d62c3';
+import * as C from './conta.js?v=96d62c3';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=96d62c3';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=96d62c3';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=96d62c3';
+import { definirPaisAutor, lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=96d62c3';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null };
@@ -901,6 +901,15 @@ function passeio() {
     p(() => $('#ajuda'), 'ajuda', 'baixo'),
   ]);
 }
+
+// O console (a página dentro do app) lê `estado` e fala por `conversa` com a sessão do login; quando ela vence, pede aqui a renovação
+// (só o app renova, para dois não gastarem o mesmo refresh) e recebe a resposta pelo postMessage (#254).
+addEventListener('message', async (e) => {
+  if (e.origin !== location.origin || !e.data || e.data.tipo !== 'flipkin-renovar-sessao') return;
+  let ok = false;
+  try { if (acesso && acesso.sessao && acesso.renovar) { await acesso.renovar(); ok = true; } } catch (x) { ok = false; }
+  try { e.source.postMessage({ tipo: 'flipkin-sessao-renovada', ok }, location.origin); } catch (x) { /* o console já fechou */ }
+});
 
 // ---------- começo ----------
 (async () => {
