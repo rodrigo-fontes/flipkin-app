@@ -1,11 +1,11 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import * as D from './dados.js?v=065be84';
-import { t, num, data, diasDaSemana } from './textos.js?v=065be84';
-import { esc } from './ui.js?v=065be84';
-import { ESPECIES } from '../../pets/especies.mjs?v=065be84';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=065be84';
-import { VERSAO_APP } from './versoes.mjs?v=065be84';
+import * as D from './dados.js?v=7fe49b9';
+import { t, num, data, diasDaSemana } from './textos.js?v=7fe49b9';
+import { esc } from './ui.js?v=7fe49b9';
+import { ESPECIES } from '../../pets/especies.mjs?v=7fe49b9';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=7fe49b9';
+import { VERSAO_APP } from './versoes.mjs?v=7fe49b9';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -544,6 +544,7 @@ function mural(E, filtro) {
     ${!ls.length ? vazio('mural', '#ffd23f', t('app.mural.vazio')) : ''}<div class="mural-grade">${ls.map((c) => { const l = D.livro(E, c.livro_id) || { titulo: '' }; return `<figure class="papel"><span class="fita" style="background:${fitas[c.cor] || '#ffd23f'}"></span><blockquote>${esc(c.texto)}</blockquote><figcaption><span>${esc(l.titulo.toUpperCase())}${c.pagina ? ' · ' + esc(t('app.notas.pagina', { n: num(c.pagina) })) : ''}</span><button class="estrela" data-acao="fav" data-arg="${c.id}" aria-pressed="${!!c.favorita}" aria-label="${esc(t('app.mural.favorita'))}">${c.favorita ? '★' : '☆'}</button></figcaption></figure>`; }).join('')}</div>
     <button class="convite" data-acao="nova" data-arg="citacao">📷 <span class="fraco">${esc(t('app.mural.foto'))}</span></button></div>`;
 }
+const naoAvisarInstalarE = (E) => E.fonte === 'banco' ? ((E.pessoa && E.pessoa.avisos_dispensados) || []).includes('instalar_roteiro') : (() => { try { return localStorage.getItem('flipkin.nao_avisar_instalar') === '1'; } catch (e) { return false; } })();
 function ajustes(E) {
   const c = E.console, estadoPet = !c.pilhas ? t('app.ajustes.pet_sem_pilhas') : c.ligado ? t('app.ajustes.pet_ligado') : t('app.ajustes.pet_hibernando');
   return topo(E, t('app.ajustes.titulo'), E.pessoa.nome, 'mais') + `<div class="miolo">
@@ -562,6 +563,8 @@ function ajustes(E) {
     <section class="cartao"><p class="rot">${esc(t('app.ajustes.contato'))}</p><p class="fraco"><a href="mailto:contato@flipkin.com.br">${esc(t('app.ajustes.contato_texto'))}</a></p></section>
     <section class="cartao"><p class="rot">${esc(t('app.ajustes.versao'))}</p><p class="fraco" id="versaoDoApp">v${esc(VERSAO_APP)}</p></section>
     <section class="cartao"><p class="rot">${esc(t('app.instalar.titulo'))}</p><p class="fraco">${esc(t('app.instalar.texto'))}</p></section>
+    <section class="cartao"><p class="rot">${esc(t('app.aviso.titulo'))}</p><p class="fraco">${esc(t('app.aviso.instalar_texto'))}</p>
+      <button class="btn ghost sm" role="switch" aria-checked="${!naoAvisarInstalarE(E)}" data-acao="aviso_instalar_alternar">${esc(t(naoAvisarInstalarE(E) ? 'app.aviso.instalar_ligar' : 'app.aviso.instalar_desligar'))}</button></section>
     <section class="cartao"><p class="rot">${esc(t('app.privacidade.titulo'))}</p><button class="btn ghost sm" data-acao="privacidade">${esc(t('app.privacidade.botao'))}</button></section>
     <section class="cartao"><p class="rot">${esc(t('app.licencas.titulo'))}</p><button class="btn ghost sm" data-acao="licencas">${esc(t('app.licencas.botao'))}</button></section>
     ${E.fonte === 'banco' ? '' : `<section class="cartao"><p class="rot">${esc(t('app.ajustes.conectar_titulo'))}</p><p class="fraco">${esc(t('app.ajustes.conectar_texto'))}</p>

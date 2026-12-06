@@ -1253,6 +1253,13 @@
       "sair": "Salir de la cuenta",
       "entrar": "Entrar o crear cuenta",
       "saiu": "Saliste. Entra de nuevo cuando quieras."
+    },
+    "aviso": {
+      "titulo": "Avisos",
+      "instalar_texto": "Al instalar un roteiro, la app avisa que pasa a ser el actual.",
+      "instalar_ligar": "Volver a avisar",
+      "instalar_desligar": "No avisar más",
+      "falhou": "No pude guardar esa elección ahora."
     }
   },
   "avulso": {

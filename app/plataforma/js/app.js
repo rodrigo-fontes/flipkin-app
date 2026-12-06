@@ -1,20 +1,20 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=065be84';
-import * as T from './telas.js?v=065be84';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=065be84';
-import { cartuchosLiberados } from './recursos.mjs?v=065be84';
-import { abrirCaixa } from './caixa.mjs?v=065be84';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=065be84';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=065be84';
-import { ESPECIES } from '../../pets/especies.mjs?v=065be84';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=065be84';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=065be84';
-import * as Estojo from './estojo.js?v=065be84';
-import * as C from './conta.js?v=065be84';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=065be84';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=065be84';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=065be84';
-import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=065be84';
+import * as D from './dados.js?v=7fe49b9';
+import * as T from './telas.js?v=7fe49b9';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=7fe49b9';
+import { cartuchosLiberados } from './recursos.mjs?v=7fe49b9';
+import { abrirCaixa } from './caixa.mjs?v=7fe49b9';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=7fe49b9';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=7fe49b9';
+import { ESPECIES } from '../../pets/especies.mjs?v=7fe49b9';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=7fe49b9';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=7fe49b9';
+import * as Estojo from './estojo.js?v=7fe49b9';
+import * as C from './conta.js?v=7fe49b9';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=7fe49b9';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=7fe49b9';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=7fe49b9';
+import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=7fe49b9';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null };
@@ -44,7 +44,21 @@ function sincronizar() {
 }
 const salvar = () => { D.salvar(E); sincronizar(); };
 const CHAVE_NAO_AVISAR = 'flipkin.nao_avisar_instalar';
-const naoAvisarInstalar = () => { try { return localStorage.getItem(CHAVE_NAO_AVISAR) === '1'; } catch (e) { return false; } };
+// Na conta (banco) a escolha vale em todos os aparelhos (pessoa.avisos_dispensados); sem conta fica só neste aparelho (#518).
+const naoAvisarInstalar = () => {
+  if (E.fonte === 'banco') return ((E.pessoa && E.pessoa.avisos_dispensados) || []).includes('instalar_roteiro');
+  try { return localStorage.getItem(CHAVE_NAO_AVISAR) === '1'; } catch (e) { return false; }
+};
+async function guardarNaoAvisar(dispensar) {
+  if (E.fonte === 'banco' && comBanco()) {
+    const x = await (dispensar ? avisoDispensar : avisoReligar)(acesso, { aviso: 'instalar_roteiro' });
+    if (x.erro) { aviso(t('app.aviso.falhou')); return false; }
+    const l = new Set((E.pessoa && E.pessoa.avisos_dispensados) || []); if (dispensar) l.add('instalar_roteiro'); else l.delete('instalar_roteiro');
+    E.pessoa.avisos_dispensados = [...l]; return true;
+  }
+  try { if (dispensar) localStorage.setItem(CHAVE_NAO_AVISAR, '1'); else localStorage.removeItem(CHAVE_NAO_AVISAR); } catch (e) { /* sem armazenamento */ }
+  return true;
+}
 const nomeDe = (r) => (r && r.nome) || t('app.roteiro.sem_nome');
 function instalarRoteiro(id) {
   const antes = D.noConsole(E), novo = D.roteiro(E, id); if (!novo || antes.id === id) return;
@@ -553,7 +567,9 @@ const ACOES = {
   },
   // Instalar (#518): vira o roteiro atual (o cartucho encaixado). Primeira vez, avisa que o atual fica guardado; depois, só DESFAZER.
   instalar: (a) => { if (naoAvisarInstalar()) instalarRoteiro(a); else abrirFolha(T.instalarFolha(E, a)); },
-  instalar_ok: (a) => { if (V.instNaoAvisar) { try { localStorage.setItem(CHAVE_NAO_AVISAR, '1'); } catch (e) { /* sem armazenamento */ } } V.instNaoAvisar = false; fecharFolha(); instalarRoteiro(a); },
+  instalar_ok: async (a) => { const lembrar = V.instNaoAvisar; V.instNaoAvisar = false; fecharFolha(); instalarRoteiro(a); if (lembrar) { await guardarNaoAvisar(true); desenhar(); } },
+  // Ajustes: religar (ou desligar) o aviso do Instalar.
+  aviso_instalar_alternar: async () => { await guardarNaoAvisar(!naoAvisarInstalar()); desenhar(); },
   // O estojo: guardar (o console entra no estojo, que voa para o menu) e tirar (o estojo volta, abre e o console sobe).
   guardar_console: async () => {
     if (ocupado) return; ocupado = true; tirarDica();

@@ -1253,6 +1253,13 @@
       "sair": "Sign out",
       "entrar": "Sign in or create an account",
       "saiu": "You signed out. Sign in again whenever you like."
+    },
+    "aviso": {
+      "titulo": "Notices",
+      "instalar_texto": "When you install a roteiro, the app warns you that it becomes the current one.",
+      "instalar_ligar": "Warn me again",
+      "instalar_desligar": "Stop warning me",
+      "falhou": "Couldn't save that choice right now."
     }
   },
   "avulso": {

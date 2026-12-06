@@ -2,7 +2,7 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link da /traca),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=065be84';
+import { PAGINA_FOTO } from './exemplo.mjs?v=7fe49b9';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -81,6 +81,8 @@ export const lerRevisao = gravar('revisao');                  // { roteiro } →
 export const criarItem = gravar('item');                     // { forma: 'apostila' | 'lista' | 'artigo', titulo, autor?, paginas } → { ok, livro } ou { erro, livro? } (#474)
 export const mudarUnidadeLivro = gravar('roteiro_unidade');   // { livro, unidade?, de?, ate? } → { ok } ou { erro: intervalo | alem_das_paginas | livro_nao_encontrado } (#473)
 export const mudarTipoRoteiro = gravar('roteiro_tipo');       // { roteiro, tipo: 'leitura' | 'estudo', materia?, curso?, semestre? } → { ok } ou { erro } (#471)
+export const avisoDispensar = gravar('aviso_dispensar');       // { aviso: 'instalar_roteiro' } → { ok } (#518)
+export const avisoReligar = gravar('aviso_religar');
 export const roteiroParaLixeira = gravar('roteiro_lixeira');       // { roteiro } → { ok } ou { erro } (#518)
 export const roteiroRestaurar = gravar('roteiro_restaurar');       // { roteiro } → { ok } ou { erro }
 export const roteiroApagar = gravar('roteiro_apagar');             // { roteiro } → { ok } ou { erro } (só o que está na lixeira)
@@ -134,7 +136,7 @@ export function doBanco(b) {
   const avulsosDoBanco = (b.avulsos || []).map(livroDoBanco);
   return {
     versao: 1, fonte: 'banco', hoje: b.hoje,
-    pessoa: { ...b.pessoa, lembrete_n: b.pessoa && b.pessoa.lembrete_hora != null ? Number(b.pessoa.lembrete_hora) : null, lembrete_hora: b.pessoa && b.pessoa.lembrete_hora != null ? String(b.pessoa.lembrete_hora).padStart(2, '0') + ':00' : '—', cadastrado: true },
+    pessoa: { ...b.pessoa, lembrete_n: b.pessoa && b.pessoa.lembrete_hora != null ? Number(b.pessoa.lembrete_hora) : null, lembrete_hora: b.pessoa && b.pessoa.lembrete_hora != null ? String(b.pessoa.lembrete_hora).padStart(2, '0') + ':00' : '—', cadastrado: true, avisos_dispensados: Array.isArray(b.pessoa && b.pessoa.avisos_dispensados) ? b.pessoa.avisos_dispensados : [] },
     console: { pilhas, ligado: pilhas && !!c.ligado, usar: c.usar !== false, encaixado: c.encaixado || null, desligou_em: c.desligou_em || null, companheiro: c.companheiro || null },
     roteiros, avulsos: avulsosDoBanco.filter((l) => l.status !== 'a_ler'), desejos: avulsosDoBanco.filter((l) => l.status === 'a_ler'),   // avulso sem ciclo = desejo (#365)
     meta_ano: b.meta_ano || null,
