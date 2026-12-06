@@ -1,6 +1,6 @@
 // FlipKin · imagem do progresso para compartilhar (Issue #364, escopo do beta). Desenhada no navegador (canvas), sem enviar nada
 // ao servidor. Só números e o pet: nada de título, trecho ou capa de livro (docs/PRINCIPIOS.md, seção 2b).
-import { t, num } from './textos.js?v=3836417';
+import { t, num } from './textos.js?v=f36ca5d';
 
 export const LARGURA_IMG = 1080, ALTURA_IMG = 1350;
 
@@ -86,7 +86,7 @@ export function desenhar(c, d, pet) {
   for (let i = 0; i < N; i++) {
     const x = 80 + i * (bwid + gap), f = Math.max(0, Math.min(1, cheios - i));
     c.fillStyle = 'rgba(255,255,255,.12)'; c.fillRect(Math.round(x), 988, Math.round(bwid), 36);
-    if (f > 0) { c.fillStyle = MARCA[i % 4]; c.fillRect(Math.round(x), 988, Math.max(4, Math.round(bwid * f)), 36); }
+    if (f > 0) { c.fillStyle = '#ffffff'; c.fillRect(Math.round(x), 988, Math.max(4, Math.round(bwid * f)), 36); }
   }
 
   // Dois números, sem caixas: páginas da semana e dias seguidos.
