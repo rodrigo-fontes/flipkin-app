@@ -1,12 +1,13 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=11fae6b';
-import * as D from './dados.js?v=11fae6b';
-import { t, num, data, diasDaSemana } from './textos.js?v=11fae6b';
-import { esc } from './ui.js?v=11fae6b';
-import { ESPECIES } from '../../pets/especies.mjs?v=11fae6b';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=11fae6b';
-import { VERSAO_APP } from './versoes.mjs?v=11fae6b';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=acf55f9';
+import * as D from './dados.js?v=acf55f9';
+import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=acf55f9';
+import { t, num, data, diasDaSemana } from './textos.js?v=acf55f9';
+import { esc } from './ui.js?v=acf55f9';
+import { ESPECIES } from '../../pets/especies.mjs?v=acf55f9';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=acf55f9';
+import { VERSAO_APP } from './versoes.mjs?v=acf55f9';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -365,6 +366,14 @@ export function fichaExtra(f) {
   return ano + `<p class="rot" style="margin-top:8px">${esc(t('app.livro.sinopse_titulo'))}</p><p class="sinopse" style="white-space:pre-line;font-size:14px;line-height:1.45">${esc(f.sinopse)}</p>
     <p class="fraco">${esc(t('app.livro.fonte', { fonte: '\u0000' })).replace('\u0000', fonte)}</p>${f.resumo_ia && f.fonte !== 'ia' ? `<p class="rot" style="margin-top:8px">${esc(t('app.livro.resumo_ia'))}</p><p class="sinopse" style="white-space:pre-line;font-size:14px;line-height:1.45">${esc(f.resumo_ia)}</p><p class="fraco">${esc(t('app.livro.resumo_ia_aviso'))}</p>` : ''}`;
 }
+// País do autor (#578): só quando o livro ainda não tem. A pessoa escolhe na lista (nomes na língua dela); o banco só preenche obra sem país.
+function paisAutorCampo(E, l) {
+  if (E.fonte !== 'banco' || l.pais_autor) return '';
+  const lg = E.pessoa.lingua, ops = CODIGOS_PAIS.map((c) => [c, nomePaisDe(c, lg)]).sort((a, b) => a[1].localeCompare(b[1], lg));
+  return `<section class="cartao"><p class="rot">${esc(t('app.livro.pais_titulo'))}</p><p class="fraco">${esc(t('app.livro.pais_ajuda'))}</p>
+    <label class="campo"><select class="lcdin" data-campo="ficha_pais" aria-label="${esc(t('app.livro.pais_titulo'))}"><option value="">${esc(t('app.livro.pais_escolha'))}</option>${ops.map(([c, n]) => `<option value="${c}">${esc(n)}</option>`).join('')}</select></label>
+    <button class="btn sm" data-acao="pais_autor_ok" data-arg="${esc(l.livro_id || l.id)}">${esc(t('app.livro.pais_salvar'))}</button></section>`;
+}
 export function fichaLivro(E, id) {
   const l = D.livro(E, id); if (!l) return '';
   const r = l.rot ? D.roteiro(E, l.rot) : null, n = E.notas.filter((x) => x.livro_id === id).length + E.citacoes.filter((x) => x.livro_id === id).length;
@@ -376,6 +385,7 @@ export function fichaLivro(E, id) {
     ${l.status ? `<div class="seg">${['lendo', 'a_ler', 'lido', 'abandonado'].map((k) => `<button aria-pressed="${l.status === k}" data-acao="status" data-arg="${id}:${k}">${esc(t('app.estante.filtro.' + k))}</button>`).join('')}</div>
     <button class="btn cheio" data-acao="registrar" data-arg="${id}">${esc(t('app.livro.registrar'))}</button>` : ''}
     <p class="fraco">${esc(t('app.livro.notas', { n: num(n) }, n))}</p>
+    ${paisAutorCampo(E, l)}
     ${E.fonte === 'banco' && E.desejos.some((x) => x.livro_id === id) ? `<button class="btn ghost cheio" data-acao="desejo_tirar" data-arg="${id}">${esc(t('app.desejos.tirar'))}</button>` : ''}`;
 }
 

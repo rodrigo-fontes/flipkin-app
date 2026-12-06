@@ -692,7 +692,14 @@
       "fonte_ia": "IA (resumen generado, puede contener errores)",
       "resumo_ia": "Resumen corto (IA)",
       "resumo_ia_aviso": "Generado por IA, puede contener errores.",
-      "fonte": "Fuente: {fonte}"
+      "fonte": "Fuente: {fonte}",
+      "pais_titulo": "País del autor",
+      "pais_ajuda": "El mapa solo cuenta libros leídos que tengan país del autor. Elige el país y el libro entra en el mapa.",
+      "pais_escolha": "Elegir el país",
+      "pais_salvar": "Guardar país",
+      "pais_ok": "País guardado: el libro ya cuenta en el mapa",
+      "pais_ja_tem": "Este libro ya tiene país del autor",
+      "pais_erro": "No pude guardar el país ahora"
     },
     "lixeira": {
       "mais": "Más opciones",
