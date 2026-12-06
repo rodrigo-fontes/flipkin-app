@@ -1,10 +1,10 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import * as D from './dados.js?v=b434bd1';
-import { t, num, data, diasDaSemana } from './textos.js?v=b434bd1';
-import { esc } from './ui.js?v=b434bd1';
-import { ESPECIES } from '../../pets/especies.mjs?v=b434bd1';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=b434bd1';
+import * as D from './dados.js?v=071443b';
+import { t, num, data, diasDaSemana } from './textos.js?v=071443b';
+import { esc } from './ui.js?v=071443b';
+import { ESPECIES } from '../../pets/especies.mjs?v=071443b';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=071443b';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -165,6 +165,27 @@ export function abas(E, aba, sub) {
 // ---------- PAINEL ----------
 const semRoteiro = (E, titulo) => topo(E, titulo, '') + `<div class="miolo"><section class="cartao"><p class="forte">${esc(t('app.painel.sem_roteiro'))}</p><p class="fraco">${esc(t('app.painel.sem_roteiro_texto'))}</p></section><button class="btn cheio" data-acao="novo">${esc(t('app.roteiro.novo'))}</button></div>`;
 
+// Meta do ano (#363): só com os dados do banco. Sem meta, um convite; com meta, o progresso, a situação e o ritmo que falta.
+const unidadeMeta = (tipo, n) => t(tipo === 'livros' ? 'unidades.livros' : 'unidades.paginas', { n: num(n) }, n);
+export function metaAnoCartao(E) {
+  if (E.fonte !== 'banco') return '';
+  const m = E.meta_ano;
+  if (!m) return `<section class="cartao"><p class="rot">${esc(t('app.meta_ano.titulo'))}</p><p class="fraco">${esc(t('app.meta_ano.convite'))}</p><button class="btn sm" data-acao="meta_ano_abrir">${esc(t('app.meta_ano.definir'))}</button></section>`;
+  const pct = Math.min(100, Math.round((m.feito / m.meta) * 100));
+  return `<section class="cartao"><p class="rot">${esc(t('app.meta_ano.titulo_ano', { ano: m.ano }))}</p>
+    <p class="forte">${esc(t('app.meta_ano.feito_de', { feito: num(m.feito), meta: unidadeMeta(m.tipo, m.meta) }))}</p>
+    <div class="barra" role="img" aria-label="${esc(t('app.meta_ano.pct', { pct }))}"><i style="width:${pct}%"></i></div>
+    <p class="fraco">${esc(t('app.meta_ano.situacao.' + m.situacao))}${m.situacao === 'cumprida' ? '' : ' · ' + esc(t('app.meta_ano.por_semana', { n: unidadeMeta(m.tipo, m.por_semana) }))}</p>
+    <button class="btn ghost sm" data-acao="meta_ano_abrir">${esc(t('app.meta_ano.mudar'))}</button></section>`;
+}
+// Folha para definir, mudar ou apagar a meta do ano.
+export function metaAnoFolha(ma, existe) {
+  return `<h2>${esc(t('app.meta_ano.titulo'))}</h2><p class="fraco">${esc(t('app.meta_ano.explica'))}</p>
+    <div class="seg">${['livros', 'paginas'].map((k) => `<button aria-pressed="${ma.tipo === k}" data-acao="ma_tipo" data-arg="${k}">${esc(t('app.meta_ano.tipo_' + k))}</button>`).join('')}</div>
+    <label class="campo"><span class="rot">${esc(t('app.meta_ano.valor'))}</span><input class="lcdin" data-campo="ma_valor" type="number" min="1" max="${ma.tipo === 'livros' ? 1000 : 100000}" inputmode="numeric" value="${esc(ma.valor)}"></label>
+    <button class="btn cheio" data-acao="ma_salvar">${esc(t('app.meta_ano.salvar'))}</button>
+    ${existe ? `<button class="btn ghost cheio" data-acao="ma_apagar">${esc(t('app.meta_ano.apagar'))}</button>` : ''}`;
+}
 export function painel(E) {
   if (!E.roteiros.length) return semRoteiro(E, t('app.painel.titulo'));
   const r = D.noConsole(E), e = r.estado_app, p = e.painel, lendo = e.livros.find((l) => l.status === 'lendo') || e.livros.find((l) => l.status === 'a_ler');
@@ -184,6 +205,8 @@ export function painel(E) {
       <div class="tile"><p class="rot">${esc(t('app.painel.ritmo'))}</p><b>${esc(t('unidades.paginas_por_dia', { n: num(Math.round(p.media || 0)) }))}</b></div>
       <div class="tile"><p class="rot">${esc(t('app.painel.meta'))}${p.meta ? ' · ' + esc(data(p.meta, 'curta')) : ''}</p><b class="verde">${esc(p.situacao || '—')}</b></div>
     </div>
+    ${metaAnoCartao(E)}
+    <button class="btn ghost cheio" data-acao="compartilhar">${esc(t('app.compartilhar.botao'))}</button>
     <section class="cartao"><p class="rot">${esc(t('app.painel.semana'))}</p><div class="barras">${sem.map((v, i) => `<div><span style="height:${Math.round((v / max) * 70) + 2}px" class="${i === 6 ? 'hoje' : ''}"></span><small>${esc(dias[i])}</small></div>`).join('')}</div></section>
     ${E.console.usar && !E.console.pilhas && forma !== 'web' ? `<button class="convite" data-acao="ir" data-arg="console"><canvas class="mini-lcd" width="88" height="64"></canvas><span><b>${esc(t('app.painel.convite_titulo'))}</b><span class="fraco">${esc(t('app.painel.convite_texto'))}</span></span></button>` : ''}
     ${E.console.usar && pet && forma !== 'web' ? `<button class="lcdtira" data-acao="ir" data-arg="console"><canvas class="mini-lcd" width="88" height="64"></canvas><span><b>${esc(esp.nome[E.pessoa.lingua] || esp.nome.pt)} · ${esc((esp.fases[e.pet.nFase || 0].nome[E.pessoa.lingua] || esp.fases[e.pet.nFase || 0].nome.pt))}</b><span>${esc(t('app.painel.abrir_console'))}</span></span></button>` : ''}
@@ -199,6 +222,7 @@ export function estante(E, { filtro = 'todos', busca = '', vista = 'capas', orde
     <label class="busca">${icone('estante', '#c9c2ff')}<input data-campo="busca" placeholder="${esc(t('app.estante.buscar'))}" value="${esc(busca)}" autocomplete="off"></label>
     <div class="chips">${chips.map((k) => `<button class="chip" aria-pressed="${filtro === k}" data-acao="filtro" data-arg="${k}">${esc(t('app.estante.filtro.' + k))} ${num(c[k])}</button>`).join('')}</div>
     ${forma === 'web' ? `<div class="seg vistas">${['capas', 'tabela'].map((k) => `<button aria-pressed="${vista === k}" data-acao="vista" data-arg="${k}">${esc(t('app.estante.vista_' + k))}</button>`).join('')}</div>` : ''}
+    ${filtro === 'desejo' && E.fonte === 'banco' ? `<div class="linha" style="gap:8px;margin:8px 0"><input class="lcdin" data-campo="desejo_titulo" aria-label="${esc(t('app.desejos.placeholder'))}" maxlength="200" style="flex:1" placeholder="${esc(t('app.desejos.placeholder'))}" autocomplete="off"><button class="btn sm" data-acao="desejo_add">${esc(t('app.desejos.adicionar'))}</button></div>` : ''}
     ${!mostrar.length ? `<p class="fraco">${esc(t('app.estante.vazio'))}</p>` : forma === 'web' && vista === 'tabela' ? tabelaEstante(E, mostrar, ordem, dir, sel)
       : `<div class="capas">${mostrar.map((l) => `<button class="capa" data-acao="livro" data-arg="${l.livro_id}"><div class="c" style="background:${corDe(l.livro_id)}"><span>${esc(l.titulo.toUpperCase())}<em>${esc(l.autor)}</em></span></div>${selo(l)}</button>`).join('')}</div>`}
   </div>`;
@@ -230,7 +254,8 @@ export function fichaLivro(E, id) {
     ${l.pagina_atual != null ? `<div class="barra" style="margin-top:8px"><i style="width:${Math.round((l.progresso || 0) * 100)}%"></i></div><p class="fraco">${esc(t('app.painel.pagina_de', { pagina: num(l.pagina_atual), total: num(l.paginas) }))}</p>` : ''}</div></div>
     ${l.status ? `<div class="seg">${['lendo', 'a_ler', 'lido', 'abandonado'].map((k) => `<button aria-pressed="${l.status === k}" data-acao="status" data-arg="${id}:${k}">${esc(t('app.estante.filtro.' + k))}</button>`).join('')}</div>
     <button class="btn cheio" data-acao="registrar" data-arg="${id}">${esc(t('app.livro.registrar'))}</button>` : ''}
-    <p class="fraco">${esc(t('app.livro.notas', { n: num(n) }, n))}</p>`;
+    <p class="fraco">${esc(t('app.livro.notas', { n: num(n) }, n))}</p>
+    ${E.fonte === 'banco' && E.desejos.some((x) => x.livro_id === id) ? `<button class="btn ghost cheio" data-acao="desejo_tirar" data-arg="${id}">${esc(t('app.desejos.tirar'))}</button>` : ''}`;
 }
 
 // ---------- ROTEIRO ----------

@@ -74,24 +74,28 @@
   },
   "ajuda": {
     "titulo": "📚 <b>{marca} · help</b>",
-    "fale": "💬 Talk your way, by text, voice or photo: <code>read up to 150 of stoner</code>, <code>already read sapiens</code>. Commands with / are just shortcuts.",
-    "registrar": "<b>LOGGING</b>",
-    "registrar_pagina": "<code>120</code> · stopped at page 120 of the current book (<code>120 yesterday</code> and <code>120 28/11</code>, day/month, work too)",
-    "registrar_porcentagem": "<code>35%</code> · page from your e-reader's percentage · <code>/li 120 hamlet</code> · picking the book",
-    "registrar_estados": "/terminei · book finished · /pausei · /retomar · /abandonei · /desfazer · undo the last action",
-    "cronometro": "<b>TIMER</b>",
-    "cronometro_uso": "/comecar · start · <code>/parar 150</code> · stop and measure · /cronometro · speed and time left",
-    "fora": "<b>OUTSIDE THE PLAN</b>",
-    "fora_uso": "<code>/avulso Sapiens 50</code> · book outside your plan · <code>/jali Essays</code> · read in the past · <code>/quero Meditations</code> · wishlist",
-    "notas": "<b>NOTES AND QUOTES</b>",
-    "notas_uso": "<code>/nota text</code> · /notas · <code>/citacao text</code> · /citacoes · <code>/avaliar 92</code> · 📸 photo of a passage → quote",
-    "pet": "<b>PET 🐾</b>",
-    "pet_uso": "/pet · meters and stage · 🎙 voice message starting with its name: it answers out loud · <code>/pet desliga</code> · focus mode",
-    "jornada": "<b>JOURNEY</b>",
-    "jornada_uso": "/status · /estatisticas · /livro · /mapa · /conquistas · /desafio · /retrospectiva",
-    "metas": "<b>GOALS AND REMINDERS</b>",
-    "metas_uso": "<code>/meta 30/06/2028</code> · <code>/meta tempo 40</code> · /folga · <code>/lembrete 20</code> · <code>/lembrete desliga</code>",
-    "dica": "<i>Tip: send the page you stopped at, not how many pages you read.</i>"
+    "fale": "💬 Talk your way, by text, voice or photo:\n<code>read up to 150 of stoner</code>\n<code>already read sapiens</code>\nCommands with / are just shortcuts.",
+    "registrar": "✏️ <b>LOGGING</b>",
+    "registrar_pagina": "▪️ <code>120</code> · stopped at page 120 of the current book\n▪️ <code>120 yesterday</code> or <code>120 28/11</code> (day/month) · another day",
+    "registrar_porcentagem": "▪️ <code>35%</code> · page from your e-reader's percentage\n▪️ <code>/li 120 hamlet</code> · picking the book",
+    "registrar_estados": "▪️ /terminei · book finished\n▪️ /pausei · /retomar · /abandonei\n▪️ /desfazer · undo the last action",
+    "cronometro": "⏱ <b>TIMER</b>",
+    "cronometro_uso": "▪️ /comecar · start\n▪️ <code>/parar 150</code> · stop and measure\n▪️ /cronometro · speed and time left",
+    "fora": "📕 <b>OUTSIDE THE PLAN</b>",
+    "fora_uso": "▪️ <code>/avulso Sapiens 50</code> · book outside your plan\n▪️ <code>/jali Essays</code> · read in the past\n▪️ <code>/quero Meditations</code> · wishlist",
+    "notas": "📝 <b>NOTES AND QUOTES</b>",
+    "notas_uso": "▪️ <code>/nota text</code> · /notas\n▪️ <code>/citacao text</code> · /citacoes\n▪️ <code>/avaliar 92</code> · your score for the book\n▪️ 📸 photo of a passage → quote",
+    "pet": "🐾 <b>PET</b>",
+    "pet_uso": "▪️ /pet · meters and stage\n▪️ 🎙 voice message starting with its name: it answers out loud\n▪️ <code>/pet desliga</code> · focus mode",
+    "jornada": "🧭 <b>JOURNEY</b>",
+    "jornada_uso": "▪️ /status · /estatisticas · /livro\n▪️ /mapa · /conquistas · /desafio · /retrospectiva",
+    "metas": "🎯 <b>GOALS AND REMINDERS</b>",
+    "metas_uso": "▪️ <code>/meta 30/06/2028</code> · finish date for the plan\n▪️ <code>/meta tempo 40</code> · minutes a day\n▪️ <code>/meta year 12</code> · books this year\n▪️ /folga · streak rest days\n▪️ <code>/lembrete 20</code> · reminder time · <code>/lembrete desliga</code>",
+    "menu": "🔘 /menu · shows the buttons below",
+    "dica": "💡 <i>Tip: send the page you stopped at, not how many pages you read.</i>"
+  },
+  "menu": {
+    "texto": "🔘 <b>Menu</b>\nTap a button below, or just write your way. To see everything I can do: /ajuda."
   },
   "unidades": {
     "paginas": {
@@ -222,6 +226,25 @@
     "desfeita_citacao": "↩️ Removed the quote from <b>{titulo}</b> from your wall:\n<i>{trecho}</i>"
   },
   "meta": {
+    "ano": {
+      "titulo": "📅 <b>{ano} goal:</b> {meta}",
+      "barra": "{barra} {feito}/{meta}",
+      "esperado": "By today you would be at ~{esperado} · {situacao}",
+      "situacao": {
+        "cumprida": "Done",
+        "adiantada": "Ahead",
+        "no_ritmo": "On track",
+        "atrasada": "Behind"
+      },
+      "falta": "{restante} to go: about {por_semana} a week until the end of the year.",
+      "cumprida": "🎉 Yearly goal reached!",
+      "definida": "📅 Yearly goal: <b>{meta}</b>. See how it is going with <code>/meta year</code>.",
+      "apagada": "📅 Yearly goal deleted.",
+      "sem_meta": "You don’t have a yearly goal yet. Create one with <code>/meta year 12</code> (books) or <code>/meta year 3000 pages</code>.",
+      "mudar": "To change it: <code>/meta year 12</code> · <code>/meta year 3000 pages</code> · delete: <code>/meta year delete</code>",
+      "uso": "I didn’t get that. Examples: <code>/meta year 12</code> (books), <code>/meta year 3000 pages</code>, <code>/meta year delete</code>",
+      "valor": "Choose 1 to 1,000 books or 1 to 100,000 pages."
+    },
     "situacao": {
       "adiantado": "Ahead",
       "no_ritmo": "On track",
@@ -782,6 +805,50 @@
       "bibliotecas": "LIBRARIES",
       "sons": "The app’s sounds are synthesized on your device and the art is our own. Full list in the project repository, docs/LICENCAS.md."
     },
+    "desejos": {
+      "placeholder": "Title of a book you want to read",
+      "adicionar": "Add",
+      "tirar": "Remove from wishlist",
+      "adicionou": "Added to your wishlist.",
+      "tirou": "Removed from your wishlist.",
+      "recusou": "Couldn’t change your wishlist."
+    },
+    "meta_ano": {
+      "titulo": "YEAR GOAL",
+      "titulo_ano": "{ano} GOAL",
+      "convite": "Pick how many books or pages you want to read this year.",
+      "definir": "Set goal",
+      "mudar": "Change goal",
+      "feito_de": "{feito} of {meta}",
+      "pct": "{pct}% of the goal",
+      "por_semana": "{n} a week to go",
+      "explica": "Counts from January 1 to December 31. Books count when you finish them; pages, at every entry.",
+      "tipo_livros": "BOOKS",
+      "tipo_paginas": "PAGES",
+      "valor": "How many?",
+      "salvar": "Save goal",
+      "apagar": "Delete goal",
+      "salvou": "Year goal saved.",
+      "apagou": "Year goal deleted.",
+      "recusou": "Couldn’t save the goal.",
+      "valor_errado": "Enter a number above zero.",
+      "situacao": {
+        "cumprida": "Goal reached!",
+        "adiantada": "You’re ahead",
+        "no_ritmo": "On track",
+        "atrasada": "Behind, but you can catch up"
+      }
+    },
+    "compartilhar": {
+      "botao": "Share my progress",
+      "de": "{nome}’s reading",
+      "do_roteiro": "{lidos} of {total} books in the plan",
+      "paginas_semana": "pages this week",
+      "sequencia": "day streak",
+      "meta_ano": "{ano} goal: {pct}%",
+      "baixou": "Image saved to your device.",
+      "falhou": "Couldn’t make the image."
+    },
     "cad": {
       "lema": "PORTABLE READING SYSTEM",
       "chamada": "The app that gets you reading more.",
@@ -811,8 +878,9 @@
       "lgpd_1": "Your reading data is yours: only you see it until you choose to share.",
       "lgpd_2": "You can export everything or delete your account anytime.",
       "lgpd_3": "Voice from chats is never stored.",
-      "aceito": "I have read and accept the terms of use and privacy policy",
-      "falta_termos": "Please accept the terms",
+      "aceito": "I have read and accept the ",
+      "aceito_link": "privacy policy",
+      "falta_termos": "Please accept the privacy policy",
       "comecar": "Start"
     },
     "banco": {
@@ -994,7 +1062,7 @@
       "sabia": "Wise moth",
       "campea": "Atlas moth"
     },
-    "fase_titulo": "🐛 <b>The Moth's stage</b>",
+    "fase_titulo": "🐛 <b>Your pet's stage</b>",
     "fase_linha": "{barra} {pct} of the plan",
     "fase_metamorfose": "🦋 Next metamorphosis in <b>{paginas}</b>.",
     "fase_listra": "➕ Next stripe in <b>{paginas}</b>.",
@@ -1348,7 +1416,21 @@
     "apagou_memoria": "🗑 Deleted the pet's memory.",
     "telegram_guarda": "Telegram keeps its own copies of your messages: deleting here does not delete there.",
     "botao": "I agree",
-    "aviso_voz": "🎙 <b>Voice chat</b>\\nTo listen and answer, your audio and the pet's reply are sent to <b>Google (Gemini)</b>. I only keep the text of the conversation, for up to 90 days; the audio is not kept. Telegram keeps its own copies.\\nTurn it on? Tap <b>I agree</b> or send <code>/accept voice</code>. Withdraw any time with <code>/withdraw voice</code>.",
-    "aviso_ia": "🤖 <b>AI questions</b>\\nTo answer, the text of your question and your notes and quotes are sent to <b>Google (Gemini)</b>. I don't keep the question or the answer. Telegram keeps its own copies.\\nTurn it on? Tap <b>I agree</b> or send <code>/accept ai</code>. Withdraw any time with <code>/withdraw ai</code>."
+    "aviso_voz": "🎙 <b>Voice chat</b>\nTo listen and answer, your audio and the pet's reply are sent to <b>Google (Gemini)</b>. I only keep the text of the conversation, for up to 90 days; the audio is not kept. Telegram keeps its own copies.\nTurn it on? Tap <b>I agree</b> or send <code>/accept voice</code>. Withdraw any time with <code>/withdraw voice</code>.",
+    "aviso_ia": "🤖 <b>AI questions</b>\nTo answer, the text of your question and your notes and quotes are sent to <b>Google (Gemini)</b>. I don't keep the question or the answer. Telegram keeps its own copies.\nTurn it on? Tap <b>I agree</b> or send <code>/accept ai</code>. Withdraw any time with <code>/withdraw ai</code>."
+  },
+  "resumo": {
+    "titulo": "🗓 <b>WEEKLY SUMMARY</b>",
+    "paginas": "📄 {paginas} in {dias}",
+    "variacao": " ({seta} {pct}% compared with the previous week)",
+    "terminados": "🎉 Finished: {lista}",
+    "roteiro": "📚 Plan: {pct}",
+    "sequencia": "🔥 Streak: {dias}",
+    "previsao": "🏁 Forecast: {data}",
+    "desafio_vencido": "⚡ Challenge won: {lidas} of {meta}. 💪",
+    "desafio_perdido": "⚡ Challenge: {lidas} of {meta}. Not this time.",
+    "fecho_parada": "A quiet week. How about starting again tomorrow with 10 pages?",
+    "fecho_bom": "Great pace. Keep it up!",
+    "fecho_neutro": "Have a good reading week!"
   }
 }

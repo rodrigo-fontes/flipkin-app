@@ -2,7 +2,7 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link da /traca),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=b434bd1';
+import { PAGINA_FOTO } from './exemplo.mjs?v=071443b';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -66,6 +66,8 @@ const gravar = (acao) => (acesso, valor, buscar = globalThis.fetch) => pedir(ace
 export const anotar = gravar('nota');                // { livro, tipo: 'nota' | 'citacao', texto, pagina?, cor? }
 export const favoritar = gravar('favoritar');        // { citacao }
 export const moverLivro = gravar('mover');           // { livro, delta: -1 | 1 }
+export const mudarMetaAno = gravar('meta_ano');       // { tipo: 'livros' | 'paginas', valor } | { tipo: null, valor: null } → { ok } ou { erro }
+export const mudarDesejo = gravar('desejo');         // { acao: 'adicionar', titulo } | { acao: 'tirar', livro } → { ok } ou { erro }
 // Exportar (#178): todos os dados da pessoa (LGPD), como o /exportar do bot.
 export const exportarDados = (acesso, buscar = globalThis.fetch) => pedir(acesso, { acao: 'exportar' }, buscar).then((d) => d.exportacao);
 export const editarRoteiroNoBanco = gravar('roteiro_editar');   // { roteiro, nome, prazo? } → { ok } ou { erro }
@@ -106,11 +108,13 @@ export function doBanco(b) {
           semana: sem, hojePaginas: sem[6], meta: p.meta || r.meta_data || null } },
     };
   });
+  const avulsosDoBanco = (b.avulsos || []).map(livroDoBanco);
   return {
     versao: 1, fonte: 'banco', hoje: b.hoje,
     pessoa: { ...b.pessoa, lembrete_n: b.pessoa && b.pessoa.lembrete_hora != null ? Number(b.pessoa.lembrete_hora) : null, lembrete_hora: b.pessoa && b.pessoa.lembrete_hora != null ? String(b.pessoa.lembrete_hora).padStart(2, '0') + ':00' : '—', cadastrado: true },
     console: { pilhas, ligado: pilhas && !!c.ligado, usar: c.usar !== false, encaixado: c.encaixado || null, desligou_em: c.desligou_em || null, companheiro: c.companheiro || null },
-    roteiros, avulsos: (b.avulsos || []).map(livroDoBanco), desejos: [],
+    roteiros, avulsos: avulsosDoBanco.filter((l) => l.status !== 'a_ler'), desejos: avulsosDoBanco.filter((l) => l.status === 'a_ler'),   // avulso sem ciclo = desejo (#365)
+    meta_ano: b.meta_ano || null,
     notas: (b.notas || []).map((n) => ({ ...n, pagina: n.pagina ?? null })),
     citacoes: (b.citacoes || []).map((x) => ({ ...x, cor: x.cor || 'amarelo', favorita: !!x.favorita })),
     conquistas: (b.conquistas || []).map((k) => ({ nome: k.chave.replace(/_/g, ' '), data: ddmm(k.ganha_em).slice(0, 5), cor: '#ffd23f', marca: '★', ganha: true })),

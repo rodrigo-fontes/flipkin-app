@@ -1,19 +1,21 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=b434bd1';
-import * as T from './telas.js?v=b434bd1';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=b434bd1';
-import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=b434bd1';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=b434bd1';
-import { ESPECIES } from '../../pets/especies.mjs?v=b434bd1';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=b434bd1';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=b434bd1';
-import * as Estojo from './estojo.js?v=b434bd1';
-import * as C from './conta.js?v=b434bd1';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=b434bd1';
-import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados } from './banco.js?v=b434bd1';
+import * as D from './dados.js?v=071443b';
+import * as T from './telas.js?v=071443b';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=071443b';
+import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=071443b';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=071443b';
+import { ESPECIES } from '../../pets/especies.mjs?v=071443b';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=071443b';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=071443b';
+import * as Estojo from './estojo.js?v=071443b';
+import * as C from './conta.js?v=071443b';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=071443b';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=071443b';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=071443b';
+import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados } from './banco.js?v=071443b';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
-const V = { aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null };
+const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null };
 let textos = { lingua: 'pt', catalogo: {} };
 // Duas formas de ter conta: a chave do app de hoje (só quem já tem) ou a sessão de quem entrou por e-mail (Issue #268).
 const comRenovacao = (a) => { if (a && a.sessao) a.renovar = () => C.renovar(a); return a; };
@@ -244,7 +246,7 @@ function abrirCadastro() {
       <button aria-pressed="${c.pet === false}" data-acao="cad_pet" data-arg="0"><b>${esc(t('app.cad.so_leitura'))}</b><small>${esc(t('app.cad.so_leitura_sub'))}</small></button></div>
       <button class="btn cheio" data-acao="cad_passo" data-arg="4" ${c.pet === null ? 'disabled' : ''}>${esc(t('app.geral.continuar'))}</button>`,
     4: `${passos}${h1('app.cad.combinado')}<section class="cartao"><p>${esc(t('app.cad.lgpd_1'))}</p><p>${esc(t('app.cad.lgpd_2'))}</p><p>${esc(t('app.cad.lgpd_3'))}</p></section>
-      <label class="linha"><input type="checkbox" data-campo="cad_termos" ${c.termos ? 'checked' : ''}> ${esc(t('app.cad.aceito'))}</label>
+      <label class="linha"><input type="checkbox" data-campo="cad_termos" ${c.termos ? 'checked' : ''}> <span>${esc(t('app.cad.aceito'))}<a href="https://flipkin.com.br/privacidade.html?lang=${esc(c.lingua)}" target="_blank" rel="noopener">${esc(t('app.cad.aceito_link'))}</a>.</span></label>
       <button class="btn cheio" data-acao="cad_fim">${esc(t('app.cad.comecar'))}</button>`,
   })[c.passo] + (c.passo > 1 ? `<button class="btn ghost sm sem-borda" data-acao="cad_passo" data-arg="${c.passo - 1}">${esc(t('app.geral.voltar'))}</button>` : '');
   pintarMini();
@@ -282,6 +284,40 @@ const ACOES = {
   },
   // Perfil (só web)
   licencas: () => abrirFolha(T.licencas()),
+  // Imagem do progresso (#364): desenhada aqui no aparelho; nada vai ao servidor.
+  compartilhar: async () => {
+    if (gravando) return; gravando = true;
+    try {
+      const r = D.noConsole(E), d = dadosDaImagem(E, r); if (!d) return;
+      const buf = quadro(T.especie(r.cartucho.especie), E.console.pilhas ? r.estado_app.pet.nFase || 0 : 0, 'parado', 0);
+      const res = await compartilharPng(await gerarPng(d, { buf, largura: LARGURA, altura: ALTURA_PET }));
+      if (res === 'baixou') aviso(t('app.compartilhar.baixou'));
+    } catch (e) { aviso(t('app.compartilhar.falhou')); } finally { gravando = false; }
+  },
+  // Meta do ano (#363)
+  meta_ano_abrir: () => { const m = E.meta_ano; V.ma = { tipo: m ? m.tipo : 'livros', valor: m ? m.meta : '' }; abrirFolha(T.metaAnoFolha(V.ma, !!m)); },
+  ma_tipo: (a) => { V.ma.tipo = a; abrirFolha(T.metaAnoFolha(V.ma, !!E.meta_ano)); },
+  ma_salvar: async () => {
+    const valor = Math.floor(Number(V.ma.valor)); if (!(valor >= 1) || gravando || !comBanco()) return aviso(t('app.meta_ano.valor_errado')); gravando = true;
+    try { const r = await mudarMetaAno(acesso, { tipo: V.ma.tipo, valor }); if (r && r.erro) aviso(t('app.meta_ano.recusou')); else { fecharFolha(); await reler(); aviso(t('app.meta_ano.salvou')); } }
+    catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  ma_apagar: async () => {
+    if (gravando || !comBanco()) return; gravando = true;
+    try { const r = await mudarMetaAno(acesso, { tipo: null, valor: null }); if (r && r.erro) aviso(t('app.meta_ano.recusou')); else { fecharFolha(); await reler(); aviso(t('app.meta_ano.apagou')); } }
+    catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  // Lista de Desejos (#365): adicionar pelo título e tirar pela ficha do livro.
+  desejo_add: async () => {
+    const titulo = String(V.desejo || '').trim(); if (!titulo || gravando || !comBanco()) return; gravando = true;
+    try { const r = await mudarDesejo(acesso, { acao: 'adicionar', titulo }); if (r && r.erro) aviso(t('app.desejos.recusou')); else { V.desejo = ''; await reler(); aviso(t('app.desejos.adicionou')); } }
+    catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  desejo_tirar: async (a) => {
+    if (gravando || !comBanco()) return; gravando = true;
+    try { const r = await mudarDesejo(acesso, { acao: 'tirar', livro: a }); if (r && r.erro) aviso(t('app.desejos.recusou')); else { fecharFolha(); await reler(); aviso(t('app.desejos.tirou')); } }
+    catch (e) { falhou(e); } finally { gravando = false; }
+  },
   perfil_abrir: () => { const p = E.pessoa; V.pf = { nome: p.nome || '', lingua: p.lingua, fuso: p.fuso || 'America/Sao_Paulo', meta: p.meta_minutos_dia || '', lembrete: D.horaDoLembrete(p) ?? '' }; abrirFolha(T.perfilFolha(E, V.pf)); },
   pf_lingua: (a) => { V.pf.lingua = a; abrirFolha(T.perfilFolha(E, V.pf)); },
   pf_salvar: async () => {
@@ -454,6 +490,8 @@ document.addEventListener('input', (ev) => {
     const pos = el.selectionStart; desenhar(); const n = $(`[data-campo="${c}"]`); n.focus(); n.setSelectionRange(pos, pos);
   } else if (c === 'novo_nome') V.novo.nome = v; else if (c === 'novo_prazo') V.novo.prazo = v;
   else if (c === 'pf_nome') V.pf.nome = v; else if (c === 'pf_fuso') V.pf.fuso = v; else if (c === 'pf_meta') V.pf.meta = v; else if (c === 'pf_lembrete') V.pf.lembrete = v;
+  else if (c === 'desejo_titulo') V.desejo = v;
+  else if (c === 'ma_valor') V.ma.valor = v;
   else if (c === 'ed_nome') V.ed.nome = v; else if (c === 'ed_prazo') V.ed.prazo = v;
   else if (c === 'pagina') { V.reg.pagina = +v; atualizarResumo(); }
   else if (c === 'nova_livro') V.nova.livro = v; else if (c === 'nova_texto') V.nova.texto = v; else if (c === 'nova_pagina') V.nova.pagina = v;
