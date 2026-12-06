@@ -1,25 +1,27 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=75c22e4';
-import * as T from './telas.js?v=75c22e4';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=75c22e4';
-import { cartuchosLiberados } from './recursos.mjs?v=75c22e4';
-import { abrirCaixa } from './caixa.mjs?v=75c22e4';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=75c22e4';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=75c22e4';
-import { ESPECIES } from '../../pets/especies.mjs?v=75c22e4';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=75c22e4';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=75c22e4';
-import * as Estojo from './estojo.js?v=75c22e4';
-import * as C from './conta.js?v=75c22e4';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=75c22e4';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=75c22e4';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=75c22e4';
-import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=75c22e4';
+import * as D from './dados.js?v=da0c2bb';
+import * as T from './telas.js?v=da0c2bb';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=da0c2bb';
+import { cartuchosLiberados } from './recursos.mjs?v=da0c2bb';
+import { abrirCaixa } from './caixa.mjs?v=da0c2bb';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=da0c2bb';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=da0c2bb';
+import { ESPECIES } from '../../pets/especies.mjs?v=da0c2bb';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=da0c2bb';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=da0c2bb';
+import * as Estojo from './estojo.js?v=da0c2bb';
+import * as C from './conta.js?v=da0c2bb';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=da0c2bb';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=da0c2bb';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=da0c2bb';
+import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=da0c2bb';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null };
 let textos = { lingua: 'pt', catalogo: {} };
 // Duas formas de ter conta: a chave do app de hoje (só quem já tem) ou a sessão de quem entrou por e-mail (Issue #268).
+// Livro que folheia na tela de espera (SVG pixelado; só se mexe para quem não pediu menos movimento, ver .livro-anim no CSS).
+const LIVRO_ABRINDO = '<svg class="livro-anim" viewBox="0 0 64 40" width="128" height="80" aria-hidden="true" style="shape-rendering:crispEdges"><rect x="1" y="5" width="62" height="32" fill="#2a2270"/><rect x="4" y="7" width="27" height="28" fill="#e9e6ff"/><rect x="33" y="7" width="27" height="28" fill="#c9c2ff"/><rect x="31" y="5" width="2" height="32" fill="#14122e"/>' + [0, 1, 2].map((i) => `<g class="fl" style="animation-delay:${i * 0.45}s"><rect x="33" y="7" width="27" height="28" fill="#fff"/><rect x="36" y="12" width="18" height="2" fill="#8f82ff"/><rect x="36" y="17" width="21" height="2" fill="#c9c2ff"/><rect x="36" y="22" width="15" height="2" fill="#c9c2ff"/></g>`).join('') + '</svg>';
 const comRenovacao = (a) => { if (a && a.sessao) a.renovar = () => C.renovar(a); return a; };
 let acesso = lerChave() || comRenovacao(C.lerSessao());
 const tgEstado = { ligado: null, esperando: false }; let tgTimer = null;
@@ -757,7 +759,7 @@ function passeio() {
   if (link.cartucho) { C.guardarCartucho(link.cartucho); cartuchosLiberados(); }   // o ?r2=1 do link fica guardado antes de o endereço ser limpo
   if (link.entrar || link.vincular || link.telegram || link.google || link.cartucho) C.limparEndereco();
   // Com login guardado (ou link de entrada), ler o banco leva alguns segundos: até lá a tela não pode ficar vazia (relato do Rodrigo, 06/12).
-  if (acesso || link.entrar || link.google) $('#tela').innerHTML = '<div class="abrindo" role="status" aria-label="FlipKin"><div class="logo"><p class="word">FlipKin</p><span class="bars"><i></i><i></i><i></i><i></i></span></div></div>';
+  if (acesso || link.entrar || link.google) $('#tela').innerHTML = '<div class="abrindo" role="status" aria-label="FlipKin">' + LIVRO_ABRINDO + '<div class="logo"><p class="word">FlipKin</p><span class="bars"><i></i><i></i><i></i><i></i></span></div></div>';
   if (link.entrar) await entrarPeloLink(link.entrar);
   else if (link.google) await entrarPeloGoogle({ sessao: link.google.sessao, banco: link.banco || C.bancoSalvo() });
   else if (link.telegram && !acesso) await entrarPeloTelegram(link);

@@ -124,9 +124,12 @@ nav.abas button[aria-selected=true]{color:var(--am)}
 .logo{display:flex;align-items:center;gap:12px;transform:skewX(-12deg);margin:6px 0 0 6px}
 .word{margin:0;font:58px/1 var(--titulo);letter-spacing:-2px;background:linear-gradient(180deg,#fff 0%,#e9e6ff 44%,#8f82ff 46%,#c9c2ff 72%,#fff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(4px 4px 0 #2e2b6e) drop-shadow(4px 4px 0 #e85a3c)}
 .bars{display:flex;gap:5px;height:44px}.bars i{display:block;width:9px}
-.abrindo{display:flex;justify-content:center;padding-top:28vh}.abrindo .logo{margin:0}   /* tela de espera enquanto o app lê o banco */
-@media (prefers-reduced-motion:no-preference){.abrindo .bars i{animation:abrindo 1s ease-in-out infinite alternate}.abrindo .bars i:nth-child(2){animation-delay:.15s}.abrindo .bars i:nth-child(3){animation-delay:.3s}.abrindo .bars i:nth-child(4){animation-delay:.45s}}
+.abrindo{display:flex;flex-direction:column;align-items:center;gap:18px;padding-top:24vh}.abrindo .logo{margin:0}
+.livro-anim .fl{transform-origin:32px 20px;transform-box:view-box}
+body:has(.abrindo) .registrar,body:has(#cad) .registrar{display:none}   /* sem o "Li hoje" na espera nem na entrada (não há o que registrar ainda) */   /* tela de espera enquanto o app lê o banco */
+@media (prefers-reduced-motion:no-preference){.livro-anim .fl{animation:folhear 1.6s ease-in-out infinite}.abrindo .bars i{animation:abrindo 1s ease-in-out infinite alternate}.abrindo .bars i:nth-child(2){animation-delay:.15s}.abrindo .bars i:nth-child(3){animation-delay:.3s}.abrindo .bars i:nth-child(4){animation-delay:.45s}}
 @keyframes abrindo{from{opacity:.35}to{opacity:1}}
+@keyframes folhear{0%{transform:scaleX(1);opacity:1}45%{transform:scaleX(-1);opacity:1}85%{transform:scaleX(-1);opacity:1}100%{transform:scaleX(-1);opacity:0}}
 .bars i:nth-child(1){background:var(--am)}.bars i:nth-child(2){background:var(--vd)}.bars i:nth-child(3){background:var(--az)}.bars i:nth-child(4){background:var(--coral)}
 .lema{font:11px var(--pixel);letter-spacing:.32em;color:var(--lc)}
 .passos{display:flex;gap:6px}.passos i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.18)}.passos i.on{background:var(--am)}

@@ -1,11 +1,11 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import * as D from './dados.js?v=75c22e4';
-import { t, num, data, diasDaSemana } from './textos.js?v=75c22e4';
-import { esc } from './ui.js?v=75c22e4';
-import { ESPECIES } from '../../pets/especies.mjs?v=75c22e4';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=75c22e4';
-import { VERSAO_APP } from './versoes.mjs?v=75c22e4';
+import * as D from './dados.js?v=da0c2bb';
+import { t, num, data, diasDaSemana } from './textos.js?v=da0c2bb';
+import { esc } from './ui.js?v=da0c2bb';
+import { ESPECIES } from '../../pets/especies.mjs?v=da0c2bb';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=da0c2bb';
+import { VERSAO_APP } from './versoes.mjs?v=da0c2bb';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
