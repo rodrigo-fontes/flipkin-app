@@ -227,7 +227,8 @@
     "desfeito_estado_pausar": "a pausa de <b>{titulo}</b>, que voltou a ser lido",
     "desfeito_estado_retomar": "a retomada de <b>{titulo}</b>, que voltou a ficar pausado",
     "desfeito_estado_abandonar": "o abandono de <b>{titulo}</b>, que voltou à leitura",
-    "desfeito_estado_terminar": "o término de <b>{titulo}</b>, que voltou à leitura"
+    "desfeito_estado_terminar": "o término de <b>{titulo}</b>, que voltou à leitura",
+    "pet_fala": "{icone} <b>{nome}</b>: “{fala}”"
   },
   "ritual": {
     "inicio": "🎬 <b>Ritual de fim de livro</b> · 3 perguntas (/pular para sair)",
@@ -379,6 +380,150 @@
       "ja_sem_pilhas": "{nome} já está sem pilhas.",
       "nome_ok": "✏️ Agora ele se chama <b>{nome}</b>.",
       "nome_invalido": "O nome precisa ter de 1 a 24 caracteres, sem os sinais &lt; &gt; &amp;."
+    },
+    "voz": {
+      "icone": {
+        "sapo": "🐸",
+        "joaninha": "🐞",
+        "agua_viva": "🪼",
+        "borboleta": "🦋",
+        "mariposa": "🦋",
+        "bicho_da_seda": "🐛",
+        "besouro": "🪲",
+        "vaga_lume": "✨",
+        "abelha": "🐝",
+        "formiga": "🐜",
+        "libelula": "🪽",
+        "efemera": "🪽",
+        "cigarra": "🦗",
+        "ra": "🐸",
+        "salamandra": "🔥",
+        "tritao": "🦎",
+        "caranguejo": "🦀",
+        "lagosta": "🦞",
+        "estrela": "⭐",
+        "enguia": "⚡"
+      },
+      "sapo": {
+        "leitura": "Croac. Mais um pedacinho de lagoa lido.",
+        "sequencia": "Croac, croac! Dias e dias com a lagoa em dia.",
+        "grande": "Que mergulho! A lagoa até parou para ouvir.",
+        "fim": "CROOAC! Livro inteiro engolido, sem sobrar página."
+      },
+      "joaninha": {
+        "leitura": "Mais uma página, mais uma pintinha de sorte.",
+        "sequencia": "Dias seguidos! Ganhei pintinhas extras.",
+        "grande": "Quanta página! Voei sem querer.",
+        "fim": "Terminamos! Esse livro merece sete pintinhas."
+      },
+      "agua_viva": {
+        "leitura": "Fui boiando com você nessas páginas.",
+        "sequencia": "Dia após dia, a maré da leitura não para.",
+        "grande": "Que correnteza! Me deixei levar inteira.",
+        "fim": "Fim da maré. Fico flutuando nessa história."
+      },
+      "borboleta": {
+        "leitura": "Uma página leve, dessas de bater asa.",
+        "sequencia": "Dias seguidos! Minhas asas estão mais coloridas.",
+        "grande": "Quanto voo hoje! Nem pousei.",
+        "fim": "Nova fase! Esse livro me deixou diferente."
+      },
+      "mariposa": {
+        "leitura": "Nhac! Uma beiradinha de página, deliciosa.",
+        "sequencia": "Noite após noite, e o papel não acaba. Nhac!",
+        "grande": "Nhac, nhac, nhac! Hoje foi banquete.",
+        "fim": "Livro devorado até a contracapa. Nhac final!"
+      },
+      "bicho_da_seda": {
+        "leitura": "Mais um fio da história enrolado.",
+        "sequencia": "Fio com fio, o casulo dos dias já está grosso.",
+        "grande": "Quanto fio hoje! Já dá um lençol.",
+        "fim": "A história fechou. O casulo ficou perfeito."
+      },
+      "besouro": {
+        "leitura": "Passo firme. Mais um trecho carregado.",
+        "sequencia": "Dias seguidos, casco duro. Ninguém me para.",
+        "grande": "Hoje carreguei um peso enorme de páginas!",
+        "fim": "Livro inteiro nas costas, e chegamos ao fim."
+      },
+      "vaga_lume": {
+        "leitura": "Acendi uma luzinha para essa página.",
+        "sequencia": "Dias seguidos! Estou brilhando mais forte.",
+        "grande": "Quanta leitura! Acendi a noite inteira.",
+        "fim": "Fim do livro. Deixo a luz acesa por ele."
+      },
+      "abelha": {
+        "leitura": "Bzz! Mais uma gota de mel de leitura.",
+        "sequencia": "Bzz, bzz! A colmeia dos dias está cheia.",
+        "grande": "Quantas flores visitadas hoje! Bzzz!",
+        "fim": "Favo cheio! Livro terminado, mel garantido."
+      },
+      "formiga": {
+        "leitura": "Um passinho a mais. É assim que a gente chega.",
+        "sequencia": "Dia após dia, fila firme. A trilha já está marcada.",
+        "grande": "Hoje carreguei muito mais que o meu peso!",
+        "fim": "Chegamos ao formigueiro: livro concluído."
+      },
+      "libelula": {
+        "leitura": "Pairei sobre essa página. Que vista.",
+        "sequencia": "Dias seguidos, voo preciso, sem desvio.",
+        "grande": "Que velocidade! Cruzei o lago inteiro.",
+        "fim": "Pouso suave no ponto final. Perfeito."
+      },
+      "efemera": {
+        "leitura": "Hoje é o meu dia, e passei lendo.",
+        "sequencia": "Dias seguidos! Para mim, isso é uma eternidade.",
+        "grande": "Hoje valeu por uma vida inteira.",
+        "fim": "Terminei o livro. Minha vida já valeu a pena."
+      },
+      "cigarra": {
+        "leitura": "Cri-cri! Cantei baixinho essa página.",
+        "sequencia": "Cri-cri-cri! Dias seguidos: o verão é nosso.",
+        "grande": "Que concerto! Cantei página por página.",
+        "fim": "CRIIII! Fim do livro, aplauso de verão."
+      },
+      "ra": {
+        "leitura": "Pulinho! Mais uma página, de pedra em pedra.",
+        "sequencia": "Salto atrás de salto: dias e dias sem cair.",
+        "grande": "Que salto! Atravessei o brejo todo.",
+        "fim": "Último pulo! Estamos do outro lado do livro."
+      },
+      "salamandra": {
+        "leitura": "Mais uma página, e eu aqui quentinha.",
+        "sequencia": "Dias seguidos! A brasa da leitura não apaga.",
+        "grande": "Hoje a fogueira cresceu. Quanta página!",
+        "fim": "Fim do livro. Saio das brasas renovada."
+      },
+      "tritao": {
+        "leitura": "Mais uma braçada tranquila de leitura.",
+        "sequencia": "Dias seguidos nadando no mesmo ritmo.",
+        "grande": "Quantas braçadas hoje! Cruzei o lago.",
+        "fim": "Cheguei à margem: livro terminado."
+      },
+      "caranguejo": {
+        "leitura": "De lado também se chega. Mais uma página.",
+        "sequencia": "Dias seguidos! Estou estalando as pinças de alegria.",
+        "grande": "Nhec! Que pegada de página hoje.",
+        "fim": "Nhec, nhec! Livro agarrado até o fim."
+      },
+      "lagosta": {
+        "leitura": "Sem pressa. Mais uma página no fundo do mar.",
+        "sequencia": "Dias seguidos. Quem vive muito sabe o valor disso.",
+        "grande": "Raro ver tanta leitura de uma vez. Honrada.",
+        "fim": "Mais um livro na minha casca de histórias."
+      },
+      "estrela": {
+        "leitura": "Cinco braços, uma página abraçada.",
+        "sequencia": "Dias seguidos! Estou brilhando nas cinco pontas.",
+        "grande": "Quanta página! Abracei todas com os cinco braços.",
+        "fim": "O livro acabou, mas fica abraçado em mim."
+      },
+      "enguia": {
+        "leitura": "Deslizei por mais uma página.",
+        "sequencia": "Dias seguidos! Já estou até soltando faíscas.",
+        "grande": "Zzzap! Quanta energia de leitura hoje.",
+        "fim": "Livro concluído. Descarga final: zzzap!"
+      }
     }
   },
   "cronometro": {
