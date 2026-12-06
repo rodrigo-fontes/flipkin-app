@@ -788,7 +788,11 @@
       "sub": "Los países de tus lecturas",
       "paises": "PAÍSES",
       "passaporte": "PASAPORTE",
-      "no_roteiro": "EN LA RUTA"
+      "no_roteiro": "EN LA RUTA",
+      "mundo_alt": "Mapamundi de puntos: {lidos} de {total} países con lectura",
+      "leg_lido": "LEÍDO",
+      "leg_roteiro": "EN LA RUTA",
+      "leg_outro": "AÚN NO"
     },
     "mais": {
       "titulo": "Más"

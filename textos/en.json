@@ -788,7 +788,11 @@
       "sub": "The countries in your books",
       "paises": "COUNTRIES",
       "passaporte": "PASSPORT",
-      "no_roteiro": "PLANNED"
+      "no_roteiro": "PLANNED",
+      "mundo_alt": "Dot world map: {lidos} of {total} countries with reading",
+      "leg_lido": "READ",
+      "leg_roteiro": "IN A ROUTE",
+      "leg_outro": "NOT YET"
     },
     "mais": {
       "titulo": "More"

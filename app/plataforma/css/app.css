@@ -522,3 +522,12 @@ blockquote.citacao p{margin:0}
 .capa-grande svg{width:min(220px,60%);height:auto}
 .selo-especial{display:inline-block;justify-self:center;font:8px var(--pixel);letter-spacing:.08em;background:#ffd23f;color:#1d1b3a;border-radius:6px;padding:4px 8px}
 .rodape-fixo{position:sticky;bottom:-1px;display:grid;gap:8px;padding:12px 0 4px;background:linear-gradient(180deg,rgba(29,27,58,0),var(--noite) 28%)}
+
+/* aba Mapa: mapa-múndi de pontos (#550) */
+.mundo-cartao{padding:12px 10px 10px}
+.mundo{display:block;width:100%;height:auto}
+.mundo .o{fill:#3f3a96}.mundo .r{fill:#9a90ec}.mundo .l{fill:#ffd23f}
+.mundo-leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 4px 0;font:400 10px var(--pixel);letter-spacing:.06em;color:#cfcaf5}
+.mundo-leg span{display:inline-flex;align-items:center;gap:6px}
+.mundo-leg i{display:inline-block;width:10px;height:10px}
+.mundo-leg .o{background:#3f3a96}.mundo-leg .r{background:#9a90ec}.mundo-leg .l{background:#ffd23f}
