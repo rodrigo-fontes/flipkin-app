@@ -828,7 +828,7 @@
       "p_resend": "Resend: 30 days of email history.",
       "prazo_nota": "These are the default periods each one publishes today; they may change.",
       "pedir_t": "See or delete",
-      "pedir": "See: use Export my data, in Settings. Delete: there is no button in the app yet (it is being built); until then, ask through the contact in the policy.",
+      "pedir": "See: use Export my data, in Settings. Delete: with your account connected, use the button below; if it does not work, ask through the contact in the policy.",
       "politica": "Read the privacy policy"
     },
     "licencas": {
@@ -1028,6 +1028,19 @@
       "sem_nome": "Write your name",
       "meta_invalida": "The goal goes from 1 to 1440 minutes",
       "recusado": "The profile couldn't be changed"
+    },
+    "apagar": {
+      "botao": "Delete my account",
+      "titulo": "Delete my account",
+      "aviso": "This deletes your account and everything that is yours: paths, readings, notes, quotes, pet and the Telegram link. There is no undo.",
+      "exporte": "If you want to keep a copy, use Export my data, in Settings, before deleting.",
+      "palavra": "DELETE",
+      "instrucao": "To confirm, type {palavra}",
+      "confirmar": "Delete forever",
+      "cancelar": "Cancel",
+      "palavra_errada": "The word does not match. Nothing was deleted.",
+      "feito": "Account deleted.",
+      "falhou": "I could not delete right now. Nothing was deleted; try again."
     }
   },
   "avulso": {

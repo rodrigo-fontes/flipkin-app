@@ -1,18 +1,18 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=b6eff75';
-import * as T from './telas.js?v=b6eff75';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=b6eff75';
-import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=b6eff75';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=b6eff75';
-import { ESPECIES } from '../../pets/especies.mjs?v=b6eff75';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=b6eff75';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=b6eff75';
-import * as Estojo from './estojo.js?v=b6eff75';
-import * as C from './conta.js?v=b6eff75';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=b6eff75';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=b6eff75';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=b6eff75';
-import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados } from './banco.js?v=b6eff75';
+import * as D from './dados.js?v=57dcaa8';
+import * as T from './telas.js?v=57dcaa8';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=57dcaa8';
+import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=57dcaa8';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=57dcaa8';
+import { ESPECIES } from '../../pets/especies.mjs?v=57dcaa8';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=57dcaa8';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=57dcaa8';
+import * as Estojo from './estojo.js?v=57dcaa8';
+import * as C from './conta.js?v=57dcaa8';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=57dcaa8';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=57dcaa8';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=57dcaa8';
+import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados } from './banco.js?v=57dcaa8';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null };
@@ -285,6 +285,17 @@ const ACOES = {
   // Perfil (só web)
   licencas: () => abrirFolha(T.licencas()),
   privacidade: () => abrirFolha(T.privacidadeFolha(E)),
+  // Apagar a conta e os dados (#178): confirma digitando a palavra; apaga no servidor; some a sessão e o app volta ao começo.
+  apagar_abrir: () => { if (!comBanco()) return; V.ap = { palavra: '', fazendo: false }; abrirFolha(T.apagarFolha(E, V.ap)); },
+  apagar_confirmar: async () => {
+    const ap = V.ap; if (!ap || ap.fazendo || !comBanco()) return;
+    if (ap.palavra.trim().toLocaleUpperCase(linguaAtual()) !== t('app.apagar.palavra').toLocaleUpperCase(linguaAtual())) return aviso(t('app.apagar.palavra_errada'));
+    ap.fazendo = true; abrirFolha(T.apagarFolha(E, ap));
+    try {
+      await C.apagarConta(acesso);
+      fecharFolha(); ACOES.desconectar(); V.ap = null; aviso(t('app.apagar.feito'));
+    } catch (e) { ap.fazendo = false; abrirFolha(T.apagarFolha(E, ap)); aviso(t('app.apagar.falhou')); }
+  },
   // Imagem do progresso (#364): desenhada aqui no aparelho; nada vai ao servidor.
   compartilhar: async () => {
     if (gravando) return; gravando = true;
@@ -492,6 +503,7 @@ document.addEventListener('input', (ev) => {
     const pos = el.selectionStart; desenhar(); const n = $(`[data-campo="${c}"]`); n.focus(); n.setSelectionRange(pos, pos);
   } else if (c === 'novo_nome') V.novo.nome = v; else if (c === 'novo_prazo') V.novo.prazo = v;
   else if (c === 'pf_nome') V.pf.nome = v; else if (c === 'pf_fuso') V.pf.fuso = v; else if (c === 'pf_meta') V.pf.meta = v; else if (c === 'pf_lembrete') V.pf.lembrete = v;
+  else if (c === 'ap_palavra') { if (V.ap) V.ap.palavra = v; }
   else if (c === 'desejo_titulo') V.desejo = v;
   else if (c === 'ma_valor') V.ma.valor = v;
   else if (c === 'ed_nome') V.ed.nome = v; else if (c === 'ed_prazo') V.ed.prazo = v;

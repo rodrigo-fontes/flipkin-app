@@ -1,10 +1,10 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import * as D from './dados.js?v=b6eff75';
-import { t, num, data, diasDaSemana } from './textos.js?v=b6eff75';
-import { esc } from './ui.js?v=b6eff75';
-import { ESPECIES } from '../../pets/especies.mjs?v=b6eff75';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=b6eff75';
+import * as D from './dados.js?v=57dcaa8';
+import { t, num, data, diasDaSemana } from './textos.js?v=57dcaa8';
+import { esc } from './ui.js?v=57dcaa8';
+import { ESPECIES } from '../../pets/especies.mjs?v=57dcaa8';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=57dcaa8';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -88,9 +88,17 @@ export function privacidadeFolha(E) {
     <section class="cartao"><p class="rot">${esc(t('app.privacidade.onde_t'))}</p><p class="fraco">${esc(t('app.privacidade.onde'))}</p></section>
     <section class="cartao"><p class="rot">${esc(t('app.privacidade.quem_t'))}</p><p class="fraco">${esc(t('app.privacidade.quem'))}</p></section>
     <section class="cartao"><p class="rot">${esc(t('app.privacidade.prazo_t'))}</p>${['supabase', 'gemini', 'telegram', 'resend'].map((k) => `<p class="fraco">${esc(t('app.privacidade.p_' + k))}</p>`).join('')}<p class="fraco">${esc(t('app.privacidade.prazo_nota'))}</p></section>
-    <section class="cartao"><p class="rot">${esc(t('app.privacidade.pedir_t'))}</p><p class="fraco">${esc(t('app.privacidade.pedir'))}</p></section>
+    <section class="cartao"><p class="rot">${esc(t('app.privacidade.pedir_t'))}</p><p class="fraco">${esc(t('app.privacidade.pedir'))}</p>${E && E.fonte === 'banco' ? `<button class="btn ghost sm" data-acao="apagar_abrir">${esc(t('app.apagar.botao'))}</button>` : ''}</section>
     <p class="fraco"><a href="https://flipkin.com.br/privacidade.html?lang=${esc(lingua)}" target="_blank" rel="noopener">${esc(t('app.privacidade.politica'))}</a></p>
     <button class="btn cheio" data-acao="fechar">${esc(t('app.geral.voltar'))}</button>`;
+}
+// Folha de confirmação para apagar a conta (#178): avisa que não tem volta, lembra de exportar e pede a palavra de confirmação.
+export function apagarFolha(E, ap) {
+  return `<h2>${esc(t('app.apagar.titulo'))}</h2><p class="forte">${esc(t('app.apagar.aviso'))}</p>
+    <p class="fraco">${esc(t('app.apagar.exporte'))}</p>
+    <label class="campo"><span class="rot">${esc(t('app.apagar.instrucao', { palavra: t('app.apagar.palavra') }))}</span><input class="lcdin" data-campo="ap_palavra" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" value="${esc((ap && ap.palavra) || '')}" ${ap && ap.fazendo ? 'disabled' : ''}></label>
+    <button class="btn cheio" data-acao="apagar_confirmar" ${ap && ap.fazendo ? 'disabled' : ''}>${esc(t('app.apagar.confirmar'))}</button>
+    <button class="btn ghost cheio" data-acao="fechar">${esc(t('app.apagar.cancelar'))}</button>`;
 }
 // Folha do perfil (só web): nome, idioma, fuso, meta diária e lembrete.
 export function perfilFolha(E, pf) {

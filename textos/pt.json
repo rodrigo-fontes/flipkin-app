@@ -828,7 +828,7 @@
       "p_resend": "Resend: 30 dias de histórico dos e-mails.",
       "prazo_nota": "São os prazos padrão que cada um publica hoje; podem mudar.",
       "pedir_t": "Ver ou apagar",
-      "pedir": "Ver: use Exportar meus dados, nos Ajustes. Apagar: ainda não há botão no app (está em construção); até lá, peça pelo contato da política.",
+      "pedir": "Ver: use Exportar meus dados, nos Ajustes. Apagar: com a conta conectada, use o botão abaixo; se não conseguir, peça pelo contato da política.",
       "politica": "Ler a política de privacidade"
     },
     "licencas": {
@@ -1028,6 +1028,19 @@
       "sem_nome": "Escreva o seu nome",
       "meta_invalida": "A meta vai de 1 a 1440 minutos",
       "recusado": "Não foi possível mudar o perfil"
+    },
+    "apagar": {
+      "botao": "Apagar minha conta",
+      "titulo": "Apagar minha conta",
+      "aviso": "Isto apaga a sua conta e tudo o que é seu: roteiros, leituras, notas, citações, pet e o vínculo com o Telegram. Não tem volta.",
+      "exporte": "Se quiser guardar uma cópia, use Exportar meus dados, nos Ajustes, antes de apagar.",
+      "palavra": "APAGAR",
+      "instrucao": "Para confirmar, digite {palavra}",
+      "confirmar": "Apagar para sempre",
+      "cancelar": "Cancelar",
+      "palavra_errada": "A palavra não confere. Nada foi apagado.",
+      "feito": "Conta apagada.",
+      "falhou": "Não consegui apagar agora. Nada foi apagado; tente de novo."
     }
   },
   "avulso": {

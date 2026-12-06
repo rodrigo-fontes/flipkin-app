@@ -828,7 +828,7 @@
       "p_resend": "Resend: 30 días de historial de los correos.",
       "prazo_nota": "Son los plazos estándar que cada uno publica hoy; pueden cambiar.",
       "pedir_t": "Ver o borrar",
-      "pedir": "Ver: usa Exportar mis datos, en Ajustes. Borrar: aún no hay botón en la app (está en construcción); mientras tanto, pídelo por el contacto de la política.",
+      "pedir": "Ver: usa Exportar mis datos, en Ajustes. Borrar: con la cuenta conectada, usa el botón de abajo; si no puedes, pídelo por el contacto de la política.",
       "politica": "Leer la política de privacidad"
     },
     "licencas": {
@@ -1028,6 +1028,19 @@
       "sem_nome": "Escribe tu nombre",
       "meta_invalida": "La meta va de 1 a 1440 minutos",
       "recusado": "No se pudo cambiar el perfil"
+    },
+    "apagar": {
+      "botao": "Borrar mi cuenta",
+      "titulo": "Borrar mi cuenta",
+      "aviso": "Esto borra tu cuenta y todo lo tuyo: rutas, lecturas, notas, citas, mascota y el vínculo con Telegram. No se puede deshacer.",
+      "exporte": "Si quieres guardar una copia, usa Exportar mis datos, en Ajustes, antes de borrar.",
+      "palavra": "BORRAR",
+      "instrucao": "Para confirmar, escribe {palavra}",
+      "confirmar": "Borrar para siempre",
+      "cancelar": "Cancelar",
+      "palavra_errada": "La palabra no coincide. No se borró nada.",
+      "feito": "Cuenta borrada.",
+      "falhou": "No pude borrar ahora. No se borró nada; inténtalo de nuevo."
     }
   },
   "avulso": {
