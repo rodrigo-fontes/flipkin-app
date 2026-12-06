@@ -1731,6 +1731,7 @@
     "so_audio": "🎙 <b>{nome}</b> only talks by <b>voice message</b>. Hold the microphone and start by calling the name.",
     "vazio": "🎙 I didn't hear anything in that audio. Hold the microphone, speak and try again.",
     "indisponivel": "🎙 Voice chat isn't turned on here yet. Text still works.",
+    "teto": "🎙 Voice chat is resting until next month. Text still works.",
     "longo": "🎙 That audio is too long (at most {segundos} s). Send a shorter one.",
     "erro": "🎙 I couldn't listen just now. Try again in a moment."
   },

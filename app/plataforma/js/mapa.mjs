@@ -1,7 +1,7 @@
 // FlipKin · o mapa-múndi de pontos da aba Mapa (Issue #550). Um SVG só, com um ponto por quadradinho: lidos acesos, no roteiro em lilás,
 // o resto apagado. Os pontos vêm de mundo.mjs (gerado por ferramentas/gerar_mapa.mjs; Natural Earth, domínio público).
-import { MUNDO } from './mundo.mjs?v=29d185b';
-import { FUSOS } from './fusos.mjs?v=29d185b';
+import { MUNDO } from './mundo.mjs?v=11fae6b';
+import { FUSOS } from './fusos.mjs?v=11fae6b';
 
 const PONTO = 0.78;   // o quadradinho ocupa 78% da célula: sobra um fio entre os pontos, como um painel de LED
 const cod = (c) => String(c || '').toUpperCase(), LETRAS = 'ghijklmnopqrstuvwxyz';

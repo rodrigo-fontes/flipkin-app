@@ -1731,6 +1731,7 @@
     "so_audio": "🎙 <b>{nome}</b> só conversa por <b>áudio</b>. Segure o microfone e comece chamando pelo nome.",
     "vazio": "🎙 Não ouvi nada nesse áudio. Segure o microfone, fale e tente de novo.",
     "indisponivel": "🎙 A conversa por voz ainda não está ligada por aqui. O texto continua valendo.",
+    "teto": "🎙 A conversa por voz descansa até o mês virar. O texto continua valendo.",
     "longo": "🎙 Esse áudio é longo demais (no máximo {segundos} s). Mande um mais curto.",
     "erro": "🎙 Não consegui ouvir agora. Tente de novo em instantes."
   },
