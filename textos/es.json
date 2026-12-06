@@ -803,6 +803,22 @@
       "item_criar": "Crear y elegir",
       "item_invalido": "Escribe el nombre y las páginas (de 1 a 20000)",
       "item_ja_existe": "Ya tienes un ítem con ese nombre; fue elegido",
+      "add_titulo": "¿NO ENCUENTRAS EL LIBRO?",
+      "add_texto": "Busca por título (y autor, si quieres): FlipKin trae las páginas y la portada. O escríbelo a mano.",
+      "add_buscar": "Buscar en internet",
+      "add_buscando": "Buscando…",
+      "add_manual": "Escribir a mano",
+      "add_nada": "No encontré ese libro. Escríbelo a mano.",
+      "add_erro": "No se pudo buscar ahora. Escríbelo a mano.",
+      "add_adicionar": "Agregar",
+      "add_cancelar": "Cancelar",
+      "add_nome": "TÍTULO",
+      "add_autor": "AUTOR (OPCIONAL)",
+      "add_paginas": "PÁGINAS",
+      "add_pag": "{n} páginas",
+      "add_sem_pag": "indica las páginas",
+      "add_feito": "Libro agregado y elegido",
+      "add_ja_existe": "Ya tienes este libro; fue elegido",
       "prazo": "QUIERO TERMINAR EL",
       "escolher": "Elegir los libros",
       "buscar": "Buscar libro o autor",
@@ -1580,7 +1596,7 @@
         },
         "n_escolher": {
           "t": "Paso 2 · Libros",
-          "d": "Busca por libro o autor y toca para elegir. Si es un apunte, lista o artículo, créalo solo con nombre, autor y páginas: FlipKin no guarda el archivo ni el texto."
+          "d": "Busca por libro o autor y toca para elegir. Si el libro no está en tu estantería, usa \"Buscar en internet\": FlipKin trae título, autor, páginas y portada, y tocas Agregar; o escríbelo a mano. Si es un apunte, una lista o un artículo, créalo solo con nombre, autor y páginas: FlipKin no guarda el archivo ni el texto."
         },
         "n_ordem": {
           "t": "Paso 3 · Orden",

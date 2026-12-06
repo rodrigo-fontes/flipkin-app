@@ -803,6 +803,22 @@
       "item_criar": "Create and pick",
       "item_invalido": "Write the name and the pages (1 to 20000)",
       "item_ja_existe": "You already have an item with this name; it was picked",
+      "add_titulo": "CAN'T FIND THE BOOK?",
+      "add_texto": "Search by title (and author, if you like): FlipKin brings the pages and cover. Or type it in.",
+      "add_buscar": "Search the internet",
+      "add_buscando": "Searching…",
+      "add_manual": "Type it in",
+      "add_nada": "I couldn't find that book. Type it in.",
+      "add_erro": "Couldn't search right now. Type it in.",
+      "add_adicionar": "Add",
+      "add_cancelar": "Cancel",
+      "add_nome": "TITLE",
+      "add_autor": "AUTHOR (OPTIONAL)",
+      "add_paginas": "PAGES",
+      "add_pag": "{n} pages",
+      "add_sem_pag": "enter the pages",
+      "add_feito": "Book added and picked",
+      "add_ja_existe": "You already have this book; it was picked",
       "prazo": "I WANT TO FINISH BY",
       "escolher": "Pick the books",
       "buscar": "Search book or author",
@@ -1580,7 +1596,7 @@
         },
         "n_escolher": {
           "t": "Step 2 · Books",
-          "d": "Search by book or author and tap to choose. For a handout, list or article, create it with just a name, author and pages: FlipKin does not keep the file or the text."
+          "d": "Search by book or author and tap to pick. If the book isn't on your shelf, use \"Search the internet\": FlipKin brings the title, author, pages and cover, and you tap Add; or type it in. For a handout, exercise list or article, create it with just a name, author and pages: FlipKin doesn't keep the file or the text."
         },
         "n_ordem": {
           "t": "Step 3 · Order",

@@ -2,7 +2,7 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link da /traca),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=ae9afbf';
+import { PAGINA_FOTO } from './exemplo.mjs?v=ae80f0a';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -95,6 +95,9 @@ export const editarCadastroNoBanco = gravar('cadastro');       // { nascimento?:
 export const editarPerfilNoBanco = gravar('perfil');           // { nome, lingua, fuso, meta?, lembrete? } → { ok } ou { erro }
 export const lerRevisao = gravar('revisao');                  // { roteiro } → { roteiro, nome, tipo, materia, unidades: [{ unidade, livros: [{ livro, titulo, itens }] }] } ou { erro } (#475); só leitura
 export const criarItem = gravar('item');                     // { forma: 'apostila' | 'lista' | 'artigo', titulo, autor?, paginas } → { ok, livro } ou { erro, livro? } (#474)
+// Livro novo (#624): buscarLivros → { candidatos: [{ titulo, autor, paginas|null, isbn13|null }], fonte }; criarLivro { titulo, autor?, paginas, isbn13? } → { ok, livro } ou { erro, livro? }.
+export const buscarLivros = (acesso, valor, buscar = globalThis.fetch) => pedir(acesso, { acao: 'buscar_livro', valor }, buscar).then((d) => d.resultado);
+export const criarLivro = gravar('livro_criar');
 export const mudarUnidadeLivro = gravar('roteiro_unidade');   // { livro, unidade?, de?, ate? } → { ok } ou { erro: intervalo | alem_das_paginas | livro_nao_encontrado } (#473)
 export const mudarTipoRoteiro = gravar('roteiro_tipo');       // { roteiro, tipo: 'leitura' | 'estudo', materia?, curso?, semestre? } → { ok } ou { erro } (#471)
 export const definirPaisAutor = gravar('pais_autor');            // { livro, pais: 'FR' } → { ok } ou { erro: 'ja_tem' | 'livro' | 'pais' } (#578)
