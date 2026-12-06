@@ -1129,7 +1129,7 @@ function ctxAudio() {
 // ---------- diagnóstico (Ajustes › Copiar diagnóstico) ----------
 // Guarda no aparelho os últimos acontecimentos de som, microfone e conversa (sem endereço nem chave), para
 // colar no chat quando algo der errado: assim a correção vem de dados, não de palpite.
-const APP_VERSAO = 'traca-v52';
+const APP_VERSAO = 'traca-v53';
 const DIAG = (() => { try { return JSON.parse(localStorage.getItem('traca_diag') || '[]'); } catch (e) { return []; } })();
 function diag(ev, dados) {
   try {
@@ -2045,7 +2045,11 @@ async function enviarGravacao() {
     // 1ª parte: o texto dela (chega antes) · 2ª parte: a voz (?voz=1). Servidor antigo responde tudo de uma vez.
     const tEnv = Date.now(); diag('enviando', { kb: Math.round(b64.length * .75 / 1024) });
     if (origem !== conexao) return;
-    let j = await jsonComPrazo(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ audio: b64, mime: 'audio/wav', etapa: 'texto', correlacionar: true }) });
+    // Com a chave do app, a conversa passa pelo banco do FlipKin (função conversa): um pedido só, já com a voz (#254).
+    const cb = chaveBanco(url);
+    let j = cb
+      ? await jsonComPrazo(CONVERSA, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-flipkin-chave': cb }, body: JSON.stringify({ audio: b64, mime: 'audio/wav' }) }, 90000)
+      : await jsonComPrazo(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ audio: b64, mime: 'audio/wav', etapa: 'texto', correlacionar: true }) });
     if (origem !== conexao) return;
     diag('1ª parte', { ms: Date.now() - tEnv, ok: !!(j.b64 || j.vozDepois), vazio: !!j.vazio, erro: j.erro || '' });
     if (j.vazio || /não ouvi nada/.test(j.erro || '')) { const e = new Error('não ouvi nada'); e.vazio = true; throw e; }   // ela não ouviu fala: cancela
@@ -2334,6 +2338,7 @@ function sinc(estado, texto, grande) {
 // se o banco falhar ou demorar, nada muda: o app espera a planilha como antes. A chave é a mesma do link (?t=), mas
 // vai ao banco num cabeçalho, e não no endereço, para não ficar em registros de acesso (FlipKin, Issue #41).
 const BANCO = 'https://idgsnldpvvvnylioahox.supabase.co/functions/v1/estado';
+const CONVERSA = 'https://idgsnldpvvvnylioahox.supabase.co/functions/v1/conversa';   // conversa por voz no banco (#254, etapa 2)
 // Versão do app no console (canto oposto ao OFF/ON). Ganha "· BD" quando o banco do FlipKin respondeu nesta abertura.
 let bancoRespondeu = false;
 function mostrarVersao() {

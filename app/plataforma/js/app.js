@@ -1,18 +1,18 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=175b8bf';
-import * as T from './telas.js?v=175b8bf';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=175b8bf';
-import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=175b8bf';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=175b8bf';
-import { ESPECIES } from '../../pets/especies.mjs?v=175b8bf';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=175b8bf';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=175b8bf';
-import * as Estojo from './estojo.js?v=175b8bf';
-import * as C from './conta.js?v=175b8bf';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=175b8bf';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=175b8bf';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=175b8bf';
-import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados } from './banco.js?v=175b8bf';
+import * as D from './dados.js?v=b6eff75';
+import * as T from './telas.js?v=b6eff75';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=b6eff75';
+import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=b6eff75';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=b6eff75';
+import { ESPECIES } from '../../pets/especies.mjs?v=b6eff75';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=b6eff75';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=b6eff75';
+import * as Estojo from './estojo.js?v=b6eff75';
+import * as C from './conta.js?v=b6eff75';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=b6eff75';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=b6eff75';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=b6eff75';
+import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados } from './banco.js?v=b6eff75';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null };
