@@ -496,6 +496,9 @@
     "sinopse": "📝 <b>Sinopse</b>\n{sinopse}",
     "fonte_google": "Google Books",
     "fonte_openlibrary": "Open Library",
+    "ano_ia": "📅 Ano: {ano} (estimado pela IA)",
+    "paginas_ia": "📄 Cerca de {paginas} (estimado pela IA)",
+    "fonte_ia": "IA (resumo gerado, pode conter erros)",
     "fonte": "Fonte: {fonte}"
   },
   "app": {
@@ -683,6 +686,9 @@
       "sinopse_titulo": "Sinopse",
       "fonte_google": "Google Books",
       "fonte_openlibrary": "Open Library",
+      "ano_ia": "Ano: {ano} (estimado pela IA)",
+      "paginas_ia": "Cerca de {n} páginas (estimado pela IA)",
+      "fonte_ia": "IA (resumo gerado, pode conter erros)",
       "fonte": "Fonte: {fonte}"
     },
     "lixeira": {

@@ -1,12 +1,12 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=2c41c4b';
-import * as D from './dados.js?v=2c41c4b';
-import { t, num, data, diasDaSemana } from './textos.js?v=2c41c4b';
-import { esc } from './ui.js?v=2c41c4b';
-import { ESPECIES } from '../../pets/especies.mjs?v=2c41c4b';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=2c41c4b';
-import { VERSAO_APP } from './versoes.mjs?v=2c41c4b';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=0b008d5';
+import * as D from './dados.js?v=0b008d5';
+import { t, num, data, diasDaSemana } from './textos.js?v=0b008d5';
+import { esc } from './ui.js?v=0b008d5';
+import { ESPECIES } from '../../pets/especies.mjs?v=0b008d5';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=0b008d5';
+import { VERSAO_APP } from './versoes.mjs?v=0b008d5';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -337,9 +337,9 @@ function selo(l) {
 // Ano, sinopse e a fonte com link (#537), no lugar que a ficha reservou. `f` é o resultado da ação ficha ({ ano, sinopse, fonte, link } ou { erro }).
 export function fichaExtra(f) {
   if (!f || f.erro) return '';
-  const ano = f.ano ? `<p class="fraco">${esc(t('app.livro.ano', { ano: f.ano }))}</p>` : '';
+  const ano = (f.ano ? `<p class="fraco">${esc(t(f.ano_ia ? 'app.livro.ano_ia' : 'app.livro.ano', { ano: f.ano }))}</p>` : '') + (f.paginas ? `<p class="fraco">${esc(t('app.livro.paginas_ia', { n: num(f.paginas) }))}</p>` : '');
   if (!f.sinopse) return ano + `<p class="fraco">${esc(t('app.livro.sinopse_vazia'))}</p>`;
-  const nome = esc(t('app.livro.fonte_' + (f.fonte === 'google' ? 'google' : 'openlibrary')));
+  const nome = esc(t('app.livro.fonte_' + (f.fonte === 'google' ? 'google' : f.fonte === 'ia' ? 'ia' : 'openlibrary')));
   const fonte = /^https:\/\//.test(String(f.link || '')) ? `<a href="${esc(f.link)}" target="_blank" rel="noopener noreferrer">${nome}</a>` : nome;
   return ano + `<p class="rot" style="margin-top:8px">${esc(t('app.livro.sinopse_titulo'))}</p><p class="sinopse" style="white-space:pre-line;font-size:14px;line-height:1.45">${esc(f.sinopse)}</p>
     <p class="fraco">${esc(t('app.livro.fonte', { fonte: '\u0000' })).replace('\u0000', fonte)}</p>`;
