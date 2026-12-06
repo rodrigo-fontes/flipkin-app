@@ -523,6 +523,21 @@
     "fonte": "Fonte: {fonte}"
   },
   "app": {
+    "email": {
+      "adicionar": "Adicionar",
+      "titulo": "Adicionar e-mail",
+      "explica": "Informe o e-mail que você quer usar para entrar. Vamos enviar um link de confirmação; ao tocar nele, este e-mail passa a abrir a mesma conta, com todos os seus dados.",
+      "enviar": "Enviar link",
+      "enviado": "Enviamos um link para {email}. Abra o e-mail neste aparelho e toque no botão para confirmar. O link vale 1 hora.",
+      "fechar": "Fechar",
+      "invalido": "Esse e-mail não parece certo. Confira e tente de novo.",
+      "falhou": "Não foi possível enviar agora. Tente de novo em instantes.",
+      "ja_tem": "Esta conta já tem um e-mail.",
+      "confirmado": "E-mail confirmado. Agora você também pode entrar por ele.",
+      "em_uso": "Esse e-mail já pertence a outra conta. Use outro e-mail.",
+      "link_velho": "Esse link venceu ou não vale para esta conta. Peça outro em Meu perfil.",
+      "abra_logado": "Abra este link no aparelho em que você usa o FlipKin, já logado."
+    },
     "revisao": {
       "abrir": "Revisão",
       "titulo": "Revisão",
@@ -1678,9 +1693,13 @@
           "t": "Seus dados",
           "d": "Nome, nome de exibição, e-mail, forma de entrada, fuso horário, data do cadastro e se o Telegram está conectado."
         },
+        "f_email": {
+          "t": "Adicionar e-mail",
+          "d": "Quem entrou pelo Telegram pode adicionar um e-mail em Adicionar, ao lado de E-mail. Enviamos um link; ao tocar nele neste aparelho, o e-mail passa a abrir a mesma conta."
+        },
         "f_editar": {
           "t": "Editar perfil",
-          "d": "Toque em Editar perfil para mudar o nome, o nome de exibição, a língua, o fuso, a meta diária e o horário do lembrete. Toque em Salvar para valer."
+          "d": "Toque em Editar perfil para mudar o nome, o nome de exibição, a data de nascimento, a cidade, o país, a língua, o fuso, a meta diária e o horário do lembrete. Toque em Salvar para valer."
         },
         "f_nivel": {
           "t": "Nível e pontos",

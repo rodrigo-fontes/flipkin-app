@@ -523,6 +523,21 @@
     "fonte": "Fuente: {fonte}"
   },
   "app": {
+    "email": {
+      "adicionar": "Añadir",
+      "titulo": "Añadir correo",
+      "explica": "Escribe el correo con el que quieres entrar. Te enviaremos un enlace de confirmación; al tocarlo, este correo abre la misma cuenta, con todos tus datos.",
+      "enviar": "Enviar enlace",
+      "enviado": "Enviamos un enlace a {email}. Abre el correo en este dispositivo y toca el botón para confirmar. El enlace vale 1 hora.",
+      "fechar": "Cerrar",
+      "invalido": "Ese correo no parece correcto. Revísalo e inténtalo de nuevo.",
+      "falhou": "No se pudo enviar ahora. Inténtalo de nuevo en un momento.",
+      "ja_tem": "Esta cuenta ya tiene un correo.",
+      "confirmado": "Correo confirmado. Ahora también puedes entrar con él.",
+      "em_uso": "Ese correo ya pertenece a otra cuenta. Usa otro correo.",
+      "link_velho": "Ese enlace venció o no vale para esta cuenta. Pide otro en Mi perfil.",
+      "abra_logado": "Abre este enlace en el dispositivo donde usas FlipKin, ya con la sesión iniciada."
+    },
     "revisao": {
       "abrir": "Repaso",
       "titulo": "Repaso",
@@ -1677,6 +1692,10 @@
         "f_dados": {
           "t": "Tus datos",
           "d": "Nombre, nombre para mostrar, correo, forma de entrada, zona horaria, fecha de registro y si Telegram está conectado."
+        },
+        "f_email": {
+          "t": "Añadir correo",
+          "d": "Si entraste por Telegram, toca Añadir junto a Correo. Enviamos un enlace; al tocarlo en este dispositivo, ese correo abre la misma cuenta."
         },
         "f_editar": {
           "t": "Editar perfil",

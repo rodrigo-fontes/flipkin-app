@@ -523,6 +523,21 @@
     "fonte": "Source: {fonte}"
   },
   "app": {
+    "email": {
+      "adicionar": "Add",
+      "titulo": "Add email",
+      "explica": "Enter the email you want to sign in with. We’ll send a confirmation link; once you tap it, this email opens the same account, with all your data.",
+      "enviar": "Send link",
+      "enviado": "We sent a link to {email}. Open the email on this device and tap the button to confirm. The link is valid for 1 hour.",
+      "fechar": "Close",
+      "invalido": "That email doesn’t look right. Check it and try again.",
+      "falhou": "Couldn’t send it right now. Try again in a moment.",
+      "ja_tem": "This account already has an email.",
+      "confirmado": "Email confirmed. You can now sign in with it too.",
+      "em_uso": "That email already belongs to another account. Use a different email.",
+      "link_velho": "That link expired or isn’t valid for this account. Ask for a new one in My profile.",
+      "abra_logado": "Open this link on the device where you use FlipKin, already signed in."
+    },
     "revisao": {
       "abrir": "Review",
       "titulo": "Review",
@@ -1677,6 +1692,10 @@
         "f_dados": {
           "t": "Your details",
           "d": "Name, display name, e-mail, how you signed in, time zone, sign-up date and whether Telegram is connected."
+        },
+        "f_email": {
+          "t": "Add email",
+          "d": "If you signed in through Telegram, tap Add next to Email. We send a link; once you tap it on this device, that email opens the same account."
         },
         "f_editar": {
           "t": "Edit profile",

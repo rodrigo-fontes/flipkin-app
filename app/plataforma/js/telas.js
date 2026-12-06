@@ -1,15 +1,15 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=ae80f0a';
-import * as D from './dados.js?v=ae80f0a';
-import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=ae80f0a';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=ae80f0a';
-import { t, num, data, diasDaSemana } from './textos.js?v=ae80f0a';
-import { esc } from './ui.js?v=ae80f0a';
-import { ESPECIES } from '../../pets/especies.mjs?v=ae80f0a';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=ae80f0a';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=ae80f0a';
-import { VERSAO_APP } from './versoes.mjs?v=ae80f0a';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=da4db15';
+import * as D from './dados.js?v=da4db15';
+import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=da4db15';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=da4db15';
+import { t, num, data, diasDaSemana } from './textos.js?v=da4db15';
+import { esc } from './ui.js?v=da4db15';
+import { ESPECIES } from '../../pets/especies.mjs?v=da4db15';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=da4db15';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=da4db15';
+import { VERSAO_APP } from './versoes.mjs?v=da4db15';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -138,6 +138,13 @@ export function privacidadeFolha(E) {
     <button class="btn cheio" data-acao="fechar">${esc(t('app.geral.voltar'))}</button>`;
 }
 // Folha de confirmação para apagar a conta (#178): avisa que não tem volta, lembra de exportar e pede a palavra de confirmação.
+// Adicionar e-mail à conta do Telegram (#626): digita, recebe o link, toca. Depois dá para entrar também pelo e-mail, na mesma conta.
+export function emailFolha(em) {
+  return `<h2>${esc(t('app.email.titulo'))}</h2><p class="fraco">${esc(em.enviado ? t('app.email.enviado', { email: em.email }) : t('app.email.explica'))}</p>
+    ${em.enviado ? '' : `<label class="campo"><span class="rot">${esc(t('app.perfil.email'))}</span><input class="lcdin" data-campo="em_email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" value="${esc(em.email || '')}" ${em.fazendo ? 'disabled' : ''}></label>
+    <button class="btn cheio" data-acao="email_enviar" ${em.fazendo ? 'disabled' : ''}>${esc(t('app.email.enviar'))}</button>`}
+    <button class="btn ghost cheio" data-acao="fechar">${esc(t(em.enviado ? 'app.email.fechar' : 'app.apagar.cancelar'))}</button>`;
+}
 export function apagarFolha(E, ap) {
   return `<h2>${esc(t('app.apagar.titulo'))}</h2><p class="forte">${esc(t('app.apagar.aviso'))}</p>
     <p class="fraco">${esc(t('app.apagar.exporte'))}</p>
@@ -205,7 +212,7 @@ export function perfilTela(E, conta, banco = 'teste') {
   const numeros = `<div class="pf-nums">${numero('estante', '#7be0a4', lidos, t('app.perfil.livros_lidos'), 'ir', 'estante')}${numero('conquistas', '#ffd23f', E.conquistas.filter((c) => c.ganha).length, t('app.perfil.conquistas'), 'sub', 'conquistas')}${numero('notas', '#9ad0ff', E.notas.length, t('app.perfil.notas'), 'sub', 'notas')}${numero('mural', '#ff9bb0', E.citacoes.length, t('app.perfil.citacoes'), 'sub', 'mural')}</div>`;
   const dado = (k, rot, val, extra = '') => `<div class="aj-linha info">${ico(k, '#c9c2ff')}<span class="aj-txt"><b>${esc(rot)}</b></span><span class="aj-valor">${extra || esc(val)}</span></div>`;
   const conta_ = `<section class="cartao aj-lista"><p class="rot">${esc(t('app.perfil.conta'))}</p>
-      ${logado ? dado('email', t('app.perfil.email'), quem) + dado('chave', t('app.perfil.entrada'), entrada) + dado('mapa', t('app.perfil.ambiente'), t('app.conta_menu.ambiente_' + (banco === 'producao' ? 'producao' : 'teste'))) + dado('calendario', t('app.perfil.cadastro'), cad) : `<p class="fraco">${esc(t('app.conta.exemplo'))}</p>`}
+      ${logado ? dado('email', t('app.perfil.email'), quem, conta && !conta.email ? `<button class="btn sm" data-acao="email_abrir">${esc(t('app.email.adicionar'))}</button>` : '') + dado('chave', t('app.perfil.entrada'), entrada) + dado('mapa', t('app.perfil.ambiente'), t('app.conta_menu.ambiente_' + (banco === 'producao' ? 'producao' : 'teste'))) + dado('calendario', t('app.perfil.cadastro'), cad) : `<p class="fraco">${esc(t('app.conta.exemplo'))}</p>`}
       ${dado('relogio', t('app.perfil.fuso'), p.fuso || '—')}
       ${p.nascimento ? dado('relogio', t('app.perfil.nascimento'), data(p.nascimento)) : ''}
       ${p.pais || p.cidade ? dado('mapa', t('app.perfil.cidade') + ' · ' + t('app.perfil.pais'), [p.cidade, p.pais].filter(Boolean).join(', ')) : ''}

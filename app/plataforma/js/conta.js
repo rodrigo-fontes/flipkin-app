@@ -2,7 +2,7 @@
 // token de uso único no fragmento do endereço (#entrar=…), o app o troca por uma sessão (função `conta`) e a guarda só neste
 // aparelho. O bot e o app se ligam por um botão: o app pede um código curto (função `vinculo`) e abre o Telegram com ele.
 // Tudo aqui é puro: o `fetch` e o armazenamento entram como argumento, para testar sem rede.
-import { BANCOS } from './banco.js?v=ae80f0a';
+import { BANCOS } from './banco.js?v=da4db15';
 
 const SESSAO = 'flipkin.sessao', QUAL = 'flipkin.banco', VINCULAR = 'flipkin.vincular';
 const LINGUAS = ['pt', 'en', 'es'];
@@ -11,13 +11,15 @@ const erro = (codigo, status) => Object.assign(new Error('conta'), { codigo, sta
 
 // O que o endereço traz: o token do e-mail (#entrar=…&tipo=…&l=pt&b=teste) e o código do botão do bot (?vincular=…).
 export function lerLink(local = globalThis.location) {
-  const r = { entrar: null, vincular: null, telegram: null, google: null, banco: null, cartucho: null };
+  const r = { entrar: null, vincularEmail: null, vincular: null, telegram: null, google: null, banco: null, cartucho: null };
   try {
     const h = new URLSearchParams(String(local.hash || '').replace(/^#/, ''));
     const token = h.get('entrar'), tipo = h.get('tipo'), l = h.get('l'), b = h.get('b');
     if (token && /^[A-Za-z0-9_-]{16,200}$/.test(token) && ['magiclink', 'signup', 'email'].includes(tipo)) {
       r.entrar = { token, tipo, lingua: LINGUAS.includes(l) ? l : null, banco: BANCOS[b] ? b : null };
     }
+    const ve = h.get('vincular_email');                      // link de confirmação do e-mail novo (#626): token assinado pelo servidor
+    if (ve && /^[A-Za-z0-9_-]{20,900}\.[A-Za-z0-9_-]{20,100}$/.test(ve)) r.vincularEmail = ve;
     // Voltou do login com Google: o Supabase devolve a sessão no fragmento (#access_token=…&refresh_token=…&expires_at=…).
     const at = h.get('access_token'), rt = h.get('refresh_token'), ex = Number(h.get('expires_at'));
     if (at && rt && /^[A-Za-z0-9._-]{20,4000}$/.test(at) && /^[A-Za-z0-9._-]{8,500}$/.test(rt)) r.google = { sessao: { access_token: at, refresh_token: rt, expira_em: ex > 0 ? ex : null } };
@@ -131,6 +133,9 @@ export const criarPessoa = (acesso, { nome, lingua, maior }, buscar = globalThis
 // Conta antiga (criada antes do aceite): o app lê qual versão da política a conta aceitou e, se faltar ou for mais velha, pede o aceite (#356).
 // Quem é a conta (#525): { email, entrada: 'google' | 'email' | 'telegram' } ou null.
 export const minhaConta = (acesso, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'conta', { acao: 'eu' }, buscar, armazem).then((d) => (d && d.conta ? { email: d.conta.email || null, entrada: d.conta.entrada || null } : null));
+// Pôr um e-mail real numa conta que entrou pelo Telegram (#626): pedir manda o link de confirmação; confirmar (com o token do link) troca o e-mail.
+export const pedirEmail = (acesso, email, lingua, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'conta', { acao: 'email_pedir', email, lingua }, buscar, armazem);
+export const confirmarEmail = (acesso, token, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'conta', { acao: 'email_confirmar', token }, buscar, armazem);
 export const situacaoAceite = (acesso, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'conta', { acao: 'aceite' }, buscar, armazem);
 export const aceitarPolitica = (acesso, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'conta', { acao: 'aceitar', politica: VERSAO_POLITICA }, buscar, armazem);
 // Apagar a conta e tudo o que é da pessoa (LGPD, #178). Sem volta: quem chama já confirmou na tela.
