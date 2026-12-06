@@ -266,7 +266,7 @@ function ctxAudio() {
 // Guarda no aparelho os últimos acontecimentos de som, microfone e conversa (sem endereço nem chave), para
 // colar no chat quando algo der errado: assim a correção vem de dados, não de palpite.
 // Versão do pet (maior.menor.correção, Issue #452): o número que a pessoa vê. Igual a VERSAO_PET em js/versoes.mjs (teste confere).
-const VERSAO_PET = '1.0.0';
+const VERSAO_PET = '1.1.0';
 const DIAG = (() => { try { return JSON.parse(localStorage.getItem('traca_diag') || '[]'); } catch (e) { return []; } })();
 function diag(ev, dados) {
   try {
@@ -505,7 +505,7 @@ function tocarCartucho() {
   setTimeout(() => { costas.classList.remove('pondo'); virarConsole(); }, 900);
 }
 // Liga/desliga da Traça: tudo dela para; ao religar, volta do último estado e conta o que perdeu.
-// A chave vale para o app e para o bot (o servidor guarda; sem planilha ligada, fica só no aparelho).
+// A chave vale para o app e para o bot (o app grava no banco; o console sozinho guarda só no aparelho).
 var tracaLigada = guarda.ler('ligada') !== false, desligouEm = guarda.ler('desligouEm') || 0, resumoAcordar = null, esperandoAcordar = false;
 function somTV(liga) {                                            // o "tum" do tubo e o chiado agudo sumindo (ou subindo)
   if (!som) return;
@@ -559,20 +559,8 @@ async function mudarLiga() {
   if (!liga) { desligouEm = Date.now(); guarda.por('desligouEm', desligouEm); }
   guarda.por('ligada', liga);
   aplicarLiga(true);
-  const url = guarda.ler('api');
-  if (!url) {                                                     // sem planilha: só no aparelho
-    if (liga) { resumoAcordar = { dias: antes ? Math.round((Date.now() - antes) / 864e5) : 0 }; contarAcordar(); }
-    return;
-  }
-  try {
-    const r = await jsonComPrazo(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ acao: liga ? 'liga' : 'desliga' }) }, 20000);
-    if (!r || r.erro) throw new Error(r && r.erro || 'sem resposta');
-    if (liga) { resumoAcordar = r.mudou === false ? { dias: 0 } : r; contarAcordar(); setTimeout(() => carregar(), 1500); }
-  } catch (e) {
-    diag('liga/desliga falhou', { erro: String(e.message || e) });
-    tracaLigada = !liga; guarda.por('ligada', !liga); aplicarLiga(false);   // não mudou na planilha: volta a chave
-    aviso('Não consegui falar com a planilha. Tente de novo daqui a pouco.', 10);
-  }
+  // O app (a página que traz o console) acompanha o switch e grava no banco; o console sozinho guarda só no aparelho.
+  if (liga) { resumoAcordar = { dias: antes ? Math.round((Date.now() - antes) / 864e5) : 0 }; contarAcordar(); }
 }
 function apertar(b) {
   if (game.classList.contains('perguntando')) { if (b === 'A' || b === 'B') perguntarDesliga(b === 'A'); return; }
@@ -687,9 +675,9 @@ const VOZ_FASE = { 'bebê': 'ovo', 'criança': 'larvinha', 'adolescente': 'lagar
 const faseDaFala = (f) => FASE_FALA[f.fase] || FASE_FALA[VOZ_FASE[f.estagio]] || (s && s.faseNome) || 'Traça';
 const quandoTxt = (q) => { const d = new Date(q); return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); };
 function atualizarFita() {
-  document.getElementById('sFalar').hidden = !(guarda.ler('api') && navigator.mediaDevices && window.MediaRecorder);
+  document.getElementById('sFalar').hidden = !(chaveDoApp() && navigator.mediaDevices && window.MediaRecorder);
   const f = dados && dados.ultimaFala, pg = dados && dados.ultimaPergunta, el = document.getElementById('fita');
-  const mostrar = !!(f && f.quando && guarda.ler('api'));
+  const mostrar = !!(f && f.quando && chaveDoApp());
   if (el.hidden === mostrar) { el.hidden = !mostrar; requestAnimationFrame(() => { try { caber(); } catch (e) { /* ainda montando */ } }); }
   if (!mostrar) return;
   const ouvida = guarda.ler('falaVista') === f.quando || (falaAudio && falaQuando === f.quando && !falaAudio.paused);   // a fala só aparece depois de ouvida (surpresa)
@@ -719,7 +707,7 @@ addEventListener('keydown', destravarAudio, { capture: true });
 
 // ---------- áudios guardados no aparelho ----------
 // Cada fala é baixada uma vez só: fica na memória e no armazenamento do app (sobrevive a fechar e abrir).
-// Assim que a planilha avisa que há fala nova, o app já baixa em segundo plano: o ▶ fica azul quando está pronto.
+// A voz de cada conversa chega na hora e fica neste aparelho: o ▶ fica azul quando o áudio está guardado.
 const falasMem = {};                                              // qual → { quando, blob }
 const chaveFala = (qual, quando) => 'https://traca.local/fala/' + qual + '/' + encodeURIComponent(quando);
 async function lerFalaGuardada(qual, quando) {
@@ -736,24 +724,10 @@ async function guardarFala(qual, quando, blob) {
     await c.put(chaveFala(qual, quando), new Response(blob, { headers: { 'Content-Type': blob.type || 'audio/wav' } }));
   } catch (e) { /* sem armazenamento: fica só na memória */ }
 }
-async function obterFala(qual, quando, signal) {
-  const origem = conexao;
-  const url = guarda.ler('api');
-  if (!url) throw new Error('planilha desligada');
+async function obterFala(qual, quando) {
   const g = await lerFalaGuardada(qual, quando);
-  if (origem !== conexao) throw new Error('conexão alterada');
   if (g) return g;
-  const endereco = new URL(url);
-  endereco.searchParams.set('fala', qual);
-  endereco.searchParams.set('quando', quando);
-  const j = await jsonComPrazo(endereco.href, { cache: 'no-store', signal }, 12000);
-  if (origem !== conexao) throw new Error('conexão alterada');
-  if (!j.b64) throw new Error(j.erro || 'sem áudio');
-  if (j.quando !== quando) throw new Error('gravação mudou; atualize a Traça');
-  const bin = atob(j.b64), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
-  const blob = new Blob([u8], { type: j.mime || 'audio/wav' });
-  guardarFala(qual, quando, blob);
-  return blob;
+  throw new Error('sem áudio guardado');                          // o banco guarda só o texto: a voz vem na hora da conversa e fica neste aparelho
 }
 const preBaixando = {};
 async function preBaixar(qual, quando, bt, ouvida) {
@@ -820,8 +794,8 @@ class TocadorWA {
 // 2º toque: toca (o ▶ volta à cor normal); tocando, outro toque pausa. Áudio que acabou de chegar toca direto.
 function player(cfg) {
   return async function (pronto) {
-    const info = cfg.info(), url = guarda.ler('api');
-    if (!info || !url) return;
+    const info = cfg.info();
+    if (!info) return;
     const bt = document.getElementById(cfg.bt), ico = document.getElementById(cfg.ico), estado = cfg.estado();
     const chegou = pronto instanceof Blob;
     if (bt.classList.contains('carregando')) {
@@ -847,7 +821,7 @@ function player(cfg) {
     try {
       if (!pronto && (!a || estado.q !== info.quando)) {         // ainda não baixado: baixa e deixa pronto
         bt.classList.add('carregando'); bt.setAttribute('aria-busy', 'true');
-        document.getElementById(cfg.txt).textContent = 'Baixando o áudio…';
+        document.getElementById(cfg.txt).textContent = 'Abrindo o áudio…';
         const ctrl = new AbortController(); cfg.baixando = ctrl;
         const limite = setTimeout(() => ctrl.abort('demorou'), 30000);   // nunca fica girando para sempre
         let blob;
@@ -855,7 +829,7 @@ function player(cfg) {
         catch (e) {
           if (cfg.baixando !== ctrl) return;                      // foi trocado por uma resposta nova: nada a fazer
           if (/sem áudio|não encontrado|nenhum/.test(e.message || '')) throw e;
-          throw new Error(ctrl.signal.aborted ? 'a planilha demorou demais' : 'sem conexão');
+          throw new Error(ctrl.signal.aborted ? 'o áudio demorou demais' : 'sem conexão');
         } finally { clearTimeout(limite); if (cfg.baixando === ctrl) cfg.baixando = null; }
         await montar(blob);
         if (!(a instanceof TocadorWA)) await new Promise((ok) => { a.addEventListener('canplaythrough', ok, { once: true }); a.addEventListener('error', ok, { once: true }); a.load(); setTimeout(ok, 4000); });
@@ -992,7 +966,7 @@ document.querySelectorAll('#game .btn, #game .pilulas button').forEach((b) => {
 // ---------- microfone: pede uma vez só, na primeira abertura com o app ligado ----------
 const pedeMic = document.getElementById('pedeMic');
 async function talvezPedirMic() {
-  if (guarda.ler('micPedido') || !guarda.ler('api') || !(navigator.mediaDevices && window.MediaRecorder)) return;
+  if (guarda.ler('micPedido') || !chaveDoApp() || !(navigator.mediaDevices && window.MediaRecorder)) return;
   try { const st = await navigator.permissions.query({ name: 'microphone' }); if (st.state === 'granted') { guarda.por('micPedido', true); return; } } catch (e) { /* Safari antigo: pergunta */ }
   pedeMic.hidden = false;
 }
@@ -1060,7 +1034,6 @@ async function comecarGravar() {
   if (gravador || pedindoGravar || bFalar.classList.contains('enviando')) return;
   pedindoGravar = true;
   const t0 = Date.now(); diag('aperta FALAR', { sessao: navigator.audioSession ? navigator.audioSession.type : '-' });
-  { const u = guarda.ler('api'); if (u) fetch(u + (u.includes('?') ? '&' : '?') + 'ping=1', { redirect: 'follow', cache: 'no-store' }).catch(() => { /* só para acordar */ }); }   // acorda o servidor enquanto você fala
   // O bip toca na hora (o microfone ainda está fechado, então ele sai alto) e o microfone abre AO MESMO TEMPO, sem esperar:
   // o painel mostra "Abrindo…" até a gravação começar de verdade e então "Fale agora" (o começo, com o resto do bip, é cortado).
   sessaoAudio('auto'); somGravador('grava');
@@ -1174,51 +1147,24 @@ async function jsonComPrazo(url, opcoes, ms = 45000) {
 async function enviarGravacao() {
   const dur = Date.now() - inicioGrav; gravador = null;
   if (dur < 600 || !pedacos.length) { conversando = false; aviso('Segure o botão enquanto fala 🙂', 6); return; }
-  const url = guarda.ler('api'); if (!url) { conversando = false; return; }
+  const lig = ligacao(); if (!lig) { conversando = false; return; }
   const origem = conexao;
   bFalar.classList.add('enviando'); progresso(true);
   try {
     const { b64, wav } = await paraWav(new Blob(pedacos, { type: pedacos[0].type }));
-    // 1ª parte: o texto dela (chega antes) · 2ª parte: a voz (?voz=1). Servidor antigo responde tudo de uma vez.
+    // Um pedido só: a função conversa devolve o texto e a voz juntos (o banco guarda só o texto).
     const tEnv = Date.now(); diag('enviando', { kb: Math.round(b64.length * .75 / 1024) });
     if (origem !== conexao) return;
-    let j = await jsonComPrazo(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ audio: b64, mime: 'audio/wav', etapa: 'texto', correlacionar: true }) });
+    const j = await jsonComPrazo(lig.base + 'conversa', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-flipkin-chave': lig.chave }, body: JSON.stringify({ audio: b64, mime: 'audio/wav' }) }, 60000);
     if (origem !== conexao) return;
-    diag('1ª parte', { ms: Date.now() - tEnv, ok: !!(j.b64 || j.vozDepois), vazio: !!j.vazio, erro: j.erro || '' });
+    diag('resposta', { ms: Date.now() - tEnv, ok: !!j.b64, vazio: !!j.vazio, erro: j.erro || '' });
     if (j.vazio || /não ouvi nada/.test(j.erro || '')) { const e = new Error('não ouvi nada'); e.vazio = true; throw e; }   // ela não ouviu fala: cancela
-    if (!j.b64 && !j.vozDepois) throw new Error(j.erro || 'sem resposta');
+    if (!j.b64) { const e = new Error(j.erro || 'sem resposta'); e.frase = true; throw e; }                                 // a frase já vem pronta do servidor
     envBlob = wav; // só agora vira o “Último enviado”
     if (envAudio) { envAudio.pause(); URL.revokeObjectURL(envAudio.src); }
     envAudio = null; envQuando = '';
     const agora = new Date().toISOString();
     if (j.pergunta) { dados.ultimaPergunta = { quando: agora, texto: j.pergunta, mime: 'audio/wav' }; atualizarFita(); }   // "Último enviado" já com o que ela ouviu
-    if (j.vozDepois) {
-      // O texto dela chega antes, mas fica guardado: só aparece no balão quando a voz começa a tocar (sem estragar a surpresa).
-      clearInterval(envioRelogio); envioTxt.textContent = '🎙 Gravando a resposta…';
-      const w0 = parseFloat(envioBarra.style.width) || 60, t1 = Date.now();
-      envioRelogio = setInterval(() => { envioBarra.style.width = (w0 + (97 - w0) * (1 - Math.exp(-(Date.now() - t1) / 4000))).toFixed(1) + '%'; }, 300);
-      const fp = document.getElementById('fPlay'); fp.classList.add('carregando'); fp.classList.remove('pronto');
-      document.getElementById('fInfo').textContent = '🎙 Gravando a voz dela…';
-      try {
-        const tVoz = Date.now();
-        const enderecoVoz = url + (url.includes('?') ? '&' : '?') + 'voz=' + encodeURIComponent(j.conversa || '1');
-        let j2 = await jsonComPrazo(enderecoVoz, { cache: 'no-store' });
-        for (let i = 0; i < 4 && j2.repetir && origem === conexao; i++) {
-          await new Promise((ok) => setTimeout(ok, 500 * (i + 1)));
-          j2 = await jsonComPrazo(enderecoVoz, { cache: 'no-store' });
-        }
-        if (origem !== conexao) return;
-        diag('2ª parte', { ms: Date.now() - tVoz, ok: !!j2.b64, kb: j2.b64 ? Math.round(j2.b64.length * .75 / 1024) : 0, erro: j2.erro || '' });
-        if (!j2.b64) { const x = new Error(j2.erro || 'sem voz'); x.semVoz = !!j2.texto; throw x; }
-        j = Object.assign({}, j, j2);
-      } catch (e) {                                                  // a voz falhou de vez: a resposta escrita; só a conexão: espera o ▶
-        progresso(false); conversando = false;
-        aviso(e.semVoz ? j.texto : 'Ela respondeu, mas a voz não chegou. Toque ▶ embaixo para ouvir.', e.semVoz ? 40 : 12);
-        document.getElementById('fInfo').textContent = 'A voz não chegou. Toque ▶ para tentar ouvir.';
-        try { carregar(); } catch (x) { /* nada */ }                 // atualiza o player com a última fala guardada
-        return;
-      } finally { fp.classList.remove('carregando'); }
-    }
     const quando = j.quando || agora;
     dados.ultimaFala = { quando: quando, texto: j.texto, pergunta: j.pergunta, estagio: j.estagio, fase: j.fase || dados.fase };
     dados.ultimaPergunta = { quando: quando, texto: j.pergunta, mime: 'audio/wav' };
@@ -1236,6 +1182,7 @@ async function enviarGravacao() {
   } catch (e) {
     progresso(false); conversando = false;
     if (e && e.vazio) { somGravador('cancela'); aviso('Não ouvi nada 🙉 Segure MIC e fale pertinho do celular.', 8); diag('cancelado: sem fala'); }   // nem envia, nem responde
+    else if (e && e.frase) { aviso(e.message, 12); diag('conversa recusada', { msg: String(e.message || '').slice(0, 120) }); }
     else { aviso('Não consegui falar com ela agora: ' + (e.message || 'erro'), 10); diag('erro conversa', { msg: String(e.message || '').slice(0, 120) }); }
   }
   finally {
@@ -1288,7 +1235,7 @@ function mapa() {
   const conts = new Set(ps.filter((x) => x.visitado && x.continente).map((x) => x.continente)), contsT = new Set(ps.map((x) => x.continente).filter(Boolean));
   document.getElementById('mapaLead').textContent = pl(vis, 'país visitado', 'países visitados') + ' de ' + total + (contsT.size ? ' · ' + conts.size + ' de ' + contsT.size + ' continentes' : '') + '. Ela mora ' + (s.pais ? emPais(s.pais) : 'em —') + '.';
   document.getElementById('pass').innerHTML = ps.map((x) => `<div class="selo${x.visitado ? ' v' : ''}${x.casa || norm(x.pais) === norm(s.pais) ? ' casa' : ''}"><span class="bandeira" style="grid-row:1/3;grid-column:1">${paisDe(x.pais).band}</span><b>${esc_(x.pais)}</b><span>${x.visitado ? '✔ carimbado · ' : ''}${fmt(x.lidos)} de ${pl(x.livros, 'livro', 'livros')}</span></div>`).join('') ||
-    '<p class="nota">O passaporte aparece quando a planilha responder.</p>';
+    '<p class="nota">O passaporte aparece quando o banco responder.</p>';
   const porCont = {};
   ps.forEach((x) => { if (!x.continente) return; const c = porCont[x.continente] = porCont[x.continente] || { t: 0, v: 0 }; c.t++; if (x.visitado) c.v++; });
   const pr = dados && dados.proximo, novo = pr && pr.pais && !ps.some((x) => x.visitado && norm(x.pais) === norm(pr.pais));
@@ -1314,7 +1261,7 @@ function quadroPainel() {
   const todos = (dados && dados.porDia) || [], dias = todos.slice(-30);
   calendario(todos);
   const p = (dados && dados.painel) || {}, secs = (dados && dados.secoes) || [], rec = (dados && dados.recordes) || {};
-  document.getElementById('painelLead').textContent = p.lidas !== undefined ? fmt(p.lidas) + ' páginas lidas · ' + pct(p.pct, 1) + ' do roteiro' : 'Os números aparecem quando a planilha responder.';
+  document.getElementById('painelLead').textContent = p.lidas !== undefined ? fmt(p.lidas) + ' páginas lidas · ' + pct(p.pct, 1) + ' do roteiro' : 'Os números aparecem quando o banco responder.';
   const max = Math.max(1, ...dias.map((x) => x.p), p.media30 || 0);
   document.getElementById('barras').innerHTML = dias.map((x) => `<i class="${x.p ? '' : 'z'}" style="height:${(100 * x.p / max).toFixed(1)}%" title="${diaMes(x.d)}: ${x.p} págs."></i>`).join('') +
     (p.media30 ? `<div class="media" style="bottom:${(100 * p.media30 / max).toFixed(1)}%"><span>média ${fmt(p.media30, 1)}</span></div>` : '');
@@ -1362,7 +1309,7 @@ document.getElementById('versaoNova').addEventListener('click', () => location.r
 addEventListener('load', () => setTimeout(checarVersao, 3000));
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checarVersao(); });
 
-// ---------- ligação com a planilha ----------
+// ---------- ligação com o banco (estado e conversa do Supabase; a planilha do Apps Script saiu, #254) ----------
 const fonte = (txt, vivo) => {
   document.getElementById('fonteTxt').textContent = txt;
   ['pt', 'led'].forEach((id) => document.getElementById(id).classList.toggle('vivo', !!vivo));
@@ -1414,30 +1361,7 @@ function mostrarCopia() {
   return null;
 }
 
-// Uma resposta da ligação antiga não pode restaurar dados ou áudio após a troca.
-function trocarApi(url, carregarAgora = true) {
-  if (carregarAgora && url) guarda.por('apiDesligada', null);
-  if (url !== guarda.ler('api')) {
-    conexao++;
-    clearTimeout(retentativa);
-    consulta?.abort();
-    consulta = null;
-    guarda.por('api', url);
-    guarda.por('ultimo', null);
-    guarda.por('visto', null);
-    teste = null;
-    dados = null;
-    for (const player of [falaAudio, envAudio]) {
-      if (player) { player.pause(); URL.revokeObjectURL(player.src); }
-    }
-    falaAudio = envAudio = envBlob = null;
-    falaQuando = envQuando = '';
-  }
-  if (carregarAgora) return carregar();
-}
-
-// Sincronizando com a planilha: o 2º LED pisca verde e a tela mostra uma etiqueta (grande, se ainda não há dados no aparelho).
-// Fica até o servidor do Google acordar e responder (às vezes leva alguns segundos).
+// Sincronizando com o banco: o 2º LED pisca verde e a tela mostra uma etiqueta (grande, se ainda não há dados no aparelho).
 let sincFim = null;
 function sinc(estado, texto, grande) {
   if (typeof document === 'undefined') return;                   // simulador sem página
@@ -1450,57 +1374,51 @@ function sinc(estado, texto, grande) {
   led.classList.add(estado === 'ok' ? 'sincronizou' : 'falhou');      // aceso por um instante: deu certo (verde) ou não (âmbar)
   sincFim = setTimeout(() => led.classList.remove('sincronizou', 'falhou'), estado === 'ok' ? 1500 : 6000);
 }
-// Etapa 2 do FlipKin: o mesmo estado, lido do banco (rápido). A conversa e tudo o mais seguem vindo da planilha;
-// se o banco falhar ou demorar, nada muda: o app espera a planilha como antes. A chave é a mesma do link (?t=), mas
-// vai ao banco num cabeçalho, e não no endereço, para não ficar em registros de acesso (FlipKin, Issue #41).
-const BANCO = 'https://idgsnldpvvvnylioahox.supabase.co/functions/v1/estado';
+// O console lê o estado (função estado) e conversa (função conversa) do banco do app. A chave e o banco são os do app, que
+// vive na mesma origem: flipkin.chave e flipkin.banco. O banco só guarda o SHA-256 da chave, e ela vai num cabeçalho, não
+// no endereço, para não ficar em registros de acesso (FlipKin, Issue #41).
+const FUNCOES = {
+  teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/',
+  producao: 'https://idgsnldpvvvnylioahox.supabase.co/functions/v1/',
+};
+function ligacao() {
+  let chave = null, qual = null;
+  try { chave = localStorage.getItem('flipkin.chave'); qual = localStorage.getItem('flipkin.banco'); } catch (e) { /* sem armazenamento */ }
+  if (/^[0-9a-f]{64}$/.test(chave || '')) return { chave, base: FUNCOES[qual] || FUNCOES.teste };
+  const antiga = chaveBanco(guarda.ler('api'));                  // aparelho que já tinha o link da planilha: só a chave é aproveitada (produção)
+  return antiga ? { chave: antiga, base: FUNCOES.producao } : null;
+}
+const chaveDoApp = () => { const l = ligacao(); return l && l.chave; };
 // Versão do app no console (canto oposto ao OFF/ON). Ganha "· BD" quando o banco do FlipKin respondeu nesta abertura.
 let bancoRespondeu = false;
 function mostrarVersao() {
   const el = typeof document !== 'undefined' && document.getElementById('versaoApp'); if (!el) return;
   el.textContent = 'v' + VERSAO_PET + (bancoRespondeu ? ' · BD' : '');
   const ln = document.getElementById('appVersao'); if (ln) ln.textContent = 'Versão do pet: ' + VERSAO_PET;
-  el.title = bancoRespondeu ? 'Estado também lido do banco do FlipKin' : 'Estado lido da planilha';
+  el.title = bancoRespondeu ? 'Estado lido do banco do FlipKin' : 'Estado ainda não lido do banco';
 }
 mostrarVersao();
 function chaveBanco(api) { const m = String(api || '').match(/[?&]t=([0-9a-f]{64})(?:[&#]|$)/); return m ? m[1] : null; }
 async function carregar(tentativa = 0) {
   if (consulta) return;
   clearTimeout(retentativa);
-  const url = guarda.ler('api');
-  const copia = !dados || !url ? mostrarCopia() : guarda.ler('ultimo');
+  const lig = ligacao();
+  const copia = !dados || !lig ? mostrarCopia() : guarda.ler('ultimo');
   const dataCopia = copia && Date.parse(copia.geradoEm);
   const salvoEm = Number.isFinite(dataCopia) ? ' · dados de ' + hhmm(new Date(dataCopia)) : '';
-  if (!url) {
-    fonte(copia ? 'Últimos dados salvos neste aparelho' + salvoEm : FOTO_TXT + '. Ligue à planilha em Ajustes, na aba Card.', false);
-    if (!copia && matchMedia('(display-mode: standalone)').matches) abrirAjustes();
-    return;
-  }
-  fonte((tentativa ? 'Tentando de novo…' : 'Buscando na planilha…') + salvoEm, false);
-  sinc('on', tentativa ? 'TENTANDO DE NOVO' : (copia ? 'SINCRONIZANDO' : 'CONECTANDO À PLANILHA'), !copia);
+  if (!lig) { fonte(copia ? 'Últimos dados salvos neste aparelho' + salvoEm : FOTO_TXT + '. Entre no app para ver os seus dados.', false); return; }
+  fonte((tentativa ? 'Tentando de novo…' : 'Buscando seus dados…') + salvoEm, false);
+  sinc('on', tentativa ? 'TENTANDO DE NOVO' : (copia ? 'SINCRONIZANDO' : 'CONECTANDO'), !copia);
   const ctrl = new AbortController();
   consulta = ctrl;
   const limite = setTimeout(() => ctrl.abort(), 12000);
-  const cb = !tentativa && chaveBanco(url);
-  const t0Banco = Date.now();
-  if (cb) jsonComPrazo(BANCO, { cache: 'no-store', headers: { 'x-flipkin-chave': cb } }, 8000).then((b) => {
-    const valido = !b?.erro && estadoValido(b);
-    diag(valido ? 'banco respondeu' : 'banco recusou', { ms: Date.now() - t0Banco, erro: b?.erro || null, antesDaPlanilha: consulta === ctrl });
-    if (valido) { bancoRespondeu = true; mostrarVersao(); }
-    if (consulta !== ctrl || !valido) return;   // a planilha já respondeu, ou o banco não serve: segue como antes
-    aplicar(b, 'api'); guarda.por('ultimo', b); exemplo(false);
-    fonte('Ao vivo pelo banco · conferindo a planilha…', true);
-    diag('estado pelo banco', {});
-  }).catch((e) => diag('banco indisponível; seguindo pela planilha', { erro: String(e && e.message || e) }));
+  const t0 = Date.now();
   try {
-    const d = await jsonComPrazo(url, { cache: 'no-store', signal: ctrl.signal });
+    const d = await jsonComPrazo(lig.base + 'estado', { cache: 'no-store', headers: { 'x-flipkin-chave': lig.chave }, signal: ctrl.signal });
     if (consulta !== ctrl) return;
-    if (d?.erro === 'chave') {
-      sinc('erro');
-      fonte('A chave não confere. Mande /traca link de novo.' + salvoEm, false);
-      return;
-    }
-    if (!estadoValido(d)) throw new Error('resposta inválida da planilha');
+    if (!estadoValido(d)) throw new Error('resposta inválida do banco');
+    bancoRespondeu = true; mostrarVersao();
+    diag('estado pelo banco', { ms: Date.now() - t0 });
     aplicar(d, 'api');
     guarda.por('ultimo', d);
     exemplo(false);
@@ -1508,13 +1426,17 @@ async function carregar(tentativa = 0) {
     sinc('ok');
   } catch (e) {
     if (consulta !== ctrl) return;
+    if (/HTTP 401/.test(e.message || '')) {                         // o banco não reconhece a chave: tentar de novo não adianta
+      sinc('erro'); fonte('A chave não confere. Entre no app de novo.' + salvoEm, false);
+      return;
+    }
     mostrarCopia();
     if (tentativa < RETENTATIVAS.length) {
-      fonte('A planilha está demorando… tentando de novo' + salvoEm, false);
-      sinc('on', 'PLANILHA DEMORANDO…', !copia);
+      fonte('O banco está demorando… tentando de novo' + salvoEm, false);
+      sinc('on', 'BANCO DEMORANDO…', !copia);
       retentativa = setTimeout(() => carregar(tentativa + 1), RETENTATIVAS[tentativa]);
     } else {
-      fonte('Sem conexão com a planilha' + salvoEm + '. Toque em Atualizar agora, nos Ajustes.', false);
+      fonte('Sem conexão com o banco' + salvoEm + '. Toque em Atualizar agora, nos Ajustes.', false);
       sinc('erro');
     }
   } finally {
@@ -1528,57 +1450,6 @@ function abrirAjustes() {
   ir(largo() ? 1 : 1, false);
 }
 document.getElementById('bAtu').addEventListener('click', () => { teste = null; carregar(); });
-(() => {
-  const m = location.hash.match(/(?:^#|[#&])api=([^&#]+)/);       // o Telegram acrescenta dados dele depois
-  if (!m) return;
-  try {
-    const v = decodeURIComponent(m[1]);
-    const desligada = guarda.ler('apiDesligada');                 // só o endereço que você desligou fica bloqueado
-    if (desligada && (desligada === true || desligada === v)) return;   // um link novo (ex.: depois de /traca nova chave) liga de novo
-    if (okApi(v)) { guarda.por('apiDesligada', null); trocarApi(v, false); }
-  } catch (e) { /* link quebrado: ignora */ }
-  // O link fica na barra de propósito: o "Adicionar ao Dock" do Safari leva o endereço inteiro, e o app instalado já
-  // abre ligado (ele não enxerga o que o Safari guardou). A chave vem depois do #, que nunca vai para o servidor.
-})();
-const iApi = document.getElementById('iApi'), cfgMsg = document.getElementById('cfgMsg');
-iApi.value = guarda.ler('api') || '';
-document.getElementById('fCfg').addEventListener('submit', (e) => {
-  e.preventDefault();
-  const v = iApi.value.trim();
-  if (!okApi(v)) { cfgMsg.textContent = 'Cole o endereço da API enviado por /traca link.'; return; }
-  cfgMsg.textContent = 'Salvo neste aparelho.';
-  trocarApi(v);
-});
-function okApi(v) {
-  try {
-    const url = new URL(v);
-    return url.protocol === 'https:' && !url.username && !url.password &&
-      ['script.google.com', 'script.googleusercontent.com'].includes(url.host) &&
-      !!url.searchParams.get('t');
-  } catch (e) { return false; }
-}
-document.getElementById('bColar').addEventListener('click', async () => {
-  try {
-    let v = (await navigator.clipboard.readText()).trim();
-    const m = v.match(/[#&]api=([^&#\s]+)/); if (m) v = decodeURIComponent(m[1]);     // aceita também o link do app inteiro
-    if (!okApi(v)) { cfgMsg.textContent = 'O que está copiado não é o endereço do /traca link. Copie o endereço da API ou o link inteiro e toque em Colar de novo.'; return; }
-    iApi.value = v; cfgMsg.textContent = 'Ligado! Buscando seus dados…'; trocarApi(v);
-  } catch (e) { cfgMsg.textContent = 'Não consegui ler o que foi copiado. Cole no campo acima (Cmd+V) e toque em Salvar e ligar.'; }
-});
-document.getElementById('bVer').addEventListener('click', (e) => { const ver = iApi.type === 'password'; iApi.type = ver ? 'text' : 'password'; e.currentTarget.textContent = ver ? 'Esconder' : 'Mostrar'; });
-function desligarApi() {
-  guarda.por('apiDesligada', guarda.ler('api') || true);
-  const url = new URL(location.href);
-  const partes = url.hash.slice(1).split('&').filter((p) => !p.startsWith('api='));
-  url.hash = partes.join('&');
-  try { history.replaceState(history.state, '', url); } catch (e) { /* a preferência local ainda bloqueia a reconexão */ }
-  return trocarApi(null);
-}
-document.getElementById('bTirar').addEventListener('click', () => {
-  iApi.value = '';
-  cfgMsg.textContent = 'Desligado: o endereço foi apagado deste aparelho.';
-  desligarApi();
-});
 
 // ---------- animações dos eventos ----------
 function evoluir() {                                   // mudança de fase: pisca, reaparece nova e comemora
@@ -1600,7 +1471,7 @@ function banquete(paisAntigo) {
   bip(2000, 60, 6);
 }
 
-// ---------- experimentar outros estados (não muda nada na planilha) ----------
+// ---------- experimentar outros estados (não muda nada nos seus dados) ----------
 const FASES = ['ovo', 'larvinha', 'lagarta', 'casulo', 'mariposa', 'sabia', 'campea'], FASE_NOME = ['Ovo', 'Larvinha', 'Lagarta leitora', 'Casulo', 'Mariposa', 'Mariposa sábia', 'Mariposa-atlas'];
 const TESTES = {
   fome: () => ({ estado: 'fome', fome: 0, bolinhas: 1, luz: true, luzAuto: false }),
