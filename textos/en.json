@@ -792,7 +792,8 @@
       "mundo_alt": "Dot world map: {lidos} of {total} countries with reading",
       "leg_lido": "READ",
       "leg_roteiro": "IN A ROUTE",
-      "leg_outro": "NOT YET"
+      "leg_outro": "NOT YET",
+      "leg_casa": "YOU"
     },
     "mais": {
       "titulo": "More"

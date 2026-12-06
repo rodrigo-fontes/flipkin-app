@@ -792,7 +792,8 @@
       "mundo_alt": "Mapamundi de puntos: {lidos} de {total} países con lectura",
       "leg_lido": "LEÍDO",
       "leg_roteiro": "EN LA RUTA",
-      "leg_outro": "AÚN NO"
+      "leg_outro": "AÚN NO",
+      "leg_casa": "TÚ"
     },
     "mais": {
       "titulo": "Más"

@@ -1,12 +1,12 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg } from './mapa.mjs?v=31cd084';
-import * as D from './dados.js?v=31cd084';
-import { t, num, data, diasDaSemana } from './textos.js?v=31cd084';
-import { esc } from './ui.js?v=31cd084';
-import { ESPECIES } from '../../pets/especies.mjs?v=31cd084';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=31cd084';
-import { VERSAO_APP } from './versoes.mjs?v=31cd084';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=ca1e5cd';
+import * as D from './dados.js?v=ca1e5cd';
+import { t, num, data, diasDaSemana } from './textos.js?v=ca1e5cd';
+import { esc } from './ui.js?v=ca1e5cd';
+import { ESPECIES } from '../../pets/especies.mjs?v=ca1e5cd';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=ca1e5cd';
+import { VERSAO_APP } from './versoes.mjs?v=ca1e5cd';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -535,8 +535,8 @@ export function mapa(E) {
   return topo(E, t('app.mapa.titulo'), t('app.mapa.sub')) + `<div class="miolo">
     <section class="cartao heroi linha" style="gap:16px">${ico('mapa', '#ffd23f')}<div style="flex:1"><p class="rot">${esc(t('app.mapa.paises'))}</p><b class="grande">${vistos.length}/${total}</b>
       <div class="barra" role="img" aria-label="${pct}%"><i style="width:${pct}%"></i></div></div></section>
-    <section class="cartao mundo-cartao">${mundoSvg(vistos, planejados, null, t('app.mapa.mundo_alt', { lidos: num(vistos.length), total: num(total) }))}
-      <p class="mundo-leg"><span><i class="l"></i>${esc(t('app.mapa.leg_lido'))}</span><span><i class="r"></i>${esc(t('app.mapa.leg_roteiro'))}</span><span><i class="o"></i>${esc(t('app.mapa.leg_outro'))}</span></p></section>
+    <section class="cartao mundo-cartao">${mundoSvg(vistos, planejados, paisDoFuso(E.pessoa.fuso), t('app.mapa.mundo_alt', { lidos: num(vistos.length), total: num(total) }))}
+      <p class="mundo-leg"><span><i class="l"></i>${esc(t('app.mapa.leg_lido'))}</span><span><i class="r"></i>${esc(t('app.mapa.leg_roteiro'))}</span><span><i class="o"></i>${esc(t('app.mapa.leg_outro'))}</span>${paisDoFuso(E.pessoa.fuso) ? `<span><i class="c"></i>${esc(t('app.mapa.leg_casa'))}</span>` : ''}</p></section>
     <p class="rot">${esc(t('app.mapa.passaporte'))}</p>
     <div class="paises">${vistos.map((p, i) => pais(p, i, true)).join('')}${planejados.map((p, i) => pais(p, i, false)).join('')}</div>
   </div>`;
