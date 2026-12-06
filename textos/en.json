@@ -1472,6 +1472,10 @@
           "t": "Roadmap",
           "intro": "A roadmap is a list of books with a deadline. FlipKin works out the pace so you get there."
         },
+        "roteiro_cartucho": {
+          "t": "Cartridge",
+          "intro": "The cartridge page: the big case on the left and the roadmap actions on the right (on the phone, one under the other)."
+        },
         "roteiro_novo": {
           "t": "New roadmap",
           "intro": "Building a roadmap takes three steps: name, books and reading order."
@@ -1568,7 +1572,7 @@
         },
         "r_resumo": {
           "t": "Roadmap summary",
-          "d": "Shows the current roadmap, when it ends, how many pages a day you need to read and what is already read. If you have other roadmaps, tap their names to see one at a time."
+          "d": "Shows the current roadmap, when it ends, how many pages a day you need to read and what is already read. If you have other roadmaps, tap their names (or the cartridge, with the console on) to see one at a time; the cartridge opens its page."
         },
         "r_livros": {
           "t": "Roadmap books",
@@ -1585,10 +1589,6 @@
         "r_instalar": {
           "t": "Install on the console",
           "d": "Installing makes this the current roadmap. The previous one stays on the shelf with everything you read. You can turn the notice off in Settings."
-        },
-        "r_capinha": {
-          "t": "Case and insert",
-          "d": "The cartridge sheet shows a case. With an insert (one of four artworks) you switch between Front, Back and Open, or tap the cover to flip it. Create insert, Change artwork and Remove insert change the art; without an insert the case is transparent."
         },
         "r_novo": {
           "t": "New roadmap",
@@ -1761,8 +1761,27 @@
         "g_ajuda": {
           "t": "Help and tour",
           "d": "The ? opens this help, always for the screen you are on. The button below replays the full tour of the app."
+        },
+        "c_capinha": {
+          "t": "Case and insert",
+          "d": "The cartridge sheet shows a case. With an insert (one of four artworks) you switch between Front, Back and Open, or tap the cover to flip it. Create insert, Change artwork and Remove insert change the art; without an insert the case is transparent."
+        },
+        "c_acoes": {
+          "t": "Keep reading and See the books",
+          "d": "Keep reading opens the reading log for the book in progress. See the books scrolls down to the list. Edit roadmap, Send cartridge and Put on the console complete the column."
+        },
+        "c_livros": {
+          "t": "Roadmap books",
+          "d": "Below the case are the sections with the books, what is already read and the expected end date. Tap a book to open its sheet."
         }
       }
+    },
+    "cartucho_pg": {
+      "neste": "IN THIS ROADMAP",
+      "continuar": "KEEP READING",
+      "ver_livros": "SEE THE BOOKS",
+      "colocar": "PUT ON THE CONSOLE",
+      "nota": "Send cartridge sends a copy of the roadmap, without your readings, to another person."
     }
   },
   "avulso": {

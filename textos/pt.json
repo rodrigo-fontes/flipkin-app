@@ -1472,6 +1472,10 @@
           "t": "Roteiro",
           "intro": "Um roteiro é uma lista de livros com prazo. O FlipKin calcula o ritmo para você chegar lá."
         },
+        "roteiro_cartucho": {
+          "t": "Cartucho",
+          "intro": "A página do cartucho: a capinha grande à esquerda e as ações do roteiro à direita (no celular, uma embaixo da outra)."
+        },
         "roteiro_novo": {
           "t": "Novo roteiro",
           "intro": "Montar um roteiro leva três passos: nome, livros e ordem de leitura."
@@ -1568,7 +1572,7 @@
         },
         "r_resumo": {
           "t": "Resumo do roteiro",
-          "d": "Mostra o roteiro atual, quando ele termina, quantas páginas por dia você precisa ler e o que já foi lido. Se você tem outros roteiros, toque no nome deles para ver um de cada vez."
+          "d": "Mostra o roteiro atual, quando ele termina, quantas páginas por dia você precisa ler e o que já foi lido. Se você tem outros roteiros, toque no nome (ou no cartucho, com o console ligado) para ver um de cada vez; o cartucho abre a página dele."
         },
         "r_livros": {
           "t": "Livros do roteiro",
@@ -1585,10 +1589,6 @@
         "r_instalar": {
           "t": "Instalar no console",
           "d": "Instalar faz deste o roteiro atual. O anterior fica guardado na estante, com tudo o que você leu. O aviso pode ser desligado em Ajustes."
-        },
-        "r_capinha": {
-          "t": "Capinha e encarte",
-          "d": "A folha do cartucho mostra uma capinha. Com encarte (uma das quatro artes), você alterna Frente, Verso e Aberta, ou toca na capa para virar. Criar encarte, Trocar a arte e Tirar o encarte mudam a arte; sem encarte, a capinha é transparente."
         },
         "r_novo": {
           "t": "Novo roteiro",
@@ -1761,8 +1761,27 @@
         "g_ajuda": {
           "t": "Ajuda e passeio",
           "d": "O ? abre esta ajuda, sempre da tela em que você está. O botão abaixo refaz o passeio completo pelo app."
+        },
+        "c_capinha": {
+          "t": "Capinha e encarte",
+          "d": "A folha do cartucho mostra uma capinha. Com encarte (uma das quatro artes), você alterna Frente, Verso e Aberta, ou toca na capa para virar. Criar encarte, Trocar a arte e Tirar o encarte mudam a arte; sem encarte, a capinha é transparente."
+        },
+        "c_acoes": {
+          "t": "Continuar lendo e Ver os livros",
+          "d": "Continuar lendo abre o registro de leitura do livro em andamento. Ver os livros desce a página até a lista. Editar roteiro, Enviar cartucho e Colocar no console completam a coluna."
+        },
+        "c_livros": {
+          "t": "Livros do roteiro",
+          "d": "Abaixo da capinha estão as seções com os livros, o que já foi lido e a data prevista de término. Toque num livro para abrir a ficha."
         }
       }
+    },
+    "cartucho_pg": {
+      "neste": "NESTE ROTEIRO",
+      "continuar": "CONTINUAR LENDO",
+      "ver_livros": "VER OS LIVROS",
+      "colocar": "COLOCAR NO CONSOLE",
+      "nota": "Enviar cartucho manda uma cópia do roteiro, sem as suas leituras, para outra pessoa."
     }
   },
   "avulso": {

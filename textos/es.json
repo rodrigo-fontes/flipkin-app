@@ -1472,6 +1472,10 @@
           "t": "Hoja de ruta",
           "intro": "Una hoja de ruta es una lista de libros con plazo. FlipKin calcula el ritmo para que llegues."
         },
+        "roteiro_cartucho": {
+          "t": "Cartucho",
+          "intro": "La página del cartucho: la carcasa grande a la izquierda y las acciones de la hoja de ruta a la derecha (en el móvil, una debajo de la otra)."
+        },
         "roteiro_novo": {
           "t": "Nueva hoja de ruta",
           "intro": "Armar una hoja de ruta lleva tres pasos: nombre, libros y orden de lectura."
@@ -1568,7 +1572,7 @@
         },
         "r_resumo": {
           "t": "Resumen de la hoja de ruta",
-          "d": "Muestra la hoja de ruta actual, cuándo termina, cuántas páginas por día necesitas leer y lo que ya se leyó. Si tienes otras hojas de ruta, toca sus nombres para ver una por una."
+          "d": "Muestra la hoja de ruta actual, cuándo termina, cuántas páginas por día necesitas leer y lo que ya se leyó. Si tienes otras hojas de ruta, toca sus nombres (o el cartucho, con la consola encendida) para ver una por una; el cartucho abre su página."
         },
         "r_livros": {
           "t": "Libros de la hoja de ruta",
@@ -1585,10 +1589,6 @@
         "r_instalar": {
           "t": "Instalar en la consola",
           "d": "Instalar convierte esta en la hoja de ruta actual. La anterior queda en la estante con todo lo que leíste. Puedes apagar el aviso en Ajustes."
-        },
-        "r_capinha": {
-          "t": "Carcasa y encarte",
-          "d": "La hoja del cartucho muestra una carcasa. Con encarte (una de cuatro artes) alternas entre Frente, Reverso y Abierta, o tocas la portada para darle la vuelta. Crear encarte, Cambiar el arte y Quitar el encarte cambian el arte; sin encarte, la carcasa es transparente."
         },
         "r_novo": {
           "t": "Nueva hoja de ruta",
@@ -1761,8 +1761,27 @@
         "g_ajuda": {
           "t": "Ayuda y recorrido",
           "d": "El ? abre esta ayuda, siempre de la pantalla en que estás. El botón de abajo repite el recorrido completo por la app."
+        },
+        "c_capinha": {
+          "t": "Carcasa y encarte",
+          "d": "La hoja del cartucho muestra una carcasa. Con encarte (una de cuatro artes) alternas entre Frente, Reverso y Abierta, o tocas la portada para darle la vuelta. Crear encarte, Cambiar el arte y Quitar el encarte cambian el arte; sin encarte, la carcasa es transparente."
+        },
+        "c_acoes": {
+          "t": "Seguir leyendo y Ver los libros",
+          "d": "Seguir leyendo abre el registro de lectura del libro en curso. Ver los libros baja hasta la lista. Editar hoja de ruta, Enviar cartucho y Poner en la consola completan la columna."
+        },
+        "c_livros": {
+          "t": "Libros de la hoja de ruta",
+          "d": "Debajo de la carcasa están las secciones con los libros, lo ya leído y la fecha prevista de término. Toca un libro para abrir su ficha."
         }
       }
+    },
+    "cartucho_pg": {
+      "neste": "EN ESTA HOJA DE RUTA",
+      "continuar": "SEGUIR LEYENDO",
+      "ver_livros": "VER LOS LIBROS",
+      "colocar": "PONER EN LA CONSOLA",
+      "nota": "Enviar cartucho manda una copia de la hoja de ruta, sin tus lecturas, a otra persona."
     }
   },
   "avulso": {
