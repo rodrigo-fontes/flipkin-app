@@ -3,7 +3,7 @@
 /* Linguagem visual da landing (flipkin-site, telas do design "landing conceito 2"): noite e lilás, Russo One nos títulos,
    Silkscreen nos rótulos e botões, Inter no texto, cartões translúcidos, botão amarelo com sombra coral, linhas de TV. */
 :root{--noite:#1d1b3a;--noite2:#2a2270;--tinta:#2e2b6e;--lilas:#8f82ff;--lc:#c9c2ff;--papel:#fdfaf0;--coral:#e85a3c;--am:#ffd23f;--vd:#4fae32;--az:#3aa6e8;--lcd:#c9cfa0;--lt:#2f3a1f;--tx:#f1efff;--tx2:#e2deff;--apagado:#9d97d9;
-  --pixel:Silkscreen,ui-monospace,monospace;--titulo:'Russo One',system-ui,sans-serif;--corpo:Inter,system-ui,-apple-system,'Segoe UI',sans-serif}
+  --pixel:Silkscreen,ui-monospace,monospace;--titulo:'Russo One',system-ui,sans-serif;--corpo:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;--nota:Kalam,'Comic Sans MS',cursive}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:#0f0e22;color:var(--tx);font:15px/1.45 var(--corpo);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;height:100dvh}
@@ -23,7 +23,7 @@ main::-webkit-scrollbar{display:none}
 .voltar{border:0;background:none;color:var(--lc);font:22px var(--titulo);padding:0 4px 0 0;line-height:1}
 .miolo{padding:4px 16px 96px;display:flex;flex-direction:column;gap:11px}
 .cartao{background:rgba(255,255,255,.06);border:1.5px solid rgba(201,194,255,.18);border-radius:16px;padding:13px 14px}
-.rot{margin:0 0 6px;font:9.5px var(--pixel);letter-spacing:.14em;color:var(--lc)}
+.rot{margin:0 0 6px;font:10px var(--pixel);letter-spacing:.14em;color:var(--lc)}
 .forte{font-weight:600;font-size:15px}
 .fraco{font-size:12.5px;color:var(--tx2)}
 .fraco a,.linha a{color:var(--am);text-decoration:underline;text-underline-offset:2px}   /* links de texto (política de privacidade): o azul padrão some no fundo escuro */
@@ -32,7 +32,7 @@ main::-webkit-scrollbar{display:none}
 .tile{padding:12px 13px;border-radius:14px;background:rgba(255,255,255,.06);border:1.5px solid rgba(201,194,255,.18)}
 .tile b{display:block;font:22px var(--titulo);margin-top:4px}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
-.chip{flex:none;padding:7px 11px;border-radius:999px;border:0;font:9.5px var(--pixel);letter-spacing:.06em;background:rgba(255,255,255,.08);color:#e2deff}
+.chip{flex:none;padding:7px 11px;border-radius:999px;border:0;font:10px var(--pixel);letter-spacing:.06em;background:rgba(255,255,255,.08);color:#e2deff}
 .chip[aria-pressed=true]{background:var(--am);color:var(--noite)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 18px;border:0;border-radius:12px;background:var(--am);color:var(--noite);font:12px var(--pixel);letter-spacing:.04em;box-shadow:4px 4px 0 var(--coral);text-transform:uppercase}
 .btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--coral)}
@@ -54,8 +54,8 @@ main::-webkit-scrollbar{display:none}
 .capa .c{position:relative;width:96px;height:130px;border-radius:4px 7px 7px 4px;box-shadow:3px 3px 0 rgba(0,0,0,.35);overflow:hidden;text-align:left}
 .capa .c::before{content:'';position:absolute;left:5px;top:0;bottom:0;width:2px;background:rgba(0,0,0,.2)}
 .capa .c::after{content:'';position:absolute;left:12px;right:7px;top:10px;height:2px;background:#fff;opacity:.6}
-.capa .c span{position:absolute;left:10px;right:5px;bottom:7px;padding:4px 5px;border-radius:3px;background:rgba(20,18,46,.78);font:7.5px/1.25 var(--pixel);color:#fff}
-.capa .c span em{display:block;margin-top:3px;font:7.5px var(--corpo);font-style:normal;color:#e2deff}
+.capa .c span{position:absolute;left:10px;right:5px;bottom:7px;padding:4px 5px;border-radius:3px;background:rgba(20,18,46,.78);font:8px/1.25 var(--pixel);color:#fff}
+.capa .c span em{display:block;margin-top:3px;font:8px var(--corpo);font-style:normal;color:#e2deff}
 .selo{position:absolute;top:6px;right:4px;padding:3px 6px;border-radius:6px;font:8px var(--pixel);letter-spacing:.04em;color:#fff}
 .lombada{width:8px;height:22px;border-radius:2px;flex:none}
 .linha{display:flex;align-items:center;gap:10px}
@@ -95,9 +95,9 @@ nav.abas button[aria-selected=true]{color:var(--am)}
 .papel{position:relative;background:var(--papel);color:#2a2566;border-radius:6px;padding:16px 14px 10px;box-shadow:4px 4px 0 rgba(0,0,0,.3);transform:rotate(-.6deg)}
 .papel:nth-child(even){transform:rotate(.7deg)}
 .papel .fita{position:absolute;top:-7px;left:50%;width:56px;height:14px;transform:translateX(-50%) rotate(-3deg);opacity:.85}
-.papel blockquote{margin:0;display:block;font:italic 15px/1.45 Georgia,serif;quotes:'“' '”'}
+.papel blockquote{margin:0;display:block;font:16px/1.4 var(--nota);quotes:'“' '”'}
 .papel figcaption{align-items:center;display:flex;justify-content:space-between;margin-top:8px;font:8px var(--pixel);letter-spacing:.08em;color:#6b65a8}
-.marca-texto{background:var(--papel);color:#222;border-radius:6px;padding:14px 12px;font:15px/1.9 Georgia,serif;transform:rotate(-.6deg)}
+.marca-texto{background:var(--papel);color:#222;border-radius:6px;padding:14px 12px;font:16px/1.8 var(--nota);transform:rotate(-.6deg)}
 .marca-texto span{display:block;cursor:pointer;border-radius:3px;padding:0 2px}
 .marca-texto span.on{background:var(--hl,#ffe45c)}
 /* conquistas */
@@ -217,7 +217,7 @@ textarea.lcdin{height:auto;padding:10px 12px;resize:vertical}
 .tabela{overflow-x:auto;border-radius:16px;border:1.5px solid rgba(201,194,255,.18);background:rgba(255,255,255,.04)}
 .tabela table{width:100%;border-collapse:collapse;font-size:13.5px}
 .tabela th{position:sticky;top:0;background:#24205a;text-align:left;padding:0}
-.tabela th button{width:100%;text-align:left;border:0;background:none;padding:11px 12px;font:9.5px var(--pixel);letter-spacing:.1em;color:var(--lc)}
+.tabela th button{width:100%;text-align:left;border:0;background:none;padding:11px 12px;font:10px var(--pixel);letter-spacing:.1em;color:var(--lc)}
 .tabela th[aria-sort=ascending] button,.tabela th[aria-sort=descending] button{color:var(--am)}
 .tabela td{padding:9px 12px;border-top:1px solid rgba(201,194,255,.1);vertical-align:middle;white-space:nowrap}
 .tabela td.tit{display:flex;align-items:center;gap:10px;white-space:normal;font-weight:600}
@@ -237,7 +237,7 @@ textarea.lcdin{height:auto;padding:10px 12px;resize:vertical}
 .colunas{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;align-items:end;height:190px;padding-top:12px}
 .colunas .col{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%}
 .colunas .col span{display:block;width:100%;max-width:34px;border-radius:4px 4px 0 0;background:var(--am)}
-.colunas .col small{font:8.5px var(--pixel);color:var(--lc);text-transform:uppercase}
+.colunas .col small{font:9px var(--pixel);color:var(--lc);text-transform:uppercase}
 .hbarras{display:flex;flex-direction:column;gap:8px}
 .hb{position:relative;display:grid;grid-template-columns:120px 1fr 28px;align-items:center;gap:10px;font-size:13px}
 .hb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -255,11 +255,11 @@ textarea.lcdin{height:auto;padding:10px 12px;resize:vertical}
   /* o console é uma sobreposição à direita (recolhível), não uma terceira coluna: as tabelas usam a largura toda */
   #app::after{display:none}
   nav.abas{grid-column:1;grid-row:1;height:auto;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:4px;padding:22px 14px 110px;border-top:0;border-right:1.5px solid rgba(201,194,255,.14);overflow-y:auto}
-  nav.abas .marca{display:flex;align-items:center;gap:8px;padding:2px 10px 18px}
+  nav.abas .marca{display:flex;align-items:center;gap:8px;padding:2px 10px 18px;transform:skewX(-12deg);transform-origin:left center}
   nav.abas .marca .palavra{margin:0;font:26px var(--titulo);color:#fff;letter-spacing:.01em}
   nav.abas .marca .bars{display:flex;gap:3px}
-  nav.abas .marca .bars i{display:block;width:5px;height:18px;transform:skewX(-14deg)}
-  nav.abas .marca .bars i:nth-child(1){background:var(--coral)}nav.abas .marca .bars i:nth-child(2){background:var(--am)}nav.abas .marca .bars i:nth-child(3){background:var(--vd)}nav.abas .marca .bars i:nth-child(4){background:var(--az)}
+  nav.abas .marca .bars i{display:block;width:5px;height:18px}
+  nav.abas .marca .bars i:nth-child(1){background:var(--am)}nav.abas .marca .bars i:nth-child(2){background:var(--vd)}nav.abas .marca .bars i:nth-child(3){background:var(--az)}nav.abas .marca .bars i:nth-child(4){background:var(--coral)}
   nav.abas button{flex-direction:row;justify-content:flex-start;gap:12px;padding:11px 12px;border-radius:10px;font-size:11px;letter-spacing:.08em}
   nav.abas button:hover{background:rgba(255,255,255,.05);color:#e2deff}
   nav.abas button[aria-selected=true]{background:rgba(255,210,63,.1)}
@@ -396,7 +396,7 @@ button.cartao:hover{border-color:rgba(255,210,63,.6)}
 .tile.com-icone .ico svg{width:18px;height:18px}
 .tile.com-icone b{margin-top:0;font-size:16px;line-height:1.2}
 .pct-grande{font:22px var(--titulo);color:var(--am)}
-.faltam{margin-top:6px;font:9.5px var(--pixel);letter-spacing:.08em;color:var(--am)}
+.faltam{margin-top:6px;font:10px var(--pixel);letter-spacing:.08em;color:var(--am)}
 .heroi .anel{flex:none}
 .lendo-agora .capa-mini{width:64px;height:90px}
 .lendo-agora .forte{font:18px var(--titulo)}
@@ -455,9 +455,9 @@ button.cartao:hover{border-color:rgba(255,210,63,.6)}
 .ano-grande{font:56px/1 var(--titulo);letter-spacing:-1px;background:linear-gradient(180deg,#fff 0%,#c9c2ff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(3px 3px 0 var(--coral))}
 .hero-ano .grade4{flex:1;min-width:260px}
 .lista-2{display:grid;grid-template-columns:1fr;column-gap:32px}
-blockquote.citacao{margin:10px 0 0;padding:4px 0 4px 12px;border-left:3px solid var(--am);font:italic 14px/1.45 Georgia,serif}
+blockquote.citacao{margin:10px 0 0;padding:4px 0 4px 12px;border-left:3px solid var(--am);font:15px/1.4 var(--nota)}
 blockquote.citacao p{margin:0}
-.colunas .col .v{font:normal 8.5px var(--pixel);color:var(--tx2);min-height:10px}
+.colunas .col .v{font:normal 9px var(--pixel);color:var(--tx2);min-height:10px}
 .colunas .col span{background:linear-gradient(180deg,#ffe27a,var(--am));max-width:38px}
 .hb i{background:linear-gradient(90deg,var(--am),#ffb347)}
 .hb .bandeira{font-style:normal}
