@@ -1,13 +1,13 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=96d62c3';
-import * as D from './dados.js?v=96d62c3';
-import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=96d62c3';
-import { t, num, data, diasDaSemana } from './textos.js?v=96d62c3';
-import { esc } from './ui.js?v=96d62c3';
-import { ESPECIES } from '../../pets/especies.mjs?v=96d62c3';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=96d62c3';
-import { VERSAO_APP } from './versoes.mjs?v=96d62c3';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=519331a';
+import * as D from './dados.js?v=519331a';
+import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=519331a';
+import { t, num, data, diasDaSemana } from './textos.js?v=519331a';
+import { esc } from './ui.js?v=519331a';
+import { ESPECIES } from '../../pets/especies.mjs?v=519331a';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=519331a';
+import { VERSAO_APP } from './versoes.mjs?v=519331a';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -28,6 +28,9 @@ export function cartaoTelegram() {
   const chip = tg.logado ? `<span class="st ${estado}">${esc(t(tg.ligado === true ? 'app.perfil.telegram_sim' : 'app.perfil.telegram_nao'))}</span>` : '';
   return `<section class="cartao aj-cx" id="cartaoTelegram"><div class="aj-cab"><span class="ico tg-ico">${ICONE_TG}</span><p class="rot">${esc(t('app.ajustes.telegram'))}</p>${chip}</div>${corpo}</section>`;
 }
+// Espera: as quatro barras coloridas do logotipo, apagadas, acendendo uma por vez como se progredisse (CSS .espera-fk).
+const BARRAS_FK = '<i></i><i></i><i></i><i></i>';
+export const esperaFk = (texto = '') => `<div class="espera" role="status"><span class="espera-fk" aria-hidden="true">${BARRAS_FK}</span>${texto ? `<span class="fraco">${esc(texto)}</span>` : ''}</div>`;
 const SITE = 'https://rodrigo-fontes.github.io/flipkin-app/';
 // O que é só da web aparece no celular como este aviso, nunca como tela quebrada.
 export const soWeb = (E, titulo) => topo(E, titulo, '', 'mais') + `<div class="miolo"><section class="cartao soweb"><p class="rot">${esc(t('app.so_web.rot'))}</p>
@@ -81,7 +84,7 @@ const tileIco = (k, cor, rot, v, cls = '') => `<div class="tile com-icone">${ico
 const URL_CAPA = /^https:\/\/covers\.openlibrary\.org\/[\w\-./]+$/;
 const capaReal = (l) => (l && typeof l.capa === 'string' && URL_CAPA.test(l.capa) ? l.capa : null);
 const capaImg = (l) => (capaReal(l) ? `<img class="capa-img" src="${esc(capaReal(l) + '?default=false')}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : '');
-const capaMini = (id, w = 46, h = 64, l = null) => `<span class="capa-mini${capaReal(l) ? ' com-foto' : ''}" style="width:${w}px;height:${h}px;background:${corDe(id)}">${capaImg(l)}</span>`;
+const capaMini = (id, w = 46, h = 64, l = null) => `<span class="capa-mini${capaReal(l) ? ' com-foto' : ''}" style="width:${w}px;height:${h}px;background:${corDe(id)}">${capaReal(l) ? `<span class="espera-fk mini" aria-hidden="true">${BARRAS_FK}</span>` : ''}${capaImg(l)}</span>`;
 
 export function dadosCartucho(E, r, textos) {
   const e = r.estado_app, c = r.cartucho, fav = E.citacoes.find((x) => x.roteiro_id === r.id && x.favorita);
@@ -400,7 +403,7 @@ export function fichaLivro(E, id) {
   const r = l.rot ? D.roteiro(E, l.rot) : null, n = E.notas.filter((x) => x.livro_id === id).length + E.citacoes.filter((x) => x.livro_id === id).length;
   return `<div class="linha" style="align-items:flex-start;gap:14px">${capaMini(id, 70, 96, l)}
     <div><h2>${esc(l.titulo)}</h2><p class="fraco">${esc(t('app.livro.autor_paginas', { autor: l.autor, n: num(l.paginas) }))}</p>
-    <div data-ficha="${esc(id)}">${E.fonte === 'banco' ? `<p class="fraco">${esc(t('app.livro.sinopse_carregando'))}</p>` : ''}</div>
+    <div data-ficha="${esc(id)}">${E.fonte === 'banco' ? esperaFk(t('app.livro.sinopse_carregando')) : ''}</div>
     <p class="fraco">${r ? esc(t('app.livro.no_roteiro', { nome: nomeRoteiro(r) })) : esc(t('app.livro.avulso'))}</p>
     ${l.pagina_atual != null ? `<div class="barra" style="margin-top:8px"><i style="width:${Math.round((l.progresso || 0) * 100)}%"></i></div><p class="fraco">${esc(t('app.painel.pagina_de', { pagina: num(l.pagina_atual), total: num(l.paginas) }))}</p>` : ''}</div></div>
     ${l.status ? `<div class="seg">${['lendo', 'a_ler', 'lido', 'abandonado'].map((k) => `<button aria-pressed="${l.status === k}" data-acao="status" data-arg="${id}:${k}">${esc(t('app.estante.filtro.' + k))}</button>`).join('')}</div>

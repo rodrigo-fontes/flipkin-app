@@ -625,3 +625,23 @@ blockquote.citacao p{margin:0}
   .pf-nums{grid-template-columns:repeat(4,1fr)}
   .aj-heroi{padding:22px 26px}
 }
+
+/* ---------- espera: as barras do logotipo acendendo uma por vez ---------- */
+.espera{display:flex;align-items:center;gap:12px;padding:6px 0}.espera .fraco{margin:0}
+.espera-fk{display:inline-flex;gap:4px;height:22px;transform:skewX(-12deg)}
+.espera-fk i{display:block;width:5px;border-radius:1px;opacity:.18}
+.espera-fk i:nth-child(1){background:var(--am)}.espera-fk i:nth-child(2){background:var(--vd)}.espera-fk i:nth-child(3){background:var(--az)}.espera-fk i:nth-child(4){background:var(--coral)}
+@media(prefers-reduced-motion:no-preference){
+  .espera-fk i{animation:1.6s linear infinite fk1}
+  .espera-fk i:nth-child(2){animation-name:fk2}.espera-fk i:nth-child(3){animation-name:fk3}.espera-fk i:nth-child(4){animation-name:fk4}
+}
+@media(prefers-reduced-motion:reduce){.espera-fk i{opacity:.6}}
+@keyframes fk1{0%,100%{opacity:.18}8%,82%{opacity:1}}
+@keyframes fk2{0%,22%{opacity:.18}32%,82%{opacity:1}100%{opacity:.18}}
+@keyframes fk3{0%,42%{opacity:.18}52%,82%{opacity:1}100%{opacity:.18}}
+@keyframes fk4{0%,62%{opacity:.18}72%,82%{opacity:1}100%{opacity:.18}}
+.capa-mini{position:relative}
+.capa-mini .espera-fk{display:none;position:absolute;inset:0;margin:auto;height:34%;width:max-content;align-self:center;justify-content:center;z-index:2}
+.capa-mini .espera-fk i{width:max(3px,8%)}
+.capa-mini.com-foto:not(.carregada) .espera-fk{display:inline-flex}
+.capa-mini.com-foto:not(.carregada) .capa-img{background:transparent}
