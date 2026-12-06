@@ -1,20 +1,20 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=f704c2c';
-import * as T from './telas.js?v=f704c2c';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=f704c2c';
-import { cartuchosLiberados } from './recursos.mjs?v=f704c2c';
-import { abrirCaixa } from './caixa.mjs?v=f704c2c';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=f704c2c';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=f704c2c';
-import { ESPECIES } from '../../pets/especies.mjs?v=f704c2c';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=f704c2c';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=f704c2c';
-import * as Estojo from './estojo.js?v=f704c2c';
-import * as C from './conta.js?v=f704c2c';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=f704c2c';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=f704c2c';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=f704c2c';
-import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=f704c2c';
+import * as D from './dados.js?v=31cd084';
+import * as T from './telas.js?v=31cd084';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=31cd084';
+import { cartuchosLiberados } from './recursos.mjs?v=31cd084';
+import { abrirCaixa } from './caixa.mjs?v=31cd084';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=31cd084';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=31cd084';
+import { ESPECIES } from '../../pets/especies.mjs?v=31cd084';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=31cd084';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=31cd084';
+import * as Estojo from './estojo.js?v=31cd084';
+import * as C from './conta.js?v=31cd084';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=31cd084';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=31cd084';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=31cd084';
+import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=31cd084';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null };

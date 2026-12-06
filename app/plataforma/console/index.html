@@ -645,7 +645,7 @@ html.traca-off #med,html.traca-off #luta{display:none!important}
 </style>
 <style>nav.abas{display:none!important}section.aba:not(#t0){display:none!important}.trilho{overflow:hidden!important;scroll-snap-type:none!important;touch-action:pan-y}:root,:root[data-theme]{--bg:#1d1b3a!important}html,body{background:linear-gradient(180deg,#1d1b3a 0%,#2a2566 100%)!important}</style></head>
 <body>
-<button class="versao-nova" id="versaoNova" type="button" hidden>✨ Versão nova do app · toque para atualizar</button>
+<button class="versao-nova" id="versaoNova" type="button" hidden>✨ Versão nova do pet · toque para atualizar</button>
 <div class="app">
   <div class="corpo" id="corpo">
     <section class="aba fixa" id="t0" role="tabpanel" aria-labelledby="aba-0">
@@ -832,7 +832,7 @@ html.traca-off #med,html.traca-off #luta{display:none!important}
               <button class="lin" data-t="banquete">Prato limpo e mudança</button><button class="lin" data-t="fase">Próxima fase</button>
               <button class="lin" data-t="viagem">Países visitados</button><button class="lin" data-t="real">Voltar aos dados reais</button>
             </div>
-            <p class="dica" id="appVersao">Versão do app: 04/12 7h20 (v33)</p>
+            <p class="dica" id="appVersao">Versão do pet: …</p>
             <p class="dica">No aparelho: <b>›</b> passa de ícone, <b>↵</b> abre, <b>‹</b> volta; toque na Traça para fazer carinho. No PC: setas, Enter, Esc e as teclas 1 a 4 para as abas.</p>
           </div>
         </details>
@@ -1127,7 +1127,8 @@ function ctxAudio() {
 // ---------- diagnóstico (Ajustes › Copiar diagnóstico) ----------
 // Guarda no aparelho os últimos acontecimentos de som, microfone e conversa (sem endereço nem chave), para
 // colar no chat quando algo der errado: assim a correção vem de dados, não de palpite.
-const APP_VERSAO = 'traca-v51';
+// Versão do pet (maior.menor.correção, Issue #452): o número que a pessoa vê. Igual a VERSAO_PET em js/versoes.mjs (teste confere).
+const VERSAO_PET = '1.0.0';
 const DIAG = (() => { try { return JSON.parse(localStorage.getItem('traca_diag') || '[]'); } catch (e) { return []; } })();
 function diag(ev, dados) {
   try {
@@ -1138,7 +1139,7 @@ function diag(ev, dados) {
 }
 function textoDiag() {
   const n = navigator, ua = (n.userAgent.match(/\(([^)]+)\)/) || [])[1] || '';
-  const cab = ['FlipKin · diagnóstico do app', 'app ' + APP_VERSAO + ' · ' + new Date().toLocaleString('pt-BR'), 'aparelho: ' + ua,
+  const cab = ['FlipKin · diagnóstico do app', 'pet ' + VERSAO_PET + ' · ' + new Date().toLocaleString('pt-BR'), 'aparelho: ' + ua,
     'instalado: ' + matchMedia('(display-mode: standalone)').matches + ' · som: ' + (som ? 'ON' : 'OFF'),
     'sessão de áudio: ' + (n.audioSession ? n.audioSession.type : 'não suportada') + ' · contexto: ' + (audio ? audio.state + ' ' + audio.sampleRate + ' Hz' : 'nenhum'),
     'microfone: ' + (n.mediaDevices ? 'sim' : 'não') + ' · gravador: ' + (window.MediaRecorder ? 'sim' : 'não'), ''];
@@ -2202,43 +2203,26 @@ document.getElementById('bDiag').addEventListener('click', async (e) => {
   try { await navigator.clipboard.writeText(t); b.textContent = 'Copiado ✓ · cole no chat'; setTimeout(() => { b.textContent = 'Copiar diagnóstico'; }, 2500); }
   catch (x) { caixa.hidden = false; caixa.value = t; caixa.focus(); caixa.select(); b.textContent = 'Selecione e copie o texto abaixo'; }
 });
-// Versão nova do app: em vez de fechar e abrir duas vezes, um aviso no topo; um toque recarrega já na nova.
+// Versão nova do pet: em vez de fechar e abrir duas vezes, um aviso no topo; um toque recarrega já na nova.
+// Compara a VERSAO_PET deste aparelho com a da página publicada (a versão real, não o nome de um cache).
 let checouVersao = 0;
 async function checarVersao() {
   if (Date.now() - checouVersao < 120000 || location.protocol !== 'https:' || /claude|anthropic/.test(location.hostname)) return;
   checouVersao = Date.now();
   try {
-    const t = await (await fetch('sw.js?c=' + Date.now(), { cache: 'no-store' })).text();
-    const v = (t.match(/CACHE = '([^']+)'/) || [])[1];
-    if (v && v !== APP_VERSAO) {
+    const t = await (await fetch('index.html?c=' + Date.now(), { cache: 'no-store' })).text();
+    const v = (t.match(/const VERSAO_PET = '(\d+\.\d+\.\d+)'/) || [])[1];
+    if (v && v !== VERSAO_PET) {
       diag('versão nova disponível', { nova: v });
-      // v51: sem toque nos últimos 30 s (acabou de abrir ou de voltar ao app), troca sozinha; no meio do uso, o aviso do topo
-      if (Date.now() - ultimoToque > 30000) { diag('versão nova aplicada sozinha', { nova: v }); aplicarVersaoNova(); }
+      // sem toque nos últimos 30 s (acabou de abrir ou de voltar ao app), troca sozinha; no meio do uso, o aviso do topo
+      if (Date.now() - ultimoToque > 30000) { diag('versão nova aplicada sozinha', { nova: v }); location.reload(); }
       else document.getElementById('versaoNova').hidden = false;
     }
   } catch (e) { /* sem internet: confere depois */ }
 }
-document.getElementById('versaoNova').addEventListener('click', aplicarVersaoNova);
-async function aplicarVersaoNova() {
-  try {
-    const r = await navigator.serviceWorker.getRegistration();
-    if (r) {
-      await r.update();
-      await new Promise((pronto) => {                             // espera a versão nova assumir antes de recarregar
-        if (!r.installing && !r.waiting) return pronto();
-        navigator.serviceWorker.addEventListener('controllerchange', pronto, { once: true });
-        setTimeout(pronto, 8000);
-      });
-    }
-  } catch (e) { /* recarrega assim mesmo */ }
-  location.reload();
-}
+document.getElementById('versaoNova').addEventListener('click', () => location.reload());
 addEventListener('load', () => setTimeout(checarVersao, 3000));
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checarVersao(); });
-// App instalável: funciona sem internet com o que já foi aberto (só no endereço publicado).
-if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude|anthropic/.test(location.hostname)) {
-  addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => { /* sem service worker */ }); });
-}
 
 // ---------- ligação com a planilha ----------
 const fonte = (txt, vivo) => {
@@ -2336,7 +2320,8 @@ const BANCO = 'https://idgsnldpvvvnylioahox.supabase.co/functions/v1/estado';
 let bancoRespondeu = false;
 function mostrarVersao() {
   const el = typeof document !== 'undefined' && document.getElementById('versaoApp'); if (!el) return;
-  el.textContent = 'v' + APP_VERSAO.replace(/\D+/g, '') + (bancoRespondeu ? ' · BD' : '');
+  el.textContent = 'v' + VERSAO_PET + (bancoRespondeu ? ' · BD' : '');
+  const ln = document.getElementById('appVersao'); if (ln) ln.textContent = 'Versão do pet: ' + VERSAO_PET;
   el.title = bancoRespondeu ? 'Estado também lido do banco do FlipKin' : 'Estado lido da planilha';
 }
 mostrarVersao();
