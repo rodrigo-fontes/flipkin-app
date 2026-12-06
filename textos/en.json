@@ -656,6 +656,7 @@
       "meta": "GOAL",
       "prova": "EXAM",
       "semana": "THIS WEEK",
+      "faltam": "{paginas} to go · {livros}",
       "convite_titulo": "A pet to read with?",
       "convite_texto": "Optional. It grows with your reading. Tap to see the console.",
       "abrir_console": "Open the console",
@@ -754,7 +755,8 @@
       "favorita": "Plan favorite",
       "virou_favorita": "Plan favorite",
       "deixou_favorita": "Removed from favorites",
-      "foto": "Snap a page and highlight the passage"
+      "foto": "Snap a page and highlight the passage",
+      "vazio": "Your wall is empty. Save a passage that stayed with you."
     },
     "notas": {
       "titulo": "Notes",
@@ -763,12 +765,14 @@
         "outros": "{n} notes"
       },
       "pagina": "P. {n}",
-      "nova": "New note"
+      "nova": "New note",
+      "vazio": "No notes yet. Write the first one on a book you are reading."
     },
     "conquistas": {
       "titulo": "Achievements",
       "sub": "Badges from your reading",
-      "de": "{n} of {total} achievements"
+      "de": "{n} of {total} achievements",
+      "vazio": "Medals show up here as you read. Log your first reading to start."
     },
     "tg": {
       "texto_entrar": "Sign in with your email to connect Telegram.",

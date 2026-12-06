@@ -1,11 +1,11 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import * as D from './dados.js?v=97dae13';
-import { t, num, data, diasDaSemana } from './textos.js?v=97dae13';
-import { esc } from './ui.js?v=97dae13';
-import { ESPECIES } from '../../pets/especies.mjs?v=97dae13';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=97dae13';
-import { VERSAO_APP } from './versoes.mjs?v=97dae13';
+import * as D from './dados.js?v=1af5fb2';
+import { t, num, data, diasDaSemana } from './textos.js?v=1af5fb2';
+import { esc } from './ui.js?v=1af5fb2';
+import { ESPECIES } from '../../pets/especies.mjs?v=1af5fb2';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=1af5fb2';
+import { VERSAO_APP } from './versoes.mjs?v=1af5fb2';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -45,11 +45,21 @@ export const ICONES = {
   ajustes: 'M4 0h2v2h2v2h2v2H8v2H6v2H4V8H2V6H0V4h2V2h2zM4 4v2h2V4z',
   estojo: 'M3 1h4v1H3zM1 3h8v6H1zM2 5v1h6V5z',
   console: 'M2 0h6v10H2zM3 1v4h4V1zM3 7h1v1H3zM6 6h1v1H6zM5 7h1v1H5z',
+  chama: 'M4 0h2v2h1v1h1v1h1v5H8v1H7v1H3V9H2V8H1V4h1V3h1V2h1z',
+  alvo: 'M3 0h4v1H3zM1 1h2v1H1zM7 1h2v1H7zM0 3h1v4H0zM9 3h1v4H9zM1 8h2v1H1zM7 8h2v1H7zM3 9h4v1H3zM4 4h2v2H4z',
+  relogio: 'M3 0h4v1H3zM1 1h2v1H1zM7 1h2v1H7zM0 3h1v4H0zM9 3h1v4H9zM1 8h2v1H1zM7 8h2v1H7zM3 9h4v1H3zM5 2h1v3h2v1H5z',
+  calendario: 'M1 2h8v7H1zM2 4v4h6V4zM3 0h1v3H3zM6 0h1v3H6z',
+  pagina: 'M2 0h5v1h1v1h1v8H2zM3 3v1h4V3zM3 5v1h4V5zM3 7v1h3V7z',
 };
 export const icone = (k, cor) => `<svg viewBox="0 0 10 10" aria-hidden="true"><path fill="${cor}" fill-rule="evenodd" d="${ICONES[k]}"/></svg>`;
 // Roteiro de estudo (#471): ' · ESTUDO Cálculo I · Engenharia · 2027.1' para o subtítulo; vazio no roteiro de leitura.
 const rotuloEstudo = (r) => (r.tipo === 'estudo' ? ' · ' + t('app.roteiro.estudo_tag') + ' ' + [r.materia, r.curso, r.semestre].filter(Boolean).join(' · ') : '');
 const nomeRoteiro = (r) => r.nome || t('app.roteiro.sem_nome');
+// Pedaços visuais comuns (#498): ícone num quadradinho, estado vazio com desenho e bandeira do país.
+const ico = (k, cor) => `<span class="ico">${icone(k, cor)}</span>`;
+const vazio = (k, cor, texto) => `<div class="vazio">${icone(k, cor)}<p class="fraco">${esc(texto)}</p></div>`;
+const bandeira = (c) => (/^[A-Za-z]{2}$/.test(c || '') ? String.fromCodePoint(...[...c.toUpperCase()].map((x) => 127397 + x.charCodeAt(0))) : '');
+const tileIco = (k, cor, rot, v, cls = '') => `<div class="tile com-icone">${ico(k, cor)}<div><p class="rot">${esc(rot)}</p><b${cls ? ` class="${cls}"` : ''}>${esc(v)}</b></div></div>`;
 const capaMini = (id, w = 46, h = 64) => `<span class="capa-mini" style="width:${w}px;height:${h}px;background:${corDe(id)}"></span>`;
 
 export function dadosCartucho(E, r, textos) {
@@ -154,19 +164,19 @@ export function retrospectiva(E, anoEscolhido) {
   const autor = contar((l) => l.autor)[0], paises = contar((l) => l.pais);
   const citacoes = E.citacoes.filter((c) => c.dia && c.dia.startsWith(ano)), notas = E.notas.filter((n) => n.dia && n.dia.startsWith(ano));
   const tit = (id) => (D.livro(E, id) || {}).titulo || '';
-  const tile = (rot, v) => `<div class="tile"><p class="rot">${esc(rot)}</p><b>${esc(v)}</b></div>`;
-  const vazio = !lidos.length && !paginas && !citacoes.length && !notas.length;
+  const tile = (rot, v, k, cor) => tileIco(k, cor, rot, v);
+  const semAno = !lidos.length && !paginas && !citacoes.length && !notas.length;
   const destaque = (rot, texto, sub) => `<section class="cartao"><p class="rot">${esc(rot)}</p><p class="forte">${esc(texto)}</p>${sub ? `<p class="fraco">${esc(sub)}</p>` : ''}</section>`;
   return topo(E, t('app.retro.titulo'), t('app.retro.sub', { ano })) + `<div class="miolo estat">
     <div class="chips" role="group" aria-label="${esc(t('app.retro.ano'))}">${anos.map((a) => `<button class="chip" aria-pressed="${a === ano}" data-acao="ano" data-arg="${a}">${esc(a)}</button>`).join('')}</div>
-    ${vazio ? `<section class="cartao"><p class="forte">${esc(t('app.retro.vazio', { ano }))}</p></section>` : `
-    <div class="grade4">${tile(t('app.retro.terminados'), num(lidos.length))}${tile(t('app.estatisticas.paginas'), num(paginas))}${tile(t('app.estatisticas.dias'), num(dias))}${tile(t('app.estatisticas.paises'), num(paises.length))}</div>
+    ${semAno ? vazio('retrospectiva', '#8f82ff', t('app.retro.vazio', { ano })) : `
+    <section class="cartao heroi hero-ano"><span class="ano-grande">${esc(ano)}</span><div class="grade4">${tile(t('app.retro.terminados'), num(lidos.length), 'estante', '#ffd23f')}${tile(t('app.estatisticas.paginas'), num(paginas), 'pagina', '#8f82ff')}${tile(t('app.estatisticas.dias'), num(dias), 'calendario', '#4fae32')}${tile(t('app.estatisticas.paises'), num(paises.length), 'mapa', '#3aa6e8')}</div></section>
     <div class="par">
       ${melhor ? destaque(t('app.retro.melhor_mes'), data(`${ano}-${melhor[0]}-15`, 'mesano'), t('unidades.paginas', { n: num(melhor[1]) }, melhor[1])) : ''}
       ${maior ? destaque(t('app.retro.maior'), maior.titulo, t('unidades.paginas', { n: num(maior.paginas) }, maior.paginas)) : ''}
       ${autor ? destaque(t('app.retro.autor'), autor[0], t('app.estatisticas.livros_n', { n: num(autor[1]) }, autor[1])) : ''}
     </div>
-    ${lidos.length ? `<section class="cartao"><p class="rot">${esc(t('app.retro.lista'))}</p>${[...lidos].sort((a, b) => a.fim.localeCompare(b.fim)).map((l) => `<div class="item"><span class="lombada" style="background:${corDe(l.livro_id)}"></span><span style="flex:1">${esc(l.titulo)}</span><span class="fraco">${esc(data(l.fim, 'curta'))}</span></div>`).join('')}</section>` : ''}
+    ${lidos.length ? `<section class="cartao"><p class="rot">${esc(t('app.retro.lista'))}</p><div class="lista-2">${[...lidos].sort((a, b) => a.fim.localeCompare(b.fim)).map((l) => `<div class="item"><span class="lombada" style="background:${corDe(l.livro_id)}"></span><span style="flex:1">${esc(l.titulo)}</span><span class="fraco">${esc(data(l.fim, 'curta'))}</span></div>`).join('')}</div></section>` : ''}
     <section class="cartao"><p class="rot">${esc(t('app.retro.mural'))}</p>
       <p class="fraco">${esc(t('app.retro.citacoes', { n: num(citacoes.length) }, citacoes.length) + ' · ' + t('app.retro.notas', { n: num(notas.length) }, notas.length))}</p>
       ${citacoes.filter((c) => c.favorita).slice(0, 3).map((c) => `<blockquote class="citacao"><p>${esc(c.texto)}</p><p class="fraco">${esc(tit(c.livro_id))}</p></blockquote>`).join('')}</section>`}
@@ -193,9 +203,9 @@ const unidadeMeta = (tipo, n) => t(tipo === 'livros' ? 'unidades.livros' : 'unid
 export function metaAnoCartao(E) {
   if (E.fonte !== 'banco') return '';
   const m = E.meta_ano;
-  if (!m) return `<section class="cartao"><p class="rot">${esc(t('app.meta_ano.titulo'))}</p><p class="fraco">${esc(t('app.meta_ano.convite'))}</p><button class="btn sm" data-acao="meta_ano_abrir">${esc(t('app.meta_ano.definir'))}</button></section>`;
+  if (!m) return `<section class="cartao convite-meta">${ico('alvo', '#ffd23f')}<div><p class="rot">${esc(t('app.meta_ano.titulo'))}</p><p class="fraco">${esc(t('app.meta_ano.convite'))}</p></div><button class="btn sm" data-acao="meta_ano_abrir">${esc(t('app.meta_ano.definir'))}</button></section>`;
   const pct = Math.min(100, Math.round((m.feito / m.meta) * 100));
-  return `<section class="cartao"><p class="rot">${esc(t('app.meta_ano.titulo_ano', { ano: m.ano }))}</p>
+  return `<section class="cartao"><div class="linha esp"><p class="rot">${esc(t('app.meta_ano.titulo_ano', { ano: m.ano }))}</p><b class="pct-grande">${pct}%</b></div>
     <p class="forte">${esc(t('app.meta_ano.feito_de', { feito: num(m.feito), meta: unidadeMeta(m.tipo, m.meta) }))}</p>
     <div class="barra" role="img" aria-label="${esc(t('app.meta_ano.pct', { pct }))}"><i style="width:${pct}%"></i></div>
     <p class="fraco">${esc(t('app.meta_ano.situacao.' + m.situacao))}${m.situacao === 'cumprida' ? '' : ' · ' + esc(t('app.meta_ano.por_semana', { n: unidadeMeta(m.tipo, m.por_semana) }))}</p>
@@ -214,24 +224,27 @@ export function painel(E, recebidos = 0) {
   const r = D.noConsole(E), e = r.estado_app, p = e.painel, lendo = e.livros.find((l) => l.status === 'lendo') || e.livros.find((l) => l.status === 'a_ler');
   const pct = Math.round((p.pct || 0) * 100), sem = p.semana || [0, 0, 0, 0, 0, 0, 0], max = Math.max(1, ...sem), dias = diasDaSemana(E.hoje);
   const pet = D.petLigado(E), esp = especie(r.cartucho.especie);
+  const faltaPag = Math.max(0, (p.paginasRoteiro || 0) - (p.lidas || 0)), faltaLiv = Math.max(0, (p.livrosTotal || 0) - (p.livrosLidos || 0));
   return topo(E, t('app.painel.titulo'), nomeRoteiro(r)) + `<div class="miolo painel"><div class="par">
-    <section class="cartao linha" style="gap:14px"><svg width="92" height="92" viewBox="0 0 92 92" role="img" aria-label="${esc(t('app.painel.pct_roteiro', { pct }))}"><circle cx="46" cy="46" r="38" stroke="rgba(255,255,255,0.12)" stroke-width="11" fill="none"/><circle cx="46" cy="46" r="38" stroke="#ffd23f" stroke-width="11" fill="none" stroke-dasharray="${(2.388 * pct).toFixed(1)} 999" transform="rotate(-90 46 46)"/><text x="46" y="53" text-anchor="middle" font-family="Russo One" font-size="21" fill="#fff">${pct}%</text></svg>
+    <section class="cartao heroi linha" style="gap:16px"><svg class="anel" width="112" height="112" viewBox="0 0 92 92" role="img" aria-label="${esc(t('app.painel.pct_roteiro', { pct }))}"><circle cx="46" cy="46" r="38" stroke="rgba(255,255,255,0.12)" stroke-width="11" fill="none"/><circle cx="46" cy="46" r="38" stroke="#ffd23f" stroke-width="11" fill="none" stroke-dasharray="${(2.388 * pct).toFixed(1)} 999" transform="rotate(-90 46 46)"/><text x="46" y="53" text-anchor="middle" font-family="Russo One" font-size="21" fill="#fff">${pct}%</text></svg>
       <div><p class="rot">${esc(t('app.painel.roteiro'))}</p><p class="forte">${esc(t('app.painel.livros_de', { lidos: num(p.livrosLidos), total: num(p.livrosTotal) }))}</p>
       <p class="fraco">${esc(t('app.painel.paginas_de', { lidas: num(p.lidas), total: num(p.paginasRoteiro) }))}</p>
-      <p class="fraco">${p.previsao ? esc(t('app.painel.termina_em', { data: data(p.previsao) })) : esc(t('app.painel.comece'))}</p></div></section>
-    ${lendo ? `<button class="cartao linha largo" data-acao="livro" data-arg="${lendo.livro_id}">${capaMini(lendo.livro_id)}
+      <p class="fraco">${p.previsao ? esc(t('app.painel.termina_em', { data: data(p.previsao) })) : esc(t('app.painel.comece'))}</p>
+      ${faltaLiv || faltaPag ? `<p class="faltam">${esc(t('app.painel.faltam', { paginas: t('unidades.paginas', { n: num(faltaPag) }, faltaPag), livros: t('unidades.livros', { n: num(faltaLiv) }, faltaLiv) }))}</p>` : ''}</div></section>
+    ${lendo ? `<button class="cartao linha largo lendo-agora" data-acao="livro" data-arg="${lendo.livro_id}">${capaMini(lendo.livro_id, 64, 90)}
       <div style="flex:1"><p class="rot">${esc(t(lendo.status === 'lendo' ? 'app.painel.lendo_agora' : 'app.painel.proximo'))}</p><p class="forte">${esc(lendo.titulo)}</p>
       <p class="fraco">${esc(t('app.painel.pagina_de', { pagina: num(lendo.pagina_atual || 0), total: num(lendo.paginas) }))}</p><div class="barra"><i style="width:${Math.round((lendo.progresso || 0) * 100)}%"></i></div></div></button>` : ''}</div>
     <div class="grade2">
-      <div class="tile"><p class="rot">${esc(t('app.painel.sequencia'))}</p><b class="amarelo">${esc(t('unidades.dias', { n: num(p.sequencia || 0) }, p.sequencia || 0))}</b></div>
-      <div class="tile"><p class="rot">${esc(t('app.painel.hoje'))}</p><b>${esc(t('unidades.paginas', { n: num(p.hojePaginas || 0) }, p.hojePaginas || 0))}</b></div>
-      <div class="tile"><p class="rot">${esc(t('app.painel.ritmo'))}</p><b>${esc(t('unidades.paginas_por_dia', { n: num(Math.round(p.media || 0)) }))}</b></div>
-      <div class="tile"><p class="rot">${esc(t(r.tipo === 'estudo' ? 'app.painel.prova' : 'app.painel.meta'))}${p.meta ? ' · ' + esc(data(p.meta, 'curta')) : ''}</p><b class="verde">${esc(p.situacao || '—')}</b></div>
+      ${tileIco('chama', '#e85a3c', t('app.painel.sequencia'), t('unidades.dias', { n: num(p.sequencia || 0) }, p.sequencia || 0), 'amarelo')}
+      ${tileIco('pagina', '#8f82ff', t('app.painel.hoje'), t('unidades.paginas', { n: num(p.hojePaginas || 0) }, p.hojePaginas || 0))}
+      ${tileIco('relogio', '#3aa6e8', t('app.painel.ritmo'), t('unidades.paginas_por_dia', { n: num(Math.round(p.media || 0)) }))}
+      ${tileIco('calendario', '#4fae32', t(r.tipo === 'estudo' ? 'app.painel.prova' : 'app.painel.meta') + (p.meta ? ' · ' + data(p.meta, 'curta') : ''), p.situacao || '—', 'verde')}
     </div>
     ${cartuchoAviso(E, recebidos)}
+    <div class="par">
     ${metaAnoCartao(E)}
-    <button class="btn ghost cheio" data-acao="compartilhar">${esc(t('app.compartilhar.botao'))}</button>
-    <section class="cartao"><p class="rot">${esc(t('app.painel.semana'))}</p><div class="barras">${sem.map((v, i) => `<div><span style="height:${Math.round((v / max) * 70) + 2}px" class="${i === 6 ? 'hoje' : ''}"></span><small>${esc(dias[i])}</small></div>`).join('')}</div></section>
+    <section class="cartao"><div class="linha esp"><p class="rot">${esc(t('app.painel.semana'))}</p><button class="btn ghost sm" data-acao="compartilhar">${esc(t('app.compartilhar.botao'))}</button></div><div class="barras">${sem.map((v, i) => `<div><em>${v ? num(v) : ''}</em><span style="height:calc((100% - 40px) * ${(v / max).toFixed(3)} + 3px)" class="${i === 6 ? 'hoje' : ''}"></span><small>${esc(dias[i])}</small></div>`).join('')}</div></section>
+    </div>
     ${E.console.usar && !E.console.pilhas && forma !== 'web' ? `<button class="convite" data-acao="ir" data-arg="console"><canvas class="mini-lcd" width="88" height="64"></canvas><span><b>${esc(t('app.painel.convite_titulo'))}</b><span class="fraco">${esc(t('app.painel.convite_texto'))}</span></span></button>` : ''}
     ${E.console.usar && pet && forma !== 'web' ? `<button class="lcdtira" data-acao="ir" data-arg="console"><canvas class="mini-lcd" width="88" height="64"></canvas><span><b>${esc(esp.nome[E.pessoa.lingua] || esp.nome.pt)} · ${esc((esp.fases[e.pet.nFase || 0].nome[E.pessoa.lingua] || esp.fases[e.pet.nFase || 0].nome.pt))}</b><span>${esc(t('app.painel.abrir_console'))}</span></span></button>` : ''}
   </div>`;
@@ -244,11 +257,11 @@ export function estante(E, { filtro = 'todos', busca = '', vista = 'capas', orde
   const mostrar = (filtro === 'desejo' ? E.desejos.map((l) => ({ ...l, status: 'desejo' })) : ls.filter((l) => filtro === 'todos' || l.status === filtro)).filter((l) => !q || (l.titulo + ' ' + l.autor).toLowerCase().includes(q));
   return topo(E, t('app.estante.titulo'), t('app.estante.sub', { n: num(c.todos), lidos: num(c.lido) })) + `<div class="miolo">
     <label class="busca">${icone('estante', '#c9c2ff')}<input data-campo="busca" placeholder="${esc(t('app.estante.buscar'))}" value="${esc(busca)}" autocomplete="off"></label>
-    <div class="chips">${chips.map((k) => `<button class="chip" aria-pressed="${filtro === k}" data-acao="filtro" data-arg="${k}">${esc(t('app.estante.filtro.' + k))} ${num(c[k])}</button>`).join('')}</div>
-    ${forma === 'web' ? `<div class="seg vistas">${['capas', 'tabela'].map((k) => `<button aria-pressed="${vista === k}" data-acao="vista" data-arg="${k}">${esc(t('app.estante.vista_' + k))}</button>`).join('')}</div>` : ''}
+    <div class="filtros"><div class="chips">${chips.map((k) => `<button class="chip" aria-pressed="${filtro === k}" data-acao="filtro" data-arg="${k}">${esc(t('app.estante.filtro.' + k))} ${num(c[k])}</button>`).join('')}</div>
+    ${forma === 'web' ? `<div class="seg vistas">${['capas', 'tabela'].map((k) => `<button aria-pressed="${vista === k}" data-acao="vista" data-arg="${k}">${esc(t('app.estante.vista_' + k))}</button>`).join('')}</div>` : ''}</div>
     ${filtro === 'desejo' && E.fonte === 'banco' ? `<div class="linha" style="gap:8px;margin:8px 0"><input class="lcdin" data-campo="desejo_titulo" aria-label="${esc(t('app.desejos.placeholder'))}" maxlength="200" style="flex:1" placeholder="${esc(t('app.desejos.placeholder'))}" autocomplete="off"><button class="btn sm" data-acao="desejo_add">${esc(t('app.desejos.adicionar'))}</button></div>` : ''}
-    ${!mostrar.length ? `<p class="fraco">${esc(t('app.estante.vazio'))}</p>` : forma === 'web' && vista === 'tabela' ? tabelaEstante(E, mostrar, ordem, dir, sel)
-      : `<div class="capas">${mostrar.map((l) => `<button class="capa" data-acao="livro" data-arg="${l.livro_id}"><div class="c" style="background:${corDe(l.livro_id)}"><span>${esc(l.titulo.toUpperCase())}<em>${esc(l.autor)}</em></span></div>${selo(l)}</button>`).join('')}</div>`}
+    ${!mostrar.length ? vazio('estante', '#8f82ff', t('app.estante.vazio')) : forma === 'web' && vista === 'tabela' ? tabelaEstante(E, mostrar, ordem, dir, sel)
+      : `<div class="capas">${mostrar.map((l) => `<button class="capa" data-acao="livro" data-arg="${l.livro_id}"><div class="c" style="background:${corDe(l.livro_id)}"><span>${esc(l.titulo.toUpperCase())}<em>${esc(l.autor)}</em></span>${l.status === 'lendo' ? `<i class="prog" style="width:${Math.round((l.progresso || 0) * 100)}%"></i>` : ''}</div>${selo(l)}</button>`).join('')}</div>`}
   </div>`;
 }
 // A estante como tabela (só web): ordena pela coluna clicada; clicar de novo inverte.
@@ -350,12 +363,12 @@ export function roteiroTela(E, rotId, textos, recebidos = 0) {
     ${pilhas ? `<div class="cartuchos">${E.roteiros.map((x) => `<button aria-pressed="${x.id === r.id}" data-acao="rot" data-arg="${x.id}">${cartucho(dadosCartucho(E, x, textos))}${esc(nomeRoteiro(x).toUpperCase())}</button>`).join('')}</div>`
       : `<div class="chips">${E.roteiros.map((x) => `<button class="chip" aria-pressed="${x.id === r.id}" data-acao="rot" data-arg="${x.id}">${esc(nomeRoteiro(x).toUpperCase())}</button>`).join('')}</div>`}
     <div class="linha" style="gap:8px">${caixa(t('app.roteiro.termina'), p.previsao ? data(p.previsao) : r.cartucho.estado === 'concluido' ? t('app.roteiro.concluido') : '—', true)}${caixa(t(r.tipo === 'estudo' ? 'app.roteiro.prova' : 'app.roteiro.meta'), p.meta ? data(p.meta) : '—')}${caixa(t('app.roteiro.precisa'), p.necessarias ? t('unidades.paginas_por_dia', { n: num(Math.ceil(p.necessarias)) }) : '—')}</div>
-    ${D.secoes(r).map((s, k) => `<section class="cartao"><div class="linha secao"><span class="romano">${romanos[k] || k + 1}</span><span class="forte">${esc(s.nome || t('app.roteiro.livros'))}</span><span class="pct">${Math.round((s.lidas / (s.total || 1)) * 100)}%</span></div>
+    <div class="secoes">${D.secoes(r).map((s, k) => `<section class="cartao"><div class="linha secao"><span class="romano">${romanos[k] || k + 1}</span><span class="forte">${esc(s.nome || t('app.roteiro.livros'))}</span><span class="pct">${Math.round((s.lidas / (s.total || 1)) * 100)}%</span></div>
       <div class="barra fina"><i style="width:${Math.round((s.lidas / (s.total || 1)) * 100)}%"></i></div>
-      ${s.livros.map(({ l, i }) => `<div class="item"><span class="lombada" style="background:${corDe(l.livro_id)}"></span><button class="titulo-livro" data-acao="livro" data-arg="${l.livro_id}">${esc(l.titulo)}</button>${l.forma && l.forma !== 'livro' ? `<span class="rot">${esc(t('app.forma.' + l.forma))}</span>` : ''}
+      ${s.livros.map(({ l, i }) => `<div class="item ${l.status}"><span class="lombada" style="background:${corDe(l.livro_id)}"></span><button class="titulo-livro" data-acao="livro" data-arg="${l.livro_id}">${esc(l.titulo)}</button>${l.forma && l.forma !== 'livro' ? `<span class="rot">${esc(t('app.forma.' + l.forma))}</span>` : ''}
         ${l.pag_de ? `<span class="fraco">${esc(t('app.roteiro.intervalo', { de: num(l.pag_de), ate: num(l.pag_ate), lidas: num(l.lidas_int), total: num(l.total_int) }))}</span>` : ''}<span class="fraco">${l.status === 'lido' && l.fim ? esc(t('app.roteiro.lido_em', { mes: data(l.fim, 'mes') })) : l.status === 'lendo' ? Math.round(l.progresso * 100) + '%' : ''}</span>
         ${l.status === 'a_ler' && r.cartucho.estado !== 'concluido' ? `<button class="seta" data-acao="mover" data-arg="${r.id}:${i}:-1" aria-label="${esc(t('app.roteiro.subir'))}">▲</button><button class="seta" data-acao="mover" data-arg="${r.id}:${i}:1" aria-label="${esc(t('app.roteiro.descer'))}">▼</button>` : ''}
-        <span class="check ${l.status === 'lido' ? 'ok' : ''}">${l.status === 'lido' ? '✓' : l.status === 'lendo' ? '▶' : ''}</span></div>`).join('')}</section>`).join('')}
+        <span class="check ${l.status === 'lido' ? 'ok' : ''}">${l.status === 'lido' ? '✓' : l.status === 'lendo' ? '▶' : ''}</span></div>`).join('')}</section>`).join('')}</div>
     <div class="linha" style="gap:10px">${E.fonte === 'banco' && r.tipo === 'estudo' ? `<button class="btn sm ghost" data-acao="revisao" data-arg="${r.id}">${esc(t('app.revisao.abrir'))}</button>` : ''}${forma === 'web' ? `<button class="btn sm ghost" data-acao="editar_roteiro" data-arg="${r.id}">${esc(t('app.editor.editar'))}</button>` : ''}${pilhas && !r.cartucho.no_console ? `<button class="btn sm" data-acao="por_console" data-arg="${r.id}" style="flex:1">${esc(t('app.roteiro.por_no_console'))}</button>` : ''}<button class="btn sm ghost" data-acao="novo" style="flex:1">${esc(t('app.roteiro.novo'))}</button></div>
     ${cartuchosCartao(E, r.id, recebidos)}
   </div>`;
@@ -428,10 +441,13 @@ export function novoRoteiro(E, novo) {
 export function mapa(E) {
   const { vistos, planejados } = D.passaporte(E), cores = ['#ffd23f', '#e85a3c', '#3aa6e8', '#fdfaf0', '#4fae32'];
   const nomePais = (c) => { try { return new Intl.DisplayNames([E.pessoa.lingua], { type: 'region' }).of(c); } catch (e) { return c; } };
+  const total = vistos.length + planejados.length, pct = total ? Math.round((vistos.length / total) * 100) : 0;
+  const pais = (p, i, visto) => `<div class="pais${visto ? '' : ' nao'}" style="--cor:${visto ? cores[i % 5] : '#c9c2ff'}"><span class="bandeira" aria-hidden="true">${bandeira(p) || esc(p)}</span><b>${esc(nomePais(p))}</b><small>${esc(visto ? t('app.estante.selo.lido') : t('app.mapa.no_roteiro'))}</small></div>`;
   return topo(E, t('app.mapa.titulo'), t('app.mapa.sub')) + `<div class="miolo">
-    <div class="grade3"><div class="tile"><b class="amarelo">${vistos.length}/${vistos.length + planejados.length}</b><p class="rot">${esc(t('app.mapa.paises'))}</p></div></div>
+    <section class="cartao heroi linha" style="gap:16px">${ico('mapa', '#ffd23f')}<div style="flex:1"><p class="rot">${esc(t('app.mapa.paises'))}</p><b class="grande">${vistos.length}/${total}</b>
+      <div class="barra" role="img" aria-label="${pct}%"><i style="width:${pct}%"></i></div></div></section>
     <p class="rot">${esc(t('app.mapa.passaporte'))}</p>
-    <div class="carimbos">${vistos.map((p, i) => `<div class="carimbo" style="border-color:${cores[i % 5]};color:${cores[i % 5]}"><span>${esc(p)}<small>${esc(nomePais(p).toUpperCase())}</small></span></div>`).join('')}${planejados.map((p) => `<div class="carimbo nao"><span>${esc(p)}<small>${esc(t('app.mapa.no_roteiro'))}</small></span></div>`).join('')}</div>
+    <div class="paises">${vistos.map((p, i) => pais(p, i, true)).join('')}${planejados.map((p, i) => pais(p, i, false)).join('')}</div>
   </div>`;
 }
 
@@ -439,11 +455,13 @@ export function mapa(E) {
 export function mais(E, sub, estado = {}) {
   if (sub === 'mural') return mural(E, estado.filtroMural || 'todas');
   if (sub === 'notas') return topo(E, t('app.notas.titulo'), t('app.notas.sub', { n: num(E.notas.length) }, E.notas.length), 'mais') + `<div class="miolo">
-    ${E.notas.map((n) => { const l = D.livro(E, n.livro_id) || { titulo: '' }; return `<section class="cartao"><p class="rot">${esc(l.titulo.toUpperCase())}${n.pagina ? ' · ' + esc(t('app.notas.pagina', { n: num(n.pagina) })) : ''}</p><p>${esc(n.texto)}</p></section>`; }).join('')}
+    ${E.notas.length ? `<div class="notas-grade">${E.notas.map((n) => { const l = D.livro(E, n.livro_id) || { titulo: '' }; return `<section class="cartao nota"><span class="lombada" style="background:${corDe(n.livro_id)}"></span><div><p class="rot">${esc(l.titulo.toUpperCase())}${n.pagina ? ' · ' + esc(t('app.notas.pagina', { n: num(n.pagina) })) : ''}</p><p>${esc(n.texto)}</p></div></section>`; }).join('')}</div>` : vazio('notas', '#8f82ff', t('app.notas.vazio'))}
     <button class="btn cheio" data-acao="nova" data-arg="nota">${esc(t('app.notas.nova'))}</button></div>`;
   if (sub === 'conquistas') { const g = E.conquistas.filter((c) => c.ganha).length; return topo(E, t('app.conquistas.titulo'), t('app.conquistas.sub'), 'mais') + `<div class="miolo">
-    <section class="cartao linha" style="gap:14px"><b class="grande">${num(g)}</b><p class="forte">${esc(t('app.conquistas.de', { n: num(g), total: num(E.conquistas.length) }))}</p></section>
-    <div class="conq">${E.conquistas.map((c) => `<div><div class="ic ${c.ganha ? '' : 'nao'}" style="background:${c.cor}">${esc(c.marca)}</div><div class="nome">${esc(c.nome)}</div><small>${esc(c.ganha ? c.data : c.progresso)}</small></div>`).join('')}</div></div>`; }
+    ${E.conquistas.length ? `<section class="cartao heroi linha" style="gap:14px">${ico('conquistas', '#ffd23f')}<div style="flex:1"><span class="forte">${esc(t('app.conquistas.de', { n: num(g), total: num(E.conquistas.length) }))}</span>
+      <div class="barra"><i style="width:${Math.round((g / E.conquistas.length) * 100)}%"></i></div></div></section>
+    <div class="conq">${E.conquistas.map((c) => `<div class="medalha${c.ganha ? ' ganha' : ''}"><div class="ic ${c.ganha ? '' : 'nao'}" style="background:${c.cor}">${esc(c.marca)}</div><div class="nome">${esc(c.nome)}</div><small>${esc(c.ganha ? c.data : c.progresso)}</small></div>`).join('')}</div>`
+      : vazio('conquistas', '#ffd23f', t('app.conquistas.vazio'))}</div>`; }
   if (sub === 'ajustes') return ajustes(E);
   if (sub === 'retrospectiva') return forma === 'web' ? retrospectiva(E, estado.ano) : soWeb(E, t('app.retro.titulo'));
   if (sub === 'estatisticas') return forma === 'web' ? estatisticas(E) : soWeb(E, t('app.estatisticas.titulo'));
@@ -458,8 +476,8 @@ function mural(E, filtro) {
   const ls = E.citacoes.filter((c) => filtro !== 'favoritas' || c.favorita);
   return topo(E, t('app.mural.titulo'), t('app.mural.sub', { n: num(E.citacoes.length) }, E.citacoes.length), 'mais') + `<div class="miolo">
     <div class="chips"><button class="chip" aria-pressed="${filtro === 'todas'}" data-acao="fmural" data-arg="todas">${esc(t('app.mural.todas'))}</button><button class="chip" aria-pressed="${filtro === 'favoritas'}" data-acao="fmural" data-arg="favoritas">${esc(t('app.mural.favoritas'))}</button></div>
-    ${ls.map((c) => { const l = D.livro(E, c.livro_id) || { titulo: '' }; return `<figure class="papel"><span class="fita" style="background:${fitas[c.cor] || '#ffd23f'}"></span><blockquote>${esc(c.texto)}</blockquote><figcaption><span>${esc(l.titulo.toUpperCase())}${c.pagina ? ' · ' + esc(t('app.notas.pagina', { n: num(c.pagina) })) : ''}</span><button class="estrela" data-acao="fav" data-arg="${c.id}" aria-pressed="${!!c.favorita}" aria-label="${esc(t('app.mural.favorita'))}">${c.favorita ? '★' : '☆'}</button></figcaption></figure>`; }).join('')}
-    <button class="cartao linha largo" data-acao="nova" data-arg="citacao">📷 <span class="fraco">${esc(t('app.mural.foto'))}</span></button></div>`;
+    ${!ls.length ? vazio('mural', '#ffd23f', t('app.mural.vazio')) : ''}<div class="mural-grade">${ls.map((c) => { const l = D.livro(E, c.livro_id) || { titulo: '' }; return `<figure class="papel"><span class="fita" style="background:${fitas[c.cor] || '#ffd23f'}"></span><blockquote>${esc(c.texto)}</blockquote><figcaption><span>${esc(l.titulo.toUpperCase())}${c.pagina ? ' · ' + esc(t('app.notas.pagina', { n: num(c.pagina) })) : ''}</span><button class="estrela" data-acao="fav" data-arg="${c.id}" aria-pressed="${!!c.favorita}" aria-label="${esc(t('app.mural.favorita'))}">${c.favorita ? '★' : '☆'}</button></figcaption></figure>`; }).join('')}</div>
+    <button class="convite" data-acao="nova" data-arg="citacao">📷 <span class="fraco">${esc(t('app.mural.foto'))}</span></button></div>`;
 }
 function ajustes(E) {
   const c = E.console, estadoPet = !c.pilhas ? t('app.ajustes.pet_sem_pilhas') : c.ligado ? t('app.ajustes.pet_ligado') : t('app.ajustes.pet_hibernando');
@@ -535,12 +553,12 @@ export function estatisticas(E) {
   const paises = conta((l) => l.pais), autores = conta((l) => l.autor).slice(0, 6);
   const nomePais = (c) => { try { return new Intl.DisplayNames([E.pessoa.lingua], { type: 'region' }).of(c); } catch (e) { return c; } };
   const paginas = ls.reduce((s, l) => s + (l.pagina_atual || 0), 0), dias = new Set(leituras.map((l) => l.dia)).size;
-  const max = Math.max(1, ...Object.values(porMes)), tile = (rot, v) => `<div class="tile"><p class="rot">${esc(rot)}</p><b>${esc(v)}</b></div>`;
-  const horizontais = (pares, nome) => `<div class="hbarras">${pares.map(([k, v]) => `<div class="hb" data-valor="${esc(t('app.estatisticas.livros_n', { n: num(v) }, v))}"><span>${esc(nome(k))}</span><i style="width:${Math.round((v / pares[0][1]) * 100)}%"></i><b>${num(v)}</b></div>`).join('')}</div>`;
+  const max = Math.max(1, ...Object.values(porMes)), tile = (rot, v, k, cor) => tileIco(k, cor, rot, v);
+  const horizontais = (pares, nome) => `<div class="hbarras">${pares.map(([k, v]) => `<div class="hb" data-valor="${esc(t('app.estatisticas.livros_n', { n: num(v) }, v))}"><span>${bandeira(k) ? `<em class="bandeira">${bandeira(k)}</em> ` : ''}${esc(nome(k))}</span><i style="width:${Math.round((v / pares[0][1]) * 100)}%"></i><b>${num(v)}</b></div>`).join('')}</div>`;
   return topo(E, t('app.estatisticas.titulo'), t('app.estatisticas.sub')) + `<div class="miolo estat">
-    <div class="grade4">${tile(t('app.estatisticas.lidos'), num(lidos.length))}${tile(t('app.estatisticas.paginas'), num(paginas))}${tile(t('app.estatisticas.paises'), num(paises.length))}${tile(t('app.estatisticas.dias'), num(dias))}</div>
+    <div class="grade4">${tile(t('app.estatisticas.lidos'), num(lidos.length), 'estante', '#ffd23f')}${tile(t('app.estatisticas.paginas'), num(paginas), 'pagina', '#8f82ff')}${tile(t('app.estatisticas.paises'), num(paises.length), 'mapa', '#3aa6e8')}${tile(t('app.estatisticas.dias'), num(dias), 'calendario', '#4fae32')}</div>
     <section class="cartao"><p class="rot">${esc(t('app.estatisticas.por_mes'))}</p>
-      <div class="colunas" role="img" aria-label="${esc(t('app.estatisticas.por_mes'))}">${meses.map((m) => `<div class="col" data-valor="${esc(data(m + '-15', 'mesano'))}: ${esc(t('unidades.paginas', { n: num(porMes[m]) }, porMes[m]))}"><span style="height:${porMes[m] ? Math.max(3, Math.round((porMes[m] / max) * 150)) : 0}px"></span><small>${esc(data(m + '-15', 'mes').replace('.', ''))}</small></div>`).join('')}</div></section>
+      <div class="colunas" role="img" aria-label="${esc(t('app.estatisticas.por_mes'))}">${meses.map((m) => `<div class="col" data-valor="${esc(data(m + '-15', 'mesano'))}: ${esc(t('unidades.paginas', { n: num(porMes[m]) }, porMes[m]))}"><b class="v">${porMes[m] ? num(porMes[m]) : ''}</b><span style="height:${porMes[m] ? Math.max(3, Math.round((porMes[m] / max) * 120)) : 2}px"></span><small>${esc(data(m + '-15', 'mes').replace('.', ''))}</small></div>`).join('')}</div></section>
     <div class="par"><section class="cartao"><p class="rot">${esc(t('app.estatisticas.por_pais'))}</p>${paises.length ? horizontais(paises.slice(0, 8), nomePais) : `<p class="fraco">—</p>`}</section>
       <section class="cartao"><p class="rot">${esc(t('app.estatisticas.autores'))}</p>${autores.length ? horizontais(autores, (k) => k) : `<p class="fraco">—</p>`}</section></div>
   </div>`;

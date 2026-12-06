@@ -656,6 +656,7 @@
       "meta": "META",
       "prova": "EXAMEN",
       "semana": "ESTA SEMANA",
+      "faltam": "Faltan {paginas} · {livros}",
       "convite_titulo": "¿Una mascota para leer contigo?",
       "convite_texto": "Opcional. Crece con tus lecturas. Toca para ver la consola.",
       "abrir_console": "Abrir la consola",
@@ -754,7 +755,8 @@
       "favorita": "Favorita de la ruta",
       "virou_favorita": "Favorita de la ruta",
       "deixou_favorita": "Quitada de favoritas",
-      "foto": "Fotografiar una página y marcar el pasaje"
+      "foto": "Fotografiar una página y marcar el pasaje",
+      "vazio": "El mural está vacío. Guarda un pasaje que te marcó."
     },
     "notas": {
       "titulo": "Notas",
@@ -763,12 +765,14 @@
         "outros": "{n} notas"
       },
       "pagina": "PÁG. {n}",
-      "nova": "Nueva nota"
+      "nova": "Nueva nota",
+      "vazio": "Aún no hay notas. Escribe la primera en un libro que estés leyendo."
     },
     "conquistas": {
       "titulo": "Logros",
       "sub": "Medallas de tus lecturas",
-      "de": "{n} de {total} logros"
+      "de": "{n} de {total} logros",
+      "vazio": "Las medallas aparecen aquí a medida que lees. Registra tu primera lectura para empezar."
     },
     "tg": {
       "texto_entrar": "Entra con tu correo para conectar Telegram.",
