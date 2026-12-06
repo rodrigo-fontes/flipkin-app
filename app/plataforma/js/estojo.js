@@ -1,7 +1,7 @@
 // FlipKin · o estojo do console (decidido em 05/12): o próprio botão "Guardar no estojo" cresce e vira o estojo, abre a
 // tampa, o console diminui e entra, a tampa fecha e o estojo desliza até o menu. Tirar é o mesmo caminho ao contrário:
 // o estojo sai do menu, abre, o console cresce, a tampa fecha e o estojo encolhe de volta no botão; a tela liga com estática. Quem pede menos movimento no aparelho vê só a troca, sem animação.
-import { $, espera, som } from './ui.js?v=040f9c5';
+import { $, espera, som } from './ui.js?v=b20267d';
 
 const calmo = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const noApp = (el) => { const a = $('#app').getBoundingClientRect(), r = el.getBoundingClientRect(); return { x: r.left - a.left, y: r.top - a.top, w: r.width, h: r.height }; };

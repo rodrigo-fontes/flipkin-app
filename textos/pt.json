@@ -1453,10 +1453,10 @@
     "telegram_guarda": "O Telegram guarda as próprias cópias das suas mensagens: apagar aqui não apaga lá.",
     "botao": "Aceito",
     "aviso_voz": "🎙 <b>Conversa por voz</b>\nPara ouvir e responder, o seu áudio e a resposta do pet são enviados ao <b>Google (Gemini)</b>. Eu guardo só o texto da conversa, por até 90 dias; o áudio não fica comigo. O Telegram guarda as próprias cópias.\nQuer ligar? Toque em <b>Aceito</b> ou mande <code>/aceitar voz</code>. Retire quando quiser com <code>/retirar voz</code>.",
-    "aviso_ia": "🤖 <b>Perguntas com IA</b>\nPara responder, o texto da sua pergunta e as suas notas e citações são enviados ao <b>Google (Gemini)</b>. Eu não guardo a pergunta nem a resposta. O Telegram guarda as próprias cópias.\nQuer ligar? Toque em <b>Aceito</b> ou mande <code>/aceitar ia</code>. Retire quando quiser com <code>/retirar ia</code>.",
+    "aviso_ia": "🤖 <b>Perguntas com IA</b>\nPara responder, o texto da sua pergunta e as suas notas e citações, e as fotos de página ou de trecho que você mandar, são enviados ao <b>Google (Gemini)</b>. Eu não guardo a pergunta, a resposta nem a foto. O Telegram guarda as próprias cópias.\nQuer ligar? Toque em <b>Aceito</b> ou mande <code>/aceitar ia</code>. Retire quando quiser com <code>/retirar ia</code>.",
     "inicio_titulo": "🔒 <b>Antes de começar</b>\nEstes recursos são opcionais e só ligam com o seu aceite. Toque nos botões abaixo; você retira quando quiser.",
     "inicio_voz": "🎙 <b>Voz</b>: o seu áudio e a resposta do pet vão ao Google (Gemini). Guardo só o texto, por até 90 dias.",
-    "inicio_ia": "🤖 <b>Perguntas com IA</b>: sua pergunta, notas e citações vão ao Google (Gemini). Não guardo a pergunta nem a resposta.",
+    "inicio_ia": "🤖 <b>Perguntas com IA</b>: sua pergunta, notas, citações e fotos de página vão ao Google (Gemini). Não guardo a pergunta, a resposta nem a foto.",
     "inicio_memoria": "🧠 <b>Memória do pet</b>: o pet guarda um resumo das conversas para lembrar delas depois.",
     "inicio_rodape": "O Telegram guarda as próprias cópias das mensagens. Retire quando quiser em /privacidade.",
     "botao_voz": "🎙 Ligar a voz",
@@ -1541,5 +1541,17 @@
       "lembranca": "Lembranças",
       "fio": "Fio da meada"
     }
+  },
+  "foto": {
+    "olhando": "🔎 Olhando a foto…",
+    "nao_reconheci": "Não reconheci a foto. Eu entendo a <b>tela do Kindle com um trecho destacado</b> (vira citação) ou com a <b>página ou a porcentagem</b> (registra a leitura). Para uma citação também dá para digitar: <code>/citacao texto</code>.",
+    "so_posicao": "Vi a tela do Kindle, mas só com a posição (Loc), que não dá para virar página. Toque no rodapé até aparecer \"Página\" ou a porcentagem, ou mande o número da página.",
+    "indisponivel": "As fotos ainda não estão ligadas por aqui. Para uma citação, digite: <code>/citacao texto</code>.",
+    "erro": "Não consegui ler a foto agora. Tente de novo daqui a pouco, ou digite: <code>/citacao texto</code>.",
+    "grande": "Essa foto é grande demais. Mande de novo, como foto (não como arquivo) ou menor.",
+    "nota_igual": "📷 Página {pagina}, lida na foto.",
+    "nota_convertida": "📷 No Kindle: página {de_pagina} de {de_total}. Na sua edição: página {pagina} de {paginas}.",
+    "nota_pct": "📷 No Kindle: {pct}%. Na sua edição: página {pagina} de {paginas}.",
+    "limite": "Você já mandou {n} fotos hoje, que é o limite por dia. Amanhã tem mais. Para uma citação, digite: <code>/citacao texto</code>."
   }
 }

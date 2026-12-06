@@ -1453,10 +1453,10 @@
     "telegram_guarda": "Telegram guarda sus propias copias de tus mensajes: borrar aquí no borra allí.",
     "botao": "Acepto",
     "aviso_voz": "🎙 <b>Conversación por voz</b>\nPara escuchar y responder, tu audio y la respuesta de la mascota se envían a <b>Google (Gemini)</b>. Solo guardo el texto de la conversación, hasta 90 días; el audio no se guarda. Telegram guarda sus propias copias.\n¿Quieres activarla? Toca <b>Acepto</b> o envía <code>/aceptar voz</code>. Retírala cuando quieras con <code>/revocar voz</code>.",
-    "aviso_ia": "🤖 <b>Preguntas con IA</b>\nPara responder, el texto de tu pregunta y tus notas y citas se envían a <b>Google (Gemini)</b>. No guardo la pregunta ni la respuesta. Telegram guarda sus propias copias.\n¿Quieres activarla? Toca <b>Acepto</b> o envía <code>/aceptar ia</code>. Retírala cuando quieras con <code>/revocar ia</code>.",
+    "aviso_ia": "🤖 <b>Preguntas con IA</b>\nPara responder, el texto de tu pregunta y tus notas y citas, y las fotos de página o de pasaje que envíes, se envían a <b>Google (Gemini)</b>. No guardo la pregunta, la respuesta ni la foto. Telegram guarda sus propias copias.\n¿Quieres activarla? Toca <b>Acepto</b> o envía <code>/aceptar ia</code>. Retírala cuando quieras con <code>/revocar ia</code>.",
     "inicio_titulo": "🔒 <b>Antes de empezar</b>\nEstas funciones son opcionales y solo se activan con tu consentimiento. Toca los botones; puedes retirarlo cuando quieras.",
     "inicio_voz": "🎙 <b>Voz</b>: tu audio y la respuesta de la mascota van a Google (Gemini). Guardo solo el texto, hasta 90 días.",
-    "inicio_ia": "🤖 <b>Preguntas con IA</b>: tu pregunta, notas y citas van a Google (Gemini). No guardo la pregunta ni la respuesta.",
+    "inicio_ia": "🤖 <b>Preguntas con IA</b>: tu pregunta, notas, citas y fotos de página van a Google (Gemini). No guardo la pregunta, la respuesta ni la foto.",
     "inicio_memoria": "🧠 <b>Memoria de la mascota</b>: la mascota guarda un resumen de las conversaciones para recordarlas después.",
     "inicio_rodape": "Telegram guarda sus propias copias de los mensajes. Retira cuando quieras en /privacidad.",
     "botao_voz": "🎙 Activar la voz",
@@ -1541,5 +1541,17 @@
       "lembranca": "Recuerdos",
       "fio": "Hilo"
     }
+  },
+  "foto": {
+    "olhando": "🔎 Mirando la foto…",
+    "nao_reconheci": "No reconocí la foto. Entiendo la <b>pantalla del Kindle con un pasaje subrayado</b> (se vuelve cita) o con la <b>página o el porcentaje</b> (registra la lectura). Para una cita también puedes escribir: <code>/citacao texto</code>.",
+    "so_posicao": "Veo la pantalla del Kindle, pero solo con la posición (Loc), que no puede volverse página. Toca el pie hasta que aparezca \"Página\" o el porcentaje, o envía el número de la página.",
+    "indisponivel": "Las fotos aún no están activadas aquí. Para una cita, escribe: <code>/citacao texto</code>.",
+    "erro": "No pude leer la foto ahora. Inténtalo en un momento, o escribe: <code>/citacao texto</code>.",
+    "grande": "Esa foto es demasiado grande. Envíala de nuevo como foto (no como archivo) o más pequeña.",
+    "nota_igual": "📷 Página {pagina}, leída en la foto.",
+    "nota_convertida": "📷 En el Kindle: página {de_pagina} de {de_total}. En tu edición: página {pagina} de {paginas}.",
+    "nota_pct": "📷 En el Kindle: {pct}%. En tu edición: página {pagina} de {paginas}.",
+    "limite": "Ya enviaste {n} fotos hoy, que es el límite diario. Mañana hay más. Para una cita, escribe: <code>/citacao texto</code>."
   }
 }

@@ -1453,10 +1453,10 @@
     "telegram_guarda": "Telegram keeps its own copies of your messages: deleting here does not delete there.",
     "botao": "I agree",
     "aviso_voz": "🎙 <b>Voice chat</b>\nTo listen and answer, your audio and the pet's reply are sent to <b>Google (Gemini)</b>. I only keep the text of the conversation, for up to 90 days; the audio is not kept. Telegram keeps its own copies.\nTurn it on? Tap <b>I agree</b> or send <code>/accept voice</code>. Withdraw any time with <code>/withdraw voice</code>.",
-    "aviso_ia": "🤖 <b>AI questions</b>\nTo answer, the text of your question and your notes and quotes are sent to <b>Google (Gemini)</b>. I don't keep the question or the answer. Telegram keeps its own copies.\nTurn it on? Tap <b>I agree</b> or send <code>/accept ai</code>. Withdraw any time with <code>/withdraw ai</code>.",
+    "aviso_ia": "🤖 <b>AI questions</b>\nTo answer, the text of your question and your notes and quotes, and the page or passage photos you send, are sent to <b>Google (Gemini)</b>. I don't keep the question, the answer or the photo. Telegram keeps its own copies.\nTurn it on? Tap <b>I agree</b> or send <code>/accept ai</code>. Withdraw any time with <code>/withdraw ai</code>.",
     "inicio_titulo": "🔒 <b>Before we start</b>\nThese features are optional and only turn on with your consent. Tap the buttons below; you can withdraw any time.",
     "inicio_voz": "🎙 <b>Voice</b>: your audio and the pet's reply go to Google (Gemini). I keep only the text, for up to 90 days.",
-    "inicio_ia": "🤖 <b>AI questions</b>: your question, notes and quotes go to Google (Gemini). I do not keep the question or the answer.",
+    "inicio_ia": "🤖 <b>AI questions</b>: your question, notes, quotes and page photos go to Google (Gemini). I do not keep the question, the answer or the photo.",
     "inicio_memoria": "🧠 <b>Pet memory</b>: the pet keeps a summary of your chats to remember them later.",
     "inicio_rodape": "Telegram keeps its own copies of messages. Withdraw any time in /privacy.",
     "botao_voz": "🎙 Turn on voice",
@@ -1541,5 +1541,17 @@
       "lembranca": "Old notes",
       "fio": "Thread"
     }
+  },
+  "foto": {
+    "olhando": "🔎 Looking at the photo…",
+    "nao_reconheci": "I didn't recognize the photo. I understand a <b>Kindle screen with a highlighted passage</b> (it becomes a quote) or with the <b>page or percentage</b> (it logs your reading). For a quote you can also type: <code>/citacao text</code>.",
+    "so_posicao": "I can see the Kindle screen, but only the position (Loc), which can't become a page. Tap the footer until it shows \"Page\" or the percentage, or send the page number.",
+    "indisponivel": "Photos aren't turned on here yet. For a quote, type: <code>/citacao text</code>.",
+    "erro": "I couldn't read the photo right now. Try again in a moment, or type: <code>/citacao text</code>.",
+    "grande": "That photo is too big. Send it again as a photo (not as a file) or smaller.",
+    "nota_igual": "📷 Page {pagina}, read from the photo.",
+    "nota_convertida": "📷 On the Kindle: page {de_pagina} of {de_total}. In your edition: page {pagina} of {paginas}.",
+    "nota_pct": "📷 On the Kindle: {pct}%. In your edition: page {pagina} of {paginas}.",
+    "limite": "You've already sent {n} photos today, which is the daily limit. More tomorrow. For a quote, type: <code>/citacao text</code>."
   }
 }
