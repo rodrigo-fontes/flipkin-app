@@ -259,9 +259,9 @@ textarea.lcdin{height:auto;padding:10px 12px;resize:vertical}
   #app::after{display:none}
   nav.abas{grid-column:1;grid-row:1;height:auto;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:4px;padding:22px 14px 110px;border-top:0;border-right:1.5px solid rgba(201,194,255,.14);overflow-y:auto}
   nav.abas .marca{display:flex;align-items:center;gap:8px;padding:2px 10px 18px;transform:skewX(-12deg);transform-origin:left center}
-  nav.abas .marca .palavra{margin:0;font:26px var(--titulo);color:#fff;letter-spacing:.01em}
-  nav.abas .marca .bars{display:flex;gap:3px}
-  nav.abas .marca .bars i{display:block;width:5px;height:18px}
+  nav.abas .marca .palavra{margin:0;font:26px/1 var(--titulo);color:#fff;letter-spacing:.01em}
+  nav.abas .marca .bars{display:flex;gap:3px;height:24px;align-self:center}
+  nav.abas .marca .bars i{display:block;width:5px;height:100%}
   nav.abas .marca .bars i:nth-child(1){background:var(--am)}nav.abas .marca .bars i:nth-child(2){background:var(--vd)}nav.abas .marca .bars i:nth-child(3){background:var(--az)}nav.abas .marca .bars i:nth-child(4){background:var(--coral)}
   nav.abas button{flex-direction:row;justify-content:flex-start;gap:12px;padding:11px 12px;border-radius:10px;font-size:11px;letter-spacing:.08em}
   nav.abas button:hover{background:rgba(255,255,255,.05);color:#e2deff}
