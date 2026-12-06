@@ -1,20 +1,20 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=2fbb227';
-import * as T from './telas.js?v=2fbb227';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=2fbb227';
-import { cartuchosLiberados } from './recursos.mjs?v=2fbb227';
-import { abrirCaixa } from './caixa.mjs?v=2fbb227';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=2fbb227';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=2fbb227';
-import { ESPECIES } from '../../pets/especies.mjs?v=2fbb227';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=2fbb227';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=2fbb227';
-import * as Estojo from './estojo.js?v=2fbb227';
-import * as C from './conta.js?v=2fbb227';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=2fbb227';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=2fbb227';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=2fbb227';
-import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=2fbb227';
+import * as D from './dados.js?v=9ecf798';
+import * as T from './telas.js?v=9ecf798';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=9ecf798';
+import { cartuchosLiberados } from './recursos.mjs?v=9ecf798';
+import { abrirCaixa } from './caixa.mjs?v=9ecf798';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=9ecf798';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=9ecf798';
+import { ESPECIES } from '../../pets/especies.mjs?v=9ecf798';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=9ecf798';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=9ecf798';
+import * as Estojo from './estojo.js?v=9ecf798';
+import * as C from './conta.js?v=9ecf798';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=9ecf798';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=9ecf798';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=9ecf798';
+import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=9ecf798';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null };
@@ -520,7 +520,7 @@ const ACOES = {
       gravando = true;
       if (comBanco()) { const x = await roteiroParaLixeira(acesso, { roteiro: a }); if (x.erro) { aviso(t('app.lixeira.falhou')); return; } await reler(); }
       else { D.colocarNaLixeira(E, a); salvar(); }
-      V.rot = null; fecharFolha(); desenhar();
+      V.rot = null; fecharFolha(); desenhar(); som('lixeira');
       avisoComAcao(t('app.lixeira.colocado', { nome: nomeDe(r) }), t('app.lixeira.desfazer'), () => ACOES.lixeira_restaurar(a, null, true));
     } catch (e) { falhou(e); } finally { gravando = false; }
   },

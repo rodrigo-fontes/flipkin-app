@@ -511,3 +511,8 @@ blockquote.citacao p{margin:0}
 .barra-nivel i{display:block;height:100%;background:var(--am);border-radius:6px}
 .mais-roteiro{position:relative}.mais-roteiro summary{list-style:none;cursor:pointer;padding:6px 12px;border:2px solid var(--borda,#1d1b3a);border-radius:8px;font:400 14px var(--pixel)}
 .mais-roteiro summary::-webkit-details-marker{display:none}.mais-roteiro[open] .btn{position:absolute;right:0;bottom:calc(100% + 6px);white-space:nowrap;z-index:5}
+.lixeira-linha{display:flex;justify-content:flex-end;margin:-4px 0 4px}
+.lixeira-btn{position:relative;background:none;border:0;padding:4px;cursor:pointer;border-radius:8px}
+.lixeira-btn:focus-visible{outline:2px solid #ffd23f;outline-offset:2px}
+.lixeira-ico{display:block}.lixeira-btn:active .lixeira-ico{transform:translateY(1px) scale(.96)}
+.lixeira-n{position:absolute;top:0;right:-2px;min-width:16px;height:16px;padding:0 3px;border-radius:8px;background:#ffd23f;color:#1d1b3a;font:400 9px/16px var(--pixel);text-align:center}
