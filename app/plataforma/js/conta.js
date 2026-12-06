@@ -2,7 +2,7 @@
 // token de uso único no fragmento do endereço (#entrar=…), o app o troca por uma sessão (função `conta`) e a guarda só neste
 // aparelho. O bot e o app se ligam por um botão: o app pede um código curto (função `vinculo`) e abre o Telegram com ele.
 // Tudo aqui é puro: o `fetch` e o armazenamento entram como argumento, para testar sem rede.
-import { BANCOS } from './banco.js?v=3e56337';
+import { BANCOS } from './banco.js?v=32dc232';
 
 const SESSAO = 'flipkin.sessao', QUAL = 'flipkin.banco', VINCULAR = 'flipkin.vincular';
 const LINGUAS = ['pt', 'en', 'es'];
@@ -76,7 +76,7 @@ async function chamar(banco, funcao, corpo, sessao, buscar, chave = null) {
     });
   } catch (e) { throw erro('rede', 0); }
   const dados = await r.json().catch(() => null);
-  if (!r.ok || !dados || (dados.erro && !dados.ok)) throw erro((dados && dados.erro) || 'rede', r.status);
+  if (!r.ok || !dados || (dados.erro && !dados.ok)) throw Object.assign(erro((dados && dados.erro) || 'rede', r.status), { dados });
   return dados;
 }
 

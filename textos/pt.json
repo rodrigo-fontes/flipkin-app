@@ -533,6 +533,7 @@
       "invalido": "Esse e-mail não parece certo. Confira e tente de novo.",
       "falhou": "Não foi possível enviar agora. Tente de novo em instantes.",
       "ja_tem": "Esta conta já tem um e-mail.",
+      "ja_tem_com": "Esta conta já tem o e-mail {email}. Entre por ele.",
       "confirmado": "E-mail confirmado. Agora você também pode entrar por ele.",
       "em_uso": "Esse e-mail já pertence a outra conta. Use outro e-mail.",
       "link_velho": "Esse link venceu ou não vale para esta conta. Peça outro em Meu perfil.",

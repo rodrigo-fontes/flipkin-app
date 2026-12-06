@@ -533,6 +533,7 @@
       "invalido": "Ese correo no parece correcto. Revísalo e inténtalo de nuevo.",
       "falhou": "No se pudo enviar ahora. Inténtalo de nuevo en un momento.",
       "ja_tem": "Esta cuenta ya tiene un correo.",
+      "ja_tem_com": "Esta cuenta ya tiene el correo {email}. Entra con él.",
       "confirmado": "Correo confirmado. Ahora también puedes entrar con él.",
       "em_uso": "Ese correo ya pertenece a otra cuenta. Usa otro correo.",
       "link_velho": "Ese enlace venció o no vale para esta cuenta. Pide otro en Mi perfil.",

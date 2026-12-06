@@ -533,6 +533,7 @@
       "invalido": "That email doesn’t look right. Check it and try again.",
       "falhou": "Couldn’t send it right now. Try again in a moment.",
       "ja_tem": "This account already has an email.",
+      "ja_tem_com": "This account already has the email {email}. Sign in with it.",
       "confirmado": "Email confirmed. You can now sign in with it too.",
       "em_uso": "That email already belongs to another account. Use a different email.",
       "link_velho": "That link expired or isn’t valid for this account. Ask for a new one in My profile.",
