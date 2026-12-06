@@ -2,7 +2,7 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link da /traca),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=c45fd79';
+import { PAGINA_FOTO } from './exemplo.mjs?v=3992063';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -133,6 +133,7 @@ export function doBanco(b) {
     console: { pilhas, ligado: pilhas && !!c.ligado, usar: c.usar !== false, encaixado: c.encaixado || null, desligou_em: c.desligou_em || null, companheiro: c.companheiro || null },
     roteiros, avulsos: avulsosDoBanco.filter((l) => l.status !== 'a_ler'), desejos: avulsosDoBanco.filter((l) => l.status === 'a_ler'),   // avulso sem ciclo = desejo (#365)
     meta_ano: b.meta_ano || null,
+    nivel: b.nivel && Number.isInteger(b.nivel.nivel) ? { nivel: b.nivel.nivel, pontos: b.nivel.pontos, de: b.nivel.de, ate: b.nivel.ate } : null,
     notas: (b.notas || []).map((n) => ({ ...n, pagina: n.pagina ?? null })),
     citacoes: (b.citacoes || []).map((x) => ({ ...x, cor: x.cor || 'amarelo', favorita: !!x.favorita })),
     conquistas: (b.conquistas || []).map((k) => ({ nome: k.chave.replace(/_/g, ' '), data: ddmm(k.ganha_em).slice(0, 5), cor: '#ffd23f', marca: '★', ganha: true })),

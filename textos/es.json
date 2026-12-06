@@ -1172,6 +1172,13 @@
       "andamento": "Importando... {feito} de {total}",
       "feito": "Importados: {lidos} leídos y {quero} por leer"
     },
+    "nivel": {
+      "titulo": "Nivel",
+      "valor": "Nivel {n}",
+      "falta": "{falta} puntos para el nivel {prox}",
+      "maximo": "Nivel máximo",
+      "regra": "Libros terminados, días de lectura, planes, notas y logros suman puntos. Cada día tiene un tope."
+    },
     "perfil": {
       "titulo": "Tu perfil",
       "resumo": "{nome} · zona horaria {fuso}",

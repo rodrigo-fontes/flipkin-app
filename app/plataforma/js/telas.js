@@ -1,11 +1,11 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import * as D from './dados.js?v=c45fd79';
-import { t, num, data, diasDaSemana } from './textos.js?v=c45fd79';
-import { esc } from './ui.js?v=c45fd79';
-import { ESPECIES } from '../../pets/especies.mjs?v=c45fd79';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=c45fd79';
-import { VERSAO_APP } from './versoes.mjs?v=c45fd79';
+import * as D from './dados.js?v=3992063';
+import { t, num, data, diasDaSemana } from './textos.js?v=3992063';
+import { esc } from './ui.js?v=3992063';
+import { ESPECIES } from '../../pets/especies.mjs?v=3992063';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=3992063';
+import { VERSAO_APP } from './versoes.mjs?v=3992063';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -118,6 +118,16 @@ export function apagarFolha(E, ap) {
     <button class="btn cheio" data-acao="apagar_confirmar" ${ap && ap.fazendo ? 'disabled' : ''}>${esc(t('app.apagar.confirmar'))}</button>
     <button class="btn ghost cheio" data-acao="fechar">${esc(t('app.apagar.cancelar'))}</button>`;
 }
+// Nível da pessoa (1 a 999), calculado no banco: número, barra até o próximo e quantos pontos faltam.
+export function nivelCartao(n) {
+  if (!n) return '';
+  const max = n.ate == null, pct = max ? 100 : Math.max(0, Math.min(100, Math.round(((n.pontos - n.de) / Math.max(1, n.ate - n.de)) * 100)));
+  return `<section class="cartao nivel"><p class="rot">${esc(t('app.nivel.titulo'))}</p><p class="nivel-num">${esc(t('app.nivel.valor', { n: n.nivel }))}</p>
+    <div class="barra-nivel" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${esc(t('app.nivel.titulo'))}"><i style="width:${pct}%"></i></div>
+    <p class="fraco">${esc(max ? t('app.nivel.maximo') : t('app.nivel.falta', { falta: n.ate - n.pontos, prox: n.nivel + 1 }))}</p>
+    <p class="fraco">${esc(t('app.nivel.regra'))}</p></section>`;
+}
+
 // Folha do perfil (só web): nome, idioma, fuso, meta diária e lembrete.
 export function perfilFolha(E, pf) {
   const zonas = typeof Intl.supportedValuesOf === 'function' ? Intl.supportedValuesOf('timeZone') : [];
@@ -499,6 +509,7 @@ function ajustes(E) {
   return topo(E, t('app.ajustes.titulo'), E.pessoa.nome, 'mais') + `<div class="miolo">
     <section class="cartao"><p class="rot">${esc(t('app.conta.titulo'))}</p><p class="fraco">${esc(E.fonte === 'banco' ? t('app.conta.dentro', { nome: E.pessoa.nome || '' }) : t('app.conta.exemplo'))}</p>
       <button class="btn cheio${E.fonte === 'banco' ? ' ghost' : ''}" data-acao="sair">${esc(t(E.fonte === 'banco' ? 'app.conta.sair' : 'app.conta.entrar'))}</button></section>
+    ${nivelCartao(E.nivel)}
     <section class="cartao"><p class="rot">${esc(t('app.ajustes.pet'))}</p><p class="fraco">${esc(estadoPet)}</p>
       <div class="linha" style="gap:8px;margin-top:10px"><button class="btn sm" data-acao="ir" data-arg="console" style="flex:1">${esc(t('app.ajustes.abrir_console'))}</button>${c.pilhas ? `<button class="btn ghost sm" data-acao="tirar" style="flex:1">${esc(t('app.ajustes.tirar_pilhas'))}</button>` : ''}</div></section>
     ${forma === 'web' ? `<section class="cartao"><p class="rot">${esc(t('app.perfil.titulo'))}</p><p class="fraco">${esc(t('app.perfil.resumo', { nome: E.pessoa.nome || '—', fuso: E.pessoa.fuso || '—' }))}</p><button class="btn sm" data-acao="perfil_abrir">${esc(t('app.perfil.editar'))}</button></section>` : ''}

@@ -1172,6 +1172,13 @@
       "andamento": "Importing... {feito} of {total}",
       "feito": "Imported: {lidos} read and {quero} to read"
     },
+    "nivel": {
+      "titulo": "Level",
+      "valor": "Level {n}",
+      "falta": "{falta} points to level {prox}",
+      "maximo": "Max level",
+      "regra": "Finished books, reading days, plans, notes and achievements add points. Each day has a cap."
+    },
     "perfil": {
       "titulo": "Your profile",
       "resumo": "{nome} · time zone {fuso}",
