@@ -1446,7 +1446,17 @@
         "plataforma": "Platformer",
         "rpg": "RPG",
         "corrida": "Racing",
-        "nave": "Spaceship"
+        "nave": "Spaceship",
+        "oceano": "Ocean",
+        "floresta": "Forest",
+        "cidade": "City",
+        "deserto": "Desert",
+        "neve": "Snow",
+        "vulcao": "Volcano",
+        "biblioteca": "Library",
+        "fazenda": "Farm",
+        "fliperama": "Arcade",
+        "jardim": "Garden"
       },
       "salvo": "Insert saved.",
       "tirado": "Insert removed.",

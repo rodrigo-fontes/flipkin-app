@@ -590,7 +590,9 @@ body.web .cp-berco{width:min(200px,80%)}
 .cp-acoes{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
 .cp-acoes .btn{min-height:42px;box-shadow:none}
 .cp-escolha{display:grid;gap:10px}
-.cp-artes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.cp-artes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media (min-width:1100px){body.web .cp-artes{grid-template-columns:repeat(4,1fr)}}
+.cartucho-pg .cp-escolha{max-width:640px;margin:0 auto;width:100%}
 .cp-arte{display:grid;gap:6px;justify-items:center;padding:8px;border:2px solid transparent;border-radius:12px;background:rgba(255,255,255,.07);color:var(--tx2);font:9px var(--pixel);letter-spacing:.06em;cursor:pointer}
 .cp-arte.atual,.cp-arte:hover,.cp-arte:focus-visible{border-color:var(--am)}
 .cp-mini{display:block;width:100%;aspect-ratio:448/510;border-radius:6px;overflow:hidden}

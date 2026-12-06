@@ -3,7 +3,7 @@
 // banco pela função `plataforma` (banco.js converte a resposta de estado_plataforma neste mesmo formato).
 // As funções são puras sobre o objeto de estado (E), para rodar igual no navegador e nos testes do Node.
 
-import * as EXEMPLO from './exemplo.mjs?v=20c34c5';
+import * as EXEMPLO from './exemplo.mjs?v=3e56337';
 
 const copia = (x) => JSON.parse(JSON.stringify(x));
 
@@ -105,7 +105,7 @@ export function editarRoteiro(E, rotId, { nome, prazo }) {
   r.nome = n; r.estado_app.painel.meta = prazo || null; return { ok: true };
 }
 // Encarte do cartucho (#587): uma das quatro artes da landing, ou nenhuma (null). O banco faz o mesmo em app_encarte_definir.
-export const ESTILOS_ENCARTE = ['plataforma', 'rpg', 'corrida', 'nave'];
+export const ESTILOS_ENCARTE = ['plataforma', 'rpg', 'corrida', 'nave', 'oceano', 'floresta', 'cidade', 'deserto', 'neve', 'vulcao', 'biblioteca', 'fazenda', 'fliperama', 'jardim'];
 export function definirEncarte(E, rotId, estilo) {
   const r = roteiro(E, rotId); if (!r) return { erro: 'cartucho_nao_encontrado' };
   if (estilo !== null && !ESTILOS_ENCARTE.includes(estilo)) return { erro: 'encarte_invalido' };

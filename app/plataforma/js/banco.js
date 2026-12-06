@@ -2,7 +2,7 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link da /traca),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=20c34c5';
+import { PAGINA_FOTO } from './exemplo.mjs?v=3e56337';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -101,7 +101,7 @@ export const criarLivro = gravar('livro_criar');
 export const mudarUnidadeLivro = gravar('roteiro_unidade');   // { livro, unidade?, de?, ate? } → { ok } ou { erro: intervalo | alem_das_paginas | livro_nao_encontrado } (#473)
 export const mudarTipoRoteiro = gravar('roteiro_tipo');       // { roteiro, tipo: 'leitura' | 'estudo', materia?, curso?, semestre? } → { ok } ou { erro } (#471)
 export const definirPaisAutor = gravar('pais_autor');            // { livro, pais: 'FR' } → { ok } ou { erro: 'ja_tem' | 'livro' | 'pais' } (#578)
-export const trocarEncarte = gravar('encarte');                // { roteiro, estilo: 'plataforma' | 'rpg' | 'corrida' | 'nave' | null } → { ok, encarte } ou { erro } (#587)
+export const trocarEncarte = gravar('encarte');                // { roteiro, estilo: uma das 14 artes (ver ESTILOS em app/cartucho/capinha.mjs) | null } → { ok, encarte } ou { erro } (#587)
 export const avisoDispensar = gravar('aviso_dispensar');       // { aviso: 'instalar_roteiro' } → { ok } (#518)
 export const avisoReligar = gravar('aviso_religar');
 export const roteiroParaLixeira = gravar('roteiro_lixeira');       // { roteiro } → { ok } ou { erro } (#518)

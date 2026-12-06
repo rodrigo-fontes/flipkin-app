@@ -1446,7 +1446,17 @@
         "plataforma": "Plataforma",
         "rpg": "RPG",
         "corrida": "Corrida",
-        "nave": "Nave"
+        "nave": "Nave",
+        "oceano": "Oceano",
+        "floresta": "Floresta",
+        "cidade": "Cidade",
+        "deserto": "Deserto",
+        "neve": "Neve",
+        "vulcao": "Vulcão",
+        "biblioteca": "Biblioteca",
+        "fazenda": "Fazenda",
+        "fliperama": "Fliperama",
+        "jardim": "Jardim"
       },
       "salvo": "Encarte salvo.",
       "tirado": "Encarte tirado.",

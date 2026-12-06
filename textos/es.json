@@ -1446,7 +1446,17 @@
         "plataforma": "Plataformas",
         "rpg": "RPG",
         "corrida": "Carreras",
-        "nave": "Nave"
+        "nave": "Nave",
+        "oceano": "Océano",
+        "floresta": "Bosque",
+        "cidade": "Ciudad",
+        "deserto": "Desierto",
+        "neve": "Nieve",
+        "vulcao": "Volcán",
+        "biblioteca": "Biblioteca",
+        "fazenda": "Granja",
+        "fliperama": "Recreativa",
+        "jardim": "Jardín"
       },
       "salvo": "Carátula guardada.",
       "tirado": "Carátula quitada.",
