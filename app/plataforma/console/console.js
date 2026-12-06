@@ -1391,7 +1391,7 @@ function sinc(estado, texto, grande) {
 // flipkin.sessao e flipkin.banco. Vai em cabeçalho, não no endereço, para não ficar em registros de acesso (FlipKin, Issue #41).
 const FUNCOES = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/',
-  producao: 'https://idgsnldpvvvnylioahox.supabase.co/functions/v1/',
+  producao: 'https://npdvnxhlwbwyffehnqjx.supabase.co/functions/v1/',
 };
 function ligacao() {
   let chave = null, qual = null, sessao = null;
