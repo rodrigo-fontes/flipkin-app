@@ -672,7 +672,7 @@ html.traca-off #med,html.traca-off #luta{display:none!important}
           <i class="microfone" aria-hidden="true"><b></b><em>MIC</em></i>
           <i class="parafuso p1" aria-hidden="true"></i><i class="parafuso p2" aria-hidden="true"></i><i class="parafuso p3" aria-hidden="true"></i><i class="parafuso p4" aria-hidden="true"></i>
           <button id="sLiga" type="button" aria-pressed="true" aria-label="Traça ligada: toque para desligar"><b class="off">OFF</b><span class="trilho"><i></i></span><b class="on">ON</b></button>
-          <span class="versao" id="versaoApp" aria-label="Versão do app"></span>
+          <span class="versao" id="versaoApp" aria-label="Versão do pet"></span>
           <div class="moldura">
             <div class="marca"><span>TELA DE PONTOS · 44×32</span><i aria-hidden="true"><b id="led"></b><b></b><em>BAT</em></i></div>
             <div class="lcd" id="lcd">
@@ -1129,7 +1129,10 @@ function ctxAudio() {
 // ---------- diagnóstico (Ajustes › Copiar diagnóstico) ----------
 // Guarda no aparelho os últimos acontecimentos de som, microfone e conversa (sem endereço nem chave), para
 // colar no chat quando algo der errado: assim a correção vem de dados, não de palpite.
-const APP_VERSAO = 'traca-v53';
+// APP_VERSAO é o nome do cache (muda a cada publicação, para o aparelho atualizar) e tem de bater com o CACHE do sw.js.
+// VERSAO_PET é a versão do pet/console, maior.menor.correção (começa em 1.0.0; Issue #452 do flipkin): é a que aparece no canto.
+const APP_VERSAO = 'traca-v54';
+const VERSAO_PET = '1.0.0';
 const DIAG = (() => { try { return JSON.parse(localStorage.getItem('traca_diag') || '[]'); } catch (e) { return []; } })();
 function diag(ev, dados) {
   try {
@@ -1140,7 +1143,7 @@ function diag(ev, dados) {
 }
 function textoDiag() {
   const n = navigator, ua = (n.userAgent.match(/\(([^)]+)\)/) || [])[1] || '';
-  const cab = ['FlipKin · diagnóstico do app', 'app ' + APP_VERSAO + ' · ' + new Date().toLocaleString('pt-BR'), 'aparelho: ' + ua,
+  const cab = ['FlipKin · diagnóstico do app', 'pet ' + VERSAO_PET + ' (cache ' + APP_VERSAO + ') · ' + new Date().toLocaleString('pt-BR'), 'aparelho: ' + ua,
     'instalado: ' + matchMedia('(display-mode: standalone)').matches + ' · som: ' + (som ? 'ON' : 'OFF'),
     'sessão de áudio: ' + (n.audioSession ? n.audioSession.type : 'não suportada') + ' · contexto: ' + (audio ? audio.state + ' ' + audio.sampleRate + ' Hz' : 'nenhum'),
     'microfone: ' + (n.mediaDevices ? 'sim' : 'não') + ' · gravador: ' + (window.MediaRecorder ? 'sim' : 'não'), ''];
@@ -2343,7 +2346,7 @@ const CONVERSA = 'https://idgsnldpvvvnylioahox.supabase.co/functions/v1/conversa
 let bancoRespondeu = false;
 function mostrarVersao() {
   const el = typeof document !== 'undefined' && document.getElementById('versaoApp'); if (!el) return;
-  el.textContent = 'v' + APP_VERSAO.replace(/\D+/g, '') + (bancoRespondeu ? ' · BD' : '');
+  el.textContent = 'v' + VERSAO_PET + (bancoRespondeu ? ' · BD' : '');
   el.title = bancoRespondeu ? 'Estado lido do banco do FlipKin' : 'Estado lido da planilha (pode estar desatualizada)';
 }
 mostrarVersao();
