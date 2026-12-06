@@ -13,10 +13,8 @@
 <link rel="apple-touch-icon" href="icone-180.png">
 <script src="https://telegram.org/js/telegram-web-app.js" async></script>
 <title>FlipKin</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<!-- Fontes sem travar a abertura: se a internet demorar, o app abre com a fonte do sistema e troca depois -->
-<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Silkscreen&family=Nunito:wght@600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Silkscreen&family=Nunito:wght@600;800&display=swap" rel="stylesheet"></noscript>
+<!-- Fontes do próprio app (../css/fontes.css, OFL, arquivos em ../fonts): nada é pedido ao Google (#400, #555) -->
+<link rel="stylesheet" href="../css/fontes.css">
 <script>
   // Se algo quebrar na abertura, mostra o erro na tela (em vez de uma tela vazia) para dar para consertar.
   addEventListener('error', (e) => {
