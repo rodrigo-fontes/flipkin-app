@@ -480,6 +480,11 @@
     "formato": "🗂 Format: {formato}"
   },
   "app": {
+    "forma": {
+      "apostila": "HANDOUT",
+      "lista": "EXERCISE LIST",
+      "artigo": "ARTICLE"
+    },
     "abas": {
       "estatisticas": "STATS",
       "mural": "QUOTES",
@@ -678,6 +683,14 @@
       "curso": "COURSE (OPTIONAL)",
       "semestre": "TERM (OPTIONAL)",
       "semestre_exemplo": "E.g. 2027.1",
+      "item_titulo": "Add a handout, exercise list or article",
+      "item_texto": "Only the name, author and pages. FlipKin does not keep the file or the text of the material.",
+      "item_nome": "Name",
+      "item_autor": "Author (optional)",
+      "item_paginas": "Pages",
+      "item_criar": "Create and pick",
+      "item_invalido": "Write the name and the pages (1 to 20000)",
+      "item_ja_existe": "You already have an item with this name; it was picked",
       "prazo": "I WANT TO FINISH BY",
       "escolher": "Pick the books",
       "buscar": "Search book or author",

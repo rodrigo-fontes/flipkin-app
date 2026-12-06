@@ -480,6 +480,11 @@
     "formato": "🗂 Formato: {formato}"
   },
   "app": {
+    "forma": {
+      "apostila": "APOSTILA",
+      "lista": "LISTA",
+      "artigo": "ARTIGO"
+    },
     "abas": {
       "estatisticas": "NÚMEROS",
       "mural": "MURAL",
@@ -678,6 +683,14 @@
       "curso": "CURSO (OPCIONAL)",
       "semestre": "SEMESTRE (OPCIONAL)",
       "semestre_exemplo": "Ex.: 2027.1",
+      "item_titulo": "Criar apostila, lista ou artigo",
+      "item_texto": "Só o nome, o autor e as páginas. O FlipKin não guarda o arquivo nem o texto do material.",
+      "item_nome": "Nome",
+      "item_autor": "Autor (opcional)",
+      "item_paginas": "Páginas",
+      "item_criar": "Criar e escolher",
+      "item_invalido": "Escreva o nome e as páginas (de 1 a 20000)",
+      "item_ja_existe": "Você já tem um item com esse nome; ele foi escolhido",
       "prazo": "QUERO TERMINAR ATÉ",
       "escolher": "Escolher os livros",
       "buscar": "Buscar livro ou autor",

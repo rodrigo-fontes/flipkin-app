@@ -480,6 +480,11 @@
     "formato": "🗂 Formato: {formato}"
   },
   "app": {
+    "forma": {
+      "apostila": "APUNTE",
+      "lista": "LISTA",
+      "artigo": "ARTÍCULO"
+    },
     "abas": {
       "estatisticas": "NÚMEROS",
       "mural": "MURAL",
@@ -678,6 +683,14 @@
       "curso": "CURSO (OPCIONAL)",
       "semestre": "SEMESTRE (OPCIONAL)",
       "semestre_exemplo": "Ej.: 2027.1",
+      "item_titulo": "Crear apunte, lista o artículo",
+      "item_texto": "Solo el nombre, el autor y las páginas. FlipKin no guarda el archivo ni el texto del material.",
+      "item_nome": "Nombre",
+      "item_autor": "Autor (opcional)",
+      "item_paginas": "Páginas",
+      "item_criar": "Crear y elegir",
+      "item_invalido": "Escribe el nombre y las páginas (de 1 a 20000)",
+      "item_ja_existe": "Ya tienes un ítem con ese nombre; fue elegido",
       "prazo": "QUIERO TERMINAR EL",
       "escolher": "Elegir los libros",
       "buscar": "Buscar libro o autor",

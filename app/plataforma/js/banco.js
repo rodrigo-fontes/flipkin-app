@@ -2,7 +2,7 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link da /traca),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=ac476e4';
+import { PAGINA_FOTO } from './exemplo.mjs?v=b763cec';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -75,6 +75,7 @@ export const incluirNoRoteiro = gravar('roteiro_incluir');     // { roteiro, liv
 export const tirarDoRoteiro = gravar('roteiro_tirar');         // { livro } → { ok } ou { erro }
 export const importarLivros = gravar('importar');             // { fonte, itens, importacao?, arquivo? } → { ok, importacao, lidos, quero, existentes, invalidos }
 export const editarPerfilNoBanco = gravar('perfil');           // { nome, lingua, fuso, meta?, lembrete? } → { ok } ou { erro }
+export const criarItem = gravar('item');                     // { forma: 'apostila' | 'lista' | 'artigo', titulo, autor?, paginas } → { ok, livro } ou { erro, livro? } (#474)
 export const mudarUnidadeLivro = gravar('roteiro_unidade');   // { livro, unidade?, de?, ate? } → { ok } ou { erro: intervalo | alem_das_paginas | livro_nao_encontrado } (#473)
 export const mudarTipoRoteiro = gravar('roteiro_tipo');       // { roteiro, tipo: 'leitura' | 'estudo', materia?, curso?, semestre? } → { ok } ou { erro } (#471)
 export const criarRoteiroNoBanco = gravar('roteiro'); // { nome?, prazo?, livros: [id, ...] } → { ok, roteiro, numero }
@@ -97,7 +98,7 @@ function semana(leituras, hoje) {
 function livroDoBanco(l) {
   // A estante junta pausados e abandonados em PARADOS (o banco distingue; o app ainda não).
   return { ...l, status: l.status === 'pausado' ? 'abandonado' : l.status, pais: pais(l.pais_autor || l.pais), pais_autor: pais(l.pais_autor),
-    paginas: l.paginas || 0, pagina_atual: l.pagina_atual || 0, progresso: Number(l.progresso) || 0 };
+    forma: l.forma || 'livro', paginas: l.paginas || 0, pagina_atual: l.pagina_atual || 0, progresso: Number(l.progresso) || 0 };
 }
 
 export function doBanco(b) {
@@ -106,7 +107,8 @@ export function doBanco(b) {
   const roteiros = (b.roteiros || []).map((r) => {
     const e = r.estado_app || {}, leituras = e.leituras || [];
     const porLivro = new Map((r.unidades || []).map((u) => [u.livro, u]));   // intervalo de páginas por livro do roteiro (#473)
-    const livros = (e.livros || []).map(livroDoBanco).map((l) => { const u = porLivro.get(l.livro_id); return u ? { ...l, pag_de: u.de, pag_ate: u.ate, lidas_int: u.lidas, total_int: u.total } : l; });
+    const formas = r.formas || {};
+    const livros = (e.livros || []).map(livroDoBanco).map((l) => ({ ...l, forma: formas[l.livro_id] || 'livro' })).map((l) => { const u = porLivro.get(l.livro_id); return u ? { ...l, pag_de: u.de, pag_ate: u.ate, lidas_int: u.lidas, total_int: u.total } : l; });
     const sem = semana(leituras, b.hoje), p = e.painel || {};
     const cart = r.cartucho || {};
     const pet = pilhas && e.pet ? { ...e.pet, nFase: Math.min(4, Math.max(0, FASES.indexOf(e.pet.fase))) } : { fase: 'ovo', nFase: 0, estado: 'dormindo' };
