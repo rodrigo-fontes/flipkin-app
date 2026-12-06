@@ -1274,7 +1274,12 @@
       "entrada_email": "Correo",
       "entrada_telegram": "Telegram",
       "ambiente_teste": "entorno de prueba",
-      "ambiente_producao": "producción"
+      "ambiente_producao": "producción",
+      "xp": "XP",
+      "xp_valor": "{feitos} de {total} puntos",
+      "xp_maximo": "Llegaste a la cima.",
+      "pontos": "PUNTOS",
+      "proximo": "SIGUIENTE"
     },
     "nivel": {
       "titulo": "Nivel",
@@ -1707,7 +1712,7 @@
         },
         "g_conta": {
           "t": "Tu cuenta",
-          "d": "Toca tu nivel y nombre para abrir el menú de la cuenta: perfil, ajustes y salir."
+          "d": "Toca tu nivel y nombre para abrir el menú de la cuenta: la barra de XP (puntos de este nivel y cuántos faltan), la racha de días, los puntos totales y el siguiente nivel, y los botones Mi perfil, Ajustes y Salir."
         },
         "g_estojo": {
           "t": "Consola y estuche",

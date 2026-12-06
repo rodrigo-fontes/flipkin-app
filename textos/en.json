@@ -1274,7 +1274,12 @@
       "entrada_email": "Email",
       "entrada_telegram": "Telegram",
       "ambiente_teste": "test environment",
-      "ambiente_producao": "production"
+      "ambiente_producao": "production",
+      "xp": "XP",
+      "xp_valor": "{feitos} of {total} points",
+      "xp_maximo": "You reached the top.",
+      "pontos": "POINTS",
+      "proximo": "NEXT"
     },
     "nivel": {
       "titulo": "Level",
@@ -1707,7 +1712,7 @@
         },
         "g_conta": {
           "t": "Your account",
-          "d": "Tap your level and name to open the account menu: profile, settings and sign out."
+          "d": "Tap your level and name to open the account menu: the XP bar (points in this level and how many are left), the day streak, total points and next level, and the My profile, Settings and Sign out buttons."
         },
         "g_estojo": {
           "t": "Console and case",

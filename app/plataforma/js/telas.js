@@ -1,15 +1,15 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=f36ca5d';
-import * as D from './dados.js?v=f36ca5d';
-import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=f36ca5d';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=f36ca5d';
-import { t, num, data, diasDaSemana } from './textos.js?v=f36ca5d';
-import { esc } from './ui.js?v=f36ca5d';
-import { ESPECIES } from '../../pets/especies.mjs?v=f36ca5d';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=f36ca5d';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=f36ca5d';
-import { VERSAO_APP } from './versoes.mjs?v=f36ca5d';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=a284b15';
+import * as D from './dados.js?v=a284b15';
+import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=a284b15';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=a284b15';
+import { t, num, data, diasDaSemana } from './textos.js?v=a284b15';
+import { esc } from './ui.js?v=a284b15';
+import { ESPECIES } from '../../pets/especies.mjs?v=a284b15';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=a284b15';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=a284b15';
+import { VERSAO_APP } from './versoes.mjs?v=a284b15';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -169,13 +169,21 @@ export function contaFolha(E, conta, banco = 'teste') {
   const logado = E.fonte === 'banco', nome = E.pessoa.apelido || E.pessoa.nome || '—', n = E.nivel;
   const entrada = conta && conta.entrada ? t('app.conta_menu.entrada_' + conta.entrada) : '';
   const quem = conta ? (conta.email || t('app.conta_menu.entrada_telegram')) : '';
-  const barra = n ? (() => { const max = n.ate == null, pct = max ? 100 : Math.max(0, Math.min(100, Math.round(((n.pontos - n.de) / Math.max(1, n.ate - n.de)) * 100)));
-    return `<div class="barra-nivel" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${esc(t('app.nivel.titulo'))}"><i style="width:${pct}%"></i></div>`; })() : '';
-  return `<div class="conta-topo">${seloNivel(n ? n.nivel : 1, 54)}<div><h2>${esc(nome)}</h2>${n ? `<p class="fraco">${esc(t('app.nivel.valor', { n: n.nivel }))} · ${esc(t('app.nivel.faixa.' + faixaDoNivel(n.nivel)[1]))}</p>` : ''}</div></div>${barra}
-    ${logado ? `<p class="fraco conta-linha">${esc([quem, entrada, t('app.conta_menu.ambiente_' + (banco === 'producao' ? 'producao' : 'teste'))].filter(Boolean).join(' · '))}</p>` : `<p class="fraco conta-linha">${esc(t('app.conta.exemplo'))}</p>`}
+  const seq = D.vivos(E).length ? (D.noConsole(E).estado_app.painel.sequencia || 0) : 0;
+  // Barra de XP (#611): os pontos deste nível, quanto falta e o que vem a seguir, com a sequência de dias ao lado.
+  const xp = n ? (() => {
+    const max = n.ate == null, total = max ? 0 : Math.max(1, n.ate - n.de), feitos = max ? 0 : Math.max(0, n.pontos - n.de), pct = max ? 100 : Math.max(0, Math.min(100, Math.round((feitos / total) * 100)));
+    return `<div class="xp"><div class="xp-topo"><span class="rot">${esc(t('app.conta_menu.xp'))}</span><b>${esc(max ? t('app.nivel.maximo') : t('app.conta_menu.xp_valor', { feitos: num(feitos), total: num(total) }))}</b></div>
+      <div class="barra-nivel xp-barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${esc(t('app.nivel.titulo'))}"><i style="width:${pct}%"></i></div>
+      <p class="fraco">${esc(max ? t('app.conta_menu.xp_maximo') : t('app.nivel.falta', { falta: num(n.ate - n.pontos), prox: n.nivel + 1 }))}</p></div>
+    <div class="conta-stats">${tileIco('chama', '#e85a3c', t('app.painel.sequencia'), t('unidades.dias', { n: num(seq) }, seq))}${tileIco('conquistas', '#ffd23f', t('app.conta_menu.pontos'), num(n.pontos))}${tileIco('mais', '#8f82ff', t('app.conta_menu.proximo'), max ? '—' : num(n.ate))}</div>`;
+  })() : '';
+  const linha = [...new Set(logado ? [quem, entrada, t('app.conta_menu.ambiente_' + (banco === 'producao' ? 'producao' : 'teste'))].filter(Boolean) : [t('app.conta.exemplo')])];
+  return `<div class="conta-topo">${seloNivel(n ? n.nivel : 1, 64)}<div><h2>${esc(nome)}</h2>${n ? `<p class="fraco">${esc(t('app.nivel.valor', { n: n.nivel }))} · ${esc(t('app.nivel.faixa.' + faixaDoNivel(n.nivel)[1]))}</p>` : ''}</div></div>${xp}
+    <p class="fraco conta-linha">${esc(linha.join(' · '))}</p>
     <div class="conta-itens">${logado ? `<button class="btn cheio" data-acao="perfil_pagina">${esc(t('app.conta_menu.perfil'))}</button>` : ''}
-    <button class="btn cheio ghost" data-acao="ajustes_abrir">${esc(t('app.conta_menu.ajustes'))}</button>
-    <button class="btn cheio ghost" data-acao="sair_menu">${esc(t(logado ? 'app.conta.sair' : 'app.conta.entrar'))}</button></div>`;
+    <div class="conta-duo"><button class="btn ghost" data-acao="ajustes_abrir">${esc(t('app.conta_menu.ajustes'))}</button>
+    <button class="btn ghost" data-acao="sair_menu">${esc(t(logado ? 'app.conta.sair' : 'app.conta.entrar'))}</button></div></div>`;
 }
 
 // Meu perfil (#572): quem sou, nível com a barra, o que já fiz (números que levam à tela de cada coisa) e dados da conta. Editar abre a folha do perfil.

@@ -527,10 +527,18 @@ blockquote.citacao p{margin:0}
 .conta-nome{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:130px}
 .conta-seta{opacity:.7}
 .selo-nivel{flex:none;display:block}
-.conta-topo{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.conta-topo{display:flex;align-items:center;gap:16px;margin-bottom:14px}
 .conta-topo h2{margin:0 0 2px}
 .conta-linha{margin:6px 0 14px;overflow-wrap:anywhere}
-.conta-itens{display:grid;gap:8px}
+.conta-itens{display:grid;gap:10px}
+.conta-duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}   /* Ajustes e Sair lado a lado (#611) */
+.xp{background:rgba(255,255,255,.06);border:1.5px solid rgba(201,194,255,.18);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.xp-topo{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}.xp-topo b{font:800 15px var(--voz)}
+.xp-barra{height:16px;border-radius:8px;margin:0 0 8px;position:relative}.xp-barra i{border-radius:8px;background:linear-gradient(90deg,#ffd23f,#ffb13f)}
+.xp-barra::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 8px,rgba(20,18,46,.35) 8px 10px);pointer-events:none}   /* gomos de pixel */
+.xp .fraco{margin:0}
+.conta-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}.conta-stats .tile{padding:10px;min-width:0}.conta-stats .tile b{font-size:15px;overflow-wrap:anywhere}
+@media(max-width:420px){.conta-stats .tile.com-icone{flex-direction:column;text-align:center;gap:6px;padding:10px 4px}}
 @media (max-width:480px){.conta-nome{max-width:84px}}
 .nav-fim .conta-chip{width:100%;max-width:none;margin-bottom:10px;justify-content:flex-start}
 .nav-fim .conta-nome{flex:1;text-align:left;max-width:none}
