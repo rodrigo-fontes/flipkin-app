@@ -1,15 +1,15 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=656ae96';
-import * as D from './dados.js?v=656ae96';
-import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=656ae96';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=656ae96';
-import { t, num, data, diasDaSemana } from './textos.js?v=656ae96';
-import { esc } from './ui.js?v=656ae96';
-import { ESPECIES } from '../../pets/especies.mjs?v=656ae96';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=656ae96';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=656ae96';
-import { VERSAO_APP } from './versoes.mjs?v=656ae96';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=ae9afbf';
+import * as D from './dados.js?v=ae9afbf';
+import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=ae9afbf';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=ae9afbf';
+import { t, num, data, diasDaSemana } from './textos.js?v=ae9afbf';
+import { esc } from './ui.js?v=ae9afbf';
+import { ESPECIES } from '../../pets/especies.mjs?v=ae9afbf';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=ae9afbf';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=ae9afbf';
+import { VERSAO_APP } from './versoes.mjs?v=ae9afbf';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -207,7 +207,7 @@ export function perfilTela(E, conta, banco = 'teste') {
   const conta_ = `<section class="cartao aj-lista"><p class="rot">${esc(t('app.perfil.conta'))}</p>
       ${logado ? dado('email', t('app.perfil.email'), quem) + dado('chave', t('app.perfil.entrada'), entrada) + dado('mapa', t('app.perfil.ambiente'), t('app.conta_menu.ambiente_' + (banco === 'producao' ? 'producao' : 'teste'))) + dado('calendario', t('app.perfil.cadastro'), cad) : `<p class="fraco">${esc(t('app.conta.exemplo'))}</p>`}
       ${dado('relogio', t('app.perfil.fuso'), p.fuso || '—')}
-      ${p.nascimento ? dado('relogio', t('app.perfil.nascimento'), new Date(p.nascimento + 'T00:00:00Z').toLocaleDateString(undefined, { timeZone: 'UTC' })) : ''}
+      ${p.nascimento ? dado('relogio', t('app.perfil.nascimento'), data(p.nascimento)) : ''}
       ${p.pais || p.cidade ? dado('mapa', t('app.perfil.cidade') + ' · ' + t('app.perfil.pais'), [p.cidade, p.pais].filter(Boolean).join(', ')) : ''}
       ${dado('painel', t('app.perfil.telegram'), '', `<span class="st ${tgOk ? 'on' : 'off'}">${esc(t(tgOk ? 'app.perfil.telegram_sim' : 'app.perfil.telegram_nao'))}</span>`)}</section>`;
   return topo(E, t('app.perfil.titulo'), nome, 'mais') + `<div class="miolo aj">${heroi}${numeros}
