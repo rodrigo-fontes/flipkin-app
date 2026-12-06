@@ -1,23 +1,23 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=67727bb';
-import * as T from './telas.js?v=67727bb';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=67727bb';
-import { cartuchosLiberados } from './recursos.mjs?v=67727bb';
-import { apelidoValido } from './apelido.mjs?v=67727bb';
-import { abrirCaixa } from './caixa.mjs?v=67727bb';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=67727bb';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=67727bb';
-import { ESPECIES } from '../../pets/especies.mjs?v=67727bb';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=67727bb';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=67727bb';
-import * as Estojo from './estojo.js?v=67727bb';
-import * as C from './conta.js?v=67727bb';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=67727bb';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=67727bb';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=67727bb';
-import { telaDaAjuda } from './ajuda.mjs?v=67727bb';
-import { passosDaTela } from './guia.mjs?v=67727bb';
-import { trocarEncarte, definirPaisAutor, lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, painelDeUso, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=67727bb';
+import * as D from './dados.js?v=c8c3686';
+import * as T from './telas.js?v=c8c3686';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=c8c3686';
+import { cartuchosLiberados } from './recursos.mjs?v=c8c3686';
+import { apelidoValido } from './apelido.mjs?v=c8c3686';
+import { abrirCaixa } from './caixa.mjs?v=c8c3686';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=c8c3686';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=c8c3686';
+import { ESPECIES } from '../../pets/especies.mjs?v=c8c3686';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=c8c3686';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=c8c3686';
+import * as Estojo from './estojo.js?v=c8c3686';
+import * as C from './conta.js?v=c8c3686';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=c8c3686';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=c8c3686';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=c8c3686';
+import { telaDaAjuda } from './ajuda.mjs?v=c8c3686';
+import { passosDaTela } from './guia.mjs?v=c8c3686';
+import { trocarEncarte, definirPaisAutor, lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, painelDeUso, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=c8c3686';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -234,6 +234,27 @@ async function gravarUnidades(ed) {
   return ult;
 }
 async function reler(manterRolagem = false) { await fila; if (await lerDoBanco()) desenhar(manterRolagem); }
+
+// Sincronia automática entre dispositivos (sem botão): ao voltar para a tela, ao voltar a rede e de tempos em tempos com a tela à vista.
+// Em silêncio (sem aviso se falhar) e sem atrapalhar: não roda gravando, com folha aberta, editando campo, roteiro novo/editor ou sem sessão pronta.
+const SINCRONIA_MIN = 30000, SINCRONIA_CICLO = 120000;
+let sincEm = 0, sincBruto = null, sincRodando = false;
+const semVez = () => gravando || sincRodando || document.hidden || !!$('#folha.on') || V.novo || V.ed || V.cad
+  || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '');
+async function sincAuto(forcar = false) {
+  if (!comBanco() || !acesso || semVez() || (!forcar && Date.now() - sincEm < SINCRONIA_MIN)) return false;
+  sincRodando = true; sincEm = Date.now();
+  try {
+    const novo = JSON.stringify(await buscarEstado(acesso));
+    if (sincBruto !== null && novo !== sincBruto && !semVez()) { await reler(true); sincBruto = novo; return true; }
+    sincBruto = novo;
+  } catch (e) { /* silêncio: tenta de novo no próximo ciclo */ } finally { sincRodando = false; }
+  return false;
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) sincAuto(); });
+window.addEventListener('online', () => sincAuto(true));
+window.addEventListener('focus', () => sincAuto());
+setInterval(() => sincAuto(true), SINCRONIA_CICLO);
 const falhou = (e) => aviso(t(e && e.codigo === 'chave' ? 'app.ajustes.chave_recusada' : e && e.codigo === 'somente_leitura' ? 'app.banco.somente_leitura' : 'app.banco.registro_falhou'));
 
 // ---------- roteiro novo ----------
