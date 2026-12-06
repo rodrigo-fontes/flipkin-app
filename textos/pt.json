@@ -95,7 +95,21 @@
     "dica": "💡 <i>Dica: informe a página em que parou, não quantas páginas leu.</i>"
   },
   "menu": {
-    "texto": "🔘 <b>Menu</b>\nToque num botão aqui embaixo, ou escreva do seu jeito. Para ver tudo o que eu faço: /ajuda."
+    "texto": "🔘 <b>Menu</b>\nToque num botão aqui embaixo, ou escreva do seu jeito. Para ver tudo o que eu faço: /ajuda.",
+    "mais": "➕ <b>Mais opções</b>\nToque para usar, sem digitar comando.",
+    "botao": {
+      "retro": "📅 Retrospectiva",
+      "stats": "📈 Estatísticas",
+      "desafio": "🎯 Desafio",
+      "notas": "📝 Notas",
+      "cit": "💬 Citações",
+      "pratos": "🍽 Pratos",
+      "curio": "💡 Curiosidade",
+      "desfazer": "↩️ Desfazer",
+      "app": "📱 Abrir o app",
+      "priv": "🔒 Privacidade",
+      "avisos": "🔔 Avisos"
+    }
   },
   "unidades": {
     "paginas": {
@@ -307,8 +321,7 @@
     "desligado_aviso": "🔕 <b>Lembrete desligado.</b> Não aviso mais quando o dia passar sem leitura.",
     "desligado_volta": "<i>Para voltar: <code>/lembrete liga</code></i>",
     "hora_invalida": "Hora inválida: use de 0 a 23.",
-    "uso": "Use <code>/lembrete 20</code> para fixar às 20h, ou <code>/lembrete auto</code> para eu aprender pelo seu horário.",
-    "ainda_nao_envia": "ℹ️ O envio dos lembretes ainda não está ligado nesta versão do bot; a sua escolha fica guardada."
+    "uso": "Use <code>/lembrete 20</code> para fixar às 20h, ou <code>/lembrete auto</code> para eu aprender pelo seu horário."
   },
   "pet": {
     "estado": {
@@ -796,6 +809,24 @@
       "tirar_titulo": "Tirar as pilhas?",
       "tirar_texto": "O pet sai do app e do bot. Suas leituras ficam, e o pet volta igual quando você puser as pilhas de novo."
     },
+    "privacidade": {
+      "botao": "Ver seus dados e a privacidade",
+      "titulo": "Seus dados",
+      "selo": "Versão de teste: o texto ainda vai passar por revisão jurídica.",
+      "onde_t": "Onde ficam",
+      "onde": "Num banco do Supabase, nos Estados Unidos (região us-west-2) durante o beta. A ideia é mudar para o Brasil antes da abertura geral.",
+      "quem_t": "Quem mais recebe",
+      "quem": "O Telegram, se você usa o bot. O Google (Gemini), só se você usar voz, foto ou uma pergunta à IA. O Resend, para os e-mails de entrada.",
+      "prazo_t": "Por quanto tempo cada um guarda",
+      "p_supabase": "Supabase: enquanto a sua conta existir.",
+      "p_gemini": "Google Gemini: até 55 dias, só para detectar abuso e cumprir a lei, sem usar para treinar modelos.",
+      "p_telegram": "Telegram: até você apagar as mensagens ou a conta, pela política do próprio Telegram.",
+      "p_resend": "Resend: 30 dias de histórico dos e-mails.",
+      "prazo_nota": "São os prazos padrão que cada um publica hoje; podem mudar.",
+      "pedir_t": "Ver ou apagar",
+      "pedir": "Ver: use Exportar meus dados, nos Ajustes. Apagar: ainda não há botão no app (está em construção); até lá, peça pelo contato da política.",
+      "politica": "Ler a política de privacidade"
+    },
     "licencas": {
       "botao": "Ver licenças",
       "titulo": "Licenças",
@@ -848,6 +879,11 @@
       "meta_ano": "Meta de {ano}: {pct}%",
       "baixou": "Imagem salva no aparelho.",
       "falhou": "Não deu para gerar a imagem."
+    },
+    "aceite": {
+      "titulo": "Atualizamos a política de privacidade",
+      "texto": "Antes de continuar, leia a política e confirme que está de acordo. É um toque só.",
+      "botao": "Continuar"
     },
     "cad": {
       "lema": "SISTEMA PORTÁTIL DE LEITURA",
@@ -1417,7 +1453,16 @@
     "telegram_guarda": "O Telegram guarda as próprias cópias das suas mensagens: apagar aqui não apaga lá.",
     "botao": "Aceito",
     "aviso_voz": "🎙 <b>Conversa por voz</b>\nPara ouvir e responder, o seu áudio e a resposta do pet são enviados ao <b>Google (Gemini)</b>. Eu guardo só o texto da conversa, por até 90 dias; o áudio não fica comigo. O Telegram guarda as próprias cópias.\nQuer ligar? Toque em <b>Aceito</b> ou mande <code>/aceitar voz</code>. Retire quando quiser com <code>/retirar voz</code>.",
-    "aviso_ia": "🤖 <b>Perguntas com IA</b>\nPara responder, o texto da sua pergunta e as suas notas e citações são enviados ao <b>Google (Gemini)</b>. Eu não guardo a pergunta nem a resposta. O Telegram guarda as próprias cópias.\nQuer ligar? Toque em <b>Aceito</b> ou mande <code>/aceitar ia</code>. Retire quando quiser com <code>/retirar ia</code>."
+    "aviso_ia": "🤖 <b>Perguntas com IA</b>\nPara responder, o texto da sua pergunta e as suas notas e citações são enviados ao <b>Google (Gemini)</b>. Eu não guardo a pergunta nem a resposta. O Telegram guarda as próprias cópias.\nQuer ligar? Toque em <b>Aceito</b> ou mande <code>/aceitar ia</code>. Retire quando quiser com <code>/retirar ia</code>.",
+    "inicio_titulo": "🔒 <b>Antes de começar</b>\nEstes recursos são opcionais e só ligam com o seu aceite. Toque nos botões abaixo; você retira quando quiser.",
+    "inicio_voz": "🎙 <b>Voz</b>: o seu áudio e a resposta do pet vão ao Google (Gemini). Guardo só o texto, por até 90 dias.",
+    "inicio_ia": "🤖 <b>Perguntas com IA</b>: sua pergunta, notas e citações vão ao Google (Gemini). Não guardo a pergunta nem a resposta.",
+    "inicio_memoria": "🧠 <b>Memória do pet</b>: o pet guarda um resumo das conversas para lembrar delas depois.",
+    "inicio_rodape": "O Telegram guarda as próprias cópias das mensagens. Retire quando quiser em /privacidade.",
+    "botao_voz": "🎙 Ligar a voz",
+    "botao_ia": "🤖 Ligar perguntas com IA",
+    "botao_memoria": "🧠 Ligar a memória do pet",
+    "botao_ver": "🔒 Ver o que está ligado"
   },
   "resumo": {
     "titulo": "🗓 <b>RESUMO DA SEMANA</b>",
@@ -1432,5 +1477,69 @@
     "fecho_parada": "Semana parada. Que tal recomeçar amanhã com 10 páginas?",
     "fecho_bom": "Belo ritmo. Continue assim!",
     "fecho_neutro": "Boa semana de leitura!"
+  },
+  "andamento": {
+    "ouvindo": "🎧 Ouvindo o seu áudio…",
+    "procurando": "🔎 Procurando nas suas notas…"
+  },
+  "automatico": {
+    "folga_saldo": " Saldo: {saldo}.",
+    "aniv_faz": "🎂 Hoje {autor} faz {anos} anos.{contexto}",
+    "aniv_faria": "🎂 Hoje {autor} faria {anos} anos.{contexto}",
+    "aniv_morte": "🕯 Há {anos} anos morria {autor}.{contexto}",
+    "ctx_lendo": " E você está lendo <b>{titulo}</b>!",
+    "ctx_lido": " Você já leu <b>{titulo}</b>.",
+    "ctx_roteiro": " Ele está no seu roteiro: <b>{titulo}</b> (nº {num}).",
+    "ctx_tenho": " Você tem <b>{titulo}</b> na sua estante.",
+    "lembranca_nota": "🕰 <b>{quando}</b>, lendo <i>{livro}</i>, você anotou:\n\n<i>{texto}</i>",
+    "lembranca_cit": "🕰 <b>{quando}</b>, lendo <i>{livro}</i>, você destacou:\n\n<i>“{texto}”</i>",
+    "lembranca_nota_sem": "🕰 <b>{quando}</b> você anotou:\n\n<i>{texto}</i>",
+    "lembranca_cit_sem": "🕰 <b>{quando}</b> você destacou:\n\n<i>“{texto}”</i>",
+    "ha_dias": {
+      "um": "Há {n} dia",
+      "outros": "Há {n} dias"
+    },
+    "ha_semanas": {
+      "um": "Há {n} semana",
+      "outros": "Há {n} semanas"
+    },
+    "ha_meses": {
+      "um": "Há {n} mês",
+      "outros": "Há {n} meses"
+    },
+    "ha_anos": {
+      "um": "Há {n} ano",
+      "outros": "Há {n} anos"
+    },
+    "fio_titulo": "🧵 <b>Fio da meada</b>",
+    "fio_nota": "<i>{texto}</i>\n— {livro}",
+    "fio_cit": "<i>“{texto}”</i>\n— {livro}"
+  },
+  "avisos": {
+    "titulo": "🔔 <b>Avisos automáticos</b>",
+    "rodape": "Toque num botão para ligar ou desligar. O lembrete da noite é o <code>/lembrete</code>.",
+    "uso": "Use <code>/avisos</code> e toque no botão do aviso que quer ligar ou desligar.",
+    "ligado": "✅ {nome}: ligado.",
+    "desligado": "⏸ {nome}: desligado.",
+    "linha_on": "✅ {nome}",
+    "linha_off": "⏸ {nome} (desligado)",
+    "tela_on": "✅ {nome}",
+    "tela_off": "⏸ {nome}",
+    "nome": {
+      "resumo": "Resumo da semana (domingo à noite)",
+      "retro": "Retrospectiva do mês e do ano (dia 1º)",
+      "folga": "Folga usada sozinha (9h)",
+      "aniversario": "Aniversário de autor (9h)",
+      "lembranca": "Lembrança de nota ou citação (qua e sáb)",
+      "fio": "Fio da meada (sexta à noite)"
+    },
+    "curto": {
+      "resumo": "Resumo da semana",
+      "retro": "Retrospectiva",
+      "folga": "Folga automática",
+      "aniversario": "Aniversários",
+      "lembranca": "Lembranças",
+      "fio": "Fio da meada"
+    }
   }
 }

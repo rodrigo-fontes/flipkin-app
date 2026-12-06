@@ -1,18 +1,18 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=071443b';
-import * as T from './telas.js?v=071443b';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=071443b';
-import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=071443b';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=071443b';
-import { ESPECIES } from '../../pets/especies.mjs?v=071443b';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=071443b';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=071443b';
-import * as Estojo from './estojo.js?v=071443b';
-import * as C from './conta.js?v=071443b';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=071443b';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=071443b';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=071443b';
-import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados } from './banco.js?v=071443b';
+import * as D from './dados.js?v=040f9c5';
+import * as T from './telas.js?v=040f9c5';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=040f9c5';
+import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=040f9c5';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=040f9c5';
+import { ESPECIES } from '../../pets/especies.mjs?v=040f9c5';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=040f9c5';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=040f9c5';
+import * as Estojo from './estojo.js?v=040f9c5';
+import * as C from './conta.js?v=040f9c5';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=040f9c5';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=040f9c5';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=040f9c5';
+import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados } from './banco.js?v=040f9c5';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null };
@@ -284,6 +284,7 @@ const ACOES = {
   },
   // Perfil (só web)
   licencas: () => abrirFolha(T.licencas()),
+  privacidade: () => abrirFolha(T.privacidadeFolha(E)),
   // Imagem do progresso (#364): desenhada aqui no aparelho; nada vai ao servidor.
   compartilhar: async () => {
     if (gravando) return; gravando = true;
@@ -460,6 +461,7 @@ const ACOES = {
   recomecar: () => { E = D.recomecar(); E.especies = ESPECIES.map((e) => e.id); V.aba = 'painel'; V.sub = null; desenhar(); aviso(t('app.ajustes.recomecado')); },
   // cadastro
   cad_exemplo: () => { try { sessionStorage.setItem('fk_exemplo', '1'); } catch (e) { /* sem armazenamento: só vale até recarregar */ } V.cad = null; const el = $('#cad'); if (el) el.remove(); if (location.hash === '#cadastro') history.replaceState(null, '', location.pathname); if (!jaViu()) setTimeout(passeio, 500); },
+  aceite_ok: async () => { if (!$('#aceite [data-campo="aceite_marca"]').checked) return aviso(t('app.cad.falta_termos')); try { await C.aceitarPolitica(acesso); } catch (e) { return aviso(t('app.banco.falhou')); } const el = $('#aceite'); if (el) el.remove(); },
   cad_passo: (a) => { V.cad.passo = +a; abrirCadastro(); }, cad_email: async () => { const v = ($('[data-campo="cad_email"]').value || '').trim(); if (!/.+@.+\..+/.test(v)) return aviso(t('app.cad.email_errado')); try { await C.pedirLink(v, V.cad.lingua, bancoDoLink()); V.cad.enviado = true; abrirCadastro(); } catch (e) { aviso(t('app.cad.link_erro')); } },
   cad_lingua: async (a) => { V.cad.lingua = a; await carregarTextos(a); abrirCadastro(); }, cad_idade: (a) => { V.cad.idade = a; abrirCadastro(); }, cad_pet: (a) => { V.cad.pet = a === '1'; abrirCadastro(); },
   cad_fim: async () => { if (!V.cad.termos) return aviso(t('app.cad.falta_termos')); if (acesso && acesso.sessao) { try { await C.criarPessoa(acesso, { nome: V.cad.nome.trim(), lingua: V.cad.lingua, maior: V.cad.idade === 'adulto' }); } catch (e) { return aviso(t('app.banco.falhou')); } if (!(await lerDoBanco())) return; await resgatarVincular(); } else { E.pessoa.nome = V.cad.nome.trim(); E.pessoa.lingua = V.cad.lingua; E.pessoa.cadastrado = true; salvar(); } const destino = V.cad.pet ? 'console' : 'painel'; V.cad = null; $('#cad').remove(); if (location.hash === '#cadastro') history.replaceState(null, '', location.pathname); trocarLingua(E.pessoa.lingua).then(() => { ir(destino); if (!jaViu()) setTimeout(passeio, 500); }); },
@@ -497,6 +499,7 @@ document.addEventListener('input', (ev) => {
   else if (c === 'nova_livro') V.nova.livro = v; else if (c === 'nova_texto') V.nova.texto = v; else if (c === 'nova_pagina') V.nova.pagina = v;
   else if (c === 'cad_nome') { V.cad.nome = v; const b = $('#cad [data-arg="3"]'); if (b) b.disabled = !(V.cad.idade === 'adulto' && v.trim()); }
   else if (c === 'cad_termos') V.cad.termos = v;
+  else if (c === 'aceite_marca') { const b = $('#aceite [data-acao="aceite_ok"]'); if (b) b.disabled = !v; }
 });
 $('#veu').addEventListener('click', fecharFolha);
 $('#registrar').addEventListener('click', () => abrirRegistro());
@@ -506,9 +509,24 @@ document.addEventListener('keydown', (e) => {
 });
 
 // Lê tudo do banco; se falhar, segue com o que o aparelho tem.
+// ---------- aceite da política para quem já tinha conta (#356) ----------
+// Uma vez por abertura: se a conta ainda não aceitou a versão atual da política, mostra o aviso por cima do app.
+async function conferirAceite() {
+  if (V.aceiteConferido || !acesso || !acesso.sessao) return;
+  V.aceiteConferido = true;
+  try { const r = await C.situacaoAceite(acesso); if (C.faltaAceite(r.versao)) abrirAceite(); } catch (e) { V.aceiteConferido = false; /* sem rede agora: pergunta de novo na próxima leitura */ }
+}
+function abrirAceite() {
+  let el = $('#aceite'); if (!el) { el = document.createElement('div'); el.id = 'aceite'; el.className = 'cad'; $('#app').append(el); }
+  el.innerHTML = `<h1>${esc(t('app.aceite.titulo'))}</h1><p class="fraco">${esc(t('app.aceite.texto'))}</p>
+    <label class="linha"><input type="checkbox" data-campo="aceite_marca"> <span>${esc(t('app.cad.aceito'))}<a href="https://flipkin.com.br/privacidade.html?lang=${esc(linguaAtual())}" target="_blank" rel="noopener">${esc(t('app.cad.aceito_link'))}</a>.</span></label>
+    <button class="btn cheio" data-acao="aceite_ok" disabled>${esc(t('app.aceite.botao'))}</button>`;
+}
+
 async function lerDoBanco() {
   try {
     E = await buscarEstado(acesso); E.banco = acesso.banco; E.especies = ESPECIES.map((e) => e.id); noBanco = retrato(); D.salvar(E);
+    conferirAceite();
     return true;
   } catch (e) {
     if (acesso && acesso.sessao && e.codigo === 'sem_conta') { V.cad = V.cad || cadastroNovo(); return false; }   // entrou, mas ainda falta o cadastro

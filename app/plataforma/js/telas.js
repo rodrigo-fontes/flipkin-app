@@ -1,10 +1,10 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import * as D from './dados.js?v=071443b';
-import { t, num, data, diasDaSemana } from './textos.js?v=071443b';
-import { esc } from './ui.js?v=071443b';
-import { ESPECIES } from '../../pets/especies.mjs?v=071443b';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=071443b';
+import * as D from './dados.js?v=040f9c5';
+import { t, num, data, diasDaSemana } from './textos.js?v=040f9c5';
+import { esc } from './ui.js?v=040f9c5';
+import { ESPECIES } from '../../pets/especies.mjs?v=040f9c5';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=040f9c5';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -78,6 +78,18 @@ export function licencas() {
     <section class="cartao"><p class="rot">${esc(t('app.licencas.fontes'))}</p><p class="fraco">${FONTES_LICENCA.map(esc).join(', ')}</p><p class="fraco">${esc(t('app.licencas.ofl'))}</p></section>
     <section class="cartao"><p class="rot">${esc(t('app.licencas.bibliotecas'))}</p>${BIBLIOTECAS_LICENCA.map(([n, l]) => `<p class="fraco">${esc(n)} · ${esc(l)}</p>`).join('')}</section>
     <p class="fraco">${esc(t('app.licencas.sons'))}</p>
+    <button class="btn cheio" data-acao="fechar">${esc(t('app.geral.voltar'))}</button>`;
+}
+// Folha "Seus dados" (#412): onde ficam, quem mais recebe, por quanto tempo e como ver ou apagar. Prazos de docs/privacidade/retencao_provedores.md
+// (consultados em 05/12/2026). Marcada como versão de teste enquanto o texto jurídico não é revisado (#310).
+export function privacidadeFolha(E) {
+  const lingua = ['pt', 'en', 'es'].includes(E && E.pessoa && E.pessoa.lingua) ? E.pessoa.lingua : 'pt';
+  return `<h2>${esc(t('app.privacidade.titulo'))}</h2><p class="fraco">${esc(t('app.privacidade.selo'))}</p>
+    <section class="cartao"><p class="rot">${esc(t('app.privacidade.onde_t'))}</p><p class="fraco">${esc(t('app.privacidade.onde'))}</p></section>
+    <section class="cartao"><p class="rot">${esc(t('app.privacidade.quem_t'))}</p><p class="fraco">${esc(t('app.privacidade.quem'))}</p></section>
+    <section class="cartao"><p class="rot">${esc(t('app.privacidade.prazo_t'))}</p>${['supabase', 'gemini', 'telegram', 'resend'].map((k) => `<p class="fraco">${esc(t('app.privacidade.p_' + k))}</p>`).join('')}<p class="fraco">${esc(t('app.privacidade.prazo_nota'))}</p></section>
+    <section class="cartao"><p class="rot">${esc(t('app.privacidade.pedir_t'))}</p><p class="fraco">${esc(t('app.privacidade.pedir'))}</p></section>
+    <p class="fraco"><a href="https://flipkin.com.br/privacidade.html?lang=${esc(lingua)}" target="_blank" rel="noopener">${esc(t('app.privacidade.politica'))}</a></p>
     <button class="btn cheio" data-acao="fechar">${esc(t('app.geral.voltar'))}</button>`;
 }
 // Folha do perfil (só web): nome, idioma, fuso, meta diária e lembrete.
@@ -365,6 +377,7 @@ function ajustes(E) {
     <section class="cartao"><p class="rot">${esc(t('app.ajustes.dados'))}</p>${E.fonte === 'banco'
       ? `<p class="fraco">${esc(t('app.ajustes.fonte_banco', { banco: t('app.ajustes.banco_' + (E.banco || 'teste')) }))}</p><p class="fraco">${esc(t('app.ajustes.so_leitura'))}</p>${forma === 'web' ? `<p class="fraco">${esc(t('app.ajustes.exportar_texto'))}</p><button class="btn sm" data-acao="exportar">${esc(t('app.ajustes.exportar'))}</button><p class="fraco">${esc(t('app.importar.texto_ajustes'))}</p><button class="btn sm" data-acao="importar_abrir">${esc(t('app.importar.botao'))}</button>` : `<p class="fraco">${esc(t('app.ajustes.exportar_celular'))}</p>`}<button class="btn ghost sm" data-acao="desconectar">${esc(t('app.ajustes.desconectar'))}</button>`
       : `<p class="fraco">${esc(t('app.ajustes.fonte_exemplo'))}</p><button class="btn ghost sm" data-acao="recomecar">${esc(t('app.ajustes.recomecar'))}</button>`}</section>
+    <section class="cartao"><p class="rot">${esc(t('app.privacidade.titulo'))}</p><button class="btn ghost sm" data-acao="privacidade">${esc(t('app.privacidade.botao'))}</button></section>
     <section class="cartao"><p class="rot">${esc(t('app.licencas.titulo'))}</p><button class="btn ghost sm" data-acao="licencas">${esc(t('app.licencas.botao'))}</button></section>
     ${E.fonte === 'banco' ? '' : `<section class="cartao"><p class="rot">${esc(t('app.ajustes.conectar_titulo'))}</p><p class="fraco">${esc(t('app.ajustes.conectar_texto'))}</p>
       <label class="campo"><input class="lcdin" id="campoChave" type="password" autocomplete="off" spellcheck="false" aria-label="${esc(t('app.ajustes.conectar_titulo'))}"></label>
