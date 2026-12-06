@@ -459,7 +459,27 @@
       "poesia": "Poesía",
       "humor": "Humor"
     },
-    "feito_para_ler": "Hecho para leer"
+    "feito_para_ler": "Hecho para leer",
+    "encarte": {
+      "genero": "Lista de lectura",
+      "livros": {
+        "um": "{n} libro",
+        "outros": "{n} libros"
+      },
+      "verso": "Reverso · lista",
+      "o_roteiro": "La lista",
+      "concluido": "Hecho",
+      "livros_rot": "Libros",
+      "de_paginas": "de {n} pág.",
+      "termina": "Termina el {data}",
+      "os_livros": "Los libros",
+      "lido": "leído ✓",
+      "a_ler": "por leer",
+      "mais": {
+        "um": "+ {n} libro",
+        "outros": "+ {n} libros"
+      }
+    }
   },
   "status": {
     "titulo": "📊 <b>Estado</b>",
@@ -1355,6 +1375,41 @@
       "campo": "Enlace o código",
       "abrir": "Abrir cartucho"
     },
+    "capinha": {
+      "aria": "Funda del cartucho {nome}",
+      "virar": "Dar la vuelta a la funda",
+      "frente": "Frente",
+      "verso": "Reverso",
+      "aberta": "Abierta",
+      "posicao": "Posición de la funda",
+      "dica_frente": "Toca la portada para darle la vuelta y ver el reverso.",
+      "dica_verso": "Reverso: los libros y tu progreso. Toca para volver al frente.",
+      "dica_aberta": "Abierta: la ficha de la lista y el cartucho en su sitio.",
+      "ficha": "Ficha del cartucho",
+      "sem_encarte": "Sin carátula",
+      "com_encarte": "Carátula ✓",
+      "sem_encarte_dica": "Funda transparente: solo el interior, sin nada que girar.",
+      "pet": "Mascota: {nome}",
+      "lendo_agora": "Leyendo ahora: {titulo}, pág. {pagina} de {total}",
+      "livros_paginas": "{lidos} de {livros} libros · {lidas} de {total} págs.",
+      "termina": "{pct}% · termina el {data}",
+      "sem_previsao": "{pct}%",
+      "os_livros": "Los libros",
+      "criar": "Crear carátula",
+      "trocar": "Cambiar el arte",
+      "tirar": "Quitar la carátula",
+      "escolher": "Elige el arte de la carátula",
+      "cancelar": "Ahora no",
+      "arte": {
+        "plataforma": "Plataformas",
+        "rpg": "RPG",
+        "corrida": "Carreras",
+        "nave": "Nave"
+      },
+      "salvo": "Carátula guardada.",
+      "tirado": "Carátula quitada.",
+      "erro": "No pude guardar la carátula. Inténtalo de nuevo."
+    },
     "ajuda": {
       "passeio": "Ver el recorrido por la app",
       "fechar": "Cerrar",
@@ -1482,6 +1537,10 @@
         "r_revisao": {
           "t": "Revisión",
           "d": "Muestra, por unidad, solo lo que marcaste o grabaste en esta hoja de ruta: fragmentos, notas y notas de voz. Queda solo contigo."
+        },
+        "r_capinha": {
+          "t": "Funda e inserto",
+          "d": "Al abrir un cartucho en la estantería, aparece en una funda. Sin inserto es transparente y solo muestra el interior: la ficha del itinerario y el cartucho. Con inserto, Frente, Reverso y Abierta muestran la portada, los libros con su progreso y el cartucho encajado; toca la portada para darle la vuelta. Crear inserto permite elegir una de cuatro artes; puedes cambiar la arte o quitar el inserto."
         },
         "r_instalar": {
           "t": "Instalar en la consola",

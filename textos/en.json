@@ -459,7 +459,27 @@
       "poesia": "Poetry",
       "humor": "Humor"
     },
-    "feito_para_ler": "Made for reading"
+    "feito_para_ler": "Made for reading",
+    "encarte": {
+      "genero": "Reading list",
+      "livros": {
+        "um": "{n} book",
+        "outros": "{n} books"
+      },
+      "verso": "Back · list",
+      "o_roteiro": "The reading list",
+      "concluido": "Done",
+      "livros_rot": "Books",
+      "de_paginas": "of {n} pp.",
+      "termina": "Ends {data}",
+      "os_livros": "The books",
+      "lido": "read ✓",
+      "a_ler": "to read",
+      "mais": {
+        "um": "+ {n} book",
+        "outros": "+ {n} books"
+      }
+    }
   },
   "status": {
     "titulo": "📊 <b>Status</b>",
@@ -1355,6 +1375,41 @@
       "campo": "Link or code",
       "abrir": "Open cartridge"
     },
+    "capinha": {
+      "aria": "Case of the {nome} cartridge",
+      "virar": "Flip the case",
+      "frente": "Front",
+      "verso": "Back",
+      "aberta": "Open",
+      "posicao": "Case position",
+      "dica_frente": "Tap the cover to flip it and see the back.",
+      "dica_verso": "Back: the books and your progress. Tap to go back to the front.",
+      "dica_aberta": "Open: the reading list card and the cartridge in its slot.",
+      "ficha": "Cartridge card",
+      "sem_encarte": "No insert",
+      "com_encarte": "Insert ✓",
+      "sem_encarte_dica": "Clear case: just the inside, nothing to flip.",
+      "pet": "Pet: {nome}",
+      "lendo_agora": "Reading now: {titulo}, page {pagina} of {total}",
+      "livros_paginas": "{lidos} of {livros} books · {lidas} of {total} pages",
+      "termina": "{pct}% · ends {data}",
+      "sem_previsao": "{pct}%",
+      "os_livros": "The books",
+      "criar": "Create an insert",
+      "trocar": "Change the art",
+      "tirar": "Remove the insert",
+      "escolher": "Choose the insert art",
+      "cancelar": "Not now",
+      "arte": {
+        "plataforma": "Platformer",
+        "rpg": "RPG",
+        "corrida": "Racing",
+        "nave": "Spaceship"
+      },
+      "salvo": "Insert saved.",
+      "tirado": "Insert removed.",
+      "erro": "Could not save the insert. Try again."
+    },
     "ajuda": {
       "passeio": "Take the app tour",
       "fechar": "Close",
@@ -1482,6 +1537,10 @@
         "r_revisao": {
           "t": "Review",
           "d": "Shows, per unit, only what you highlighted or recorded in this roadmap: passages, notes and voice notes. It stays only with you."
+        },
+        "r_capinha": {
+          "t": "Sleeve and insert",
+          "d": "Opening a cartridge on the shelf shows it in a sleeve. Without an insert it is transparent and shows only the inside: the reading list card and the cartridge. With an insert, Front, Back and Open show the cover, the books with progress and the cartridge in place; tap the cover to flip it. Create insert lets you pick one of four arts; you can change the art or remove the insert."
         },
         "r_instalar": {
           "t": "Install on the console",

@@ -539,6 +539,56 @@ blockquote.citacao p{margin:0}
 .capa-grande{display:grid;justify-items:center;gap:8px;padding:6px 0}
 .capa-grande svg{width:min(220px,60%);height:auto}
 .selo-especial{display:inline-block;justify-self:center;font:8px var(--pixel);letter-spacing:.08em;background:#ffd23f;color:#1d1b3a;border-radius:6px;padding:4px 8px}
+/* Capinha do cartucho (#587): sem encarte abre direto por dentro; com encarte há Frente, Verso (vira com 3D) e Aberta.
+   Celular: aberta na vertical (ficha em cima, cartucho embaixo). Web: na horizontal (ficha à esquerda, cartucho à direita). */
+.capinha{display:grid;gap:10px;padding:4px 0 8px}
+.cp-palco{position:relative;display:grid;justify-items:center;perspective:1200px}
+.cp-fechada{display:none;width:min(250px,64%)}
+.capinha:not([data-pose="aberta"]) .cp-fechada{display:block}
+.capinha:not([data-pose="aberta"]) .cp-aberta{display:none}
+.cp-virar{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;aspect-ratio:500/840;perspective:1200px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.cp-cartao{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.7,.2,1)}
+.capinha[data-pose="verso"] .cp-cartao{transform:rotateY(180deg)}
+.cp-face{position:absolute;inset:0;display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.cp-face svg{display:block;width:100%;height:100%}
+.cp-v{transform:rotateY(180deg)}
+.cp-aberta{display:grid;gap:0;width:100%;max-width:560px;border-radius:16px;border:2px solid rgba(201,194,255,.35);background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.03));overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.cp-bolso{padding:14px 16px;background:var(--papel);color:var(--noite)}
+.cp-bolso .rot{color:#6a63b0}
+.cp-bolso .fraco{color:#5d5890}
+.cp-titulo{margin:0 0 6px;font:18px/1.1 var(--titulo);color:var(--noite)}
+.cp-chip{display:inline-block;margin:0 0 8px;padding:3px 8px;border-radius:6px;font:8px var(--pixel);letter-spacing:.08em}
+.cp-chip.sem{background:#e6e1d0;color:#2e2b6e}
+.cp-chip.com{background:#b0361c;color:#fff}
+.cp-linhas p{margin:4px 0;font-size:13px;line-height:1.35}
+.cp-bolso .barra{height:6px;background:rgba(29,27,58,.15);margin:6px 0}
+.cp-bolso .barra i{background:var(--coral)}
+.cp-capas{display:flex;gap:6px;margin-top:8px}
+.cp-capas span{display:grid;gap:2px;justify-items:center}
+.cp-capas i{display:block;width:22px;height:30px;border-radius:3px}
+.cp-capas small{font:7px var(--pixel);color:#5d5890}
+.cp-dobradica{height:6px;background:rgba(201,194,255,.25)}
+.cp-bandeja{display:grid;place-items:center;padding:16px;background:rgba(20,18,46,.55)}
+.cp-berco{width:min(190px,56%);filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.cp-berco svg{display:block;width:100%;height:auto}
+body.web .cp-aberta{grid-template-columns:1fr 8px 1fr;max-width:640px}
+body.web .cp-dobradica{height:auto;width:8px}
+body.web .cp-berco{width:min(200px,80%)}
+.cp-pos{display:flex;justify-content:center;gap:8px}
+.cp-pos .btn{min-height:40px;padding:0 14px;box-shadow:none}
+.cp-pos .btn[aria-pressed="true"]{background:var(--am);color:var(--noite)}
+.cp-dica{display:none;margin:0;text-align:center}
+.capinha[data-pose="frente"] .cp-dica[data-d="frente"],.capinha[data-pose="verso"] .cp-dica[data-d="verso"],.capinha[data-pose="aberta"] .cp-dica[data-d="aberta"]{display:block}
+.cp-acoes{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.cp-acoes .btn{min-height:42px;box-shadow:none}
+.cp-escolha{display:grid;gap:10px}
+.cp-artes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.cp-arte{display:grid;gap:6px;justify-items:center;padding:8px;border:2px solid transparent;border-radius:12px;background:rgba(255,255,255,.07);color:var(--tx2);font:9px var(--pixel);letter-spacing:.06em;cursor:pointer}
+.cp-arte.atual,.cp-arte:hover,.cp-arte:focus-visible{border-color:var(--am)}
+.cp-mini{display:block;width:100%;aspect-ratio:448/510;border-radius:6px;overflow:hidden}
+.cp-mini svg{display:block;width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){.cp-cartao{transition:none}}
+
 .rodape-fixo{position:sticky;bottom:-1px;display:grid;gap:8px;padding:12px 0 4px;background:linear-gradient(180deg,rgba(29,27,58,0),var(--noite) 28%)}
 
 /* aba Mapa: mapa-múndi de pontos (#550) */

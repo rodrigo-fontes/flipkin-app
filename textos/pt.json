@@ -459,7 +459,27 @@
       "poesia": "Poesia",
       "humor": "Humor"
     },
-    "feito_para_ler": "Feito para ler"
+    "feito_para_ler": "Feito para ler",
+    "encarte": {
+      "genero": "Roteiro de leitura",
+      "livros": {
+        "um": "{n} livro",
+        "outros": "{n} livros"
+      },
+      "verso": "Verso · roteiro",
+      "o_roteiro": "O roteiro",
+      "concluido": "Concluído",
+      "livros_rot": "Livros",
+      "de_paginas": "de {n} pág.",
+      "termina": "Termina em {data}",
+      "os_livros": "Os livros",
+      "lido": "lido ✓",
+      "a_ler": "a ler",
+      "mais": {
+        "um": "+ {n} livro",
+        "outros": "+ {n} livros"
+      }
+    }
   },
   "status": {
     "titulo": "📊 <b>Status</b>",
@@ -1355,6 +1375,41 @@
       "campo": "Link ou código",
       "abrir": "Abrir cartucho"
     },
+    "capinha": {
+      "aria": "Capinha do cartucho {nome}",
+      "virar": "Virar a capinha",
+      "frente": "Frente",
+      "verso": "Verso",
+      "aberta": "Aberta",
+      "posicao": "Posição da capinha",
+      "dica_frente": "Toque na capa para virar e ver o verso.",
+      "dica_verso": "Verso: os livros e o progresso. Toque para voltar à frente.",
+      "dica_aberta": "Aberta: a ficha do roteiro e o cartucho encaixado.",
+      "ficha": "Ficha do cartucho",
+      "sem_encarte": "Sem encarte",
+      "com_encarte": "Encarte ✓",
+      "sem_encarte_dica": "Capinha transparente: só a parte de dentro, sem o que virar.",
+      "pet": "Pet: {nome}",
+      "lendo_agora": "Lendo agora: {titulo}, {pagina} de {total} págs.",
+      "livros_paginas": "{lidos} de {livros} livros · {lidas} de {total} págs.",
+      "termina": "{pct}% · termina em {data}",
+      "sem_previsao": "{pct}%",
+      "os_livros": "Os livros",
+      "criar": "Criar encarte",
+      "trocar": "Trocar a arte",
+      "tirar": "Tirar o encarte",
+      "escolher": "Escolha a arte do encarte",
+      "cancelar": "Agora não",
+      "arte": {
+        "plataforma": "Plataforma",
+        "rpg": "RPG",
+        "corrida": "Corrida",
+        "nave": "Nave"
+      },
+      "salvo": "Encarte salvo.",
+      "tirado": "Encarte tirado.",
+      "erro": "Não consegui salvar o encarte. Tente de novo."
+    },
     "ajuda": {
       "passeio": "Ver o passeio pelo app",
       "fechar": "Fechar",
@@ -1482,6 +1537,10 @@
         "r_revisao": {
           "t": "Revisão",
           "d": "Mostra, por unidade, só o que você marcou ou gravou neste roteiro: trechos, notas e notas de voz. Fica só com você."
+        },
+        "r_capinha": {
+          "t": "Capinha e encarte",
+          "d": "Ao abrir um cartucho na estante, ele aparece numa capinha. Sem encarte, ela é transparente e mostra só a parte de dentro: a ficha do roteiro e o cartucho. Com encarte, Frente, Verso e Aberta mostram a capa, os livros com o progresso e o cartucho encaixado; toque na capa para virar. Criar encarte deixa escolher uma de quatro artes; dá para trocar a arte ou tirar o encarte."
         },
         "r_instalar": {
           "t": "Instalar no console",

@@ -1,14 +1,15 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=c68f28b';
-import * as D from './dados.js?v=c68f28b';
-import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=c68f28b';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=c68f28b';
-import { t, num, data, diasDaSemana } from './textos.js?v=c68f28b';
-import { esc } from './ui.js?v=c68f28b';
-import { ESPECIES } from '../../pets/especies.mjs?v=c68f28b';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=c68f28b';
-import { VERSAO_APP } from './versoes.mjs?v=c68f28b';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=b06a9cf';
+import * as D from './dados.js?v=b06a9cf';
+import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=b06a9cf';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=b06a9cf';
+import { t, num, data, diasDaSemana } from './textos.js?v=b06a9cf';
+import { esc } from './ui.js?v=b06a9cf';
+import { ESPECIES } from '../../pets/especies.mjs?v=b06a9cf';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=b06a9cf';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=b06a9cf';
+import { VERSAO_APP } from './versoes.mjs?v=b06a9cf';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -535,14 +536,49 @@ export function lixeiraApagarFolha(E, ap) {
     <button class="btn ghost cheio" data-acao="lixeira_ver">${esc(t('app.lixeira.cancelar'))}</button>`;
 }
 // Aviso do Instalar (#518): só na primeira troca; "Não avisar de novo" vale neste aparelho.
+// Capinha do cartucho (#587): a folha de detalhe mostra o cartucho numa capinha. Sem encarte, a capinha é transparente e abre direto por dentro
+// (a ficha do roteiro no bolso, o cartucho na bandeja). Com encarte (uma das quatro artes da landing): Frente, Verso e Aberta, com a capa e a
+// contracapa desenhadas pelo app. A posição fica no data-pose do .capinha (app.js troca sem redesenhar); o resto é CSS.
+const CAPINHA_POSES = ['frente', 'verso', 'aberta'];
+export function dadosCapinha(E, r, textos) {
+  const base = dadosCartucho(E, r, textos), e = r.estado_app, p = e.painel || {}, livros = e.livros || [];
+  const lidasPag = p.lidas || 0, total = p.paginasRoteiro || 0;
+  return { semente: String(r.cartucho.semente), estilo: r.cartucho.encarte, roteiro: base.roteiro, materia: base.materia, pessoa: base.pessoa, numero: base.numero,
+    lingua: textos.lingua, textos: textos.catalogo,
+    livros: livros.map((l) => ({ titulo: l.titulo, status: l.status, progresso: l.progresso, cor: corDe(l.livro_id) })),
+    pct: Math.round((p.pct || 0) * 100), lidas: p.livrosLidos || 0, paginasLidas: lidasPag, paginasTotal: total, previsao: p.previsao ? data(p.previsao) : '' };
+}
+export function capinha(E, r, textos, { pose = 'aberta', escolhendo = false } = {}) {
+  const c = r.cartucho, enc = ESTILOS.includes(c.encarte) ? c.encarte : null, d = dadosCapinha(E, r, textos), lingua = textos.lingua;
+  const atual = CAPINHA_POSES.includes(pose) && enc ? pose : 'aberta', nome = nomeRoteiro(r), semente = String(c.semente);
+  const lendo = (r.estado_app.livros || []).find((l) => l.status === 'lendo');
+  const pet = especie(c.especie).nome[lingua] || especie(c.especie).nome.pt;
+  const capas = enc ? `<div class="cp-capas">${d.livros.slice(0, 5).map((l) => `<span><i style="background:${l.cor}"></i><small>${esc(l.status === 'lido' ? t('cartucho.encarte.lido') : l.status === 'lendo' ? Math.round((l.progresso || 0) * 100) + '%' : l.status === 'a_ler' ? t('cartucho.encarte.a_ler') : '')}</small></span>`).join('')}</div>` : '';
+  const ficha = `<p class="rot">${esc(t('app.capinha.ficha'))}</p><h3 class="cp-titulo">${esc(nome)}</h3>
+    <span class="cp-chip ${enc ? 'com' : 'sem'}">${esc(t(enc ? 'app.capinha.com_encarte' : 'app.capinha.sem_encarte'))}</span>${enc ? '' : `<p class="fraco">${esc(t('app.capinha.sem_encarte_dica'))}</p>`}
+    <div class="cp-linhas"><p>${esc(t('app.capinha.pet', { nome: pet }))}</p>
+      ${lendo ? `<p>${esc(t('app.capinha.lendo_agora', { titulo: lendo.titulo, pagina: num(lendo.pagina_atual || 0), total: num(lendo.paginas || 0) }))}</p>` : ''}
+      <p>${esc(t('app.capinha.livros_paginas', { lidos: num(d.lidas), livros: num(d.livros.length), lidas: num(d.paginasLidas), total: num(d.paginasTotal) }))}</p>
+      <div class="barra fina"><i style="width:${d.pct}%"></i></div>
+      <p class="fraco">${esc(d.previsao ? t('app.capinha.termina', { pct: d.pct, data: d.previsao }) : t('app.capinha.sem_previsao', { pct: d.pct }))}</p></div>${capas}`;
+  const aberta = `<div class="cp-aberta"><section class="cp-bolso" aria-label="${esc(t('app.capinha.ficha'))}">${ficha}</section><div class="cp-dobradica" aria-hidden="true"></div>
+    <section class="cp-bandeja" aria-label="${esc(t('cartucho.serie', { n: d.numero }))}"><div class="cp-berco">${cartucho(dadosCartucho(E, r, textos))}</div></section></div>`;
+  const fechada = enc ? `<div class="cp-fechada"><button type="button" class="cp-virar" data-acao="capinha_virar" aria-label="${esc(t('app.capinha.virar'))}"><span class="cp-cartao"><span class="cp-face cp-f">${encarteFrente(d)}</span><span class="cp-face cp-v">${encarteVerso(d)}</span></span></button></div>` : '';
+  const posicoes = enc ? `<div class="cp-pos" role="group" aria-label="${esc(t('app.capinha.posicao'))}">${CAPINHA_POSES.map((k) => `<button type="button" class="btn ghost sm" data-acao="capinha_pose" data-arg="${k}" aria-pressed="${k === atual}">${esc(t('app.capinha.' + k))}</button>`).join('')}</div>
+    ${CAPINHA_POSES.map((k) => `<p class="fraco cp-dica" data-d="${k}">${esc(t('app.capinha.dica_' + k))}</p>`).join('')}` : '';
+  const escolha = escolhendo ? `<div class="cp-escolha"><p class="rot">${esc(t('app.capinha.escolher'))}</p><div class="cp-artes">${ESTILOS.map((k) => `<button type="button" class="cp-arte${k === enc ? ' atual' : ''}" data-acao="encarte_definir" data-arg="${k}" aria-pressed="${k === enc}"><span class="cp-mini">${arteSvg(k, semente, { titulo: t('app.capinha.arte.' + k) })}</span><span>${esc(t('app.capinha.arte.' + k))}</span></button>`).join('')}</div>
+      <button type="button" class="btn ghost cheio" data-acao="encarte_cancelar">${esc(t('app.capinha.cancelar'))}</button></div>`
+    : `<div class="cp-acoes"><button type="button" class="btn ${enc ? 'ghost ' : ''}sm" data-acao="encarte_escolher">${esc(t(enc ? 'app.capinha.trocar' : 'app.capinha.criar'))}</button>${enc ? `<button type="button" class="btn ghost sm" data-acao="encarte_definir" data-arg="nenhum">${esc(t('app.capinha.tirar'))}</button>` : ''}</div>`;
+  return `<div class="capinha" data-rot="${esc(r.id)}" data-pose="${atual}" role="group" aria-label="${esc(t('app.capinha.aria', { nome }))}"><div class="cp-palco">${fechada}${aberta}</div>${posicoes}${escolha}</div>`;
+}
 // Folha de detalhe do roteiro (#518): o roteiro só para ler, com o Instalar fixo no rodapé. Cartucho concluído é edição especial:
 // a arte inteira do FlipKin (gerada pelo app, nunca imagem de terceiros) e o selo. Já lido: "Voltar a este roteiro".
-export function roteiroFolha(E, rotId, textos) {
+export function roteiroFolha(E, rotId, textos, opcoes = {}) {
   const r = D.roteiro(E, rotId); if (!r || r.lixeira_em) return '';
   const e = r.estado_app, p = e.painel, especial = r.cartucho.estado === 'concluido', atual = !!r.cartucho.no_console;
   const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI'];
   return `<h2>${esc(nomeRoteiro(r))}</h2>${rotuloEstudo(r) ? `<p class="fraco">${esc(rotuloEstudo(r).replace(/^ · /, ''))}</p>` : ''}
-    <div class="capa-grande">${cartucho(dadosCartucho(E, r, textos))}${especial ? `<span class="selo-especial">${esc(t('app.roteiro.edicao_especial'))}</span>` : ''}</div>
+    ${capinha(E, r, textos, opcoes)}${especial ? `<div class="capa-grande"><span class="selo-especial">${esc(t('app.roteiro.edicao_especial'))}</span></div>` : ''}
     <p class="fraco">${esc(t('app.roteiro.sub', { nome: nomeRoteiro(r), n: num(e.livros.length) }))} · ${esc(t('app.roteiro.termina'))}: ${esc(p.previsao ? data(p.previsao) : especial ? t('app.roteiro.concluido') : '—')}</p>
     ${D.secoes(r).map((sc, k) => `<section class="cartao"><div class="linha secao"><span class="romano">${romanos[k] || k + 1}</span><span class="forte">${esc(sc.nome || t('app.roteiro.livros'))}</span><span class="pct">${Math.round((sc.lidas / (sc.total || 1)) * 100)}%</span></div>
       <div class="barra fina"><i style="width:${Math.round((sc.lidas / (sc.total || 1)) * 100)}%"></i></div>

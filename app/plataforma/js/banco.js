@@ -2,7 +2,7 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link da /traca),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=c68f28b';
+import { PAGINA_FOTO } from './exemplo.mjs?v=b06a9cf';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -97,6 +97,7 @@ export const criarItem = gravar('item');                     // { forma: 'aposti
 export const mudarUnidadeLivro = gravar('roteiro_unidade');   // { livro, unidade?, de?, ate? } → { ok } ou { erro: intervalo | alem_das_paginas | livro_nao_encontrado } (#473)
 export const mudarTipoRoteiro = gravar('roteiro_tipo');       // { roteiro, tipo: 'leitura' | 'estudo', materia?, curso?, semestre? } → { ok } ou { erro } (#471)
 export const definirPaisAutor = gravar('pais_autor');            // { livro, pais: 'FR' } → { ok } ou { erro: 'ja_tem' | 'livro' | 'pais' } (#578)
+export const trocarEncarte = gravar('encarte');                // { roteiro, estilo: 'plataforma' | 'rpg' | 'corrida' | 'nave' | null } → { ok, encarte } ou { erro } (#587)
 export const avisoDispensar = gravar('aviso_dispensar');       // { aviso: 'instalar_roteiro' } → { ok } (#518)
 export const avisoReligar = gravar('aviso_religar');
 export const roteiroParaLixeira = gravar('roteiro_lixeira');       // { roteiro } → { ok } ou { erro } (#518)
@@ -143,7 +144,7 @@ export function doBanco(b) {
     return {
       id: r.id, nome: r.nome, lixeira_em: r.lixeira_em || null, tipo: r.tipo === 'estudo' ? 'estudo' : 'leitura', materia: r.materia || '', curso: r.curso || '', semestre: r.semestre || '',
       cartucho: { semente: cart.semente || r.id, especie: cart.especie || 'mariposa', numero: cart.numero || 1, no_console: r.id === c.encaixado,
-        estado: cart.estado === 'em_andamento' ? 'andamento' : cart.estado || 'vazio', data: ddmm(cart.concluido_em || r.concluido_em) },
+        estado: cart.estado === 'em_andamento' ? 'andamento' : cart.estado || 'vazio', data: ddmm(cart.concluido_em || r.concluido_em), encarte: cart.encarte || null },
       estado_app: { ...e, livros, leituras, pet,
         painel: { ...p, paginasRoteiro: livros.reduce((s, l) => s + (l.paginas_contadas ?? l.paginas), 0), livrosTotal: p.livrosTotal ?? livros.length,
           semana: sem, hojePaginas: sem[6], meta: p.meta || r.meta_data || null } },

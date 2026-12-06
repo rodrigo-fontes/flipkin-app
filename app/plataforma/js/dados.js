@@ -3,7 +3,7 @@
 // banco pela função `plataforma` (banco.js converte a resposta de estado_plataforma neste mesmo formato).
 // As funções são puras sobre o objeto de estado (E), para rodar igual no navegador e nos testes do Node.
 
-import * as EXEMPLO from './exemplo.mjs?v=c68f28b';
+import * as EXEMPLO from './exemplo.mjs?v=b06a9cf';
 
 const copia = (x) => JSON.parse(JSON.stringify(x));
 
@@ -103,6 +103,13 @@ export function editarRoteiro(E, rotId, { nome, prazo }) {
   const r = roteiro(E, rotId), n = (nome || '').trim().slice(0, 60); if (!r || !n) return { erro: 'nome_vazio' };
   if (prazo && prazo !== r.estado_app.painel.meta && prazo < E.hoje) return { erro: 'prazo_passado' };
   r.nome = n; r.estado_app.painel.meta = prazo || null; return { ok: true };
+}
+// Encarte do cartucho (#587): uma das quatro artes da landing, ou nenhuma (null). O banco faz o mesmo em app_encarte_definir.
+export const ESTILOS_ENCARTE = ['plataforma', 'rpg', 'corrida', 'nave'];
+export function definirEncarte(E, rotId, estilo) {
+  const r = roteiro(E, rotId); if (!r) return { erro: 'cartucho_nao_encontrado' };
+  if (estilo !== null && !ESTILOS_ENCARTE.includes(estilo)) return { erro: 'encarte_invalido' };
+  r.cartucho.encarte = estilo; return { ok: true, encarte: estilo };
 }
 // Modo local (sem banco): colocar na lixeira, restaurar e apagar de vez. O banco faz o mesmo nas funções app_roteiro_*.
 export function colocarNaLixeira(E, rotId) {
