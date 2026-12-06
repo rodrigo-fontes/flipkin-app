@@ -1,12 +1,12 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=28c486f';
-import * as D from './dados.js?v=28c486f';
-import { t, num, data, diasDaSemana } from './textos.js?v=28c486f';
-import { esc } from './ui.js?v=28c486f';
-import { ESPECIES } from '../../pets/especies.mjs?v=28c486f';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=28c486f';
-import { VERSAO_APP } from './versoes.mjs?v=28c486f';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=3dfd58c';
+import * as D from './dados.js?v=3dfd58c';
+import { t, num, data, diasDaSemana } from './textos.js?v=3dfd58c';
+import { esc } from './ui.js?v=3dfd58c';
+import { ESPECIES } from '../../pets/especies.mjs?v=3dfd58c';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=3dfd58c';
+import { VERSAO_APP } from './versoes.mjs?v=3dfd58c';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -14,13 +14,15 @@ export function usarForma(f) { forma = f; }
 // O estado do Telegram vem do app (a sessão e a função vinculo): { logado, ligado (true | false | null = ainda não sei), esperando }.
 let tg = { logado: false, ligado: null, esperando: false };
 export function usarTelegram(e) { tg = { logado: !!e.logado, ligado: e.ligado ?? null, esperando: !!e.esperando }; }
+// Ícone retrô do Telegram: o aviãozinho em pixels (13 x 8), na cor do texto do botão.
+const ICONE_TG = '<svg viewBox="0 0 13 8" width="26" height="16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><rect x="10" y="0" width="1" height="1"/><rect x="11" y="0" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="11" y="1" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="11" y="2" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="11" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="11" y="4" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="11" y="5" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="10" y="7" width="1" height="1"/></svg>';
 // Sem conta no app: convida a entrar. Com conta: um botão para conectar (o app abre o Telegram) ou, se já está, "conectado ✓".
 export function cartaoTelegram() {
   const corpo = !tg.logado
     ? `<p class="fraco">${esc(t('app.tg.texto_entrar'))}</p><button class="btn cheio" data-acao="tg_entrar">${esc(t('app.tg.entrar'))}</button>`
     : tg.ligado === true
-      ? `<p class="fraco">${esc(t('app.tg.conectado'))}</p><button class="btn ghost sm" data-acao="tg_desligar">${esc(t('app.tg.desconectar'))}</button>`
-      : `<p class="fraco">${esc(t('app.tg.texto_conectar'))}</p>${tg.esperando ? `<div class="aviso-lcd" role="status">${esc(t('app.tg.aguardando'))}</div>` : ''}<button class="btn cheio" data-acao="tg_conectar">${esc(t('app.tg.conectar'))}</button>`;
+      ? `<p class="fraco">${esc(t('app.tg.conectado'))}</p><button class="btn tg" data-acao="tg_desligar" aria-label="${esc(t('app.tg.desconectar'))}" title="${esc(t('app.tg.desconectar'))}">${ICONE_TG}Telegram</button>`
+      : `<p class="fraco">${esc(t('app.tg.texto_conectar'))}</p>${tg.esperando ? `<div class="aviso-lcd" role="status">${esc(t('app.tg.aguardando'))}</div>` : ''}<button class="btn ghost" data-acao="tg_conectar" aria-label="${esc(t('app.tg.conectar'))}" title="${esc(t('app.tg.conectar'))}">${ICONE_TG}Telegram</button>`;
   return `<section class="cartao" id="cartaoTelegram"><p class="rot">${esc(t('app.ajustes.telegram'))}</p>${corpo}</section>`;
 }
 const SITE = 'https://rodrigo-fontes.github.io/flipkin-app/';
