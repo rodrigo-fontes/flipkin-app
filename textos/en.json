@@ -42,6 +42,7 @@
     "folga": "Rest days for your streak",
     "lembrete": "Reminder time (fixed, auto, off, on)",
     "retrospectiva": "Month in review (or /retrospectiva year)",
+    "lingua": "Change the bot language (pt, en or es)",
     "ajuda": "❓ Every command explained"
   },
   "teclado": {
@@ -91,6 +92,8 @@
     "jornada_uso": "▪️ /status · /estatisticas · /livro\n▪️ /mapa · /conquistas · /desafio · /retrospectiva",
     "metas": "🎯 <b>GOALS AND REMINDERS</b>",
     "metas_uso": "▪️ <code>/meta 30/06/2028</code> · finish date for the plan\n▪️ <code>/meta tempo 40</code> · minutes a day\n▪️ <code>/meta year 12</code> · books this year\n▪️ /folga · streak rest days\n▪️ <code>/lembrete 20</code> · reminder time · <code>/lembrete desliga</code>",
+    "idioma": "🌐 <b>LANGUAGE</b>",
+    "idioma_uso": "▪️ <code>/lingua en</code> · English\n▪️ <code>/lingua pt</code> · português\n▪️ <code>/lingua es</code> · español",
     "menu": "🔘 /menu · shows the buttons below",
     "dica": "💡 <i>Tip: send the page you stopped at, not how many pages you read.</i>",
     "versao": "🔖 Version {versao}"
@@ -309,6 +312,12 @@
     "dia_antigo": "Rest days can only be used for the last 7 days.",
     "data_invalida": "I didn't get the day. Example: <code>/folga yesterday</code> or <code>/folga 25/11</code>.",
     "data_futura": "That day hasn't come yet. Use <code>/folga today</code> or a day that has passed."
+  },
+  "lingua": {
+    "nome": { "pt": "Português", "en": "English", "es": "Español" },
+    "atual": "🌐 Current language: <b>{nome}</b>.\nChange it any time: <code>/lingua pt</code>, <code>/lingua en</code> or <code>/lingua es</code>. It also applies in the app.",
+    "trocada": "🌐 Done! I now speak <b>{nome}</b>. Change it again any time: <code>/lingua</code>.",
+    "uso": "Use <code>/lingua pt</code> (português), <code>/lingua en</code> (English) or <code>/lingua es</code> (español)."
   },
   "lembrete": {
     "noite": "🔔 The day is almost over and there's no reading yet. Even one page counts!",
@@ -745,6 +754,8 @@
       "chave_errada": "That link doesn’t work. Ask the Telegram bot for a new one.",
       "chave_recusada": "That link wasn’t recognized. Ask the Telegram bot for a new one.",
       "conectado": "Connected: your data is here!",
+      "contato": "CONTACT",
+      "contato_texto": "Questions and content removal requests: contato@flipkin.com.br",
       "versao": "VERSION",
       "dados": "YOUR DATA",
       "recomecar": "Start over with sample data",

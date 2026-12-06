@@ -42,6 +42,7 @@
     "folga": "Dias de folga da sequência",
     "lembrete": "Hora do lembrete (fixa, auto, desliga, liga)",
     "retrospectiva": "Retrospectiva do mês (ou /retrospectiva ano)",
+    "lingua": "Trocar a língua do bot (pt, en ou es)",
     "ajuda": "❓ Todos os comandos explicados"
   },
   "teclado": {
@@ -91,6 +92,8 @@
     "jornada_uso": "▪️ /status · /estatisticas · /livro\n▪️ /mapa · /conquistas · /desafio · /retrospectiva",
     "metas": "🎯 <b>METAS E AVISOS</b>",
     "metas_uso": "▪️ <code>/meta 30/06/2028</code> · data para terminar o roteiro\n▪️ <code>/meta tempo 40</code> · minutos por dia\n▪️ <code>/meta ano 12</code> · livros no ano\n▪️ /folga · dias de folga da sequência\n▪️ <code>/lembrete 20</code> · hora do lembrete · <code>/lembrete desliga</code>",
+    "idioma": "🌐 <b>IDIOMA</b>",
+    "idioma_uso": "▪️ <code>/lingua en</code> · English\n▪️ <code>/lingua pt</code> · português\n▪️ <code>/lingua es</code> · español",
     "menu": "🔘 /menu · mostra os botões aqui embaixo",
     "dica": "💡 <i>Dica: informe a página em que parou, não quantas páginas leu.</i>",
     "versao": "🔖 Versão {versao}"
@@ -309,6 +312,12 @@
     "dia_antigo": "Só dá para usar folga nos últimos 7 dias.",
     "data_invalida": "Não entendi o dia. Exemplo: <code>/folga ontem</code> ou <code>/folga 03/12</code>.",
     "data_futura": "Esse dia ainda não chegou. Use <code>/folga hoje</code> ou um dia que já passou."
+  },
+  "lingua": {
+    "nome": { "pt": "Português", "en": "English", "es": "Español" },
+    "atual": "🌐 Língua de agora: <b>{nome}</b>.\nPara trocar a qualquer momento: <code>/lingua pt</code>, <code>/lingua en</code> ou <code>/lingua es</code>. Vale também no app.",
+    "trocada": "🌐 Pronto! Agora eu falo em <b>{nome}</b>. Para trocar de novo, a qualquer momento: <code>/lingua</code>.",
+    "uso": "Use <code>/lingua pt</code> (português), <code>/lingua en</code> (English) ou <code>/lingua es</code> (español)."
   },
   "lembrete": {
     "noite": "🔔 O dia está acabando e ainda não tem leitura. Uma página já conta!",
@@ -745,6 +754,8 @@
       "chave_errada": "Esse link não funciona. Peça um novo ao bot do Telegram.",
       "chave_recusada": "Esse link não foi reconhecido. Peça um novo ao bot do Telegram.",
       "conectado": "Conectado: seus dados chegaram!",
+      "contato": "CONTATO",
+      "contato_texto": "Dúvidas e pedidos de retirada de conteúdo: contato@flipkin.com.br",
       "versao": "VERSÃO",
       "dados": "SEUS DADOS",
       "recomecar": "Recomeçar com os dados de exemplo",

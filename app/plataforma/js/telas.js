@@ -1,11 +1,11 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import * as D from './dados.js?v=b82d59a';
-import { t, num, data, diasDaSemana } from './textos.js?v=b82d59a';
-import { esc } from './ui.js?v=b82d59a';
-import { ESPECIES } from '../../pets/especies.mjs?v=b82d59a';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=b82d59a';
-import { VERSAO_APP } from './versoes.mjs?v=b82d59a';
+import * as D from './dados.js?v=e464ab1';
+import { t, num, data, diasDaSemana } from './textos.js?v=e464ab1';
+import { esc } from './ui.js?v=e464ab1';
+import { ESPECIES } from '../../pets/especies.mjs?v=e464ab1';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=e464ab1';
+import { VERSAO_APP } from './versoes.mjs?v=e464ab1';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -413,6 +413,7 @@ function ajustes(E) {
     <section class="cartao"><p class="rot">${esc(t('app.ajustes.dados'))}</p>${E.fonte === 'banco'
       ? `<p class="fraco">${esc(t('app.ajustes.fonte_banco', { banco: t('app.ajustes.banco_' + (E.banco || 'teste')) }))}</p><p class="fraco">${esc(t('app.ajustes.so_leitura'))}</p>${forma === 'web' ? `<p class="fraco">${esc(t('app.ajustes.exportar_texto'))}</p><button class="btn sm" data-acao="exportar">${esc(t('app.ajustes.exportar'))}</button><p class="fraco">${esc(t('app.importar.texto_ajustes'))}</p><button class="btn sm" data-acao="importar_abrir">${esc(t('app.importar.botao'))}</button>` : `<p class="fraco">${esc(t('app.ajustes.exportar_celular'))}</p>`}<button class="btn ghost sm" data-acao="desconectar">${esc(t('app.ajustes.desconectar'))}</button>`
       : `<p class="fraco">${esc(t('app.ajustes.fonte_exemplo'))}</p><button class="btn ghost sm" data-acao="recomecar">${esc(t('app.ajustes.recomecar'))}</button>`}</section>
+    <section class="cartao"><p class="rot">${esc(t('app.ajustes.contato'))}</p><p class="fraco"><a href="mailto:contato@flipkin.com.br">${esc(t('app.ajustes.contato_texto'))}</a></p></section>
     <section class="cartao"><p class="rot">${esc(t('app.ajustes.versao'))}</p><p class="fraco" id="versaoDoApp">v${esc(VERSAO_APP)}</p></section>
     <section class="cartao"><p class="rot">${esc(t('app.instalar.titulo'))}</p><p class="fraco">${esc(t('app.instalar.texto'))}</p></section>
     <section class="cartao"><p class="rot">${esc(t('app.privacidade.titulo'))}</p><button class="btn ghost sm" data-acao="privacidade">${esc(t('app.privacidade.botao'))}</button></section>
