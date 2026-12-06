@@ -1,20 +1,20 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=1af5fb2';
-import * as T from './telas.js?v=1af5fb2';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=1af5fb2';
-import { cartuchosLiberados } from './recursos.mjs?v=1af5fb2';
-import { abrirCaixa } from './caixa.mjs?v=1af5fb2';
-import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=1af5fb2';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=1af5fb2';
-import { ESPECIES } from '../../pets/especies.mjs?v=1af5fb2';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=1af5fb2';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=1af5fb2';
-import * as Estojo from './estojo.js?v=1af5fb2';
-import * as C from './conta.js?v=1af5fb2';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=1af5fb2';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=1af5fb2';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=1af5fb2';
-import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=1af5fb2';
+import * as D from './dados.js?v=36ca104';
+import * as T from './telas.js?v=36ca104';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=36ca104';
+import { cartuchosLiberados } from './recursos.mjs?v=36ca104';
+import { abrirCaixa } from './caixa.mjs?v=36ca104';
+import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=36ca104';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=36ca104';
+import { ESPECIES } from '../../pets/especies.mjs?v=36ca104';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=36ca104';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=36ca104';
+import * as Estojo from './estojo.js?v=36ca104';
+import * as C from './conta.js?v=36ca104';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=36ca104';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=36ca104';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=36ca104';
+import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=36ca104';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null };
@@ -246,6 +246,14 @@ async function resgatarCartucho() {
 const bancoDoLink = () => (acesso && acesso.banco) || C.bancoSalvo();
 const cadastroNovo = (lingua) => ({ passo: 2, nome: '', lingua: lingua || linguaAtual(), idade: null, pet: null, termos: false });
 // A pessoa tocou no link do e-mail: troca o token por sessão. Conta que já existe entra direto; conta nova faz o cadastro.
+async function entrarPeloGoogle(g) {
+  try {
+    const r = await C.entrarComSessao(g);
+    acesso = comRenovacao(r.acesso);
+    if (r.pessoa) { await lerDoBanco(); await resgatarVincular(); aviso(t('app.cad.entrou')); }
+    else V.cad = cadastroNovo(r.pessoa && r.pessoa.lingua);
+  } catch (e) { aviso(t(e.codigo === 'rede' ? 'app.banco.falhou' : 'app.cad.google_falhou')); }
+}
 async function entrarPeloLink(l) {
   try {
     const r = await C.verificarLink(l);
@@ -277,6 +285,7 @@ function abrirCadastro() {
     1: `<div class="logo"><p class="word">FlipKin</p><span class="bars"><i></i><i></i><i></i><i></i></span></div><p class="lema">${esc(t('app.cad.lema'))}</p>
       <h1 class="grande">${esc(t('app.cad.chamada'))}</h1><p class="fraco">${esc(t('app.cad.sub'))}</p>
       ${c.enviado ? `<div class="aviso-lcd">${esc(t('app.cad.link_enviado'))}</div>` : `<label class="campo"><span class="rot">${esc(t('app.cad.email'))}</span><input class="lcdin" data-campo="cad_email" type="email" autocomplete="email"></label><button class="btn cheio" data-acao="cad_email">${esc(t('app.cad.receber_link'))}</button>`}
+      ${c.enviado ? '' : `<button class="btn cheio" data-acao="cad_google">${esc(t('app.cad.google'))}</button>`}
       <button class="btn ghost cheio" data-acao="cad_exemplo">${esc(t('app.cad.ver_exemplo'))}</button>`,
     2: `${passos}${h1('app.cad.sobre')}
       <label class="campo"><span class="rot">${esc(t('app.cad.nome'))}</span><input class="lcdin" data-campo="cad_nome" value="${esc(c.nome)}"></label>
@@ -622,6 +631,7 @@ const ACOES = {
   cad_exemplo: () => { try { sessionStorage.setItem('fk_exemplo', '1'); } catch (e) { /* sem armazenamento: só vale até recarregar */ } V.cad = null; const el = $('#cad'); if (el) el.remove(); if (location.hash === '#cadastro') history.replaceState(null, '', location.pathname); if (!jaViu()) setTimeout(passeio, 500); },
   aceite_ok: async () => { if (!$('#aceite [data-campo="aceite_marca"]').checked) return aviso(t('app.cad.falta_termos')); try { await C.aceitarPolitica(acesso); } catch (e) { return aviso(t('app.banco.falhou')); } const el = $('#aceite'); if (el) el.remove(); },
   cad_passo: (a) => { V.cad.passo = +a; abrirCadastro(); }, cad_email: async () => { const v = ($('[data-campo="cad_email"]').value || '').trim(); if (!/.+@.+\..+/.test(v)) return aviso(t('app.cad.email_errado')); try { await C.pedirLink(v, V.cad.lingua, bancoDoLink()); V.cad.enviado = true; abrirCadastro(); } catch (e) { aviso(t('app.cad.link_erro')); } },
+  cad_google: () => { location.assign(C.urlGoogle(bancoDoLink(), location.href)); },
   cad_lingua: async (a) => { V.cad.lingua = a; await carregarTextos(a); abrirCadastro(); }, cad_idade: (a) => { V.cad.idade = a; abrirCadastro(); }, cad_pet: (a) => { V.cad.pet = a === '1'; abrirCadastro(); },
   cad_fim: async () => { if (!V.cad.termos) return aviso(t('app.cad.falta_termos')); if (acesso && acesso.sessao) { try { await C.criarPessoa(acesso, { nome: V.cad.nome.trim(), lingua: V.cad.lingua, maior: V.cad.idade === 'adulto' }); } catch (e) { return aviso(t('app.banco.falhou')); } if (!(await lerDoBanco())) return; await resgatarVincular(); await resgatarCartucho(); } else { E.pessoa.nome = V.cad.nome.trim(); E.pessoa.lingua = V.cad.lingua; E.pessoa.cadastrado = true; salvar(); } const destino = V.cad.pet ? 'console' : 'painel'; V.cad = null; $('#cad').remove(); if (location.hash === '#cadastro') history.replaceState(null, '', location.pathname); trocarLingua(E.pessoa.lingua).then(() => { ir(destino); if (!jaViu()) setTimeout(passeio, 500); }); },
 };
@@ -721,10 +731,11 @@ function passeio() {
   const link = C.lerLink();
   if (link.vincular) C.guardarVincular(link.vincular);
   if (link.cartucho) { C.guardarCartucho(link.cartucho); cartuchosLiberados(); }   // o ?r2=1 do link fica guardado antes de o endereço ser limpo
-  if (link.entrar || link.vincular || link.telegram || link.cartucho) C.limparEndereco();
+  if (link.entrar || link.vincular || link.telegram || link.google || link.cartucho) C.limparEndereco();
   // Com login guardado (ou link de entrada), ler o banco leva alguns segundos: até lá a tela não pode ficar vazia (relato do Rodrigo, 06/12).
-  if (acesso || link.entrar) $('#tela').innerHTML = '<div class="abrindo" role="status" aria-label="FlipKin"><div class="logo"><p class="word">FlipKin</p><span class="bars"><i></i><i></i><i></i><i></i></span></div></div>';
+  if (acesso || link.entrar || link.google) $('#tela').innerHTML = '<div class="abrindo" role="status" aria-label="FlipKin"><div class="logo"><p class="word">FlipKin</p><span class="bars"><i></i><i></i><i></i><i></i></span></div></div>';
   if (link.entrar) await entrarPeloLink(link.entrar);
+  else if (link.google) await entrarPeloGoogle({ sessao: link.google.sessao, banco: link.banco || C.bancoSalvo() });
   else if (link.telegram && !acesso) await entrarPeloTelegram(link);
   else if (acesso) { await lerDoBanco(); await resgatarVincular(); }
   await trocarLingua(E.pessoa.lingua || (navigator.language || 'pt').slice(0, 2));

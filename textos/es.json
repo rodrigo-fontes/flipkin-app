@@ -1031,6 +1031,8 @@
       "sub": "Estante, rutas, metas, mapamundi y mural de citas. ¿Quieres más? Enciende la mascota.",
       "email": "ENTRA O CREA TU CUENTA CON EL CORREO",
       "receber_link": "Recibir enlace de acceso",
+      "google": "Entrar con Google",
+      "google_falhou": "No se pudo entrar con Google. Inténtalo de nuevo o usa el enlace por correo.",
       "ver_exemplo": "Solo ver la app de ejemplo",
       "link_enviado": "Te enviamos un enlace al correo. Ábrelo en el móvil para entrar.",
       "link_erro": "No pude enviar el enlace ahora. Revisa el correo e inténtalo de nuevo.",

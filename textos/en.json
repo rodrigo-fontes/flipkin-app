@@ -1031,6 +1031,8 @@
       "sub": "Shelf, plans, goals, world map and a quote wall. Want more? Switch on the little pet.",
       "email": "SIGN IN OR CREATE YOUR ACCOUNT WITH EMAIL",
       "receber_link": "Get a sign-in link",
+      "google": "Sign in with Google",
+      "google_falhou": "Could not sign in with Google. Try again or use the e-mail link.",
       "ver_exemplo": "Just look at the demo app",
       "link_enviado": "We sent a link to your email. Open it on your phone to sign in.",
       "link_erro": "I couldn’t send the link right now. Check your email and try again.",

@@ -2,7 +2,7 @@
 // token de uso único no fragmento do endereço (#entrar=…), o app o troca por uma sessão (função `conta`) e a guarda só neste
 // aparelho. O bot e o app se ligam por um botão: o app pede um código curto (função `vinculo`) e abre o Telegram com ele.
 // Tudo aqui é puro: o `fetch` e o armazenamento entram como argumento, para testar sem rede.
-import { BANCOS } from './banco.js?v=1af5fb2';
+import { BANCOS } from './banco.js?v=36ca104';
 
 const SESSAO = 'flipkin.sessao', QUAL = 'flipkin.banco', VINCULAR = 'flipkin.vincular';
 const LINGUAS = ['pt', 'en', 'es'];
@@ -11,13 +11,16 @@ const erro = (codigo, status) => Object.assign(new Error('conta'), { codigo, sta
 
 // O que o endereço traz: o token do e-mail (#entrar=…&tipo=…&l=pt&b=teste) e o código do botão do bot (?vincular=…).
 export function lerLink(local = globalThis.location) {
-  const r = { entrar: null, vincular: null, telegram: null, banco: null, cartucho: null };
+  const r = { entrar: null, vincular: null, telegram: null, google: null, banco: null, cartucho: null };
   try {
     const h = new URLSearchParams(String(local.hash || '').replace(/^#/, ''));
     const token = h.get('entrar'), tipo = h.get('tipo'), l = h.get('l'), b = h.get('b');
     if (token && /^[A-Za-z0-9_-]{16,200}$/.test(token) && ['magiclink', 'signup', 'email'].includes(tipo)) {
       r.entrar = { token, tipo, lingua: LINGUAS.includes(l) ? l : null, banco: BANCOS[b] ? b : null };
     }
+    // Voltou do login com Google: o Supabase devolve a sessão no fragmento (#access_token=…&refresh_token=…&expires_at=…).
+    const at = h.get('access_token'), rt = h.get('refresh_token'), ex = Number(h.get('expires_at'));
+    if (at && rt && /^[A-Za-z0-9._-]{20,4000}$/.test(at) && /^[A-Za-z0-9._-]{8,500}$/.test(rt)) r.google = { sessao: { access_token: at, refresh_token: rt, expira_em: ex > 0 ? ex : null } };
     // Aberto dentro do Telegram, o endereço traz a assinatura do Telegram (tgWebAppData); o app só a repassa para a função conta conferir.
     const ct = h.get('cartucho');
     if (ct && /^[0-9a-f]{64}$/.test(ct)) r.cartucho = ct;
@@ -107,6 +110,18 @@ async function comSessao(acesso, funcao, corpo, buscar, armazem, agora = Date.no
     await renovar(acesso, buscar, armazem);
     return chamar(acesso.banco, funcao, corpo, acesso.sessao, buscar);
   }
+}
+// Entrar com Google: leva a pessoa ao Google pelo Auth do Supabase, que a devolve ao app com a sessão no endereço.
+export const urlGoogle = (banco = 'teste', voltar = '') => {
+  const b = BANCOS[banco] ? banco : 'teste';
+  const volta = (voltar || '').split(/[?#]/)[0] + '?b=' + b;
+  return `${baseDe(b).replace(/\/functions\/v1$/, "")}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(volta)}`;
+};
+// Voltou do Google com a sessão: guarda e pergunta à função se a conta já tem cadastro. Devolve { acesso, pessoa } (pessoa null = falta o cadastro).
+export async function entrarComSessao({ sessao, banco }, buscar = globalThis.fetch, armazem = globalThis.localStorage) {
+  const b = banco || 'teste';
+  const d = await chamar(b, 'conta', { acao: 'eu' }, sessao, buscar);
+  return { acesso: guardarSessao(sessao, b, armazem), pessoa: d.pessoa };
 }
 // 3. Primeiro acesso: cria a pessoa do app com o nome e o idioma do cadastro.
 // Versão da política de privacidade que o cadastro mostra (a data da política em flipkin.com.br/privacidade.html). Mudou o texto: muda aqui.
