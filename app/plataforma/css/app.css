@@ -54,15 +54,15 @@ main::-webkit-scrollbar{display:none}
 .capa .c{position:relative;width:96px;height:130px;border-radius:4px 7px 7px 4px;box-shadow:3px 3px 0 rgba(0,0,0,.35);overflow:hidden;text-align:left}
 .capa .c::before{content:'';position:absolute;left:5px;top:0;bottom:0;width:2px;background:rgba(0,0,0,.2)}
 .capa .c::after{content:'';position:absolute;left:12px;right:7px;top:10px;height:2px;background:#fff;opacity:.6}
-.capa .c span{position:absolute;left:12px;right:7px;bottom:10px;font:7px/1.25 var(--pixel);color:#fff}
-.capa .c span em{display:block;margin-top:3px;font:6px var(--corpo);font-style:normal;opacity:.85}
+.capa .c span{position:absolute;left:10px;right:5px;bottom:7px;padding:4px 5px;border-radius:3px;background:rgba(20,18,46,.78);font:7.5px/1.25 var(--pixel);color:#fff}
+.capa .c span em{display:block;margin-top:3px;font:7.5px var(--corpo);font-style:normal;color:#e2deff}
 .selo{position:absolute;top:6px;right:4px;padding:3px 6px;border-radius:6px;font:8px var(--pixel);letter-spacing:.04em;color:#fff}
 .lombada{width:8px;height:22px;border-radius:2px;flex:none}
 .linha{display:flex;align-items:center;gap:10px}
 .esp{justify-content:space-between}
 .item{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:14px}
 .check{width:20px;height:20px;border-radius:5px;border:2px solid var(--lc);display:grid;place-items:center;font-size:12px;flex:none;background:none;color:#fff;padding:0}
-.check.ok{background:var(--vd);border-color:var(--vd)}
+.check.ok{background:var(--vd);border-color:var(--vd);color:#14122e}
 .seta{border:0;background:rgba(255,255,255,.08);color:var(--lc);width:24px;height:22px;border-radius:6px;font-size:11px;padding:0}
 /* barra de abas (pixel, como na landing) */
 nav.abas{flex:none;height:72px;display:flex;justify-content:space-around;align-items:flex-start;padding-top:10px;background:#14122e;border-top:1.5px solid rgba(201,194,255,.14);position:relative;z-index:5}
@@ -108,7 +108,7 @@ nav.abas button[aria-selected=true]{color:var(--am)}
 /* passaporte */
 .carimbos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .carimbo{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;font:13px var(--pixel);border:2.5px solid}
-.carimbo small{display:block;font:6.5px var(--pixel);opacity:.8}
+.carimbo small{display:block;font:8px var(--pixel)}
 .carimbo.nao{border-style:dashed;opacity:.5}
 /* console de verdade, dentro do app */
 .console{flex:1;min-height:0;border:0;width:100%;display:block;background:linear-gradient(180deg,#1d1b3a 0%,#2a2566 100%)}
@@ -303,7 +303,9 @@ nav.abas .estojo.chegou svg,nav.abas .estojo.chegou{animation:chegou .6s steps(3
 .guardar-console{display:none;position:absolute;z-index:9;align-items:center;gap:8px;border:2px solid #1d1b3a;border-radius:8px;background:#2e2b6e;color:var(--am);font:10px var(--pixel);letter-spacing:.08em;padding:8px 12px;box-shadow:3px 3px 0 #0f0e22}
 .guardar-console:hover{background:#3a3690}
 .guardar-console:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #0f0e22}
-body.aba-console .guardar-console{display:flex;top:12px;right:12px}
+body.aba-console .guardar-console{display:flex;top:8px;right:12px;height:36px}
+body.aba-console iframe.console{margin-top:52px}   /* o botão fica numa faixa própria, sem cobrir o topo do console */
+body.aba-console .registrar{display:none}           /* no console o "Li hoje" cobria o cartão do último áudio */
 .estojo-anim{position:absolute;left:0;top:0;z-index:36;pointer-events:none;transform-origin:0 0}
 .estojo-anim .corpo{position:absolute;left:0;right:0;bottom:0;height:72%;border-radius:10px 10px 14px 14px;background:linear-gradient(180deg,#3a3690,#2e2b6e 60%,#1f1c55);border:3px solid #0f0e22;box-shadow:inset 0 3px 0 rgba(255,255,255,.12),4px 6px 0 rgba(0,0,0,.35)}
 .estojo-anim .corpo b{position:absolute;left:0;right:0;bottom:14%;text-align:center;font:9px var(--pixel);letter-spacing:.2em;color:var(--am)}

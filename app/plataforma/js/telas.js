@@ -1,11 +1,11 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import * as D from './dados.js?v=e464ab1';
-import { t, num, data, diasDaSemana } from './textos.js?v=e464ab1';
-import { esc } from './ui.js?v=e464ab1';
-import { ESPECIES } from '../../pets/especies.mjs?v=e464ab1';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=e464ab1';
-import { VERSAO_APP } from './versoes.mjs?v=e464ab1';
+import * as D from './dados.js?v=cfbcf05';
+import { t, num, data, diasDaSemana } from './textos.js?v=cfbcf05';
+import { esc } from './ui.js?v=cfbcf05';
+import { ESPECIES } from '../../pets/especies.mjs?v=cfbcf05';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=cfbcf05';
+import { VERSAO_APP } from './versoes.mjs?v=cfbcf05';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -265,7 +265,7 @@ function tabelaEstante(E, ls, ordem, dir, sel = []) {
 function selo(l) {
   const cor = { lido: '#4fae32', lendo: '#ffd23f', a_ler: '#1d1b3a', abandonado: '#5a5878', desejo: '#e85a3c' }[l.status];
   const txt = l.status === 'lendo' ? `▶ ${Math.round((l.progresso || 0) * 100)}%` : t('app.estante.selo.' + l.status);
-  return cor ? `<span class="selo" style="background:${cor};${l.status === 'lendo' ? 'color:#1d1b3a' : ''}">${esc(txt)}</span>` : '';
+  return cor ? `<span class="selo" style="background:${cor};${['lendo', 'lido', 'desejo'].includes(l.status) ? 'color:#14122e' : ''}">${esc(txt)}</span>` : '';
 }
 export function fichaLivro(E, id) {
   const l = D.livro(E, id); if (!l) return '';
