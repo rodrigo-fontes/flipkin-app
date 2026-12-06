@@ -2,7 +2,7 @@
 // token de uso único no fragmento do endereço (#entrar=…), o app o troca por uma sessão (função `conta`) e a guarda só neste
 // aparelho. O bot e o app se ligam por um botão: o app pede um código curto (função `vinculo`) e abre o Telegram com ele.
 // Tudo aqui é puro: o `fetch` e o armazenamento entram como argumento, para testar sem rede.
-import { BANCOS } from './banco.js?v=c8c3686';
+import { BANCOS } from './banco.js?v=656ae96';
 
 const SESSAO = 'flipkin.sessao', QUAL = 'flipkin.banco', VINCULAR = 'flipkin.vincular';
 const LINGUAS = ['pt', 'en', 'es'];
@@ -125,7 +125,7 @@ export async function entrarComSessao({ sessao, banco }, buscar = globalThis.fet
 }
 // 3. Primeiro acesso: cria a pessoa do app com o nome e o idioma do cadastro.
 // Versão da política de privacidade que o cadastro mostra (a data da política em flipkin.com.br/privacidade.html). Mudou o texto: muda aqui.
-export const VERSAO_POLITICA = '2026-12-05';
+export const VERSAO_POLITICA = '2026-12-06';
 export const criarPessoa = (acesso, { nome, lingua, maior }, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'conta', { acao: 'criar', nome, lingua, maior: maior === true, politica: VERSAO_POLITICA }, buscar, armazem);
 
 // Conta antiga (criada antes do aceite): o app lê qual versão da política a conta aceitou e, se faltar ou for mais velha, pede o aceite (#356).
