@@ -809,6 +809,10 @@
       "tirar_titulo": "Remove the batteries?",
       "tirar_texto": "The pet leaves the app and the bot. Your reading stays, and the pet comes back the same when you insert the batteries again."
     },
+    "instalar": {
+      "titulo": "Install the app",
+      "texto": "To put FlipKin on your home screen: on Android (Chrome), open the ⋮ menu and tap Install app or Add to Home screen. On iPhone (Safari), tap Share and then Add to Home Screen. On a computer (Chrome), use the install icon in the address bar. It needs internet: the app reads your data from the database."
+    },
     "privacidade": {
       "botao": "See your data and privacy",
       "titulo": "Your data",

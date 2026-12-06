@@ -809,6 +809,10 @@
       "tirar_titulo": "Tirar as pilhas?",
       "tirar_texto": "O pet sai do app e do bot. Suas leituras ficam, e o pet volta igual quando você puser as pilhas de novo."
     },
+    "instalar": {
+      "titulo": "Instalar o app",
+      "texto": "Para ter o FlipKin na tela inicial: no Android (Chrome), abra o menu ⋮ e toque em Instalar app ou Adicionar à tela inicial. No iPhone (Safari), toque em Compartilhar e depois em Adicionar à Tela de Início. No computador (Chrome), use o ícone de instalar na barra de endereços. Precisa de internet: o app lê os seus dados do banco."
+    },
     "privacidade": {
       "botao": "Ver seus dados e a privacidade",
       "titulo": "Seus dados",

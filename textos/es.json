@@ -809,6 +809,10 @@
       "tirar_titulo": "¿Quitar las pilas?",
       "tirar_texto": "La mascota sale de la app y del bot. Tus lecturas quedan, y la mascota vuelve igual cuando pongas las pilas de nuevo."
     },
+    "instalar": {
+      "titulo": "Instalar la app",
+      "texto": "Para tener FlipKin en la pantalla de inicio: en Android (Chrome), abre el menú ⋮ y toca Instalar app o Añadir a la pantalla de inicio. En iPhone (Safari), toca Compartir y luego Añadir a pantalla de inicio. En el ordenador (Chrome), usa el icono de instalar en la barra de direcciones. Necesita internet: la app lee tus datos de la base de datos."
+    },
     "privacidade": {
       "botao": "Ver tus datos y la privacidad",
       "titulo": "Tus datos",
