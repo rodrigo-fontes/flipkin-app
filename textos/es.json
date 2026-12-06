@@ -491,7 +491,12 @@
     "faltam": "📄 Faltan {paginas}",
     "previsao": "🏁 Terminarás hacia el {data}",
     "status": "📌 {status}",
-    "formato": "🗂 Formato: {formato}"
+    "formato": "🗂 Formato: {formato}",
+    "ano": "📅 Año: {ano}",
+    "sinopse": "📝 <b>Sinopsis</b>\n{sinopse}",
+    "fonte_google": "Google Books",
+    "fonte_openlibrary": "Open Library",
+    "fonte": "Fuente: {fonte}"
   },
   "app": {
     "revisao": {
@@ -671,7 +676,14 @@
       "notas": {
         "um": "{n} nota o cita",
         "outros": "{n} notas y citas"
-      }
+      },
+      "ano": "Año: {ano}",
+      "sinopse_carregando": "Buscando la sinopsis…",
+      "sinopse_vazia": "Sin sinopsis en las bases consultadas.",
+      "sinopse_titulo": "Sinopsis",
+      "fonte_google": "Google Books",
+      "fonte_openlibrary": "Open Library",
+      "fonte": "Fuente: {fonte}"
     },
     "lixeira": {
       "mais": "Más opciones",

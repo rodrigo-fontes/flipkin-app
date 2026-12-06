@@ -1,11 +1,11 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import * as D from './dados.js?v=9ecf798';
-import { t, num, data, diasDaSemana } from './textos.js?v=9ecf798';
-import { esc } from './ui.js?v=9ecf798';
-import { ESPECIES } from '../../pets/especies.mjs?v=9ecf798';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=9ecf798';
-import { VERSAO_APP } from './versoes.mjs?v=9ecf798';
+import * as D from './dados.js?v=065be84';
+import { t, num, data, diasDaSemana } from './textos.js?v=065be84';
+import { esc } from './ui.js?v=065be84';
+import { ESPECIES } from '../../pets/especies.mjs?v=065be84';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=065be84';
+import { VERSAO_APP } from './versoes.mjs?v=065be84';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -297,11 +297,22 @@ function selo(l) {
   const txt = l.status === 'lendo' ? `▶ ${Math.round((l.progresso || 0) * 100)}%` : t('app.estante.selo.' + l.status);
   return cor ? `<span class="selo" style="background:${cor};${['lendo', 'lido', 'desejo'].includes(l.status) ? 'color:#14122e' : ''}">${esc(txt)}</span>` : '';
 }
+// Ano, sinopse e a fonte com link (#537), no lugar que a ficha reservou. `f` é o resultado da ação ficha ({ ano, sinopse, fonte, link } ou { erro }).
+export function fichaExtra(f) {
+  if (!f || f.erro) return '';
+  const ano = f.ano ? `<p class="fraco">${esc(t('app.livro.ano', { ano: f.ano }))}</p>` : '';
+  if (!f.sinopse) return ano + `<p class="fraco">${esc(t('app.livro.sinopse_vazia'))}</p>`;
+  const nome = esc(t('app.livro.fonte_' + (f.fonte === 'google' ? 'google' : 'openlibrary')));
+  const fonte = /^https:\/\//.test(String(f.link || '')) ? `<a href="${esc(f.link)}" target="_blank" rel="noopener noreferrer">${nome}</a>` : nome;
+  return ano + `<p class="rot" style="margin-top:8px">${esc(t('app.livro.sinopse_titulo'))}</p><p class="sinopse" style="white-space:pre-line;font-size:14px;line-height:1.45">${esc(f.sinopse)}</p>
+    <p class="fraco">${esc(t('app.livro.fonte', { fonte: '\u0000' })).replace('\u0000', fonte)}</p>`;
+}
 export function fichaLivro(E, id) {
   const l = D.livro(E, id); if (!l) return '';
   const r = l.rot ? D.roteiro(E, l.rot) : null, n = E.notas.filter((x) => x.livro_id === id).length + E.citacoes.filter((x) => x.livro_id === id).length;
   return `<div class="linha" style="align-items:flex-start;gap:14px">${capaMini(id, 70, 96, l)}
     <div><h2>${esc(l.titulo)}</h2><p class="fraco">${esc(t('app.livro.autor_paginas', { autor: l.autor, n: num(l.paginas) }))}</p>
+    <div data-ficha="${esc(id)}">${E.fonte === 'banco' ? `<p class="fraco">${esc(t('app.livro.sinopse_carregando'))}</p>` : ''}</div>
     <p class="fraco">${r ? esc(t('app.livro.no_roteiro', { nome: nomeRoteiro(r) })) : esc(t('app.livro.avulso'))}</p>
     ${l.pagina_atual != null ? `<div class="barra" style="margin-top:8px"><i style="width:${Math.round((l.progresso || 0) * 100)}%"></i></div><p class="fraco">${esc(t('app.painel.pagina_de', { pagina: num(l.pagina_atual), total: num(l.paginas) }))}</p>` : ''}</div></div>
     ${l.status ? `<div class="seg">${['lendo', 'a_ler', 'lido', 'abandonado'].map((k) => `<button aria-pressed="${l.status === k}" data-acao="status" data-arg="${id}:${k}">${esc(t('app.estante.filtro.' + k))}</button>`).join('')}</div>
