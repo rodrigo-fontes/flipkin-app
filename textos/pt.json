@@ -480,6 +480,17 @@
     "formato": "🗂 Formato: {formato}"
   },
   "app": {
+    "revisao": {
+      "abrir": "Revisão",
+      "titulo": "Revisão",
+      "texto": "Só o que você marcou ou gravou neste roteiro, por unidade. Fica só com você.",
+      "vazio": "Nada marcado ainda. Marque trechos, escreva notas ou grave notas de voz nos livros do roteiro.",
+      "falhou": "Não foi possível abrir a revisão",
+      "citacao": "TRECHO",
+      "nota": "NOTA",
+      "voz": "VOZ",
+      "pagina": "pág. {n}"
+    },
     "forma": {
       "apostila": "APOSTILA",
       "lista": "LISTA",

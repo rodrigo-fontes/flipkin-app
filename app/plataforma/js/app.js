@@ -1,20 +1,20 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=b763cec';
-import * as T from './telas.js?v=b763cec';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=b763cec';
-import { cartuchosLiberados } from './recursos.mjs?v=b763cec';
-import { abrirCaixa } from './caixa.mjs?v=b763cec';
-import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=b763cec';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=b763cec';
-import { ESPECIES } from '../../pets/especies.mjs?v=b763cec';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=b763cec';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=b763cec';
-import * as Estojo from './estojo.js?v=b763cec';
-import * as C from './conta.js?v=b763cec';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=b763cec';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=b763cec';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=b763cec';
-import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho } from './banco.js?v=b763cec';
+import * as D from './dados.js?v=a880791';
+import * as T from './telas.js?v=a880791';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=a880791';
+import { cartuchosLiberados } from './recursos.mjs?v=a880791';
+import { abrirCaixa } from './caixa.mjs?v=a880791';
+import { $, esc, abrirFolha, fecharFolha, aviso, dica, tirarDica, som } from './ui.js?v=a880791';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, quadro, LARGURA } from './console.js?v=a880791';
+import { ESPECIES } from '../../pets/especies.mjs?v=a880791';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=a880791';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=a880791';
+import * as Estojo from './estojo.js?v=a880791';
+import * as C from './conta.js?v=a880791';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=a880791';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=a880791';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=a880791';
+import { lerChave, guardarChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, editarPerfilNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho } from './banco.js?v=a880791';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null };
@@ -496,6 +496,10 @@ const ACOES = {
   crono: () => { V.reg.pagina = +$('#pagReg').value; V.reg.crono = V.reg.crono ? null : Date.now(); mostrarRegistro(); aviso(t(V.reg.crono ? 'app.registro.crono_ligado' : 'app.registro.crono_parado')); },
   salvar: salvarRegistro,
   // roteiro novo
+  revisao: async (a) => {
+    if (!comBanco() || gravando) return; gravando = true;
+    try { const m = await lerRevisao(acesso, { roteiro: a }); if (m.erro) return aviso(t('app.revisao.falhou')); abrirFolha(T.muralRevisao(E, m)); } catch (e) { falhou(e); } finally { gravando = false; }
+  },
   novo_tipo: (a) => { V.novo.tipo = a === 'estudo' ? 'estudo' : 'leitura'; if (V.novo.tipo === 'estudo' && !V.novo.item) V.novo.item = { forma: 'apostila', titulo: '', autor: '', paginas: '' }; desenhar(); },
   item_forma: (a) => { if (V.novo && V.novo.item && ['apostila', 'lista', 'artigo'].includes(a)) { V.novo.item.forma = a; desenhar(); } },
   // Cria apostila, lista ou artigo (só nome, autor e páginas, #474) e já o escolhe para o roteiro.

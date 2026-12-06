@@ -1,11 +1,11 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import * as D from './dados.js?v=b763cec';
-import { t, num, data, diasDaSemana } from './textos.js?v=b763cec';
-import { esc } from './ui.js?v=b763cec';
-import { ESPECIES } from '../../pets/especies.mjs?v=b763cec';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=b763cec';
-import { VERSAO_APP } from './versoes.mjs?v=b763cec';
+import * as D from './dados.js?v=a880791';
+import { t, num, data, diasDaSemana } from './textos.js?v=a880791';
+import { esc } from './ui.js?v=a880791';
+import { ESPECIES } from '../../pets/especies.mjs?v=a880791';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=a880791';
+import { VERSAO_APP } from './versoes.mjs?v=a880791';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -344,7 +344,7 @@ export function roteiroTela(E, rotId, textos, recebidos = 0) {
         ${l.pag_de ? `<span class="fraco">${esc(t('app.roteiro.intervalo', { de: num(l.pag_de), ate: num(l.pag_ate), lidas: num(l.lidas_int), total: num(l.total_int) }))}</span>` : ''}<span class="fraco">${l.status === 'lido' && l.fim ? esc(t('app.roteiro.lido_em', { mes: data(l.fim, 'mes') })) : l.status === 'lendo' ? Math.round(l.progresso * 100) + '%' : ''}</span>
         ${l.status === 'a_ler' && r.cartucho.estado !== 'concluido' ? `<button class="seta" data-acao="mover" data-arg="${r.id}:${i}:-1" aria-label="${esc(t('app.roteiro.subir'))}">▲</button><button class="seta" data-acao="mover" data-arg="${r.id}:${i}:1" aria-label="${esc(t('app.roteiro.descer'))}">▼</button>` : ''}
         <span class="check ${l.status === 'lido' ? 'ok' : ''}">${l.status === 'lido' ? '✓' : l.status === 'lendo' ? '▶' : ''}</span></div>`).join('')}</section>`).join('')}
-    <div class="linha" style="gap:10px">${forma === 'web' ? `<button class="btn sm ghost" data-acao="editar_roteiro" data-arg="${r.id}">${esc(t('app.editor.editar'))}</button>` : ''}${pilhas && !r.cartucho.no_console ? `<button class="btn sm" data-acao="por_console" data-arg="${r.id}" style="flex:1">${esc(t('app.roteiro.por_no_console'))}</button>` : ''}<button class="btn sm ghost" data-acao="novo" style="flex:1">${esc(t('app.roteiro.novo'))}</button></div>
+    <div class="linha" style="gap:10px">${E.fonte === 'banco' && r.tipo === 'estudo' ? `<button class="btn sm ghost" data-acao="revisao" data-arg="${r.id}">${esc(t('app.revisao.abrir'))}</button>` : ''}${forma === 'web' ? `<button class="btn sm ghost" data-acao="editar_roteiro" data-arg="${r.id}">${esc(t('app.editor.editar'))}</button>` : ''}${pilhas && !r.cartucho.no_console ? `<button class="btn sm" data-acao="por_console" data-arg="${r.id}" style="flex:1">${esc(t('app.roteiro.por_no_console'))}</button>` : ''}<button class="btn sm ghost" data-acao="novo" style="flex:1">${esc(t('app.roteiro.novo'))}</button></div>
     ${cartuchosCartao(E, r.id, recebidos)}
   </div>`;
 }
@@ -354,6 +354,13 @@ const camposEstudo = (o, pre) => `<div class="campo"><span class="rot">${esc(t('
   ${o.tipo === 'estudo' ? `<label class="campo"><span class="rot">${esc(t('app.novo.materia'))}</span><input class="lcdin" data-campo="${pre}_materia" maxlength="60" placeholder="${esc(t('app.novo.materia_exemplo'))}" value="${esc(o.materia || '')}"></label>
     <label class="campo"><span class="rot">${esc(t('app.novo.curso'))}</span><input class="lcdin" data-campo="${pre}_curso" maxlength="60" value="${esc(o.curso || '')}"></label>
     <label class="campo"><span class="rot">${esc(t('app.novo.semestre'))}</span><input class="lcdin" data-campo="${pre}_semestre" maxlength="20" placeholder="${esc(t('app.novo.semestre_exemplo'))}" value="${esc(o.semestre || '')}"></label>` : ''}`;
+// Mural de revisão (#475): só leitura, só o que a pessoa marcou ou gravou, por unidade. `m` vem de app_mural_revisao.
+export function muralRevisao(E, m) {
+  const unidades = (m && m.unidades) || [];
+  return `<h2>${esc(t('app.revisao.titulo'))}</h2><p class="fraco">${esc(t('app.revisao.texto'))}</p>
+    ${unidades.length ? unidades.map((u) => `<section class="cartao"><p class="rot">${esc(u.unidade || t('app.roteiro.livros'))}</p>${u.livros.map((l) => `<p class="forte">${esc(l.titulo)}</p>${l.itens.map((i) => `<div class="item"><span class="rot">${esc(t('app.revisao.' + i.tipo))}${i.pagina ? ' · ' + esc(t('app.revisao.pagina', { n: num(i.pagina) })) : ''}</span><span style="flex:1">${esc(i.texto)}</span></div>`).join('')}`).join('')}</section>`).join('')
+      : `<p class="fraco">${esc(t('app.revisao.vazio'))}</p>`}`;
+}
 // Editor do roteiro (só na web): nome, prazo, incluir livros avulsos e tirar livros que ainda não foram começados.
 export function editarRoteiro(E, ed) {
   const r = D.roteiro(E, ed.id); if (!r) return '';

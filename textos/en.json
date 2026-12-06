@@ -480,6 +480,17 @@
     "formato": "🗂 Format: {formato}"
   },
   "app": {
+    "revisao": {
+      "abrir": "Review",
+      "titulo": "Review",
+      "texto": "Only what you highlighted or recorded in this study path, by unit. It stays with you.",
+      "vazio": "Nothing marked yet. Highlight passages, write notes or record voice notes in the books of the study path.",
+      "falhou": "Could not open the review",
+      "citacao": "EXCERPT",
+      "nota": "NOTE",
+      "voz": "VOICE",
+      "pagina": "p. {n}"
+    },
     "forma": {
       "apostila": "HANDOUT",
       "lista": "EXERCISE LIST",

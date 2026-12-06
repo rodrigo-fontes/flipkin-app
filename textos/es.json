@@ -480,6 +480,17 @@
     "formato": "🗂 Formato: {formato}"
   },
   "app": {
+    "revisao": {
+      "abrir": "Repaso",
+      "titulo": "Repaso",
+      "texto": "Solo lo que marcaste o grabaste en este plan, por unidad. Queda solo contigo.",
+      "vazio": "Aún no hay nada marcado. Marca pasajes, escribe notas o graba notas de voz en los libros del plan.",
+      "falhou": "No se pudo abrir el repaso",
+      "citacao": "PASAJE",
+      "nota": "NOTA",
+      "voz": "VOZ",
+      "pagina": "pág. {n}"
+    },
     "forma": {
       "apostila": "APUNTE",
       "lista": "LISTA",
