@@ -2,7 +2,7 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link da /traca),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=2040f82';
+import { PAGINA_FOTO } from './exemplo.mjs?v=f704c2c';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -59,7 +59,7 @@ export const mudarConsole = (acesso, acao, valor, buscar = globalThis.fetch) => 
 // Leitura (#135): as regras são as do bot, no banco. Devolvem o resultado como o banco deu: { ok: true, ... } ou { erro: ... }.
 export const registrarLeitura = (acesso, valor, buscar = globalThis.fetch) => pedir(acesso, { acao: 'registrar', valor }, buscar).then((d) => d.resultado);
 // Ficha do livro (#537): { ano, sinopse, fonte, link } ou { erro }. A sinopse vem na hora do Google Books ou do Open Library e não é guardada.
-export const fichaDoLivro = (acesso, livro, buscar = globalThis.fetch) => pedir(acesso, { acao: 'ficha', valor: { livro } }, buscar).then((d) => d.resultado);
+export const fichaDoLivro = (acesso, livro, lingua, buscar = globalThis.fetch) => pedir(acesso, { acao: 'ficha', valor: { livro, lingua } }, buscar).then((d) => d.resultado);
 // acao: pausar | retomar | abandonar | terminar
 export const mudarLivro = (acesso, livro, acao, buscar = globalThis.fetch) => pedir(acesso, { acao: 'livro', valor: { livro, acao } }, buscar).then((d) => d.resultado);
 
