@@ -1175,7 +1175,7 @@
       "titulo": "Your data",
       "selo": "Test version: the text will still go through legal review.",
       "onde_t": "Where it is stored",
-      "onde": "In a Supabase database in the United States (region us-west-2) during the beta. The plan is to move it to Brazil before the general opening.",
+      "onde": "In a Supabase database in Brazil (São Paulo).",
       "quem_t": "Who else receives it",
       "quem": "Telegram, if you use the bot. Google (Gemini), only if you use voice, photo or ask the AI a question. Resend, for the sign-in emails.",
       "prazo_t": "How long each one keeps it",

@@ -1175,7 +1175,7 @@
       "titulo": "Seus dados",
       "selo": "Versão de teste: o texto ainda vai passar por revisão jurídica.",
       "onde_t": "Onde ficam",
-      "onde": "Num banco do Supabase, nos Estados Unidos (região us-west-2) durante o beta. A ideia é mudar para o Brasil antes da abertura geral.",
+      "onde": "Num banco do Supabase, no Brasil (São Paulo).",
       "quem_t": "Quem mais recebe",
       "quem": "O Telegram, se você usa o bot. O Google (Gemini), só se você usar voz, foto ou uma pergunta à IA. O Resend, para os e-mails de entrada.",
       "prazo_t": "Por quanto tempo cada um guarda",

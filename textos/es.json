@@ -1175,7 +1175,7 @@
       "titulo": "Tus datos",
       "selo": "Versión de prueba: el texto aún pasará por revisión jurídica.",
       "onde_t": "Dónde se guardan",
-      "onde": "En una base de datos de Supabase en Estados Unidos (región us-west-2) durante la beta. La idea es moverla a Brasil antes de la apertura general.",
+      "onde": "En una base de datos de Supabase en Brasil (São Paulo).",
       "quem_t": "Quién más los recibe",
       "quem": "Telegram, si usas el bot. Google (Gemini), solo si usas voz, foto o una pregunta a la IA. Resend, para los correos de entrada.",
       "prazo_t": "Cuánto tiempo los guarda cada uno",
