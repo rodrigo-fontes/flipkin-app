@@ -1325,7 +1325,10 @@
         "roteiro_nao_encontrado": "I couldn't find that plan.",
         "geral": "Could not create the link right now.",
         "muitos_links": "You already have 10 active links. Cancel one.",
-        "link_invalido": "This link is no longer valid (expired, cancelled, or already used by 5 people)."
+        "link_invalido": "This link is no longer valid (expired, cancelled, or already used by 5 people).",
+        "trecho_longo": "An excerpt is over the character limit.",
+        "trecho_nao_encontrado": "I could not find one of the chosen notes or quotes.",
+        "trechos": "Choose at most 30 notes and quotes, no repeats."
       },
       "recebidos": "Received",
       "recebidos_n": "Cartridges waiting for you: {n}",
@@ -1364,7 +1367,16 @@
       "links_vazio": "No active links.",
       "link_cancelar": "Cancel link",
       "link_cancelado": "Link cancelled.",
-      "link_aberto": "You received a cartridge by link."
+      "link_aberto": "You received a cartridge by link.",
+      "trechos_titulo": "NOTES AND QUOTES (OPTIONAL)",
+      "trechos_explica": "Pick, one by one, what goes along, if you like. Text only, never photos, and at most {max} characters each. The excerpt goes with the book and author; no date, time or place.",
+      "trechos_n": "{n} of {max} chosen",
+      "trechos_so_marcados": "Only notes and quotes you marked as shareable appear here; the rest stays with you.",
+      "trechos_nenhum_marcado": "You haven't marked any note or quote from this route as shareable yet. Only marked ones can go along; the package goes without them.",
+      "trecho_nota": "Note",
+      "trecho_citacao": "Quote",
+      "trecho_longo": "(too long: over {max} characters, will not go)",
+      "trechos_recebidos": "NOTES AND QUOTES THAT CAME ALONG"
     },
     "compartilhar": {
       "botao": "Share my progress",
@@ -2008,7 +2020,7 @@
         },
         "r_enviar": {
           "t": "Send this cartridge",
-          "d": "Send the roadmap to a friend: empty, at the current point or complete. You create a link you can copy or send, and see active links to cancel any of them."
+          "d": "Sends the script to a friend, empty, as it stands or complete. In Notes and quotes you pick, one by one, what goes along (short text only, with book and author, never photos). You make a link you can copy or share, and you see the active links to cancel any of them."
         },
         "r_receber": {
           "t": "Receive cartridges",

@@ -1325,7 +1325,10 @@
         "roteiro_nao_encontrado": "No encontré esa ruta.",
         "geral": "No se pudo crear el enlace ahora.",
         "muitos_links": "Ya tienes 10 enlaces activos. Cancela alguno.",
-        "link_invalido": "Este enlace ya no vale (venció, se canceló o ya lo usaron 5 personas)."
+        "link_invalido": "Este enlace ya no vale (venció, se canceló o ya lo usaron 5 personas).",
+        "trecho_longo": "Un fragmento pasa del límite de caracteres.",
+        "trecho_nao_encontrado": "No encontré una de las notas o citas elegidas.",
+        "trechos": "Elige como máximo 30 notas y citas, sin repetir."
       },
       "recebidos": "Recibidos",
       "recebidos_n": "Cartuchos esperándote: {n}",
@@ -1364,7 +1367,16 @@
       "links_vazio": "Ningún enlace activo.",
       "link_cancelar": "Cancelar enlace",
       "link_cancelado": "Enlace cancelado.",
-      "link_aberto": "Recibiste un cartucho por enlace."
+      "link_aberto": "Recibiste un cartucho por enlace.",
+      "trechos_titulo": "NOTAS Y CITAS (OPCIONAL)",
+      "trechos_explica": "Elige una por una lo que va incluido, si quieres. Solo texto, nunca fotos, y como máximo {max} caracteres cada una. Va el fragmento con el libro y el autor; nada de fecha, hora ni lugar.",
+      "trechos_n": "{n} de {max} elegidas",
+      "trechos_so_marcados": "Solo aparecen las notas y citas que marcaste como compartibles; el resto queda solo contigo.",
+      "trechos_nenhum_marcado": "Todavía no marcaste ninguna nota o cita de esta ruta como compartible. Solo las marcadas pueden ir; el paquete va sin ellas.",
+      "trecho_nota": "Nota",
+      "trecho_citacao": "Cita",
+      "trecho_longo": "(demasiado larga: más de {max} caracteres, no va)",
+      "trechos_recebidos": "NOTAS Y CITAS QUE LLEGARON"
     },
     "compartilhar": {
       "botao": "Compartir mi progreso",
@@ -2008,7 +2020,7 @@
         },
         "r_enviar": {
           "t": "Enviar este cartucho",
-          "d": "Envía la hoja de ruta a un amigo: vacía, en el punto actual o completa. Generas un enlace que puedes copiar o enviar, y ves los enlaces activos para cancelar cualquiera."
+          "d": "Envía el guion a un amigo, vacío, en el punto actual o completo. En Notas y citas eliges, una por una, lo que va incluido (solo texto corto, con libro y autor, nunca fotos). Generas un enlace que puedes copiar o compartir, y ves los enlaces activos para cancelar cualquiera."
         },
         "r_receber": {
           "t": "Recibir cartuchos",

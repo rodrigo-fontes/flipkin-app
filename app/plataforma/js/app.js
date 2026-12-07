@@ -1,27 +1,27 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=28b530b';
-import * as T from './telas.js?v=28b530b';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=28b530b';
-import { cartuchosLiberados } from './recursos.mjs?v=28b530b';
-import { apelidoValido } from './apelido.mjs?v=28b530b';
-import { abrirCaixa } from './caixa.mjs?v=28b530b';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=28b530b';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=28b530b';
-import { ESPECIES } from '../../pets/especies.mjs?v=28b530b';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=28b530b';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=28b530b';
-import * as Estojo from './estojo.js?v=28b530b';
-import * as C from './conta.js?v=28b530b';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=28b530b';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=28b530b';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=28b530b';
-import { telaDaAjuda } from './ajuda.mjs?v=28b530b';
-import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=28b530b';
-import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=28b530b';
-import { sonsLigados, guardarSons } from './sons.mjs?v=28b530b';
-import { passosDaTela } from './guia.mjs?v=28b530b';
-import * as AS from './assistente.js?v=28b530b';
-import { trocarEncarte, definirPaisAutor, corrigirPaisAutor, lerChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, anotar, favoritar, corCitacao, apagarCitacaoNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=28b530b';
+import * as D from './dados.js?v=82f0c73';
+import * as T from './telas.js?v=82f0c73';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=82f0c73';
+import { cartuchosLiberados } from './recursos.mjs?v=82f0c73';
+import { apelidoValido } from './apelido.mjs?v=82f0c73';
+import { abrirCaixa } from './caixa.mjs?v=82f0c73';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=82f0c73';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=82f0c73';
+import { ESPECIES } from '../../pets/especies.mjs?v=82f0c73';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=82f0c73';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=82f0c73';
+import * as Estojo from './estojo.js?v=82f0c73';
+import * as C from './conta.js?v=82f0c73';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=82f0c73';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=82f0c73';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=82f0c73';
+import { telaDaAjuda } from './ajuda.mjs?v=82f0c73';
+import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=82f0c73';
+import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=82f0c73';
+import { sonsLigados, guardarSons } from './sons.mjs?v=82f0c73';
+import { passosDaTela } from './guia.mjs?v=82f0c73';
+import * as AS from './assistente.js?v=82f0c73';
+import { trocarEncarte, definirPaisAutor, corrigirPaisAutor, lerChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, anotar, favoritar, corCitacao, apagarCitacaoNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=82f0c73';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -640,15 +640,20 @@ const ACOES = {
   },
   // Perfil (só web)
   // Cartuchos compartilhados (#443)
-  cart_enviar_abrir: (a) => { if (!comBanco()) return; V.cart = { rot: a, codigo: '', modo: 'vazio' }; abrirFolha(T.enviarCartucho(E, V.cart)); },
+  cart_enviar_abrir: (a) => { if (!comBanco()) return; V.cart = { rot: a, codigo: '', modo: 'vazio', trechos: [] }; abrirFolha(T.enviarCartucho(E, V.cart)); },
+  cart_trecho: (a) => {
+    if (!V.cart) return; const l = V.cart.trechos = V.cart.trechos || [], i = l.indexOf(a);
+    if (i >= 0) l.splice(i, 1); else if (l.length < T.TRECHOS_MAX) l.push(a);
+    abrirFolha(T.enviarCartucho(E, V.cart));
+  },
   cart_modo: (a) => { if (!V.cart) return; V.cart.modo = a; abrirFolha(T.enviarCartucho(E, V.cart)); },
   cart_enviar: async () => {
     const c = V.cart; if (!c || gravando || !comBanco()) return;
     if (!c.codigo.trim()) return marcarErro('[data-campo="cart_codigo"]', t('app.cartucho.sem_codigo'));
     gravando = true;
     try {
-      const r = await enviarCartucho(acesso, { codigo: c.codigo.trim(), roteiro: c.rot, modo: c.modo });
-      if (r.erro) return aviso(t('app.cartucho.erro.' + (['codigo_invalido', 'ja_enviado', 'roteiro_nao_concluido', 'muitos_envios', 'caixa_cheia', 'roteiro_nao_encontrado'].includes(r.erro) ? r.erro : 'geral')));
+      const r = await enviarCartucho(acesso, { codigo: c.codigo.trim(), roteiro: c.rot, modo: c.modo, ...T.trechosParaEnvio(c) });
+      if (r.erro) return aviso(t('app.cartucho.erro.' + (['codigo_invalido', 'ja_enviado', 'roteiro_nao_concluido', 'muitos_envios', 'caixa_cheia', 'roteiro_nao_encontrado', 'trecho_longo', 'trecho_nao_encontrado', 'trechos'].includes(r.erro) ? r.erro : 'geral')));
       fecharFolha(); aviso(t('app.cartucho.enviado'));
     } catch (e) { falhou(e); } finally { gravando = false; }
   },
@@ -657,8 +662,8 @@ const ACOES = {
     const c = V.cart; if (!c || gravando || !comBanco()) return;
     gravando = true;
     try {
-      const r = await criarLinkCartucho(acesso, { roteiro: c.rot, modo: c.modo });
-      if (r.erro) return aviso(t('app.cartucho.erro.' + (['muitos_links', 'roteiro_nao_concluido', 'roteiro_nao_encontrado'].includes(r.erro) ? r.erro : 'geral')));
+      const r = await criarLinkCartucho(acesso, { roteiro: c.rot, modo: c.modo, ...T.trechosParaEnvio(c) });
+      if (r.erro) return aviso(t('app.cartucho.erro.' + (['muitos_links', 'roteiro_nao_concluido', 'roteiro_nao_encontrado', 'trecho_longo', 'trecho_nao_encontrado', 'trechos'].includes(r.erro) ? r.erro : 'geral')));
       const url = `${location.origin}${location.pathname}?r2=1#cartucho=${r.segredo}`;
       abrirFolha(T.linkFolha(url, r.expira_em));
     } catch (e) { falhou(e); } finally { gravando = false; }

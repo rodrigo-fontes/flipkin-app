@@ -1,18 +1,18 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=28b530b';
-import * as D from './dados.js?v=28b530b';
-import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=28b530b';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=28b530b';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=28b530b';
-import { animacoesLigadas } from './animacoes.mjs?v=28b530b';
-import { sonsLigados } from './sons.mjs?v=28b530b';
-import { esc } from './ui.js?v=28b530b';
-import { ESPECIES } from '../../pets/especies.mjs?v=28b530b';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=28b530b';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=28b530b';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=28b530b';
-import { VERSAO_APP } from './versoes.mjs?v=28b530b';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=82f0c73';
+import * as D from './dados.js?v=82f0c73';
+import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=82f0c73';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=82f0c73';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=82f0c73';
+import { animacoesLigadas } from './animacoes.mjs?v=82f0c73';
+import { sonsLigados } from './sons.mjs?v=82f0c73';
+import { esc } from './ui.js?v=82f0c73';
+import { ESPECIES } from '../../pets/especies.mjs?v=82f0c73';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=82f0c73';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=82f0c73';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=82f0c73';
+import { VERSAO_APP } from './versoes.mjs?v=82f0c73';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -551,6 +551,34 @@ export function ajudaFolha(tela) {
 
 // ---------- CARTUCHOS COMPARTILHADOS (#443) ----------
 const MODOS_CARTUCHO = ['vazio', 'atual', 'completo'];
+export const TRECHO_MAX = 280, TRECHOS_MAX = 30;                // iguais aos do servidor (cartucho_montar_pacote)
+// Notas e citações do roteiro que a pessoa pode pôr no pacote, item a item: só texto, nunca foto; trecho longo (acima de 280) não vai.
+export const trechosDoRoteiro = (E, rotId) => [...E.citacoes.map((x) => ({ ...x, tipo: 'citacao' })), ...E.notas.map((x) => ({ ...x, tipo: 'nota' }))]
+  .filter((x) => x.roteiro_id === rotId && String(x.texto || '').trim());
+// Só o que a pessoa marcou como compartilhável sai da conta (docs/PRINCIPIOS.md); o servidor confere de novo.
+const soMarcados = (lista) => lista.filter((x) => x.compartilhavel === true);
+const trechosEscolhidos = (c) => (c.trechos || []).length;
+function trechosSecao(E, c) {
+  const todos = trechosDoRoteiro(E, c.rot); if (!todos.length) return '';
+  const lista = soMarcados(todos);
+  if (!lista.length) return `<p class="rot">${esc(t('app.cartucho.trechos_titulo'))}</p><p class="fraco">${esc(t('app.cartucho.trechos_nenhum_marcado'))}</p>`;
+  const esc_ = new Set(c.trechos || []), cheio = esc_.size >= TRECHOS_MAX;
+  const itens = lista.map((x) => { const k = x.tipo + ':' + x.id, longo = String(x.texto).length > TRECHO_MAX, on = esc_.has(k), l = D.livro(E, x.livro_id) || { titulo: '', autor: '' };
+    return `<button class="item trecho" aria-pressed="${on}" data-acao="cart_trecho" data-arg="${esc(k)}" ${longo || (cheio && !on) ? 'disabled' : ''}><span class="rot">${esc(t('app.cartucho.trecho_' + x.tipo))} · ${esc(l.titulo)}${l.autor ? ' · ' + esc(l.autor) : ''}${x.pagina ? ' · ' + esc(t('app.notas.pagina', { n: num(x.pagina) })) : ''}</span>
+      <span style="flex:1">${esc(String(x.texto).slice(0, 140))}${String(x.texto).length > 140 ? '…' : ''}${longo ? ' ' + esc(t('app.cartucho.trecho_longo', { max: num(TRECHO_MAX) })) : ''}</span><span class="check ${on ? 'ok' : ''}">${on ? '✓' : ''}</span></button>`; }).join('');
+  return `<p class="rot">${esc(t('app.cartucho.trechos_titulo'))}</p><p class="fraco">${esc(t('app.cartucho.trechos_explica', { max: num(TRECHO_MAX) }))}</p>${lista.length < todos.length ? `<p class="fraco">${esc(t('app.cartucho.trechos_so_marcados'))}</p>` : ''}
+    <div class="trechos" style="max-height:220px;overflow:auto">${itens}</div>
+    <p class="fraco">${esc(t('app.cartucho.trechos_n', { n: num(trechosEscolhidos(c)), max: num(TRECHOS_MAX) }))}</p>`;
+}
+// O que vai no pedido ao servidor: ids separados por tipo.
+export const trechosParaEnvio = (c) => ({ notas: (c.trechos || []).filter((k) => k.startsWith('nota:')).map((k) => k.slice(5)), citacoes: (c.trechos || []).filter((k) => k.startsWith('citacao:')).map((k) => k.slice(8)) });
+// Os trechos que vieram no pacote, para quem abre a caixa: só texto curto, com a obra e o autor.
+export function trechosRecebidos(pk) {
+  const por = new Map((pk.livros || []).map((l) => [l.edicao_id, l]));
+  const itens = (pk.trechos || []).map((x) => { const l = por.get(x.edicao_id) || {};
+    return `<blockquote class="citacao"><p class="rot">${esc(t('app.cartucho.trecho_' + (x.tipo === 'nota' ? 'nota' : 'citacao')))}</p><p>${esc(String(x.texto || '').slice(0, TRECHO_MAX))}</p><p class="fraco">${esc([l.autor, l.titulo].filter(Boolean).join(' · '))}${x.pagina ? ' · ' + esc(t('app.notas.pagina', { n: num(x.pagina) })) : ''}</p></blockquote>`; }).join('');
+  return itens ? `<p class="rot">${esc(t('app.cartucho.trechos_recebidos'))}</p>${itens}` : '';
+}
 // Cartão no fim da tela do roteiro (só com o banco): enviar este cartucho, abrir os Recebidos e ver o código de amigo.
 const botaoLixo = (rotId) => `<button class="btn sm perigo" data-acao="lixeira_abrir" data-arg="${esc(rotId)}">${ico('lixeira', 'currentColor')}${esc(t('app.lixeira.jogar'))}</button>`;
 // Sem o recurso de cartuchos liberado, o jogar no lixo ainda precisa estar à vista: um cartão só com ele.
@@ -568,6 +596,7 @@ export function enviarCartucho(E, c) {
   return `<h2>${esc(t('app.cartucho.enviar'))}</h2><p class="fraco">${esc(nomeRoteiro(r))}</p><p class="fraco">${esc(t('app.cartucho.enviar_explica'))}</p>
     <label class="campo"><span class="rot">${esc(t('app.cartucho.campo_codigo'))}</span><input class="lcdin" data-campo="cart_codigo" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(c.codigo)}"></label>
     <div class="seg" style="flex-direction:column;align-items:stretch">${MODOS_CARTUCHO.map((k) => `<button aria-pressed="${c.modo === k}" data-acao="cart_modo" data-arg="${k}" ${k === 'completo' && !concluido ? 'disabled' : ''}>${esc(t('app.cartucho.modo_' + k))}</button>`).join('')}</div>
+    ${trechosSecao(E, c)}
     <button class="btn cheio" data-acao="cart_enviar">${esc(t('app.cartucho.enviar_botao'))}</button>
     <button class="btn cheio ghost" data-acao="cart_link">${esc(t('app.cartucho.link_botao'))}</button>
     <button class="btn sm" data-acao="cart_links">${esc(t('app.cartucho.links_botao'))}</button>`;
@@ -602,6 +631,7 @@ export function caixaFolha(E, c, textos, aberta) {
         <div class="cx-etiqueta"><b>${esc(t('app.cartucho.caixa_de'))}</b>${esc(primeiro(de))}<b>${esc(t('app.cartucho.caixa_para'))}</b>${esc(primeiro(E.pessoa.nome))}</div>
         <div class="cx-aba e"></div><div class="cx-aba d"></div><div class="cx-fita-t"></div></div></div>
     <p class="fraco" style="text-align:center">${esc(t('app.cartucho.de', { nome: primeiro(de) }))} · ${esc(pk.nome || '')} · ${esc(t('app.cartucho.livros_n', { n: num(livros.length) }))}</p>
+    ${aberta ? trechosRecebidos(pk) : ''}
     ${aberta ? `<div class="linha" style="gap:8px;flex-wrap:wrap"><button class="btn sm" data-acao="cart_aceitar" data-arg="${esc(c.id)}">${esc(t('app.cartucho.guardar'))}</button>
       <button class="btn sm ghost" data-acao="cart_recusar" data-arg="${esc(c.id)}">${esc(t('app.cartucho.recusar'))}</button>
       <button class="btn sm ghost" data-acao="cart_bloquear" data-arg="${esc(c.id)}">${esc(t('app.cartucho.bloquear'))}</button>

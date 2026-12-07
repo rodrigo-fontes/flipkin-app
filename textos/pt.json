@@ -1325,7 +1325,10 @@
         "roteiro_nao_encontrado": "Não achei esse roteiro.",
         "geral": "Não deu para gerar o link agora.",
         "muitos_links": "Você já tem 10 links ativos. Cancele algum.",
-        "link_invalido": "Este link não vale mais (venceu, foi cancelado ou já foi usado por 5 pessoas)."
+        "link_invalido": "Este link não vale mais (venceu, foi cancelado ou já foi usado por 5 pessoas).",
+        "trecho_longo": "Um trecho passa do limite de caracteres.",
+        "trecho_nao_encontrado": "Não achei uma das notas ou citações escolhidas.",
+        "trechos": "Escolha no máximo 30 notas e citações, sem repetir."
       },
       "recebidos": "Recebidos",
       "recebidos_n": "Cartuchos esperando por você: {n}",
@@ -1364,7 +1367,16 @@
       "links_vazio": "Nenhum link ativo.",
       "link_cancelar": "Cancelar link",
       "link_cancelado": "Link cancelado.",
-      "link_aberto": "Você recebeu um cartucho por link."
+      "link_aberto": "Você recebeu um cartucho por link.",
+      "trechos_titulo": "NOTAS E CITAÇÕES (OPCIONAL)",
+      "trechos_explica": "Escolha uma a uma o que vai junto, se quiser. Só texto, nunca foto, e no máximo {max} caracteres cada. Vai o trecho com o livro e o autor; nada de data, hora ou lugar.",
+      "trechos_n": "{n} de {max} escolhidas",
+      "trechos_so_marcados": "Só aparecem as notas e citações que você marcou como compartilháveis; o resto fica só com você.",
+      "trechos_nenhum_marcado": "Você ainda não marcou nenhuma nota ou citação deste roteiro como compartilhável. Só as marcadas podem ir junto; o pacote segue sem elas.",
+      "trecho_nota": "Nota",
+      "trecho_citacao": "Citação",
+      "trecho_longo": "(longa demais: acima de {max} caracteres, não vai)",
+      "trechos_recebidos": "NOTAS E CITAÇÕES QUE VIERAM"
     },
     "compartilhar": {
       "botao": "Compartilhar meu progresso",
@@ -2008,7 +2020,7 @@
         },
         "r_enviar": {
           "t": "Enviar este cartucho",
-          "d": "Manda o roteiro a um amigo, vazio, no ponto atual ou completo. Você gera um link que pode copiar ou enviar, e vê os links ativos para cancelar qualquer um."
+          "d": "Manda o roteiro a um amigo, vazio, no ponto atual ou completo. Em Notas e citações você escolhe, uma a uma, o que vai junto (só texto curto, com livro e autor, nunca foto). Você gera um link que pode copiar ou enviar, e vê os links ativos para cancelar qualquer um."
         },
         "r_receber": {
           "t": "Receber cartuchos",
