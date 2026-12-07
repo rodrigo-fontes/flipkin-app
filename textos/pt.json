@@ -1369,7 +1369,10 @@
         "ir_console": "Abrir o Console"
       },
       "ajuda": {
-        "apelido": { "t": "Nome de exibição", "d": "Como os outros te veem. 3 a 20 letras sem acento, números, _ ou -. É opcional: dá para escolher depois em Meu perfil." },
+        "apelido": {
+          "t": "Nome de exibição",
+          "d": "Como os outros te veem. 3 a 20 letras sem acento, números, _ ou -. É opcional: dá para escolher depois em Meu perfil."
+        },
         "entrar_google": {
           "t": "Entrar com o Google",
           "d": "O jeito mais rápido: um toque e a sua conta nasce. Você escolhe a conta do Google e volta para cá."
@@ -2534,7 +2537,7 @@
     "erro": "Não consegui responder agora. Tente de novo daqui a pouco."
   },
   "consentimento": {
-    "uso": "Use <code>/aceitar voz</code>, <code>/aceitar ia</code> ou <code>/retirar voz</code>, <code>/retirar ia</code>, <code>/retirar memoria</code>. Para ver o que está ligado: <code>/privacidade</code>.",
+    "uso": "Use <code>/aceitar voz</code>, <code>/aceitar ia</code>, <code>/aceitar memoria</code> ou <code>/aceitar tudo</code>. Para desligar: <code>/retirar voz</code>, <code>/retirar ia</code>, <code>/retirar memoria</code> ou <code>/retirar tudo</code>. Para ver o que está ligado: <code>/privacidade</code>.",
     "recursos": {
       "voz": "voz",
       "ia": "perguntas com IA",
@@ -2568,7 +2571,10 @@
     "botao_voz": "🎙 Ligar a voz",
     "botao_ia": "🤖 Ligar perguntas com IA",
     "botao_memoria": "🧠 Ligar a memória do pet",
-    "botao_ver": "🔒 Ver o que está ligado"
+    "botao_ver": "🔒 Ver o que está ligado",
+    "aceitou_tudo": "✅ Ligados: <b>voz</b>, <b>perguntas com IA</b> e <b>memória do pet</b>. É isto que você aceitou:",
+    "retirar_tudo_dica": "Para desligar quando quiser: <code>/retirar tudo</code> (ou um de cada vez).",
+    "retirou_tudo": "✅ Retirados: <b>voz</b>, <b>perguntas com IA</b> e <b>memória do pet</b>. Nada mais é enviado por esses recursos."
   },
   "resumo": {
     "titulo": "🗓 <b>RESUMO DA SEMANA</b>",

@@ -1369,7 +1369,10 @@
         "ir_console": "Open the Console"
       },
       "ajuda": {
-        "apelido": { "t": "Display name", "d": "How others see you. 3 to 20 letters without accents, numbers, _ or -. Optional: you can pick it later in My profile." },
+        "apelido": {
+          "t": "Display name",
+          "d": "How others see you. 3 to 20 letters without accents, numbers, _ or -. Optional: you can pick it later in My profile."
+        },
         "entrar_google": {
           "t": "Sign in with Google",
           "d": "The fastest way: one tap and your account is created. Pick your Google account and come back here."
@@ -2534,7 +2537,7 @@
     "erro": "I couldn't answer right now. Try again in a bit."
   },
   "consentimento": {
-    "uso": "Use <code>/accept voice</code>, <code>/accept ai</code> or <code>/withdraw voice</code>, <code>/withdraw ai</code>, <code>/withdraw memory</code>. To see what is on: <code>/privacy</code>.",
+    "uso": "Use <code>/accept voice</code>, <code>/accept ai</code>, <code>/accept memory</code> or <code>/accept all</code>. To turn off: <code>/withdraw voice</code>, <code>/withdraw ai</code>, <code>/withdraw memory</code> or <code>/withdraw all</code>. To see what is on: <code>/privacy</code>.",
     "recursos": {
       "voz": "voice",
       "ia": "AI questions",
@@ -2568,7 +2571,10 @@
     "botao_voz": "🎙 Turn on voice",
     "botao_ia": "🤖 Turn on AI questions",
     "botao_memoria": "🧠 Turn on pet memory",
-    "botao_ver": "🔒 See what is on"
+    "botao_ver": "🔒 See what is on",
+    "aceitou_tudo": "✅ Turned on: <b>voice</b>, <b>AI questions</b> and <b>pet memory</b>. This is what you accepted:",
+    "retirar_tudo_dica": "To turn them off any time: <code>/withdraw all</code> (or one at a time).",
+    "retirou_tudo": "✅ Withdrawn: <b>voice</b>, <b>AI questions</b> and <b>pet memory</b>. Nothing else is sent through these features."
   },
   "resumo": {
     "titulo": "🗓 <b>WEEKLY SUMMARY</b>",

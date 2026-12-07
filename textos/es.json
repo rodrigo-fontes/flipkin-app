@@ -1369,7 +1369,10 @@
         "ir_console": "Abrir la Consola"
       },
       "ajuda": {
-        "apelido": { "t": "Nombre visible", "d": "Cómo te ven los demás. De 3 a 20 letras sin tilde, números, _ o -. Es opcional: puedes elegirlo después en Mi perfil." },
+        "apelido": {
+          "t": "Nombre visible",
+          "d": "Cómo te ven los demás. De 3 a 20 letras sin tilde, números, _ o -. Es opcional: puedes elegirlo después en Mi perfil."
+        },
         "entrar_google": {
           "t": "Entrar con Google",
           "d": "La forma más rápida: un toque y tu cuenta queda creada. Elige tu cuenta de Google y vuelve aquí."
@@ -2534,7 +2537,7 @@
     "erro": "No pude responder ahora. Inténtalo de nuevo en un rato."
   },
   "consentimento": {
-    "uso": "Usa <code>/aceptar voz</code>, <code>/aceptar ia</code> o <code>/revocar voz</code>, <code>/revocar ia</code>, <code>/revocar memoria</code>. Para ver qué está activado: <code>/privacidad</code>.",
+    "uso": "Usa <code>/aceptar voz</code>, <code>/aceptar ia</code>, <code>/aceptar memoria</code> o <code>/aceptar todo</code>. Para desactivar: <code>/revocar voz</code>, <code>/revocar ia</code>, <code>/revocar memoria</code> o <code>/revocar todo</code>. Para ver lo que está activo: <code>/privacidad</code>.",
     "recursos": {
       "voz": "voz",
       "ia": "preguntas con IA",
@@ -2568,7 +2571,10 @@
     "botao_voz": "🎙 Activar la voz",
     "botao_ia": "🤖 Activar preguntas con IA",
     "botao_memoria": "🧠 Activar la memoria de la mascota",
-    "botao_ver": "🔒 Ver lo que está activo"
+    "botao_ver": "🔒 Ver lo que está activo",
+    "aceitou_tudo": "✅ Activados: <b>voz</b>, <b>preguntas con IA</b> y <b>memoria de la mascota</b>. Esto es lo que aceptaste:",
+    "retirar_tudo_dica": "Para desactivarlos cuando quieras: <code>/revocar todo</code> (o uno por uno).",
+    "retirou_tudo": "✅ Revocados: <b>voz</b>, <b>preguntas con IA</b> y <b>memoria de la mascota</b>. No se envía nada más por estas funciones."
   },
   "resumo": {
     "titulo": "🗓 <b>RESUMEN DE LA SEMANA</b>",
