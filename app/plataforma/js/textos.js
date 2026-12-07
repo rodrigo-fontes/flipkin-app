@@ -8,7 +8,7 @@ let catalogo = {}, lingua = 'pt';
 
 export async function carregarTextos(l, buscar = (u) => fetch(u).then((r) => r.json())) {
   lingua = LINGUAS.includes(l) ? l : 'pt';
-  catalogo = await buscar(new URL(`../../../textos/${lingua}.json?v=a3b3135`, import.meta.url));
+  catalogo = await buscar(new URL(`../../../textos/${lingua}.json?v=14681cb`, import.meta.url));
   document.documentElement.lang = LOCAIS[lingua];
   return lingua;
 }

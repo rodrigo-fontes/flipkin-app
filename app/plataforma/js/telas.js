@@ -1,15 +1,15 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=a3b3135';
-import * as D from './dados.js?v=a3b3135';
-import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=a3b3135';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=a3b3135';
-import { t, num, data, diasDaSemana } from './textos.js?v=a3b3135';
-import { esc } from './ui.js?v=a3b3135';
-import { ESPECIES } from '../../pets/especies.mjs?v=a3b3135';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=a3b3135';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=a3b3135';
-import { VERSAO_APP } from './versoes.mjs?v=a3b3135';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=14681cb';
+import * as D from './dados.js?v=14681cb';
+import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=14681cb';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=14681cb';
+import { t, num, data, diasDaSemana } from './textos.js?v=14681cb';
+import { esc } from './ui.js?v=14681cb';
+import { ESPECIES } from '../../pets/especies.mjs?v=14681cb';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=14681cb';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=14681cb';
+import { VERSAO_APP } from './versoes.mjs?v=14681cb';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -137,11 +137,11 @@ const bandeira = (c) => (/^[A-Za-z]{2}$/.test(c || '') ? String.fromCodePoint(..
 const tileIco = (k, cor, rot, v, cls = '') => `<div class="tile com-icone">${ico(k, cor)}<div><p class="rot">${esc(rot)}</p><b${cls ? ` class="${cls}"` : ''}>${esc(v)}</b></div></div>`;
 // Capa real (exceção à regra #150, Issue #506): só a imagem do Open Library, só pelo endereço dele, que o banco já filtrou (capa_para_mostrar).
 // "?default=false" faz o Open Library responder 404 em vez de uma imagem vazia: aí a imagem cai (app.js) e vale a capa gerada.
-const URL_CAPA = /^https:\/\/covers\.openlibrary\.org\/[\w\-./]+$/;
+const URL_CAPA = /^https:\/\/covers\.openlibrary\.org\/[\w\-./]+(\?default=false)?$/;   // o endereço guardado pode já vir com ?default=false (#740)
 // Capa do Google Books (autorizada pelo Rodrigo, com crédito e link na ficha): também só pelo endereço, nunca guardada nem repassada.
 const URL_CAPA_GOOGLE = /^https:\/\/books\.google\.com\/books\/content\?[\w\-=&.%]+$/;
-const capaReal = (l) => (l && typeof l.capa === 'string' && (URL_CAPA.test(l.capa) || URL_CAPA_GOOGLE.test(l.capa)) ? l.capa : null);
-const capaImg = (l) => (capaReal(l) ? `<img class="capa-img" src="${esc(URL_CAPA.test(capaReal(l)) ? capaReal(l) + '?default=false' : capaReal(l))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : '');
+export const capaReal = (l) => (l && typeof l.capa === 'string' && (URL_CAPA.test(l.capa) || URL_CAPA_GOOGLE.test(l.capa)) ? l.capa : null);
+const capaImg = (l) => (capaReal(l) ? `<img class="capa-img" src="${esc(URL_CAPA.test(capaReal(l)) ? capaReal(l).replace(/\?default=false$/, '') + '?default=false' : capaReal(l))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : '');
 export const capaMini = (id, w = 46, h = 64, l = null) => `<span class="capa-mini${capaReal(l) ? ' com-foto' : ''}" style="width:${w}px;height:${h}px;background:${corDe(id)}">${capaReal(l) ? `<span class="espera-fk mini" aria-hidden="true">${BARRAS_FK}</span>` : ''}${capaImg(l)}</span>`;
 
 export function dadosCartucho(E, r, textos) {
