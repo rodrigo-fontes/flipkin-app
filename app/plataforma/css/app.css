@@ -814,3 +814,17 @@ body.web .cp-berco{width:min(200px,80%)}
 .cons-estado[data-estado=sem_pilhas] i{background:#e0623f}
 .nav-fim .cons-estado{padding:0 12px 8px}
 @media (max-width:699px){.cons-estado span{max-width:84px;overflow:hidden;text-overflow:ellipsis}}
+
+/* Ícones retrô nas ações principais e botões das folhas do tamanho do texto no computador (#704) */
+.btn .ico{width:16px;height:16px;border-radius:0;background:none;flex:none}
+.btn .ico svg{width:14px;height:14px}
+.btn.sm .ico{width:14px;height:14px}.btn.sm .ico svg{width:12px;height:12px}
+.btn{gap:8px}
+.seg button{display:grid;justify-items:center;align-content:center;gap:5px}
+.seg button .ico{width:16px;height:16px;border-radius:0;background:none}
+.seg button .ico svg{width:14px;height:14px}
+@media (min-width:1100px){
+  .folha .btn.cheio{width:auto;min-width:240px;align-self:flex-start;justify-self:start}
+  .folha .btn.ghost.cheio{min-width:0}
+  .folha .conta-itens .btn.cheio{width:100%;min-width:0}   /* o menu da conta mantém a coluna alinhada */
+}
