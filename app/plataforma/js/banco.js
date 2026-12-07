@@ -2,7 +2,7 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link da /traca),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=ab4fcf2';
+import { PAGINA_FOTO } from './exemplo.mjs?v=5f46e8b';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -29,6 +29,8 @@ const pais = (nome) => (nome ? PAISES[nome] || nome : null);
 const ddmm = (iso) => (iso ? `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)}` : null);
 
 // A chave chega pelo link (#chave=… ou o #api=… do app de hoje, de onde sai o t=) e fica no aparelho.
+// Tira o #... do endereço da página (onde veio a chave) sem recarregar; só na página de verdade, nunca num objeto de teste.
+function tirarDoEndereco(local) { try { if (local && local === globalThis.location && globalThis.history && globalThis.history.replaceState) globalThis.history.replaceState(null, '', local.pathname + local.search); } catch (e) { /* sem histórico */ } }
 export function lerChave(local = globalThis.location, armazem = globalThis.localStorage) {
   let chave = null, banco = null;
   try {
@@ -36,7 +38,7 @@ export function lerChave(local = globalThis.location, armazem = globalThis.local
     const m = h.match(/[#&]chave=([0-9a-f]{64})\b/) || h.match(/[?&]t=([0-9a-f]{64})\b/);
     if (m) chave = m[1];
     const b = h.match(/[#&]banco=(teste|producao)\b/); if (b) banco = b[1];
-    if (chave) armazem.setItem(CHAVE, chave); else chave = armazem.getItem(CHAVE);
+    if (chave) { armazem.setItem(CHAVE, chave); tirarDoEndereco(local); } else chave = armazem.getItem(CHAVE);   // a chave do link vai para o aparelho e some da barra de endereço e do histórico (#771)
     if (banco) armazem.setItem(QUAL, banco); else banco = armazem.getItem(QUAL);
   } catch (e) { /* sem armazenamento: só a chave do link, se houver */ }
   return chave && /^[0-9a-f]{64}$/.test(chave) ? { chave, banco: BANCOS[banco] ? banco : 'teste' } : null;
