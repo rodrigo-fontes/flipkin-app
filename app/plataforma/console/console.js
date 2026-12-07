@@ -894,7 +894,7 @@ function falandoCom(a) {
     const nv = a.nivel ? a.nivel() : (Math.random() < .55 ? .1 : 0);   // <audio> de reserva: sem volume, mexe aleatório
     bocaAberta = nv > .07 ? 2 : nv > .025 ? 1 : 0;
     legenda(a);
-    if (tela2 === null) { quadro(); pintar(); }
+    if (tela2 === null && !document.hidden) { quadro(); pintar(); }   // com a aba escondida não desenha (#846)
   }, 100);
 }
 function pararFalando() {
@@ -931,7 +931,7 @@ function progresso(liga) {
     envioTxt.textContent = etapas.filter((e) => dt >= e[0]).pop()[1];
     envioBarra.style.width = (92 * (1 - Math.exp(-dt / 6000))).toFixed(1) + '%';   // vai devagar até perto do fim
   };
-  passo(); envioRelogio = setInterval(passo, 300);
+  passo(); envioRelogio = setInterval(() => { if (!document.hidden) passo(); }, 300);   // a barra só anda com a aba à vista (#846)
 }
 let conversando = false;
 const aviso = (t, ticks) => { balao.innerHTML = esc_(t); balao.classList.add('on'); falaAte = tick + (ticks || 6); requestAnimationFrame(posBalao); };

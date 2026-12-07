@@ -1,27 +1,28 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=aee40dc';
-import * as T from './telas.js?v=aee40dc';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=aee40dc';
-import { cartuchosLiberados } from './recursos.mjs?v=aee40dc';
-import { apelidoValido } from './apelido.mjs?v=aee40dc';
-import { abrirCaixa } from './caixa.mjs?v=aee40dc';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=aee40dc';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=aee40dc';
-import { ESPECIES } from '../../pets/especies.mjs?v=aee40dc';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=aee40dc';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=aee40dc';
-import * as Estojo from './estojo.js?v=aee40dc';
-import * as C from './conta.js?v=aee40dc';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=aee40dc';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=aee40dc';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=aee40dc';
-import { telaDaAjuda } from './ajuda.mjs?v=aee40dc';
-import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=aee40dc';
-import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=aee40dc';
-import { sonsLigados, guardarSons } from './sons.mjs?v=aee40dc';
-import { passosDaTela } from './guia.mjs?v=aee40dc';
-import * as AS from './assistente.js?v=aee40dc';
-import { trocarEncarte, definirPaisAutor, corrigirPaisAutor, lerChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=aee40dc';
+import * as D from './dados.js?v=0666471';
+import * as T from './telas.js?v=0666471';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=0666471';
+import { cartuchosLiberados } from './recursos.mjs?v=0666471';
+import { apelidoValido } from './apelido.mjs?v=0666471';
+import { abrirCaixa } from './caixa.mjs?v=0666471';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=0666471';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=0666471';
+import { ESPECIES } from '../../pets/especies.mjs?v=0666471';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=0666471';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=0666471';
+import * as Estojo from './estojo.js?v=0666471';
+import * as C from './conta.js?v=0666471';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=0666471';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=0666471';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=0666471';
+import { telaDaAjuda } from './ajuda.mjs?v=0666471';
+import { retangulosDoQuadro } from './mini.mjs?v=0666471';
+import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=0666471';
+import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=0666471';
+import { sonsLigados, guardarSons } from './sons.mjs?v=0666471';
+import { passosDaTela } from './guia.mjs?v=0666471';
+import * as AS from './assistente.js?v=0666471';
+import { trocarEncarte, definirPaisAutor, corrigirPaisAutor, lerChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=0666471';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -214,17 +215,24 @@ function lerConta() {
   C.minhaConta(acesso).then((c) => { contaInfo = c; if (V.aba === 'mais' && (V.sub === 'perfil' || V.sub === 'ajustes')) desenhar(true); }).catch(() => { /* sem a conta, a página segue sem e-mail */ });
 }
 // O pet pequeno na tira de LCD do Painel (o mesmo motor da tela de pontos).
-let tMini = 0;
+// Só desenha com a aba à vista (#846): o timer para quando a aba fica escondida e volta quando ela aparece.
+let tMini = 0, timerMini = 0;
 function pintarMini() {
-  document.querySelectorAll('.mini-lcd').forEach((cv) => {
-    const r = D.noConsole(E), esp = T.especie(r.cartucho.especie), c = cv.getContext('2d');
-    const buf = quadro(esp, E.console.pilhas ? r.estado_app.pet.nFase || 0 : 0, 'parado', tMini % 12);
+  const telas = document.querySelectorAll('.mini-lcd'); if (!telas.length) return;
+  const r = D.noConsole(E), esp = T.especie(r.cartucho.especie);   // uma vez por quadro, não por tela
+  const buf = quadro(esp, E.console.pilhas ? r.estado_app.pet.nFase || 0 : 0, 'parado', tMini % 12);
+  const retangulos = retangulosDoQuadro(buf, LARGURA);
+  telas.forEach((cv) => {
+    const c = cv.getContext('2d');
     c.fillStyle = '#c9cfa0'; c.fillRect(0, 0, 88, 64); c.fillStyle = '#2f3a1f';
-    for (let i = 0; i < buf.length; i++) if (buf[i]) c.fillRect((i % LARGURA) * 2, ((i / LARGURA) | 0) * 2, 2, 2);
+    for (const [x, y, w, h] of retangulos) c.fillRect(x, y, w, h);
   });
   tMini++;
 }
-setInterval(pintarMini, 500);
+function ligarMini() { if (!timerMini && !document.hidden) timerMini = setInterval(pintarMini, 500); }
+function pararMini() { clearInterval(timerMini); timerMini = 0; }
+document.addEventListener('visibilitychange', () => (document.hidden ? pararMini() : ligarMini()));
+ligarMini();
 
 // ---------- registro ----------
 function abrirRegistro(livroId) {
