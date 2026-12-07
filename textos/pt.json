@@ -228,7 +228,10 @@
     "desfeito_estado_retomar": "a retomada de <b>{titulo}</b>, que voltou a ficar pausado",
     "desfeito_estado_abandonar": "o abandono de <b>{titulo}</b>, que voltou à leitura",
     "desfeito_estado_terminar": "o término de <b>{titulo}</b>, que voltou à leitura",
-    "pet_fala": "{icone} <b>{nome}</b>: “{fala}”"
+    "pet_fala": "{icone} <b>{nome}</b>: “{fala}”",
+    "meta_ano_50": "🎯 <b>Metade da meta do ano!</b> {feito} de {meta}.",
+    "meta_ano_75": "🎯 <b>75% da meta do ano!</b> {feito} de {meta}. Falta pouco.",
+    "meta_ano_100": "🎉 <b>Meta do ano batida!</b> {feito} de {meta}."
   },
   "ritual": {
     "inicio": "🎬 <b>Ritual de fim de livro</b> · 3 perguntas (/pular para sair)",
@@ -1147,7 +1150,10 @@
       "crono_ligado": "Cronômetro ligado",
       "crono_parado": "Sessão guardada. Em que página parou?",
       "salvo": "+{paginas} registradas",
-      "salvo_pet": "+{paginas} · {pet} comeu!"
+      "salvo_pet": "+{paginas} · {pet} comeu!",
+      "meta_ano_50": "🎯 Metade da meta do ano!",
+      "meta_ano_75": "🎯 75% da meta do ano!",
+      "meta_ano_100": "🎉 Meta do ano batida!"
     },
     "nova": {
       "citacao": "Nova citação",

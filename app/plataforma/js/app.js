@@ -1,24 +1,24 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=22d10a1';
-import * as T from './telas.js?v=22d10a1';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=22d10a1';
-import { cartuchosLiberados } from './recursos.mjs?v=22d10a1';
-import { apelidoValido } from './apelido.mjs?v=22d10a1';
-import { abrirCaixa } from './caixa.mjs?v=22d10a1';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=22d10a1';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=22d10a1';
-import { ESPECIES } from '../../pets/especies.mjs?v=22d10a1';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=22d10a1';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=22d10a1';
-import * as Estojo from './estojo.js?v=22d10a1';
-import * as C from './conta.js?v=22d10a1';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=22d10a1';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=22d10a1';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=22d10a1';
-import { telaDaAjuda } from './ajuda.mjs?v=22d10a1';
-import { passosDaTela } from './guia.mjs?v=22d10a1';
-import * as AS from './assistente.js?v=22d10a1';
-import { trocarEncarte, definirPaisAutor, lerChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=22d10a1';
+import * as D from './dados.js?v=a3b3135';
+import * as T from './telas.js?v=a3b3135';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=a3b3135';
+import { cartuchosLiberados } from './recursos.mjs?v=a3b3135';
+import { apelidoValido } from './apelido.mjs?v=a3b3135';
+import { abrirCaixa } from './caixa.mjs?v=a3b3135';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=a3b3135';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=a3b3135';
+import { ESPECIES } from '../../pets/especies.mjs?v=a3b3135';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=a3b3135';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=a3b3135';
+import * as Estojo from './estojo.js?v=a3b3135';
+import * as C from './conta.js?v=a3b3135';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=a3b3135';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=a3b3135';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=a3b3135';
+import { telaDaAjuda } from './ajuda.mjs?v=a3b3135';
+import { passosDaTela } from './guia.mjs?v=a3b3135';
+import * as AS from './assistente.js?v=a3b3135';
+import { trocarEncarte, definirPaisAutor, lerChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=a3b3135';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -210,9 +210,12 @@ function abrirRegistro(livroId) {
 }
 function mostrarRegistro() { abrirFolha(T.registro(E, V.reg)); atualizarResumo(); }
 function atualizarResumo() { const el = $('#regResumo'); if (el) el.textContent = T.resumoRegistro(E, V.reg, +$('#pagReg').value); }
-function avisoSalvo(livroId, n) {
+function avisoSalvo(livroId, n, marco) {
   const l = D.livro(E, livroId), r = l && l.rot ? D.roteiro(E, l.rot) : null, pag = t('unidades.paginas', { n }, n);
-  aviso(D.petLigado(E) && r ? t('app.registro.salvo_pet', { paginas: pag, pet: T.especie(r.cartucho.especie).nome[linguaAtual()] }) : t('app.registro.salvo', { paginas: pag }));
+  const texto = D.petLigado(E) && r ? t('app.registro.salvo_pet', { paginas: pag, pet: T.especie(r.cartucho.especie).nome[linguaAtual()] }) : t('app.registro.salvo', { paginas: pag });
+  // a meta do ano cruzou 50%, 75% ou 100% neste registro (#383): o banco manda o marco, o app só comemora
+  const m = marco && [50, 75, 100].includes(Number(marco.marco)) ? t('app.registro.meta_ano_' + marco.marco) : '';
+  aviso(m ? texto + ' ' + m : texto);
 }
 const comBanco = () => E.fonte === 'banco' && !!acesso;
 let filaMover = Promise.resolve(), pendentesMover = 0;
@@ -283,7 +286,7 @@ async function salvarRegistroBanco(livroId, pagina) {
     if (r.erro) return aviso(t('app.banco.registro_falhou'));
     salto = null; V.reg = null; fecharFolha(); await fila;
     if (await lerDoBanco()) desenhar();
-    avisoSalvo(livroId, r.sessao);
+    avisoSalvo(livroId, r.sessao, r.meta_ano_marco);
   } catch (e) { falhou(e); } finally { gravando = false; }
 }
 function salvarRegistro() {

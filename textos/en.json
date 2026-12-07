@@ -228,7 +228,10 @@
     "desfeito_estado_retomar": "resuming <b>{titulo}</b>, which is paused again",
     "desfeito_estado_abandonar": "dropping <b>{titulo}</b>, which is back in your reading",
     "desfeito_estado_terminar": "finishing <b>{titulo}</b>, which is back in your reading",
-    "pet_fala": "{icone} <b>{nome}</b>: “{fala}”"
+    "pet_fala": "{icone} <b>{nome}</b>: “{fala}”",
+    "meta_ano_50": "🎯 <b>Halfway to your yearly goal!</b> {feito} of {meta}.",
+    "meta_ano_75": "🎯 <b>75% of your yearly goal!</b> {feito} of {meta}. Almost there.",
+    "meta_ano_100": "🎉 <b>Yearly goal reached!</b> {feito} of {meta}."
   },
   "ritual": {
     "inicio": "🎬 <b>End-of-book ritual</b> · 3 questions (/pular to skip)",
@@ -1147,7 +1150,10 @@
       "crono_ligado": "Timer on",
       "crono_parado": "Session saved. Where did you stop?",
       "salvo": "+{paginas} logged",
-      "salvo_pet": "+{paginas} · {pet} ate!"
+      "salvo_pet": "+{paginas} · {pet} ate!",
+      "meta_ano_50": "🎯 Halfway to your yearly goal!",
+      "meta_ano_75": "🎯 75% of your yearly goal!",
+      "meta_ano_100": "🎉 Yearly goal reached!"
     },
     "nova": {
       "citacao": "New quote",
