@@ -814,7 +814,11 @@
     },
     "console": {
       "recolher": "Recolher o console",
-      "expandir": "Expandir o console"
+      "expandir": "Expandir o console",
+      "estado_ligado": "Console ligado",
+      "estado_desligado": "Console desligado",
+      "estado_sem_pilhas": "Console sem pilhas",
+      "estado_guardado": "Console no estojo"
     },
     "estojo": {
       "guardar": "GUARDAR NO ESTOJO",

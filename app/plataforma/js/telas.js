@@ -1,15 +1,15 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=7954b71';
-import * as D from './dados.js?v=7954b71';
-import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=7954b71';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=7954b71';
-import { t, num, data, diasDaSemana } from './textos.js?v=7954b71';
-import { esc } from './ui.js?v=7954b71';
-import { ESPECIES } from '../../pets/especies.mjs?v=7954b71';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=7954b71';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=7954b71';
-import { VERSAO_APP } from './versoes.mjs?v=7954b71';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=dff5e64';
+import * as D from './dados.js?v=dff5e64';
+import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=dff5e64';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=dff5e64';
+import { t, num, data, diasDaSemana } from './textos.js?v=dff5e64';
+import { esc } from './ui.js?v=dff5e64';
+import { ESPECIES } from '../../pets/especies.mjs?v=dff5e64';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=dff5e64';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=dff5e64';
+import { VERSAO_APP } from './versoes.mjs?v=dff5e64';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -107,7 +107,7 @@ export function topo(E, titulo, sub, voltar) {
   return `<header class="topo"><div class="t">${voltar ? `<button class="voltar" data-acao="ir" data-arg="${voltar}" aria-label="${esc(t('app.geral.voltar'))}">‹</button>` : EMBLEMA}
     <div><h1>${esc(titulo)}</h1>${sub ? `<small>${esc(sub)}</small>` : ''}</div></div>
     <div class="acoes"><button class="ajuda" id="ajuda" data-acao="ajuda" aria-label="${esc(t('app.tutorial.abrir'))}" title="${esc(t('app.tutorial.abrir'))}">?</button>
-    ${forma === 'web' ? '' : contaChip(E)}</div></header>`;   // na web o botão fica na barra lateral: o console cobre o canto de cima
+    ${forma === 'web' ? '' : consoleChip(E) + contaChip(E)}</div></header>`;   // na web o botão fica na barra lateral: o console cobre o canto de cima
 }
 
 // Menu. Celular: a barra de baixo (o estojo ou a aba Console primeiro, e o Mais com Mural, Notas, Conquistas e Ajustes).
@@ -309,13 +309,16 @@ export function retrospectiva(E, anoEscolhido) {
       ${citacoes.filter((c) => c.favorita).slice(0, 3).map((c) => `<blockquote class="citacao"><p>${esc(c.texto)}</p><p class="fraco">${esc(tit(c.livro_id))}</p></blockquote>`).join('')}</section>`}
   </div>`;
 }
+// Estado do console, sempre à vista (pedido do Rodrigo, 06/12): no estojo, sem pilhas, desligado ou ligado.
+const estadoConsole = (E) => (!E.console.usar ? 'guardado' : !E.console.pilhas ? 'sem_pilhas' : E.console.ligado ? 'ligado' : 'desligado');
+const consoleChip = (E) => { const e = estadoConsole(E); return `<div class="cons-estado" data-estado="${e}" role="status"><i aria-hidden="true"></i><span>${esc(t('app.console.estado_' + e))}</span></div>`; };
 export function abas(E, aba, sub) {
   const sel = (k) => (MAIS.includes(k) ? aba === 'mais' && sub === k : aba === k);
   if (forma === 'web') {
     return `<div class="marca"><p class="palavra">FlipKin</p><span class="bars"><i></i><i></i><i></i><i></i></span></div>`
       + ['painel', 'estante', 'roteiro', 'mapa', 'estatisticas'].map((k) => itemMenu(k, sel(k))).join('') + '<hr>'
       + ['mural', 'notas', 'conquistas', 'retrospectiva'].map((k) => itemMenu(k, sel(k))).join('')
-      + `<div class="nav-fim">${contaChip(E)}${E.console.usar ? '' : botaoEstojo()}</div>`;
+      + `<div class="nav-fim">${consoleChip(E)}${contaChip(E)}${E.console.usar ? '' : botaoEstojo()}</div>`;
   }
   return (E.console.usar ? itemMenu('console', aba === 'console') : botaoEstojo())
     + ['painel', 'estante', 'roteiro', 'mapa'].map((k) => itemMenu(k, sel(k))).join('')

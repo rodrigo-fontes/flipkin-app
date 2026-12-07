@@ -814,7 +814,11 @@
     },
     "console": {
       "recolher": "Collapse the console",
-      "expandir": "Expand the console"
+      "expandir": "Expand the console",
+      "estado_ligado": "Console on",
+      "estado_desligado": "Console off",
+      "estado_sem_pilhas": "Console without batteries",
+      "estado_guardado": "Console in its case"
     },
     "estojo": {
       "guardar": "PUT IN THE CASE",

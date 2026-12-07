@@ -814,7 +814,11 @@
     },
     "console": {
       "recolher": "Recoger la consola",
-      "expandir": "Expandir la consola"
+      "expandir": "Expandir la consola",
+      "estado_ligado": "Consola encendida",
+      "estado_desligado": "Consola apagada",
+      "estado_sem_pilhas": "Consola sin pilas",
+      "estado_guardado": "Consola en su estuche"
     },
     "estojo": {
       "guardar": "GUARDAR EN EL ESTUCHE",
