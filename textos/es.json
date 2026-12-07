@@ -75,7 +75,7 @@
   },
   "ajuda": {
     "titulo": "📚 <b>{marca} · ayuda</b>",
-    "fale": "💬 Habla a tu manera, por texto, audio o foto:\n<code>leí hasta la 150 de stoner</code>\n<code>ya leí sapiens</code>\nAntes de guardar algo, confirmo: toca Sí o Cancelar.\nLos comandos con / son solo atajos.",
+    "fale": "💬 Habla a tu manera, por texto, audio o foto:\n<code>leí hasta la 150 de stoner</code>\n<code>ya leí sapiens</code>\nAntes de guardar algo, confirmo: toca Sí o Cancelar.\nLos comandos con / son solo atajos.\nCuando tardo, muestro el paso en el que estoy.",
     "registrar": "✏️ <b>REGISTRAR</b>",
     "registrar_pagina": "▪️ <code>120</code> · me quedé en la página 120 del libro actual\n▪️ <code>120 ayer</code> o <code>120 28/11</code> · otro día",
     "registrar_porcentagem": "▪️ <code>35%</code> · página según el porcentaje del lector digital\n▪️ <code>/li 120 hamlet</code> · eligiendo el libro",
@@ -2624,7 +2624,12 @@
   },
   "andamento": {
     "ouvindo": "🎧 Escuchando tu audio…",
-    "procurando": "🔎 Buscando en tus notas…"
+    "procurando": "🔎 Buscando en tus notas…",
+    "baixando_foto": "📥 Descargando la foto…",
+    "pensando": "💭 Armando la respuesta…",
+    "voz": "🎙️ Grabando la voz de la mascota…",
+    "ficha": "📖 Buscando la ficha del libro…",
+    "entendendo": "🧠 Entendiendo lo que pediste…"
   },
   "automatico": {
     "folga_saldo": " Saldo: {saldo}.",

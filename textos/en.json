@@ -75,7 +75,7 @@
   },
   "ajuda": {
     "titulo": "📚 <b>{marca} · help</b>",
-    "fale": "💬 Talk your way, by text, voice or photo:\n<code>read up to 150 of stoner</code>\n<code>already read sapiens</code>\nBefore saving anything, I confirm: tap Yes or Cancel.\nCommands with / are just shortcuts.",
+    "fale": "💬 Talk your way, by text, voice or photo:\n<code>read up to 150 of stoner</code>\n<code>already read sapiens</code>\nBefore saving anything, I confirm: tap Yes or Cancel.\nCommands with / are just shortcuts.\nWhen I take a while, I show the step I am on.",
     "registrar": "✏️ <b>LOGGING</b>",
     "registrar_pagina": "▪️ <code>120</code> · stopped at page 120 of the current book\n▪️ <code>120 yesterday</code> or <code>120 28/11</code> (day/month) · another day",
     "registrar_porcentagem": "▪️ <code>35%</code> · page from your e-reader's percentage\n▪️ <code>/li 120 hamlet</code> · picking the book",
@@ -2624,7 +2624,12 @@
   },
   "andamento": {
     "ouvindo": "🎧 Listening to your audio…",
-    "procurando": "🔎 Searching your notes…"
+    "procurando": "🔎 Searching your notes…",
+    "baixando_foto": "📥 Downloading the photo…",
+    "pensando": "💭 Putting the answer together…",
+    "voz": "🎙️ Recording your pet's voice…",
+    "ficha": "📖 Looking up the book details…",
+    "entendendo": "🧠 Working out what you asked…"
   },
   "automatico": {
     "folga_saldo": " Balance: {saldo}.",
