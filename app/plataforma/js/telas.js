@@ -1,18 +1,18 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=dac7b62';
-import * as D from './dados.js?v=dac7b62';
-import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=dac7b62';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=dac7b62';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=dac7b62';
-import { animacoesLigadas } from './animacoes.mjs?v=dac7b62';
-import { sonsLigados } from './sons.mjs?v=dac7b62';
-import { esc } from './ui.js?v=dac7b62';
-import { ESPECIES } from '../../pets/especies.mjs?v=dac7b62';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=dac7b62';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=dac7b62';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=dac7b62';
-import { VERSAO_APP } from './versoes.mjs?v=dac7b62';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=28b530b';
+import * as D from './dados.js?v=28b530b';
+import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=28b530b';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=28b530b';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=28b530b';
+import { animacoesLigadas } from './animacoes.mjs?v=28b530b';
+import { sonsLigados } from './sons.mjs?v=28b530b';
+import { esc } from './ui.js?v=28b530b';
+import { ESPECIES } from '../../pets/especies.mjs?v=28b530b';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=28b530b';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=28b530b';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=28b530b';
+import { VERSAO_APP } from './versoes.mjs?v=28b530b';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -469,7 +469,7 @@ function tabelaEstante(E, ls, ordem, dir, sel = []) {
   const lote = sel.length ? `<div class="lote" role="region" aria-label="${esc(t('app.estante.lote_n', { n: num(sel.length) }, sel.length))}"><b>${esc(t('app.estante.lote_n', { n: num(sel.length) }, sel.length))}</b><span class="rot">${esc(t('app.estante.lote_marcar'))}</span>${['lendo', 'lido', 'a_ler', 'abandonado'].map((k) => `<button class="chip" data-acao="lote" data-arg="${k}">${esc(t('app.estante.filtro.' + k))}</button>`).join('')}<button class="btn ghost sm" data-acao="sel_limpar">${esc(t('app.estante.lote_limpar'))}</button></div>` : '';
   return lote + `<div class="tabela"><table><thead><tr><th class="sel"><input type="checkbox" data-acao="sel_todos" data-arg="${esc(ids.join(','))}" ${ids.length && ids.every((i) => sel.includes(i)) ? 'checked' : ''} aria-label="${esc(t('app.estante.selecionar_todos'))}"></th>${COLUNAS.map((k) => `<th aria-sort="${ordem === k ? (dir > 0 ? 'ascending' : 'descending') : 'none'}"><button data-acao="ordenar" data-arg="${k}">${esc(t('app.estante.col_' + k))}${ordem === k ? (dir > 0 ? ' ▲' : ' ▼') : ''}</button></th>`).join('')}</tr></thead>
     <tbody>${linhas.map((l) => `<tr data-acao="livro" data-arg="${l.livro_id}" tabindex="0"${sel.includes(l.livro_id) ? ' class="marcada"' : ''}><td class="sel">${l.status === 'desejo' ? '' : `<input type="checkbox" data-acao="sel" data-arg="${l.livro_id}" ${sel.includes(l.livro_id) ? 'checked' : ''} aria-label="${esc(t('app.estante.selecionar', { titulo: l.titulo }))}">`}</td><td class="tit"><span class="lombada" style="background:${corDe(l.livro_id)}"></span>${esc(l.titulo)}</td><td>${esc(l.autor)}</td><td>${selo(l)}</td>
-      <td class="num">${num(l.paginas || 0)}</td><td><div class="barra fina"><i style="width:${Math.round((l.progresso || 0) * 100)}%"></i></div></td><td>${esc(l.pais || '—')}</td><td>${esc(rot(l))}</td></tr>`).join('')}</tbody></table></div>`;
+      <td class="num">${num(l.paginas || 0)}</td><td><div class="barra fina"><i style="width:${Math.round((l.progresso || 0) * 100)}%"></i></div></td><td>${esc(l.pais || '—')}${l.pais ? marcaPaisIA(l) : ''}</td><td>${esc(rot(l))}</td></tr>`).join('')}</tbody></table></div>`;
 }
 function selo(l) {
   const cor = { lido: '#4fae32', lendo: '#ffd23f', a_ler: '#1d1b3a', abandonado: '#5a5878', desejo: '#e85a3c' }[l.status];
@@ -509,12 +509,16 @@ export function fichaExtra(f) {
   return ano + `<p class="rot" style="margin-top:8px">${esc(t('app.livro.sinopse_titulo'))}</p>${sinopseCaixa(f.sinopse)}
     <p class="fraco">${esc(t('app.livro.fonte', { fonte: '\u0000' })).replace('\u0000', fonte)}</p>${credCapa}${f.resumo_ia && f.fonte !== 'ia' ? `<p class="rot" style="margin-top:8px">${esc(t('app.livro.resumo_ia'))}</p><p class="sinopse" style="white-space:pre-line;font-size:14px;line-height:1.45">${esc(f.resumo_ia)}</p><p class="fraco">${esc(t('app.livro.resumo_ia_aviso'))}</p>` : ''}`;
 }
+// "(estimado pela IA)" ao lado do país (#817): só quando o país do autor veio da IA (ficha ou lote); some se veio da planilha, de quem
+// escolheu ou do administrador. l.pais pode ser o lugar da história (sem país do autor): aí não há marca.
+export const paisDaIA = (l) => !!(l && l.pais_autor && l.pais_autor_fonte === 'ia');
+const marcaPaisIA = (l) => (paisDaIA(l) ? ` <span class="fraco pais-ia">${esc(t('app.livro.pais_ia'))}</span>` : '');
 // País do autor (#578, #801): a IA preenche sozinha; sem país, a pessoa escolhe na lista (nomes na língua dela) e o banco só preenche
 // obra sem país. Com país, a pessoa comum só vê o atual; corrigir é só do administrador (botão só quando o app já sabe que é ele).
 function paisAutorCampo(E, l) {
   if (E.fonte !== 'banco') return '';
   const lg = E.pessoa.lingua, atual = l.pais_autor ? String(l.pais_autor) : '', cod = /^[A-Z]{2}$/.test(atual) ? atual : '';
-  const agora = atual ? `<p class="fraco">${esc(t('app.livro.pais_atual', { pais: cod ? nomePaisDe(cod, lg) : atual }))}</p>` : '';
+  const agora = atual ? `<p class="fraco">${esc(t('app.livro.pais_atual', { pais: cod ? nomePaisDe(cod, lg) : atual }))}${marcaPaisIA(l)}</p>` : '';
   if (atual && !ehAdmin()) return `<section class="cartao"><p class="rot">${esc(t('app.livro.pais_titulo'))}</p>${agora}</section>`;
   const ops = CODIGOS_PAIS.map((c) => [c, nomePaisDe(c, lg)]).sort((a, b) => a[1].localeCompare(b[1], lg));
   const topo = atual ? agora + `<p class="fraco">${esc(t('app.livro.pais_corrigir_ajuda'))}</p>` : `<p class="fraco">${esc(t('app.livro.pais_ajuda'))}</p>`;

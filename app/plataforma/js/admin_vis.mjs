@@ -70,3 +70,25 @@ export function coortes(lista) {
 export const tabelaSerie = (serie, colunas) => `<details class="tab"><summary>Ver como tabela</summary><div class="rolagem"><table><thead><tr><th>Dia</th>${colunas.map(([, r]) => `<th class="num">${esc(r)}</th>`).join('')}</tr></thead><tbody>${serie.map((s) => `<tr><td>${esc(diaCurto(s.dia))}</td>${colunas.map(([k]) => `<td class="num">${num(s[k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`;
 // CSV da página de pessoas (aspas dobradas; fórmulas de planilha neutralizadas).
 export const csv = (linhas) => linhas.map((l) => l.map((c) => { let t = String(c ?? ''); if (/^[=+\-@\t\r]/.test(t)) t = "'" + t; return /[",\n;]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; }).join(',')).join('\n');
+// País do autor (#816): a busca de obra do catálogo comum e a troca do país por uma lista. As obras guardam o nome em português
+// (como o servidor grava, Intl pt-BR); a lista manda o código ISO, que o servidor converte e confere. Obra privada nunca vem na busca.
+const FONTE_PAIS = { ia: 'estimado pela IA', pessoa: 'escolhido na ficha', admin: 'corrigido pelo administrador' };
+export const nomePaisPt = (c) => { try { return new Intl.DisplayNames(['pt-BR'], { type: 'region' }).of(c) || c; } catch (e) { return c; } };
+export function opcoesPais(codigos, atualNome, escolhido) {
+  const ops = codigos.map((c) => [c, nomePaisPt(c)]).sort((a, b) => a[1].localeCompare(b[1], 'pt-BR'));
+  const sel = escolhido || (ops.find(([, n]) => n === atualNome) || [''])[0];
+  return `<option value="">Escolher o país</option>` + ops.map(([c, n]) => `<option value="${c}"${c === sel ? ' selected' : ''}>${esc(n)}</option>`).join('');
+}
+export function paisAutorSecao({ busca = '', obras = null, escolha = {}, aviso = '', codigos = [], carregando = false } = {}) {
+  const linhas = (obras || []).map((o) => `<tr><td><b>${esc(o.titulo || '(sem título)')}</b></td><td>${esc(o.autor || '—')}</td><td class="num">${num(o.leitores)}</td>
+    <td>${esc(o.pais_autor || '—')}${o.pais_autor && FONTE_PAIS[o.pais_autor_fonte] ? `<br><span class="fraco">${esc(FONTE_PAIS[o.pais_autor_fonte])}</span>` : o.pais_autor ? '<br><span class="fraco">da planilha</span>' : ''}</td>
+    <td><select data-obra="${esc(o.obra)}" aria-label="${esc('Novo país de ' + (o.titulo || 'obra'))}">${opcoesPais(codigos, o.pais_autor, escolha[o.obra])}</select></td>
+    <td><button class="btn ghost" data-trocar="${esc(o.obra)}">Trocar</button></td></tr>`).join('');
+  const vazio = carregando ? 'Buscando…' : obras ? 'Nenhuma obra do catálogo comum com esse título ou autor.' : 'Digite ao menos 2 letras do título ou do autor.';
+  return `<section><h2>País do autor</h2><div class="cartao"><p class="fraco" style="margin:0 0 8px">Ache a obra pelo título ou pelo autor e troque o país do autor. A troca vale para todos que têm o livro e fica registrada (quem, quando, de/para). Livros criados à mão por uma pessoa não aparecem: eles são só de quem os criou.</p>
+    <div class="busca"><input type="search" id="buscaObra" placeholder="Buscar obra por título ou autor" maxlength="80" value="${esc(busca)}" aria-label="Buscar obra por título ou autor"></div>
+    ${aviso ? `<p class="aviso" role="status">${esc(aviso)}</p>` : ''}
+    <div class="rolagem"><table><thead><tr><th>Obra</th><th>Autor</th><th class="num">Leitores</th><th>País agora</th><th>Novo país</th><th></th></tr></thead>
+    <tbody>${linhas || `<tr><td colspan="6" class="fraco">${esc(vazio)}</td></tr>`}</tbody></table></div></div></section>`;
+}
+export const AVISO_PAIS = { privada: 'Essa obra foi criada à mão e é só de quem a criou: o país dela não é corrigido.', obra: 'Não achei essa obra.', pais: 'Escolha um país da lista.' };

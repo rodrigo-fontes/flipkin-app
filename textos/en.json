@@ -913,11 +913,13 @@
       "pais_salvar": "Save country",
       "pais_ok": "Country saved: the book now counts on the map",
       "pais_atual": "Now: {pais}",
-      "pais_corrigir_ajuda": "You are the administrator: the fix applies to everyone who has this book and is logged.",
+      "pais_corrigir_ajuda": "You are the administrator: the fix applies to everyone who has this book and is logged. Any book in the catalog can also be fixed from the Administration page (search by title or author).",
       "pais_corrigir": "Fix country",
       "pais_trocou": "Country fixed",
       "pais_ja_tem": "This book already has an author’s country. Only the administrator can fix it.",
-      "pais_erro": "Couldn’t save the country right now"
+      "pais_erro": "Couldn’t save the country right now",
+      "pais_ia": "(estimated by AI)",
+      "pais_privada": "This book was added by hand and belongs only to whoever created it: its country isn’t fixed."
     },
     "lixeira": {
       "jogar": "Throw away",
@@ -1970,7 +1972,7 @@
         },
         "e_pais": {
           "t": "Author’s country",
-          "d": "FlipKin fills in the author’s country by itself, with AI, if you accepted the AI features (only title and author are sent). If the book still has no country, the sheet lets you pick one. With a country, the sheet shows it; only the administrator can fix a wrong country, and the fix applies to everyone who has the book. Only books with a country show on the Map."
+          "d": "FlipKin fills in the author’s country by itself, with AI, if you accepted the AI features (only title and author are sent). If the book still has no country, the sheet lets you pick one. With a country, the sheet shows it; only the administrator can fix a wrong country, and the fix applies to everyone who has the book. Only books with a country show on the Map. When the country came from AI, \"(estimated by AI)\" shows next to it; the mark goes away when the country comes from the spreadsheet, from someone who picked it, or from the administrator."
         },
         "e_lote": {
           "t": "Change several at once",

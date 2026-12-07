@@ -1,27 +1,27 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=dac7b62';
-import * as T from './telas.js?v=dac7b62';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=dac7b62';
-import { cartuchosLiberados } from './recursos.mjs?v=dac7b62';
-import { apelidoValido } from './apelido.mjs?v=dac7b62';
-import { abrirCaixa } from './caixa.mjs?v=dac7b62';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=dac7b62';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=dac7b62';
-import { ESPECIES } from '../../pets/especies.mjs?v=dac7b62';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=dac7b62';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=dac7b62';
-import * as Estojo from './estojo.js?v=dac7b62';
-import * as C from './conta.js?v=dac7b62';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=dac7b62';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=dac7b62';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=dac7b62';
-import { telaDaAjuda } from './ajuda.mjs?v=dac7b62';
-import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=dac7b62';
-import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=dac7b62';
-import { sonsLigados, guardarSons } from './sons.mjs?v=dac7b62';
-import { passosDaTela } from './guia.mjs?v=dac7b62';
-import * as AS from './assistente.js?v=dac7b62';
-import { trocarEncarte, definirPaisAutor, corrigirPaisAutor, lerChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, anotar, favoritar, corCitacao, apagarCitacaoNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=dac7b62';
+import * as D from './dados.js?v=28b530b';
+import * as T from './telas.js?v=28b530b';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=28b530b';
+import { cartuchosLiberados } from './recursos.mjs?v=28b530b';
+import { apelidoValido } from './apelido.mjs?v=28b530b';
+import { abrirCaixa } from './caixa.mjs?v=28b530b';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=28b530b';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=28b530b';
+import { ESPECIES } from '../../pets/especies.mjs?v=28b530b';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=28b530b';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=28b530b';
+import * as Estojo from './estojo.js?v=28b530b';
+import * as C from './conta.js?v=28b530b';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=28b530b';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=28b530b';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=28b530b';
+import { telaDaAjuda } from './ajuda.mjs?v=28b530b';
+import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=28b530b';
+import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=28b530b';
+import { sonsLigados, guardarSons } from './sons.mjs?v=28b530b';
+import { passosDaTela } from './guia.mjs?v=28b530b';
+import * as AS from './assistente.js?v=28b530b';
+import { trocarEncarte, definirPaisAutor, corrigirPaisAutor, lerChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, anotar, favoritar, corCitacao, apagarCitacaoNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=28b530b';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -385,7 +385,7 @@ async function adicionarLivro(d) {
     await reler();
     if (r.livro && !n.livros.some((x) => x.id === r.livro)) { const l = D.livro(E, r.livro); if (l) n.livros.push({ id: r.livro, titulo: l.titulo, autor: l.autor, paginas: l.paginas, pais: l.pais }); }
     // País do autor pela ficha por IA (#801): o livro novo passa pela mesma ficha (o servidor confere o aceite de IA e só preenche obra sem país).
-    if (r.livro) { const l0 = D.livro(E, r.livro); if (l0 && !l0.pais_autor) fichaDoLivro(acesso, r.livro, linguaAtual()).then((f) => { const l = D.livro(E, r.livro); if (f && f.pais_autor_ia && l && !l.pais_autor) { l.pais_autor = f.pais_autor_ia; l.pais = f.pais_autor_ia; const x = V.novo && V.novo.livros.find((y) => y.id === r.livro); if (x) x.pais = f.pais_autor_ia; } }).catch(() => {}); }
+    if (r.livro) { const l0 = D.livro(E, r.livro); if (l0 && !l0.pais_autor) fichaDoLivro(acesso, r.livro, linguaAtual()).then((f) => { const l = D.livro(E, r.livro); if (f && f.pais_autor_ia && l && !l.pais_autor) { l.pais_autor = f.pais_autor_ia; l.pais = f.pais_autor_ia; l.pais_autor_fonte = 'ia'; const x = V.novo && V.novo.livros.find((y) => y.id === r.livro); if (x) x.pais = f.pais_autor_ia; } }).catch(() => {}); }
     n.achar = null; n.busca = ''; aviso(t(r.erro === 'ja_existe' ? 'app.novo.add_ja_existe' : 'app.novo.add_feito')); desenhar(true);
   } catch (e) { falhou(e); } finally { gravando = false; }
 }
@@ -591,7 +591,7 @@ const ACOES = {
         const lv = D.livro(E, a); if (lv) { lv.capa = f.capa; lv.capa_fonte = 'googlebooks'; const m = document.querySelector('#folha .capa-mini'); if (m) m.outerHTML = T.capaMini(a, 70, 96, lv); desenhar(); }
       }
       // País do autor pela IA (#801): a obra acabou de ganhar país; a ficha aberta e o Mapa já mostram, sem recarregar.
-      if (f && f.pais_autor_ia) { const lv = D.livro(E, a); if (lv && !lv.pais_autor) { lv.pais_autor = f.pais_autor_ia; lv.pais = f.pais_autor_ia; if (lugar()) abrirFolha(T.fichaLivro(E, a)); desenhar(); } }
+      if (f && f.pais_autor_ia) { const lv = D.livro(E, a); if (lv && !lv.pais_autor) { lv.pais_autor = f.pais_autor_ia; lv.pais = f.pais_autor_ia; lv.pais_autor_fonte = 'ia'; if (lugar()) abrirFolha(T.fichaLivro(E, a)); desenhar(); } }
       const l = lugar(); if (l) l.innerHTML = T.fichaExtra(f);
     }).catch(() => { const l = lugar(); if (l) l.innerHTML = ''; });
   }, fechar: () => fecharFolha(),
@@ -789,7 +789,7 @@ const ACOES = {
     gravando = true;
     try {
       const x = corrigir ? await corrigirPaisAutor(acesso, { livro: a, pais }) : await definirPaisAutor(acesso, { livro: a, pais });
-      if (x.erro) aviso(t(x.erro === 'ja_tem' ? 'app.livro.pais_ja_tem' : 'app.livro.pais_erro'));
+      if (x.erro) aviso(t(x.erro === 'ja_tem' ? 'app.livro.pais_ja_tem' : x.erro === 'privada' ? 'app.livro.pais_privada' : 'app.livro.pais_erro'));
       else aviso(t(x.trocou ? 'app.livro.pais_trocou' : 'app.livro.pais_ok'));
       V.fichaPais = ''; await reler(); abrirFolha(T.fichaLivro(E, a));
     } catch (e) { falhou(e); } finally { gravando = false; }
@@ -1023,7 +1023,7 @@ const ACOES = {
       await reler();
       if (r.livro && !n.livros.some((x) => x.id === r.livro)) { const l = D.livro(E, r.livro); if (l) n.livros.push({ id: r.livro, titulo: l.titulo, autor: l.autor, paginas: l.paginas, pais: l.pais }); }
     // País do autor pela ficha por IA (#801): o livro novo passa pela mesma ficha (o servidor confere o aceite de IA e só preenche obra sem país).
-    if (r.livro) { const l0 = D.livro(E, r.livro); if (l0 && !l0.pais_autor) fichaDoLivro(acesso, r.livro, linguaAtual()).then((f) => { const l = D.livro(E, r.livro); if (f && f.pais_autor_ia && l && !l.pais_autor) { l.pais_autor = f.pais_autor_ia; l.pais = f.pais_autor_ia; const x = V.novo && V.novo.livros.find((y) => y.id === r.livro); if (x) x.pais = f.pais_autor_ia; } }).catch(() => {}); }
+    if (r.livro) { const l0 = D.livro(E, r.livro); if (l0 && !l0.pais_autor) fichaDoLivro(acesso, r.livro, linguaAtual()).then((f) => { const l = D.livro(E, r.livro); if (f && f.pais_autor_ia && l && !l.pais_autor) { l.pais_autor = f.pais_autor_ia; l.pais = f.pais_autor_ia; l.pais_autor_fonte = 'ia'; const x = V.novo && V.novo.livros.find((y) => y.id === r.livro); if (x) x.pais = f.pais_autor_ia; } }).catch(() => {}); }
       if (r.erro === 'ja_existe') aviso(t('app.novo.item_ja_existe')); else n.item = { forma: it.forma, titulo: '', autor: '', paginas: '' };
       desenhar();
     } catch (e) { falhou(e); } finally { gravando = false; }

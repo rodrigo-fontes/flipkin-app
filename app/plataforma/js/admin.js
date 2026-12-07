@@ -1,13 +1,15 @@
 // FlipKin · painel do administrador (#652). Página só do dono: o servidor confere o e-mail (ação `admin`); aqui só desenha.
 // Usa a mesma sessão do app (entrar no app primeiro). Atualiza sozinho: ping a cada 10 s, o painel a cada 60 s.
-import * as C from './conta.js?v=dac7b62';
-import { painelAdmin, lerChave, BANCOS } from './banco.js?v=dac7b62';
-import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv } from './admin_vis.mjs?v=dac7b62';
+import * as C from './conta.js?v=28b530b';
+import { painelAdmin, lerChave, BANCOS } from './banco.js?v=28b530b';
+import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=28b530b';
+import { CODIGOS_PAIS } from './paises.mjs?v=28b530b';
 
 const $ = (s) => document.querySelector(s);
 const acesso = lerChave() || C.lerSessao();   // a mesma entrada do app: a chave do Telegram ou a sessão de e-mail
 if (acesso && acesso.sessao) acesso.renovar = () => C.renovar(acesso);
-const estado = { painel: null, pings: [], servidorMs: [], redeMs: [], authMs: [], pessoas: null, busca: '', pag: 0, erro: null };
+const estado = { painel: null, pings: [], servidorMs: [], redeMs: [], authMs: [], pessoas: null, busca: '', pag: 0, erro: null,
+  pais: { busca: '', obras: null, escolha: {}, aviso: '', carregando: false } };   // país do autor (#816)
 const POR_PAGINA = 25;
 
 const chamar = (valor) => painelAdmin(acesso, valor);
@@ -77,13 +79,40 @@ function pessoas() {
 function desenhar() {
   const alvo = $('#conteudo'), foco = document.activeElement && document.activeElement.id, pos = document.activeElement && document.activeElement.selectionStart;
   const p = estado.painel;
-  alvo.innerHTML = '<section id="saude"></section>' + (p ? visaoGeral(p) + pessoas() + uso(p) : '<p class="aviso">Carregando os números…</p>');
+  alvo.innerHTML = '<section id="saude"></section>' + (p ? visaoGeral(p) + pessoas() + paisAutorSecao({ ...estado.pais, codigos: CODIGOS_PAIS }) + uso(p) : '<p class="aviso">Carregando os números…</p>');
   desenharSaude();
-  if (foco === 'busca') { const b = $('#busca'); b.focus(); try { b.setSelectionRange(pos, pos); } catch (e) { /* */ } }
+  if (foco === 'busca' || foco === 'buscaObra') { const b = $('#' + foco); b.focus(); try { b.setSelectionRange(pos, pos); } catch (e) { /* */ } }
   if ($('#busca')) { $('#busca').oninput = (e) => { clearTimeout(desenhar.t); desenhar.t = setTimeout(() => { estado.busca = e.target.value; estado.pag = 0; carregarPessoas(); }, 300); }; }
   if ($('#ant')) $('#ant').onclick = () => { estado.pag = Math.max(0, estado.pag - 1); carregarPessoas(); };
   if ($('#prox')) $('#prox').onclick = () => { estado.pag += 1; carregarPessoas(); };
   if ($('#baixar')) $('#baixar').onclick = baixar;
+  if ($('#buscaObra')) $('#buscaObra').oninput = (e) => { clearTimeout(buscarObras.t); buscarObras.t = setTimeout(() => { estado.pais.busca = e.target.value; buscarObras(); }, 350); };
+  for (const s of document.querySelectorAll('select[data-obra]')) s.onchange = () => { estado.pais.escolha[s.dataset.obra] = s.value; };
+  for (const b of document.querySelectorAll('button[data-trocar]')) b.onclick = () => trocarPais(b.dataset.trocar);
+}
+// País do autor (#816): a busca vai ao servidor a cada mudança (sem cache; só o dono); a troca usa a seção pais_autor pela obra.
+async function buscarObras() {
+  const ps = estado.pais, busca = ps.busca.trim();
+  if (busca.length < 2) { ps.obras = null; ps.carregando = false; return desenhar(); }
+  ps.carregando = true; desenhar();
+  try { const r = await chamar({ secao: 'obras', busca, limite: 30 }); if (ps.busca.trim() === busca) { ps.obras = r.dados || []; ps.aviso = ''; } }
+  catch (e) { if (e && e.codigo === 'acao') return naoDono(); ps.aviso = 'Não consegui buscar agora.'; }
+  ps.carregando = false; desenhar();
+}
+async function trocarPais(obra) {
+  const ps = estado.pais, pais = ps.escolha[obra] || (document.querySelector(`select[data-obra="${obra}"]`) || {}).value;
+  const o = (ps.obras || []).find((x) => x.obra === obra);
+  if (!/^[A-Z]{2}$/.test(pais || '')) { ps.aviso = AVISO_PAIS.pais; return desenhar(); }
+  try {
+    const r = await chamar({ secao: 'pais_autor', obra, pais }), d = (r && r.dados) || {};
+    if (d.erro) ps.aviso = AVISO_PAIS[d.erro] || 'Não consegui trocar o país agora.';
+    else {
+      ps.aviso = d.trocou || (o && !o.pais_autor) ? `${o ? o.titulo : 'Obra'}: país agora é ${nomePaisPt(pais)}${d.antes ? ` (era ${d.antes})` : ''}.` : `${o ? o.titulo : 'Obra'} já estava com ${nomePaisPt(pais)}.`;
+      if (o) { o.pais_autor = nomePaisPt(pais); o.pais_autor_fonte = 'admin'; }
+      delete ps.escolha[obra];
+    }
+  } catch (e) { if (e && e.codigo === 'acao') return naoDono(); ps.aviso = 'Não consegui trocar o país agora.'; }
+  desenhar();
 }
 function desenharSaude() { const e = $('#saude'); if (e) e.innerHTML = saude(); }
 function baixar() {

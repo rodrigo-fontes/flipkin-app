@@ -2,7 +2,7 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link da /traca),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=dac7b62';
+import { PAGINA_FOTO } from './exemplo.mjs?v=28b530b';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -92,6 +92,7 @@ export const capasOpcoesDoBanco = (acesso, livro, busca, buscar = globalThis.fet
 export const escolherCapaNoBanco = (acesso, livro, url, sem, buscar = globalThis.fetch) => pedir(acesso, { acao: 'capa_escolher', valor: { livro, url: url || null, sem: !!sem } }, buscar).then((d) => d.resultado);
 // Painel de uso do dono (#574): só contagens. Para quem não é o dono dá erro 'acao' (o app esconde o cartão).
 // Painel do administrador (#652), só do dono: valor { secao: 'ping' | 'painel' | 'pessoas', busca?, limite?, desloc? } → { secao, dados, servidor_ms, frio }.
+// Também { secao: 'obras', busca, limite? } (#816: obras do catálogo comum para corrigir o país) e { secao: 'pais_autor', obra | livro, pais }.
 export const painelAdmin = (acesso, valor, buscar = globalThis.fetch) => pedir(acesso, { acao: 'admin', valor }, buscar).then((d) => d.resultado);
 // Correção do país do autor (#801), só do administrador: { livro, pais: 'UA' } → { ok, trocou, obra, antes } ou { erro }. Para os demais, erro 'acao'.
 export const corrigirPaisAutor = (acesso, { livro, pais }, buscar = globalThis.fetch) => painelAdmin(acesso, { secao: 'pais_autor', livro, pais }, buscar).then((r) => (r && r.dados) || {});
