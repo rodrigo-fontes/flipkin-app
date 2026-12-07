@@ -912,7 +912,8 @@
       "pais_escolha": "Escolher o país",
       "pais_salvar": "Guardar país",
       "pais_ok": "País guardado: o livro já conta no mapa",
-      "pais_atual": "Agora: {pais}",
+      "pais_atual": "{bandeira} {pais}",
+      "pais_atual_rotulo": "País atual",
       "pais_corrigir_ajuda": "Você é o administrador: a correção vale para todos que têm este livro e fica registrada. Qualquer obra do catálogo também pode ser corrigida pela página de Administração (busca por título ou autor).",
       "pais_corrigir": "Corrigir país",
       "pais_trocou": "País corrigido",
@@ -1984,7 +1985,7 @@
         },
         "e_pais": {
           "t": "País do autor",
-          "d": "O FlipKin preenche o país do autor sozinho, pela IA, quando você aceitou os recursos de IA (só título e autor vão a ela). Se o livro ficou sem país, a ficha deixa você escolher. Com país, a ficha mostra o atual; só o administrador corrige um país errado, e a correção vale para todos que têm o livro. Só livro com país aparece no Mapa. Quando o país veio da IA, aparece \"(estimado pela IA)\" ao lado dele; a marca some quando o país vem da planilha, de quem escolheu ou do administrador."
+          "d": "O FlipKin preenche o país do autor sozinho, pela IA, quando você aceitou os recursos de IA (só título e autor vão a ela). Se o livro ficou sem país, a ficha deixa você escolher. Com país, a ficha mostra a bandeira e o nome do país atual (ex.: 🇧🇷 Brasil); só o administrador corrige um país errado, e a correção vale para todos que têm o livro. Só livro com país aparece no Mapa. Quando o país veio da IA, aparece \"(estimado pela IA)\" ao lado dele; a marca some quando o país vem da planilha, de quem escolheu ou do administrador."
         },
         "e_lote": {
           "t": "Mudar vários de uma vez",

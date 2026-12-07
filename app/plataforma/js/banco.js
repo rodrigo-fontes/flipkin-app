@@ -2,7 +2,8 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link da /traca),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=296f90f';
+import { PAGINA_FOTO } from './exemplo.mjs?v=aee40dc';
+import { codigoDePais } from './paises.mjs?v=aee40dc';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -25,7 +26,7 @@ export function conquistasDoQuadro(ganhas) {
   const outras = [...porChave.keys()].filter((c) => !CONQUISTAS.includes(c)).map((c) => linha(c, porChave.get(c)));   // chave que o app ainda não conhece
   return [...conhecidas, ...outras];
 }
-const pais = (nome) => (nome ? PAISES[nome] || nome : null);
+const pais = (nome) => (nome ? codigoDePais(nome) || PAISES[nome] || nome : null);
 const ddmm = (iso) => (iso ? `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)}` : null);
 
 // A chave chega pelo link (#chave=… ou o #api=… do app de hoje, de onde sai o t=) e fica no aparelho.

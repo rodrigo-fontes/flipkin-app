@@ -1,18 +1,18 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=296f90f';
-import * as D from './dados.js?v=296f90f';
-import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=296f90f';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=296f90f';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=296f90f';
-import { animacoesLigadas } from './animacoes.mjs?v=296f90f';
-import { sonsLigados } from './sons.mjs?v=296f90f';
-import { esc } from './ui.js?v=296f90f';
-import { ESPECIES } from '../../pets/especies.mjs?v=296f90f';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=296f90f';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=296f90f';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=296f90f';
-import { VERSAO_APP } from './versoes.mjs?v=296f90f';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=aee40dc';
+import * as D from './dados.js?v=aee40dc';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=aee40dc';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=aee40dc';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=aee40dc';
+import { animacoesLigadas } from './animacoes.mjs?v=aee40dc';
+import { sonsLigados } from './sons.mjs?v=aee40dc';
+import { esc } from './ui.js?v=aee40dc';
+import { ESPECIES } from '../../pets/especies.mjs?v=aee40dc';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=aee40dc';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=aee40dc';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=aee40dc';
+import { VERSAO_APP } from './versoes.mjs?v=aee40dc';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -517,8 +517,11 @@ const marcaPaisIA = (l) => (paisDaIA(l) ? ` <span class="fraco pais-ia">${esc(t(
 // obra sem país. Com país, a pessoa comum só vê o atual; corrigir é só do administrador (botão só quando o app já sabe que é ele).
 function paisAutorCampo(E, l) {
   if (E.fonte !== 'banco') return '';
-  const lg = E.pessoa.lingua, atual = l.pais_autor ? String(l.pais_autor) : '', cod = /^[A-Z]{2}$/.test(atual) ? atual : '';
-  const agora = atual ? `<p class="fraco">${esc(t('app.livro.pais_atual', { pais: cod ? nomePaisDe(cod, lg) : atual }))}${marcaPaisIA(l)}</p>` : '';
+  const lg = E.pessoa.lingua, atual = l.pais_autor ? String(l.pais_autor) : '', cod = codigoDePais(atual) || '';
+  // A bandeira vai em aria-hidden (o leitor de tela lê só o nome); sem bandeira, o espaço some pelo trim. O grupo tem nome "País atual".
+  const bandeira = bandeiraDe(cod), selo = bandeira ? `<span aria-hidden="true">${bandeira}</span>` : '';
+  const valor = t('app.livro.pais_atual', { bandeira: selo, pais: esc(cod ? nomePaisDe(cod, lg) : atual) }).trim();
+  const agora = atual ? `<p class="fraco" role="group" aria-label="${esc(t('app.livro.pais_atual_rotulo'))}">${valor}${marcaPaisIA(l)}</p>` : '';
   if (atual && !ehAdmin()) return `<section class="cartao"><p class="rot">${esc(t('app.livro.pais_titulo'))}</p>${agora}</section>`;
   const ops = CODIGOS_PAIS.map((c) => [c, nomePaisDe(c, lg)]).sort((a, b) => a[1].localeCompare(b[1], lg));
   const topo = atual ? agora + `<p class="fraco">${esc(t('app.livro.pais_corrigir_ajuda'))}</p>` : `<p class="fraco">${esc(t('app.livro.pais_ajuda'))}</p>`;
