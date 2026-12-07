@@ -1392,6 +1392,10 @@
           "t": "Entrar com o Google",
           "d": "O jeito mais rápido: um toque e a sua conta nasce. Você escolhe a conta do Google e volta para cá."
         },
+        "entrar_modo": {
+          "t": "Entrar ou criar conta",
+          "d": "Já tem conta? Entre pelo Google ou pelo link no e-mail. É nova por aqui? Toque em Criar conta: o caminho é o mesmo, e a conta nasce na primeira vez. Toque de novo para voltar ao Entrar."
+        },
         "entrar_email": {
           "t": "Entrar com o e-mail",
           "d": "Escreva o seu e-mail e toque em Enviar link. O link chega na hora; ao tocar nele a conta é criada, sem senha."

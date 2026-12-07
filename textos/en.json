@@ -1392,6 +1392,10 @@
           "t": "Sign in with Google",
           "d": "The fastest way: one tap and your account is created. Pick your Google account and come back here."
         },
+        "entrar_modo": {
+          "t": "Sign in or create account",
+          "d": "Already have an account? Sign in with Google or the email link. New here? Tap Create account: it is the same path, and the account is made the first time. Tap again to go back to Sign in."
+        },
         "entrar_email": {
           "t": "Sign in with e-mail",
           "d": "Type your e-mail and tap Send link. The link arrives right away; tapping it creates your account, no password."
