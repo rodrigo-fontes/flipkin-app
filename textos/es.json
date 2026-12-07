@@ -2168,7 +2168,7 @@
         },
         "j_sons": {
           "t": "Sonidos",
-          "d": "Activa o desactiva los sonidos de la app (la carcasa abriéndose y cerrándose, la papelera y otros), solo en este dispositivo. El sonido de la consola tiene su propio botón."
+          "d": "Activa o desactiva los sonidos de la app (la carcasa abriéndose y cerrándose, la papelera, el inicio y el fin de la grabación por voz y otros), solo en este dispositivo. El sonido de la consola tiene su propio botón."
         },
         "j_telegram": {
           "t": "Telegram",
@@ -2248,7 +2248,7 @@
         },
         "o_voz": {
           "t": "Grabar con voz",
-          "d": "Toca Grabar con voz (el botón azul bajo el campo), acepta la voz y la IA si aún no lo hiciste, y habla hasta un minuto; las barras se mueven con el volumen de tu voz y quedan quietas en pausa, y también si tu dispositivo tiene el movimiento reducido. Mientras grabas, el mismo botón pasa a Parar, y puedes pausar y cancelar. El audio va a Google solo para convertirse en texto; FlipKin no lo guarda y Google guarda registros hasta 55 días. Si falla pasar la voz a texto, Intentar de nuevo envía la misma grabación otra vez, sin grabar de nuevo. Si prefieres, solo escribe en el campo."
+          "d": "Toca Grabar con voz (el botón azul bajo el campo), acepta la voz y la IA si aún no lo hiciste, y habla hasta un minuto; las barras se mueven con el volumen de tu voz y quedan quietas en pausa, y también si tu dispositivo tiene el movimiento reducido. Mientras grabas, el mismo botón pasa a Parar, y puedes pausar y cancelar. Un sonido corto y bajo marca el comienzo (ascendente, antes de que se abra el micrófono) y el final (descendente); no entran en la nota, y el interruptor Sonidos, en Ajustes, los desactiva (en el iPhone, el botón de silencio también). El audio va a Google solo para convertirse en texto; FlipKin no lo guarda y Google guarda registros hasta 55 días. Si falla pasar la voz a texto, Intentar de nuevo envía la misma grabación otra vez, sin grabar de nuevo. Si prefieres, solo escribe en el campo."
         },
         "o_editor": {
           "t": "Escribir con formato",

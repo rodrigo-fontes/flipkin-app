@@ -1,30 +1,30 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=248ece6';
-import * as T from './telas.js?v=248ece6';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=248ece6';
-import { cartuchosLiberados } from './recursos.mjs?v=248ece6';
-import { apelidoValido } from './apelido.mjs?v=248ece6';
-import { abrirCaixa } from './caixa.mjs?v=248ece6';
-import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=248ece6';
-import { nivelDoVolume, alturas } from './ondas.mjs?v=248ece6';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=248ece6';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=248ece6';
-import { ESPECIES } from '../../pets/especies.mjs?v=248ece6';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=248ece6';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=248ece6';
-import * as Estojo from './estojo.js?v=248ece6';
-import * as C from './conta.js?v=248ece6';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=248ece6';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=248ece6';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=248ece6';
-import { telaDaAjuda } from './ajuda.mjs?v=248ece6';
-import { retangulosDoQuadro } from './mini.mjs?v=248ece6';
-import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=248ece6';
-import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=248ece6';
-import { sonsLigados, guardarSons } from './sons.mjs?v=248ece6';
-import { passosDaTela } from './guia.mjs?v=248ece6';
-import * as AS from './assistente.js?v=248ece6';
-import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=248ece6';
+import * as D from './dados.js?v=445da9c';
+import * as T from './telas.js?v=445da9c';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=445da9c';
+import { cartuchosLiberados } from './recursos.mjs?v=445da9c';
+import { apelidoValido } from './apelido.mjs?v=445da9c';
+import { abrirCaixa } from './caixa.mjs?v=445da9c';
+import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=445da9c';
+import { nivelDoVolume, alturas } from './ondas.mjs?v=445da9c';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=445da9c';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=445da9c';
+import { ESPECIES } from '../../pets/especies.mjs?v=445da9c';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=445da9c';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=445da9c';
+import * as Estojo from './estojo.js?v=445da9c';
+import * as C from './conta.js?v=445da9c';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=445da9c';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=445da9c';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=445da9c';
+import { telaDaAjuda } from './ajuda.mjs?v=445da9c';
+import { retangulosDoQuadro } from './mini.mjs?v=445da9c';
+import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=445da9c';
+import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=445da9c';
+import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=445da9c';
+import { passosDaTela } from './guia.mjs?v=445da9c';
+import * as AS from './assistente.js?v=445da9c';
+import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=445da9c';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -464,6 +464,8 @@ function contarCitacao() {
 // nenhuma amostra é guardada nem enviada. O contexto nasce no gesto do clique (iOS) e fecha junto com o microfone.
 const MAX_VOZ_S = 60;
 let gravador = null, contextoVoz = null;
+// Sons de início e fim da gravação (#912): contexto próprio, criado/retomado no clique; respeita o interruptor Sons de Ajustes.
+const somVoz = criarSom({ criarContexto: () => new (globalThis.AudioContext || globalThis.webkitAudioContext)(), ligado: () => sonsLigados(globalThis.localStorage) });
 function abrirContextoVoz() {   // chamado direto do clique, antes de qualquer await: no iOS o contexto só toca se nasce no gesto
   if (contextoVoz) return;
   const AC = globalThis.AudioContext || globalThis.webkitAudioContext; if (!AC) return;
@@ -598,7 +600,7 @@ async function comecarGravacao() {
   if (!md || !md.getUserMedia || typeof MediaRecorder === 'undefined') { fecharContextoVoz(contextoVoz); n.voz = { estado: 'erro', codigo: 'sem_suporte' }; return redesenharNova(); }
   const espera = { estado: 'preparando' }; n.voz = espera; redesenharNova();   // sinal na hora: o navegador pode demorar a perguntar do microfone
   let stream;
-  try { stream = await md.getUserMedia({ audio: true }); } catch (e) { fecharContextoVoz(contextoVoz); if (V.nova === n && n.voz === espera) { n.voz = { estado: 'erro', codigo: 'microfone' }; redesenharNova(); } return; }
+  try { stream = await somAntesDoMicrofone(somVoz, () => md.getUserMedia({ audio: true })); } catch (e) { fecharContextoVoz(contextoVoz); if (V.nova === n && n.voz === espera) { n.voz = { estado: 'erro', codigo: 'microfone' }; redesenharNova(); } return; }
   if (V.nova !== n || n.voz !== espera) { stream.getTracks().forEach((x) => x.stop()); fecharContextoVoz(contextoVoz); return; }   // a pessoa cancelou ou fechou a folha enquanto o microfone abria
   const tipo = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'].find((m) => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || '';
   let rec;
@@ -608,6 +610,7 @@ async function comecarGravacao() {
   rec.onstop = () => {
     soltarMicrofone(g);
     if (g.cancelado || V.nova !== n) return;
+    somVoz.tocar('fim');   // depois de o microfone ser solto: nunca entra no áudio; a transcrição não espera por ele
     enviarVoz(new Blob(g.partes, { type: (rec.mimeType || tipo || 'audio/webm').split(';')[0] }));
   };
   rec.onerror = () => { const era = gravador === g; soltarMicrofone(g); if (era && V.nova === n && !g.cancelado) { n.voz = { estado: 'erro', codigo: 'sem_suporte' }; redesenharNova(); } };
@@ -1488,7 +1491,7 @@ const ACOES = {
     const n = V.nova; if (!n || gravador || (n.voz && (n.voz.estado === 'preparando' || n.voz.estado === 'escrevendo'))) return;
     lembrarSelecao();
     if (!comBanco() || !acesso.sessao) return aviso(t('app.voz.sem_conta'));
-    abrirContextoVoz();
+    somVoz.preparar(); abrirContextoVoz();
     const espera = { estado: 'preparando' }; n.voz = espera; redesenharNova();   // o clique responde na hora, mesmo antes do aceite e do microfone
     const parou = () => V.nova !== n || n.voz !== espera;   // a pessoa cancelou enquanto esperava
     let r;
@@ -1502,7 +1505,7 @@ const ACOES = {
   voz_aceitar: async () => {
     const n = V.nova; if (!n || !n.voz || n.voz.ocupado) return;
     const v = n.voz; v.ocupado = true; redesenharNova();   // botão ocupado: sem toque duplo, e volta ao normal em qualquer erro
-    if (!v.blob) abrirContextoVoz();
+    if (!v.blob) { somVoz.preparar(); abrirContextoVoz(); }
     try {
       for (const k of v.faltam || ['voz', 'ia']) {
         const r = await mudarConsentimento(acesso, k, 'aceitar');
@@ -1522,7 +1525,7 @@ const ACOES = {
     else if (g.rec.state === 'paused') { g.desde = Date.now(); g.rec.resume(); n.voz.estado = 'gravando'; }
     n.voz.segundos = segundosGravados(g); redesenharNova(); if (n.voz.estado === 'gravando') animarOndas(g);
   },
-  voz_pronto: () => { const g = gravador; if (g && g.rec.state !== 'inactive') g.rec.stop(); },
+  voz_pronto: () => { somVoz.preparar(); const g = gravador; if (g && g.rec.state !== 'inactive') g.rec.stop(); },
   voz_reenviar: () => { const b = V.nova && V.nova.voz && V.nova.voz.blob; if (b) enviarVoz(b); },
   ed_fmt: (a) => {
     const c = campoNota(), bit = MARCAS[a]; if (!c || !V.nova || !bit) return;

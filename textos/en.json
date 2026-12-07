@@ -2168,7 +2168,7 @@
         },
         "j_sons": {
           "t": "Sounds",
-          "d": "Turns the app’s sounds on or off (the case opening and closing, the trash and others), on this device only. The console’s sound has its own button."
+          "d": "Turns the app’s sounds on or off (the case opening and closing, the trash, the start and end of voice recording and others), on this device only. The console’s sound has its own button."
         },
         "j_telegram": {
           "t": "Telegram",
@@ -2248,7 +2248,7 @@
         },
         "o_voz": {
           "t": "Record with voice",
-          "d": "Tap Record with voice (the blue button under the field), accept voice and AI if you have not yet, and speak for up to a minute; the bars move with the volume of your voice and stay still while paused, and also when your device is set to reduced motion. While recording, the same button becomes Stop, and you can pause and cancel. The audio goes to Google only to become text; FlipKin does not keep it and Google keeps logs for up to 55 days. If turning the speech into text fails, Try again sends the same recording again, without recording anew. If you prefer, just type in the field."
+          "d": "Tap Record with voice (the blue button under the field), accept voice and AI if you have not yet, and speak for up to a minute; the bars move with the volume of your voice and stay still while paused, and also when your device is set to reduced motion. While recording, the same button becomes Stop, and you can pause and cancel. A short, quiet sound marks the start (rising, before the microphone opens) and the end (falling); they do not end up in the note, and the Sounds switch in Settings turns them off (on iPhone, the silent switch does too). The audio goes to Google only to become text; FlipKin does not keep it and Google keeps logs for up to 55 days. If turning the speech into text fails, Try again sends the same recording again, without recording anew. If you prefer, just type in the field."
         },
         "o_editor": {
           "t": "Write with formatting",
