@@ -2,7 +2,7 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link da /traca),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=df8a6ac';
+import { PAGINA_FOTO } from './exemplo.mjs?v=179888e';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -93,6 +93,8 @@ export const escolherCapaNoBanco = (acesso, livro, url, sem, buscar = globalThis
 // Painel de uso do dono (#574): só contagens. Para quem não é o dono dá erro 'acao' (o app esconde o cartão).
 // Painel do administrador (#652), só do dono: valor { secao: 'ping' | 'painel' | 'pessoas', busca?, limite?, desloc? } → { secao, dados, servidor_ms, frio }.
 export const painelAdmin = (acesso, valor, buscar = globalThis.fetch) => pedir(acesso, { acao: 'admin', valor }, buscar).then((d) => d.resultado);
+// Correção do país do autor (#801), só do administrador: { livro, pais: 'UA' } → { ok, trocou, obra, antes } ou { erro }. Para os demais, erro 'acao'.
+export const corrigirPaisAutor = (acesso, { livro, pais }, buscar = globalThis.fetch) => painelAdmin(acesso, { secao: 'pais_autor', livro, pais }, buscar).then((r) => (r && r.dados) || {});
 export const painelDeUso = (acesso, buscar = globalThis.fetch) => pedir(acesso, { acao: 'painel_uso' }, buscar).then((d) => d.resultado);
 // Aceites dos recursos opcionais (#689): { recursos: { voz|ia|memoria: { ativo, dado_em, retirado_em, precisa_renovar } }, menor } e a mudança
 // ({ recurso, ativo, mudou, apagado? } ou { erro: 'menor' | ... }). Retirar apaga o que o recurso guardou.
@@ -125,7 +127,7 @@ export const buscarLivros = (acesso, valor, buscar = globalThis.fetch) => pedir(
 export const criarLivro = gravar('livro_criar');
 export const mudarUnidadeLivro = gravar('roteiro_unidade');   // { livro, unidade?, de?, ate? } → { ok } ou { erro: intervalo | alem_das_paginas | livro_nao_encontrado } (#473)
 export const mudarTipoRoteiro = gravar('roteiro_tipo');       // { roteiro, tipo: 'leitura' | 'estudo', materia?, curso?, semestre? } → { ok } ou { erro } (#471)
-export const definirPaisAutor = gravar('pais_autor');            // { livro, pais: 'FR' } → { ok } ou { erro: 'ja_tem' | 'livro' | 'pais' } (#578)
+export const definirPaisAutor = gravar('pais_autor');            // { livro, pais: 'FR' } → { ok } ou { erro: 'ja_tem' | 'livro' | 'pais' } (#578; só preenche obra sem país)
 export const trocarEncarte = gravar('encarte');                // { roteiro, estilo: uma das 14 artes (ver ESTILOS em app/cartucho/capinha.mjs) | null } → { ok, encarte } ou { erro } (#587)
 export const avisoDispensar = gravar('aviso_dispensar');       // { aviso: 'instalar_roteiro' } → { ok } (#518)
 export const avisoReligar = gravar('aviso_religar');

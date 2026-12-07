@@ -911,7 +911,11 @@
       "pais_escolha": "Choose the country",
       "pais_salvar": "Save country",
       "pais_ok": "Country saved: the book now counts on the map",
-      "pais_ja_tem": "This book already has an author’s country",
+      "pais_atual": "Now: {pais}",
+      "pais_corrigir_ajuda": "You are the administrator: the fix applies to everyone who has this book and is logged.",
+      "pais_corrigir": "Fix country",
+      "pais_trocou": "Country fixed",
+      "pais_ja_tem": "This book already has an author’s country. Only the administrator can fix it.",
       "pais_erro": "Couldn’t save the country right now"
     },
     "lixeira": {
@@ -1942,7 +1946,7 @@
         },
         "e_pais": {
           "t": "Author’s country",
-          "d": "If the book has no author’s country yet, the sheet lets you pick one. Only books with a country show on the Map."
+          "d": "FlipKin fills in the author’s country by itself, with AI, if you accepted the AI features (only title and author are sent). If the book still has no country, the sheet lets you pick one. With a country, the sheet shows it; only the administrator can fix a wrong country, and the fix applies to everyone who has the book. Only books with a country show on the Map."
         },
         "e_lote": {
           "t": "Change several at once",

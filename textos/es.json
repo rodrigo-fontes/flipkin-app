@@ -911,7 +911,11 @@
       "pais_escolha": "Elegir el país",
       "pais_salvar": "Guardar país",
       "pais_ok": "País guardado: el libro ya cuenta en el mapa",
-      "pais_ja_tem": "Este libro ya tiene país del autor",
+      "pais_atual": "Ahora: {pais}",
+      "pais_corrigir_ajuda": "Eres el administrador: la corrección vale para todos los que tienen este libro y queda registrada.",
+      "pais_corrigir": "Corregir país",
+      "pais_trocou": "País corregido",
+      "pais_ja_tem": "Este libro ya tiene país del autor. Solo el administrador lo corrige.",
       "pais_erro": "No pude guardar el país ahora"
     },
     "lixeira": {
@@ -1942,7 +1946,7 @@
         },
         "e_pais": {
           "t": "País del autor",
-          "d": "Si el libro aún no tiene país del autor, la ficha te deja elegirlo. Solo los libros con país aparecen en el Mapa."
+          "d": "FlipKin completa solo el país del autor, con IA, si aceptaste los recursos de IA (solo se envían título y autor). Si el libro sigue sin país, la ficha te deja elegirlo. Con país, la ficha muestra el actual; solo el administrador corrige un país equivocado, y la corrección vale para todos los que tienen el libro. Solo los libros con país aparecen en el Mapa."
         },
         "e_lote": {
           "t": "Cambiar varios a la vez",

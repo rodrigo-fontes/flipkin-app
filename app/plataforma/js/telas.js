@@ -1,18 +1,18 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=df8a6ac';
-import * as D from './dados.js?v=df8a6ac';
-import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=df8a6ac';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=df8a6ac';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=df8a6ac';
-import { animacoesLigadas } from './animacoes.mjs?v=df8a6ac';
-import { sonsLigados } from './sons.mjs?v=df8a6ac';
-import { esc } from './ui.js?v=df8a6ac';
-import { ESPECIES } from '../../pets/especies.mjs?v=df8a6ac';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=df8a6ac';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=df8a6ac';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=df8a6ac';
-import { VERSAO_APP } from './versoes.mjs?v=df8a6ac';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=179888e';
+import * as D from './dados.js?v=179888e';
+import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=179888e';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=179888e';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=179888e';
+import { animacoesLigadas } from './animacoes.mjs?v=179888e';
+import { sonsLigados } from './sons.mjs?v=179888e';
+import { esc } from './ui.js?v=179888e';
+import { ESPECIES } from '../../pets/especies.mjs?v=179888e';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=179888e';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=179888e';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=179888e';
+import { VERSAO_APP } from './versoes.mjs?v=179888e';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -21,6 +21,8 @@ export function usarForma(f) { forma = f; }
 let tg = { logado: false, ligado: null, esperando: false };
 let painelDono = null;
 export function usarPainel(p) { painelDono = p && typeof p === 'object' ? p : null; }
+// O app sabe que a conta é do administrador só depois que o servidor devolveu o painel de uso (#574); sem isso, nada de admin aparece.
+export const ehAdmin = () => !!painelDono;
 // Aceites dos recursos opcionais (#689): null = ainda lendo; false = não consegui ler; objeto = { recursos: { ia|voz|memoria: { ativo, dado_em, precisa_renovar } }, menor }.
 let aceites = null;
 export function usarAceites(a) { aceites = a === false ? false : a && typeof a === 'object' && a.recursos ? a : null; }
@@ -507,13 +509,18 @@ export function fichaExtra(f) {
   return ano + `<p class="rot" style="margin-top:8px">${esc(t('app.livro.sinopse_titulo'))}</p>${sinopseCaixa(f.sinopse)}
     <p class="fraco">${esc(t('app.livro.fonte', { fonte: '\u0000' })).replace('\u0000', fonte)}</p>${credCapa}${f.resumo_ia && f.fonte !== 'ia' ? `<p class="rot" style="margin-top:8px">${esc(t('app.livro.resumo_ia'))}</p><p class="sinopse" style="white-space:pre-line;font-size:14px;line-height:1.45">${esc(f.resumo_ia)}</p><p class="fraco">${esc(t('app.livro.resumo_ia_aviso'))}</p>` : ''}`;
 }
-// País do autor (#578): só quando o livro ainda não tem. A pessoa escolhe na lista (nomes na língua dela); o banco só preenche obra sem país.
+// País do autor (#578, #801): a IA preenche sozinha; sem país, a pessoa escolhe na lista (nomes na língua dela) e o banco só preenche
+// obra sem país. Com país, a pessoa comum só vê o atual; corrigir é só do administrador (botão só quando o app já sabe que é ele).
 function paisAutorCampo(E, l) {
-  if (E.fonte !== 'banco' || l.pais_autor) return '';
-  const lg = E.pessoa.lingua, ops = CODIGOS_PAIS.map((c) => [c, nomePaisDe(c, lg)]).sort((a, b) => a[1].localeCompare(b[1], lg));
-  return `<section class="cartao"><p class="rot">${esc(t('app.livro.pais_titulo'))}</p><p class="fraco">${esc(t('app.livro.pais_ajuda'))}</p>
-    <label class="campo"><select class="lcdin" data-campo="ficha_pais" aria-label="${esc(t('app.livro.pais_titulo'))}"><option value="">${esc(t('app.livro.pais_escolha'))}</option>${ops.map(([c, n]) => `<option value="${c}">${esc(n)}</option>`).join('')}</select></label>
-    <button class="btn sm" data-acao="pais_autor_ok" data-arg="${esc(l.livro_id || l.id)}">${esc(t('app.livro.pais_salvar'))}</button></section>`;
+  if (E.fonte !== 'banco') return '';
+  const lg = E.pessoa.lingua, atual = l.pais_autor ? String(l.pais_autor) : '', cod = /^[A-Z]{2}$/.test(atual) ? atual : '';
+  const agora = atual ? `<p class="fraco">${esc(t('app.livro.pais_atual', { pais: cod ? nomePaisDe(cod, lg) : atual }))}</p>` : '';
+  if (atual && !ehAdmin()) return `<section class="cartao"><p class="rot">${esc(t('app.livro.pais_titulo'))}</p>${agora}</section>`;
+  const ops = CODIGOS_PAIS.map((c) => [c, nomePaisDe(c, lg)]).sort((a, b) => a[1].localeCompare(b[1], lg));
+  const topo = atual ? agora + `<p class="fraco">${esc(t('app.livro.pais_corrigir_ajuda'))}</p>` : `<p class="fraco">${esc(t('app.livro.pais_ajuda'))}</p>`;
+  return `<section class="cartao"><p class="rot">${esc(t('app.livro.pais_titulo'))}</p>${topo}
+    <label class="campo"><select class="lcdin" data-campo="ficha_pais" aria-label="${esc(t('app.livro.pais_titulo'))}"><option value="">${esc(t('app.livro.pais_escolha'))}</option>${ops.map(([c, n]) => `<option value="${c}"${c === cod ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
+    <button class="btn sm" data-acao="pais_autor_ok" data-arg="${esc(l.livro_id || l.id)}">${esc(t(atual ? 'app.livro.pais_corrigir' : 'app.livro.pais_salvar'))}</button></section>`;
 }
 export function fichaLivro(E, id) {
   const l = D.livro(E, id); if (!l) return '';
