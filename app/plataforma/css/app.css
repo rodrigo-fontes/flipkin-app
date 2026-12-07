@@ -84,6 +84,7 @@ nav.abas button[aria-selected=true]{color:var(--am)}
 .veu.on{opacity:1;pointer-events:auto}
 .folha{position:absolute;left:0;right:0;bottom:0;max-height:90%;overflow-y:auto;background:linear-gradient(180deg,#2a2566,var(--noite));border-top:1.5px solid rgba(201,194,255,.3);border-radius:22px 22px 0 0;padding:10px 16px 26px;transform:translateY(105%);transition:transform .3s cubic-bezier(.3,.8,.3,1);z-index:21;display:flex;flex-direction:column;gap:12px}
 .folha.on{transform:none}
+#folha:focus{outline:0}   /* o painel recebe foco ao abrir; não é controle, sem contorno (#768) */
 .folha .pega{width:44px;height:5px;border-radius:3px;background:rgba(201,194,255,.4);margin:0 auto}
 .folha h2{margin:0;font:20px var(--titulo);color:#fff}
 .pagina{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
@@ -383,7 +384,7 @@ body.aba-console .registrar{display:none}           /* no console o "Li hoje" co
 @keyframes estatica{0%{opacity:.9;background-position:0 0}50%{opacity:.6;background-position:3px 7px}100%{opacity:0;background-position:-4px 13px}}
 nav.abas hr{display:none}
 @media (min-width:1100px){
-  nav.abas hr{display:block;width:100%;margin:10px 0;border:0;border-top:1.5px solid rgba(201,194,255,.14)}
+  nav.abas hr{display:block;width:100%;height:0;margin:6px 0;border:0}   /* só espaço entre os grupos; a linha parecia defeito (#768) */
   nav.abas .nav-fim{margin-top:auto;display:flex;flex-direction:column;gap:6px}
   nav.abas .estojo{flex-direction:row;gap:12px;padding:10px 12px;border-radius:10px;border:1.5px dashed rgba(255,210,63,.45);font-size:10px;text-align:left;line-height:1.5}
   nav.abas .estojo:hover{background:rgba(255,210,63,.08)}
@@ -818,8 +819,8 @@ body.web .cp-berco{width:min(200px,80%)}
 /* "Não é essa capa" (#628): (!) no canto da capa na ficha, com o texto no mouseover; a folha mostra as opções em grade. */
 .capa-aviso-caixa{position:relative;display:inline-block;flex:none}
 .capa-aviso{position:absolute;z-index:3;top:3px;right:3px;width:16px;height:16px;border-radius:50%;border:1px solid #fff;background:rgba(63,57,53,.88);color:#fff;font:700 10px/1 var(--corpo);cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
-.capa-aviso .dica{display:none;position:absolute;bottom:calc(100% + 6px);right:0;width:max-content;max-width:200px;padding:7px 10px;border-radius:7px;background:#3f3935;color:#fff;font:600 13px/1.3 var(--corpo);text-align:left;pointer-events:none;z-index:40}
-@media (hover:hover){.capa-aviso:hover .dica,.capa-aviso:focus-visible .dica{display:block}}
+.capa-aviso .dica{display:none;position:absolute;top:20px;left:calc(100% + 10px);width:max-content;max-width:200px;padding:7px 10px;border-radius:7px;background:#3f3935;color:#fff;font:600 13px/1.3 var(--corpo);text-align:left;pointer-events:none;z-index:40}
+@media (hover:hover){.capa-aviso:hover .dica,.capa-aviso:focus-visible .dica{display:block}.capa-aviso:hover,.capa-aviso:focus-visible{background:#fff;color:#3f3935;transform:scale(1.15)}}
 .capa-opcoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px;margin:8px 0}
 .capa-opcao{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px;border:2px solid transparent;border-radius:8px;background:rgba(20,18,46,.06);cursor:pointer;color:inherit}
 .capa-opcao:hover,.capa-opcao:focus-visible{border-color:#3f3935}
