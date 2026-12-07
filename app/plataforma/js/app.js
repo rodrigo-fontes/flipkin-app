@@ -1,24 +1,24 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=e8b13f2';
-import * as T from './telas.js?v=e8b13f2';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=e8b13f2';
-import { cartuchosLiberados } from './recursos.mjs?v=e8b13f2';
-import { apelidoValido } from './apelido.mjs?v=e8b13f2';
-import { abrirCaixa } from './caixa.mjs?v=e8b13f2';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=e8b13f2';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=e8b13f2';
-import { ESPECIES } from '../../pets/especies.mjs?v=e8b13f2';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=e8b13f2';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=e8b13f2';
-import * as Estojo from './estojo.js?v=e8b13f2';
-import * as C from './conta.js?v=e8b13f2';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=e8b13f2';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=e8b13f2';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=e8b13f2';
-import { telaDaAjuda } from './ajuda.mjs?v=e8b13f2';
-import { passosDaTela } from './guia.mjs?v=e8b13f2';
-import * as AS from './assistente.js?v=e8b13f2';
-import { trocarEncarte, definirPaisAutor, lerChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=e8b13f2';
+import * as D from './dados.js?v=b3b5366';
+import * as T from './telas.js?v=b3b5366';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=b3b5366';
+import { cartuchosLiberados } from './recursos.mjs?v=b3b5366';
+import { apelidoValido } from './apelido.mjs?v=b3b5366';
+import { abrirCaixa } from './caixa.mjs?v=b3b5366';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=b3b5366';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=b3b5366';
+import { ESPECIES } from '../../pets/especies.mjs?v=b3b5366';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=b3b5366';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=b3b5366';
+import * as Estojo from './estojo.js?v=b3b5366';
+import * as C from './conta.js?v=b3b5366';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=b3b5366';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=b3b5366';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=b3b5366';
+import { telaDaAjuda } from './ajuda.mjs?v=b3b5366';
+import { passosDaTela } from './guia.mjs?v=b3b5366';
+import * as AS from './assistente.js?v=b3b5366';
+import { trocarEncarte, definirPaisAutor, lerChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=b3b5366';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -223,11 +223,12 @@ function conferirApelidoCad() {
   clearTimeout(apelidoTimer);
   const v = c.apelido || '', b = $('#cad [data-arg="3"]');
   if (b) b.disabled = !(c.idade === 'adulto' && c.nome.trim() && (!v || apelidoValido(v)));
-  if (!v) { msg.textContent = t('app.perfil.apelido_dica'); return; }
-  if (!apelidoValido(v)) { msg.textContent = t('app.perfil.apelido_invalido'); return; }
-  msg.textContent = t('app.perfil.apelido_conferindo');
+  const labC = msg.closest('.campo'), vermC = (on) => { if (labC) labC.classList.toggle('erro', on); };
+  if (!v) { vermC(false); msg.textContent = t('app.perfil.apelido_dica'); return; }
+  if (!apelidoValido(v)) { vermC(true); msg.textContent = t('app.perfil.apelido_invalido'); return; }
+  vermC(false); msg.textContent = t('app.perfil.apelido_conferindo');
   apelidoTimer = setTimeout(async () => {
-    try { const r = await apelidoLivre(acesso, { apelido: v }); if (!V.cad || V.cad.apelido !== v) return; msg.textContent = t(r && r.livre ? 'app.perfil.apelido_livre' : 'app.perfil.apelido_em_uso'); } catch (e) { msg.textContent = t('app.perfil.apelido_dica'); }
+    try { const r = await apelidoLivre(acesso, { apelido: v }); if (!V.cad || V.cad.apelido !== v) return; vermC(!(r && r.livre)); msg.textContent = t(r && r.livre ? 'app.perfil.apelido_livre' : 'app.perfil.apelido_em_uso'); } catch (e) { msg.textContent = t('app.perfil.apelido_dica'); }
   }, 450);
 }
 function pfMostrarAba(i) {
@@ -243,15 +244,28 @@ function pfMostrarAba(i) {
 }
 let gravando = false, salto = null, contaInfo = null, apelidoTimer = null;
 // Confere o nome de exibição enquanto a pessoa digita: a regra na hora, e "em uso" no banco depois de uma pausa.
+// Erro de campo: contorno vermelho e dica embaixo do próprio campo (aria-invalid + role=alert); some assim que a pessoa mexe nele.
+function marcarErro(seletor, msg, foco = true) {
+  const el = $(seletor); if (!el) return; const lab = el.closest('.campo'); if (!lab) return;
+  lab.classList.add('erro'); el.setAttribute('aria-invalid', 'true');
+  let h = lab.querySelector('.hint-erro, small[id$="_msg"]');
+  if (!h) { h = document.createElement('small'); h.className = 'hint-erro'; lab.appendChild(h); }
+  h.setAttribute('role', 'alert'); h.textContent = msg; if (foco) el.focus({ preventScroll: true });
+}
+function limparErro(el) {
+  const lab = el && el.closest ? el.closest('.campo') : null; if (!lab || !lab.classList.contains('erro')) return;
+  lab.classList.remove('erro'); el.removeAttribute('aria-invalid'); const h = lab.querySelector('.hint-erro'); if (h) h.remove();
+}
 function conferirApelido() {
   const msg = $('#pf_apelido_msg'), pf = V.pf; if (!msg || !pf) return;
   clearTimeout(apelidoTimer);
   const v = pf.apelido || '';
-  if (v === (pf.apelidoAntes || '')) { msg.textContent = t('app.perfil.apelido_dica'); return; }
-  if (!apelidoValido(v)) { msg.textContent = t('app.perfil.apelido_invalido'); return; }
-  msg.textContent = t('app.perfil.apelido_conferindo');
+  if (v === (pf.apelidoAntes || '')) { msg.textContent = t('app.perfil.apelido_dica'); const l0 = msg.closest('.campo'); if (l0) l0.classList.remove('erro'); return; }
+  const lab = msg.closest('.campo'), campoAp = lab && lab.querySelector('input'), vermelho = (on) => { if (!lab) return; lab.classList.toggle('erro', on); if (campoAp) { if (on) campoAp.setAttribute('aria-invalid', 'true'); else campoAp.removeAttribute('aria-invalid'); } };
+  if (!apelidoValido(v)) { vermelho(true); msg.textContent = t('app.perfil.apelido_invalido'); return; }
+  vermelho(false); msg.textContent = t('app.perfil.apelido_conferindo');
   apelidoTimer = setTimeout(async () => {
-    try { const r = await apelidoLivre(acesso, { apelido: v }); if (!V.pf || V.pf.apelido !== v) return; msg.textContent = t(r && r.livre ? 'app.perfil.apelido_livre' : 'app.perfil.apelido_em_uso'); }
+    try { const r = await apelidoLivre(acesso, { apelido: v }); if (!V.pf || V.pf.apelido !== v) return; vermelho(!(r && r.livre)); msg.textContent = t(r && r.livre ? 'app.perfil.apelido_livre' : 'app.perfil.apelido_em_uso'); }
     catch (e) { /* sem rede: o banco confere de novo ao salvar */ }
   }, 400);
 }
@@ -785,19 +799,19 @@ const ACOES = {
   pf_salvar: async () => {
     const pf = V.pf; if (!pf || gravando) return;
     const v = { nome: pf.nome.trim(), lingua: pf.lingua, fuso: pf.fuso, meta: pf.meta === '' ? null : Number(pf.meta), lembrete: pf.lembrete === '' ? null : Number(pf.lembrete) };
-    if (!v.nome) { pfMostrarAba(0); return aviso(t('app.perfil.sem_nome')); }
+    if (!v.nome) { pfMostrarAba(0); return marcarErro('[data-campo="pf_nome"]', t('app.perfil.sem_nome')); }
     const novoApelido = comBanco() && (pf.apelido || '') !== (pf.apelidoAntes || '');
-    if (novoApelido && !apelidoValido(pf.apelido)) { pfMostrarAba(0); return aviso(t('app.perfil.apelido_invalido')); }
-    if (v.meta != null && (!Number.isInteger(v.meta) || v.meta < 1 || v.meta > 1440)) { pfMostrarAba(2); return aviso(t('app.perfil.meta_invalida')); }
+    if (novoApelido && !apelidoValido(pf.apelido)) { pfMostrarAba(0); return marcarErro('[data-campo="pf_apelido"]', t('app.perfil.apelido_invalido')); }
+    if (v.meta != null && (!Number.isInteger(v.meta) || v.meta < 1 || v.meta > 1440)) { pfMostrarAba(2); return marcarErro('[data-campo="pf_meta"]', t('app.perfil.meta_invalida')); }
     const mudouLingua = v.lingua !== E.pessoa.lingua;
     if (!comBanco()) { D.editarPerfil(E, v); salvar(); if (mudouLingua) await trocarLingua(v.lingua); fecharFolha(); desenhar(); return aviso(t('app.perfil.salvo')); }
     gravando = true;
     try {
-      if (novoApelido) { const a = await trocarApelido(acesso, { apelido: pf.apelido }); if (a.erro) { pfMostrarAba(0); return aviso(t(a.erro === 'apelido_em_uso' ? 'app.perfil.apelido_em_uso' : 'app.perfil.apelido_invalido')); } }
+      if (novoApelido) { const a = await trocarApelido(acesso, { apelido: pf.apelido }); if (a.erro) { pfMostrarAba(0); return marcarErro('[data-campo="pf_apelido"]', t(a.erro === 'apelido_em_uso' ? 'app.perfil.apelido_em_uso' : 'app.perfil.apelido_invalido')); } }
       const r = await editarPerfilNoBanco(acesso, v);
       if (r.erro) return aviso(t('app.perfil.recusado'));
       const cad = await editarCadastroNoBanco(acesso, { nascimento: pf.nascimento || '', pais: (pf.pais || '').trim(), cidade: (pf.cidade || '').trim() });
-      if (cad.erro) return aviso(t(cad.erro === 'nascimento' ? 'app.perfil.nascimento_invalido' : 'app.perfil.recusado'));
+      if (cad.erro) { if (cad.erro === 'nascimento') { pfMostrarAba(0); return marcarErro('[data-campo="pf_nascimento"]', t('app.perfil.nascimento_invalido')); } return aviso(t('app.perfil.recusado')); }
       await reler(); if (mudouLingua) await trocarLingua(v.lingua); fecharFolha(); desenhar(); aviso(t('app.perfil.salvo'));
     } catch (e) { falhou(e); } finally { gravando = false; }
   },
@@ -1103,6 +1117,7 @@ document.addEventListener('change', async (ev) => {
 document.addEventListener('input', (ev) => {
   const el = ev.target.closest('[data-campo]'); if (!el) return;
   const v = el.type === 'checkbox' ? el.checked : el.value, c = el.dataset.campo;
+  if (c && c.startsWith('pf_') && c !== 'pf_apelido') limparErro(el);
   if (c === 'busca' || c === 'novo_busca') {
     if (c === 'busca') V.busca = v; else V.novo.busca = v;
     const pos = el.selectionStart; desenhar(); const n = $(`[data-campo="${c}"]`); n.focus(); n.setSelectionRange(pos, pos);

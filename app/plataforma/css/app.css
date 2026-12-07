@@ -734,6 +734,9 @@ body.web .cp-berco{width:min(200px,80%)}
 .pf-abas button[aria-selected=true] .pf-n{background:#14122e;box-shadow:0 0 0 2px #ffd23f}
 .pf-painel{display:none;padding:10px 0 4px}.pf-painel.on{display:block}
 .pf-dica{margin:0 0 10px}
+.campo.erro .lcdin{border-color:#ff5a4d;outline:2px solid #ff5a4d;outline-offset:1px}
+.campo.erro>small,.hint-erro{color:#ff9d8f;font-size:12px;line-height:1.4}
+.campo.erro .rot{color:#ff9d8f}
 @media (max-height:780px){.pf-dica{display:none}.pf-abas{margin-top:8px}.pf-grade{gap:8px 12px}}
 .pf-grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
 .pf-grade .campo.largo{grid-column:1 / -1}
