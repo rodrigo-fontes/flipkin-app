@@ -864,3 +864,14 @@ body.web .cp-berco{width:min(200px,80%)}
 /* Revisão (#498 · pedido do Rodrigo 06/12): linha do perfil com a marca de cada serviço, como nos cartões do Telegram e do Google. */
 .aj-marca{display:inline-flex;align-items:center;justify-content:center;flex:none;width:28px;height:28px;border-radius:8px}
 .aj-marca svg{width:22px;height:22px}.aj-marca.gg-ico .g-selo{width:24px;height:24px}.aj-marca.gg-ico .g-logo{width:16px;height:16px}
+
+/* Celular (#717): no cabeçalho o estado do console vira só a luzinha (o texto fica no title e para leitores de tela), e o título ganha a linha toda. */
+@media (max-width:520px){
+  .topo{padding:16px 14px 8px;gap:8px}
+  .topo .t{min-width:0;flex:1}.topo .t>div{min-width:0}.topo h1{font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .topo small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .topo .acoes{flex:none;align-items:center;gap:6px}
+  .topo .cons-estado{max-width:none;justify-content:center;width:36px;height:36px;border-radius:10px;background:var(--tinta)}
+  .topo .cons-estado span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .topo .cons-estado i{width:12px;height:12px}
+}
