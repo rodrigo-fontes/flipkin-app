@@ -1323,6 +1323,7 @@
       "botao": "Continuar"
     },
     "assistente": {
+      "opcional": "Opcional",
       "ajuda_rotulo": "Ajuda deste passo",
       "depois": "Fazer depois",
       "pilula": "Assistente · passo {n} de {total}",
@@ -1368,6 +1369,7 @@
         "ir_console": "Abrir o Console"
       },
       "ajuda": {
+        "apelido": { "t": "Nome de exibição", "d": "Como os outros te veem. 3 a 20 letras sem acento, números, _ ou -. É opcional: dá para escolher depois em Meu perfil." },
         "entrar_google": {
           "t": "Entrar com o Google",
           "d": "O jeito mais rápido: um toque e a sua conta nasce. Você escolhe a conta do Google e volta para cá."

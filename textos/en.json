@@ -1323,6 +1323,7 @@
       "botao": "Continue"
     },
     "assistente": {
+      "opcional": "Optional",
       "ajuda_rotulo": "Help for this step",
       "depois": "Do it later",
       "pilula": "Assistant · step {n} of {total}",
@@ -1368,6 +1369,7 @@
         "ir_console": "Open the Console"
       },
       "ajuda": {
+        "apelido": { "t": "Display name", "d": "How others see you. 3 to 20 letters without accents, numbers, _ or -. Optional: you can pick it later in My profile." },
         "entrar_google": {
           "t": "Sign in with Google",
           "d": "The fastest way: one tap and your account is created. Pick your Google account and come back here."
