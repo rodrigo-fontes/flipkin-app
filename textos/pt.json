@@ -2433,7 +2433,9 @@
         "nome": "Arqueólogo",
         "desc": "Ler um livro escrito antes de Cristo"
       }
-    }
+    },
+    "varias": "🏆 <b>{n} conquistas desbloqueadas!</b>",
+    "varias_item": "{emoji} <b>{nome}</b>"
   },
   "retro": {
     "titulo": "🎞 <b>RETROSPECTIVA · {periodo}</b>",

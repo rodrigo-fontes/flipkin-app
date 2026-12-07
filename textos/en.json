@@ -2433,7 +2433,9 @@
         "nome": "Archaeologist",
         "desc": "Read a book written before Christ"
       }
-    }
+    },
+    "varias": "🏆 <b>{n} achievements unlocked!</b>",
+    "varias_item": "{emoji} <b>{nome}</b>"
   },
   "retro": {
     "titulo": "🎞 <b>RECAP · {periodo}</b>",
