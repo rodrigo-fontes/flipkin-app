@@ -1,18 +1,18 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=76ee624';
-import * as D from './dados.js?v=76ee624';
-import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=76ee624';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=76ee624';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=76ee624';
-import { animacoesLigadas } from './animacoes.mjs?v=76ee624';
-import { sonsLigados } from './sons.mjs?v=76ee624';
-import { esc } from './ui.js?v=76ee624';
-import { ESPECIES } from '../../pets/especies.mjs?v=76ee624';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=76ee624';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=76ee624';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=76ee624';
-import { VERSAO_APP } from './versoes.mjs?v=76ee624';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=dac7b62';
+import * as D from './dados.js?v=dac7b62';
+import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=dac7b62';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=dac7b62';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=dac7b62';
+import { animacoesLigadas } from './animacoes.mjs?v=dac7b62';
+import { sonsLigados } from './sons.mjs?v=dac7b62';
+import { esc } from './ui.js?v=dac7b62';
+import { ESPECIES } from '../../pets/especies.mjs?v=dac7b62';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=dac7b62';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=dac7b62';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=dac7b62';
+import { VERSAO_APP } from './versoes.mjs?v=dac7b62';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';

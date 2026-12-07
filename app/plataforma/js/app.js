@@ -1,27 +1,27 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=76ee624';
-import * as T from './telas.js?v=76ee624';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=76ee624';
-import { cartuchosLiberados } from './recursos.mjs?v=76ee624';
-import { apelidoValido } from './apelido.mjs?v=76ee624';
-import { abrirCaixa } from './caixa.mjs?v=76ee624';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=76ee624';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=76ee624';
-import { ESPECIES } from '../../pets/especies.mjs?v=76ee624';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=76ee624';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=76ee624';
-import * as Estojo from './estojo.js?v=76ee624';
-import * as C from './conta.js?v=76ee624';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=76ee624';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=76ee624';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=76ee624';
-import { telaDaAjuda } from './ajuda.mjs?v=76ee624';
-import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=76ee624';
-import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=76ee624';
-import { sonsLigados, guardarSons } from './sons.mjs?v=76ee624';
-import { passosDaTela } from './guia.mjs?v=76ee624';
-import * as AS from './assistente.js?v=76ee624';
-import { trocarEncarte, definirPaisAutor, corrigirPaisAutor, lerChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, anotar, favoritar, corCitacao, apagarCitacaoNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=76ee624';
+import * as D from './dados.js?v=dac7b62';
+import * as T from './telas.js?v=dac7b62';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=dac7b62';
+import { cartuchosLiberados } from './recursos.mjs?v=dac7b62';
+import { apelidoValido } from './apelido.mjs?v=dac7b62';
+import { abrirCaixa } from './caixa.mjs?v=dac7b62';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=dac7b62';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=dac7b62';
+import { ESPECIES } from '../../pets/especies.mjs?v=dac7b62';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=dac7b62';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=dac7b62';
+import * as Estojo from './estojo.js?v=dac7b62';
+import * as C from './conta.js?v=dac7b62';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=dac7b62';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=dac7b62';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=dac7b62';
+import { telaDaAjuda } from './ajuda.mjs?v=dac7b62';
+import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=dac7b62';
+import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=dac7b62';
+import { sonsLigados, guardarSons } from './sons.mjs?v=dac7b62';
+import { passosDaTela } from './guia.mjs?v=dac7b62';
+import * as AS from './assistente.js?v=dac7b62';
+import { trocarEncarte, definirPaisAutor, corrigirPaisAutor, lerChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, anotar, favoritar, corCitacao, apagarCitacaoNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=dac7b62';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -749,7 +749,7 @@ const ACOES = {
     ap.fazendo = true; abrirFolha(T.apagarFolha(E, ap));
     try {
       await C.apagarConta(acesso);
-      fecharFolha(); ACOES.desconectar(); V.ap = null; aviso(t('app.apagar.feito'));
+      fecharFolha(); ACOES.sair(); V.ap = null; aviso(t('app.apagar.feito'));   // volta à tela de entrada, como em Sair (#824)
     } catch (e) { ap.fazendo = false; abrirFolha(T.apagarFolha(E, ap)); aviso(t('app.apagar.falhou')); }
   },
   // Imagem do progresso (#364): desenhada aqui no aparelho; nada vai ao servidor.
