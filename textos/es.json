@@ -1630,7 +1630,10 @@
       "salvo": "Perfil actualizado",
       "sem_nome": "Escribe tu nombre",
       "meta_invalida": "La meta va de 1 a 1440 minutos",
-      "recusado": "No se pudo cambiar el perfil"
+      "recusado": "No se pudo cambiar el perfil",
+      "google": "Google",
+      "google_sim": "Vinculado",
+      "google_nao": "No vinculado"
     },
     "apagar": {
       "botao": "Borrar mi cuenta",
@@ -2050,6 +2053,14 @@
         "c_livros": {
           "t": "Libros de la hoja de ruta",
           "d": "Debajo de la carcasa están las secciones con los libros, lo ya leído y la fecha prevista de término. Toca un libro para abrir su ficha."
+        },
+        "f_google": {
+          "t": "Vincular Google",
+          "d": "Junto a Google, toca Vincular para conectar tu Google a esta cuenta (debes entrar con e-mail). Después, entrar con Google abre la misma cuenta."
+        },
+        "j_google": {
+          "t": "Google",
+          "d": "Conecta tu Google a esta cuenta para entrar también con él. Es opcional y está en el mismo lugar que Telegram."
         }
       }
     },
@@ -2059,6 +2070,15 @@
       "ver_livros": "VER LOS LIBROS",
       "colocar": "PONER EN LA CONSOLA",
       "nota": "Enviar cartucho manda una copia de la hoja de ruta, sin tus lecturas, a otra persona."
+    },
+    "google": {
+      "vincular": "Vincular Google",
+      "vinculado": "Google vinculado. Ahora también puedes entrar con él.",
+      "texto_vincular": "Vincula tu Google para entrar con él, en la misma cuenta. Es opcional.",
+      "texto_vinculado": "Puedes entrar con Google, en la misma cuenta.",
+      "desligado": "Todavía no se puede vincular otro Google a esta cuenta. Prueba a entrar con el Google del mismo e-mail.",
+      "falhou": "No se pudo vincular Google ahora. Inténtalo de nuevo en un momento.",
+      "titulo": "Google"
     }
   },
   "avulso": {

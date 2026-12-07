@@ -1,24 +1,24 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=d86bf6e';
-import * as T from './telas.js?v=d86bf6e';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=d86bf6e';
-import { cartuchosLiberados } from './recursos.mjs?v=d86bf6e';
-import { apelidoValido } from './apelido.mjs?v=d86bf6e';
-import { abrirCaixa } from './caixa.mjs?v=d86bf6e';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=d86bf6e';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=d86bf6e';
-import { ESPECIES } from '../../pets/especies.mjs?v=d86bf6e';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=d86bf6e';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=d86bf6e';
-import * as Estojo from './estojo.js?v=d86bf6e';
-import * as C from './conta.js?v=d86bf6e';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=d86bf6e';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=d86bf6e';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=d86bf6e';
-import { telaDaAjuda } from './ajuda.mjs?v=d86bf6e';
-import { passosDaTela } from './guia.mjs?v=d86bf6e';
-import * as AS from './assistente.js?v=d86bf6e';
-import { trocarEncarte, definirPaisAutor, lerChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=d86bf6e';
+import * as D from './dados.js?v=2711d51';
+import * as T from './telas.js?v=2711d51';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=2711d51';
+import { cartuchosLiberados } from './recursos.mjs?v=2711d51';
+import { apelidoValido } from './apelido.mjs?v=2711d51';
+import { abrirCaixa } from './caixa.mjs?v=2711d51';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=2711d51';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=2711d51';
+import { ESPECIES } from '../../pets/especies.mjs?v=2711d51';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=2711d51';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=2711d51';
+import * as Estojo from './estojo.js?v=2711d51';
+import * as C from './conta.js?v=2711d51';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=2711d51';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=2711d51';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=2711d51';
+import { telaDaAjuda } from './ajuda.mjs?v=2711d51';
+import { passosDaTela } from './guia.mjs?v=2711d51';
+import * as AS from './assistente.js?v=2711d51';
+import { trocarEncarte, definirPaisAutor, lerChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=2711d51';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -99,6 +99,7 @@ function desenhar(manterRolagem = false) {
   atualizarPilula();
   const rolagem = manterRolagem ? $('#tela').scrollTop : 0;   // mexer na ordem não pode levar a pessoa de volta ao topo
   sincronizarCartuchoDoConsole();   // o cartucho de trás do console é sempre o instalado
+  T.usarGoogle({ logado: !!(acesso && acesso.sessao), vinculado: contaInfo ? contaInfo.google === true : null });
   T.usarTelegram({ logado: !!(acesso && acesso.sessao), ligado: tgEstado.ligado, esperando: tgEstado.esperando, viaTelegram: !!(acesso && !acesso.sessao && comBanco()) });
   const web = naWeb(); T.usarForma(web ? 'web' : 'celular'); document.body.classList.toggle('web', web);
   if (web && V.aba === 'console') V.aba = V.abaAntes || 'painel';
@@ -122,7 +123,7 @@ function ir(aba, sub = null) {
   if (aba === 'console' && !E.console.usar) { D.usarConsole(E, true); salvar(); }
   if (aba === 'console' && V.aba !== 'console') V.abaAntes = V.aba;
   V.aba = aba; V.sub = sub; desenhar();
-  if (sub === 'ajustes') { lerTelegram(); lerPainel(); }
+  if (sub === 'ajustes') { lerTelegram(); lerPainel(); lerConta(); }
   if (sub === 'perfil') lerConta();
 }
 // Opções e escolha de capa (#628). Se a pessoa fechou a folha ou abriu outro livro enquanto isso, nada acontece.
@@ -175,7 +176,7 @@ async function lerPainel() {
 // Quem é a conta (e-mail e forma de entrada), para o menu da conta e para Meu perfil; busca uma vez por sessão.
 function lerConta() {
   if (contaInfo || !comBanco()) return;
-  C.minhaConta(acesso).then((c) => { contaInfo = c; if (V.aba === 'mais' && V.sub === 'perfil') desenhar(); }).catch(() => { /* sem a conta, a página segue sem e-mail */ });
+  C.minhaConta(acesso).then((c) => { contaInfo = c; if (V.aba === 'mais' && (V.sub === 'perfil' || V.sub === 'ajustes')) desenhar(true); }).catch(() => { /* sem a conta, a página segue sem e-mail */ });
 }
 // O pet pequeno na tira de LCD do Painel (o mesmo motor da tela de pontos).
 let tMini = 0;
@@ -411,7 +412,9 @@ async function entrarPeloGoogle(g) {
   try {
     const r = await C.entrarComSessao(g);
     acesso = comRenovacao(r.acesso);
-    if (r.pessoa) { await lerDoBanco(); await resgatarVincular(); aviso(t('app.cad.entrou')); }
+    let vinculando = false;
+    try { vinculando = sessionStorage.getItem('fk_google_vincular') === '1'; sessionStorage.removeItem('fk_google_vincular'); } catch (e) { /* sem armazenamento */ }
+    if (r.pessoa) { contaInfo = null; await lerDoBanco(); await resgatarVincular(); aviso(t(vinculando ? 'app.google.vinculado' : 'app.cad.entrou')); }
     else V.cad = cadastroNovo(r.pessoa && r.pessoa.lingua);
   } catch (e) { aviso(t(e.codigo === 'rede' ? 'app.banco.falhou' : 'app.cad.google_falhou')); }
 }
@@ -990,6 +993,15 @@ const ACOES = {
   as_tg: async () => { await ACOES.tg_conectar(); abrirAssistente(); },
   as_fim: () => { const destino = AS.lerDestino(); AS.terminar(); V.as = null; const el = $('#as'); if (el) el.remove(); atualizarPilula(); ir(destino); if (!jaViu()) setTimeout(passeio, 500); },
   tg_entrar: () => { fecharFolha(); abrirCadastro(); },
+  // Vincular o Google (#693): leva ao Google pelo Auth; na volta, entrarPeloGoogle avisa que ficou vinculado.
+  google_vincular: async () => {
+    if (!acesso || !acesso.sessao) return abrirCadastro();
+    try {
+      const url = await C.vincularGoogle(acesso, location.href);
+      try { sessionStorage.setItem('fk_google_vincular', '1'); } catch (e) { /* sem armazenamento: volta sem o aviso */ }
+      location.assign(url);
+    } catch (e) { aviso(t(e.codigo === 'desligado' ? 'app.google.desligado' : e.codigo === 'rede' ? 'app.banco.falhou' : 'app.google.falhou')); }
+  },
   tg_conectar: async () => {
     if (!acesso || !acesso.sessao) return abrirCadastro();
     const w = window.open('about:blank', '_blank');   // aberta já no toque, para o navegador não bloquear depois da espera
