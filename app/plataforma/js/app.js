@@ -1,29 +1,29 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=ff334bc';
-import * as T from './telas.js?v=ff334bc';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=ff334bc';
-import { cartuchosLiberados } from './recursos.mjs?v=ff334bc';
-import { apelidoValido } from './apelido.mjs?v=ff334bc';
-import { abrirCaixa } from './caixa.mjs?v=ff334bc';
-import { formatar, inserir, TETO_NOTA } from './editor.mjs?v=ff334bc';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=ff334bc';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=ff334bc';
-import { ESPECIES } from '../../pets/especies.mjs?v=ff334bc';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=ff334bc';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=ff334bc';
-import * as Estojo from './estojo.js?v=ff334bc';
-import * as C from './conta.js?v=ff334bc';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=ff334bc';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=ff334bc';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=ff334bc';
-import { telaDaAjuda } from './ajuda.mjs?v=ff334bc';
-import { retangulosDoQuadro } from './mini.mjs?v=ff334bc';
-import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=ff334bc';
-import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=ff334bc';
-import { sonsLigados, guardarSons } from './sons.mjs?v=ff334bc';
-import { passosDaTela } from './guia.mjs?v=ff334bc';
-import * as AS from './assistente.js?v=ff334bc';
-import { trocarEncarte, definirPaisAutor, corrigirPaisAutor, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=ff334bc';
+import * as D from './dados.js?v=4497e0c';
+import * as T from './telas.js?v=4497e0c';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=4497e0c';
+import { cartuchosLiberados } from './recursos.mjs?v=4497e0c';
+import { apelidoValido } from './apelido.mjs?v=4497e0c';
+import { abrirCaixa } from './caixa.mjs?v=4497e0c';
+import { formatar, inserir, TETO_NOTA } from './editor.mjs?v=4497e0c';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=4497e0c';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=4497e0c';
+import { ESPECIES } from '../../pets/especies.mjs?v=4497e0c';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=4497e0c';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=4497e0c';
+import * as Estojo from './estojo.js?v=4497e0c';
+import * as C from './conta.js?v=4497e0c';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=4497e0c';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=4497e0c';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=4497e0c';
+import { telaDaAjuda } from './ajuda.mjs?v=4497e0c';
+import { retangulosDoQuadro } from './mini.mjs?v=4497e0c';
+import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=4497e0c';
+import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=4497e0c';
+import { sonsLigados, guardarSons } from './sons.mjs?v=4497e0c';
+import { passosDaTela } from './guia.mjs?v=4497e0c';
+import * as AS from './assistente.js?v=4497e0c';
+import { trocarEncarte, definirPaisAutor, corrigirPaisAutor, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=4497e0c';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -459,7 +459,12 @@ const MAX_VOZ_S = 60;
 let gravador = null;
 function redesenharNova(focar = false) {
   if (!V.nova) return;
+  if (V.nova.foto) V.nova.foto.vista = vistaCf(V.nova.foto);
   abrirFolha(T.novaNota(E, V.nova));
+  if (V.nova.foto) {
+    montarFoto();
+    if (V.nova.foto.passo !== passoCfVisto) { passoCfVisto = V.nova.foto.passo; const h = $('#cfTitulo'); if (h) h.focus({ preventScroll: true }); }   // o leitor de tela anuncia o passo novo
+  }
   if (focar) { const ta = $('#folha [data-campo="nova_texto"]'); if (ta) { ta.focus(); const s = V.nova.sel || { ini: ta.value.length, fim: ta.value.length }; ta.setSelectionRange(s.ini, s.fim); } }
 }
 function lembrarSelecao() {
@@ -521,6 +526,183 @@ async function enviarVoz(blob) {
   else n.voz = { estado: 'erro', codigo: erro, blob: erro === 'transcricao' || erro === 'sessao' ? blob : null, max: r && r.max };   // longa: a fala passa do teto da nota e não é cortada
   redesenharNova();
 }
+// ---------- citação por foto (#812, etapa 2a) ----------
+// A citação nasce só da foto. O motor (leitura_foto.mjs, citacao_foto.mjs) só é carregado quando a folha abre, e o tesseract.js
+// (com o núcleo WASM e os dados de idioma, servidos do nosso domínio) só quando a pessoa escolhe a foto.
+// A FOTO NÃO É GUARDADA: o arquivo vira um ImageBitmap e depois o canvas endireitado, só na memória desta folha; nada vai para
+// localStorage, IndexedDB, cache, service worker, log ou relatório de erro (nem a imagem, nem o texto lido). Ao fechar a folha,
+// ao trocar de foto ou ao concluir, o canvas é zerado e o leitor encerrado. A IA (conferir e plano B) vem na etapa 2b.
+let LF = null, CF = null, passoCfVisto = null, leitorCf = null, fotoCf = null, progressoCf = null, arrastoCf = null;
+async function motorCf() {
+  if (!CF) [LF, CF] = await Promise.all([import('./leitura_foto.mjs'), import('./citacao_foto.mjs')]);
+}
+function soltarFoto() {
+  if (fotoCf) { try { fotoCf.width = 0; fotoCf.height = 0; } catch (e) { /* já solto */ } fotoCf = null; }
+  arrastoCf = null;
+}
+function encerrarLeitorCf() {
+  const l = leitorCf; leitorCf = null; progressoCf = null;
+  if (l) l.then((x) => x && x.encerrar()).catch(() => {});
+}
+function vistaCf(cf) {
+  if (!CF || !cf || !cf.linhas) return null;
+  const r = CF.resumo(cf);
+  return { texto: r.texto, n: r.n, caracteres: r.caracteres, teto: r.teto, longo: r.longo, podeConcluir: r.podeConcluir && !cf.erro, duvidas: r.qualidade.duvidas,
+    pedacos: CF.pedacosComDuvidas(r.texto, r.palavras, r.qualidade.duvidas), ajustes: CF.ajustesParaMostrar(r.ajustes) };
+}
+// Fim de um gesto (arrasto, toque na lista, Aumentar/Diminuir): é aqui, e só aqui, que a leitura ruim vira erro.
+function fimDoGesto(cf) {
+  cf.erro = cf.marcadas.size && CF.resumo(cf).qualidade.erro ? 'ruim' : null;
+}
+async function abrirCitacaoFoto(n) {
+  try { await motorCf(); } catch (e) { return aviso(t('app.cfoto.erro_leitor')); }
+  if (V.nova !== n) return;
+  n.foto = CF.novoEstado(n.livro); passoCfVisto = null;
+  redesenharNova();
+}
+function focarCf() {
+  const cf = V.nova && V.nova.foto; if (!cf) return;
+  const b = cf.lista ? $(`#folha .cf-pal[data-arg="${cf.foco ?? ''}"]`) || $('#folha .cf-pal') : null;
+  if (b) b.focus();
+}
+// Fotos grandes (12 MP) deixam a leitura lenta e pesam na memória: o lado maior fica em até 2.000 px. Foto pequena (de
+// mensagem, recortada) é ampliada até 2 vezes: letra miúda o leitor erra muito.
+function reduzirFoto(bmp) {
+  const lado = Math.max(bmp.width, bmp.height), esc2 = Math.min(2, 2000 / lado);
+  if (Math.abs(esc2 - 1) < 0.05) return bmp;
+  const c = document.createElement('canvas'); c.width = Math.round(bmp.width * esc2); c.height = Math.round(bmp.height * esc2);
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  return c;
+}
+// Endireita e, para a leitura, tira a cor: cada ponto fica com o canal mais claro, então o grifo de marca-texto (amarelo,
+// verde, rosa, azul) vira papel e a letra preta continua preta. A cópia com cor (corCf) é a que aparece e a que acha o grifo.
+let corCf = null;
+function endireitarCf(fonte) {
+  const r = LF.endireitarCanvas(fonte), cor = r.canvas, c = document.createElement('canvas');
+  c.width = cor.width; c.height = cor.height;
+  const ctx = c.getContext('2d', { willReadFrequently: true }); ctx.drawImage(cor, 0, 0);
+  const img = ctx.getImageData(0, 0, c.width, c.height), d = img.data;
+  for (let i = 0; i < d.length; i += 4) { const m = Math.max(d[i], d[i + 1], d[i + 2]); d[i] = d[i + 1] = d[i + 2] = m; }
+  ctx.putImageData(img, 0, 0);
+  if (corCf) corCf.width = 0;
+  corCf = cor;
+  return { canvas: c, graus: r.graus };
+}
+async function lerFotoCf(arquivo) {
+  const n = V.nova; if (!n || !n.foto || n.foto.lendo || !CF) return;
+  soltarFoto();
+  n.foto = { ...CF.novoEstado(n.livro), pagina: n.foto.pagina, lendo: true }; redesenharNova();
+  const erro = (codigo) => { if (V.nova !== n) return; n.foto = { ...CF.novoEstado(n.livro), erro: codigo }; redesenharNova(); };
+  if (arquivo.type && !arquivo.type.startsWith('image/')) return erro('imagem');
+  if (arquivo.size > 40 * 1024 * 1024) return erro('grande');   // acima disso o aparelho pode travar ao abrir a foto
+  let bmp, fonte;
+  try { bmp = await createImageBitmap(arquivo, { imageOrientation: 'from-image' }); fonte = reduzirFoto(bmp); } catch (e) { return erro('imagem'); }
+  if (fonte !== bmp) bmp.close();
+  progressoCf = (m) => {
+    if (!m || m.status !== 'recognizing text' || V.nova !== n || !n.foto.lendo) return;
+    n.foto.progresso = m.progress || 0; const el = $('#folha .cf-lendo');
+    if (el) el.lastChild.textContent = t('app.cfoto.lendo', { pct: num(Math.round(n.foto.progresso * 100)) });
+  };
+  let r;
+  try {
+    if (!leitorCf) { const p = LF.criarLeitor(linguaAtual(), { aoProgresso: (m) => progressoCf && progressoCf(m), endireitar: endireitarCf }); leitorCf = p; p.catch(() => { if (leitorCf === p) leitorCf = null; }); }
+    const leitor = await leitorCf;
+    r = await leitor.ler(fonte);
+  } catch (e) { if (fonte.close) fonte.close(); else { fonte.width = 0; } return erro('leitor'); }
+  if (fonte.close) fonte.close(); else if (fonte !== r.imagem) fonte.width = 0;
+  const cor = corCf; corCf = null; r.imagem.width = 0;   // a cópia sem cor só serviu à leitura
+  if (V.nova !== n || !cor) { if (cor) cor.width = 0; return; }
+  const w = cor.width, h = cor.height;
+  let achadas = new Set();
+  try { achadas = CF.trechoJaMarcado(cor.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data, w, h, r.linhas); } catch (e) { /* sem grifo achado: a pessoa marca */ }
+  fotoCf = cor;
+  n.foto = CF.comLeitura(n.foto, { linhas: r.linhas, largura: w, altura: h, achadas });
+  if (n.foto.erro === 'vazia') soltarFoto();
+  redesenharNova();
+}
+// Põe a foto (canvas) no lugar e liga o gesto. O canvas é o mesmo objeto em memória; só muda de lugar a cada desenho.
+function montarFoto() {
+  const cf = V.nova && V.nova.foto, caixa = $('#cfFoto'), palco = $('#cfPalco');
+  if (!cf || !caixa || !palco || !fotoCf) return;
+  fotoCf.classList.add('cf-canvas'); fotoCf.setAttribute('aria-hidden', 'true');
+  $('#cfQuadro').prepend(fotoCf);
+  ajustarFoto();
+  const ponto = (ev) => { const b = $('#cfQuadro').getBoundingClientRect(); return [((ev.clientX - b.left) * cf.largura) / b.width, ((ev.clientY - b.top) * cf.altura) / b.height]; };
+  const folga = () => { const hs = cf.linhas.flatMap((l) => l.palavras).map((p) => p.caixa.h).sort((a, b) => a - b); return (hs[Math.floor(hs.length / 2)] || 20) * 0.6; };
+  const svg = $('#cfMarcas'), vivo = $('#cfVivo'), textoVivo = $('#cfTextoVivo');
+  const pintar = (previa, sobre) => {
+    svg.innerHTML = T.cfMarcasSvg(cf, previa, sobre);
+    if (previa) { const r = CF.resumo({ ...cf, marcadas: previa }); vivo.textContent = r.n ? t('app.cfoto.marcadas', { n: num(r.n) }, r.n) : t('app.cfoto.nada'); if (textoVivo) textoVivo.textContent = r.texto; }
+  };
+  palco.onpointerdown = (ev) => {
+    if (ev.button > 0 || !ev.isPrimary) return;
+    const [x, y] = ponto(ev), id = CF.palavraNoPonto(cf.linhas, x, y, folga()); if (id == null) return;
+    ev.preventDefault(); palco.setPointerCapture(ev.pointerId);
+    arrastoCf = { inicio: id, previa: CF.arrastoAte(cf.linhas, cf.marcadas, id, id) }; pintar(arrastoCf.previa);
+  };
+  palco.onpointermove = (ev) => {
+    const [x, y] = ponto(ev);
+    if (!arrastoCf) { if (ev.pointerType === 'mouse') pintar(null, CF.palavraNoPonto(cf.linhas, x, y, folga())); return; }   // prévia mais clara antes de apertar
+    const id = CF.palavraNoPonto(cf.linhas, x, y, folga() * 3); if (id == null) return;
+    arrastoCf.previa = CF.arrastoAte(cf.linhas, cf.marcadas, arrastoCf.inicio, id); pintar(arrastoCf.previa);
+  };
+  const soltar = () => {
+    if (!arrastoCf) return;
+    cf.marcadas = arrastoCf.previa; cf.ancora = null; arrastoCf = null; cf.achado = false; fimDoGesto(cf);
+    redesenharNova();
+  };
+  palco.onpointerup = soltar; palco.onpointercancel = () => { arrastoCf = null; pintar(null); };
+  palco.onpointerleave = (ev) => { if (!arrastoCf && ev.pointerType === 'mouse') pintar(null); };
+}
+// Mostra só o recorte em volta do texto, o maior que couber; o quadro (foto + marcas) anda junto, então o toque continua certo.
+function ajustarFoto() {
+  const cf = V.nova && V.nova.foto, caixa = $('#cfFoto'), palco = $('#cfPalco'), quadro = $('#cfQuadro');
+  if (!cf || !caixa || !palco || !quadro || !cf.largura) return;
+  const r = CF.recorteDoTexto(cf.linhas, cf.largura, cf.altura), k = Math.min(palco.clientWidth / r.w, palco.clientHeight / r.h) || 0;
+  caixa.style.width = Math.floor(r.w * k) + 'px'; caixa.style.height = Math.floor(r.h * k) + 'px';
+  Object.assign(quadro.style, { width: cf.largura * k + 'px', height: cf.altura * k + 'px', left: -r.x * k + 'px', top: -r.y * k + 'px' });
+}
+addEventListener('resize', () => ajustarFoto());
+// A folha fechou ou passou a mostrar outra coisa: a foto e o texto lido somem da memória, e o leitor é encerrado.
+new MutationObserver(() => {
+  const f = $('#folha'); if (!f) return;
+  if (f.classList.contains('on') && f.querySelector('.cf')) return;
+  if (fotoCf || leitorCf || (V.nova && V.nova.foto)) { soltarFoto(); encerrarLeitorCf(); if (V.nova && V.nova.foto) V.nova = null; }
+}).observe($('#folha'), { attributes: true, attributeFilter: ['class'], childList: true });
+async function concluirCitacao() {
+  const n = V.nova, cf = n && n.foto; if (!cf || !cf.linhas || gravando) return;
+  const r = CF.resumo(cf);
+  if (r.qualidade.erro) { cf.erro = 'ruim'; return redesenharNova(); }
+  if (!r.podeConcluir) return;
+  const pos = D.posicaoDaCitacao(n.pagina);
+  if (comBanco()) {
+    gravando = true;
+    try {
+      const res = await anotar(acesso, { livro: n.livro, tipo: 'citacao', texto: r.texto, pagina: pos.pagina, cor: n.cor || 'amarelo', origem: 'foto_app', ...(pos.posicao ? { posicao: pos.posicao } : {}) });
+      if (res.erro === 'citacao_longa') return aviso(t('app.nova.longa', { max: num(D.TETO_CITACAO) }));
+      if (res.erro) return aviso(t('app.banco.registro_falhou'));
+      V.nova = null; fecharFolha(); await fila; await lerDoBanco(); ir('mais', 'mural'); aviso(t('app.nova.guardada'));
+    } catch (e) { falhou(e); } finally { gravando = false; }
+    return;
+  }
+  const item = D.guardarNota(E, { tipo: 'citacao', livroId: n.livro, texto: r.texto, pagina: n.pagina, cor: n.cor || 'amarelo' });
+  if (!item) return aviso(t('app.banco.registro_falhou'));
+  item.origem = 'foto_app'; V.nova = null; salvar(); fecharFolha(); ir('mais', 'mural'); aviso(t('app.nova.guardada'));
+}
+document.addEventListener('change', (ev) => {
+  if (ev.target.dataset && ev.target.dataset.campo === 'cf_arquivo') { const arq = ev.target.files && ev.target.files[0]; ev.target.value = ''; if (arq) lerFotoCf(arq); }
+});
+// Lista sem arrastar: setas andam de palavra em palavra; Shift com as setas aumenta ou diminui o trecho.
+document.addEventListener('keydown', (ev) => {
+  if (!ev.target.classList || !ev.target.classList.contains('cf-pal')) return;
+  const cf = V.nova && V.nova.foto; if (!cf || !cf.linhas || !['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(ev.key)) return;
+  ev.preventDefault();
+  const r = CF.tecla(cf.linhas, cf.marcadas, +ev.target.dataset.arg, ev);
+  const mudou = r.marcadas !== cf.marcadas; cf.foco = r.foco;
+  if (mudou) { cf.marcadas = r.marcadas; cf.ancora = null; fimDoGesto(cf); redesenharNova(); }
+  else { $('#folha .cf-pal[tabindex="0"]')?.setAttribute('tabindex', '-1'); }
+  const b = $(`#folha .cf-pal[data-arg="${r.foco}"]`); if (b) { b.setAttribute('tabindex', '0'); b.focus(); }
+});
 function abrirNotaGuardada(id) {
   const x = E.notas.find((k) => k.id === id); if (!x) return;
   V.nova = { tipo: 'nota', id: x.id, livro: x.livro_id, texto: x.texto || '', pagina: x.pagina || '', cor: 'amarelo', linhas: [], escrever: true, aba: 'escrever' };
@@ -529,6 +711,7 @@ function abrirNotaGuardada(id) {
 function abrirNova(tipo) {
   const livros = D.todosLivros(E).filter((l) => l.status !== 'a_ler');
   V.nova = { tipo, livro: (livros.find((l) => l.status === 'lendo') || livros[0] || {}).livro_id, cor: 'amarelo', linhas: [], texto: '', pagina: '' };
+  if (tipo === 'citacao') return abrirCitacaoFoto(V.nova);
   abrirFolha(T.novaNota(E, V.nova));
 }
 
@@ -1229,9 +1412,28 @@ const ACOES = {
     ta.focus(); ta.setSelectionRange(r.ini, r.fim); avisoNotaVazia();
   },
   nota_abrir: (a) => abrirNotaGuardada(a),
-  nova: (a) => abrirNova(a), foto: () => { V.nova.foto = true; V.nova.pagina = V.nova.pagina || 93; abrirFolha(T.novaNota(E, V.nova)); },
-  cor: (a) => { V.nova.cor = a; abrirFolha(T.novaNota(E, V.nova)); },
-  linha: (a, el) => { const i = +a, n = V.nova; n.linhas = n.linhas.includes(i) ? n.linhas.filter((x) => x !== i) : [...n.linhas, i].sort((x, y) => x - y); el.classList.toggle('on'); n.texto = n.linhas.map((k) => E.paginaFoto[k]).join(' '); $('[data-campo="nova_texto"]').value = n.texto; contarCitacao(); },
+  nova: (a) => abrirNova(a),
+  // Citação por foto (#812): os passos foto → marcar → conferir.
+  cf_outra: () => { const n = V.nova; if (!n || !n.foto) return; soltarFoto(); n.foto = CF.irPara(n.foto, 'foto'); redesenharNova(); },
+  cf_limpar: () => { const cf = V.nova && V.nova.foto; if (!cf) return; cf.marcadas = new Set(); cf.ancora = null; cf.erro = null; redesenharNova(); },
+  cf_lista: () => { const cf = V.nova && V.nova.foto; if (!cf) return; cf.lista = !cf.lista; redesenharNova(); focarCf(); },
+  cf_conferir: () => { const n = V.nova; if (!n || !n.foto) return; n.foto = CF.irPara(n.foto, 'conferir'); redesenharNova(); },
+  cf_refazer: () => { const n = V.nova; if (!n || !n.foto) return; n.foto = CF.irPara(n.foto, 'marcar'); redesenharNova(); },
+  cf_ponta: (a) => {
+    const cf = V.nova && V.nova.foto, p = { mais_inicio: ['inicio', 1], menos_inicio: ['inicio', -1], mais_fim: ['fim', 1], menos_fim: ['fim', -1] }[a];
+    if (!cf || !cf.linhas || !p) return; cf.marcadas = LF.moverPonta(cf.linhas, cf.marcadas, p[0], p[1]); cf.ancora = null; fimDoGesto(cf);
+    redesenharNova(); const b = $(`#folha [data-acao="cf_ponta"][data-arg="${a}"]`); if (b) b.focus();
+  },
+  cf_palavra: (a) => {
+    const cf = V.nova && V.nova.foto; if (!cf || !cf.linhas) return;
+    const r = CF.tocar(cf.linhas, cf.marcadas, cf.ancora, +a); cf.marcadas = r.marcadas; cf.ancora = r.ancora; cf.foco = +a; fimDoGesto(cf);
+    redesenharNova(); focarCf();
+  },
+  cf_cor: (a) => {
+    const n = V.nova; if (!n || !n.foto || !D.CORES_CITACAO.includes(a)) return; n.cor = a;
+    for (const b of document.querySelectorAll('#folha [data-acao="cf_cor"]')) b.setAttribute('aria-pressed', String(b.dataset.arg === a));   // sem redesenhar: o foco fica no chip
+  },
+  cf_concluir: () => concluirCitacao(),
   salvar_nova: async () => {
     const n = V.nova;
     if (n && n.id) {   // editar a nota guardada (#811)

@@ -107,9 +107,6 @@ nav.abas button[aria-selected=true]{color:var(--am)}
 .papel .fita{position:absolute;top:-7px;left:50%;width:56px;height:14px;transform:translateX(-50%) rotate(-3deg);opacity:.85}
 .papel blockquote{margin:0;display:block;font:16px/1.4 var(--nota);quotes:'“' '”'}
 .papel figcaption{align-items:center;display:flex;justify-content:space-between;margin-top:8px;font:8px var(--pixel);letter-spacing:.08em;color:#6b65a8}
-.marca-texto{background:var(--papel);color:#222;border-radius:6px;padding:14px 12px;font:16px/1.8 var(--nota);transform:rotate(-.6deg)}
-.marca-texto span{display:block;cursor:pointer;border-radius:3px;padding:0 2px}
-.marca-texto span.on{background:var(--hl,#ffe45c)}
 /* conquistas */
 .conq{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 8px;text-align:center}
 .conq .ic{width:56px;height:56px;margin:0 auto 6px;border-radius:12px;display:grid;place-items:center;font:20px var(--titulo);color:var(--noite);box-shadow:3px 3px 0 rgba(0,0,0,.35)}
@@ -1007,3 +1004,62 @@ blockquote.citacao p{margin:0}
 @media (prefers-reduced-motion:no-preference){.voz-caixa.gravando .voz-ponto,.voz-caixa:not(.erro):not(.pausado) .voz-ponto{animation:voz-pulso 1s ease-in-out infinite alternate}}
 @keyframes voz-pulso{from{opacity:1}to{opacity:.3}}
 .cartao.nota .comp-linha{position:relative;z-index:1}   /* o interruptor fica acima do botão que abre a nota (#811) */
+
+/* Citação por foto (#812): três passos sem rolagem. Na marcação a folha tem altura fixa e a foto ocupa o que sobra.
+   A marcação não é só cor: a palavra marcada também ganha um traço embaixo (e aria-pressed na lista). */
+.folha:has(.cf){overflow:hidden;height:90%;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+@media(min-width:900px){.folha:has(.cf){height:86vh;height:86dvh}}
+.cf{display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}
+.cf > *{flex:none}
+/* O meio rola por dentro quando a tela é baixa; o cabeçalho e o rodapé de botões ficam sempre à vista, nunca por cima de um campo. */
+.cf > .cf-meio{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px;padding:2px}
+.cf-meio > *{flex:none}
+.cf-rodape{padding-top:8px;border-top:1px solid rgba(201,194,255,.15)}
+.cf-cab{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.cf-cab .rot{width:100%}
+.folha .cf-titulo{font:22px var(--nota);color:#fff;flex:1}
+.cf-passos{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.cf-passos li{width:22px;height:6px;border-radius:3px;background:rgba(201,194,255,.25)}
+.cf-passos li.feito{background:var(--lc)}.cf-passos li.on{background:var(--am)}
+.cf-botoes{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cf-botoes .btn:last-child{margin-left:auto}
+.cf-botoes .btn{flex:0 1 auto;white-space:normal;text-align:center}
+.cf-passo-foto .cf-botoes{flex-direction:column;align-items:stretch}.cf-passo-foto .cf-botoes .btn:last-child{margin-left:0}
+.cf-arquivo{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;cursor:pointer}
+.cf-arquivo input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.cf-arquivo:focus-within{outline:3px solid var(--am);outline-offset:2px}
+.cf-arquivo.desl{opacity:.5;pointer-events:none}
+.cf-lendo{display:flex;align-items:center;gap:8px;color:var(--tx2)}
+.cf-dica{font-size:13px}
+.cf-meio > .cf-palco{flex:1 1 auto;min-height:150px}
+.cf-palco{display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none;
+  cursor:url("data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' width='24' height='24'%3E%3Cpath d='M4 20l3-1 11-11-2-2L5 17z' fill='%23ffe45c' stroke='%231d1b3a' stroke-width='1.5'/%3E%3Cpath d='M3 22h8' stroke='%23ffe45c' stroke-width='3'/%3E%3C/svg%3E") 3 21,crosshair}
+.cf-foto{position:relative;border-radius:8px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.4);background:#fff}
+.cf-quadro{position:absolute}
+.cf-quadro .cf-canvas{display:block;width:100%;height:100%}
+.cf-quadro svg{position:absolute;inset:0;width:100%;height:100%}
+.cf-foto rect{fill:transparent;stroke:rgba(143,130,255,.35);stroke-width:1px;vector-effect:non-scaling-stroke}
+.cf-foto rect.sobre{fill:rgba(255,228,92,.22)}
+.cf-foto rect.previa{fill:rgba(255,228,92,.38);stroke:none}
+.cf-foto rect.on{fill:rgba(255,214,0,.5);stroke:none;mix-blend-mode:multiply}
+.cf-foto rect.tirando{fill:rgba(232,90,60,.18);stroke:var(--coral);stroke-dasharray:3 2}
+.cf-foto line{stroke:#c27a00;stroke-width:2px;vector-effect:non-scaling-stroke}
+.cf-vivo{font-size:13px;color:var(--tx2)}
+.cf-texto-vivo{background:var(--papel);color:#222;border-radius:6px;padding:6px 10px;font:15px/1.35 var(--nota);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
+.cf-texto-vivo:empty{display:none}
+.cf-pontas{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cf-pontas .btn{padding-left:4px;padding-right:4px;min-height:44px}
+.cf-meio > .cf-lista{flex:1 1 auto;min-height:150px}
+.cf-lista{overflow-y:auto;background:var(--papel);color:#222;border-radius:8px;padding:8px 10px;font:16px/2 var(--nota)}
+.cf-linha{margin:0}
+.cf-pal{border:0;background:none;color:inherit;font:inherit;padding:2px 4px;min-height:44px;min-width:32px;border-radius:4px;border-bottom:2px solid transparent}
+.cf-pal.on{background:#ffe45c;border-bottom-color:#c27a00}
+.cf-pal.ancora{outline:2px dashed var(--coral)}
+.cf-pal:focus-visible{outline:3px solid var(--tinta);outline-offset:1px}
+.cf-caixa{margin:0;background:var(--papel);color:#222;border-radius:8px;padding:12px 14px;font:17px/1.5 var(--nota);max-height:34vh;max-height:34dvh;min-height:3em;overflow-y:auto;white-space:pre-wrap}
+.cf-duvida{background:#ffd9c7;color:#1d1b3a;font-weight:700;text-decoration:underline wavy #b8361c;text-decoration-thickness:2px;text-underline-offset:3px}
+.cf-ajustes{font-size:13px}.cf-ajustes summary{cursor:pointer;min-height:32px;display:flex;align-items:center}.cf-ajustes ul{margin:4px 0 0;padding-left:18px;max-height:5.5em;overflow-y:auto}
+.cf-titulo:focus{outline:0}
+@media (prefers-reduced-motion:reduce){.cf *{transition:none!important;animation:none!important}}
+.cf-nota{font-size:13px}
+.cf-cores{margin:0;gap:6px}.cf-cores .chip.cit-cor{padding:0 10px;font-size:12px}

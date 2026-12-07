@@ -1216,13 +1216,6 @@
       "citacao": "New quote",
       "nota": "New note",
       "livro": "BOOK",
-      "foto": "Snap the page",
-      "foto_dica": "Tap the lines to highlight the passage.",
-      "cor_amarelo": "YELLOW",
-      "cor_verde": "GREEN",
-      "cor_rosa": "PINK",
-      "cor_azul": "BLUE",
-      "trecho": "PASSAGE",
       "sua_nota": "YOUR NOTE",
       "pagina": "PAGE",
       "vazio": "Write or highlight the passage",
@@ -1241,7 +1234,14 @@
       "guardar_vazio": "Write or speak the note to save it.",
       "abrir": "Open the note on {livro} to edit",
       "editada": "Note updated",
-      "nota_longa": "The note has {n} characters and the maximum is {max}. Shorten it or split it into two notes to save."
+      "nota_longa": "The note has {n} characters and the maximum is {max}. Shorten it or split it into two notes to save.",
+      "cor_amarelo": "YELLOW",
+      "cor_azul": "BLUE",
+      "cor_rosa": "PINK",
+      "cor_verde": "GREEN",
+      "foto": "Snap the page",
+      "foto_dica": "Tap the lines to highlight the passage.",
+      "trecho": "PASSAGE"
     },
     "pilhas": {
       "pilha": "AA battery: tap to insert",
@@ -2116,7 +2116,7 @@
         },
         "u_nova": {
           "t": "New quote",
-          "d": "Pick the book, type the passage or photograph the page and tap the lines to highlight them. The position field takes a page, chapter or percentage; the card shows “p.” only for a number. Pick the color and save."
+          "d": "A quote comes from a photo of the book, the Kindle or the screen, in three steps: photo, mark and check. There is no box to type in: the text is what the photo shows."
         },
         "o_lista": {
           "t": "Your notes",
@@ -2261,6 +2261,18 @@
         "o_editor": {
           "t": "Write and Preview",
           "d": "In Write, Heading, Bold and List act where the cursor is or on the selected text. Preview shows the formatted note. Save only lights up when the note has text."
+        },
+        "u_foto": {
+          "t": "Step 1: the photo",
+          "d": "Choose the book and tap Take photo or Choose from gallery. It is read on your device, without AI, and the photo is not kept anywhere. If the page already has a highlighted passage or a Kindle selection, it comes marked. If the reading is poor, a warning appears: tap Take another photo, with the page straight, up close and without glare."
+        },
+        "u_marcar": {
+          "t": "Step 2: mark",
+          "d": "Touch and hold a word and drag: the mark grows word by word; starting on a marked word removes it. With a mouse, the word under the pointer gets lighter before you press. Without dragging: open the Word list and tap the first and the last word (on a keyboard, arrows move and Shift with the arrows grows or shrinks), or use + and − at the start and at the end. If the passage reads poorly, tap Mark another passage or Take another photo. Then tap Check."
+        },
+        "u_conferir": {
+          "t": "Step 3: check",
+          "d": "The box shows the text that was read, and it cannot be edited. Uncertain words are highlighted and the automatic fixes (split word joined, verse numbers removed, […]) are in a summary that opens when tapped. If something came out wrong, tap Redo the marking or take another photo. Choose the highlighter color (you can change it later on the Quote wall). If it is right, add the page, chapter or percentage (optional) and tap Finish quote. The maximum is 1,000 characters: above that, mark less."
         }
       }
     },
@@ -2315,6 +2327,64 @@
         "menor": "Voice notes are for adults only. Type the note.",
         "sessao": "Your sign-in expired. Sign in again and retry: your recording is still here.",
         "longa": "Your speech became a text longer than {max} characters, the note maximum. Record in shorter parts."
+      }
+    },
+    "cfoto": {
+      "passo": "Step {n} of 3",
+      "t_foto": "Photo of the passage",
+      "t_marcar": "Mark the passage",
+      "t_conferir": "Check the quote",
+      "foto_texto": "Take a photo of the page, the Kindle or the screen, or pick one from your gallery. It is read on your device and the photo is not kept.",
+      "grifo_dica": "If the passage is already highlighted or selected on the Kindle, it comes marked.",
+      "tirar": "Take photo",
+      "galeria": "Choose from gallery",
+      "carregando": "Getting the reader ready…",
+      "lendo": "Reading the photo on your device… {pct}%",
+      "foto_alt": "Photo with the words that were read. To mark without dragging, use the word list.",
+      "marcar_dica": "Touch and hold a word and drag to mark. Starting on a marked word removes the mark.",
+      "achado": "The photo already had a marked passage. Adjust it if needed.",
+      "lista": "Word list",
+      "ver_foto": "See the photo",
+      "lista_dica": "Tap the first and the last word of the passage.",
+      "ajustar": "Adjust the ends of the passage",
+      "mais_inicio": "+ at the start",
+      "menos_inicio": "− at the start",
+      "menos_fim": "− at the end",
+      "mais_fim": "+ at the end",
+      "marcadas": {
+        "um": "{n} word marked",
+        "outros": "{n} words marked"
+      },
+      "nada": "No words marked.",
+      "conferir": "Check",
+      "outra_foto": "Take another photo",
+      "marcar_outro": "Mark another passage",
+      "caixa": "Text from the book (cannot be edited)",
+      "duvida": "Words highlighted in orange, with a wavy underline, were uncertain. If one came out wrong, redo the marking or take another photo.",
+      "duvida_uma": "Uncertain word",
+      "ajustes": "Automatic fixes",
+      "ajuste_hifen": "Joined the word split at the end of the line: {palavras}.",
+      "ajuste_versiculo": {
+        "um": "Removed {n} verse number.",
+        "outros": "Removed {n} verse numbers."
+      },
+      "ajuste_corte": "Added […] where the passage cuts a sentence.",
+      "longa": "Over {max} characters ({n}). Mark less.",
+      "refazer": "Redo the marking",
+      "concluir": "Finish quote",
+      "erro_ruim": "I couldn't read this passage well. Take another photo with the page straight, up close, in good light and without glare.",
+      "erro_vazia": "I found no text in this photo. Take another photo with the page straight, up close and in good light.",
+      "erro_leitor": "This device couldn't start the reading. Try again or take another photo.",
+      "erro_imagem": "I couldn't open this image. Choose another photo.",
+      "lista_teclas": "On a keyboard, arrow keys move from word to word and Shift with the arrows grows or shrinks the passage.",
+      "erro_grande": "This photo is too large to read. Take another photo or choose a smaller one.",
+      "rot_mais_inicio": "Grow the passage at the start",
+      "rot_menos_inicio": "Shrink the passage at the start",
+      "rot_menos_fim": "Shrink the passage at the end",
+      "rot_mais_fim": "Grow the passage at the end",
+      "ajustes_n": {
+        "um": "{n} automatic fix",
+        "outros": "{n} automatic fixes"
       }
     }
   },

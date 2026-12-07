@@ -1216,13 +1216,6 @@
       "citacao": "Nueva cita",
       "nota": "Nueva nota",
       "livro": "LIBRO",
-      "foto": "Fotografiar la página",
-      "foto_dica": "Toca las líneas para marcar el pasaje.",
-      "cor_amarelo": "AMARILLO",
-      "cor_verde": "VERDE",
-      "cor_rosa": "ROSA",
-      "cor_azul": "AZUL",
-      "trecho": "PASAJE",
       "sua_nota": "TU NOTA",
       "pagina": "PÁGINA",
       "vazio": "Escribe o marca el pasaje",
@@ -1241,7 +1234,14 @@
       "guardar_vazio": "Escribe o di la nota para poder guardarla.",
       "abrir": "Abrir la nota de {livro} para editar",
       "editada": "Nota actualizada",
-      "nota_longa": "La nota tiene {n} caracteres y el máximo es {max}. Acórtala o divídela en dos notas para guardar."
+      "nota_longa": "La nota tiene {n} caracteres y el máximo es {max}. Acórtala o divídela en dos notas para guardar.",
+      "cor_amarelo": "AMARILLO",
+      "cor_azul": "AZUL",
+      "cor_rosa": "ROSA",
+      "cor_verde": "VERDE",
+      "foto": "Fotografiar la página",
+      "foto_dica": "Toca las líneas para marcar el pasaje.",
+      "trecho": "PASAJE"
     },
     "pilhas": {
       "pilha": "Pila AA: toca para ponerla",
@@ -2116,7 +2116,7 @@
         },
         "u_nova": {
           "t": "Nueva cita",
-          "d": "Elige el libro, escribe el fragmento o fotografía la página y toca las líneas para marcarlas. En el campo de posición vale página, capítulo o porcentaje; la tarjeta muestra “p.” solo cuando es número. Elige el color y guarda."
+          "d": "La cita nace de una foto del libro, del Kindle o de la pantalla, en tres pasos: foto, marcar y revisar. No hay caja para escribir: el texto es lo que muestra la foto."
         },
         "o_lista": {
           "t": "Tus notas",
@@ -2261,6 +2261,18 @@
         "o_editor": {
           "t": "Escribir y Ver",
           "d": "En Escribir, Título, Negrita y Lista actúan donde está el cursor o en el texto seleccionado. En Ver, la nota aparece con formato. Guardar solo se enciende cuando la nota tiene texto."
+        },
+        "u_foto": {
+          "t": "Paso 1: la foto",
+          "d": "Elige el libro y toca Tomar foto o Elegir de la galería. La lectura se hace en tu dispositivo, sin IA, y la foto no se guarda en ningún lugar. Si la página ya tiene un fragmento subrayado o seleccionado en el Kindle, ya viene marcado. Si la lectura sale mal, aparece un aviso: toca Tomar otra foto, con la página recta, de cerca y sin reflejos."
+        },
+        "u_marcar": {
+          "t": "Paso 2: marcar",
+          "d": "Mantén el dedo sobre una palabra y arrastra: la marca avanza palabra por palabra; empezar en una palabra marcada la quita. Con el ratón, la palabra bajo el cursor se aclara antes de pulsar. Sin arrastrar: abre la Lista de palabras y toca la primera y la última palabra (con el teclado, las flechas avanzan y Shift con las flechas aumenta o reduce), o usa + y − al inicio y al final. Si el fragmento se lee mal, toca Marcar otro fragmento o Tomar otra foto. Luego toca Revisar."
+        },
+        "u_conferir": {
+          "t": "Paso 3: revisar",
+          "d": "La caja muestra el texto leído, que no se puede editar. Las palabras en duda aparecen resaltadas y los ajustes automáticos (palabra cortada unida, versículos quitados, […]) quedan en un resumen que se abre al tocar. Si algo salió mal, toca Rehacer la marca o toma otra foto. Elige el color del marcador (se puede cambiar después en el mural). Si está bien, indica la página, el capítulo o el porcentaje (opcional) y toca Terminar cita. El máximo es 1.000 caracteres: si pasa de eso, marca menos."
         }
       }
     },
@@ -2315,6 +2327,64 @@
         "menor": "La nota por voz es solo para mayores de edad. Escribe la nota.",
         "sessao": "Tu sesión venció. Entra de nuevo e inténtalo otra vez: tu grabación sigue aquí.",
         "longa": "Tu voz se convirtió en un texto de más de {max} caracteres, el máximo de la nota. Graba en partes más cortas."
+      }
+    },
+    "cfoto": {
+      "passo": "Paso {n} de 3",
+      "t_foto": "Foto del fragmento",
+      "t_marcar": "Marca el fragmento",
+      "t_conferir": "Revisa la cita",
+      "foto_texto": "Toma una foto de la página, del Kindle o de la pantalla, o elige una de la galería. La lectura se hace en tu dispositivo y la foto no se guarda.",
+      "grifo_dica": "Si el fragmento ya está subrayado o seleccionado en el Kindle, ya viene marcado.",
+      "tirar": "Tomar foto",
+      "galeria": "Elegir de la galería",
+      "carregando": "Preparando la lectura…",
+      "lendo": "Leyendo la foto en el dispositivo… {pct}%",
+      "foto_alt": "Foto con las palabras leídas. Para marcar sin arrastrar, usa la lista de palabras.",
+      "marcar_dica": "Mantén el dedo sobre una palabra y arrastra para marcar. Empezar en una palabra marcada quita la marca.",
+      "achado": "La foto ya traía un fragmento marcado. Ajústalo si hace falta.",
+      "lista": "Lista de palabras",
+      "ver_foto": "Ver la foto",
+      "lista_dica": "Toca la primera y la última palabra del fragmento.",
+      "ajustar": "Ajustar los extremos del fragmento",
+      "mais_inicio": "+ al inicio",
+      "menos_inicio": "− al inicio",
+      "menos_fim": "− al final",
+      "mais_fim": "+ al final",
+      "marcadas": {
+        "um": "{n} palabra marcada",
+        "outros": "{n} palabras marcadas"
+      },
+      "nada": "Ninguna palabra marcada.",
+      "conferir": "Revisar",
+      "outra_foto": "Tomar otra foto",
+      "marcar_outro": "Marcar otro fragmento",
+      "caixa": "Texto del libro (no se puede editar)",
+      "duvida": "Las palabras resaltadas en naranja, con subrayado ondulado, quedaron en duda. Si alguna salió mal, rehaz la marca o toma otra foto.",
+      "duvida_uma": "Palabra en duda",
+      "ajustes": "Ajustes automáticos",
+      "ajuste_hifen": "Uní la palabra cortada al final de la línea: {palavras}.",
+      "ajuste_versiculo": {
+        "um": "Quité {n} número de versículo.",
+        "outros": "Quité {n} números de versículo."
+      },
+      "ajuste_corte": "Puse […] donde el fragmento corta la frase.",
+      "longa": "Pasa de {max} caracteres ({n}). Marca menos.",
+      "refazer": "Rehacer la marca",
+      "concluir": "Terminar cita",
+      "erro_ruim": "No pude leer bien este fragmento. Toma otra foto con la página recta, de cerca, con buena luz y sin reflejos.",
+      "erro_vazia": "No encontré texto en esta foto. Toma otra foto con la página recta, de cerca y con buena luz.",
+      "erro_leitor": "Este dispositivo no pudo iniciar la lectura. Inténtalo de nuevo o toma otra foto.",
+      "erro_imagem": "No pude abrir esta imagen. Elige otra foto.",
+      "lista_teclas": "Con el teclado, las flechas van de palabra en palabra y Shift con las flechas aumenta o reduce el fragmento.",
+      "erro_grande": "Esta foto es demasiado grande para leer. Toma otra foto o elige una más pequeña.",
+      "rot_mais_inicio": "Aumentar el fragmento al inicio",
+      "rot_menos_inicio": "Reducir el fragmento al inicio",
+      "rot_menos_fim": "Reducir el fragmento al final",
+      "rot_mais_fim": "Aumentar el fragmento al final",
+      "ajustes_n": {
+        "um": "{n} ajuste automático",
+        "outros": "{n} ajustes automáticos"
       }
     }
   },
