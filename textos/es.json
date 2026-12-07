@@ -1672,6 +1672,39 @@
       "entrar": "Entrar o crear cuenta",
       "saiu": "Saliste. Entra de nuevo cuando quieras."
     },
+    "recursos": {
+      "titulo": "Funciones opcionales",
+      "intro": "Cada función empieza apagada y solo se activa con tu consentimiento. La apagas cuando quieras, sin dar motivo.",
+      "ia_t": "Preguntas con IA",
+      "ia_d": "Completa la ficha de los libros (sinopsis, año, páginas), responde preguntas y lee fotos de página. Lo que se use va a Google (Gemini).",
+      "voz_t": "Conversación por voz",
+      "voz_d": "Hablas con la mascota y ella responde hablando. Tu audio y su respuesta van a Google (Gemini).",
+      "memoria_t": "Memoria de la mascota",
+      "memoria_d": "La mascota guarda un resumen de las conversaciones para recordarlas después.",
+      "ligado": "Activada",
+      "desligado": "Apagada",
+      "ligado_desde": "Activada desde {data}",
+      "renovar": "Pide un nuevo consentimiento",
+      "menor": "Estas funciones solo valen para mayores de 18 años.",
+      "carregando": "Leyendo tus consentimientos…",
+      "erro_ler": "No pude leer tus consentimientos ahora. Inténtalo más tarde.",
+      "erro_mudar": "No pude cambiarlo ahora. No se cambió nada.",
+      "ligar_titulo": "Activar: {recurso}",
+      "desligar_titulo": "Apagar: {recurso}",
+      "ia_texto": "Para completar la ficha de los libros y responder, se envían a Google (Gemini): el título y el autor de los libros, el texto de tus preguntas y frases sueltas (como “paré en la 150 de Stoner”), tus notas y citas, y las fotos de página o de pasaje que envíes. No guardamos la pregunta, la respuesta ni la foto.",
+      "voz_texto": "Para escuchar y responder, tu audio y la respuesta de la mascota se envían a Google (Gemini). Solo guardamos el texto de la conversación, hasta 90 días; el audio no se guarda.",
+      "memoria_texto": "La mascota guarda un resumen de las conversaciones para recordarlas después. El resumen queda en tu cuenta y solo tú lo ves.",
+      "rodape_telegram": "Si usas Telegram, él guarda sus propias copias de tus mensajes: apagar aquí no las borra allá.",
+      "aceito": "Acepto y activar",
+      "agora_nao": "Ahora no",
+      "desligar": "Apagar",
+      "manter": "Mantener activada",
+      "apaga_ia": "Apagar no borra nada tuyo: no se guarda ninguna pregunta, respuesta ni foto. Las fichas vuelven a usar solo Google Books y Open Library.",
+      "apaga_voz": "Apagar borra las frases de la conversación con la mascota y las notas de voz guardadas. Tu cuenta y tus lecturas se quedan.",
+      "apaga_memoria": "Apagar borra la memoria de la mascota. Tu cuenta y tus lecturas se quedan.",
+      "ligou": "Activada: {recurso}.",
+      "desligou": "Apagada: {recurso}."
+    },
     "aviso": {
       "titulo": "Avisos",
       "instalar_texto": "Al instalar un roteiro, la app avisa que pasa a ser el actual.",
@@ -2012,6 +2045,10 @@
         "j_meta": {
           "t": "Meta diaria",
           "d": "Toca una de las opciones para elegir cuántos minutos al día quieres leer (o ninguna). El texto de abajo muestra la meta y la hora del recordatorio; la hora se cambia en el perfil."
+        },
+        "j_recursos": {
+          "t": "Funciones opcionales",
+          "d": "Cada interruptor activa o apaga una función: preguntas con IA, conversación por voz y memoria de la mascota. Al tocar se abre un texto que dice qué sale de la app y a dónde va; solo se activa después de tu consentimiento. Apagar vale al instante y borra lo que la función había guardado."
         },
         "j_telegram": {
           "t": "Telegram",

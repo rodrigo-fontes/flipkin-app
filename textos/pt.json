@@ -1672,6 +1672,39 @@
       "entrar": "Entrar ou criar conta",
       "saiu": "Você saiu. Entre de novo quando quiser."
     },
+    "recursos": {
+      "titulo": "Recursos opcionais",
+      "intro": "Cada recurso começa desligado e só liga com o seu aceite. Você desliga quando quiser, sem dar motivo.",
+      "ia_t": "Perguntas com IA",
+      "ia_d": "Completa a ficha dos livros (sinopse, ano, páginas), responde perguntas e lê fotos de página. O que for usado vai ao Google (Gemini).",
+      "voz_t": "Conversa por voz",
+      "voz_d": "Você fala com o pet e ele responde falando. O áudio e a resposta vão ao Google (Gemini).",
+      "memoria_t": "Memória do pet",
+      "memoria_d": "O pet guarda um resumo das conversas para lembrar delas depois.",
+      "ligado": "Ligado",
+      "desligado": "Desligado",
+      "ligado_desde": "Ligado desde {data}",
+      "renovar": "Pede um novo aceite",
+      "menor": "Estes recursos só valem para maiores de 18 anos.",
+      "carregando": "Lendo os seus aceites…",
+      "erro_ler": "Não consegui ler os seus aceites agora. Tente de novo mais tarde.",
+      "erro_mudar": "Não consegui mudar agora. Nada foi alterado.",
+      "ligar_titulo": "Ligar: {recurso}",
+      "desligar_titulo": "Desligar: {recurso}",
+      "ia_texto": "Para completar a ficha dos livros e responder, são enviados ao Google (Gemini): o título e o autor dos livros, o texto das suas perguntas e frases soltas (como “parei na 150 do Stoner”), as suas notas e citações, e as fotos de página ou de trecho que você mandar. Não guardamos a pergunta, a resposta nem a foto.",
+      "voz_texto": "Para ouvir e responder, o seu áudio e a resposta do pet são enviados ao Google (Gemini). Guardamos só o texto da conversa, por até 90 dias; o áudio não fica conosco.",
+      "memoria_texto": "O pet guarda um resumo das conversas para lembrar delas depois. O resumo fica na sua conta e só você o vê.",
+      "rodape_telegram": "Se você usa o Telegram, ele guarda as próprias cópias das suas mensagens: desligar aqui não apaga lá.",
+      "aceito": "Aceito e ligar",
+      "agora_nao": "Agora não",
+      "desligar": "Desligar",
+      "manter": "Manter ligado",
+      "apaga_ia": "Desligar não apaga nada seu: nenhuma pergunta, resposta ou foto é guardada. As fichas voltam a usar só Google Books e Open Library.",
+      "apaga_voz": "Desligar apaga as falas da conversa com o pet e as notas de voz guardadas. Sua conta e suas leituras ficam.",
+      "apaga_memoria": "Desligar apaga a memória do pet. Sua conta e suas leituras ficam.",
+      "ligou": "Ligado: {recurso}.",
+      "desligou": "Desligado: {recurso}."
+    },
     "aviso": {
       "titulo": "Avisos",
       "instalar_texto": "Ao instalar um roteiro, o app avisa que ele passa a ser o atual.",
@@ -2012,6 +2045,10 @@
         "j_meta": {
           "t": "Meta diária",
           "d": "Toque numa das opções para escolher quantos minutos por dia quer ler (ou nenhuma). O texto abaixo mostra a meta e a hora do lembrete; a hora se muda no perfil."
+        },
+        "j_recursos": {
+          "t": "Recursos opcionais",
+          "d": "Cada interruptor liga ou desliga um recurso: perguntas com IA, conversa por voz e memória do pet. Tocar abre um texto que diz o que sai do app e para quem; só liga depois do seu aceite. Desligar vale na hora e apaga o que o recurso tinha guardado."
         },
         "j_telegram": {
           "t": "Telegram",

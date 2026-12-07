@@ -2,7 +2,7 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link da /traca),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=ebbc9a1';
+import { PAGINA_FOTO } from './exemplo.mjs?v=e8b13f2';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -81,6 +81,10 @@ export const escolherCapaNoBanco = (acesso, livro, url, sem, buscar = globalThis
 // Painel do administrador (#652), só do dono: valor { secao: 'ping' | 'painel' | 'pessoas', busca?, limite?, desloc? } → { secao, dados, servidor_ms, frio }.
 export const painelAdmin = (acesso, valor, buscar = globalThis.fetch) => pedir(acesso, { acao: 'admin', valor }, buscar).then((d) => d.resultado);
 export const painelDeUso = (acesso, buscar = globalThis.fetch) => pedir(acesso, { acao: 'painel_uso' }, buscar).then((d) => d.resultado);
+// Aceites dos recursos opcionais (#689): { recursos: { voz|ia|memoria: { ativo, dado_em, retirado_em, precisa_renovar } }, menor } e a mudança
+// ({ recurso, ativo, mudou, apagado? } ou { erro: 'menor' | ... }). Retirar apaga o que o recurso guardou.
+export const consentimentosDoBanco = (acesso, buscar = globalThis.fetch) => pedir(acesso, { acao: 'consentimentos' }, buscar).then((d) => d.resultado);
+export const mudarConsentimento = (acesso, recurso, acao, buscar = globalThis.fetch) => pedir(acesso, { acao: 'consentir', valor: { recurso, acao } }, buscar).then((d) => d.resultado);
 // acao: pausar | retomar | abandonar | terminar | comecar
 export const mudarLivro = (acesso, livro, acao, buscar = globalThis.fetch) => pedir(acesso, { acao: 'livro', valor: { livro, acao } }, buscar).then((d) => d.resultado);
 

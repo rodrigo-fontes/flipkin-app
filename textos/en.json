@@ -1672,6 +1672,39 @@
       "entrar": "Sign in or create an account",
       "saiu": "You signed out. Sign in again whenever you like."
     },
+    "recursos": {
+      "titulo": "Optional features",
+      "intro": "Each feature starts off and only turns on with your consent. You can turn it off any time, no reason needed.",
+      "ia_t": "AI questions",
+      "ia_d": "Fills in the book sheet (synopsis, year, pages), answers questions and reads page photos. What is used goes to Google (Gemini).",
+      "voz_t": "Voice chat",
+      "voz_d": "You talk to the pet and it talks back. Your audio and its reply go to Google (Gemini).",
+      "memoria_t": "Pet memory",
+      "memoria_d": "The pet keeps a summary of your chats to remember them later.",
+      "ligado": "On",
+      "desligado": "Off",
+      "ligado_desde": "On since {data}",
+      "renovar": "Needs a new consent",
+      "menor": "These features are only for people over 18.",
+      "carregando": "Reading your consents…",
+      "erro_ler": "I could not read your consents right now. Try again later.",
+      "erro_mudar": "I could not change it right now. Nothing was changed.",
+      "ligar_titulo": "Turn on: {recurso}",
+      "desligar_titulo": "Turn off: {recurso}",
+      "ia_texto": "To fill in book sheets and answer, these are sent to Google (Gemini): the title and author of books, the text of your questions and loose sentences (like “I stopped at page 150 of Stoner”), your notes and quotes, and the page or passage photos you send. We do not keep the question, the answer or the photo.",
+      "voz_texto": "To listen and answer, your audio and the pet’s reply are sent to Google (Gemini). We only keep the text of the conversation, for up to 90 days; the audio is not kept.",
+      "memoria_texto": "The pet keeps a summary of your chats to remember them later. The summary stays in your account and only you see it.",
+      "rodape_telegram": "If you use Telegram, it keeps its own copies of your messages: turning this off here does not delete them there.",
+      "aceito": "I agree, turn on",
+      "agora_nao": "Not now",
+      "desligar": "Turn off",
+      "manter": "Keep on",
+      "apaga_ia": "Turning it off deletes nothing of yours: no question, answer or photo is kept. Book sheets go back to using only Google Books and Open Library.",
+      "apaga_voz": "Turning it off deletes the pet chat lines and the voice notes that were kept. Your account and readings stay.",
+      "apaga_memoria": "Turning it off deletes the pet’s memory. Your account and readings stay.",
+      "ligou": "On: {recurso}.",
+      "desligou": "Off: {recurso}."
+    },
     "aviso": {
       "titulo": "Notices",
       "instalar_texto": "When you install a roteiro, the app warns you that it becomes the current one.",
@@ -2012,6 +2045,10 @@
         "j_meta": {
           "t": "Daily goal",
           "d": "Tap one of the options to choose how many minutes a day you want to read (or none). The text below shows the goal and the reminder time; change the time in your profile."
+        },
+        "j_recursos": {
+          "t": "Optional features",
+          "d": "Each switch turns a feature on or off: AI questions, voice chat and pet memory. Tapping opens a text saying what leaves the app and where it goes; it only turns on after you agree. Turning off takes effect at once and deletes what the feature had kept."
         },
         "j_telegram": {
           "t": "Telegram",

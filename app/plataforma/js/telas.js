@@ -1,15 +1,15 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=ebbc9a1';
-import * as D from './dados.js?v=ebbc9a1';
-import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=ebbc9a1';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=ebbc9a1';
-import { t, num, data, diasDaSemana } from './textos.js?v=ebbc9a1';
-import { esc } from './ui.js?v=ebbc9a1';
-import { ESPECIES } from '../../pets/especies.mjs?v=ebbc9a1';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=ebbc9a1';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=ebbc9a1';
-import { VERSAO_APP } from './versoes.mjs?v=ebbc9a1';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=e8b13f2';
+import * as D from './dados.js?v=e8b13f2';
+import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=e8b13f2';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=e8b13f2';
+import { t, num, data, diasDaSemana } from './textos.js?v=e8b13f2';
+import { esc } from './ui.js?v=e8b13f2';
+import { ESPECIES } from '../../pets/especies.mjs?v=e8b13f2';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=e8b13f2';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=e8b13f2';
+import { VERSAO_APP } from './versoes.mjs?v=e8b13f2';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -18,6 +18,32 @@ export function usarForma(f) { forma = f; }
 let tg = { logado: false, ligado: null, esperando: false };
 let painelDono = null;
 export function usarPainel(p) { painelDono = p && typeof p === 'object' ? p : null; }
+// Aceites dos recursos opcionais (#689): null = ainda lendo; false = não consegui ler; objeto = { recursos: { ia|voz|memoria: { ativo, dado_em, precisa_renovar } }, menor }.
+let aceites = null;
+export function usarAceites(a) { aceites = a === false ? false : a && typeof a === 'object' && a.recursos ? a : null; }
+export const RECURSOS_OPCIONAIS = ['ia', 'voz', 'memoria'];
+export const aceiteLido = () => !!(aceites && aceites.recursos);
+export const aceiteEstado = (k) => (aceites && aceites.recursos && aceites.recursos[k]) || {};
+const ICONE_RECURSO = { ia: 'chama', voz: 'sino', memoria: 'console' };
+function cartaoRecursos() {
+  const corpo = aceites === false ? `<p class="fraco">${esc(t('app.recursos.erro_ler'))}</p>`
+    : !aceites ? `<p class="fraco">${esc(t('app.recursos.carregando'))}</p>`
+    : RECURSOS_OPCIONAIS.map((k) => {
+      const r = aceites.recursos[k] || {}, ativo = r.ativo === true, trava = aceites.menor === true && !ativo;
+      const estado = ativo ? t('app.recursos.ligado_desde', { data: dataCurta(r.dado_em) }) : r.precisa_renovar ? t('app.recursos.renovar') : t('app.recursos.desligado');
+      return `<button class="aj-linha" role="switch" aria-checked="${ativo}" data-acao="aceite_abrir" data-arg="${k}"${trava ? ' disabled' : ''}>${ico(ICONE_RECURSO[k], '#c9c2ff')}<span class="aj-txt"><b>${esc(t('app.recursos.' + k + '_t'))}</b><small>${esc(t('app.recursos.' + k + '_d'))}</small><small>${esc(estado)}</small></span><span class="sw" aria-hidden="true"><i></i></span></button>`;
+    }).join('') + (aceites.menor ? `<p class="fraco">${esc(t('app.recursos.menor'))}</p>` : '');
+  return `<section class="cartao aj-lista" id="cartaoRecursos"><p class="rot">${esc(t('app.recursos.titulo'))}</p><p class="fraco">${esc(t('app.recursos.intro'))}</p>${corpo}<p class="fraco">${esc(t('app.recursos.rodape_telegram'))}</p></section>`;
+}
+// Folha de ligar ou desligar um recurso: ligar mostra o que sai do app e pede o aceite; desligar diz o que será apagado e pede confirmação.
+export function aceiteFolha(recurso, ligar, fazendo = false) {
+  const nome = t('app.recursos.' + recurso + '_t');
+  return `<h2>${esc(t(ligar ? 'app.recursos.ligar_titulo' : 'app.recursos.desligar_titulo', { recurso: nome }))}</h2>
+    <p class="fraco">${esc(t(ligar ? 'app.recursos.' + recurso + '_texto' : 'app.recursos.apaga_' + recurso))}</p>
+    ${ligar ? `<p class="fraco">${esc(t('app.recursos.rodape_telegram'))}</p>` : ''}
+    <button class="btn cheio" data-acao="aceite_confirmar" data-arg="${recurso}:${ligar ? 'aceitar' : 'retirar'}" ${fazendo ? 'disabled' : ''}>${esc(t(ligar ? 'app.recursos.aceito' : 'app.recursos.desligar'))}</button>
+    <button class="btn ghost cheio" data-acao="fechar">${esc(t(ligar ? 'app.recursos.agora_nao' : 'app.recursos.manter'))}</button>`;
+}
 // O Google vinculado (#693): { logado, vinculado (true | false | null = ainda não sei) } — só quem entrou por conta pode vincular.
 let gg = { logado: false, vinculado: null };
 export function usarGoogle(e) { gg = { logado: !!e.logado, vinculado: e.vinculado ?? null }; }
@@ -869,6 +895,7 @@ function ajustes(E) {
       ${cartaoGoogle()}
       ${pet}
     </div>
+    ${banco ? cartaoRecursos() : ''}
     ${cartaoPainel()}
     ${dados}
     ${sobre}</div>`;
