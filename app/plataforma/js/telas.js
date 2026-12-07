@@ -1,15 +1,15 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=8e72d0d';
-import * as D from './dados.js?v=8e72d0d';
-import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=8e72d0d';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=8e72d0d';
-import { t, num, data, diasDaSemana } from './textos.js?v=8e72d0d';
-import { esc } from './ui.js?v=8e72d0d';
-import { ESPECIES } from '../../pets/especies.mjs?v=8e72d0d';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=8e72d0d';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=8e72d0d';
-import { VERSAO_APP } from './versoes.mjs?v=8e72d0d';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=9700222';
+import * as D from './dados.js?v=9700222';
+import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=9700222';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=9700222';
+import { t, num, data, diasDaSemana } from './textos.js?v=9700222';
+import { esc } from './ui.js?v=9700222';
+import { ESPECIES } from '../../pets/especies.mjs?v=9700222';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=9700222';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=9700222';
+import { VERSAO_APP } from './versoes.mjs?v=9700222';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -663,7 +663,7 @@ export function capinha(E, r, textos, { pose = 'aberta', escolhendo = false } = 
       <div class="barra fina"><i style="width:${d.pct}%"></i></div>
       <p class="fraco">${esc(d.previsao ? t('app.capinha.termina', { pct: d.pct, data: d.previsao }) : t('app.capinha.sem_previsao', { pct: d.pct }))}</p></div>${capas}`;
   const aberta = `<div class="cp-aberta"><section class="cp-bolso" aria-label="${esc(t('app.capinha.ficha'))}">${ficha}</section><div class="cp-dobradica" aria-hidden="true"></div>
-    <section class="cp-bandeja" aria-label="${esc(t('cartucho.serie', { n: d.numero }))}"><div class="cp-berco">${cartucho(dadosCartucho(E, r, textos))}</div></section></div>`;
+    <section class="cp-bandeja" aria-label="${esc(t('cartucho.serie', { n: d.numero }))}"><div class="cp-soquete"><i class="cp-orelha e" aria-hidden="true"></i><i class="cp-orelha d" aria-hidden="true"></i><div class="cp-berco">${cartucho(dadosCartucho(E, r, textos))}</div></div></section></div>`;
   const fechada = enc ? `<div class="cp-fechada"><button type="button" class="cp-virar" data-acao="capinha_virar" aria-label="${esc(t('app.capinha.virar'))}"><span class="cp-cartao"><span class="cp-face cp-f">${encarteFrente(d)}</span><span class="cp-face cp-v">${encarteVerso(d)}</span></span></button></div>` : '';
   const posicoes = enc ? `<div class="cp-pos" role="group" aria-label="${esc(t('app.capinha.posicao'))}">${CAPINHA_POSES.map((k) => `<button type="button" class="btn ghost sm" data-acao="capinha_pose" data-arg="${k}" aria-pressed="${k === atual}">${esc(t('app.capinha.' + k))}</button>`).join('')}</div>
     ${CAPINHA_POSES.map((k) => `<p class="fraco cp-dica" data-d="${k}">${esc(t('app.capinha.dica_' + k))}</p>`).join('')}` : '';

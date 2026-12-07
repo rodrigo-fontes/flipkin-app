@@ -876,3 +876,20 @@ body.web .cp-berco{width:min(200px,80%)}
   .topo .cons-estado span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .topo .cons-estado i{width:12px;height:12px}
 }
+
+/* Capinha aberta como no desenho aprovado (06/12): moldura de vidro, o cartucho num soquete com as orelhas de encaixe, a dobradiça com frisos
+   e a ficha em papel creme. Celular: cartucho em cima, dobradiça, ficha embaixo. Computador: ficha, dobradiça vertical, cartucho. */
+.cp-aberta{padding:10px;border:3px solid rgba(255,255,255,.55);background:linear-gradient(135deg,rgba(255,255,255,.20),rgba(255,255,255,.05) 40%,rgba(255,255,255,.12));box-shadow:0 24px 48px rgba(0,0,0,.5),inset 0 0 0 8px rgba(255,255,255,.06),inset 0 0 0 9px rgba(255,255,255,.26);overflow:visible}
+.cp-bandeja{order:1;padding:10px 0;background:none}
+.cp-dobradica{order:2;position:relative;height:18px;background:linear-gradient(rgba(255,255,255,.05),rgba(255,255,255,.28) 50%,rgba(255,255,255,.05));border-top:1px solid rgba(255,255,255,.35);border-bottom:1px solid rgba(255,255,255,.35)}
+.cp-dobradica::before{content:"";position:absolute;left:12px;right:12px;top:5px;height:8px;background:repeating-linear-gradient(rgba(255,255,255,.38) 0 2px,transparent 2px 3px)}
+.cp-bolso{order:3;margin:14px;border-radius:6px;padding:16px;box-shadow:0 6px 14px rgba(0,0,0,.35)}
+.cp-soquete{position:relative;display:grid;place-items:center;width:min(190px,64%);padding:14px 10px;border-radius:14px;background:rgba(11,10,31,.62);border:2px solid rgba(255,255,255,.3);box-shadow:inset 0 4px 14px rgba(0,0,0,.55)}
+.cp-orelha{position:absolute;top:28%;width:12px;height:34px;border-radius:5px;background:linear-gradient(90deg,rgba(255,255,255,.7),rgba(255,255,255,.25));box-shadow:0 2px 4px rgba(0,0,0,.4)}
+.cp-orelha.e{left:-6px}.cp-orelha.d{right:-6px}
+.cp-berco,body.web .cp-berco{width:100%}
+body.web .cp-aberta{grid-template-columns:1fr 24px 1fr;max-width:680px;align-items:stretch}
+body.web .cp-bolso{order:1;margin:14px 0 14px 4px}
+body.web .cp-dobradica{order:2;height:auto;width:24px;border:0;border-left:1px solid rgba(255,255,255,.35);border-right:1px solid rgba(255,255,255,.35);background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.28) 50%,rgba(255,255,255,.05))}
+body.web .cp-dobradica::before{left:8px;right:8px;top:12px;bottom:12px;height:auto;width:auto;background:repeating-linear-gradient(90deg,rgba(255,255,255,.38) 0 2px,transparent 2px 3px);right:auto;width:8px;left:7px}
+body.web .cp-bandeja{order:3;display:grid;place-items:center;padding:10px}
