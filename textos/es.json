@@ -1772,9 +1772,13 @@
       "verso": "Reverso",
       "aberta": "Abierta",
       "posicao": "Posición de la funda",
-      "dica_frente": "Toca la portada para darle la vuelta y ver el reverso.",
+      "abrir": "Abrir",
+      "fechar": "Cerrar",
+      "abrir_aria": "Abrir la carcasa",
+      "fechar_aria": "Cerrar la carcasa",
+      "dica_frente": "Arrastra para girar. Toca la portada para darle la vuelta y ver el reverso; pasa el ratón (o toca) por el medio del borde derecho para abrir.",
       "dica_verso": "Reverso: los libros y tu progreso. Toca para volver al frente.",
-      "dica_aberta": "Abierta: la ficha de la lista y el cartucho en su sitio.",
+      "dica_aberta": "Abierta: la ficha de la lista en el encarte interior y el cartucho en su sitio. El mismo punto del borde derecho la cierra.",
       "ficha": "Ficha del cartucho",
       "sem_encarte": "Sin carátula",
       "com_encarte": "Carátula ✓",
@@ -2142,7 +2146,7 @@
         },
         "c_capinha": {
           "t": "Carcasa y encarte",
-          "d": "La hoja del cartucho muestra una carcasa. Con encarte (una de cuatro artes) alternas entre Frente, Reverso y Abierta, o tocas la portada para darle la vuelta. Crear encarte, Cambiar el arte y Quitar el encarte cambian el arte; sin encarte, la carcasa es transparente."
+          "d": "La hoja del cartucho muestra una carcasa de plástico morado en 3D: arrastra para girarla y ver el lomo y el escalón del dedo en el lado derecho. Pasa el ratón (o toca) por el medio del borde derecho, de frente o de lado, para abrir; abierta, el mismo punto la cierra. Con encarte (una de las artes) alternas entre Frente, Reverso y Abierta, o tocas la portada para darle la vuelta. Crear encarte, Cambiar el arte y Quitar el encarte cambian el arte; sin encarte, la carcasa queda abierta, sin portada."
         },
         "c_acoes": {
           "t": "Seguir leyendo y Ver los libros",

@@ -73,5 +73,16 @@ export function som(tipo) {
     if (tipo === 'lixeira') { ruido(0.16, 2200, 0.5); ruido(0.1, 900, 0.5, 0.05); tom(130, 0.14, 0.4, 0.1); ruido(0.03, 3600, 0.3, 0.2); }   // papel amassado e a tampa
     if (tipo === 'estatica') { ruido(0.4, 5200, 0.3); ruido(0.25, 900, 0.15, 0.1); }
     if (tipo === 'chave') { ruido(0.025, 2200, 0.6); tom(320, 0.05, 0.15); }
+    // Capinha em 3D (#778): estalo do fecho, rangido da dobradiça e a batida da tampa; fechando, a batida e o clique do fecho.
+    const rangido = (dur, ini) => {
+      const o = audio.createOscillator(), g = audio.createGain(), f = audio.createBiquadFilter(), l = audio.createOscillator(), lg = audio.createGain(), t0 = t + ini;
+      o.type = 'sawtooth'; o.frequency.setValueAtTime(95, t0); o.frequency.linearRampToValueAtTime(150, t0 + dur * 0.6); o.frequency.linearRampToValueAtTime(110, t0 + dur);
+      f.type = 'lowpass'; f.frequency.value = 520; f.Q.value = 4; l.frequency.value = 17; lg.gain.value = 0.05; l.connect(lg); lg.connect(g.gain);
+      g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(0.09, t0 + 0.08); g.gain.linearRampToValueAtTime(0.06, t0 + dur * 0.8); g.gain.linearRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(f); f.connect(g); g.connect(audio.destination); o.start(t0); l.start(t0); o.stop(t0 + dur + 0.05); l.stop(t0 + dur + 0.05);
+    };
+    const batida = (ini, forte) => { tom(170, 0.16, forte ? 0.55 : 0.35, ini); ruido(0.07, 900, forte ? 0.5 : 0.3, ini); };
+    if (tipo === 'capa_abre') { ruido(0.05, 3200, 0.9); tom(420, 0.07, 0.25, 0.012); rangido(1.0, 0.12); batida(1.18, false); }
+    if (tipo === 'capa_fecha') { rangido(0.7, 0.05); batida(0.78, true); ruido(0.05, 3200, 0.9, 0.86); tom(420, 0.07, 0.25, 0.872); }
   } catch (e) { /* sem som */ }
 }

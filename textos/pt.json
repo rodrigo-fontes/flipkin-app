@@ -1772,9 +1772,13 @@
       "verso": "Verso",
       "aberta": "Aberta",
       "posicao": "Posição da capinha",
-      "dica_frente": "Toque na capa para virar e ver o verso.",
+      "abrir": "Abrir",
+      "fechar": "Fechar",
+      "abrir_aria": "Abrir a capinha",
+      "fechar_aria": "Fechar a capinha",
+      "dica_frente": "Arraste para girar. Toque na capa para virar e ver o verso; passe o mouse (ou toque) no meio da borda direita para abrir.",
       "dica_verso": "Verso: os livros e o progresso. Toque para voltar à frente.",
-      "dica_aberta": "Aberta: a ficha do roteiro e o cartucho encaixado.",
+      "dica_aberta": "Aberta: a ficha do roteiro no encarte interno e o cartucho encaixado. O mesmo ponto da borda direita fecha.",
       "ficha": "Ficha do cartucho",
       "sem_encarte": "Sem encarte",
       "com_encarte": "Encarte ✓",
@@ -2142,7 +2146,7 @@
         },
         "c_capinha": {
           "t": "Capinha e encarte",
-          "d": "A folha do cartucho mostra uma capinha. Com encarte (uma das quatro artes), você alterna Frente, Verso e Aberta, ou toca na capa para virar. Criar encarte, Trocar a arte e Tirar o encarte mudam a arte; sem encarte, a capinha é transparente."
+          "d": "A folha do cartucho mostra uma capinha de plástico roxo em 3D: arraste para girar e veja a lombada e o degrau do dedo na lateral direita. Passe o mouse (ou toque) no meio da borda direita, de frente ou de lado, para abrir; aberta, o mesmo ponto fecha. Com encarte (uma das artes), você alterna Frente, Verso e Aberta, ou toca na capa para virar. Criar encarte, Trocar a arte e Tirar o encarte mudam a arte; sem encarte, a capinha fica aberta, sem capa."
         },
         "c_acoes": {
           "t": "Continuar lendo e Ver os livros",

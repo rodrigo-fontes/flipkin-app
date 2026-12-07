@@ -596,38 +596,15 @@ blockquote.citacao p{margin:0}
 /* Capinha do cartucho (#587): sem encarte abre direto por dentro; com encarte há Frente, Verso (vira com 3D) e Aberta.
    Celular: aberta na vertical (ficha em cima, cartucho embaixo). Web: na horizontal (ficha à esquerda, cartucho à direita). */
 .capinha{display:grid;gap:10px;padding:4px 0 8px}
-.cp-palco{position:relative;display:grid;justify-items:center;perspective:1200px}
-.cp-fechada{display:none;width:min(250px,64%)}
-.capinha:not([data-pose="aberta"]) .cp-fechada{display:block}
-.capinha:not([data-pose="aberta"]) .cp-aberta{display:none}
-.cp-virar{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;aspect-ratio:500/840;perspective:1200px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
-.cp-cartao{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.7,.2,1)}
-.capinha[data-pose="verso"] .cp-cartao{transform:rotateY(180deg)}
-.cp-face{position:absolute;inset:0;display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.cp-face svg{display:block;width:100%;height:100%}
-.cp-v{transform:rotateY(180deg)}
-.cp-aberta{display:grid;gap:0;width:100%;max-width:560px;border-radius:16px;border:2px solid rgba(201,194,255,.35);background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.03));overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.35)}
-.cp-bolso{padding:14px 16px;background:var(--papel);color:var(--noite)}
-.cp-bolso .rot{color:#6a63b0}
-.cp-bolso .fraco{color:#5d5890}
 .cp-titulo{margin:0 0 6px;font:18px/1.1 var(--titulo);color:var(--noite)}
 .cp-chip{display:inline-block;margin:0 0 8px;padding:3px 8px;border-radius:6px;font:8px var(--pixel);letter-spacing:.08em}
 .cp-chip.sem{background:#e6e1d0;color:#2e2b6e}
 .cp-chip.com{background:#b0361c;color:#fff}
 .cp-linhas p{margin:4px 0;font-size:13px;line-height:1.35}
-.cp-bolso .barra{height:6px;background:rgba(29,27,58,.15);margin:6px 0}
-.cp-bolso .barra i{background:var(--coral)}
 .cp-capas{display:flex;gap:6px;margin-top:8px}
 .cp-capas span{display:grid;gap:2px;justify-items:center}
 .cp-capas i{display:block;width:22px;height:30px;border-radius:3px}
 .cp-capas small{font:7px var(--pixel);color:#5d5890}
-.cp-dobradica{height:6px;background:rgba(201,194,255,.25)}
-.cp-bandeja{display:grid;place-items:center;padding:16px;background:rgba(20,18,46,.55)}
-.cp-berco{width:min(190px,56%);filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
-.cp-berco svg{display:block;width:100%;height:auto}
-body.web .cp-aberta{grid-template-columns:1fr 8px 1fr;max-width:640px}
-body.web .cp-dobradica{height:auto;width:8px}
-body.web .cp-berco{width:min(200px,80%)}
 .cp-pos{display:flex;justify-content:center;gap:8px}
 .cp-pos .btn{min-height:40px;padding:0 14px;box-shadow:none}
 .cp-pos .btn[aria-pressed="true"]{background:var(--am);color:var(--noite)}
@@ -643,7 +620,6 @@ body.web .cp-berco{width:min(200px,80%)}
 .cp-arte.atual,.cp-arte:hover,.cp-arte:focus-visible{border-color:var(--am)}
 .cp-mini{display:block;width:100%;aspect-ratio:448/510;border-radius:6px;overflow:hidden}
 .cp-mini svg{display:block;width:100%;height:100%}
-@media (prefers-reduced-motion:reduce){.cp-cartao{transition:none}}
 
 .rodape-fixo{position:sticky;bottom:-1px;display:grid;gap:8px;padding:12px 0 4px;background:linear-gradient(180deg,rgba(29,27,58,0),var(--noite) 28%)}
 
@@ -779,9 +755,7 @@ body.web .cp-berco{width:min(200px,80%)}
 
 /* Página do cartucho (#634): capinha grande à esquerda e a coluna "Neste roteiro" à direita (computador); em coluna no celular. */
 .cartucho-pg .cp-topo{display:grid;gap:14px}
-.cartucho-pg .cp-fechada{width:min(312px,78%)}
 .cartucho-pg .capinha{gap:14px}
-.cartucho-pg .cp-aberta{max-width:680px}
 .cp-col{display:grid;gap:10px;align-content:start;background:#1b1840;border-radius:14px;padding:18px 16px}
 .cp-col .rot{margin:0 0 2px;color:#9d97d9}
 .cp-col .btn{width:100%;min-height:46px}
@@ -791,10 +765,6 @@ body.web .cp-berco{width:min(200px,80%)}
 @media (max-width:700px){.cp-col{grid-template-columns:1fr}.cp-col .btn{min-height:48px}}   /* celular: as ações empilhadas, uma por linha, como no desenho aprovado */
 .cp-col .rot,.cp-col .cp-nota,.cp-col .cp-atual{grid-column:1/-1}
 @media (min-width:1100px){
-  body.web .cartucho-pg .cp-fechada{width:312px}
-  body.web .cartucho-pg .cp-aberta{grid-template-columns:1fr 24px 1fr;max-width:680px}
-  body.web .cartucho-pg .cp-berco{width:min(228px,84%)}
-  body.web .cartucho-pg .cp-bolso{padding:20px}
   /* o console fica por cima da página (400px): a tela reserva a faixa dele enquanto ele está aberto (#667) */
   body.com-console:not(.console-recolhido) main#tela{padding-right:416px}
   /* com a faixa do console reservada, sobram ~630px em notebook: os cartões em 4 colunas viram 2x2 até a tela largar espaço (1800px) */
@@ -879,22 +849,112 @@ body.web .cp-berco{width:min(200px,80%)}
   .topo .cons-estado i{width:12px;height:12px}
 }
 
-/* Capinha aberta como no desenho aprovado (06/12): moldura de vidro, o cartucho num soquete com as orelhas de encaixe, a dobradiça com frisos
-   e a ficha em papel creme. Celular: cartucho em cima, dobradiça, ficha embaixo. Computador: ficha, dobradiça vertical, cartucho. */
-.cp-aberta{padding:10px;border:3px solid rgba(255,255,255,.55);background:linear-gradient(135deg,rgba(255,255,255,.20),rgba(255,255,255,.05) 40%,rgba(255,255,255,.12));box-shadow:0 24px 48px rgba(0,0,0,.5),inset 0 0 0 8px rgba(255,255,255,.06),inset 0 0 0 9px rgba(255,255,255,.26);overflow:visible}
-.cp-bandeja{order:1;padding:10px 0;background:none}
-.cp-dobradica{order:2;position:relative;height:18px;background:linear-gradient(rgba(255,255,255,.05),rgba(255,255,255,.28) 50%,rgba(255,255,255,.05));border-top:1px solid rgba(255,255,255,.35);border-bottom:1px solid rgba(255,255,255,.35)}
-.cp-dobradica::before{content:"";position:absolute;left:12px;right:12px;top:5px;height:8px;background:repeating-linear-gradient(rgba(255,255,255,.38) 0 2px,transparent 2px 3px)}
-.cp-bolso{order:3;margin:14px;border-radius:6px;padding:16px;box-shadow:0 6px 14px rgba(0,0,0,.35)}
-.cp-soquete{position:relative;display:grid;place-items:center;width:min(190px,64%);padding:14px 10px;border-radius:14px;background:rgba(11,10,31,.62);border:2px solid rgba(255,255,255,.3);box-shadow:inset 0 4px 14px rgba(0,0,0,.55)}
-.cp-orelha{position:absolute;top:28%;width:12px;height:34px;border-radius:5px;background:linear-gradient(90deg,rgba(255,255,255,.7),rgba(255,255,255,.25));box-shadow:0 2px 4px rgba(0,0,0,.4)}
-.cp-orelha.e{left:-6px}.cp-orelha.d{right:-6px}
-.cp-berco,body.web .cp-berco{width:100%}
-body.web .cp-aberta{grid-template-columns:1fr 24px 1fr;max-width:680px;align-items:stretch}
-body.web .cp-bolso{order:1;margin:14px 0 14px 4px}
-body.web .cp-dobradica{order:2;height:auto;width:24px;border:0;border-left:1px solid rgba(255,255,255,.35);border-right:1px solid rgba(255,255,255,.35);background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.28) 50%,rgba(255,255,255,.05))}
-body.web .cp-dobradica::before{left:8px;right:8px;top:12px;bottom:12px;height:auto;width:auto;background:repeating-linear-gradient(90deg,rgba(255,255,255,.38) 0 2px,transparent 2px 3px);right:auto;width:8px;left:7px}
-body.web .cp-bandeja{order:3;display:grid;place-items:center;padding:10px}
+/* Capinha em 3D (#778), aprovada pelo Rodrigo em protótipo (07/12): caixa de plástico roxo claro translúcido, tampa com dobradiça, degrau na lateral
+   direita (como as caixas de jogo reais), lombada com encarte, encarte interno com prendedores nos cantos. A posição vem do data-pose do .capinha
+   (frente | verso | aberta) e a CSS anima a troca. Cada metade aberta tem o tamanho da frente. Escala: app/plataforma/js/capinha3d.mjs (--esc). */
+.cp3-palco{--pl:rgba(184,160,243,.58);--pl2:rgba(132,104,214,.72);--pl3:rgba(228,215,255,.74);--plS:#b9a2f0;--plS2:#8a70d6;--esc:1;
+  position:relative;width:100%;height:560px;display:grid;place-items:center;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.cp3-palco.arrasta{cursor:grabbing}
+.cp3-sombra{position:absolute;left:50%;bottom:5%;width:calc(300px*var(--esc));height:30px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);filter:blur(4px);transition:width 1.2s ease}
+.capinha[data-pose="aberta"] .cp3-sombra{width:calc(600px*var(--esc))}
+.cp3-escala{position:relative;width:300px;height:504px;flex:none;transform:scale(var(--esc));transition:transform 1.2s cubic-bezier(.4,.1,.2,1)}
+.cp3-persp{position:absolute;inset:0;perspective:1500px;perspective-origin:50% 40%}
+.cp3-flutua{position:absolute;inset:0;transform-style:preserve-3d;animation:cp3-flutua 5s ease-in-out infinite}
+@keyframes cp3-flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.cp3-cena{--ry:-24deg;--rx:-8deg;--tx:0px;position:absolute;inset:0;transform-style:preserve-3d;transform:translateX(var(--tx)) rotateX(var(--rx)) rotateY(var(--ry));transition:transform 1.2s cubic-bezier(.4,.1,.2,1)}
+.capinha[data-pose="verso"] .cp3-cena{--ry:156deg}
+.capinha[data-pose="aberta"] .cp3-cena{--ry:-12deg;--rx:-14deg;--tx:150px}
+.cp3-palco.arrasta .cp3-cena,.cp3-palco.arrasta .cp3-escala{transition:none}
+.cp3-caixa{position:absolute;inset:0;transform-style:preserve-3d}
+.cp3-f{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.cp3-arte{display:block;width:100%;height:100%}
+.cp3-arte svg{display:block;width:100%;height:100%;border-radius:8px}
+.cp3-brilho{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.38) 0%,rgba(255,255,255,.08) 18%,transparent 34%,transparent 62%,rgba(255,255,255,.2) 78%,transparent 86%);mix-blend-mode:screen}
+/* base: 300 x 504 x 30 */
+.cp3-bf{inset:0;transform:translateZ(15px);background:linear-gradient(160deg,var(--pl3),var(--pl) 45%,var(--pl2));border-radius:14px;overflow:hidden}
+.cp3-bf::after,.cp3-tfora::after{content:'';position:absolute;inset:0;border-radius:14px;pointer-events:none;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55),inset 0 0 22px rgba(255,255,255,.22);background:linear-gradient(120deg,rgba(255,255,255,.3),transparent 30%)}
+.cp3-bv{inset:0;transform:rotateY(180deg) translateZ(15px);border-radius:14px;overflow:hidden;background:linear-gradient(200deg,var(--pl3),var(--pl) 50%,var(--pl2));padding:9px}
+.cp3-be{width:30px;height:504px;left:-15px;transform:rotateY(-90deg);background:linear-gradient(90deg,var(--pl2),var(--pl) 50%,var(--pl2));padding:4px 3px}
+.cp3-bd{width:30px;height:504px;left:285px;transform:rotateY(90deg);background:linear-gradient(90deg,var(--pl3),var(--pl) 40%,var(--pl2))}
+.cp3-bt{width:300px;height:30px;top:-15px;transform:rotateX(90deg);background:linear-gradient(180deg,var(--pl3),var(--pl))}
+.cp3-bb{width:300px;height:30px;top:489px;transform:rotateX(-90deg);background:linear-gradient(180deg,var(--pl2),#8c877b)}
+/* lombada com encarte (lado da dobradiça) */
+.cp3-lom{position:relative;width:100%;height:100%;border-radius:4px;overflow:hidden;background:#1d1b3a;display:grid;grid-template-rows:96px 1fr 70px;justify-items:center;align-items:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.cp3-lom::before{content:'';position:absolute;left:0;right:0;top:0;height:96px;background:#e85a3c}
+.cp3-lom::after{content:'';position:absolute;left:0;right:0;top:96px;height:4px;background:#ffd23f}
+.cp3-lom i,.cp3-lom b{position:relative;writing-mode:vertical-rl;font-style:normal;white-space:nowrap}
+.cp3-lf{font:10px var(--pixel);letter-spacing:.14em;color:#fff}
+.cp3-lt{font:15px var(--titulo);letter-spacing:.04em;color:#ffd23f;text-shadow:0 1px 0 #000;max-height:330px;overflow:hidden}
+.cp3-ln{font:9px var(--pixel);letter-spacing:.1em;color:#c9c2ff}
+/* o degrau do dedo, na lateral direita da base (e, de frente, na borda da bandeja aberta) */
+.cp3-ent{position:absolute;left:0;top:calc(50% - 44px);width:15px;height:88px;border-radius:3px;background:linear-gradient(90deg,rgba(40,24,100,.85),rgba(120,98,205,.9));box-shadow:inset 2px 0 0 rgba(255,255,255,.65),inset 0 4px 5px rgba(20,10,60,.6),inset 0 -3px 4px rgba(255,255,255,.35),1px 0 0 rgba(255,255,255,.4)}
+.cp3-degrau{position:absolute;right:0;top:calc(50% - 44px);width:20px;height:88px;border-radius:8px 0 0 8px;z-index:2;background:linear-gradient(90deg,rgba(40,24,100,.8),rgba(120,98,205,.85));box-shadow:inset 2px 0 0 rgba(255,255,255,.6),inset 0 4px 5px rgba(20,10,60,.55),inset 0 -3px 4px rgba(255,255,255,.35)}
+/* interior: bandeja e nicho do cartucho */
+.cp3-bandeja{position:absolute;inset:0;padding:22px 22px 26px;display:grid;place-items:center}
+.cp3-bandeja::before{content:"";position:absolute;inset:14px;border-radius:10px;border:2px solid rgba(0,0,0,.14);background:linear-gradient(180deg,var(--pl2),var(--pl));box-shadow:inset 0 8px 18px rgba(0,0,0,.28),inset 0 -2px 0 rgba(255,255,255,.5)}
+.cp3-ribs{position:absolute;left:0;top:0;bottom:0;width:20px;background:repeating-linear-gradient(180deg,rgba(60,30,140,.28) 0 3px,transparent 3px 18px);opacity:.8}
+.cp3-nicho{position:relative;width:206px;height:236px;border-radius:12px;background:rgba(24,16,58,.82);box-shadow:inset 0 8px 18px rgba(0,0,0,.75),inset 0 -2px 0 rgba(255,255,255,.08),0 1px 0 rgba(255,255,255,.7)}
+.cp3-orelha{position:absolute;width:16px;height:30px;background:linear-gradient(90deg,#d9c9ff,var(--plS2));border-radius:4px;box-shadow:0 2px 4px rgba(20,10,60,.5)}
+.cp3-orelha.e{left:-12px}.cp3-orelha.d{right:-12px}.cp3-orelha.t{top:34px}.cp3-orelha.i{bottom:34px}
+.cp3-cart{position:absolute;left:50%;top:50%;width:190px;margin:-110px 0 0 -95px;filter:drop-shadow(0 8px 8px rgba(0,0,0,.6));transform:translateZ(6px);transition:transform .7s ease .9s}
+.cp3-cart svg{display:block;width:100%;height:auto}
+.capinha[data-pose="aberta"] .cp3-cart{transform:translateZ(14px) translateY(-6px)}
+.cp3-selo{position:absolute;left:0;right:0;bottom:-22px;text-align:center;font:9px var(--pixel);letter-spacing:.14em;color:#4a3a8c}
+/* tampa: 300 x 504 x 7, dobradiça na borda esquerda */
+.cp3-tampa{position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d;transform:translateZ(19px) rotateY(0deg);transition:transform 1s cubic-bezier(.5,.05,.3,1)}
+.capinha[data-pose="aberta"] .cp3-tampa{transform:translateZ(19px) rotateY(-179deg);transition-duration:1.25s;transition-timing-function:cubic-bezier(.45,.05,.25,1)}
+.cp3-tfora,.cp3-tdentro{inset:0;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,var(--pl3),var(--pl) 50%,var(--pl2));padding:9px}
+.cp3-tfora{transform:translateZ(3.5px)}
+.cp3-tdentro{transform:rotateY(180deg) translateZ(3.5px);color:var(--noite)}
+.cp3-tl,.cp3-tr{width:7px;height:504px;background:linear-gradient(90deg,var(--pl3),var(--pl2))}
+.cp3-tl{left:-3.5px;transform:rotateY(-90deg)}
+.cp3-tr{left:296.5px;transform:rotateY(90deg)}
+.cp3-tt,.cp3-tb{width:300px;height:7px;background:linear-gradient(180deg,var(--pl3),var(--pl2))}
+.cp3-tt{top:-3.5px;transform:rotateX(90deg)}
+.cp3-tb{top:500.5px;transform:rotateX(-90deg)}
+/* encarte interno (papel creme com as cores da arte) e prendedores nos cantos */
+.cp3-papel{position:relative;width:100%;height:100%;border-radius:8px;overflow:hidden;background:var(--papel);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.cp3-papel::before{content:'';position:absolute;left:0;right:0;top:0;height:112px;background:#e85a3c}
+.cp3-papel::after{content:'';position:absolute;left:0;right:0;bottom:0;height:26px;background:linear-gradient(180deg,#ffd23f 0 6px,#1d1b3a 6px)}
+.cp3-clip{position:absolute;width:44px;height:44px;z-index:4;background:linear-gradient(135deg,#d9c9ff,var(--plS2));filter:drop-shadow(0 2px 2px rgba(40,20,100,.5))}
+.cp3-clip.c1{left:0;top:0;clip-path:polygon(0 0,100% 0,0 100%)}
+.cp3-clip.c2{right:0;top:0;clip-path:polygon(0 0,100% 0,100% 100%)}
+.cp3-clip.c3{left:0;bottom:0;clip-path:polygon(0 0,0 100%,100% 100%)}
+.cp3-clip.c4{right:0;bottom:0;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.cp3-ficha{position:absolute;inset:0;padding:26px 24px 34px 26px;display:grid;align-content:start;gap:8px;overflow:hidden}
+.cp3-ficha .rot{margin:0;font:9px var(--pixel);letter-spacing:.14em;color:#ffe3d8}
+.cp3-ficha .cp-titulo{margin:0;font:24px/1.05 var(--titulo);color:#fff}
+.cp3-ficha .cp-chip{margin:0;width:max-content}
+.cp3-ficha .cp-chip.com{background:#1d1b3a;color:#ffd23f}
+.cp3-ficha .cp-chip + .fraco{margin:14px 0 0}
+.cp3-ficha .cp-linhas p{margin:3px 0;font-size:13px;line-height:1.3}
+.cp3-ficha .fraco{color:#5d5890}
+.cp3-ficha .barra{height:7px;background:rgba(29,27,58,.15);margin:4px 0}
+.cp3-ficha .barra i{background:var(--coral)}
+.cp3-ficha .cp-capas{gap:7px;margin-top:6px}
+.cp3-ficha .cp-capas i{width:34px;height:46px;border-radius:4px}
+.cp3-ficha .cp-capas small{font:7px var(--pixel);color:#5d5890}
+/* virar a capa: o botão cobre a arte (frente e verso) */
+.cp-virar{position:absolute;inset:0;padding:0;border:0;background:none;cursor:pointer;border-radius:14px}
+.cp-virar:focus-visible{outline:3px solid var(--am);outline-offset:-3px}
+/* onde clicar para abrir e fechar: de frente e de lado; o círculo só aparece com o mouse em cima (no toque, enquanto o dedo está nele) */
+.cp3-zona,.cp3-zlado{position:absolute;width:100px;height:110px;border:0;padding:0;background:none;cursor:pointer;backface-visibility:hidden;-webkit-backface-visibility:hidden;z-index:3}
+.cp3-zona{right:-14px;top:calc(50% - 55px)}
+.cp3-zf-abrir{transform:translateZ(6px)}
+.cp3-zf-fechar{transform:translateZ(18px)}
+.cp3-zlado{left:250px;top:calc(50% - 55px);transform:rotateY(90deg) translateZ(3px)}
+.capinha[data-pose="aberta"] .cp3-zf-abrir,.capinha[data-pose="aberta"] .cp3-zl-abrir,.capinha:not([data-pose="aberta"]) .cp3-zf-fechar,.capinha:not([data-pose="aberta"]) .cp3-zl-fechar{display:none}
+.cp3-cir{position:absolute;right:8px;top:12px;width:86px;height:86px;border-radius:50%;display:grid;place-items:center;border:4px solid var(--am);background:rgba(29,27,58,.62);box-shadow:0 0 16px 3px rgba(255,210,63,.75),inset 0 0 12px rgba(255,210,63,.35);opacity:0;transform:scale(.55);transition:opacity .18s,transform .22s cubic-bezier(.3,1.5,.5,1);pointer-events:none}
+.cp3-cir::after{content:'';position:absolute;inset:-8px;border-radius:50%;border:4px solid var(--am);opacity:0}
+.cp3-cir b{font:10px var(--pixel);letter-spacing:.1em;text-transform:uppercase;color:#1d1b3a;background:var(--am);padding:5px 7px;border-radius:6px;box-shadow:0 3px 0 #b88a00}
+.cp3-zona:focus-visible,.cp3-zlado:focus-visible{outline:none}
+.cp3-zona:focus-visible .cp3-cir,.cp3-zlado:focus-visible .cp3-cir,.cp3-zona:active .cp3-cir,.cp3-zlado:active .cp3-cir{opacity:1;transform:scale(1)}
+@media (hover:hover){
+  .cp3-zona:hover .cp3-cir,.cp3-zlado:hover .cp3-cir{opacity:1;transform:scale(1)}
+  .cp3-zona:hover .cp3-cir::after,.cp3-zlado:hover .cp3-cir::after,.cp3-zona:focus-visible .cp3-cir::after{animation:cp3-pulsa 1.6s ease-out infinite}
+  .cp3-palco:has(.cp3-zona:hover,.cp3-zlado:hover) .cp3-flutua{animation-play-state:paused}
+}
+@keyframes cp3-pulsa{0%{transform:scale(.8);opacity:.9}70%,100%{transform:scale(1.3);opacity:0}}
 
 /* Animações desligadas em Ajustes (#776): para animações e transições do app todo, menos as de uso do console (alça, guardar, caixa do cartucho). */
 .sem-anim *:not(.alca-console, .alca-console *, .guardar-console, .guardar-console *, .cx-palco, .cx-palco *, .cx-caixa, .cx-caixa *, iframe.console){animation:none!important;transition:none!important;scroll-behavior:auto!important}

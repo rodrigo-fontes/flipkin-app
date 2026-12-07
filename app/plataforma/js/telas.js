@@ -1,16 +1,16 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=3d4e050';
-import * as D from './dados.js?v=3d4e050';
-import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=3d4e050';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=3d4e050';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=3d4e050';
-import { animacoesLigadas } from './animacoes.mjs?v=3d4e050';
-import { esc } from './ui.js?v=3d4e050';
-import { ESPECIES } from '../../pets/especies.mjs?v=3d4e050';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=3d4e050';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=3d4e050';
-import { VERSAO_APP } from './versoes.mjs?v=3d4e050';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=25bad78';
+import * as D from './dados.js?v=25bad78';
+import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=25bad78';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=25bad78';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=25bad78';
+import { animacoesLigadas } from './animacoes.mjs?v=25bad78';
+import { esc } from './ui.js?v=25bad78';
+import { ESPECIES } from '../../pets/especies.mjs?v=25bad78';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=25bad78';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=25bad78';
+import { VERSAO_APP } from './versoes.mjs?v=25bad78';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -672,15 +672,32 @@ export function capinha(E, r, textos, { pose = 'aberta', escolhendo = false } = 
       <p>${esc(t('app.capinha.livros_paginas', { lidos: num(d.lidas), livros: num(d.livros.length), lidas: num(d.paginasLidas), total: num(d.paginasTotal) }))}</p>
       <div class="barra fina"><i style="width:${d.pct}%"></i></div>
       <p class="fraco">${esc(d.previsao ? t('app.capinha.termina', { pct: d.pct, data: d.previsao }) : t('app.capinha.sem_previsao', { pct: d.pct }))}</p></div>${capas}`;
-  const aberta = `<div class="cp-aberta"><section class="cp-bolso" aria-label="${esc(t('app.capinha.ficha'))}">${ficha}</section><div class="cp-dobradica" aria-hidden="true"></div>
-    <section class="cp-bandeja" aria-label="${esc(t('cartucho.serie', { n: d.numero }))}"><div class="cp-soquete"><i class="cp-orelha e" aria-hidden="true"></i><i class="cp-orelha d" aria-hidden="true"></i><div class="cp-berco">${cartucho(dadosCartucho(E, r, textos))}</div></div></section></div>`;
-  const fechada = enc ? `<div class="cp-fechada"><button type="button" class="cp-virar" data-acao="capinha_virar" aria-label="${esc(t('app.capinha.virar'))}"><span class="cp-cartao"><span class="cp-face cp-f">${encarteFrente(d)}</span><span class="cp-face cp-v">${encarteVerso(d)}</span></span></button></div>` : '';
+  // Cena 3D (#778): base com bandeja, lombada, degrau do dedo na lateral direita; tampa com a capa, o encarte interno e os prendedores.
+  // Abrir e fechar: o degrau tem uma zona (de frente e de lado) que mostra o círculo com o mouse em cima; todas usam a ação capinha_pose.
+  const zona = (cls, arg, rotulo, aria, extra = '') => `<button type="button" class="${cls}" data-acao="capinha_pose" data-arg="${arg}" aria-label="${esc(aria)}"${extra}><span class="cp3-cir"><b>${esc(rotulo)}</b></span></button>`;
+  const rAbrir = t('app.capinha.abrir'), rFechar = t('app.capinha.fechar'), aAbrir = t('app.capinha.abrir_aria'), aFechar = t('app.capinha.fechar_aria');
+  const serie = t('cartucho.serie', { n: d.numero });
+  const virar = (cls, arte) => `<div class="cp3-f ${cls}"><span class="cp3-arte">${arte}</span><button type="button" class="cp-virar" data-acao="capinha_virar" aria-label="${esc(t('app.capinha.virar'))}"></button><i class="cp3-brilho"></i></div>`;
+  const cena = `<div class="cp3-caixa">
+      ${enc ? zona('cp3-zona cp3-zf-fechar', 'frente', rFechar, aFechar) + zona('cp3-zlado cp3-zl-abrir', 'aberta', rAbrir, aAbrir, ' tabindex="-1"') + zona('cp3-zlado cp3-zl-fechar', 'frente', rFechar, aFechar, ' tabindex="-1"') : ''}
+      <div class="cp3-f cp3-bv">${enc ? `<span class="cp3-arte">${encarteVerso(d)}</span><i class="cp3-brilho"></i>` : ''}</div>
+      <div class="cp3-f cp3-be" aria-hidden="true"><div class="cp3-lom"><i class="cp3-lf">FLIPKIN</i><b class="cp3-lt">${esc(nome)}</b><i class="cp3-ln">${esc(serie)}</i></div></div>
+      <div class="cp3-f cp3-bd" aria-hidden="true"><i class="cp3-ent"></i></div><div class="cp3-f cp3-bt"></div><div class="cp3-f cp3-bb"></div>
+      <div class="cp3-f cp3-bf"><i class="cp3-degrau" aria-hidden="true"></i><div class="cp3-bandeja" role="group" aria-label="${esc(serie)}"><i class="cp3-ribs" aria-hidden="true"></i>
+        <div class="cp3-nicho"><i class="cp3-orelha e t"></i><i class="cp3-orelha e i"></i><i class="cp3-orelha d t"></i><i class="cp3-orelha d i"></i><div class="cp3-cart">${cartucho(dadosCartucho(E, r, textos))}</div><div class="cp3-selo">${esc(serie)}</div></div></div></div>
+      <div class="cp3-tampa">
+        ${enc ? virar('cp3-tfora', encarteFrente(d)) : ''}
+        <div class="cp3-f cp3-tdentro"><section class="cp3-papel" aria-label="${esc(t('app.capinha.ficha'))}"><i class="cp3-clip c1" aria-hidden="true"></i><i class="cp3-clip c2" aria-hidden="true"></i><i class="cp3-clip c3" aria-hidden="true"></i><i class="cp3-clip c4" aria-hidden="true"></i><div class="cp3-ficha">${ficha}</div></section></div>
+        <div class="cp3-f cp3-tl"></div><div class="cp3-f cp3-tr"></div><div class="cp3-f cp3-tt"></div><div class="cp3-f cp3-tb"></div>
+        ${enc ? zona('cp3-zona cp3-zf-abrir', 'aberta', rAbrir, aAbrir) : ''}
+      </div></div>`;
+  const palco = `<div class="cp3-palco"><div class="cp3-sombra"></div><div class="cp3-escala"><div class="cp3-persp"><div class="cp3-flutua"><div class="cp3-cena">${cena}</div></div></div></div></div>`;
   const posicoes = enc ? `<div class="cp-pos" role="group" aria-label="${esc(t('app.capinha.posicao'))}">${CAPINHA_POSES.map((k) => `<button type="button" class="btn ghost sm" data-acao="capinha_pose" data-arg="${k}" aria-pressed="${k === atual}">${esc(t('app.capinha.' + k))}</button>`).join('')}</div>
     ${CAPINHA_POSES.map((k) => `<p class="fraco cp-dica" data-d="${k}">${esc(t('app.capinha.dica_' + k))}</p>`).join('')}` : '';
   const escolha = escolhendo ? `<div class="cp-escolha"><p class="rot">${esc(t('app.capinha.escolher'))}</p><div class="cp-artes">${ESTILOS.map((k) => `<button type="button" class="cp-arte${k === enc ? ' atual' : ''}" data-acao="encarte_definir" data-arg="${k}" aria-pressed="${k === enc}"><span class="cp-mini">${arteSvg(k, semente, { titulo: t('app.capinha.arte.' + k) })}</span><span>${esc(t('app.capinha.arte.' + k))}</span></button>`).join('')}</div>
       <button type="button" class="btn ghost cheio" data-acao="encarte_cancelar">${esc(t('app.capinha.cancelar'))}</button></div>`
     : `<div class="cp-acoes"><button type="button" class="btn ${enc ? 'ghost ' : ''}sm" data-acao="encarte_escolher">${esc(t(enc ? 'app.capinha.trocar' : 'app.capinha.criar'))}</button>${enc ? `<button type="button" class="btn ghost sm" data-acao="encarte_definir" data-arg="nenhum">${esc(t('app.capinha.tirar'))}</button>` : ''}</div>`;
-  return `<div class="capinha" data-rot="${esc(r.id)}" data-pose="${atual}" role="group" aria-label="${esc(t('app.capinha.aria', { nome }))}"><div class="cp-palco">${fechada}${aberta}</div>${posicoes}${escolha}</div>`;
+  return `<div class="capinha" data-rot="${esc(r.id)}" data-pose="${atual}" role="group" aria-label="${esc(t('app.capinha.aria', { nome }))}">${palco}${posicoes}${escolha}</div>`;
 }
 // Folha de detalhe do roteiro (#518): o roteiro só para ler, com o Instalar fixo no rodapé. Cartucho concluído é edição especial:
 // a arte inteira do FlipKin (gerada pelo app, nunca imagem de terceiros) e o selo. Já lido: "Voltar a este roteiro".

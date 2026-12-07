@@ -1772,9 +1772,13 @@
       "verso": "Back",
       "aberta": "Open",
       "posicao": "Case position",
-      "dica_frente": "Tap the cover to flip it and see the back.",
+      "abrir": "Open",
+      "fechar": "Close",
+      "abrir_aria": "Open the case",
+      "fechar_aria": "Close the case",
+      "dica_frente": "Drag to rotate. Tap the cover to flip it and see the back; hover (or tap) the middle of the right edge to open.",
       "dica_verso": "Back: the books and your progress. Tap to go back to the front.",
-      "dica_aberta": "Open: the reading list card and the cartridge in its slot.",
+      "dica_aberta": "Open: the reading list card on the inner insert and the cartridge in its slot. The same spot on the right edge closes it.",
       "ficha": "Cartridge card",
       "sem_encarte": "No insert",
       "com_encarte": "Insert ✓",
@@ -2142,7 +2146,7 @@
         },
         "c_capinha": {
           "t": "Case and insert",
-          "d": "The cartridge sheet shows a case. With an insert (one of four artworks) you switch between Front, Back and Open, or tap the cover to flip it. Create insert, Change artwork and Remove insert change the art; without an insert the case is transparent."
+          "d": "The cartridge sheet shows a purple plastic case in 3D: drag to rotate it and see the spine and the thumb step on the right side. Hover (or tap) the middle of the right edge, from the front or the side, to open it; when open, the same spot closes it. With an insert (one of the artworks) you switch between Front, Back and Open, or tap the cover to flip it. Create insert, Change artwork and Remove insert change the art; without an insert the case stays open, with no cover."
         },
         "c_acoes": {
           "t": "Keep reading and See the books",
