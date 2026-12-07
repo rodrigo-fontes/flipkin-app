@@ -1,15 +1,15 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=b3b5366';
-import * as D from './dados.js?v=b3b5366';
-import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=b3b5366';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=b3b5366';
-import { t, num, data, diasDaSemana } from './textos.js?v=b3b5366';
-import { esc } from './ui.js?v=b3b5366';
-import { ESPECIES } from '../../pets/especies.mjs?v=b3b5366';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=b3b5366';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=b3b5366';
-import { VERSAO_APP } from './versoes.mjs?v=b3b5366';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=1ea9a73';
+import * as D from './dados.js?v=1ea9a73';
+import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=1ea9a73';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=1ea9a73';
+import { t, num, data, diasDaSemana } from './textos.js?v=1ea9a73';
+import { esc } from './ui.js?v=1ea9a73';
+import { ESPECIES } from '../../pets/especies.mjs?v=1ea9a73';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=1ea9a73';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=1ea9a73';
+import { VERSAO_APP } from './versoes.mjs?v=1ea9a73';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -45,6 +45,8 @@ export function aceiteFolha(recurso, ligar, fazendo = false) {
     <button class="btn ghost cheio" data-acao="fechar">${esc(t(ligar ? 'app.recursos.agora_nao' : 'app.recursos.manter'))}</button>`;
 }
 // O Google vinculado (#693): { logado, vinculado (true | false | null = ainda não sei) } — só quem entrou por conta pode vincular.
+// A marca do Google, a mesma da tela de entrada: o "G" de quatro cores num selo redondo branco (como o Telegram tem o seu aviãozinho).
+const ICONE_GOOGLE = '<span class="g-selo"><svg class="g-logo" viewBox="0 0 48 48" width="22" height="22" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.3.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg></span>';
 let gg = { logado: false, vinculado: null };
 export function usarGoogle(e) { gg = { logado: !!e.logado, vinculado: e.vinculado ?? null }; }
 // Cartão do Google, ao lado do Telegram: "vinculado" ou o botão para vincular. Some para quem não entrou por conta ou enquanto não sei.
@@ -53,8 +55,8 @@ export function cartaoGoogle() {
   const chip = `<span class="st ${gg.vinculado ? 'on' : 'off'}">${esc(t(gg.vinculado ? 'app.perfil.google_sim' : 'app.perfil.google_nao'))}</span>`;
   const corpo = gg.vinculado
     ? `<p class="fraco">${esc(t('app.google.texto_vinculado'))}</p>`
-    : `<p class="fraco">${esc(t('app.google.texto_vincular'))}</p><button class="btn ghost" data-acao="google_vincular">${esc(t('app.google.vincular'))}</button>`;
-  return `<section class="cartao aj-cx" id="cartaoGoogle"><div class="aj-cab"><span class="ico">${ico('chave', '#c9c2ff')}</span><p class="rot">${esc(t('app.google.titulo'))}</p>${chip}</div>${corpo}</section>`;
+    : `<p class="fraco">${esc(t('app.google.texto_vincular'))}</p><button class="btn ghost" data-acao="google_vincular" aria-label="${esc(t('app.google.vincular'))}" title="${esc(t('app.google.vincular'))}">${ICONE_GOOGLE}Google</button>`;
+  return `<section class="cartao aj-cx" id="cartaoGoogle"><div class="aj-cab"><span class="ico gg-ico">${ICONE_GOOGLE}</span><p class="rot">${esc(t('app.google.titulo'))}</p>${chip}</div>${corpo}</section>`;
 }
 export function usarTelegram(e) { tg = { logado: !!e.logado, ligado: e.ligado ?? null, esperando: !!e.esperando, viaTelegram: !!e.viaTelegram }; }
 // Ícone do Telegram (círculo azul com o aviãozinho branco) redesenhado em pixels (16 x 16), nas cores da marca.
@@ -261,7 +263,7 @@ export function perfilTela(E, conta, banco = 'teste') {
       ${p.nascimento ? dado('relogio', t('app.perfil.nascimento'), data(p.nascimento)) : ''}
       ${p.pais || p.cidade ? dado('mapa', t('app.perfil.cidade') + ' · ' + t('app.perfil.pais'), [p.cidade, p.pais].filter(Boolean).join(', ')) : ''}
       ${dado('painel', t('app.perfil.telegram'), '', `<span class="st ${tgOk ? 'on' : 'off'}">${esc(t(tgOk ? 'app.perfil.telegram_sim' : 'app.perfil.telegram_nao'))}</span>`)}
-      ${logado && gg.logado && conta ? dado('chave', t('app.perfil.google'), '', conta.google ? `<span class="st on">${esc(t('app.perfil.google_sim'))}</span>` : `<button class="btn sm" data-acao="google_vincular">${esc(t('app.google.vincular'))}</button>`) : ''}</section>`;
+      ${logado && gg.logado && conta ? dado('chave', t('app.perfil.google'), '', conta.google ? `<span class="st on">${esc(t('app.perfil.google_sim'))}</span>` : `<button class="btn sm btn-g" data-acao="google_vincular" aria-label="${esc(t('app.google.vincular'))}" title="${esc(t('app.google.vincular'))}">${ICONE_GOOGLE}${esc(t('app.google.vincular'))}</button>`) : ''}</section>`;
   return topo(E, t('app.perfil.titulo'), nome, 'mais') + `<div class="miolo aj">${heroi}${numeros}
     ${conta_}
     <details class="cartao aj-instalar"><summary><span class="aj-txt"><b>${esc(t('app.perfil.como_pontos'))}</b></span>${chevron}</summary><p class="fraco">${esc(t('app.nivel.regra'))}</p></details>

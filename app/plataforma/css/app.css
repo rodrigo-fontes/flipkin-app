@@ -684,6 +684,8 @@ body.web .cp-berco{width:min(200px,80%)}
 .aj-cx .fraco{margin:0}.aj-cx .btn{align-self:flex-start}
 .aj-botoes{display:flex;gap:8px;flex-wrap:wrap}
 .tg-ico{background:rgba(10,110,168,.35)}.tg-ico svg{width:22px;height:22px}
+.gg-ico{background:rgba(255,255,255,.16)}.gg-ico .g-selo{width:28px;height:28px}.gg-ico .g-logo{width:18px;height:18px}
+.btn .g-selo{width:26px;height:26px}.btn .g-logo{width:16px;height:16px}.btn.sm .g-selo{width:22px;height:22px}
 .st{flex:none;font:10px var(--pixel);letter-spacing:.06em;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.12);color:#e2deff;display:inline-flex;align-items:center;gap:6px}
 .st::before{content:"";width:7px;height:7px;border-radius:50%;background:#9d97d9}
 .st.on{background:#7be0a4;color:#0e2a1a}.st.on::before{background:#0e7a43;box-shadow:0 0 0 0 rgba(14,122,67,.5);animation:aj-pulso 2s infinite}
