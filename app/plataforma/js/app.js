@@ -1,23 +1,24 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=74b6049';
-import * as T from './telas.js?v=74b6049';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=74b6049';
-import { cartuchosLiberados } from './recursos.mjs?v=74b6049';
-import { apelidoValido } from './apelido.mjs?v=74b6049';
-import { abrirCaixa } from './caixa.mjs?v=74b6049';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=74b6049';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=74b6049';
-import { ESPECIES } from '../../pets/especies.mjs?v=74b6049';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=74b6049';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=74b6049';
-import * as Estojo from './estojo.js?v=74b6049';
-import * as C from './conta.js?v=74b6049';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=74b6049';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=74b6049';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=74b6049';
-import { telaDaAjuda } from './ajuda.mjs?v=74b6049';
-import { passosDaTela } from './guia.mjs?v=74b6049';
-import { trocarEncarte, definirPaisAutor, lerChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=74b6049';
+import * as D from './dados.js?v=7954b71';
+import * as T from './telas.js?v=7954b71';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=7954b71';
+import { cartuchosLiberados } from './recursos.mjs?v=7954b71';
+import { apelidoValido } from './apelido.mjs?v=7954b71';
+import { abrirCaixa } from './caixa.mjs?v=7954b71';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=7954b71';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=7954b71';
+import { ESPECIES } from '../../pets/especies.mjs?v=7954b71';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=7954b71';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=7954b71';
+import * as Estojo from './estojo.js?v=7954b71';
+import * as C from './conta.js?v=7954b71';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=7954b71';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=7954b71';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=7954b71';
+import { telaDaAjuda } from './ajuda.mjs?v=7954b71';
+import { passosDaTela } from './guia.mjs?v=7954b71';
+import * as AS from './assistente.js?v=7954b71';
+import { trocarEncarte, definirPaisAutor, lerChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=7954b71';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -95,6 +96,7 @@ LARGA.addEventListener('change', () => { if (V.aba === 'console' && naWeb()) V.a
 let pronto = false;
 function desenhar(manterRolagem = false) {
   if (!pronto) return;
+  atualizarPilula();
   const rolagem = manterRolagem ? $('#tela').scrollTop : 0;   // mexer na ordem não pode levar a pessoa de volta ao topo
   sincronizarCartuchoDoConsole();   // o cartucho de trás do console é sempre o instalado
   T.usarTelegram({ logado: !!(acesso && acesso.sessao), ligado: tgEstado.ligado, esperando: tgEstado.esperando, viaTelegram: !!(acesso && !acesso.sessao && comBanco()) });
@@ -362,11 +364,11 @@ function esperarTelegram() {
   tgTimer = setInterval(async () => {
     if (Date.now() > fim || !acesso || !acesso.sessao) { clearInterval(tgTimer); tgEstado.esperando = false; desenhar(); return; }
     try {
-      if (await C.telegramLigado(acesso)) { clearInterval(tgTimer); tgEstado.ligado = true; tgEstado.esperando = false; desenhar(); aviso(t('app.tg.ligou_agora')); }
+      if (await C.telegramLigado(acesso)) { clearInterval(tgTimer); tgEstado.ligado = true; tgEstado.esperando = false; desenhar(); if ($('#as')) abrirAssistente(); aviso(t('app.tg.ligou_agora')); }
     } catch (e) { /* tenta de novo no próximo ciclo */ }
   }, 3000);
 }
-document.addEventListener('visibilitychange', () => { if (!document.hidden && tgEstado.esperando) lerTelegram().then(() => { if (tgEstado.ligado) { tgEstado.esperando = false; clearInterval(tgTimer); desenhar(); aviso(t('app.tg.ligou_agora')); } }); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && tgEstado.esperando) lerTelegram().then(() => { if (tgEstado.ligado) { tgEstado.esperando = false; clearInterval(tgTimer); desenhar(); if ($('#as')) abrirAssistente(); aviso(t('app.tg.ligou_agora')); } }); });
 // O código do botão do bot (?vincular=) espera a pessoa entrar; com a conta pronta, liga este chat a ela.
 async function resgatarVincular() {
   const c = C.lerVincular();
@@ -428,33 +430,51 @@ async function entrarPeloTelegram(link) {
 // ---------- cadastro ----------
 // Sem conta nem chave, quem abre o app vê primeiro a entrada (link por e-mail); "só ver o exemplo" vale até fechar a aba.
 const exemploEscolhido = () => { try { return sessionStorage.getItem('fk_exemplo') === '1'; } catch (e) { return false; } };
+// ---------- Assistente do primeiro login (#690) ----------
+function abrirAssistente(passo) {
+  if (!acesso || !acesso.sessao) return;
+  V.as = V.as || { passo: 5, meta: E.meta_ano ? { tipo: E.meta_ano.tipo, valor: E.meta_ano.meta } : { tipo: 'livros', valor: '' } };
+  if (passo) V.as.passo = Math.min(Math.max(passo, 5), AS.TOTAL);
+  let el = $('#as'); if (!el) { el = document.createElement('div'); el.id = 'as'; el.className = 'cad as'; $('#app').append(el); }
+  el.innerHTML = AS.htmlPasso(V.as.passo, { nome: E.pessoa.nome, meta: V.as.meta, pet: AS.lerDestino() === 'console', tg: tgEstado,
+    fez: { roteiro: (E.roteiros || []).length > 0, meta: !!E.meta_ano, tg: !!tgEstado.ligado } }, t, num);
+  AS.guardarPasso(V.as.passo); atualizarPilula(); el.scrollTop = 0;
+}
+function irPassoAssistente(n) { if (n > AS.TOTAL) return ACOES.as_fim(); abrirAssistente(Math.max(n, 5)); }
+// A pessoa vai montar o roteiro (ou importar): o assistente fecha, guarda o próximo passo e a pílula volta ao assistente quando ela quiser.
+function saidaDoAssistente(proximo) { V.as.passo = proximo; AS.guardarPasso(proximo); const el = $('#as'); if (el) el.remove(); atualizarPilula(); }
+function atualizarPilula() {
+  const velha = $('#asPill'), p = AS.lerPasso(), quer = !!(p && !$('#as') && !$('#cad') && acesso && acesso.sessao && E && E.pessoa && E.pessoa.cadastrado !== false);
+  if (velha) velha.remove();
+  if (quer) $('#app').insertAdjacentHTML('beforeend', AS.pilula(p, t));
+}
 function abrirCadastro() {
   V.cad = V.cad || { passo: 1, nome: '', lingua: linguaAtual(), idade: null, pet: null, termos: false };
   let el = $('#cad'); if (!el) { el = document.createElement('div'); el.id = 'cad'; el.className = 'cad'; $('#app').append(el); }
-  const c = V.cad, passos = `<div class="passos">${[1, 2, 3, 4].map((i) => `<i class="${i <= c.passo ? 'on' : ''}"></i>`).join('')}</div>`;
+  const c = V.cad, passos = `<div class="as-topo"><div class="passos" role="img" aria-label="${c.passo}/${AS.TOTAL}">${Array.from({ length: AS.TOTAL }, (_, i) => `<i class="${i < c.passo ? 'on' : ''}"></i>`).join('')}</div><button class="as-ajuda" data-acao="as_ajuda" aria-label="${esc(t('app.assistente.ajuda_rotulo'))}">?</button></div>`;
   const h1 = (k) => `<h1>${esc(t(k))}</h1>`;
   el.innerHTML = ({
-    1: `<div class="logo"><p class="word">FlipKin</p><span class="bars"><i></i><i></i><i></i><i></i></span></div><p class="lema">${esc(t('app.cad.lema'))}</p>
+    1: `<button class="as-ajuda as-ajuda-solta" data-acao="as_ajuda" aria-label="${esc(t('app.assistente.ajuda_rotulo'))}">?</button><div class="logo"><p class="word">FlipKin</p><span class="bars"><i></i><i></i><i></i><i></i></span></div><p class="lema">${esc(t('app.cad.lema'))}</p>
       <h1 class="grande">${esc(t('app.cad.chamada'))}</h1><p class="fraco">${esc(t('app.cad.sub'))}</p>
       ${sessaoCaiu && !c.enviado ? `<div class="aviso-lcd" role="status">${esc(t('app.cad.sessao_caiu'))}</div>` : ''}
-      ${c.enviado ? `<div class="aviso-lcd" role="status">${esc(t('app.cad.link_enviado'))}</div>` : `<button class="btn cheio" data-acao="cad_google"><span class="g-selo"><svg class="g-logo" viewBox="0 0 48 48" width="22" height="22" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.3.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg></span>${esc(t('app.cad.google'))}</button>
+      ${c.enviado ? `<div class="aviso-lcd" role="status">${esc(t('app.cad.link_enviado'))}</div>` : `<button class="btn cheio" data-alvo="entrar_google" data-acao="cad_google"><span class="g-selo"><svg class="g-logo" viewBox="0 0 48 48" width="22" height="22" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.3.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg></span>${esc(t('app.cad.google'))}</button>
       <p class="ou" aria-hidden="true"><span>${esc(t('app.cad.ou'))}</span></p>
-      <label class="campo"><span class="rot">${esc(t('app.cad.email'))}</span><input class="lcdin" data-campo="cad_email" type="email" autocomplete="email" inputmode="email"></label>
+      <label class="campo" data-alvo="entrar_email"><span class="rot">${esc(t('app.cad.email'))}</span><input class="lcdin" data-campo="cad_email" type="email" autocomplete="email" inputmode="email"></label>
       <p class="fraco">${esc(t('app.cad.email_ajuda'))}</p>
       <button class="btn cheio ghost" data-acao="cad_email">${esc(t('app.cad.receber_link'))}</button>`}
       <button class="cad-exemplo" data-acao="cad_exemplo">${esc(t('app.cad.ver_exemplo'))}</button>`,
     2: `${passos}${h1('app.cad.sobre')}
-      <label class="campo"><span class="rot">${esc(t('app.cad.nome'))}</span><input class="lcdin" data-campo="cad_nome" value="${esc(c.nome)}"></label>
-      <div class="campo"><span class="rot">${esc(t('app.ajustes.lingua'))}</span><div class="seg">${[['pt', 'PORTUGUÊS'], ['en', 'ENGLISH'], ['es', 'ESPAÑOL']].map(([k, n]) => `<button aria-pressed="${c.lingua === k}" data-acao="cad_lingua" data-arg="${k}">${n}</button>`).join('')}</div></div>
-      <div class="campo"><span class="rot">${esc(t('app.cad.idade'))}</span><div class="seg"><button aria-pressed="${c.idade === 'adulto'}" data-acao="cad_idade" data-arg="adulto">${esc(t('app.cad.adulto'))}</button><button aria-pressed="${c.idade === 'menor'}" data-acao="cad_idade" data-arg="menor">${esc(t('app.cad.menor'))}</button></div></div>
+      <label class="campo" data-alvo="nome"><span class="rot">${esc(t('app.cad.nome'))}</span><input class="lcdin" data-campo="cad_nome" value="${esc(c.nome)}"></label>
+      <div class="campo" data-alvo="lingua"><span class="rot">${esc(t('app.ajustes.lingua'))}</span><div class="seg">${[['pt', 'PORTUGUÊS'], ['en', 'ENGLISH'], ['es', 'ESPAÑOL']].map(([k, n]) => `<button aria-pressed="${c.lingua === k}" data-acao="cad_lingua" data-arg="${k}">${n}</button>`).join('')}</div></div>
+      <div class="campo" data-alvo="idade"><span class="rot">${esc(t('app.cad.idade'))}</span><div class="seg"><button aria-pressed="${c.idade === 'adulto'}" data-acao="cad_idade" data-arg="adulto">${esc(t('app.cad.adulto'))}</button><button aria-pressed="${c.idade === 'menor'}" data-acao="cad_idade" data-arg="menor">${esc(t('app.cad.menor'))}</button></div></div>
       ${c.idade === 'menor' ? `<div class="aviso-lcd">${esc(t('app.cad.menor_texto'))}</div>` : ''}
       <button class="btn cheio" data-acao="cad_passo" data-arg="3" ${c.idade === 'adulto' && c.nome.trim() ? '' : 'disabled'}>${esc(t('app.geral.continuar'))}</button>`,
     3: `${passos}${h1('app.cad.quer_pet')}<p class="fraco">${esc(t('app.cad.quer_pet_texto'))}</p>
-      <div class="escolha"><button aria-pressed="${c.pet === true}" data-acao="cad_pet" data-arg="1"><canvas class="mini-lcd" width="88" height="64"></canvas><b>${esc(t('app.cad.quero_pet'))}</b><small>${esc(t('app.cad.quero_pet_sub'))}</small></button>
+      <div class="escolha" data-alvo="pet"><button aria-pressed="${c.pet === true}" data-acao="cad_pet" data-arg="1"><canvas class="mini-lcd" width="88" height="64"></canvas><b>${esc(t('app.cad.quero_pet'))}</b><small>${esc(t('app.cad.quero_pet_sub'))}</small></button>
       <button aria-pressed="${c.pet === false}" data-acao="cad_pet" data-arg="0"><b>${esc(t('app.cad.so_leitura'))}</b><small>${esc(t('app.cad.so_leitura_sub'))}</small></button></div>
       <button class="btn cheio" data-acao="cad_passo" data-arg="4" ${c.pet === null ? 'disabled' : ''}>${esc(t('app.geral.continuar'))}</button>`,
     4: `${passos}${h1('app.cad.combinado')}<section class="cartao"><p>${esc(t('app.cad.lgpd_1'))}</p><p>${esc(t('app.cad.lgpd_2'))}</p><p>${esc(t('app.cad.lgpd_3'))}</p></section>
-      <label class="linha"><input type="checkbox" data-campo="cad_termos" ${c.termos ? 'checked' : ''}> <span>${esc(t('app.cad.aceito'))}<a href="https://flipkin.com.br/privacidade.html?lang=${esc(c.lingua)}" target="_blank" rel="noopener">${esc(t('app.cad.aceito_link'))}</a>.</span></label>
+      <label class="linha" data-alvo="termos"><input type="checkbox" data-campo="cad_termos" ${c.termos ? 'checked' : ''}> <span>${esc(t('app.cad.aceito'))}<a href="https://flipkin.com.br/privacidade.html?lang=${esc(c.lingua)}" target="_blank" rel="noopener">${esc(t('app.cad.aceito_link'))}</a>.</span></label>
       <button class="btn cheio" data-acao="cad_fim">${esc(t('app.cad.comecar'))}</button>`,
   })[c.passo] + (c.passo > 1 ? `<button class="btn ghost sm sem-borda" data-acao="cad_passo" data-arg="${c.passo - 1}">${esc(t('app.geral.voltar'))}</button>` : '');
   pintarMini();
@@ -943,6 +963,18 @@ const ACOES = {
     } catch (e) { aviso(t('app.tg.erro')); }
   }, tirar: () => abrirFolha(T.confirmarTirar()),
   tirar_sim: async () => { fecharFolha(); D.usarConsole(E, true); if (!naWeb()) { V.abaAntes = 'mais'; V.aba = 'console'; $('#abas').innerHTML = T.abas(E, V.aba, V.sub); $('#tela').style.display = 'none'; $('#registrar').classList.add('oculto'); } else desenhar(); await tirarPilhas(); },
+  // Assistente do primeiro login (#690): passos 5 a 8, depois da conta criada.
+  as_ajuda: () => { const p = V.as ? V.as.passo : V.cad ? V.cad.passo : 1; const passos = AS.passosDoGuia(p, t); if (passos.length) iniciarTutorial(passos, null, { marcar: false, rotuloFim: t('app.ajuda.entendi') }); },
+  as_depois: () => irPassoAssistente(V.as.passo + 1), as_voltar: () => irPassoAssistente(V.as.passo - 1), as_retomar: () => abrirAssistente(AS.lerPasso() || (V.as && V.as.passo) || 5),
+  as_roteiro: () => { saidaDoAssistente(6); ACOES.novo(); }, as_importar: () => { saidaDoAssistente(6); ACOES.importar_abrir(); },
+  as_meta_tipo: (a) => { V.as.meta = { tipo: a === 'paginas' ? 'paginas' : 'livros', valor: '' }; abrirAssistente(); }, as_meta_valor: (a) => { V.as.meta.valor = Number(a); abrirAssistente(); },
+  as_meta_ok: async () => {
+    const valor = Math.floor(Number(V.as.meta.valor)); if (!(valor >= 1) || gravando || !comBanco()) return aviso(t('app.meta_ano.valor_errado')); gravando = true;
+    try { const r = await mudarMetaAno(acesso, { tipo: V.as.meta.tipo, valor }); if (r && r.erro) aviso(t('app.meta_ano.recusou')); else { await reler(); aviso(t('app.meta_ano.salvou')); gravando = false; irPassoAssistente(7); } }
+    catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  as_tg: async () => { await ACOES.tg_conectar(); abrirAssistente(); },
+  as_fim: () => { const destino = AS.lerDestino(); AS.terminar(); V.as = null; const el = $('#as'); if (el) el.remove(); atualizarPilula(); ir(destino); if (!jaViu()) setTimeout(passeio, 500); },
   tg_entrar: () => { fecharFolha(); abrirCadastro(); },
   tg_conectar: async () => {
     if (!acesso || !acesso.sessao) return abrirCadastro();
@@ -981,7 +1013,7 @@ const ACOES = {
   cad_passo: (a) => { V.cad.passo = +a; abrirCadastro(); }, cad_email: async () => { const v = ($('[data-campo="cad_email"]').value || '').trim(); if (!/.+@.+\..+/.test(v)) return aviso(t('app.cad.email_errado')); try { await C.pedirLink(v, V.cad.lingua, bancoDoLink()); V.cad.enviado = true; abrirCadastro(); } catch (e) { aviso(t('app.cad.link_erro')); } },
   cad_google: () => { location.assign(C.urlGoogle(bancoDoLink(), location.href)); },
   cad_lingua: async (a) => { V.cad.lingua = a; await carregarTextos(a); abrirCadastro(); }, cad_idade: (a) => { V.cad.idade = a; abrirCadastro(); }, cad_pet: (a) => { V.cad.pet = a === '1'; abrirCadastro(); },
-  cad_fim: async () => { if (!V.cad.termos) return aviso(t('app.cad.falta_termos')); if (acesso && acesso.sessao) { try { await C.criarPessoa(acesso, { nome: V.cad.nome.trim(), lingua: V.cad.lingua, maior: V.cad.idade === 'adulto' }); } catch (e) { return aviso(t('app.banco.falhou')); } if (!(await lerDoBanco())) return; await resgatarVincular(); await resgatarCartucho(); } else { E.pessoa.nome = V.cad.nome.trim(); E.pessoa.lingua = V.cad.lingua; E.pessoa.cadastrado = true; salvar(); } const destino = V.cad.pet ? 'console' : 'painel'; V.cad = null; $('#cad').remove(); if (location.hash === '#cadastro') history.replaceState(null, '', location.pathname); trocarLingua(E.pessoa.lingua).then(() => { ir(destino); if (!jaViu()) setTimeout(passeio, 500); }); },
+  cad_fim: async () => { if (!V.cad.termos) return aviso(t('app.cad.falta_termos')); if (acesso && acesso.sessao) { try { await C.criarPessoa(acesso, { nome: V.cad.nome.trim(), lingua: V.cad.lingua, maior: V.cad.idade === 'adulto' }); } catch (e) { return aviso(t('app.banco.falhou')); } if (!(await lerDoBanco())) return; await resgatarVincular(); await resgatarCartucho(); } else { E.pessoa.nome = V.cad.nome.trim(); E.pessoa.lingua = V.cad.lingua; E.pessoa.cadastrado = true; salvar(); } const destino = V.cad.pet ? 'console' : 'painel', comConta = !!(acesso && acesso.sessao); V.cad = null; $('#cad').remove(); if (location.hash === '#cadastro') history.replaceState(null, '', location.pathname); if (comConta) { AS.guardarDestino(destino); AS.guardarPasso(5); V.as = null; } trocarLingua(E.pessoa.lingua).then(() => { ir(destino); if (comConta) abrirAssistente(5); else if (!jaViu()) setTimeout(passeio, 500); }); },
 };
 // Capa real que não carrega (404, sem rede): tira a imagem e vale a capa gerada (#506). O erro de imagem não borbulha: escuta na captura.
 // A capa chegou: some a espera das barras (e, se não vier, o 'error' abaixo tira a foto e a capa gerada fica).
@@ -1023,6 +1055,7 @@ document.addEventListener('input', (ev) => {
   else if (c === 'desejo_titulo') V.desejo = v;
   else if (c === 'capa_busca') { if (V.capaOpc) V.capaOpc.busca = v; }
   else if (c === 'ma_valor') V.ma.valor = v;
+  else if (c === 'as_meta') { V.as.meta.valor = v; const b = $('#as [data-acao="as_meta_ok"]'); if (b) b.disabled = !(Number(v) >= 1); }
   else if (c === 'cart_codigo') { if (V.cart) V.cart.codigo = String(v).toUpperCase().replace(/[^A-Z0-9]/g, ''); } else if (c === 'ed_nome') V.ed.nome = v; else if (c === 'ed_prazo') V.ed.prazo = v;
   else if (c === 'novo_add_titulo' || c === 'novo_add_autor' || c === 'novo_add_paginas') { const m = V.novo && V.novo.achar && V.novo.achar.manual; if (m) m[c.slice(9)] = c === 'novo_add_paginas' ? String(v).replace(/\D/g, '') : v; }
   else if (c === 'novo_item_titulo' || c === 'novo_item_autor' || c === 'novo_item_paginas') { if (V.novo && V.novo.item) V.novo.item[c.slice(10)] = c === 'novo_item_paginas' ? String(v).replace(/\D/g, '') : v; }
@@ -1132,5 +1165,6 @@ addEventListener('message', async (e) => {
   if (link.vincularEmail) await confirmarEmailDoLink(link.vincularEmail);
   if (acesso && acesso.sessao && C.lerCartucho() && E.pessoa.cadastrado !== false) await resgatarCartucho();   // link de cartucho de quem já estava entrado
   if (location.hash === '#cadastro' || E.pessoa.cadastrado === false || V.cad || (link.vincular && !acesso) || (!acesso && !exemploEscolhido())) abrirCadastro();
+  else if (AS.lerPasso() && acesso && acesso.sessao) abrirAssistente(AS.lerPasso());   // criou a conta e não terminou o assistente: retoma de onde parou
   else if (!jaViu()) setTimeout(passeio, 700);   // primeira entrada: o passeio pelo app
 })().finally(() => { if (!pronto) { pronto = true; desenhar(); } });   // se algo falhar no começo, o app aparece em vez de ficar em branco

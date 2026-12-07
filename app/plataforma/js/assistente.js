@@ -1,0 +1,76 @@
+// FlipKin · o assistente do primeiro login (Issue #690). Oito passos: 1 entrar, 2 sobre você, 3 pet, 4 termos (a conta nasce no 4, em app.js)
+// e depois, já com a conta, 5 primeiro roteiro, 6 meta do ano, 7 Telegram e 8 pronto. Cada passo pode ser pulado e o assistente retoma de onde parou.
+// A conta só nasce por e-mail ou Google; o Telegram nunca cria conta: é ligado aqui no passo 7 (ou depois, em Ajustes).
+// O [?] de cada passo acende, um a um, os elementos marcados com data-alvo, com a mesma dica retrô do passeio (tutorial.js).
+import { esc } from './ui.js?v=7954b71';
+import { icone } from './telas.js?v=7954b71';
+
+export const TOTAL = 8;
+const CHAVE = 'flipkin.assistente', DESTINO = 'flipkin.assistente_destino';
+
+// Quais elementos (data-alvo) cada passo explica, na ordem em que acendem. Os textos: app.assistente.ajuda.<alvo>.t e .d
+export const ALVOS_DO_PASSO = {
+  1: ['entrar_google', 'entrar_email'], 2: ['nome', 'lingua', 'idade'], 3: ['pet'], 4: ['termos'],
+  5: ['roteiro', 'importar'], 6: ['meta'], 7: ['telegram'], 8: ['pronto'],
+};
+
+// ---- o passo em que a pessoa está (guardado no aparelho; só quem acabou de criar a conta tem um) ----
+export function lerPasso(armazem = globalThis.localStorage) {
+  try { const n = Number(armazem.getItem(CHAVE)); return n >= 5 && n <= TOTAL ? n : null; } catch (e) { return null; }
+}
+export function guardarPasso(n, armazem = globalThis.localStorage) {
+  try { if (n >= 5 && n <= TOTAL) armazem.setItem(CHAVE, String(n)); else armazem.removeItem(CHAVE); } catch (e) { /* sem armazenamento: o assistente só vale até recarregar */ }
+}
+export const terminar = (armazem = globalThis.localStorage) => { guardarPasso(null, armazem); try { armazem.removeItem(DESTINO); } catch (e) { /* */ } };
+export const guardarDestino = (d, armazem = globalThis.localStorage) => { try { armazem.setItem(DESTINO, d === 'console' ? 'console' : 'painel'); } catch (e) { /* */ } };
+export const lerDestino = (armazem = globalThis.localStorage) => { try { return armazem.getItem(DESTINO) === 'console' ? 'console' : 'painel'; } catch (e) { return 'painel'; } };
+
+// ---- as telas dos passos 5 a 8 ----
+const pontos = (n) => `<div class="passos" role="img" aria-label="${n}/${TOTAL}">${Array.from({ length: TOTAL }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</div>`;
+const palco = (k, cor) => `<div class="as-palco" aria-hidden="true"><span class="as-brilho b1"></span><span class="as-brilho b2"></span><span class="as-brilho b3"></span>${icone(k, cor)}</div>`;
+const cabeca = (passo, t) => `<div class="as-topo">${pontos(passo)}<button class="as-ajuda" data-acao="as_ajuda" aria-label="${esc(t('app.assistente.ajuda_rotulo'))}">?</button></div>`;
+const pe = (passo, t, depois = true) => `<div class="as-pe">${depois ? `<button class="btn ghost sm sem-borda" data-acao="as_depois">${esc(t('app.assistente.depois'))}</button>` : ''}${passo > 5 ? `<button class="btn ghost sm sem-borda" data-acao="as_voltar">${esc(t('app.geral.voltar'))}</button>` : ''}</div>`;
+const SUGESTOES = { livros: [6, 12, 24, 52], paginas: [2000, 5000, 10000, 20000] };
+
+// ctx: { nome, meta: { tipo, valor } | null, metaAtual: bool, roteiros: n, tg: { ligado, esperando }, pet: bool, fez: { roteiro, meta, tg } }
+export function htmlPasso(passo, ctx, t, num = String) {
+  if (passo === 5) return `${cabeca(5, t)}${palco('estante', '#ffd23f')}<h1>${esc(t('app.assistente.p5.t'))}</h1><p class="fraco">${esc(t('app.assistente.p5.texto'))}</p>
+    <div class="as-escolhas">
+      <button class="as-opcao" data-alvo="roteiro" data-acao="as_roteiro">${icone('roteiro', '#ffd23f')}<b>${esc(t('app.assistente.p5.montar_t'))}</b><small>${esc(t('app.assistente.p5.montar_s'))}</small></button>
+      <button class="as-opcao" data-alvo="importar" data-acao="as_importar">${icone('baixar', '#7bd88f')}<b>${esc(t('app.assistente.p5.importar_t'))}</b><small>${esc(t('app.assistente.p5.importar_s'))}</small></button>
+    </div>${pe(5, t)}`;
+  if (passo === 6) {
+    const m = ctx.meta || { tipo: 'livros', valor: '' }, lista = SUGESTOES[m.tipo] || SUGESTOES.livros;
+    return `${cabeca(6, t)}${palco('mapa', '#7bd88f')}<h1>${esc(t('app.assistente.p6.t'))}</h1><p class="fraco">${esc(t('app.assistente.p6.texto'))}</p>
+    <div data-alvo="meta" class="as-meta"><div class="seg" role="group">${['livros', 'paginas'].map((k) => `<button aria-pressed="${m.tipo === k}" data-acao="as_meta_tipo" data-arg="${k}">${esc(t('app.assistente.p6.' + k))}</button>`).join('')}</div>
+      <div class="as-sugestoes">${lista.map((v) => `<button class="chip" aria-pressed="${Number(m.valor) === v}" data-acao="as_meta_valor" data-arg="${v}">${esc(num(v))}</button>`).join('')}</div>
+      <label class="campo"><span class="rot">${esc(t('app.assistente.p6.ou'))}</span><input class="lcdin" data-campo="as_meta" type="number" min="1" max="100000" inputmode="numeric" value="${esc(m.valor === '' ? '' : String(m.valor))}"></label></div>
+    <button class="btn cheio" data-acao="as_meta_ok" ${Number(m.valor) >= 1 ? '' : 'disabled'}>${esc(t('app.assistente.p6.salvar'))}</button>${pe(6, t)}`;
+  }
+  if (passo === 7) {
+    const tg = ctx.tg || {};
+    return `${cabeca(7, t)}${palco('sino', '#2f9be0')}<h1>${esc(t('app.assistente.p7.t'))}</h1><p class="fraco">${esc(t('app.assistente.p7.texto'))}</p>
+    <ul class="as-vantagens"><li>${esc(t('app.assistente.p7.v1'))}</li><li>${esc(t('app.assistente.p7.v2'))}</li><li>${esc(t('app.assistente.p7.v3'))}</li></ul>
+    <div data-alvo="telegram">${tg.ligado ? `<div class="aviso-lcd" role="status">${esc(t('app.assistente.p7.ligado'))}</div><button class="btn cheio" data-acao="as_depois">${esc(t('app.geral.continuar'))}</button>`
+      : `<button class="btn tg cheio" data-acao="as_tg" ${tg.esperando ? 'aria-busy="true"' : ''}>${esc(t(tg.esperando ? 'app.assistente.p7.esperando' : 'app.assistente.p7.conectar'))}</button>${tg.esperando ? `<p class="fraco" role="status">${esc(t('app.assistente.p7.esperando_texto'))}</p>` : ''}`}</div>
+    <p class="fraco">${esc(t('app.assistente.p7.opcional'))}</p>${tg.ligado ? '' : pe(7, t)}`;
+  }
+  const f = ctx.fez || {}, linha = (ok, k) => `<li class="${ok ? 'ok' : ''}"><span aria-hidden="true">${ok ? '✓' : '·'}</span>${esc(t('app.assistente.p8.' + k + (ok ? '_ok' : '_depois')))}</li>`;
+  return `${cabeca(8, t)}<div class="as-festa" aria-hidden="true"><span class="bars"><i></i><i></i><i></i><i></i></span></div><h1>${esc(t('app.assistente.p8.t', { nome: ctx.nome || '' }))}</h1><p class="fraco">${esc(t('app.assistente.p8.texto'))}</p>
+    <ul class="as-lista" data-alvo="pronto">${linha(true, 'conta')}${linha(f.roteiro, 'roteiro')}${linha(f.meta, 'meta')}${linha(f.tg, 'tg')}</ul>
+    <button class="btn cheio" data-acao="as_fim">${esc(t(ctx.pet ? 'app.assistente.p8.ir_console' : 'app.assistente.p8.ir_painel'))}</button>${pe(8, t, false)}`;
+}
+
+export const pilula = (passo, t) => `<button id="asPill" class="as-pill" data-acao="as_retomar"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>${esc(t('app.assistente.pilula', { n: passo, total: TOTAL }))}<b aria-hidden="true">›</b></button>`;
+
+// ---- o guia [?] do passo (formato do tutorial.js) ----
+const visivel = (el) => { if (!el) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+export function passosDoGuia(passo, t, doc = document) {
+  const passos = [], usados = new Set();
+  for (const a of ALVOS_DO_PASSO[passo] || []) {
+    const el = doc.querySelector(`[data-alvo="${a}"]`); if (!visivel(el) || usados.has(el)) continue;
+    usados.add(el);
+    passos.push({ alvo: () => el, titulo: t(`app.assistente.ajuda.${a}.t`), texto: t(`app.assistente.ajuda.${a}.d`), get lado() { return el.getBoundingClientRect().top < (doc.defaultView ? doc.defaultView.innerHeight : 800) / 2 ? 'baixo' : 'cima'; } });
+  }
+  return passos;
+}

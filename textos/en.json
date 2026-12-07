@@ -1318,6 +1318,102 @@
       "texto": "Before you continue, read the policy and confirm you agree. It takes one tap.",
       "botao": "Continue"
     },
+    "assistente": {
+      "ajuda_rotulo": "Help for this step",
+      "depois": "Do it later",
+      "pilula": "Assistant · step {n} of {total}",
+      "p5": {
+        "t": "Time for your first reading list",
+        "texto": "A reading list is a set of books with a deadline. Each one becomes a collectible cartridge, with a little pet that grows as you read.",
+        "montar_t": "Build my reading list",
+        "montar_s": "Name, deadline and books, in three taps",
+        "importar_t": "Bring my books",
+        "importar_s": "From Goodreads or a spreadsheet"
+      },
+      "p6": {
+        "t": "What is your goal for the year?",
+        "texto": "It can be books or pages. You can change it any time.",
+        "livros": "Books",
+        "paginas": "Pages",
+        "ou": "Or type your own number",
+        "salvar": "Save my goal"
+      },
+      "p7": {
+        "t": "Want FlipKin on Telegram?",
+        "texto": "With the bot you log your reading in seconds, without opening the app.",
+        "v1": "Send “read 30 pages” or the page where you stopped.",
+        "v2": "Say a voice note about what you read.",
+        "v3": "Get reminders and the weekly summary.",
+        "conectar": "Connect to Telegram",
+        "esperando": "Waiting for Telegram…",
+        "esperando_texto": "Open Telegram and tap Start. I will tell you here when it connects.",
+        "ligado": "Telegram connected ✓",
+        "opcional": "It is optional: the app does everything on its own. You can connect later in Settings."
+      },
+      "p8": {
+        "t": "All set, {nome}!",
+        "texto": "Your FlipKin is ready. Now all that is left is reading.",
+        "conta_ok": "Account created",
+        "roteiro_ok": "First reading list built",
+        "roteiro_depois": "First reading list: later",
+        "meta_ok": "Yearly goal set",
+        "meta_depois": "Yearly goal: later",
+        "tg_ok": "Telegram connected",
+        "tg_depois": "Telegram: later",
+        "ir_painel": "Go to the Dashboard",
+        "ir_console": "Open the Console"
+      },
+      "ajuda": {
+        "entrar_google": {
+          "t": "Sign in with Google",
+          "d": "The fastest way: one tap and your account is created. Pick your Google account and come back here."
+        },
+        "entrar_email": {
+          "t": "Sign in with e-mail",
+          "d": "Type your e-mail and tap Send link. The link arrives right away; tapping it creates your account, no password."
+        },
+        "nome": {
+          "t": "What to call you",
+          "d": "This is the name shown in the app and used by your pet to talk to you. You can change it later in My profile."
+        },
+        "lingua": {
+          "t": "App language",
+          "d": "Portuguese, English or Spanish. It changes everything, including the bot. You can switch any time."
+        },
+        "idade": {
+          "t": "Your age",
+          "d": "People over 18 can join right away. Minors can only join when invited by a responsible adult."
+        },
+        "pet": {
+          "t": "Reading pet",
+          "d": "A companion that grows with what you read. With it, the app opens on the Console. Without it, on the Dashboard. You can change this later."
+        },
+        "termos": {
+          "t": "Data agreement",
+          "d": "A summary of what FlipKin keeps and why. Read the policy (the link opens in another tab), tick the box and tap Start."
+        },
+        "roteiro": {
+          "t": "Build your first reading list",
+          "d": "Opens the step-by-step builder. When you finish, the yellow pill brings you back to the assistant."
+        },
+        "importar": {
+          "t": "Bring my books",
+          "d": "If you already use Goodreads or a spreadsheet, import the list and the app builds your shelf for you."
+        },
+        "meta": {
+          "t": "Yearly goal",
+          "d": "Pick books or pages and a number. Tap a suggestion or type your own. The Dashboard shows how much is left."
+        },
+        "telegram": {
+          "t": "Connect to Telegram",
+          "d": "Opens the bot with a code already filled in. In Telegram, tap Start and the connection closes by itself. Nothing to type."
+        },
+        "pronto": {
+          "t": "What you set up",
+          "d": "A summary of what is ready and what was left for later. All of it stays available in the menu any time."
+        }
+      }
+    },
     "cad": {
       "lema": "PORTABLE READING SYSTEM",
       "chamada": "The app that gets you reading more.",

@@ -93,6 +93,7 @@ nav.abas button[aria-selected=true]{color:var(--am)}
 .seg button{border:0;border-radius:10px;padding:10px 4px;background:rgba(255,255,255,.08);color:#e2deff;font:10px var(--pixel);letter-spacing:.06em}
 .seg button[aria-pressed=true]{background:var(--am);color:var(--noite)}
 #aviso{position:absolute;left:50%;bottom:150px;text-align:center;max-width:86%;transform:translate(-50%,20px);opacity:0;background:#ffd23f;color:#1d1b3a;border:2px solid #1d1b3a;border-radius:6px;box-shadow:4px 4px 0 #e85a3c;font:400 11px/1.5 var(--pixel);letter-spacing:.06em;padding:9px 12px;transition:.25s;z-index:30;}
+#aviso:not(.on){pointer-events:none}
 #aviso.on{opacity:1;transform:translate(-50%,0)}
 /* tira LCD do pet (no Painel, com o pet ligado) */
 .lcdtira{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:var(--lcd);color:var(--lt);border:0;text-align:left;width:100%}
@@ -129,7 +130,7 @@ nav.abas button[aria-selected=true]{color:var(--am)}
 .cartuchos .selo-atual{justify-self:center;margin:0}
 .cartuchos button[aria-pressed=true] svg{filter:drop-shadow(0 0 0 var(--am)) drop-shadow(0 0 6px var(--am))}
 /* cadastro */
-.cad{position:absolute;inset:0;z-index:35;overflow-y:auto;background:linear-gradient(180deg,#14122e 0%,#2a2270 40%,#5b3fc4 100%);padding:28px max(20px,calc(50% - 190px));display:flex;flex-direction:column;gap:12px}
+.cad{position:absolute;inset:0;z-index:25;overflow-y:auto;background:linear-gradient(180deg,#14122e 0%,#2a2270 40%,#5b3fc4 100%);padding:28px max(20px,calc(50% - 190px));display:flex;flex-direction:column;gap:12px}
 .cad>:first-child{margin-top:auto}.cad>:last-child{margin-bottom:auto}   /* centrada na vertical; se não couber, rola do topo */
 .cad .logo{align-self:center;margin:auto 0 2px;transform:skewX(-12deg) scale(.78)}
 .cad .lema{text-align:center;font-size:9px;letter-spacing:.26em;margin:0 0 6px}
@@ -148,6 +149,46 @@ body:has(.abrindo) .registrar,body:has(#cad) .registrar{display:none}   /* sem o
 .bars i:nth-child(1){background:var(--am)}.bars i:nth-child(2){background:var(--vd)}.bars i:nth-child(3){background:var(--az)}.bars i:nth-child(4){background:var(--coral)}
 .lema{font:11px var(--pixel);letter-spacing:.32em;color:var(--lc)}
 .passos{display:flex;gap:6px}.passos i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.18)}.passos i.on{background:var(--am)}
+/* Assistente do primeiro login (#690): oito passos, [?] em cada um, palco com brilhos e a pílula para retomar */
+.as-topo{display:flex;align-items:center;gap:12px}.as-topo .passos{flex:1}
+.as-ajuda{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid rgba(201,194,255,.5);background:rgba(255,255,255,.08);color:#fff;font:14px var(--titulo);display:grid;place-items:center;cursor:pointer;padding:0}
+.as-ajuda:active{background:rgba(255,255,255,.2)}
+.as-ajuda-solta{position:absolute;top:18px;right:18px;z-index:2}
+.as .passos i{transition:background .3s steps(3)}
+.as-palco{position:relative;align-self:center;width:84px;height:84px;margin:6px 0 0;display:grid;place-items:center}
+.as-palco svg{width:64px;height:64px;image-rendering:pixelated;filter:drop-shadow(0 4px 0 rgba(0,0,0,.35))}
+.as-brilho{position:absolute;width:8px;height:8px;background:#ffd23f;opacity:.0;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.as-brilho.b1{left:2px;top:8px}.as-brilho.b2{right:0;top:22px;background:#7bd88f}.as-brilho.b3{left:14px;bottom:2px;background:#8f82ff}
+.as h1{font-size:24px;margin:2px 0}
+.as-escolhas{display:grid;gap:10px}
+.as-opcao{display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;text-align:left;border:2px solid rgba(201,194,255,.3);border-radius:16px;background:rgba(255,255,255,.07);padding:14px;color:#fff;cursor:pointer;min-height:76px}
+.as-opcao svg{grid-row:1/3;width:40px;height:40px;image-rendering:pixelated}
+.as-opcao b{font:15px var(--titulo)}.as-opcao small{font-size:13px;color:var(--tx2)}
+.as-opcao:active{border-color:var(--am);background:rgba(255,210,63,.12)}
+.as-meta{display:grid;gap:10px}
+.as-sugestoes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.as-vantagens{margin:0;padding:0 0 0 18px;display:grid;gap:6px;font-size:14px;color:#e9e6ff}
+.as-pe{display:flex;justify-content:space-between;gap:8px}
+.as-festa{align-self:center;margin-top:10px}.as-festa .bars{height:64px}.as-festa .bars i{width:14px}
+.as-lista{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.as-lista li{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.07);border-radius:12px;padding:10px 12px;font-size:14px;color:#c9c3f0}
+.as-lista li.ok{color:#fff;background:rgba(123,216,143,.16)}.as-lista li span{font:16px var(--titulo);width:18px;text-align:center}
+.as-lista li.ok span{color:#7bd88f}
+.as-pill{position:absolute;z-index:24;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;border:0;border-radius:999px;background:var(--am);color:#14122e;font:11px var(--titulo);letter-spacing:.04em;padding:10px 16px;box-shadow:0 4px 0 rgba(0,0,0,.4);cursor:pointer;max-width:calc(100% - 32px)}
+.as-pill .bars{height:16px;gap:2px}.as-pill .bars i{width:4px}.as-pill b{font-size:16px}
+.web .as-pill{bottom:24px;left:calc(50% + 120px)}
+@media (prefers-reduced-motion:no-preference){
+  .as-palco svg{animation:as-pula 1.6s steps(6) infinite}
+  .as-brilho{animation:as-brilha 2.4s steps(4) infinite}.as-brilho.b2{animation-delay:.8s}.as-brilho.b3{animation-delay:1.6s}
+  .as-festa .bars i{animation:as-festa 1.2s steps(4) infinite}.as-festa .bars i:nth-child(2){animation-delay:.15s}.as-festa .bars i:nth-child(3){animation-delay:.3s}.as-festa .bars i:nth-child(4){animation-delay:.45s}
+  .as-pill{animation:as-pula-pilula 2s steps(4) infinite}
+  .as>*{animation:as-entra .35s steps(5) both}
+}
+@keyframes as-pula{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes as-brilha{0%,60%,100%{opacity:0;transform:scale(.4)}30%{opacity:1;transform:scale(1.1)}}
+@keyframes as-festa{0%,100%{transform:scaleY(.45);opacity:.5}50%{transform:scaleY(1);opacity:1}}
+@keyframes as-pula-pilula{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-3px)}}
+@keyframes as-entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .escolha{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .escolha button{border:2px solid rgba(201,194,255,.25);border-radius:16px;background:rgba(255,255,255,.06);padding:14px 10px;display:grid;gap:8px;justify-items:center;text-align:center;color:#fff}
 .escolha button[aria-pressed=true]{border-color:var(--am);background:rgba(255,210,63,.12)}

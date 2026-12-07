@@ -1318,6 +1318,102 @@
       "texto": "Antes de continuar, leia a política e confirme que está de acordo. É um toque só.",
       "botao": "Continuar"
     },
+    "assistente": {
+      "ajuda_rotulo": "Ajuda deste passo",
+      "depois": "Fazer depois",
+      "pilula": "Assistente · passo {n} de {total}",
+      "p5": {
+        "t": "Hora do primeiro roteiro",
+        "texto": "Roteiro é uma lista de livros com prazo. Cada um vira um cartucho colecionável, com um bichinho que cresce com a sua leitura.",
+        "montar_t": "Montar meu roteiro",
+        "montar_s": "Nome, prazo e livros, em três toques",
+        "importar_t": "Trazer meus livros",
+        "importar_s": "Do Goodreads ou de uma planilha"
+      },
+      "p6": {
+        "t": "Qual é a sua meta do ano?",
+        "texto": "Pode ser em livros ou em páginas. Dá para mudar quando quiser.",
+        "livros": "Livros",
+        "paginas": "Páginas",
+        "ou": "Ou escreva o seu número",
+        "salvar": "Salvar minha meta"
+      },
+      "p7": {
+        "t": "Quer o FlipKin no Telegram?",
+        "texto": "Com o bot você registra a leitura em segundos, sem abrir o app.",
+        "v1": "Mande “li 30 páginas” ou a página em que parou.",
+        "v2": "Fale um áudio contando o que leu.",
+        "v3": "Receba lembretes e o resumo da semana.",
+        "conectar": "Conectar ao Telegram",
+        "esperando": "Esperando o Telegram…",
+        "esperando_texto": "Abra o Telegram e toque em Iniciar. Eu aviso aqui quando conectar.",
+        "ligado": "Telegram conectado ✓",
+        "opcional": "É opcional: o app faz tudo sozinho. Dá para ligar depois, em Ajustes."
+      },
+      "p8": {
+        "t": "Tudo pronto, {nome}!",
+        "texto": "Seu FlipKin está montado. Agora falta só ler.",
+        "conta_ok": "Conta criada",
+        "roteiro_ok": "Primeiro roteiro montado",
+        "roteiro_depois": "Primeiro roteiro: fica para depois",
+        "meta_ok": "Meta do ano definida",
+        "meta_depois": "Meta do ano: fica para depois",
+        "tg_ok": "Telegram conectado",
+        "tg_depois": "Telegram: fica para depois",
+        "ir_painel": "Ir para o Painel",
+        "ir_console": "Abrir o Console"
+      },
+      "ajuda": {
+        "entrar_google": {
+          "t": "Entrar com o Google",
+          "d": "O jeito mais rápido: um toque e a sua conta nasce. Você escolhe a conta do Google e volta para cá."
+        },
+        "entrar_email": {
+          "t": "Entrar com o e-mail",
+          "d": "Escreva o seu e-mail e toque em Enviar link. O link chega na hora; ao tocar nele a conta é criada, sem senha."
+        },
+        "nome": {
+          "t": "Como te chamar",
+          "d": "É o nome que aparece no app e que o bichinho usa para falar com você. Dá para mudar depois em Meu perfil."
+        },
+        "lingua": {
+          "t": "Língua do app",
+          "d": "Português, inglês ou espanhol. Troca tudo, inclusive o bot. Você pode mudar quando quiser."
+        },
+        "idade": {
+          "t": "Sua idade",
+          "d": "Quem é maior de 18 anos entra direto. Menores só entram convidados por um adulto responsável."
+        },
+        "pet": {
+          "t": "Bichinho de leitura",
+          "d": "Um companheiro que cresce com o que você lê. Com ele, o app abre no Console. Sem ele, abre o Painel. Dá para mudar depois."
+        },
+        "termos": {
+          "t": "Combinado de dados",
+          "d": "Resume o que o FlipKin guarda e para quê. Leia a política (o link abre em outra aba), marque a caixa e toque em Começar."
+        },
+        "roteiro": {
+          "t": "Montar o primeiro roteiro",
+          "d": "Abre o passo a passo do roteiro. Quando terminar, a pílula amarela traz você de volta ao assistente."
+        },
+        "importar": {
+          "t": "Trazer meus livros",
+          "d": "Se você já usa o Goodreads ou uma planilha, importe a lista e o app monta a estante para você."
+        },
+        "meta": {
+          "t": "Meta do ano",
+          "d": "Escolha livros ou páginas e um número. Toque numa sugestão ou escreva o seu. O Painel mostra o quanto falta."
+        },
+        "telegram": {
+          "t": "Conectar ao Telegram",
+          "d": "Abre o bot já com um código. No Telegram, toque em Iniciar e a conexão fecha sozinha. Não precisa digitar nada."
+        },
+        "pronto": {
+          "t": "O que você montou",
+          "d": "Um resumo do que ficou pronto e do que ficou para depois. Tudo isso continua disponível no menu, a qualquer hora."
+        }
+      }
+    },
     "cad": {
       "lema": "SISTEMA PORTÁTIL DE LEITURA",
       "chamada": "O app que faz você ler mais.",
