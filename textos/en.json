@@ -774,10 +774,10 @@
     },
     "estatisticas": {
       "titulo": "Stats",
-      "sub": "All your reading in charts",
+      "sub": "Your whole reading history, including past books",
       "so_web": "Charts of your reading (on the web)",
       "lidos": "BOOKS READ",
-      "paginas": "PAGES READ",
+      "paginas": "PAGES LOGGED",
       "paises": "COUNTRIES",
       "dias": "READING DAYS",
       "por_mes": "PAGES PER MONTH · LAST 12 MONTHS",
@@ -786,6 +786,10 @@
       "livros_n": {
         "um": "{n} book",
         "outros": "{n} books"
+      },
+      "nota_passado": {
+        "um": "{n} of your read books is a past reading: it counts as read, but stays out of pages, days and months ({no} finished in FlipKin).",
+        "outros": "{n} of your read books are past readings: they count as read, but stay out of pages, days and months ({no} finished in FlipKin)."
       }
     },
     "tutorial": {
@@ -854,11 +858,11 @@
       "proximo": "UP NEXT",
       "pagina_de": "Page {pagina} of {total}",
       "sequencia": "STREAK",
-      "hoje": "TODAY",
+      "hoje": "TODAY · WITH LOOSE BOOKS",
       "ritmo": "PACE",
       "meta": "GOAL",
       "prova": "EXAM",
-      "semana": "THIS WEEK",
+      "semana": "THIS WEEK · WITH LOOSE BOOKS",
       "faltam": "{paginas} to go · {livros}",
       "convite_titulo": "A pet to read with?",
       "convite_texto": "Optional. It grows with your reading. Tap to see the console.",
@@ -1028,7 +1032,7 @@
     },
     "mapa": {
       "titulo": "Map",
-      "sub": "The countries in your books",
+      "sub": "The countries of everything you have read (history, including past books)",
       "paises": "COUNTRIES",
       "passaporte": "PASSPORT",
       "no_roteiro": "PLANNED",
@@ -1074,7 +1078,7 @@
     },
     "conquistas": {
       "titulo": "Achievements",
-      "sub": "Badges from your reading",
+      "sub": "Badges from your reading (only books finished in FlipKin)",
       "de": "{n} of {total} achievements",
       "vazio": "Medals show up here as you read. Log your first reading to start."
     },
@@ -1545,7 +1549,10 @@
       "notas": {
         "um": "{n} note",
         "outros": "{n} notes"
-      }
+      },
+      "informados": "READ BEFORE FLIPKIN, REPORTED FOR THE YEAR",
+      "informados_nota": "Past readings count as read, but not toward pages, days or the best month.",
+      "informado": "reported"
     },
     "importar": {
       "botao": "Import books",
@@ -1875,7 +1882,7 @@
         },
         "p_ritmo": {
           "t": "Streak, today and pace",
-          "d": "Streak is the days in a row you read. Today shows what you read today, Pace is your average pages per day and This week sums up the last seven days."
+          "d": "Streak is the days in a row you read. Today shows what you read today (including loose books), Pace is your average pages per day and This week sums up the last seven days, loose books included."
         },
         "p_meta": {
           "t": "Yearly goal",
@@ -1991,7 +1998,7 @@
         },
         "m_legenda": {
           "t": "Legend colors",
-          "d": "READ is a country of a book you finished, IN THE ROADMAP is one you still will read, NOT YET is a country with no reading and YOU marks where you are."
+          "d": "READ is a country of a book you read (finished here or in the past), IN THE ROADMAP is one you still will read, NOT YET is a country with no reading and YOU marks where you are."
         },
         "m_passaporte": {
           "t": "Passport",
@@ -1999,7 +2006,7 @@
         },
         "s_cartoes": {
           "t": "Totals",
-          "d": "Books read, pages read, countries and days with reading, adding up everything you logged."
+          "d": "Books read (history, including past readings), pages logged, countries and days with reading. Pages and days come only from what you logged here."
         },
         "s_mes": {
           "t": "Pages per month",
@@ -2019,7 +2026,7 @@
         },
         "t_destaques": {
           "t": "Year highlights",
-          "d": "Books finished, pages, days with reading, countries, your best month, the longest book finished and the most-read author."
+          "d": "Books finished in the year, pages, days with reading, countries, the best month, the longest book finished and the most-read author. Past readings go in a separate list and do not count pages or days."
         },
         "t_lista": {
           "t": "Books of the year and what you kept",
@@ -2051,7 +2058,7 @@
         },
         "q_medalhas": {
           "t": "The medals",
-          "d": "The colored ones you have earned, with the date. The faded ones are still to come, so you can see what you can earn. Secret ones only show after you earn them."
+          "d": "The colored ones you have earned, with the date. The faded ones are still to come. Secret ones only show after you earn them. Only books finished in FlipKin count: a past reading earns no badge."
         },
         "f_dados": {
           "t": "Your details",
@@ -2176,6 +2183,9 @@
     "criado_lendo": "📖 <b>{titulo}</b> is now in your books, on page {pagina}.",
     "criado_lendo_zero": "📖 <b>{titulo}</b> is now in your books. Send the page when you start reading.",
     "criado_lido": "✅ <b>{titulo}</b> is now in your history as read.",
+    "pergunta_ano": "If you like, tell me the year you read it (for example, 2019). Or skip it: it already counts as read.",
+    "ano_gravado": "📅 Noted: <b>{titulo}</b>, read in {ano}.",
+    "ano_invalido": "That year does not work. Send a year between 1900 and now, like 2019.",
     "criado_quero": "⭐ <b>{titulo}</b> is now on your wish list.",
     "existente": "<b>{titulo}</b> is already in your books ({status}). Nothing changed.",
     "comecou": "▶️ You started <b>{titulo}</b>. Send the page when you stop.",

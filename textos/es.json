@@ -774,10 +774,10 @@
     },
     "estatisticas": {
       "titulo": "Números",
-      "sub": "Toda tu lectura en gráficos",
+      "sub": "Todo tu historial de lectura, con los libros del pasado",
       "so_web": "Gráficos de tu lectura (en la web)",
       "lidos": "LIBROS LEÍDOS",
-      "paginas": "PÁGINAS LEÍDAS",
+      "paginas": "PÁGINAS REGISTRADAS",
       "paises": "PAÍSES",
       "dias": "DÍAS CON LECTURA",
       "por_mes": "PÁGINAS POR MES · ÚLTIMOS 12 MESES",
@@ -786,6 +786,10 @@
       "livros_n": {
         "um": "{n} libro",
         "outros": "{n} libros"
+      },
+      "nota_passado": {
+        "um": "{n} de tus leídos es una lectura del pasado: cuenta como leído, pero queda fuera de páginas, días y meses ({no} terminados en FlipKin).",
+        "outros": "{n} de tus leídos son lecturas del pasado: cuentan como leídos, pero quedan fuera de páginas, días y meses ({no} terminados en FlipKin)."
       }
     },
     "tutorial": {
@@ -854,11 +858,11 @@
       "proximo": "SIGUIENTE",
       "pagina_de": "Página {pagina} de {total}",
       "sequencia": "RACHA",
-      "hoje": "HOY",
+      "hoje": "HOY · CON SUELTOS",
       "ritmo": "RITMO",
       "meta": "META",
       "prova": "EXAMEN",
-      "semana": "ESTA SEMANA",
+      "semana": "ESTA SEMANA · CON SUELTOS",
       "faltam": "Faltan {paginas} · {livros}",
       "convite_titulo": "¿Una mascota para leer contigo?",
       "convite_texto": "Opcional. Crece con tus lecturas. Toca para ver la consola.",
@@ -1028,7 +1032,7 @@
     },
     "mapa": {
       "titulo": "Mapa",
-      "sub": "Los países de tus lecturas",
+      "sub": "Los países de todo lo que has leído (historial, con los libros del pasado)",
       "paises": "PAÍSES",
       "passaporte": "PASAPORTE",
       "no_roteiro": "EN LA RUTA",
@@ -1074,7 +1078,7 @@
     },
     "conquistas": {
       "titulo": "Logros",
-      "sub": "Medallas de tus lecturas",
+      "sub": "Medallas de tus lecturas (solo libros terminados en FlipKin)",
       "de": "{n} de {total} logros",
       "vazio": "Las medallas aparecen aquí a medida que lees. Registra tu primera lectura para empezar."
     },
@@ -1545,7 +1549,10 @@
       "notas": {
         "um": "{n} nota",
         "outros": "{n} notas"
-      }
+      },
+      "informados": "LEÍDOS ANTES DE FLIPKIN, INFORMADOS PARA EL AÑO",
+      "informados_nota": "Las lecturas del pasado cuentan como leídas, pero no suman páginas, días ni mejor mes.",
+      "informado": "informado"
     },
     "importar": {
       "botao": "Importar libros",
@@ -1875,7 +1882,7 @@
         },
         "p_ritmo": {
           "t": "Racha, hoy y ritmo",
-          "d": "Racha son los días seguidos con lectura. Hoy muestra lo que leíste hoy, Ritmo es el promedio de páginas por día y Esta semana resume los últimos siete días."
+          "d": "Racha son los días seguidos con lectura. Hoy muestra lo que leíste hoy (con sueltos), Ritmo es el promedio de páginas por día y Esta semana resume los últimos siete días, también con sueltos."
         },
         "p_meta": {
           "t": "Meta del año",
@@ -1991,7 +1998,7 @@
         },
         "m_legenda": {
           "t": "Colores de la leyenda",
-          "d": "LEÍDO es el país de un libro que terminaste, EN LA HOJA DE RUTA es de uno que aún vas a leer, TODAVÍA NO es un país sin lectura y TÚ marca dónde estás."
+          "d": "LEÍDO es el país de un libro leído (terminado aquí o del pasado), EN LA HOJA DE RUTA es de uno que aún vas a leer, TODAVÍA NO es un país sin lectura y TÚ marca dónde estás."
         },
         "m_passaporte": {
           "t": "Pasaporte",
@@ -1999,7 +2006,7 @@
         },
         "s_cartoes": {
           "t": "Totales",
-          "d": "Libros leídos, páginas leídas, países y días con lectura, sumando todo lo que registraste."
+          "d": "Libros leídos (historial, con las lecturas del pasado), páginas registradas, países y días con lectura. Las páginas y los días salen solo de lo que registraste aquí."
         },
         "s_mes": {
           "t": "Páginas por mes",
@@ -2019,7 +2026,7 @@
         },
         "t_destaques": {
           "t": "Destacados del año",
-          "d": "Libros terminados, páginas, días con lectura, países, tu mejor mes, el libro más largo terminado y el autor más leído."
+          "d": "Libros terminados en el año, páginas, días con lectura, países, el mejor mes, el libro más largo terminado y el autor más leído. Las lecturas del pasado van en una lista aparte y no suman páginas ni días."
         },
         "t_lista": {
           "t": "Libros del año y lo que guardaste",
@@ -2051,7 +2058,7 @@
         },
         "q_medalhas": {
           "t": "Las medallas",
-          "d": "Las de color ya las ganaste, con la fecha. Las apagadas aún faltan, para que veas lo que puedes ganar. Las secretas solo aparecen cuando las ganas."
+          "d": "Las de color ya las ganaste, con la fecha. Las apagadas aún faltan. Las secretas solo aparecen cuando las ganas. Solo cuentan los libros terminados en FlipKin: una lectura del pasado no da medalla."
         },
         "f_dados": {
           "t": "Tus datos",
@@ -2176,6 +2183,9 @@
     "criado_lendo": "📖 <b>{titulo}</b> entró en tus libros, en la página {pagina}.",
     "criado_lendo_zero": "📖 <b>{titulo}</b> entró en tus libros. Manda la página cuando empieces a leer.",
     "criado_lido": "✅ <b>{titulo}</b> entró en tu historial como leído.",
+    "pergunta_ano": "Si quieres, dime en qué año lo leíste (por ejemplo, 2019). O ignóralo: ya cuenta como leído.",
+    "ano_gravado": "📅 Anotado: <b>{titulo}</b>, leído en {ano}.",
+    "ano_invalido": "Ese año no vale. Envía un año entre 1900 y el actual, como 2019.",
     "criado_quero": "⭐ <b>{titulo}</b> entró en tu lista de deseos.",
     "existente": "<b>{titulo}</b> ya está en tus libros ({status}). No cambió nada.",
     "comecou": "▶️ Empezaste <b>{titulo}</b>. Manda la página cuando pares.",

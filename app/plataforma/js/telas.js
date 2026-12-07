@@ -1,16 +1,16 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=f820531';
-import * as D from './dados.js?v=f820531';
-import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=f820531';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=f820531';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=f820531';
-import { animacoesLigadas } from './animacoes.mjs?v=f820531';
-import { esc } from './ui.js?v=f820531';
-import { ESPECIES } from '../../pets/especies.mjs?v=f820531';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=f820531';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=f820531';
-import { VERSAO_APP } from './versoes.mjs?v=f820531';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=094ee49';
+import * as D from './dados.js?v=094ee49';
+import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=094ee49';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=094ee49';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=094ee49';
+import { animacoesLigadas } from './animacoes.mjs?v=094ee49';
+import { esc } from './ui.js?v=094ee49';
+import { ESPECIES } from '../../pets/especies.mjs?v=094ee49';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=094ee49';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=094ee49';
+import { VERSAO_APP } from './versoes.mjs?v=094ee49';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -339,18 +339,19 @@ export function anosDaRetrospectiva(E) {
 }
 export function retrospectiva(E, anoEscolhido) {
   const anos = anosDaRetrospectiva(E), ano = anos.includes(String(anoEscolhido)) ? String(anoEscolhido) : anos[0];
-  const lidos = D.todosLivros(E).filter((l) => l.status === 'lido' && l.fim && l.fim.startsWith(ano));
-  const leituras = E.roteiros.flatMap((r) => r.estado_app.leituras || []).filter((l) => l.dia && l.dia.startsWith(ano));
+  const doAno = D.todosLivros(E).filter((l) => l.status === 'lido' && l.fim && l.fim.startsWith(ano));
+  const lidos = doAno.filter((l) => !D.doPassado(E, l)), informados = doAno.filter((l) => D.doPassado(E, l));   // concluídos na plataforma × leituras do passado
+  const leituras = D.sessoes(E).filter((l) => l.dia && l.dia.startsWith(ano));
   const porMes = {}; leituras.forEach((l) => { const m = l.dia.slice(5, 7); porMes[m] = (porMes[m] || 0) + Math.max(0, l.sessao || 0); });
   const paginas = Object.values(porMes).reduce((a, b) => a + b, 0), dias = new Set(leituras.map((l) => l.dia)).size;
   const melhor = Object.entries(porMes).sort((a, b) => b[1] - a[1])[0];
   const maior = [...lidos].sort((a, b) => b.paginas - a.paginas)[0];
   const contar = (f) => Object.entries(lidos.reduce((o, l) => { const k = f(l); if (k) o[k] = (o[k] || 0) + 1; return o; }, {})).sort((a, b) => b[1] - a[1]);
-  const autor = contar((l) => l.autor)[0], paises = contar((l) => l.pais);
+  const autor = contar((l) => l.autor)[0], paises = D.paisesVistos(doAno);
   const citacoes = E.citacoes.filter((c) => c.dia && c.dia.startsWith(ano)), notas = E.notas.filter((n) => n.dia && n.dia.startsWith(ano));
   const tit = (id) => (D.livro(E, id) || {}).titulo || '';
   const tile = (rot, v, k, cor) => tileIco(k, cor, rot, v);
-  const semAno = !lidos.length && !paginas && !citacoes.length && !notas.length;
+  const semAno = !doAno.length && !paginas && !citacoes.length && !notas.length;
   const destaque = (rot, texto, sub) => `<section class="cartao"><p class="rot">${esc(rot)}</p><p class="forte">${esc(texto)}</p>${sub ? `<p class="fraco">${esc(sub)}</p>` : ''}</section>`;
   return topo(E, t('app.retro.titulo'), t('app.retro.sub', { ano })) + `<div class="miolo estat">
     <div class="chips" role="group" aria-label="${esc(t('app.retro.ano'))}">${anos.map((a) => `<button class="chip" aria-pressed="${a === ano}" data-acao="ano" data-arg="${a}">${esc(a)}</button>`).join('')}</div>
@@ -361,6 +362,7 @@ export function retrospectiva(E, anoEscolhido) {
       ${maior ? destaque(t('app.retro.maior'), maior.titulo, t('unidades.paginas', { n: num(maior.paginas) }, maior.paginas)) : ''}
       ${autor ? destaque(t('app.retro.autor'), autor[0], t('app.estatisticas.livros_n', { n: num(autor[1]) }, autor[1])) : ''}
     </div>
+    ${informados.length ? `<section class="cartao"><p class="rot">${esc(t('app.retro.informados'))}</p><p class="fraco">${esc(t('app.retro.informados_nota'))}</p><div class="lista-2">${[...informados].sort((a, b) => a.fim.localeCompare(b.fim)).map((l) => `<div class="item"><span class="lombada" style="background:${corDe(l.livro_id)}"></span><span style="flex:1">${esc(l.titulo)}</span><span class="fraco">${esc(t('app.retro.informado'))}</span></div>`).join('')}</div></section>` : ''}
     ${lidos.length ? `<section class="cartao"><p class="rot">${esc(t('app.retro.lista'))}</p><div class="lista-2">${[...lidos].sort((a, b) => a.fim.localeCompare(b.fim)).map((l) => `<div class="item"><span class="lombada" style="background:${corDe(l.livro_id)}"></span><span style="flex:1">${esc(l.titulo)}</span><span class="fraco">${esc(data(l.fim, 'curta'))}</span></div>`).join('')}</div></section>` : ''}
     <section class="cartao"><p class="rot">${esc(t('app.retro.mural'))}</p>
       <p class="fraco">${esc(t('app.retro.citacoes', { n: num(citacoes.length) }, citacoes.length) + ' · ' + t('app.retro.notas', { n: num(notas.length) }, notas.length))}</p>
@@ -410,7 +412,7 @@ export function metaAnoFolha(ma, existe) {
 export function painel(E, recebidos = 0) {
   if (!D.vivos(E).length) return semRoteiro(E, t('app.painel.titulo'));
   const r = D.noConsole(E), e = r.estado_app, p = e.painel, lendo = e.livros.find((l) => l.status === 'lendo') || e.livros.find((l) => l.status === 'a_ler');
-  const pct = Math.round((p.pct || 0) * 100), sem = p.semana || [0, 0, 0, 0, 0, 0, 0], max = Math.max(1, ...sem), dias = diasDaSemana(E.hoje);
+  const pct = Math.round((p.pct || 0) * 100), av = D.avulsosNoPresente(E), sem = (p.semana || [0, 0, 0, 0, 0, 0, 0]).map((v, i) => v + av.semana[i]), hojePag = (p.hojePaginas || 0) + av.hoje, max = Math.max(1, ...sem), dias = diasDaSemana(E.hoje);
   const pet = D.petLigado(E), esp = especie(r.cartucho.especie);
   const faltaPag = Math.max(0, (p.paginasRoteiro || 0) - (p.lidas || 0)), faltaLiv = Math.max(0, (p.livrosTotal || 0) - (p.livrosLidos || 0));
   return topo(E, t('app.painel.titulo'), nomeRoteiro(r)) + `<div class="miolo painel"><div class="par">
@@ -424,7 +426,7 @@ export function painel(E, recebidos = 0) {
       <p class="fraco">${esc(t('app.painel.pagina_de', { pagina: num(lendo.pagina_atual || 0), total: num(lendo.paginas) }))}</p><div class="barra"><i style="width:${Math.round((lendo.progresso || 0) * 100)}%"></i></div></div></button>` : ''}</div>
     <div class="grade2">
       ${tileIco('chama', '#e85a3c', t('app.painel.sequencia'), t('unidades.dias', { n: num(p.sequencia || 0) }, p.sequencia || 0), 'amarelo')}
-      ${tileIco('pagina', '#8f82ff', t('app.painel.hoje'), t('unidades.paginas', { n: num(p.hojePaginas || 0) }, p.hojePaginas || 0))}
+      ${tileIco('pagina', '#8f82ff', t('app.painel.hoje'), t('unidades.paginas', { n: num(hojePag) }, hojePag))}
       ${tileIco('relogio', '#3aa6e8', t('app.painel.ritmo'), t('unidades.paginas_por_dia', { n: num(Math.round(p.media || 0)) }))}
       ${tileIco('calendario', '#4fae32', t(r.tipo === 'estudo' ? 'app.painel.prova' : 'app.painel.meta') + (p.meta ? ' · ' + data(p.meta, 'curta') : ''), p.situacao || '—', 'verde')}
     </div>
@@ -962,19 +964,19 @@ export function confirmarTirar() {
 // Números de toda a leitura: páginas por mês (as leituras registradas; um livro lido sem registros conta no mês em que
 // terminou), países e autores. Uma série por gráfico, na cor da marca; o valor aparece ao passar o mouse.
 export function estatisticas(E) {
-  const ls = D.todosLivros(E), lidos = ls.filter((l) => l.status === 'lido'), hoje = E.hoje;
-  const leituras = E.roteiros.flatMap((r) => r.estado_app.leituras || []);
+  const ls = D.todosLivros(E), lidos = ls.filter((l) => l.status === 'lido'), hoje = E.hoje, passados = D.lidosDoPassado(E).length;
+  const leituras = D.sessoes(E);
   const meses = [...Array(12)].map((_, i) => { const d = new Date(hoje.slice(0, 7) + '-15T12:00:00Z'); d.setUTCMonth(d.getUTCMonth() - (11 - i)); return d.toISOString().slice(0, 7); });
   const porMes = Object.fromEntries(meses.map((m) => [m, 0]));
   for (const l of leituras) if (l.dia && porMes[l.dia.slice(0, 7)] != null) porMes[l.dia.slice(0, 7)] += Math.max(0, l.sessao || 0);
-  for (const l of lidos) if (l.fim && porMes[l.fim.slice(0, 7)] != null && !leituras.some((x) => x.livro_id === l.livro_id)) porMes[l.fim.slice(0, 7)] += l.paginas || 0;
-  const conta = (f) => Object.entries(ls.filter((l) => l.status === 'lido' || l.status === 'lendo').reduce((o, l) => { const k = f(l); if (k) o[k] = (o[k] || 0) + 1; return o; }, {})).sort((a, b) => b[1] - a[1]);
+  const conta = (f) => Object.entries(lidos.reduce((o, l) => { const k = f(l); if (k) o[k] = (o[k] || 0) + 1; return o; }, {})).sort((a, b) => b[1] - a[1]);
   const paises = conta((l) => l.pais), autores = conta((l) => l.autor).slice(0, 6);
   const nomePais = (c) => { try { return new Intl.DisplayNames([E.pessoa.lingua], { type: 'region' }).of(c); } catch (e) { return c; } };
-  const paginas = ls.reduce((s, l) => s + (l.pagina_atual || 0), 0), dias = new Set(leituras.map((l) => l.dia)).size;
+  const paginas = leituras.reduce((s, l) => s + Math.max(0, l.sessao || 0), 0), dias = new Set(leituras.map((l) => l.dia)).size;
   const max = Math.max(1, ...Object.values(porMes)), tile = (rot, v, k, cor) => tileIco(k, cor, rot, v);
   const horizontais = (pares, nome) => `<div class="hbarras">${pares.map(([k, v]) => `<div class="hb" data-valor="${esc(t('app.estatisticas.livros_n', { n: num(v) }, v))}"><span>${bandeira(k) ? `<em class="bandeira">${bandeira(k)}</em> ` : ''}${esc(nome(k))}</span><i style="width:${Math.round((v / pares[0][1]) * 100)}%"></i><b>${num(v)}</b></div>`).join('')}</div>`;
   return topo(E, t('app.estatisticas.titulo'), t('app.estatisticas.sub')) + `<div class="miolo estat">
+    ${passados ? `<p class="fraco">${esc(t('app.estatisticas.nota_passado', { n: num(passados), no: num(lidos.length - passados) }, passados))}</p>` : ''}
     <div class="grade4">${tile(t('app.estatisticas.lidos'), num(lidos.length), 'estante', '#ffd23f')}${tile(t('app.estatisticas.paginas'), num(paginas), 'pagina', '#8f82ff')}${tile(t('app.estatisticas.paises'), num(paises.length), 'mapa', '#3aa6e8')}${tile(t('app.estatisticas.dias'), num(dias), 'calendario', '#4fae32')}</div>
     <section class="cartao"><p class="rot">${esc(t('app.estatisticas.por_mes'))}</p>
       <div class="colunas" role="img" aria-label="${esc(t('app.estatisticas.por_mes'))}">${meses.map((m) => `<div class="col" data-valor="${esc(data(m + '-15', 'mesano'))}: ${esc(t('unidades.paginas', { n: num(porMes[m]) }, porMes[m]))}"><b class="v">${porMes[m] ? num(porMes[m]) : ''}</b><span style="height:${porMes[m] ? Math.max(3, Math.round((porMes[m] / max) * 120)) : 2}px"></span><small>${esc(data(m + '-15', 'mes').replace('.', ''))}</small></div>`).join('')}</div></section>

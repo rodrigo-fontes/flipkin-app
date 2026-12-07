@@ -3,7 +3,7 @@
 // banco pela função `plataforma` (banco.js converte a resposta de estado_plataforma neste mesmo formato).
 // As funções são puras sobre o objeto de estado (E), para rodar igual no navegador e nos testes do Node.
 
-import * as EXEMPLO from './exemplo.mjs?v=f820531';
+import * as EXEMPLO from './exemplo.mjs?v=094ee49';
 
 const copia = (x) => JSON.parse(JSON.stringify(x));
 
@@ -47,8 +47,28 @@ export function paraRegistrar(E) {
   const prox = r.estado_app.livros.find((l) => l.status === 'a_ler');
   return prox && !lendo.some((l) => l.livro_id === prox.livro_id) ? [...lendo, { ...prox, rot: r.id }] : lendo;
 }
+// Três olhares sobre a leitura (#777):
+//  · histórico: tudo o que foi lido (roteiros, avulsos e leituras do passado), para medir e contar;
+//  · roteiro: só os livros de roteiro (o avulso nunca entra);
+//  · presente: o que foi registrado em sessões (roteiros e avulsos), para páginas, dias, meses e ritmo.
+// "Lido" tem dois jeitos: concluído na plataforma ou informado como leitura do passado (/jali, importação): este conta como lido, mas não tem sessões.
+export const sessoes = (E) => [...E.roteiros.flatMap((r) => r.estado_app.leituras || []), ...(E.leituras_avulsas || [])];
+export const doPassado = (E, l) => l.status === 'lido' && !!E.passados && Object.prototype.hasOwnProperty.call(E.passados, l.livro_id);
+export const lidosNaPlataforma = (E) => todosLivros(E).filter((l) => l.status === 'lido' && !doPassado(E, l));
+export const lidosDoPassado = (E) => todosLivros(E).filter((l) => doPassado(E, l));
+// O presente inclui os avulsos: as páginas de hoje e dos últimos 7 dias que o painel do roteiro não conta (só sessões registradas).
+export function avulsosNoPresente(E) {
+  const semana = [0, 0, 0, 0, 0, 0, 0], fim = Date.parse(E.hoje + 'T12:00:00Z');
+  for (const l of E.leituras_avulsas || []) {
+    const i = 6 - Math.round((fim - Date.parse(String(l.dia).slice(0, 10) + 'T12:00:00Z')) / 864e5);
+    if (i >= 0 && i <= 6) semana[i] += Math.max(0, l.sessao || 0);
+  }
+  return { hoje: semana[6], semana };
+}
+// Um país é "visto" quando há um livro lido dele (concluído ou do passado); lendo não conta. Mapa, Números e Retrospectiva usam esta conta.
+export const paisesVistos = (livros) => [...new Set(livros.filter((l) => l.status === 'lido').map((l) => l.pais).filter(Boolean))];
 export function passaporte(E) {
-  const ls = todosLivros(E), vistos = [...new Set(ls.filter((l) => l.status === 'lido').map((l) => l.pais).filter(Boolean))];
+  const ls = todosLivros(E), vistos = paisesVistos(ls);
   return { vistos, planejados: [...new Set(ls.map((l) => l.pais).filter(Boolean))].filter((p) => !vistos.includes(p)) };
 }
 export function secoes(r) {
@@ -79,6 +99,7 @@ export function registrar(E, { livroId, pagina }) {
       e.pet.estado = 'feliz';
     }
   }
+  else (E.leituras_avulsas = E.leituras_avulsas || []).push({ dia: E.hoje, pagina: v, sessao: n, livro_id: l.livro_id, do_roteiro: false, avulso: true });
   return { n, terminou: l.status === 'lido' };
 }
 export function mudarStatus(E, livroId, status) { const a = livroReal(E, livroId); if (a) a.l.status = status; return !!a; }
