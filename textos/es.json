@@ -1216,13 +1216,13 @@
       "contador": "{n} de {max} caracteres",
       "posicao": "PÁGINA, CAPÍTULO O PORCENTAJE",
       "editar": "Editar nota",
-      "escrever": "Escribir",
-      "ver": "Ver",
-      "titulo": "Título",
       "negrito": "Negrita",
-      "lista": "Lista",
+      "italico": "Cursiva",
+      "sublinhado": "Subrayado",
+      "falar_curto": "Grabar con voz",
+      "fmt_falhou": "No se pudo dar formato. Selecciona un texto e inténtalo de nuevo. Tu texto sigue aquí.",
+      "escreva": "Escribe tu nota aquí",
       "formatar": "Dar formato a la nota",
-      "ver_vazio": "Nada que ver todavía. Escribe o di la nota.",
       "guardar_vazio": "Escribe o di la nota para poder guardarla.",
       "abrir": "Abrir la nota de {livro} para editar",
       "editada": "Nota actualizada",
@@ -2247,12 +2247,12 @@
           "d": "En la nota (y en ⋯ en la cita) el interruptor Se puede compartir marca el fragmento para ir en un cartucho. Solo vale hasta 280 caracteres y con libro; si no, el interruptor queda apagado y dice el motivo. No incluyas fechas, horas ni lugares. La primera vez aparece un aviso, que confirmas. Desmarcar solo vale para los próximos envíos: quien ya lo recibió conserva la copia."
         },
         "o_voz": {
-          "t": "Decir la nota",
-          "d": "Toca Decir la nota, acepta la voz y la IA si aún no lo hiciste, y habla hasta un minuto; las barras se mueven con el volumen de tu voz y quedan quietas en pausa, y también si tu dispositivo tiene el movimiento reducido. Puedes pausar y cancelar. El audio va a Google solo para convertirse en texto; FlipKin no lo guarda y Google guarda registros hasta 55 días. Si falla pasar la voz a texto, Intentar de nuevo envía la misma grabación otra vez, sin grabar de nuevo. Si prefieres, toca Prefiero escribir."
+          "t": "Grabar con voz",
+          "d": "Toca Grabar con voz (el botón azul bajo el campo), acepta la voz y la IA si aún no lo hiciste, y habla hasta un minuto; las barras se mueven con el volumen de tu voz y quedan quietas en pausa, y también si tu dispositivo tiene el movimiento reducido. Mientras grabas, el mismo botón pasa a Parar, y puedes pausar y cancelar. El audio va a Google solo para convertirse en texto; FlipKin no lo guarda y Google guarda registros hasta 55 días. Si falla pasar la voz a texto, Intentar de nuevo envía la misma grabación otra vez, sin grabar de nuevo. Si prefieres, solo escribe en el campo."
         },
         "o_editor": {
-          "t": "Escribir y Ver",
-          "d": "En Escribir, Título, Negrita y Lista actúan donde está el cursor o en el texto seleccionado. En Ver, la nota aparece con formato. Guardar solo se enciende cuando la nota tiene texto."
+          "t": "Escribir con formato",
+          "d": "La nota muestra el efecto mientras escribes. Los botones B, I y U, en la franja de arriba del campo (Negrita, Cursiva y Subrayado) actúan donde está el cursor o en el texto seleccionado, y volver a tocar lo quita. También valen los atajos del teclado y el deshacer del aparato. Pegar trae solo el texto, sin formato. La nota se guarda como texto: **negrita**, *cursiva* y ++subrayado++, y esas marcas cuentan en los 4.000 caracteres. Donde se lee la nota fuera de la app (en Telegram o en una exportación) las marcas pueden aparecer alrededor del texto. Guardar solo se enciende cuando la nota tiene texto."
         },
         "u_foto": {
           "t": "Paso 1: la foto",
@@ -2294,7 +2294,7 @@
       "desmarcou": "Desmarcado. Vale para los próximos envíos; quien ya lo recibió conserva la copia."
     },
     "voz": {
-      "falar": "🎤 Decir la nota",
+      "falar": "Grabar con voz",
       "escrever": "Prefiero escribir",
       "aviso": "El audio va a Google solo para convertirse en texto. FlipKin no guarda el audio; Google guarda registros hasta 55 días para detectar abusos, sin usarlos para entrenar.",
       "aceite_titulo": "Para decir la nota",
@@ -2305,6 +2305,7 @@
       "pausar": "Pausar",
       "continuar": "Continuar",
       "pronto": "Listo",
+      "parar": "Parar",
       "escrevendo": "Escribiendo tu nota…",
       "preparando": "Abriendo el micrófono… Si el navegador lo pide, permite el micrófono.",
       "tentar": "Intentar de nuevo",

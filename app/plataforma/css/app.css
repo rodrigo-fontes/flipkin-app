@@ -987,15 +987,40 @@ blockquote.citacao p{margin:0}
 @media (prefers-reduced-motion:reduce){.comp-chave i,.comp-chave i::after{transition:none}}
 /* Nota por voz e editor (#811): alvos de 44 px; estados em passos dentro da mesma folha (sem rolagem interna própria). */
 .voz-escolha,.voz-botoes,.ed-barra,.ed-abas{display:flex;flex-wrap:wrap;gap:8px}
-.voz-escolha .btn,.voz-botoes .btn,.ed-barra .btn{min-height:44px;flex:1 1 auto}
-.ed-abas .chip{min-height:44px;min-width:88px;font-size:11px}
-.ed-abas .chip[aria-selected="true"]{background:var(--am);color:var(--noite)}
+.voz-escolha .btn,.voz-botoes .btn{min-height:44px;flex:1 1 auto}
+/* Editor da nota (proposta A, #892): a faixa B I U faz parte do campo; pílula azul de voz embaixo; amarelo só no Salvar */
+.ed-caixa{height:auto;padding:0;overflow:hidden}
+.ed-barra{display:flex;background:#a9b27d;border-bottom:3px solid var(--lt)}
+.ed-barra .ed-marca{flex:0 0 auto;min-width:48px;min-height:44px;padding:0 12px;font-size:17px;border:0;border-right:2px solid rgba(47,58,31,.35);border-radius:0;background:transparent;color:var(--lt);box-shadow:none}
+.ed-barra .ed-marca b,.ed-barra .ed-marca i,.ed-barra .ed-marca u{font-family:var(--corpo);font-weight:800}
+.ed-barra .ed-marca[aria-pressed="true"]{background:var(--lt);color:var(--lcd)}
+.ed-barra .ed-marca:focus-visible{outline:3px solid #ffd23f;outline-offset:-4px}
+.ed-campo{font-weight:500;min-height:7.5em;max-height:34vh;overflow-y:auto;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;font-size:16px;cursor:text;-webkit-user-select:text;user-select:text;color:var(--lt)}
+.ed-campo:empty::before{content:attr(data-vazio);color:#2f3a1f;font-style:italic;font-weight:500;opacity:1;pointer-events:none}   /* 7,6:1 sobre o LCD */
+.ed-campo:focus{outline:0}
+.ed-caixa:focus-within{outline:3px solid #ffd23f;outline-offset:2px}
+.btn.ed-voz{width:100%;min-height:56px;border-radius:999px;background:var(--az);color:var(--noite);box-shadow:4px 4px 0 #1b5f93;font-size:14px;gap:12px}
+.btn.ed-voz:active{box-shadow:1px 1px 0 #1b5f93}
+.btn.ed-voz.parar{background:var(--coral);color:var(--noite);box-shadow:4px 4px 0 #7a2a18}
+.btn.ed-voz.parar:active{box-shadow:1px 1px 0 #7a2a18}
+.btn.ed-voz:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
+.ed-voz .mic{display:inline-block;width:28px;height:28px;flex:none}
+.ed-voz .mic svg{width:100%;height:100%;display:block;shape-rendering:crispEdges}
+.ed-voz .parar-ico{width:20px;height:20px;background:var(--noite);border-radius:3px}
+.ed-aviso{display:flex;align-items:center;gap:10px;margin:0;background:var(--lcd);color:var(--lt);border:2px solid var(--lt);border-radius:12px;padding:10px 12px;font:600 13.5px/1.35 var(--corpo)}
+.ed-aviso[hidden]{display:none}
+.ed-aviso .ed-i{flex:none;width:28px;height:28px;display:grid;place-items:center;background:var(--lt);border-radius:8px}.ed-aviso .ed-i svg{width:16px;height:16px;shape-rendering:crispEdges}
+.ed-aviso.erro{border-color:var(--coral)}
+.btn.ed-salvar{min-height:52px;width:100%}
+.btn.ed-salvar:disabled{opacity:1;background:rgba(255,255,255,.1);color:#f1efff;border:2px dashed rgba(201,194,255,.75);box-shadow:none}
+.ed-campo b,.ed-campo strong{font-weight:800}.ed-campo i,.ed-campo em{font-style:italic}.ed-campo u{text-decoration:underline;text-underline-offset:2px}
 .voz-caixa{display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:14px;background:rgba(255,255,255,.06);border:1.5px solid rgba(201,194,255,.25)}
 .voz-caixa.erro{border-color:var(--coral)}
 .voz-estado{display:flex;align-items:center;gap:8px;margin:0}
 .voz-ponto{width:12px;height:12px;border-radius:50%;background:var(--coral);flex:none}
 .voz-caixa.pausado .voz-ponto{background:#c9c2ff}
 .voz-aviso{font-size:12px;margin:0}
+.nota-ver u{text-underline-offset:2px}
 .nota-ver h3{font-size:15px;margin:6px 0 4px}.nota-ver p{margin:0 0 6px}.nota-ver ul{margin:0 0 6px;padding-left:20px}
 .cartao.nota{position:relative}
 .nota-abrir{position:absolute;inset:0;width:100%;min-height:44px;border:0;background:transparent;border-radius:inherit;cursor:pointer}

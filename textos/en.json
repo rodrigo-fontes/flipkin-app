@@ -1216,13 +1216,13 @@
       "contador": "{n} of {max} characters",
       "posicao": "PAGE, CHAPTER OR PERCENTAGE",
       "editar": "Edit note",
-      "escrever": "Write",
-      "ver": "Preview",
-      "titulo": "Heading",
       "negrito": "Bold",
-      "lista": "List",
+      "italico": "Italic",
+      "sublinhado": "Underline",
+      "falar_curto": "Record with voice",
+      "fmt_falhou": "Could not apply the format. Select some text and try again. Your text is still here.",
+      "escreva": "Write your note here",
       "formatar": "Format the note",
-      "ver_vazio": "Nothing to preview yet. Write or speak the note.",
       "guardar_vazio": "Write or speak the note to save it.",
       "abrir": "Open the note on {livro} to edit",
       "editada": "Note updated",
@@ -2247,12 +2247,12 @@
           "d": "On a note (and under ⋯ on a quote) the Can be shared switch marks the excerpt to go along in a cartridge. It only works up to 280 characters and with a book; otherwise the switch is dimmed and says why. Do not include dates, times or places. The first time a notice appears, which you confirm. Unmarking only applies to future sends: anyone who already received it keeps the copy."
         },
         "o_voz": {
-          "t": "Speak the note",
-          "d": "Tap Speak the note, accept voice and AI if you have not yet, and speak for up to a minute; the bars move with the volume of your voice and stay still while paused, and also when your device is set to reduced motion. You can pause and cancel. The audio goes to Google only to become text; FlipKin does not keep it and Google keeps logs for up to 55 days. If turning the speech into text fails, Try again sends the same recording again, without recording anew. If you prefer, tap I'd rather type."
+          "t": "Record with voice",
+          "d": "Tap Record with voice (the blue button under the field), accept voice and AI if you have not yet, and speak for up to a minute; the bars move with the volume of your voice and stay still while paused, and also when your device is set to reduced motion. While recording, the same button becomes Stop, and you can pause and cancel. The audio goes to Google only to become text; FlipKin does not keep it and Google keeps logs for up to 55 days. If turning the speech into text fails, Try again sends the same recording again, without recording anew. If you prefer, just type in the field."
         },
         "o_editor": {
-          "t": "Write and Preview",
-          "d": "In Write, Heading, Bold and List act where the cursor is or on the selected text. Preview shows the formatted note. Save only lights up when the note has text."
+          "t": "Write with formatting",
+          "d": "The note shows the effect as you write. The B, I and U buttons, in the strip at the top of the field (Bold, Italic and Underline) act where the cursor is or on the selected text, and tapping again removes it. Keyboard shortcuts and your device's undo also work. Pasting brings in plain text only, with no formatting. The note is stored as text: **bold**, *italic* and ++underline++, and those marks count toward the 4,000 characters. Where the note is read outside the app (on Telegram or in an export) the marks may show around the text. Save only lights up when the note has text."
         },
         "u_foto": {
           "t": "Step 1: the photo",
@@ -2294,7 +2294,7 @@
       "desmarcou": "Unmarked. It applies to future sends; anyone who already received it keeps the copy."
     },
     "voz": {
-      "falar": "🎤 Speak the note",
+      "falar": "Record with voice",
       "escrever": "I'd rather type",
       "aviso": "The audio goes to Google only to become text. FlipKin does not keep the audio; Google keeps logs for up to 55 days to detect abuse, without using them for training.",
       "aceite_titulo": "To speak the note",
@@ -2305,6 +2305,7 @@
       "pausar": "Pause",
       "continuar": "Resume",
       "pronto": "Done",
+      "parar": "Stop",
       "escrevendo": "Writing your note…",
       "preparando": "Opening the microphone… If the browser asks, allow the microphone.",
       "tentar": "Try again",

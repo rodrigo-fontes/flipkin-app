@@ -1,30 +1,30 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=17036e6';
-import * as T from './telas.js?v=17036e6';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=17036e6';
-import { cartuchosLiberados } from './recursos.mjs?v=17036e6';
-import { apelidoValido } from './apelido.mjs?v=17036e6';
-import { abrirCaixa } from './caixa.mjs?v=17036e6';
-import { formatar, inserir, TETO_NOTA } from './editor.mjs?v=17036e6';
-import { nivelDoVolume, alturas } from './ondas.mjs?v=17036e6';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=17036e6';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=17036e6';
-import { ESPECIES } from '../../pets/especies.mjs?v=17036e6';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=17036e6';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=17036e6';
-import * as Estojo from './estojo.js?v=17036e6';
-import * as C from './conta.js?v=17036e6';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=17036e6';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=17036e6';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=17036e6';
-import { telaDaAjuda } from './ajuda.mjs?v=17036e6';
-import { retangulosDoQuadro } from './mini.mjs?v=17036e6';
-import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=17036e6';
-import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=17036e6';
-import { sonsLigados, guardarSons } from './sons.mjs?v=17036e6';
-import { passosDaTela } from './guia.mjs?v=17036e6';
-import * as AS from './assistente.js?v=17036e6';
-import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=17036e6';
+import * as D from './dados.js?v=7c1356d';
+import * as T from './telas.js?v=7c1356d';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=7c1356d';
+import { cartuchosLiberados } from './recursos.mjs?v=7c1356d';
+import { apelidoValido } from './apelido.mjs?v=7c1356d';
+import { abrirCaixa } from './caixa.mjs?v=7c1356d';
+import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=7c1356d';
+import { nivelDoVolume, alturas } from './ondas.mjs?v=7c1356d';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=7c1356d';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=7c1356d';
+import { ESPECIES } from '../../pets/especies.mjs?v=7c1356d';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=7c1356d';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=7c1356d';
+import * as Estojo from './estojo.js?v=7c1356d';
+import * as C from './conta.js?v=7c1356d';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=7c1356d';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=7c1356d';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=7c1356d';
+import { telaDaAjuda } from './ajuda.mjs?v=7c1356d';
+import { retangulosDoQuadro } from './mini.mjs?v=7c1356d';
+import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=7c1356d';
+import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=7c1356d';
+import { sonsLigados, guardarSons } from './sons.mjs?v=7c1356d';
+import { passosDaTela } from './guia.mjs?v=7c1356d';
+import * as AS from './assistente.js?v=7c1356d';
+import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=7c1356d';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -446,7 +446,11 @@ function avisoNotaVazia() {
   if (!V.nova || V.nova.tipo !== 'nota') return;
   const n = String(V.nova.texto || '').trim().length, vazio = !n, longa = n > TETO_NOTA, b = $('#folha [data-acao="salvar_nova"]'), msg = $('#nova_aviso');
   if (b) b.disabled = vazio || longa;
-  if (msg) { msg.textContent = vazio ? t('app.nova.guardar_vazio') : longa ? t('app.nova.nota_longa', { n: num(n), max: num(TETO_NOTA) }) : ''; msg.classList.toggle('erro', longa); }
+  if (msg) {   // cartão com ícone "i" só quando há o que dizer; a região segue no lugar para o leitor de tela anunciar
+    const txt = vazio ? t('app.nova.guardar_vazio') : longa ? t('app.nova.nota_longa', { n: num(n), max: num(TETO_NOTA) }) : '';
+    if (txt !== (msg.dataset.txt || '')) { msg.dataset.txt = txt; msg.innerHTML = txt ? `<span class="ed-i" aria-hidden="true">${T.icone('info', '#c9cfa0')}</span><span></span>` : ''; if (txt) msg.lastChild.textContent = txt; }
+    msg.hidden = !txt; msg.classList.toggle('erro', longa);
+  }
 }
 function contarCitacao() {
   const el = $('#folha [data-contador="nova_texto"]'); if (!el || !V.nova) return;
@@ -499,11 +503,71 @@ function redesenharNova(focar = false) {
     montarFoto();
     if (V.nova.foto.passo !== passoCfVisto) { passoCfVisto = V.nova.foto.passo; const h = $('#cfTitulo'); if (h) h.focus({ preventScroll: true }); }   // o leitor de tela anuncia o passo novo
   }
-  if (focar) { const ta = $('#folha [data-campo="nova_texto"]'); if (ta) { ta.focus(); const s = V.nova.sel || { ini: ta.value.length, fim: ta.value.length }; ta.setSelectionRange(s.ini, s.fim); } }
+  if (focar) { const c = campoNota(); if (c) { c.focus({ preventScroll: true }); const fim = lerDom(c).doc.s.length, s = V.nova.sel || { ini: fim, fim }; posicionar(c, s.ini, s.fim); } }
 }
-function lembrarSelecao() {
-  const ta = $('#folha [data-campo="nova_texto"]'); if (ta && V.nova) V.nova.sel = { ini: ta.selectionStart, fim: ta.selectionEnd };
+// ---------- campo editável da nota (#892) ----------
+// O campo é um contenteditable com b, i e u de verdade. O que se grava é o markdown (**, *, ++): lerDom lê só texto e as três marcas.
+// Colar e soltar entram só como texto puro; Enter vira <br>; desfazer e refazer são os do navegador (execCommand mantém a pilha).
+const campoNota = () => $('#folha [data-campo="nova_texto"]');
+const selecaoDe = (c) => {
+  const sel = globalThis.getSelection && getSelection(); if (!c || !sel || !sel.rangeCount || !c.contains(sel.anchorNode)) return null;
+  const r = lerDom(c, [{ no: sel.anchorNode, desloc: sel.anchorOffset }, { no: sel.focusNode, desloc: sel.focusOffset }]).pos;
+  return { ini: Math.min(r[0], r[1]), fim: Math.max(r[0], r[1]) };
+};
+function posicionar(c, ini, fim) {
+  const sel = globalThis.getSelection && getSelection(); if (!sel) return;
+  const a = noNaPosicao(c, ini), b = noNaPosicao(c, fim), r = document.createRange();
+  try { r.setStart(a.no, a.desloc); r.setEnd(b.no, b.desloc); sel.removeAllRanges(); sel.addRange(r); } catch (e) { /* posição fora do campo: o cursor fica onde está */ }
 }
+function lembrarSelecao() { const c = campoNota(), s = selecaoDe(c); if (s && V.nova) V.nova.sel = s; }
+const LISTA_BRANCA = 'b,strong,i,em,u,br,div,p,span';
+function sincronizarNota(c) {   // lê o campo, grava o markdown e atualiza o aviso; elemento fora da lista branca (soltou ou o navegador criou) refaz o campo
+  if (!V.nova || !c) return;
+  const s = selecaoDe(c), { doc } = lerDom(c);
+  V.nova.texto = paraMd(doc); if (s) V.nova.sel = s;
+  if (c.querySelector(`*:not(${LISTA_BRANCA.split(',').join('):not(')})`)) { const sx = V.nova.sel; c.innerHTML = htmlDoCampo(doc); if (sx) posicionar(c, sx.ini, sx.fim); }
+  if (!doc.s && c.firstChild) c.textContent = '';   // sem texto o campo fica vazio de verdade (aparece a dica)
+  limparErro(c); avisoNotaVazia(); atualizarBarra(); cursorVisivel(c);
+}
+function atualizarBarra() {
+  for (const b of document.querySelectorAll('#folha .ed-marca')) {
+    let on = false; try { on = document.queryCommandState({ negrito: 'bold', italico: 'italic', sublinhado: 'underline' }[b.dataset.arg]); } catch (e) { on = false; }
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+}
+function inserirTexto(c, texto) {   // texto puro, linha a linha (a quebra é <br>, nunca um bloco)
+  const partes = String(texto || '').replace(/\r\n?/g, '\n').split('\n');
+  partes.forEach((p, k) => { if (k) document.execCommand('insertLineBreak'); if (p) document.execCommand('insertText', false, p); });
+}
+// Teclado aberto: o campo rola até o cursor e, se o teclado cobre o cursor, a folha rola também (visualViewport onde existe).
+function cursorVisivel(c) {
+  const sel = globalThis.getSelection && getSelection(); if (!c || !sel || !sel.rangeCount || !c.contains(sel.anchorNode)) return;
+  const r0 = sel.getRangeAt(0).cloneRange(); r0.collapse(false);
+  let r = r0.getBoundingClientRect();
+  if (!r.height) { const e = sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement; if (!e) return; r = e.getBoundingClientRect(); }
+  const cr = c.getBoundingClientRect();
+  if (r.bottom > cr.bottom - 4) c.scrollTop += r.bottom - cr.bottom + 8; else if (r.top < cr.top + 4) c.scrollTop -= cr.top - r.top + 8;
+  const vv = globalThis.visualViewport, base = vv ? vv.offsetTop + vv.height : innerHeight, f = $('#folha');
+  const r2 = (() => { const q = r0.getBoundingClientRect(); return q.height ? q : r; })();
+  if (f && r2.bottom > base - 8) f.scrollTop += r2.bottom - base + 16;
+}
+if (globalThis.visualViewport) visualViewport.addEventListener('resize', () => { const c = campoNota(); if (c && document.activeElement === c) cursorVisivel(c); });
+let faixaNota = null;   // a seleção do campo, para o botão acionado pelo teclado (que tira o foco do campo)
+document.addEventListener('selectionchange', () => {
+  const c = campoNota(), sel = globalThis.getSelection && getSelection();
+  if (c && sel && sel.rangeCount && c.contains(sel.anchorNode)) { faixaNota = sel.getRangeAt(0).cloneRange(); atualizarBarra(); }
+});
+// O botão não tira o foco nem a seleção do campo (mouse e toque).
+for (const ev of ['mousedown', 'pointerdown']) document.addEventListener(ev, (e) => { if (e.target.closest && e.target.closest('.ed-barra [data-acao="ed_fmt"]')) e.preventDefault(); });
+document.addEventListener('beforeinput', (e) => {
+  const c = e.target.closest && e.target.closest('.ed-campo'); if (!c) return;
+  if (e.inputType === 'insertParagraph') { e.preventDefault(); document.execCommand('insertLineBreak'); }
+});
+document.addEventListener('paste', (e) => {
+  const c = e.target.closest && e.target.closest('.ed-campo'); if (!c) return;
+  e.preventDefault(); const txt = e.clipboardData && e.clipboardData.getData('text/plain'); if (txt) inserirTexto(c, txt);   // nada de HTML: só o texto
+});
+for (const ev of ['drop', 'dragover']) document.addEventListener(ev, (e) => { if (e.target.closest && e.target.closest('.ed-campo')) e.preventDefault(); });
 const segundosGravados = (g) => (g ? g.acumulado + (g.rec.state === 'recording' ? (Date.now() - g.desde) / 1000 : 0) : 0);
 function soltarMicrofone(g) {
   if (!g) return; clearInterval(g.timer); pararOndas(g); fecharContextoVoz(g.contexto);
@@ -564,7 +628,7 @@ async function enviarVoz(blob) {
   if (V.nova !== n) return;
   if (r && r.texto) {
     const s = n.sel || { ini: String(n.texto || '').length, fim: String(n.texto || '').length }, ins = inserir(n.texto, s.ini, s.fim, r.texto);
-    n.texto = ins.texto; n.sel = { ini: ins.ini, fim: ins.fim }; n.voz = null; n.escrever = true; n.aba = 'escrever';
+    n.texto = ins.texto; n.sel = { ini: ins.ini, fim: ins.fim }; n.voz = null; n.escrever = true;
     return redesenharNova(true);
   }
   const erro = (r && r.erro) || 'transcricao';
@@ -751,7 +815,7 @@ document.addEventListener('keydown', (ev) => {
 });
 function abrirNotaGuardada(id) {
   const x = E.notas.find((k) => k.id === id); if (!x) return;
-  V.nova = { tipo: 'nota', id: x.id, livro: x.livro_id, texto: x.texto || '', pagina: x.pagina || '', cor: 'amarelo', linhas: [], escrever: true, aba: 'escrever' };
+  V.nova = { tipo: 'nota', id: x.id, livro: x.livro_id, texto: x.texto || '', pagina: x.pagina || '', cor: 'amarelo', linhas: [], escrever: true };
   redesenharNova(true);
 }
 function abrirNova(tipo) {
@@ -1436,7 +1500,7 @@ const ACOES = {
     if (v.blob) return enviarVoz(v.blob);
     await comecarGravacao();
   },
-  voz_escrever: () => { cancelarGravacao(); if (!V.nova) return; V.nova.voz = null; V.nova.escrever = true; V.nova.aba = 'escrever'; redesenharNova(true); },
+  voz_escrever: () => { cancelarGravacao(); if (!V.nova) return; V.nova.voz = null; V.nova.escrever = true; redesenharNova(true); },
   voz_cancelar: () => { cancelarGravacao(); if (V.nova) { V.nova.voz = null; redesenharNova(); } },
   voz_pausar: () => {
     const g = gravador, n = V.nova; if (!g || !n) return;
@@ -1446,12 +1510,19 @@ const ACOES = {
   },
   voz_pronto: () => { const g = gravador; if (g && g.rec.state !== 'inactive') g.rec.stop(); },
   voz_reenviar: () => { const b = V.nova && V.nova.voz && V.nova.voz.blob; if (b) enviarVoz(b); },
-  ed_aba: (a) => { if (!V.nova) return; if (a === 'ver') lembrarSelecao(); V.nova.aba = a === 'ver' ? 'ver' : 'escrever'; redesenharNova(a !== 'ver'); const b = $('#ed_aba_' + V.nova.aba); if (a === 'ver' && b) b.focus(); },
   ed_fmt: (a) => {
-    const ta = $('#folha [data-campo="nova_texto"]'); if (!ta || !V.nova) return;
-    const r = formatar(ta.value, ta.selectionStart, ta.selectionEnd, a);
-    ta.value = r.texto; V.nova.texto = r.texto; V.nova.sel = { ini: r.ini, fim: r.fim };
-    ta.focus(); ta.setSelectionRange(r.ini, r.fim); avisoNotaVazia();
+    const c = campoNota(), bit = MARCAS[a]; if (!c || !V.nova || !bit) return;
+    if (document.activeElement !== c) { c.focus({ preventScroll: true }); const sel = getSelection(); if (faixaNota && c.contains(faixaNota.startContainer)) { sel.removeAllRanges(); sel.addRange(faixaNota); } }
+    const cmd = { negrito: 'bold', italico: 'italic', sublinhado: 'underline' }[a]; let ok = false;
+    try { ok = document.execCommand(cmd); } catch (e) { ok = false; }   // com execCommand o desfazer e refazer são os do navegador
+    if (!ok) {   // plano B: a função pura refaz o campo com a marca; sem seleção ou se falhar, o texto fica como está e a pessoa é avisada
+      try {
+        const s = selecaoDe(c) || V.nova.sel, atual = lerDom(c).doc;
+        if (s && s.fim > s.ini) { const d = marcar(atual, s.ini, s.fim, bit); c.innerHTML = htmlDoCampo(d); posicionar(c, s.ini, s.fim); ok = true; }
+      } catch (e) { ok = false; }
+      if (!ok) aviso(t('app.nova.fmt_falhou'));
+    }
+    sincronizarNota(c);
   },
   nota_abrir: (a) => abrirNotaGuardada(a),
   nova: (a) => abrirNova(a),
@@ -1606,6 +1677,7 @@ document.addEventListener('change', async (ev) => {
 });
 document.addEventListener('input', (ev) => {
   const el = ev.target.closest('[data-campo]'); if (!el) return;
+  if (el.classList.contains('ed-campo')) return sincronizarNota(el);
   const v = el.type === 'checkbox' ? el.checked : el.value, c = el.dataset.campo;
   if (c && c !== 'pf_apelido' && c !== 'cad_apelido') limparErro(el);
   if (c === 'busca' || c === 'novo_busca') {
@@ -1628,7 +1700,7 @@ document.addEventListener('input', (ev) => {
   else if (c === 'novo_item_titulo' || c === 'novo_item_autor' || c === 'novo_item_paginas') { if (V.novo && V.novo.item) V.novo.item[c.slice(10)] = c === 'novo_item_paginas' ? String(v).replace(/\D/g, '') : v; }
   else if (c.startsWith('ed_u:')) { const [, id, k] = c.split(':'); if (V.ed && V.ed.unidades && V.ed.unidades[id] && ['unidade', 'de', 'ate'].includes(k)) V.ed.unidades[id][k] = k === 'unidade' ? v : String(v).replace(/\D/g, ''); }
   else if (c === 'pagina') { V.reg.pagina = +v; atualizarResumo(); }
-  else if (c === 'nova_livro') V.nova.livro = v; else if (c === 'nova_texto') { V.nova.texto = v; V.nova.sel = { ini: el.selectionStart, fim: el.selectionEnd }; contarCitacao(); avisoNotaVazia(); } else if (c === 'nova_pagina') V.nova.pagina = v;
+  else if (c === 'nova_livro') V.nova.livro = v; else if (c === 'nova_texto') { V.nova.texto = v; contarCitacao(); avisoNotaVazia(); } else if (c === 'nova_pagina') V.nova.pagina = v;
   else if (c === 'cad_nome') { V.cad.nome = v; const b = $('#cad [data-arg="3"]'); if (b) b.disabled = !(V.cad.idade === 'adulto' && v.trim() && (!V.cad.apelido || apelidoValido(V.cad.apelido))); }
   else if (c === 'cad_apelido') { V.cad.apelido = v.trim(); conferirApelidoCad(); }
   else if (c === 'cad_termos') V.cad.termos = v;

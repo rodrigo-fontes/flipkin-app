@@ -1216,17 +1216,17 @@
       "contador": "{n} de {max} caracteres",
       "posicao": "PÁGINA, CAPÍTULO OU PORCENTAGEM",
       "editar": "Editar nota",
-      "escrever": "Escrever",
-      "ver": "Ver",
-      "titulo": "Título",
       "negrito": "Negrito",
-      "lista": "Lista",
+      "italico": "Itálico",
+      "sublinhado": "Sublinhado",
+      "falar_curto": "Gravar com voz",
+      "fmt_falhou": "Não deu para formatar. Selecione um trecho e tente de novo. Seu texto continua aqui.",
+      "escreva": "Escreva sua nota aqui",
       "formatar": "Formatar a nota",
-      "ver_vazio": "Nada para ver ainda. Escreva ou fale a nota.",
-      "guardar_vazio": "Escreva ou fale a nota para poder guardar.",
+      "guardar_vazio": "Escreva ou fale a nota para poder salvar.",
       "abrir": "Abrir a nota de {livro} para editar",
       "editada": "Nota atualizada",
-      "nota_longa": "A nota tem {n} caracteres e o máximo é {max}. Encurte ou divida em duas notas para guardar.",
+      "nota_longa": "A nota tem {n} caracteres e o máximo é {max}. Encurte ou divida em duas notas para salvar.",
       "cor_amarelo": "AMARELO",
       "cor_azul": "AZUL",
       "cor_rosa": "ROSA",
@@ -2247,12 +2247,12 @@
           "d": "Na nota (e em ⋯ na citação) a chave Pode compartilhar marca o trecho para ir junto num cartucho. Vale só até 280 caracteres e com livro; senão a chave fica apagada e diz o motivo. Não inclua datas, horários nem lugares. Na primeira vez aparece um aviso, que você confirma. Desmarcar vale só para os próximos envios: quem já recebeu mantém a cópia."
         },
         "o_voz": {
-          "t": "Falar a nota",
-          "d": "Toque em Falar a nota, aceite a voz e a IA se ainda não aceitou, e fale até um minuto; as barras mexem com o volume da sua voz e ficam paradas na pausa e também se o seu aparelho está com movimento reduzido. Dá para pausar e cancelar. O áudio vai ao Google só para virar texto; o FlipKin não guarda o áudio e o Google guarda registros por até 55 dias. Se a escrita do texto falhar, o botão Tentar de novo manda a mesma fala outra vez, sem gravar de novo. Se preferir, toque em Prefiro escrever."
+          "t": "Gravar com voz",
+          "d": "Toque em Gravar com voz (o botão azul abaixo do campo), aceite a voz e a IA se ainda não aceitou, e fale até um minuto; as barras mexem com o volume da sua voz e ficam paradas na pausa e também se o seu aparelho está com movimento reduzido. Enquanto grava, o mesmo botão vira Parar, e dá para pausar e cancelar. O áudio vai ao Google só para virar texto; o FlipKin não guarda o áudio e o Google guarda registros por até 55 dias. Se a escrita do texto falhar, o botão Tentar de novo manda a mesma fala outra vez, sem gravar de novo. Se preferir, é só escrever no campo."
         },
         "o_editor": {
-          "t": "Escrever e Ver",
-          "d": "Em Escrever, Título, Negrito e Lista agem onde está o cursor ou no trecho selecionado. Em Ver, a nota aparece formatada. Guardar só acende quando a nota tem texto."
+          "t": "Escrever com formatação",
+          "d": "A nota mostra o efeito enquanto você escreve. Os botões B, I e U, na faixa de cima do campo (Negrito, Itálico e Sublinhado) agem onde está o cursor ou no trecho selecionado, e tocar de novo tira. Também valem os atalhos do teclado e o desfazer do aparelho. Colar traz só o texto, sem formatação. A nota fica guardada como texto: **negrito**, *itálico* e ++sublinhado++, e esses sinais contam nos 4.000 caracteres. Quem lê a nota fora do app (no Telegram ou numa exportação) pode ver os sinais em volta do trecho. Salvar só acende quando a nota tem texto."
         },
         "u_foto": {
           "t": "Passo 1: a foto",
@@ -2294,7 +2294,7 @@
       "desmarcou": "Desmarcado. Vale para os próximos envios; quem já recebeu mantém a cópia."
     },
     "voz": {
-      "falar": "🎤 Falar a nota",
+      "falar": "Gravar com voz",
       "escrever": "Prefiro escrever",
       "aviso": "O áudio vai ao Google só para virar texto. O FlipKin não guarda o áudio; o Google guarda registros por até 55 dias para detectar abuso, sem usar para treinar.",
       "aceite_titulo": "Para falar a nota",
@@ -2305,6 +2305,7 @@
       "pausar": "Pausar",
       "continuar": "Continuar",
       "pronto": "Pronto",
+      "parar": "Parar",
       "escrevendo": "Escrevendo a sua nota…",
       "preparando": "Abrindo o microfone… Se o navegador pedir, libere o microfone.",
       "tentar": "Tentar de novo",
