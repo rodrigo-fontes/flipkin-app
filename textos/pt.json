@@ -1988,7 +1988,7 @@
         },
         "e_ficha": {
           "t": "Ficha do livro",
-          "d": "Toque num livro para abrir a ficha: sinopse, ano, páginas e o roteiro dele. Ali você muda a situação (lendo, a ler, lido, parado), registra uma leitura ou tira o livro dos desejos."
+          "d": "Toque num livro para abrir a ficha: sinopse, ano, páginas e o roteiro dele. Autor e páginas só aparecem quando se sabem; num desejo só com título, a estimativa de páginas vem da IA e é marcada como estimativa. Ali você muda a situação (lendo, a ler, lido, parado), registra uma leitura ou tira o livro dos desejos."
         },
         "e_sinopse": {
           "t": "Sinopse recolhida",

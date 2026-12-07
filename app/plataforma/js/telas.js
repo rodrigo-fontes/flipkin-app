@@ -1,19 +1,19 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=8db0a22';
-import * as D from './dados.js?v=8db0a22';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=8db0a22';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=8db0a22';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=8db0a22';
-import { animacoesLigadas } from './animacoes.mjs?v=8db0a22';
-import { sonsLigados } from './sons.mjs?v=8db0a22';
-import { esc } from './ui.js?v=8db0a22';
-import { notaHtml, TETO_NOTA } from './editor.mjs?v=8db0a22';
-import { ESPECIES } from '../../pets/especies.mjs?v=8db0a22';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=8db0a22';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=8db0a22';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=8db0a22';
-import { VERSAO_APP } from './versoes.mjs?v=8db0a22';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=9c383fe';
+import * as D from './dados.js?v=9c383fe';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=9c383fe';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=9c383fe';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=9c383fe';
+import { animacoesLigadas } from './animacoes.mjs?v=9c383fe';
+import { sonsLigados } from './sons.mjs?v=9c383fe';
+import { esc } from './ui.js?v=9c383fe';
+import { notaHtml, TETO_NOTA } from './editor.mjs?v=9c383fe';
+import { ESPECIES } from '../../pets/especies.mjs?v=9c383fe';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=9c383fe';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=9c383fe';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=9c383fe';
+import { VERSAO_APP } from './versoes.mjs?v=9c383fe';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -530,14 +530,22 @@ function paisAutorCampo(E, l) {
     <label class="campo"><select class="lcdin" data-campo="ficha_pais" aria-label="${esc(t('app.livro.pais_titulo'))}"><option value="">${esc(t('app.livro.pais_escolha'))}</option>${ops.map(([c, n]) => `<option value="${c}"${c === cod ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
     <button class="btn sm" data-acao="pais_autor_ok" data-arg="${esc(l.livro_id || l.id)}">${esc(t(atual ? 'app.livro.pais_corrigir' : 'app.livro.pais_salvar'))}</button></section>`;
 }
+// Autor e páginas no alto da ficha (#890): só o que existe. Sem autor não sobra o ponto; sem páginas (0 ou ausente, como no desejo só com título)
+// não aparece "0 páginas" (a estimativa da IA, quando vem, entra abaixo, com o rótulo de estimativa).
+export function cabecalhoLivro(l) {
+  const autor = String(l.autor || '').trim(), n = +l.paginas > 0 ? +l.paginas : 0;
+  if (autor && n) return `<p class="fraco">${esc(t('app.livro.autor_paginas', { autor, n: num(n) }))}</p>`;
+  if (autor) return `<p class="fraco">${esc(autor)}</p>`;
+  return n ? `<p class="fraco">${esc(t('unidades.paginas', { n: num(n) }, n))}</p>` : '';
+}
 export function fichaLivro(E, id) {
   const l = D.livro(E, id); if (!l) return '';
   const r = l.rot ? D.roteiro(E, l.rot) : null, n = E.notas.filter((x) => x.livro_id === id).length + E.citacoes.filter((x) => x.livro_id === id).length;
   return `<div class="linha" style="align-items:flex-start;gap:14px">${E.fonte === 'banco' ? `<span class="capa-aviso-caixa">${capaMini(id, 70, 96, l)}<button class="capa-aviso" data-acao="capa_errada" data-arg="${esc(id)}" aria-label="${esc(t('app.livro.capa_errada'))}">!<span class="dica" aria-hidden="true">${esc(t('app.livro.capa_errada'))}</span></button></span>` : capaMini(id, 70, 96, l)}
-    <div><h2>${esc(l.titulo)}</h2><p class="fraco">${esc(t('app.livro.autor_paginas', { autor: l.autor, n: num(l.paginas) }))}</p>
+    <div><h2>${esc(l.titulo)}</h2>${cabecalhoLivro(l)}
     <div data-ficha="${esc(id)}">${E.fonte === 'banco' ? esperaFk(t('app.livro.sinopse_carregando')) : ''}</div>
     <p class="fraco">${r ? esc(t('app.livro.no_roteiro', { nome: nomeRoteiro(r) })) : esc(t('app.livro.avulso'))}</p>
-    ${l.pagina_atual != null ? `<div class="barra" style="margin-top:8px"><i style="width:${Math.round((l.progresso || 0) * 100)}%"></i></div><p class="fraco">${esc(t('app.painel.pagina_de', { pagina: num(l.pagina_atual), total: num(l.paginas) }))}</p>` : ''}</div></div>
+    ${l.pagina_atual != null && l.paginas > 0 ? `<div class="barra" style="margin-top:8px"><i style="width:${Math.round((l.progresso || 0) * 100)}%"></i></div><p class="fraco">${esc(t('app.painel.pagina_de', { pagina: num(l.pagina_atual), total: num(l.paginas) }))}</p>` : ''}</div></div>
     ${l.status ? `<div class="seg">${['lendo', 'a_ler', 'lido', 'abandonado'].map((k) => `<button aria-pressed="${l.status === k}" data-acao="status" data-arg="${id}:${k}">${ico({ lendo: 'play', a_ler: 'marcador', lido: 'ok', abandonado: 'pausa' }[k], 'currentColor')}<span>${esc(t('app.estante.filtro.' + k))}</span></button>`).join('')}</div>
     <button class="btn cheio" data-acao="registrar" data-arg="${id}">${ico('adicionar', 'currentColor')}${esc(t('app.livro.registrar'))}</button>` : ''}
     <p class="fraco">${esc(t('app.livro.notas', { n: num(n) }, n))}</p>

@@ -1988,7 +1988,7 @@
         },
         "e_ficha": {
           "t": "Ficha del libro",
-          "d": "Toca un libro para abrir su ficha: sinopsis, año, páginas y su hoja de ruta. Allí cambias la situación (leyendo, por leer, leído, parado), registras una lectura o quitas el libro de los deseos."
+          "d": "Toca un libro para abrir su ficha: sinopsis, año, páginas y su hoja de ruta. Autor y páginas solo aparecen cuando se conocen; en un deseo con solo el título, las páginas las estima la IA y se marcan como estimación. Allí cambias la situación (leyendo, por leer, leído, parado), registras una lectura o quitas el libro de los deseos."
         },
         "e_sinopse": {
           "t": "Sinopsis contraída",

@@ -1988,7 +1988,7 @@
         },
         "e_ficha": {
           "t": "Book sheet",
-          "d": "Tap a book to open its sheet: synopsis, year, pages and its roadmap. There you change the status (reading, to read, read, abandoned), log a reading or remove the book from the wishlist."
+          "d": "Tap a book to open its sheet: synopsis, year, pages and its roadmap. Author and pages show only when known; for a wish added by title alone, the page count comes from the AI and is marked as an estimate. There you change the status (reading, to read, read, abandoned), log a reading or remove the book from the wishlist."
         },
         "e_sinopse": {
           "t": "Collapsed synopsis",
