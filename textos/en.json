@@ -908,19 +908,11 @@
       "fonte": "Source: {fonte}",
       "capa_fonte": "Cover: {fonte}",
       "pais_titulo": "Author’s country",
-      "pais_ajuda": "The map only counts read books that have an author’s country. Pick the country and the book joins the map.",
-      "pais_escolha": "Choose the country",
-      "pais_salvar": "Save country",
-      "pais_ok": "Country saved: the book now counts on the map",
+      "pais_sem": "No author’s country yet.",
+      "pais_carregando": "Looking for the country…",
       "pais_atual": "{bandeira} {pais}",
       "pais_atual_rotulo": "Current country",
-      "pais_corrigir_ajuda": "You are the administrator: the fix applies to everyone who has this book and is logged. Any book in the catalog can also be fixed from the Administration page (search by title or author).",
-      "pais_corrigir": "Fix country",
-      "pais_trocou": "Country fixed",
-      "pais_ja_tem": "This book already has an author’s country. Only the administrator can fix it.",
-      "pais_erro": "Couldn’t save the country right now",
-      "pais_ia": "(estimated by AI)",
-      "pais_privada": "This book was added by hand and belongs only to whoever created it: its country isn’t fixed."
+      "pais_ia": "(estimated by AI)"
     },
     "lixeira": {
       "jogar": "Throw away",
@@ -2004,7 +1996,7 @@
         },
         "e_pais": {
           "t": "Author’s country",
-          "d": "FlipKin fills in the author’s country by itself, with AI, if you accepted the AI features (only title and author are sent). If the book still has no country, the sheet lets you pick one. With a country, the sheet shows its flag and name (e.g. 🇧🇷 Brazil); only the administrator can fix a wrong country, and the fix applies to everyone who has the book. Only books with a country show on the Map. When the country came from AI, \"(estimated by AI)\" shows next to it; the mark goes away when the country comes from the spreadsheet, from someone who picked it, or from the administrator."
+          "d": "The sheet only shows the flag and name of the author’s country (e.g. 🇧🇷 Brazil), the same for everyone; nobody picks the country there. If you accepted the AI features, FlipKin tries to find the country by itself (only title and author are sent); without that consent, the book stays without a country. A wrong country is decided by the Administration, and the change applies to everyone who has the book. Only books with a country show on the Map. When the country came from AI, \"(estimated by AI)\" shows next to it; the mark goes away when the country comes from the spreadsheet or was decided by the administrator."
         },
         "e_lote": {
           "t": "Change several at once",

@@ -1,19 +1,19 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=f44d15f';
-import * as D from './dados.js?v=f44d15f';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=f44d15f';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=f44d15f';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=f44d15f';
-import { animacoesLigadas } from './animacoes.mjs?v=f44d15f';
-import { sonsLigados } from './sons.mjs?v=f44d15f';
-import { esc } from './ui.js?v=f44d15f';
-import { notaHtml, TETO_NOTA } from './editor.mjs?v=f44d15f';
-import { ESPECIES } from '../../pets/especies.mjs?v=f44d15f';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=f44d15f';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=f44d15f';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=f44d15f';
-import { VERSAO_APP } from './versoes.mjs?v=f44d15f';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=17036e6';
+import * as D from './dados.js?v=17036e6';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=17036e6';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=17036e6';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=17036e6';
+import { animacoesLigadas } from './animacoes.mjs?v=17036e6';
+import { sonsLigados } from './sons.mjs?v=17036e6';
+import { esc } from './ui.js?v=17036e6';
+import { notaHtml, TETO_NOTA } from './editor.mjs?v=17036e6';
+import { ESPECIES } from '../../pets/especies.mjs?v=17036e6';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=17036e6';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=17036e6';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=17036e6';
+import { VERSAO_APP } from './versoes.mjs?v=17036e6';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -23,7 +23,6 @@ let tg = { logado: false, ligado: null, esperando: false };
 let painelDono = null;
 export function usarPainel(p) { painelDono = p && typeof p === 'object' ? p : null; }
 // O app sabe que a conta é do administrador só depois que o servidor devolveu o painel de uso (#574); sem isso, nada de admin aparece.
-export const ehAdmin = () => !!painelDono;
 // Aceites dos recursos opcionais (#689): null = ainda lendo; false = não consegui ler; objeto = { recursos: { ia|voz|memoria: { ativo, dado_em, precisa_renovar } }, menor }.
 let aceites = null;
 export function usarAceites(a) { aceites = a === false ? false : a && typeof a === 'object' && a.recursos ? a : null; }
@@ -514,21 +513,19 @@ export function fichaExtra(f) {
 // escolheu ou do administrador. l.pais pode ser o lugar da história (sem país do autor): aí não há marca.
 export const paisDaIA = (l) => !!(l && l.pais_autor && l.pais_autor_fonte === 'ia');
 const marcaPaisIA = (l) => (paisDaIA(l) ? ` <span class="fraco pais-ia">${esc(t('app.livro.pais_ia'))}</span>` : '');
-// País do autor (#578, #801): a IA preenche sozinha; sem país, a pessoa escolhe na lista (nomes na língua dela) e o banco só preenche
-// obra sem país. Com país, a pessoa comum só vê o atual; corrigir é só do administrador (botão só quando o app já sabe que é ele).
+// País do autor (#578, #801, #905): a IA preenche sozinha e ninguém escolhe país na ficha. Com país, a ficha só mostra bandeira e nome (com a marca da IA), igual para todos, inclusive o administrador:
+// corrigir país é decisão da Administração (moderação, busca por título ou autor), não da ficha.
 function paisAutorCampo(E, l) {
   if (E.fonte !== 'banco') return '';
   const lg = E.pessoa.lingua, atual = l.pais_autor ? String(l.pais_autor) : '', cod = codigoDePais(atual) || '';
   // A bandeira vai em aria-hidden (o leitor de tela lê só o nome); sem bandeira, o espaço some pelo trim. O grupo tem nome "País atual".
   const bandeira = bandeiraDe(cod), selo = bandeira ? `<span aria-hidden="true">${bandeira}</span>` : '';
   const valor = t('app.livro.pais_atual', { bandeira: selo, pais: esc(cod ? nomePaisDe(cod, lg) : atual) }).trim();
-  const agora = atual ? `<p class="fraco" role="group" aria-label="${esc(t('app.livro.pais_atual_rotulo'))}">${valor}${marcaPaisIA(l)}</p>` : '';
-  if (atual && !ehAdmin()) return `<section class="cartao"><p class="rot">${esc(t('app.livro.pais_titulo'))}</p>${agora}</section>`;
-  const ops = CODIGOS_PAIS.map((c) => [c, nomePaisDe(c, lg)]).sort((a, b) => a[1].localeCompare(b[1], lg));
-  const topo = atual ? agora + `<p class="fraco">${esc(t('app.livro.pais_corrigir_ajuda'))}</p>` : `<p class="fraco">${esc(t('app.livro.pais_ajuda'))}</p>`;
-  return `<section class="cartao"><p class="rot">${esc(t('app.livro.pais_titulo'))}</p>${topo}
-    <label class="campo"><select class="lcdin" data-campo="ficha_pais" aria-label="${esc(t('app.livro.pais_titulo'))}"><option value="">${esc(t('app.livro.pais_escolha'))}</option>${ops.map(([c, n]) => `<option value="${c}"${c === cod ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
-    <button class="btn sm" data-acao="pais_autor_ok" data-arg="${esc(l.livro_id || l.id)}">${esc(t(atual ? 'app.livro.pais_corrigir' : 'app.livro.pais_salvar'))}</button></section>`;
+  if (atual) return `<section class="cartao"><p class="rot">${esc(t('app.livro.pais_titulo'))}</p><p class="fraco" role="group" aria-label="${esc(t('app.livro.pais_atual_rotulo'))}">${valor}${marcaPaisIA(l)}</p></section>`;
+  // Sem país (#905): texto neutro, sem campo. Com o aceite de IA ligado, a IA já está buscando: "Buscando o país…" até ela responder ou falhar
+  // (o app.js tira o bloco data-pais-espera). Sem aceite, só o texto neutro.
+  const espera = aceiteEstado('ia').ativo === true ? `<div data-pais-espera aria-live="polite">${esperaFk(t('app.livro.pais_carregando'))}</div>` : '';
+  return `<section class="cartao"><p class="rot">${esc(t('app.livro.pais_titulo'))}</p><p class="fraco">${esc(t('app.livro.pais_sem'))}</p>${espera}</section>`;
 }
 // Autor e páginas no alto da ficha (#890): só o que existe. Sem autor não sobra o ponto; sem páginas (0 ou ausente, como no desejo só com título)
 // não aparece "0 páginas" (a estimativa da IA, quando vem, entra abaixo, com o rótulo de estimativa).
