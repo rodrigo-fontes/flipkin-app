@@ -867,6 +867,18 @@
       "sinopse_vazia": "Sin sinopsis en las bases consultadas.",
       "sinopse_titulo": "Sinopsis",
       "sinopse_expandir": "Leer la sinopsis completa",
+      "capa_errada": "No es esta portada",
+      "capa_titulo": "Elegir otra portada",
+      "capa_pessoal": "Tu elección es solo para ti: no va en cartuchos ni en lo que compartes.",
+      "capa_busca": "Buscar portada por título, autor o ISBN",
+      "capa_buscar": "Buscar",
+      "capa_carregando": "Buscando portadas…",
+      "capa_nenhuma": "No se encontró ninguna portada para esta búsqueda. Prueba otro título.",
+      "capa_falha": "No se pudo buscar ahora. Inténtalo de nuevo en un momento.",
+      "capa_sem": "Dejar sin portada",
+      "capa_auto": "Usar la portada automática",
+      "capa_ok": "Portada actualizada.",
+      "capa_usar": "Usar esta portada, de {fonte}",
       "sinopse_recolher": "Contraer la sinopsis",
       "fonte_google": "Google Books",
       "fonte_openlibrary": "Open Library",
@@ -1725,6 +1737,10 @@
         "e_sinopse": {
           "t": "Sinopsis contraída",
           "d": "Si la sinopsis es larga, la ficha muestra solo un fragmento que se desvanece. Toca la flecha V para leer la sinopsis completa y vuelve a tocar para contraerla."
+        },
+        "e_capa": {
+          "t": "No es esta portada",
+          "d": "Si la portada de la ficha es incorrecta, toca el (!) en su esquina. Busca otra entre hasta 10 opciones, deja el libro sin portada o vuelve a la automática. La elección es solo tuya: cartuchos y lo que compartes muestran la portada del catálogo."
         },
         "e_pais": {
           "t": "País del autor",

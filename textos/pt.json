@@ -867,6 +867,18 @@
       "sinopse_vazia": "Sem sinopse nas bases consultadas.",
       "sinopse_titulo": "Sinopse",
       "sinopse_expandir": "Ler a sinopse completa",
+      "capa_errada": "Não é essa capa",
+      "capa_titulo": "Escolher outra capa",
+      "capa_pessoal": "A escolha vale só para você: não vai em cartucho nem em compartilhamento.",
+      "capa_busca": "Buscar capa por título, autor ou ISBN",
+      "capa_buscar": "Buscar",
+      "capa_carregando": "Buscando capas…",
+      "capa_nenhuma": "Nenhuma capa encontrada para essa busca. Tente outro título.",
+      "capa_falha": "Não deu para buscar agora. Tente de novo em instantes.",
+      "capa_sem": "Deixar sem capa",
+      "capa_auto": "Usar a capa automática",
+      "capa_ok": "Capa atualizada.",
+      "capa_usar": "Usar esta capa, de {fonte}",
       "sinopse_recolher": "Recolher a sinopse",
       "fonte_google": "Google Books",
       "fonte_openlibrary": "Open Library",
@@ -1725,6 +1737,10 @@
         "e_sinopse": {
           "t": "Sinopse recolhida",
           "d": "Se a sinopse for longa, a ficha mostra só um trecho com degradê. Toque na seta V para ler a sinopse completa e toque de novo para recolher."
+        },
+        "e_capa": {
+          "t": "Não é essa capa",
+          "d": "Se a capa da ficha estiver errada, toque no (!) no canto dela. Busque outra entre até 10 opções, deixe o livro sem capa ou volte à capa automática. A escolha vale só para você: cartuchos e compartilhamentos mostram a capa do catálogo."
         },
         "e_pais": {
           "t": "País do autor",

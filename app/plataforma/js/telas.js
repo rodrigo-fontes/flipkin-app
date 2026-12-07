@@ -1,15 +1,15 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=8e60cc1';
-import * as D from './dados.js?v=8e60cc1';
-import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=8e60cc1';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=8e60cc1';
-import { t, num, data, diasDaSemana } from './textos.js?v=8e60cc1';
-import { esc } from './ui.js?v=8e60cc1';
-import { ESPECIES } from '../../pets/especies.mjs?v=8e60cc1';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=8e60cc1';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=8e60cc1';
-import { VERSAO_APP } from './versoes.mjs?v=8e60cc1';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=1cc7a4f';
+import * as D from './dados.js?v=1cc7a4f';
+import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=1cc7a4f';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=1cc7a4f';
+import { t, num, data, diasDaSemana } from './textos.js?v=1cc7a4f';
+import { esc } from './ui.js?v=1cc7a4f';
+import { ESPECIES } from '../../pets/especies.mjs?v=1cc7a4f';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=1cc7a4f';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=1cc7a4f';
+import { VERSAO_APP } from './versoes.mjs?v=1cc7a4f';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -416,10 +416,25 @@ function sinopseCaixa(texto) {
   return `<div class="sinopse-caixa${longa ? ' recolhida' : ''}"><p class="sinopse" style="white-space:pre-line;font-size:14px;line-height:1.45">${esc(texto)}</p>${longa
     ? `<button class="sinopse-mais" data-acao="sinopse_abrir" aria-expanded="false" aria-label="${esc(t('app.livro.sinopse_expandir'))}" data-aria-abrir="${esc(t('app.livro.sinopse_expandir'))}" data-aria-fechar="${esc(t('app.livro.sinopse_recolher'))}"><svg viewBox="0 0 16 10" width="16" height="10" aria-hidden="true" shape-rendering="crispEdges"><path d="M1 1h2v2h2v2h2v2h2V5h2V3h2V1h2v2h-2v2h-2v2h-2v2H7V9H5V7H3V5H1z" fill="currentColor"/></svg></button>` : ''}</div>`;
 }
+// Folha "Não é essa capa" (#628): busca, até 10 opções (miniaturas pelo endereço) e "Deixar sem capa". `c` = { id, busca, carregando, ok, opcoes, pessoal }.
+export function capaOpcoes(c) {
+  const nomeFonte = (f) => t(f === 'openlibrary' ? 'app.livro.fonte_openlibrary' : 'app.livro.fonte_google');
+  const lista = c.carregando ? esperaFk(t('app.livro.capa_carregando'))
+    : !c.ok ? `<p class="fraco">${esc(t('app.livro.capa_falha'))}</p>`
+    : !c.opcoes.length ? `<p class="fraco">${esc(t('app.livro.capa_nenhuma'))}</p>`
+    : `<div class="capa-opcoes">${c.opcoes.map((o, i) => `<button class="capa-opcao" data-acao="capa_pick" data-arg="${i}" aria-label="${esc(t('app.livro.capa_usar', { fonte: nomeFonte(o.fonte) }))}"><img src="${esc(o.url + (CAPA_OL_ID.test(o.url) ? '?default=false' : ''))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><small>${esc(nomeFonte(o.fonte))}</small></button>`).join('')}</div>`;
+  return `<h2>${esc(t('app.livro.capa_titulo'))}</h2><p class="fraco">${esc(t('app.livro.capa_pessoal'))}</p>
+    <div class="linha" style="gap:8px;margin:8px 0"><input class="lcdin" id="capa-busca" value="${esc(c.busca)}" maxlength="200" aria-label="${esc(t('app.livro.capa_busca'))}" data-campo="capa_busca"><button class="btn sm" data-acao="capa_buscar">${esc(t('app.livro.capa_buscar'))}</button></div>
+    ${lista}
+    <button class="btn ghost cheio" data-acao="capa_sem">${esc(t('app.livro.capa_sem'))}</button>
+    ${c.pessoal ? `<button class="btn ghost cheio" data-acao="capa_auto">${esc(t('app.livro.capa_auto'))}</button>` : ''}
+    <button class="btn ghost cheio" data-acao="fechar">${esc(t('app.ajuda.fechar'))}</button>`;
+}
+const CAPA_OL_ID = /^https:\/\/covers\.openlibrary\.org\//;
 // Ano, sinopse e a fonte com link (#537), no lugar que a ficha reservou. `f` é o resultado da ação ficha ({ ano, sinopse, fonte, link } ou { erro }).
 export function fichaExtra(f) {
   if (!f || f.erro) return '';
-  const credCapa = f.capa && /^https:\/\//.test(String(f.capa_link || '')) ? `<p class="fraco">${esc(t('app.livro.capa_fonte', { fonte: '\u0000' })).replace('\u0000', `<a href="${esc(f.capa_link)}" target="_blank" rel="noopener noreferrer">${esc(t('app.livro.fonte_google'))}</a>`)}</p>` : '';
+  const credCapa = f.capa && /^https:\/\//.test(String(f.capa_link || '')) ? `<p class="fraco">${esc(t('app.livro.capa_fonte', { fonte: '\u0000' })).replace('\u0000', `<a href="${esc(f.capa_link)}" target="_blank" rel="noopener noreferrer">${esc(t(f.capa_fonte === 'openlibrary' ? 'app.livro.fonte_openlibrary' : 'app.livro.fonte_google'))}</a>`)}</p>` : '';
   const ano = (f.ano ? `<p class="fraco">${esc(t(f.ano_ia ? 'app.livro.ano_ia' : 'app.livro.ano', { ano: f.ano }))}</p>` : '') + (f.paginas ? `<p class="fraco">${esc(t('app.livro.paginas_ia', { n: num(f.paginas) }))}</p>` : '');
   if (!f.sinopse) return ano + `<p class="fraco">${esc(t('app.livro.sinopse_vazia'))}</p>` + credCapa;
   const nome = esc(t('app.livro.fonte_' + (f.fonte === 'google' ? 'google' : f.fonte === 'ia' ? 'ia' : 'openlibrary')));
@@ -438,7 +453,7 @@ function paisAutorCampo(E, l) {
 export function fichaLivro(E, id) {
   const l = D.livro(E, id); if (!l) return '';
   const r = l.rot ? D.roteiro(E, l.rot) : null, n = E.notas.filter((x) => x.livro_id === id).length + E.citacoes.filter((x) => x.livro_id === id).length;
-  return `<div class="linha" style="align-items:flex-start;gap:14px">${capaMini(id, 70, 96, l)}
+  return `<div class="linha" style="align-items:flex-start;gap:14px">${E.fonte === 'banco' ? `<span class="capa-aviso-caixa">${capaMini(id, 70, 96, l)}<button class="capa-aviso" data-acao="capa_errada" data-arg="${esc(id)}" aria-label="${esc(t('app.livro.capa_errada'))}">!<span class="dica" aria-hidden="true">${esc(t('app.livro.capa_errada'))}</span></button></span>` : capaMini(id, 70, 96, l)}
     <div><h2>${esc(l.titulo)}</h2><p class="fraco">${esc(t('app.livro.autor_paginas', { autor: l.autor, n: num(l.paginas) }))}</p>
     <div data-ficha="${esc(id)}">${E.fonte === 'banco' ? esperaFk(t('app.livro.sinopse_carregando')) : ''}</div>
     <p class="fraco">${r ? esc(t('app.livro.no_roteiro', { nome: nomeRoteiro(r) })) : esc(t('app.livro.avulso'))}</p>

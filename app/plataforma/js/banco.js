@@ -2,7 +2,7 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link da /traca),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=8e60cc1';
+import { PAGINA_FOTO } from './exemplo.mjs?v=1cc7a4f';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -73,6 +73,10 @@ export const registrarLeitura = (acesso, valor, buscar = globalThis.fetch) => pe
 export const fichaDoLivro = (acesso, livro, lingua, buscar = globalThis.fetch) => pedir(acesso, { acao: 'ficha', valor: { livro, lingua } }, buscar).then((d) => d.resultado);
 // Capas da estante (#628): o servidor busca a capa de até 4 livros sem capa (ou com a do Open Library que não carrega) e devolve { guardadas }.
 export const completarCapasDoBanco = (acesso, livros, lingua, buscar = globalThis.fetch) => pedir(acesso, { acao: 'completar_capas', valor: { livros, lingua } }, buscar).then((d) => d.resultado);
+// "Não é essa capa" (#628): até 10 opções das duas fontes ({ ok, opcoes: [{ url, fonte, titulo, autor }] }) e a escolha pessoal
+// (url = a escolhida; sem = deixar sem capa; os dois vazios = voltar à automática). Só endereços; nenhuma imagem sobe.
+export const capasOpcoesDoBanco = (acesso, livro, busca, buscar = globalThis.fetch) => pedir(acesso, { acao: 'capas_opcoes', valor: { livro, ...(busca ? { busca } : {}) } }, buscar).then((d) => d.resultado);
+export const escolherCapaNoBanco = (acesso, livro, url, sem, buscar = globalThis.fetch) => pedir(acesso, { acao: 'capa_escolher', valor: { livro, url: url || null, sem: !!sem } }, buscar).then((d) => d.resultado);
 // Painel de uso do dono (#574): só contagens. Para quem não é o dono dá erro 'acao' (o app esconde o cartão).
 // Painel do administrador (#652), só do dono: valor { secao: 'ping' | 'painel' | 'pessoas', busca?, limite?, desloc? } → { secao, dados, servidor_ms, frio }.
 export const painelAdmin = (acesso, valor, buscar = globalThis.fetch) => pedir(acesso, { acao: 'admin', valor }, buscar).then((d) => d.resultado);

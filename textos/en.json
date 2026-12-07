@@ -867,6 +867,18 @@
       "sinopse_vazia": "No synopsis in the databases searched.",
       "sinopse_titulo": "Synopsis",
       "sinopse_expandir": "Read the full synopsis",
+      "capa_errada": "Not this cover",
+      "capa_titulo": "Choose another cover",
+      "capa_pessoal": "Your choice is only for you: it does not go in cartridges or shares.",
+      "capa_busca": "Search for a cover by title, author or ISBN",
+      "capa_buscar": "Search",
+      "capa_carregando": "Looking for covers…",
+      "capa_nenhuma": "No cover found for this search. Try another title.",
+      "capa_falha": "Could not search right now. Try again in a moment.",
+      "capa_sem": "Leave without a cover",
+      "capa_auto": "Use the automatic cover",
+      "capa_ok": "Cover updated.",
+      "capa_usar": "Use this cover, from {fonte}",
       "sinopse_recolher": "Collapse the synopsis",
       "fonte_google": "Google Books",
       "fonte_openlibrary": "Open Library",
@@ -1725,6 +1737,10 @@
         "e_sinopse": {
           "t": "Collapsed synopsis",
           "d": "If the synopsis is long, the sheet shows just an excerpt that fades out. Tap the V arrow to read the full synopsis, and tap again to collapse it."
+        },
+        "e_capa": {
+          "t": "Not this cover",
+          "d": "If the cover on the book page is wrong, tap the (!) on its corner. Search among up to 10 options, leave the book without a cover, or go back to the automatic one. The choice is only yours: cartridges and shares show the catalog cover."
         },
         "e_pais": {
           "t": "Author’s country",
