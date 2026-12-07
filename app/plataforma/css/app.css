@@ -797,7 +797,7 @@ body.web .cp-berco{width:min(200px,80%)}
 
 /* "Não é essa capa" (#628): (!) no canto da capa na ficha, com o texto no mouseover; a folha mostra as opções em grade. */
 .capa-aviso-caixa{position:relative;display:inline-block;flex:none}
-.capa-aviso{position:absolute;z-index:3;top:-7px;right:-7px;width:24px;height:24px;border-radius:50%;border:2px solid #fff;background:#3f3935;color:#fff;font:700 13px/1 var(--corpo);cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
+.capa-aviso{position:absolute;z-index:3;top:3px;right:3px;width:16px;height:16px;border-radius:50%;border:1px solid #fff;background:rgba(63,57,53,.88);color:#fff;font:700 10px/1 var(--corpo);cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
 .capa-aviso .dica{display:none;position:absolute;bottom:calc(100% + 6px);right:0;width:max-content;max-width:200px;padding:7px 10px;border-radius:7px;background:#3f3935;color:#fff;font:600 13px/1.3 var(--corpo);text-align:left;pointer-events:none;z-index:40}
 @media (hover:hover){.capa-aviso:hover .dica,.capa-aviso:focus-visible .dica{display:block}}
 .capa-opcoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px;margin:8px 0}
