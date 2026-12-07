@@ -895,3 +895,6 @@ body.web .cp-bolso{order:1;margin:14px 0 14px 4px}
 body.web .cp-dobradica{order:2;height:auto;width:24px;border:0;border-left:1px solid rgba(255,255,255,.35);border-right:1px solid rgba(255,255,255,.35);background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.28) 50%,rgba(255,255,255,.05))}
 body.web .cp-dobradica::before{left:8px;right:8px;top:12px;bottom:12px;height:auto;width:auto;background:repeating-linear-gradient(90deg,rgba(255,255,255,.38) 0 2px,transparent 2px 3px);right:auto;width:8px;left:7px}
 body.web .cp-bandeja{order:3;display:grid;place-items:center;padding:10px}
+
+/* Animações desligadas em Ajustes (#776): para animações e transições do app todo, menos as de uso do console (alça, guardar, caixa do cartucho). */
+.sem-anim *:not(.alca-console, .alca-console *, .guardar-console, .guardar-console *, .cx-palco, .cx-palco *, .cx-caixa, .cx-caixa *, iframe.console){animation:none!important;transition:none!important;scroll-behavior:auto!important}

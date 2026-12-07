@@ -1,24 +1,25 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=11f746b';
-import * as T from './telas.js?v=11f746b';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=11f746b';
-import { cartuchosLiberados } from './recursos.mjs?v=11f746b';
-import { apelidoValido } from './apelido.mjs?v=11f746b';
-import { abrirCaixa } from './caixa.mjs?v=11f746b';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=11f746b';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=11f746b';
-import { ESPECIES } from '../../pets/especies.mjs?v=11f746b';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=11f746b';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=11f746b';
-import * as Estojo from './estojo.js?v=11f746b';
-import * as C from './conta.js?v=11f746b';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=11f746b';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=11f746b';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=11f746b';
-import { telaDaAjuda } from './ajuda.mjs?v=11f746b';
-import { passosDaTela } from './guia.mjs?v=11f746b';
-import * as AS from './assistente.js?v=11f746b';
-import { trocarEncarte, definirPaisAutor, lerChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=11f746b';
+import * as D from './dados.js?v=f820531';
+import * as T from './telas.js?v=f820531';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=f820531';
+import { cartuchosLiberados } from './recursos.mjs?v=f820531';
+import { apelidoValido } from './apelido.mjs?v=f820531';
+import { abrirCaixa } from './caixa.mjs?v=f820531';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=f820531';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=f820531';
+import { ESPECIES } from '../../pets/especies.mjs?v=f820531';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=f820531';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=f820531';
+import * as Estojo from './estojo.js?v=f820531';
+import * as C from './conta.js?v=f820531';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=f820531';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=f820531';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=f820531';
+import { telaDaAjuda } from './ajuda.mjs?v=f820531';
+import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=f820531';
+import { passosDaTela } from './guia.mjs?v=f820531';
+import * as AS from './assistente.js?v=f820531';
+import { trocarEncarte, definirPaisAutor, lerChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=f820531';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -903,6 +904,11 @@ const ACOES = {
     } catch (e) { aviso(t('app.recursos.erro_mudar')); abrirFolha(T.aceiteFolha(rec, acao === 'aceitar')); return; }
     await lerAceites(true);
   },
+  animacoes_alternar: () => {
+    const reduzido = !!(globalThis.matchMedia && globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const nova = !animacoesLigadas(localStorage, reduzido);
+    guardarAnimacoes(nova, localStorage); aplicarAnimacoes(document, nova); desenhar();
+  },
   aviso_instalar_alternar: async () => { await guardarNaoAvisar(!naoAvisarInstalar()); desenhar(); },
   // O estojo: guardar (o console entra no estojo, que voa para o menu) e tirar (o estojo volta, abre e o console sobe).
   guardar_console: async () => {
@@ -1221,6 +1227,7 @@ addEventListener('message', async (e) => {
   if (link.vincular) C.guardarVincular(link.vincular);
   if (link.cartucho) { C.guardarCartucho(link.cartucho); cartuchosLiberados(); }   // o ?r2=1 do link fica guardado antes de o endereço ser limpo
   if (link.entrar || link.vincular || link.telegram || link.google || link.cartucho || link.vincularEmail) C.limparEndereco();
+  aplicarAnimacoes(document, animacoesLigadas(localStorage, !!(globalThis.matchMedia && globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches)));
   await carregarTextos((navigator.language || 'pt').slice(0, 2));   // os avisos de erro do banco precisam do catálogo já carregado (antes saíam como APP.AJUSTES.…)
   // Com login guardado (ou link de entrada), ler o banco leva alguns segundos: até lá a tela não pode ficar vazia (relato do Rodrigo, 06/12).
   $('#tela').innerHTML = '<div class="abrindo" role="status" aria-label="FlipKin">' + LIVRO_ABRINDO + '<div class="logo"><p class="word">FlipKin</p><span class="bars"><i></i><i></i><i></i><i></i></span></div></div>';

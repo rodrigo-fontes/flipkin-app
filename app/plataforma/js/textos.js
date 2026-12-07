@@ -8,12 +8,13 @@ let catalogo = {}, lingua = 'pt';
 
 export async function carregarTextos(l, buscar = (u) => fetch(u).then((r) => r.json())) {
   lingua = LINGUAS.includes(l) ? l : 'pt';
-  catalogo = await buscar(new URL(`../../../textos/${lingua}.json?v=11f746b`, import.meta.url));
+  catalogo = await buscar(new URL(`../../../textos/${lingua}.json?v=f820531`, import.meta.url));
   document.documentElement.lang = LOCAIS[lingua];
   return lingua;
 }
 export function usarCatalogo(cat, l = 'pt') { catalogo = cat; lingua = l; }   // para testes
 export const linguaAtual = () => lingua;
+export const localeAtual = () => LOCAIS[lingua];
 export const catalogoAtual = () => catalogo;
 
 export function t(chave, vars = {}, contagem = null) {

@@ -1118,10 +1118,10 @@
       "recomecar": "Empezar de nuevo con datos de ejemplo",
       "recomecado": "Datos de ejemplo restaurados",
       "fonte_exemplo": "Datos de ejemplo, guardados solo en este dispositivo.",
-      "fonte_banco": "Leyendo tus datos de la base ({banco}).",
+      "fonte_banco": "Tus datos se guardan en tu cuenta.",
       "banco_teste": "prueba",
       "banco_producao": "producción",
-      "so_leitura": "Los registros, notas, citas, roteiros y el orden de los libros se guardan en la base. Lo que sea solo de este dispositivo queda aquí.",
+      "so_leitura": "Tus registros, notas, citas, planes y el orden de los libros se guardan en tu cuenta. Lo que solo está en este dispositivo se va con él.",
       "desconectar": "Desconectar este dispositivo",
       "desconectado": "Desconectado. Datos de ejemplo restaurados.",
       "exportar": "Exportar mis datos",
@@ -1133,7 +1133,13 @@
       "meta_salva": "Meta actualizada",
       "st_pet_on": "Encendido",
       "st_pet_off": "Hibernando",
-      "st_pet_none": "Sin pilas"
+      "st_pet_none": "Sin pilas",
+      "g_tela": "Pantalla",
+      "animacoes": "Animaciones",
+      "animacoes_texto": "Movimientos y transiciones de la app. Apágalas si te molestan. La consola no cambia.",
+      "animacoes_on": "Activadas",
+      "animacoes_off": "Desactivadas",
+      "fonte_banco_adm": "Datos de tu cuenta ({banco})."
     },
     "registro": {
       "botao": "LEÍ HOY",
@@ -1194,7 +1200,7 @@
     },
     "instalar": {
       "titulo": "Instalar la app",
-      "texto": "Para tener FlipKin en la pantalla de inicio: en Android (Chrome), abre el menú ⋮ y toca Instalar app o Añadir a la pantalla de inicio. En iPhone (Safari), toca Compartir y luego Añadir a pantalla de inicio. En el ordenador (Chrome), usa el icono de instalar en la barra de direcciones. Necesita internet: la app lee tus datos de la base de datos."
+      "texto": "Para tener FlipKin en la pantalla de inicio: en Android (Chrome), abre el menú ⋮ y toca Instalar app o Añadir a la pantalla de inicio. En iPhone (Safari), toca Compartir y luego Añadir a pantalla de inicio. En el ordenador (Chrome), usa el icono de instalar en la barra de direcciones. Necesita internet: la app lee tus datos de tu cuenta."
     },
     "privacidade": {
       "botao": "Ver tus datos y la privacidad",
@@ -1490,12 +1496,12 @@
       "receber_link_criar": "Enviar enlace para crear mi cuenta"
     },
     "banco": {
-      "falhou": "No pude leer la base ahora. Mostrando los últimos datos de este dispositivo.",
-      "console_falhou": "La consola no se guardó en la base. Inténtalo de nuevo.",
+      "falhou": "No pude leer tu cuenta ahora. Mostrando los últimos datos de este dispositivo.",
+      "console_falhou": "La consola no se guardó en tu cuenta. Inténtalo de nuevo.",
       "pagina_maior": "El libro tiene {total} páginas. Revisa la página.",
       "salto": "Son {paginas} páginas de una vez. Toca guardar otra vez para confirmar.",
-      "registro_falhou": "No pude guardar en la base. Inténtalo de nuevo.",
-      "status_nao": "La base aún no permite eso desde aquí. Usa el bot o registra una lectura.",
+      "registro_falhou": "No pude guardar en tu cuenta. Inténtalo de nuevo.",
+      "status_nao": "Eso aún no se puede hacer desde aquí. Usa el bot o registra una lectura.",
       "prazo_passado": "Esa fecha ya pasó. Elige hoy o una fecha posterior.",
       "somente_leitura": "Por ahora la app solo lee producción. Guardar aquí valdrá después del cambio de bot, porque el bot actual aún rehace estos datos cada mañana."
     },
@@ -1687,7 +1693,10 @@
     },
     "uso": {
       "titulo": "Panel de uso (solo tú lo ves)",
-      "ativas": "Registraron lectura: {n7} en los últimos 7 días y {n30} en los últimos 30, de {total} personas.",
+      "ativas": {
+        "um": "Registraron lectura: {n7} en los últimos 7 días y {n30} en los últimos 30, de {n} persona.",
+        "outros": "Registraron lectura: {n7} en los últimos 7 días y {n30} en los últimos 30, de {n} personas."
+      },
       "novas": "Altas nuevas: {n7} en 7 días y {n30} en 30.",
       "retencao": "Con 30 días de cuenta o más: {n} de {total} aún registran lectura.",
       "ia": "IA este mes: R$ {reais}. En 7 días: {audios} audios y {fotos} fotos.",
@@ -2083,6 +2092,10 @@
         "j_recursos": {
           "t": "Funciones opcionales",
           "d": "Cada interruptor activa o apaga una función: preguntas con IA, conversación por voz y memoria de la mascota. Al tocar se abre un texto que dice qué sale de la app y a dónde va; solo se activa después de tu consentimiento. Apagar vale al instante y borra lo que la función había guardado."
+        },
+        "j_animacoes": {
+          "t": "Animaciones",
+          "d": "Activa o desactiva las animaciones y transiciones de la app, solo en este dispositivo. Empieza desactivado si el dispositivo pide movimiento reducido. La consola no cambia."
         },
         "j_telegram": {
           "t": "Telegram",

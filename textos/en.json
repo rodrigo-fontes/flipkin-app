@@ -1118,10 +1118,10 @@
       "recomecar": "Start over with sample data",
       "recomecado": "Sample data restored",
       "fonte_exemplo": "Sample data, stored only on this device.",
-      "fonte_banco": "Reading your data from the database ({banco}).",
+      "fonte_banco": "Your data is kept in your account.",
       "banco_teste": "test",
       "banco_producao": "production",
-      "so_leitura": "Readings, notes, quotes, roteiros and book order are saved to the database. Anything only on this device stays here.",
+      "so_leitura": "Your logs, notes, quotes, plans and book order are kept in your account. Whatever is only on this device leaves with it.",
       "desconectar": "Disconnect this device",
       "desconectado": "Disconnected. Sample data restored.",
       "exportar": "Export my data",
@@ -1133,7 +1133,13 @@
       "meta_salva": "Goal updated",
       "st_pet_on": "On",
       "st_pet_off": "Hibernating",
-      "st_pet_none": "No batteries"
+      "st_pet_none": "No batteries",
+      "g_tela": "Screen",
+      "animacoes": "Animations",
+      "animacoes_texto": "Movements and transitions in the app. Turn off if they bother you. The console doesn’t change.",
+      "animacoes_on": "On",
+      "animacoes_off": "Off",
+      "fonte_banco_adm": "Your account data ({banco})."
     },
     "registro": {
       "botao": "READ TODAY",
@@ -1194,7 +1200,7 @@
     },
     "instalar": {
       "titulo": "Install the app",
-      "texto": "To put FlipKin on your home screen: on Android (Chrome), open the ⋮ menu and tap Install app or Add to Home screen. On iPhone (Safari), tap Share and then Add to Home Screen. On a computer (Chrome), use the install icon in the address bar. It needs internet: the app reads your data from the database."
+      "texto": "To put FlipKin on your home screen: on Android (Chrome), open the ⋮ menu and tap Install app or Add to Home screen. On iPhone (Safari), tap Share and then Add to Home Screen. On a computer (Chrome), use the install icon in the address bar. It needs internet: the app reads your data from your account."
     },
     "privacidade": {
       "botao": "See your data and privacy",
@@ -1490,12 +1496,12 @@
       "receber_link_criar": "Email me a link to create my account"
     },
     "banco": {
-      "falhou": "Could not reach the database. Showing the last data on this device.",
-      "console_falhou": "The console was not saved to the database. Try again.",
+      "falhou": "Could not reach your account. Showing the last data on this device.",
+      "console_falhou": "The console was not saved to your account. Try again.",
       "pagina_maior": "The book has {total} pages. Check the page.",
       "salto": "That's {paginas} pages at once. Tap save again to confirm.",
-      "registro_falhou": "I couldn't save to the database. Try again.",
-      "status_nao": "The database doesn't allow that from here yet. Use the bot or log a reading.",
+      "registro_falhou": "I couldn’t save to your account. Try again.",
+      "status_nao": "That can’t be done from here yet. Use the bot or log a reading.",
       "prazo_passado": "That deadline has already passed. Pick today or a later date.",
       "somente_leitura": "For now the app only reads production. Saving here will work after the bot switch, because the current bot still rebuilds this data every morning."
     },
@@ -1687,7 +1693,10 @@
     },
     "uso": {
       "titulo": "Usage panel (only you see it)",
-      "ativas": "Logged reading: {n7} in the last 7 days and {n30} in the last 30, out of {total} people.",
+      "ativas": {
+        "um": "Logged reading: {n7} in the last 7 days and {n30} in the last 30, of {n} person.",
+        "outros": "Logged reading: {n7} in the last 7 days and {n30} in the last 30, of {n} people."
+      },
       "novas": "New sign-ups: {n7} in 7 days and {n30} in 30.",
       "retencao": "Accounts 30 days old or more: {n} of {total} still log reading.",
       "ia": "AI this month: R$ {reais}. Last 7 days: {audios} voice messages and {fotos} photos.",
@@ -2083,6 +2092,10 @@
         "j_recursos": {
           "t": "Optional features",
           "d": "Each switch turns a feature on or off: AI questions, voice chat and pet memory. Tapping opens a text saying what leaves the app and where it goes; it only turns on after you agree. Turning off takes effect at once and deletes what the feature had kept."
+        },
+        "j_animacoes": {
+          "t": "Animations",
+          "d": "Turns the app’s animations and transitions on or off, on this device only. It starts off if the device asks for reduced motion. The console doesn’t change."
         },
         "j_telegram": {
           "t": "Telegram",

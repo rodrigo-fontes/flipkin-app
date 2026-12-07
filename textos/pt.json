@@ -1108,7 +1108,7 @@
       "meta": "META DIÁRIA",
       "meta_texto": "{min} minutos por dia · lembrete às {hora}",
       "sem_meta": "Sem meta diária definida.",
-      "chave_recusada": "Esse acesso não vale mais neste banco. Entre de novo.",
+      "chave_recusada": "Esse acesso não vale mais nesta conta. Entre de novo.",
       "contato": "CONTATO",
       "contato_texto": "Dúvidas, sugestões e problemas: contato@flipkin.com.br",
       "compliance": "LEGAL E DADOS",
@@ -1118,10 +1118,10 @@
       "recomecar": "Recomeçar com os dados de exemplo",
       "recomecado": "Dados de exemplo de volta",
       "fonte_exemplo": "Dados de exemplo, guardados só neste aparelho.",
-      "fonte_banco": "Lendo os seus dados do banco ({banco}).",
+      "fonte_banco": "Seus dados ficam guardados na sua conta.",
       "banco_teste": "teste",
       "banco_producao": "produção",
-      "so_leitura": "Registros, notas, citações, roteiros e a ordem dos livros valem no banco. O que for só deste aparelho fica aqui.",
+      "so_leitura": "Seus registros, notas, citações, roteiros e a ordem dos livros ficam na sua conta. O que for só deste aparelho sai daqui.",
       "desconectar": "Desconectar deste aparelho",
       "desconectado": "Desconectado. Dados de exemplo de volta.",
       "exportar": "Exportar meus dados",
@@ -1133,7 +1133,13 @@
       "meta_salva": "Meta atualizada",
       "st_pet_on": "Ligado",
       "st_pet_off": "Hibernando",
-      "st_pet_none": "Sem pilhas"
+      "st_pet_none": "Sem pilhas",
+      "g_tela": "Tela",
+      "animacoes": "Animações",
+      "animacoes_texto": "Movimentos e transições do app. Desligue se incomodam. O console não muda.",
+      "animacoes_on": "Ligadas",
+      "animacoes_off": "Desligadas",
+      "fonte_banco_adm": "Dados da sua conta ({banco})."
     },
     "registro": {
       "botao": "LI HOJE",
@@ -1194,7 +1200,7 @@
     },
     "instalar": {
       "titulo": "Instalar o app",
-      "texto": "Para ter o FlipKin na tela inicial: no Android (Chrome), abra o menu ⋮ e toque em Instalar app ou Adicionar à tela inicial. No iPhone (Safari), toque em Compartilhar e depois em Adicionar à Tela de Início. No computador (Chrome), use o ícone de instalar na barra de endereços. Precisa de internet: o app lê os seus dados do banco."
+      "texto": "Para ter o FlipKin na tela inicial: no Android (Chrome), abra o menu ⋮ e toque em Instalar app ou Adicionar à tela inicial. No iPhone (Safari), toque em Compartilhar e depois em Adicionar à Tela de Início. No computador (Chrome), use o ícone de instalar na barra de endereços. Precisa de internet: o app lê os seus dados da sua conta."
     },
     "privacidade": {
       "botao": "Ver seus dados e a privacidade",
@@ -1490,12 +1496,12 @@
       "receber_link_criar": "Enviar link para criar minha conta"
     },
     "banco": {
-      "falhou": "Não consegui ler o banco agora. Mostrando os últimos dados deste aparelho.",
-      "console_falhou": "O console não foi salvo no banco. Tente de novo.",
+      "falhou": "Não consegui ler a sua conta agora. Mostrando os últimos dados deste aparelho.",
+      "console_falhou": "O console não foi salvo na sua conta. Tente de novo.",
       "pagina_maior": "O livro tem {total} páginas. Confira a página.",
       "salto": "São {paginas} páginas de uma vez. Toque em salvar de novo para confirmar.",
-      "registro_falhou": "Não consegui gravar no banco. Tente de novo.",
-      "status_nao": "Isso o banco ainda não permite por aqui. Use o bot ou registre uma leitura.",
+      "registro_falhou": "Não consegui gravar na sua conta. Tente de novo.",
+      "status_nao": "Isso ainda não dá para fazer por aqui. Use o bot ou registre uma leitura.",
       "prazo_passado": "O prazo já passou. Escolha uma data de hoje em diante.",
       "somente_leitura": "Por enquanto o app só lê a produção. Gravar aqui vale depois da troca de bot, porque o bot atual ainda refaz estes dados toda manhã."
     },
@@ -1687,7 +1693,10 @@
     },
     "uso": {
       "titulo": "Painel de uso (só você vê)",
-      "ativas": "Registraram leitura: {n7} nos últimos 7 dias e {n30} nos últimos 30, de {total} pessoas.",
+      "ativas": {
+        "um": "Registraram leitura: {n7} nos últimos 7 dias e {n30} nos últimos 30, de {n} pessoa.",
+        "outros": "Registraram leitura: {n7} nos últimos 7 dias e {n30} nos últimos 30, de {n} pessoas."
+      },
       "novas": "Cadastros novos: {n7} em 7 dias e {n30} em 30.",
       "retencao": "Com 30 dias de conta ou mais: {n} de {total} ainda registram leitura.",
       "ia": "IA no mês: R$ {reais}. Em 7 dias: {audios} áudios e {fotos} fotos.",
@@ -2083,6 +2092,10 @@
         "j_recursos": {
           "t": "Recursos opcionais",
           "d": "Cada interruptor liga ou desliga um recurso: perguntas com IA, conversa por voz e memória do pet. Tocar abre um texto que diz o que sai do app e para quem; só liga depois do seu aceite. Desligar vale na hora e apaga o que o recurso tinha guardado."
+        },
+        "j_animacoes": {
+          "t": "Animações",
+          "d": "Liga ou desliga as animações e transições do app, só neste aparelho. Já vem desligado se o aparelho pede movimento reduzido. O console não muda."
         },
         "j_telegram": {
           "t": "Telegram",

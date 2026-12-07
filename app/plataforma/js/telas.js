@@ -1,15 +1,16 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=11f746b';
-import * as D from './dados.js?v=11f746b';
-import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=11f746b';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=11f746b';
-import { t, num, data, diasDaSemana } from './textos.js?v=11f746b';
-import { esc } from './ui.js?v=11f746b';
-import { ESPECIES } from '../../pets/especies.mjs?v=11f746b';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=11f746b';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=11f746b';
-import { VERSAO_APP } from './versoes.mjs?v=11f746b';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=f820531';
+import * as D from './dados.js?v=f820531';
+import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=f820531';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=f820531';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=f820531';
+import { animacoesLigadas } from './animacoes.mjs?v=f820531';
+import { esc } from './ui.js?v=f820531';
+import { ESPECIES } from '../../pets/especies.mjs?v=f820531';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=f820531';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=f820531';
+import { VERSAO_APP } from './versoes.mjs?v=f820531';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -545,7 +546,7 @@ export const cartuchosCartao = (E, rotId, recebidos) => (E.fonte !== 'banco' || 
   <button class="btn sm ghost" data-acao="cart_codigo">${esc(t('app.cartucho.codigo_botao'))}</button></div></section>`);
 // Aviso no painel: só aparece quando há cartucho esperando.
 export const cartuchoAviso = (E, recebidos) => (E.fonte !== 'banco' || !E.cartuchos || !recebidos ? '' : `<button class="cartao linha largo" data-acao="cart_recebidos"><span class="forte">${esc(t('app.cartucho.recebidos_n', { n: num(recebidos) }))}</span></button>`);
-const dataCurta = (iso) => { const d = new Date(iso); return Number.isNaN(+d) ? '' : d.toLocaleDateString(undefined, { day: '2-digit', month: '2-digit' }); };
+const dataCurta = (iso) => { const d = new Date(iso); return Number.isNaN(+d) ? '' : d.toLocaleDateString(localeAtual(), { day: '2-digit', month: '2-digit' }); };
 export function enviarCartucho(E, c) {
   const r = D.roteiro(E, c.rot); if (!r) return '';
   const concluido = r.cartucho.estado === 'concluido';
@@ -854,9 +855,9 @@ const naoAvisarInstalarE = (E) => E.fonte === 'banco' ? ((E.pessoa && E.pessoa.a
 const reais = (c) => (Number(c || 0) / 100).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 function cartaoPainel() {
   const p = painelDono; if (!p) return '';
-  const linha = (k, v) => `<p class="fraco">${esc(t('app.uso.' + k, v))}</p>`;
+  const linha = (k, v, c) => `<p class="fraco">${esc(t('app.uso.' + k, v, c))}</p>`;
   return `<section class="cartao" data-painel="1"><p class="rot">${esc(t('app.uso.titulo'))}</p>
-    ${linha('ativas', { n7: num(p.ativas_7d), n30: num(p.ativas_30d), total: num(p.pessoas) })}
+    ${linha('ativas', { n7: num(p.ativas_7d), n30: num(p.ativas_30d), n: num(p.pessoas) }, p.pessoas)}
     ${linha('novas', { n7: num(p.novas_7d), n30: num(p.novas_30d) })}
     ${linha('retencao', { n: num(p.com_30_dias_ativas), total: num(p.com_30_dias) })}
     ${linha('ia', { reais: reais(p.ia && p.ia.custo_mes_centavos), audios: num(p.ia && p.ia.audios_7d), fotos: num(p.ia && p.ia.fotos_7d) })}
@@ -870,6 +871,12 @@ const METAS = [0, 15, 30, 45, 60, 90];
 const LINGUAS_BANDEIRA = [['pt', '🇧🇷', 'Português'], ['en', '🇺🇸', 'English'], ['es', '🇪🇸', 'Español']];
 export const escolhaLingua = (atual, acao) => `<div class="aj-lingua" role="group" aria-label="${esc(t('app.ajustes.lingua'))}">${LINGUAS_BANDEIRA.map(([k, f, n]) => `<button aria-pressed="${atual === k}" data-acao="${acao}" data-arg="${k}"><span class="bd" aria-hidden="true">${f}</span><span>${n}</span></button>`).join('')}</div>`;
 export const escolhaMeta = (atual, acao) => `<div class="aj-metas" role="group" aria-label="${esc(t('app.ajustes.meta'))}">${METAS.map((m) => `<button aria-pressed="${Number(atual || 0) === m}" data-acao="${acao}" data-arg="${m}">${esc(m ? t('app.ajustes.min', { min: m }) : t('app.perfil.sem_meta'))}</button>`).join('')}</div>`;
+// Animações (#776): interruptor por aparelho; o estado vem do armazenamento + pedido do sistema.
+function cartaoTela() {
+  const ligadas = animacoesLigadas(globalThis.localStorage, !!(globalThis.matchMedia && globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches));
+  return `<section class="cartao aj-lista"><p class="rot">${esc(t('app.ajustes.g_tela'))}</p>
+      <button class="aj-linha" role="switch" aria-checked="${ligadas}" data-acao="animacoes_alternar">${ico('chama', '#c9c2ff')}<span class="aj-txt"><b>${esc(t('app.ajustes.animacoes'))}</b><small>${esc(t('app.ajustes.animacoes_texto'))}</small><small>${esc(t(ligadas ? 'app.ajustes.animacoes_on' : 'app.ajustes.animacoes_off'))}</small></span><span class="sw" aria-hidden="true"><i></i></span></button></section>`;
+}
 function ajustes(E) {
   const c = E.console, banco = E.fonte === 'banco', n = E.nivel, nome = E.pessoa.apelido || E.pessoa.nome || '—';
   const petSt = !c.pilhas ? ['none', 'app.ajustes.st_pet_none', 'app.ajustes.pet_sem_pilhas'] : c.ligado ? ['on', 'app.ajustes.st_pet_on', 'app.ajustes.pet_ligado'] : ['off', 'app.ajustes.st_pet_off', 'app.ajustes.pet_hibernando'];
@@ -885,7 +892,7 @@ function ajustes(E) {
       ${escolhaMeta(E.pessoa.meta_minutos_dia, 'meta_rapida')}
       <p class="fraco" id="metaTexto">${esc(E.pessoa.meta_minutos_dia ? t('app.ajustes.meta_texto', { min: num(E.pessoa.meta_minutos_dia), hora: E.pessoa.lembrete_hora }) : t('app.ajustes.sem_meta'))}</p></section>`;
   const dados = `<section class="cartao aj-lista"><p class="rot">${esc(t('app.ajustes.dados'))}</p>${banco
-      ? `<p class="fraco">${esc(t('app.ajustes.fonte_banco', { banco: t('app.ajustes.banco_' + (E.banco || 'teste')) }))}</p>${forma === 'web'
+      ? `<p class="fraco">${esc(t('app.ajustes.fonte_banco'))}</p>${painelDono ? `<p class="fraco">${esc(t('app.ajustes.fonte_banco_adm', { banco: t('app.ajustes.banco_' + (E.banco || 'teste')) }))}</p>` : ''}${forma === 'web'
         ? linhaAcao('baixar', t('app.ajustes.exportar'), t('app.ajustes.exportar_texto'), 'exportar') + linhaAcao('subir', t('app.importar.botao'), t('app.importar.texto_ajustes'), 'importar_abrir')
         : `<p class="fraco">${esc(t('app.ajustes.exportar_celular'))}</p>`}${linhaAcao('sair', t('app.ajustes.desconectar'), t('app.ajustes.so_leitura'), 'desconectar', '', true)}`
       : `<p class="fraco">${esc(t('app.ajustes.fonte_exemplo'))}</p>${linhaAcao('sair', t('app.ajustes.recomecar'), '', 'recomecar', '', true)}`}</section>`;
@@ -897,7 +904,7 @@ function ajustes(E) {
       <button class="aj-linha" role="switch" aria-checked="${!avisoInstalar}" data-acao="aviso_instalar_alternar">${ico('sino', '#c9c2ff')}<span class="aj-txt"><b>${esc(t('app.aviso.titulo'))}</b><small>${esc(t('app.aviso.instalar_texto'))}</small></span><span class="sw" aria-hidden="true"><i></i></span></button>
       ${linhaInfo('mais', t('app.ajustes.versao'), 'v' + VERSAO_APP, 'versaoDoApp')}
       <details class="aj-instalar"><summary>${ico('baixar', '#c9c2ff')}<span class="aj-txt"><b>${esc(t('app.instalar.titulo'))}</b></span>${chevron}</summary><p class="fraco">${esc(t('app.instalar.texto'))}</p></details></section>`;
-  return topo(E, t('app.ajustes.titulo'), E.pessoa.nome, 'mais') + `<div class="miolo aj">
+  return topo(E, t('app.ajustes.titulo'), nome, 'mais') + `<div class="miolo aj">
     ${heroi}
     <div class="aj-grade">
       <section class="cartao aj-cx"><div class="aj-cab"><span class="ico">${icone('globo', '#c9c2ff')}</span><p class="rot">${esc(t('app.ajustes.lingua'))}</p></div>${escolhaLingua(E.pessoa.lingua, 'lingua')}</section>
@@ -906,6 +913,7 @@ function ajustes(E) {
       ${cartaoGoogle()}
       ${pet}
     </div>
+    ${cartaoTela()}
     ${banco ? cartaoRecursos() : ''}
     ${cartaoPainel()}
     ${dados}
