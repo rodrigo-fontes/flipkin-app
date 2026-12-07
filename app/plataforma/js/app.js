@@ -1,24 +1,24 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=40bcc33';
-import * as T from './telas.js?v=40bcc33';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=40bcc33';
-import { cartuchosLiberados } from './recursos.mjs?v=40bcc33';
-import { apelidoValido } from './apelido.mjs?v=40bcc33';
-import { abrirCaixa } from './caixa.mjs?v=40bcc33';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=40bcc33';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=40bcc33';
-import { ESPECIES } from '../../pets/especies.mjs?v=40bcc33';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=40bcc33';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=40bcc33';
-import * as Estojo from './estojo.js?v=40bcc33';
-import * as C from './conta.js?v=40bcc33';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=40bcc33';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=40bcc33';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=40bcc33';
-import { telaDaAjuda } from './ajuda.mjs?v=40bcc33';
-import { passosDaTela } from './guia.mjs?v=40bcc33';
-import * as AS from './assistente.js?v=40bcc33';
-import { trocarEncarte, definirPaisAutor, lerChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=40bcc33';
+import * as D from './dados.js?v=ea7fc83';
+import * as T from './telas.js?v=ea7fc83';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=ea7fc83';
+import { cartuchosLiberados } from './recursos.mjs?v=ea7fc83';
+import { apelidoValido } from './apelido.mjs?v=ea7fc83';
+import { abrirCaixa } from './caixa.mjs?v=ea7fc83';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=ea7fc83';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=ea7fc83';
+import { ESPECIES } from '../../pets/especies.mjs?v=ea7fc83';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=ea7fc83';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=ea7fc83';
+import * as Estojo from './estojo.js?v=ea7fc83';
+import * as C from './conta.js?v=ea7fc83';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=ea7fc83';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=ea7fc83';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=ea7fc83';
+import { telaDaAjuda } from './ajuda.mjs?v=ea7fc83';
+import { passosDaTela } from './guia.mjs?v=ea7fc83';
+import * as AS from './assistente.js?v=ea7fc83';
+import { trocarEncarte, definirPaisAutor, lerChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=ea7fc83';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -137,6 +137,7 @@ async function buscarOpcoesDeCapa() {
 async function gravarCapa(url, sem) {
   const c = V.capaOpc; if (!c) return;
   try { await escolherCapaNoBanco(acesso, c.id, url, sem); } catch { aviso(t('app.livro.capa_falha')); return; }
+  limparFichas(c.id);   // a ficha guardada diz qual capa é a da pessoa: com a capa nova ela precisa ser lida de novo
   V.capaOpc = null; fecharFolha(); await reler(true); ACOES.livro(c.id); aviso(t('app.livro.capa_ok'));
 }
 // Capas da estante (#628): livros sem capa (ou com a imagem que não carregou) são completados pelo servidor, poucos por vez e em segundo plano.
@@ -1078,7 +1079,7 @@ const ACOES = {
     painelLido = false; T.usarPainel(null); aceitesLidos = false; T.usarAceites(null);   // outra conta não herda o painel do dono (#574)
     V.cad = null; abrirCadastro(); if (estava) aviso(t('app.conta.saiu'));
   },
-  desconectar: () => { contaInfo = null; esquecerChave(); C.esquecerSessao(); tgEstado.ligado = null; tgEstado.esperando = false; clearInterval(tgTimer); acesso = null; E = D.recomecar(); E.especies = ESPECIES.map((e) => e.id); noBanco = null; alinharConsole(); V.aba = 'painel'; V.sub = null; desenhar(); aviso(t('app.ajustes.desconectado')); },
+  desconectar: () => { contaInfo = null; limparFichas(); esquecerChave(); C.esquecerSessao(); tgEstado.ligado = null; tgEstado.esperando = false; clearInterval(tgTimer); acesso = null; E = D.recomecar(); E.especies = ESPECIES.map((e) => e.id); noBanco = null; alinharConsole(); V.aba = 'painel'; V.sub = null; desenhar(); aviso(t('app.ajustes.desconectado')); },
   recomecar: () => { E = D.recomecar(); E.especies = ESPECIES.map((e) => e.id); V.aba = 'painel'; V.sub = null; desenhar(); aviso(t('app.ajustes.recomecado')); },
   // cadastro
   cad_exemplo: () => { try { sessionStorage.setItem('fk_exemplo', '1'); } catch (e) { /* sem armazenamento: só vale até recarregar */ } V.cad = null; const el = $('#cad'); if (el) el.remove(); if (location.hash === '#cadastro') history.replaceState(null, '', location.pathname); if (!jaViu()) setTimeout(passeio, 500); },
