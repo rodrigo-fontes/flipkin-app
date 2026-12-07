@@ -1327,8 +1327,8 @@
       "falhou": "Não deu para gerar a imagem."
     },
     "aceite": {
-      "titulo": "Atualizamos a política de privacidade",
-      "texto": "Antes de continuar, leia a política e confirme que está de acordo. É um toque só.",
+      "titulo": "Termos de uso e política de privacidade",
+      "texto": "Antes de continuar, leia os termos de uso e a política e confirme que está de acordo. É um toque só.",
       "botao": "Continuar"
     },
     "assistente": {
@@ -1464,9 +1464,11 @@
       "lgpd_1": "Seus dados de leitura são seus: só você vê, até escolher mostrar.",
       "lgpd_2": "Dá para exportar tudo ou apagar a conta quando quiser.",
       "lgpd_3": "A voz das conversas não é guardada.",
-      "aceito": "Li e aceito a ",
+      "aceito": "Li e aceito os ",
+      "aceito_termos_link": "termos de uso",
+      "aceito_e": " e a ",
       "aceito_link": "política de privacidade",
-      "falta_termos": "Falta aceitar a política de privacidade",
+      "falta_termos": "Falta aceitar os termos de uso e a política de privacidade",
       "comecar": "Começar",
       "ou": "ou",
       "email_ajuda": "Você recebe um link por e-mail. Toque nele para entrar; se for a primeira vez, a conta é criada na hora."
@@ -2557,6 +2559,7 @@
     "linha_desligado": "⛔ {recurso} · desligado",
     "rodape": "Cada um só liga com o seu aceite (<code>/aceitar voz</code>) e você retira quando quiser (<code>/retirar voz</code>), sem dar motivo. Retirar apaga o que o recurso guardou; sua conta e suas leituras ficam.",
     "politica": "Ler a política de privacidade",
+    "termos": "Ler os termos de uso",
     "aceitou": "✅ Ligado: <b>{recurso}</b>. Para retirar quando quiser: <code>/retirar</code> e o nome.",
     "ja_aceito": "✅ <b>{recurso}</b> já estava ligado.",
     "menor": "Este recurso só vale para maiores de 18 anos.",

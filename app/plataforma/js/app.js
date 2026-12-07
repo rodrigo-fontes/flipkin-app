@@ -1,24 +1,24 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=27de025';
-import * as T from './telas.js?v=27de025';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=27de025';
-import { cartuchosLiberados } from './recursos.mjs?v=27de025';
-import { apelidoValido } from './apelido.mjs?v=27de025';
-import { abrirCaixa } from './caixa.mjs?v=27de025';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=27de025';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=27de025';
-import { ESPECIES } from '../../pets/especies.mjs?v=27de025';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=27de025';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=27de025';
-import * as Estojo from './estojo.js?v=27de025';
-import * as C from './conta.js?v=27de025';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=27de025';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=27de025';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=27de025';
-import { telaDaAjuda } from './ajuda.mjs?v=27de025';
-import { passosDaTela } from './guia.mjs?v=27de025';
-import * as AS from './assistente.js?v=27de025';
-import { trocarEncarte, definirPaisAutor, lerChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=27de025';
+import * as D from './dados.js?v=5f7cd78';
+import * as T from './telas.js?v=5f7cd78';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=5f7cd78';
+import { cartuchosLiberados } from './recursos.mjs?v=5f7cd78';
+import { apelidoValido } from './apelido.mjs?v=5f7cd78';
+import { abrirCaixa } from './caixa.mjs?v=5f7cd78';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=5f7cd78';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=5f7cd78';
+import { ESPECIES } from '../../pets/especies.mjs?v=5f7cd78';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=5f7cd78';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=5f7cd78';
+import * as Estojo from './estojo.js?v=5f7cd78';
+import * as C from './conta.js?v=5f7cd78';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=5f7cd78';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=5f7cd78';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=5f7cd78';
+import { telaDaAjuda } from './ajuda.mjs?v=5f7cd78';
+import { passosDaTela } from './guia.mjs?v=5f7cd78';
+import * as AS from './assistente.js?v=5f7cd78';
+import { trocarEncarte, definirPaisAutor, lerChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=5f7cd78';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -531,7 +531,7 @@ function abrirCadastro() {
       <button aria-pressed="${c.pet === false}" data-acao="cad_pet" data-arg="0"><b>${esc(t('app.cad.so_leitura'))}</b><small>${esc(t('app.cad.so_leitura_sub'))}</small></button></div>
       <button class="btn cheio" data-acao="cad_passo" data-arg="4" ${c.pet === null ? 'disabled' : ''}>${esc(t('app.geral.continuar'))}</button>`,
     4: `${passos}${h1('app.cad.combinado')}<section class="cartao"><p>${esc(t('app.cad.lgpd_1'))}</p><p>${esc(t('app.cad.lgpd_2'))}</p><p>${esc(t('app.cad.lgpd_3'))}</p></section>
-      <label class="linha" data-alvo="termos"><input type="checkbox" data-campo="cad_termos" ${c.termos ? 'checked' : ''}> <span>${esc(t('app.cad.aceito'))}<a href="https://flipkin.com.br/privacidade.html?lang=${esc(c.lingua)}" target="_blank" rel="noopener">${esc(t('app.cad.aceito_link'))}</a>.</span></label>
+      <label class="linha" data-alvo="termos"><input type="checkbox" data-campo="cad_termos" ${c.termos ? 'checked' : ''}> <span>${esc(t('app.cad.aceito'))}<a href="https://flipkin.com.br/termos.html?lang=${esc(c.lingua)}" target="_blank" rel="noopener">${esc(t('app.cad.aceito_termos_link'))}</a>${esc(t('app.cad.aceito_e'))}<a href="https://flipkin.com.br/privacidade.html?lang=${esc(c.lingua)}" target="_blank" rel="noopener">${esc(t('app.cad.aceito_link'))}</a>.</span></label>
       <button class="btn cheio" data-acao="cad_fim">${esc(t('app.cad.comecar'))}</button>`,
   })[c.passo] + (c.passo > 1 ? `<button class="btn ghost sm sem-borda" data-acao="cad_passo" data-arg="${c.passo - 1}">${esc(t('app.geral.voltar'))}</button>` : '');
   pintarMini();
@@ -1156,12 +1156,12 @@ document.addEventListener('keydown', (e) => {
 async function conferirAceite() {
   if (V.aceiteConferido || !acesso || !acesso.sessao) return;
   V.aceiteConferido = true;
-  try { const r = await C.situacaoAceite(acesso); if (C.faltaAceite(r.versao)) abrirAceite(); } catch (e) { V.aceiteConferido = false; /* sem rede agora: pergunta de novo na próxima leitura */ }
+  try { const r = await C.situacaoAceite(acesso); if (C.faltaAceite(r)) abrirAceite(); } catch (e) { V.aceiteConferido = false; /* sem rede agora: pergunta de novo na próxima leitura */ }
 }
 function abrirAceite() {
   let el = $('#aceite'); if (!el) { el = document.createElement('div'); el.id = 'aceite'; el.className = 'cad'; $('#app').append(el); }
   el.innerHTML = `<h1>${esc(t('app.aceite.titulo'))}</h1><p class="fraco">${esc(t('app.aceite.texto'))}</p>
-    <label class="linha"><input type="checkbox" data-campo="aceite_marca"> <span>${esc(t('app.cad.aceito'))}<a href="https://flipkin.com.br/privacidade.html?lang=${esc(linguaAtual())}" target="_blank" rel="noopener">${esc(t('app.cad.aceito_link'))}</a>.</span></label>
+    <label class="linha"><input type="checkbox" data-campo="aceite_marca"> <span>${esc(t('app.cad.aceito'))}<a href="https://flipkin.com.br/termos.html?lang=${esc(linguaAtual())}" target="_blank" rel="noopener">${esc(t('app.cad.aceito_termos_link'))}</a>${esc(t('app.cad.aceito_e'))}<a href="https://flipkin.com.br/privacidade.html?lang=${esc(linguaAtual())}" target="_blank" rel="noopener">${esc(t('app.cad.aceito_link'))}</a>.</span></label>
     <button class="btn cheio" data-acao="aceite_ok" disabled>${esc(t('app.aceite.botao'))}</button>`;
 }
 

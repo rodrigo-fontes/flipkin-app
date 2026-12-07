@@ -1327,8 +1327,8 @@
       "falhou": "Couldn’t make the image."
     },
     "aceite": {
-      "titulo": "We updated our privacy policy",
-      "texto": "Before you continue, read the policy and confirm you agree. It takes one tap.",
+      "titulo": "Terms of use and privacy policy",
+      "texto": "Before you continue, read the terms of use and the policy and confirm you agree. It takes one tap.",
       "botao": "Continue"
     },
     "assistente": {
@@ -1465,8 +1465,10 @@
       "lgpd_2": "You can export everything or delete your account anytime.",
       "lgpd_3": "Voice from chats is never stored.",
       "aceito": "I have read and accept the ",
+      "aceito_termos_link": "terms of use",
+      "aceito_e": " and the ",
       "aceito_link": "privacy policy",
-      "falta_termos": "Please accept the privacy policy",
+      "falta_termos": "Please accept the terms of use and the privacy policy",
       "comecar": "Start",
       "ou": "or",
       "email_ajuda": "You get a link by email. Tap it to sign in; if it is your first time, your account is created right away."
@@ -2557,6 +2559,7 @@
     "linha_desligado": "⛔ {recurso} · off",
     "rodape": "Each one only turns on with your consent (<code>/accept voice</code>) and you can withdraw any time (<code>/withdraw voice</code>), no reason needed. Withdrawing deletes what the feature stored; your account and readings stay.",
     "politica": "Read the privacy policy",
+    "termos": "Read the terms of use",
     "aceitou": "✅ Turned on: <b>{recurso}</b>. To withdraw any time: <code>/withdraw</code> and the name.",
     "ja_aceito": "✅ <b>{recurso}</b> was already on.",
     "menor": "This feature is only for people over 18.",

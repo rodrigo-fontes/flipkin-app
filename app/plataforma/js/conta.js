@@ -2,7 +2,7 @@
 // token de uso único no fragmento do endereço (#entrar=…), o app o troca por uma sessão (função `conta`) e a guarda só neste
 // aparelho. O bot e o app se ligam por um botão: o app pede um código curto (função `vinculo`) e abre o Telegram com ele.
 // Tudo aqui é puro: o `fetch` e o armazenamento entram como argumento, para testar sem rede.
-import { BANCOS } from './banco.js?v=27de025';
+import { BANCOS } from './banco.js?v=5f7cd78';
 
 const SESSAO = 'flipkin.sessao', QUAL = 'flipkin.banco', VINCULAR = 'flipkin.vincular';
 const LINGUAS = ['pt', 'en', 'es'];
@@ -128,7 +128,9 @@ export async function entrarComSessao({ sessao, banco }, buscar = globalThis.fet
 // 3. Primeiro acesso: cria a pessoa do app com o nome e o idioma do cadastro.
 // Versão da política de privacidade que o cadastro mostra (a data da política em flipkin.com.br/privacidade.html). Mudou o texto: muda aqui.
 export const VERSAO_POLITICA = '2026-12-06';
-export const criarPessoa = (acesso, { nome, lingua, maior }, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'conta', { acao: 'criar', nome, lingua, maior: maior === true, politica: VERSAO_POLITICA }, buscar, armazem);
+// Versão dos termos de uso (a data dos termos em flipkin.com.br/termos.html, #310). Mudou o texto: muda aqui, e quem já tem conta é avisado de novo.
+export const VERSAO_TERMOS = '2026-12-07';
+export const criarPessoa = (acesso, { nome, lingua, maior }, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'conta', { acao: 'criar', nome, lingua, maior: maior === true, politica: VERSAO_POLITICA, termos: VERSAO_TERMOS }, buscar, armazem);
 
 // Conta antiga (criada antes do aceite): o app lê qual versão da política a conta aceitou e, se faltar ou for mais velha, pede o aceite (#356).
 // Quem é a conta (#525): { email, entrada: 'google' | 'email' | 'telegram' } ou null.
@@ -139,11 +141,15 @@ const comAcesso = (acesso, corpo, buscar, armazem) => (acesso.chave ? chamar(ace
 export const pedirEmail = (acesso, email, lingua, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comAcesso(acesso, { acao: 'email_pedir', email, lingua }, buscar, armazem);
 export const confirmarEmail = (acesso, token, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comAcesso(acesso, { acao: 'email_confirmar', token }, buscar, armazem);
 export const situacaoAceite = (acesso, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'conta', { acao: 'aceite' }, buscar, armazem);
-export const aceitarPolitica = (acesso, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'conta', { acao: 'aceitar', politica: VERSAO_POLITICA }, buscar, armazem);
+export const aceitarPolitica = (acesso, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'conta', { acao: 'aceitar', politica: VERSAO_POLITICA, termos: VERSAO_TERMOS }, buscar, armazem);
 // Apagar a conta e tudo o que é da pessoa (LGPD, #178). Sem volta: quem chama já confirmou na tela.
 export const apagarConta = (acesso, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'conta', { acao: 'apagar', confirmar: true }, buscar, armazem).then((d) => d.ok === true);
 // Falta aceitar a versão atual? (versão nula ou mais velha que a que o app mostra; AAAA-MM-DD compara como texto)
-export const faltaAceite = (versao) => !(typeof versao === 'string' && versao >= VERSAO_POLITICA);
+// Falta aceitar a versão atual da política ou dos termos? Recebe a situação do servidor ({ versao, termos_versao }); versão nula ou mais velha falta.
+export const faltaAceite = (situacao) => {
+  const s = situacao && typeof situacao === 'object' ? situacao : {};
+  return !(typeof s.versao === 'string' && s.versao >= VERSAO_POLITICA && typeof s.termos_versao === 'string' && s.termos_versao >= VERSAO_TERMOS);
+};
 
 // Telegram. codigo() devolve o endereço que abre o bot já com o código (t.me/<bot>?start=<código>).
 export async function codigoTelegram(acesso, buscar = globalThis.fetch, armazem = globalThis.localStorage) {

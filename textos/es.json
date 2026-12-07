@@ -1327,8 +1327,8 @@
       "falhou": "No se pudo crear la imagen."
     },
     "aceite": {
-      "titulo": "Actualizamos la política de privacidad",
-      "texto": "Antes de continuar, lee la política y confirma que estás de acuerdo. Es un solo toque.",
+      "titulo": "Términos de uso y política de privacidad",
+      "texto": "Antes de continuar, lee los términos de uso y la política y confirma que estás de acuerdo. Es un solo toque.",
       "botao": "Continuar"
     },
     "assistente": {
@@ -1464,9 +1464,11 @@
       "lgpd_1": "Tus datos de lectura son tuyos: solo tú los ves, hasta que decidas mostrarlos.",
       "lgpd_2": "Puedes exportarlo todo o borrar la cuenta cuando quieras.",
       "lgpd_3": "La voz de las conversaciones no se guarda.",
-      "aceito": "He leído y acepto la ",
+      "aceito": "He leído y acepto los ",
+      "aceito_termos_link": "términos de uso",
+      "aceito_e": " y la ",
       "aceito_link": "política de privacidad",
-      "falta_termos": "Falta aceptar la política de privacidad",
+      "falta_termos": "Falta aceptar los términos de uso y la política de privacidad",
       "comecar": "Empezar",
       "ou": "o",
       "email_ajuda": "Recibes un enlace por correo. Tócalo para entrar; si es la primera vez, la cuenta se crea al instante."
@@ -2557,6 +2559,7 @@
     "linha_desligado": "⛔ {recurso} · desactivada",
     "rodape": "Cada una solo se activa con tu consentimiento (<code>/aceptar voz</code>) y puedes retirarlo cuando quieras (<code>/revocar voz</code>), sin dar motivo. Retirar borra lo que la función guardó; tu cuenta y tus lecturas se quedan.",
     "politica": "Leer la política de privacidad",
+    "termos": "Leer los términos de uso",
     "aceitou": "✅ Activada: <b>{recurso}</b>. Para retirarla cuando quieras: <code>/revocar</code> y el nombre.",
     "ja_aceito": "✅ <b>{recurso}</b> ya estaba activada.",
     "menor": "Esta función solo vale para mayores de 18 años.",
