@@ -1052,7 +1052,14 @@
       "leg_lido": "READ",
       "leg_roteiro": "IN A ROUTE",
       "leg_outro": "NOT YET",
-      "leg_casa": "YOU"
+      "leg_casa": "YOU",
+      "abrir_pais": "{pais}: see the books",
+      "pais_lidos": {
+        "um": "{n} book read by an author from this country.",
+        "outros": "{n} books read by authors from this country."
+      },
+      "pais_casa": "This is your country (from your time zone): the YOU pin shows where you are, it is not a reading.",
+      "pais_vazio": "No book by an author from this country yet."
     },
     "mais": {
       "titulo": "More"
@@ -2057,15 +2064,15 @@
         },
         "m_pontos": {
           "t": "Dot world map",
-          "d": "Each country you have read lights up on the map. The counter shows how many countries you have visited by reading."
+          "d": "A country lights up only for a book you have READ, by the AUTHOR's country (not where the story takes place). The counter shows how many countries you have visited by reading."
         },
         "m_legenda": {
           "t": "Legend colors",
-          "d": "READ is a country of a book you read (finished here or in the past), IN THE ROADMAP is one you still will read, NOT YET is a country with no reading and YOU marks where you are."
+          "d": "READ is a country of a book you finished (here or from the past), ON THE PLAN is one of a book still to read, NOT YET is a country with no reading. The white YOU pin marks the country you are in, from your time zone: it is not a reading and does not count in the total."
         },
         "m_passaporte": {
           "t": "Passport",
-          "d": "Lists the countries with books read and those in the roadmap. A book without an author’s country does not count: fill in the country on the book sheet, in the Bookshelf."
+          "d": "The countries of books you have read and of those on your plan. Tap a country to see the books that marked it and open each one. A book with no author country does not count: fill in the country on the book card, in the Shelf."
         },
         "s_cartoes": {
           "t": "Totals",

@@ -1,19 +1,19 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=ffeabb0';
-import * as D from './dados.js?v=ffeabb0';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=ffeabb0';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=ffeabb0';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=ffeabb0';
-import { animacoesLigadas } from './animacoes.mjs?v=ffeabb0';
-import { sonsLigados } from './sons.mjs?v=ffeabb0';
-import { esc } from './ui.js?v=ffeabb0';
-import { notaHtml, TETO_NOTA } from './editor.mjs?v=ffeabb0';
-import { ESPECIES } from '../../pets/especies.mjs?v=ffeabb0';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=ffeabb0';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=ffeabb0';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=ffeabb0';
-import { VERSAO_APP } from './versoes.mjs?v=ffeabb0';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=b06674c';
+import * as D from './dados.js?v=b06674c';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=b06674c';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=b06674c';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=b06674c';
+import { animacoesLigadas } from './animacoes.mjs?v=b06674c';
+import { sonsLigados } from './sons.mjs?v=b06674c';
+import { esc } from './ui.js?v=b06674c';
+import { notaHtml, TETO_NOTA } from './editor.mjs?v=b06674c';
+import { ESPECIES } from '../../pets/especies.mjs?v=b06674c';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=b06674c';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=b06674c';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=b06674c';
+import { VERSAO_APP } from './versoes.mjs?v=b06674c';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -153,8 +153,8 @@ export const capaMini = (id, w = 46, h = 64, l = null) => `<span class="capa-min
 export function dadosCartucho(E, r, textos) {
   const e = r.estado_app, c = r.cartucho, fav = E.citacoes.find((x) => x.roteiro_id === r.id && x.favorita);
   return { semente: c.semente, especie: especie(c.especie), estado: c.estado, numero: c.numero, roteiro: nomeRoteiro(r), materia: r.tipo === 'estudo' ? r.materia || '' : '', pessoa: E.pessoa.nome,
-    livros: e.livros.length, paginas: e.painel.paginasRoteiro, paises: e.livros.filter((l) => l.status !== 'a_ler').map((l) => l.pais).filter(Boolean),
-    paisesTotal: new Set(e.livros.map((l) => l.pais).filter(Boolean)).size, tema: c.tema || 'aventura', data: c.data, citacao: fav && fav.texto,
+    livros: e.livros.length, paginas: e.painel.paginasRoteiro, paises: e.livros.filter((l) => l.status !== 'a_ler').map(D.paisDoMapa).filter(Boolean),
+    paisesTotal: new Set(e.livros.map(D.paisDoMapa).filter(Boolean)).size, tema: c.tema || 'aventura', data: c.data, citacao: fav && fav.texto,
     lingua: textos.lingua, textos: textos.catalogo };
 }
 
@@ -883,10 +883,11 @@ export function novoRoteiro(E, novo) {
 
 // ---------- MAPA ----------
 export function mapa(E) {
-  const { vistos, planejados } = D.passaporte(E), semPais = D.todosLivros(E).filter((l) => l.status === 'lido' && !l.pais).length, cores = ['#ffd23f', '#e85a3c', '#3aa6e8', '#fdfaf0', '#4fae32'];
+  const { vistos, planejados } = D.passaporte(E), semPais = D.todosLivros(E).filter((l) => l.status === 'lido' && !D.paisDoMapa(l)).length, cores = ['#ffd23f', '#e85a3c', '#3aa6e8', '#fdfaf0', '#4fae32'];
   const nomePais = (c) => { try { return new Intl.DisplayNames([E.pessoa.lingua], { type: 'region' }).of(c); } catch (e) { return c; } };
   const total = vistos.length + planejados.length, pct = total ? Math.round((vistos.length / total) * 100) : 0;
-  const pais = (p, i, visto) => `<div class="pais${visto ? '' : ' nao'}" style="--cor:${visto ? cores[i % 5] : '#c9c2ff'}"><span class="bandeira" aria-hidden="true">${bandeira(p) || esc(p)}</span><b>${esc(nomePais(p))}</b><small>${esc(visto ? t('app.estante.selo.lido') : t('app.mapa.no_roteiro'))}</small></div>`;
+  // Cada país do passaporte é um botão (#865): abre a folha com os livros que o marcaram.
+  const pais = (p, i, visto) => `<button class="pais${visto ? '' : ' nao'}" data-acao="mapa_pais" data-arg="${esc(p)}" aria-label="${esc(t('app.mapa.abrir_pais', { pais: nomePais(p) }))}" style="--cor:${visto ? cores[i % 5] : '#c9c2ff'}"><span class="bandeira" aria-hidden="true">${bandeira(p) || esc(p)}</span><b>${esc(nomePais(p))}</b><small>${esc(visto ? t('app.estante.selo.lido') : t('app.mapa.no_roteiro'))}</small></button>`;
   return topo(E, t('app.mapa.titulo'), t('app.mapa.sub')) + `<div class="miolo">
     <section class="cartao heroi linha" style="gap:16px">${ico('mapa', '#ffd23f')}<div style="flex:1"><p class="rot">${esc(t('app.mapa.paises'))}</p><b class="grande">${vistos.length}/${total}</b>
       <div class="barra" role="img" aria-label="${pct}%"><i style="width:${pct}%"></i></div></div></section>
@@ -896,6 +897,18 @@ export function mapa(E) {
     <p class="rot">${esc(t('app.mapa.passaporte'))}</p>
     <div class="paises">${vistos.map((p, i) => pais(p, i, true)).join('')}${planejados.map((p, i) => pais(p, i, false)).join('')}</div>
   </div>`;
+}
+
+// A folha de um país do Mapa (#865): os livros cujo AUTOR é de lá, lidos primeiro. Cada um abre a ficha. O pino "VOCÊ" (o seu país,
+// pelo fuso) não é leitura: só aparece aqui como aviso, quando o país é o seu e ainda não há livro dele.
+export function mapaPais(E, c) {
+  const cod = String(c || '').toUpperCase(), ls = D.livrosDoPais(E, cod), lidos = ls.filter((l) => l.status === 'lido').length;
+  let nome = cod; try { nome = new Intl.DisplayNames([E.pessoa.lingua], { type: 'region' }).of(cod) || cod; } catch (e) { /* código cru */ }
+  const casa = paisDoFuso(E.pessoa.fuso) === cod;
+  return `<h2><span aria-hidden="true">${bandeira(cod)}</span> ${esc(nome)}</h2>
+    <p class="fraco">${esc(t('app.mapa.pais_lidos', { n: num(lidos) }, lidos))}</p>
+    ${casa && !lidos ? `<p class="fraco">${esc(t('app.mapa.pais_casa'))}</p>` : ''}
+    ${ls.length ? `<div class="mapa-livros">${ls.map((l) => `<button class="btn ghost mapa-livro" data-acao="livro" data-arg="${esc(l.livro_id)}"><b>${esc(l.titulo)}</b>${l.autor ? `<small>${esc(l.autor)}</small>` : ''}<small>${esc(t('app.estante.selo.' + (l.status === 'lido' ? 'lido' : l.status === 'lendo' ? 'lendo' : l.status === 'abandonado' ? 'abandonado' : 'a_ler')))}</small></button>`).join('')}</div>` : `<p class="fraco">${esc(t('app.mapa.pais_vazio'))}</p>`}`;
 }
 
 // Nome e descrição de uma conquista do banco: os textos do bot (conquistas.itens.<chave>), na língua da pessoa.
@@ -1119,7 +1132,7 @@ export function estatisticas(E) {
   const porMes = Object.fromEntries(meses.map((m) => [m, 0]));
   for (const l of leituras) if (l.dia && porMes[l.dia.slice(0, 7)] != null) porMes[l.dia.slice(0, 7)] += Math.max(0, l.sessao || 0);
   const conta = (f) => Object.entries(lidos.reduce((o, l) => { const k = f(l); if (k) o[k] = (o[k] || 0) + 1; return o; }, {})).sort((a, b) => b[1] - a[1]);
-  const paises = conta((l) => l.pais), autores = conta((l) => l.autor).slice(0, 6);
+  const paises = conta(D.paisDoMapa), autores = conta((l) => l.autor).slice(0, 6);
   const nomePais = (c) => { try { return new Intl.DisplayNames([E.pessoa.lingua], { type: 'region' }).of(c); } catch (e) { return c; } };
   const paginas = leituras.reduce((s, l) => s + Math.max(0, l.sessao || 0), 0), dias = new Set(leituras.map((l) => l.dia)).size;
   const max = Math.max(1, ...Object.values(porMes)), tile = (rot, v, k, cor) => tileIco(k, cor, rot, v);

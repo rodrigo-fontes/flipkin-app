@@ -1052,7 +1052,14 @@
       "leg_lido": "LEÍDO",
       "leg_roteiro": "EN LA RUTA",
       "leg_outro": "AÚN NO",
-      "leg_casa": "TÚ"
+      "leg_casa": "TÚ",
+      "abrir_pais": "{pais}: ver los libros",
+      "pais_lidos": {
+        "um": "{n} libro leído de un autor de este país.",
+        "outros": "{n} libros leídos de autores de este país."
+      },
+      "pais_casa": "Es tu país (según tu zona horaria): el pin TÚ muestra dónde estás, no es una lectura.",
+      "pais_vazio": "Todavía ningún libro de un autor de este país."
     },
     "mais": {
       "titulo": "Más"
@@ -2057,15 +2064,15 @@
         },
         "m_pontos": {
           "t": "Mapamundi de puntos",
-          "d": "Cada país con lectura se enciende en el mapa. El contador muestra cuántos países has visitado leyendo."
+          "d": "Solo se enciende el país de un libro LEÍDO, por el país del AUTOR (no por el lugar donde transcurre la historia). El contador muestra cuántos países ya visitaste leyendo."
         },
         "m_legenda": {
           "t": "Colores de la leyenda",
-          "d": "LEÍDO es el país de un libro leído (terminado aquí o del pasado), EN LA HOJA DE RUTA es de uno que aún vas a leer, TODAVÍA NO es un país sin lectura y TÚ marca dónde estás."
+          "d": "LEÍDO es el país de un libro leído (terminado aquí o del pasado), EN EL PLAN es el de un libro que aún vas a leer, TODAVÍA NO es un país sin lectura. El pin blanco TÚ marca el país donde estás, según tu zona horaria: no es una lectura y no cuenta en el total."
         },
         "m_passaporte": {
           "t": "Pasaporte",
-          "d": "Lista los países con libros leídos y los que están en la hoja de ruta. Un libro sin país del autor no cuenta: completa el país en la ficha del libro, en la Estante."
+          "d": "Los países de los libros leídos y de los que están en el plan. Toca un país para ver los libros que lo marcaron y abrir cada uno. Un libro sin país del autor no cuenta: completa el país en la ficha del libro, en la Estantería."
         },
         "s_cartoes": {
           "t": "Totales",

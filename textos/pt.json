@@ -1052,7 +1052,14 @@
       "leg_lido": "LIDO",
       "leg_roteiro": "NO ROTEIRO",
       "leg_outro": "AINDA NÃO",
-      "leg_casa": "VOCÊ"
+      "leg_casa": "VOCÊ",
+      "abrir_pais": "{pais}: ver os livros",
+      "pais_lidos": {
+        "um": "{n} livro lido de autor deste país.",
+        "outros": "{n} livros lidos de autores deste país."
+      },
+      "pais_casa": "É o seu país (pelo fuso horário): o pino VOCÊ mostra onde você está, não é leitura.",
+      "pais_vazio": "Nenhum livro de autor deste país ainda."
     },
     "mais": {
       "titulo": "Mais"
@@ -2057,15 +2064,15 @@
         },
         "m_pontos": {
           "t": "Mapa-múndi de pontos",
-          "d": "Cada país com leitura acende no mapa. O contador mostra quantos países você já visitou lendo."
+          "d": "Só acende o país de um livro LIDO, pelo país do AUTOR (não pelo lugar onde a história se passa). O contador mostra quantos países você já visitou lendo."
         },
         "m_legenda": {
           "t": "Cores da legenda",
-          "d": "LIDO é país de livro lido (concluído aqui ou do passado), NO ROTEIRO é de livro que ainda vai ler, AINDA NÃO é país sem leitura e VOCÊ marca o país em que você está."
+          "d": "LIDO é país de livro lido (concluído aqui ou do passado), NO ROTEIRO é de livro que ainda vai ler, AINDA NÃO é país sem leitura. O pino branco VOCÊ marca o país em que você está, pelo fuso horário: ele não é leitura e não conta no total."
         },
         "m_passaporte": {
           "t": "Passaporte",
-          "d": "Lista dos países com livros lidos e dos que estão no roteiro. Livro sem país do autor não conta: preencha o país na ficha do livro, na Estante."
+          "d": "Lista dos países com livros lidos e dos que estão no roteiro. Toque num país para ver os livros que o marcaram e abrir cada um. Livro sem país do autor não conta: preencha o país na ficha do livro, na Estante."
         },
         "s_cartoes": {
           "t": "Totais",

@@ -3,7 +3,7 @@
 // banco pela função `plataforma` (banco.js converte a resposta de estado_plataforma neste mesmo formato).
 // As funções são puras sobre o objeto de estado (E), para rodar igual no navegador e nos testes do Node.
 
-import * as EXEMPLO from './exemplo.mjs?v=ffeabb0';
+import * as EXEMPLO from './exemplo.mjs?v=b06674c';
 
 const copia = (x) => JSON.parse(JSON.stringify(x));
 
@@ -65,11 +65,21 @@ export function avulsosNoPresente(E) {
   }
   return { hoje: semana[6], semana };
 }
+// O país de um livro no Mapa (#865): o do AUTOR. O lugar da história (obras.pais, a "casa" do pet) não carimba o passaporte: antes o
+// app caía nele quando a obra não tinha país do autor, e o Brasil acendia sem nenhum livro de autor brasileiro (o servidor já contava só
+// pais_autor). Livro vindo do banco sempre tem a chave pais_autor (código ou null); o livro do exemplo só tem `pais`.
+export const paisDoMapa = (l) => (l ? (Object.prototype.hasOwnProperty.call(l, 'pais_autor') ? l.pais_autor : l.pais) || null : null);
 // Um país é "visto" quando há um livro lido dele (concluído ou do passado); lendo não conta. Mapa, Números e Retrospectiva usam esta conta.
-export const paisesVistos = (livros) => [...new Set(livros.filter((l) => l.status === 'lido').map((l) => l.pais).filter(Boolean))];
+export const paisesVistos = (livros) => [...new Set(livros.filter((l) => l.status === 'lido').map(paisDoMapa).filter(Boolean))];
 export function passaporte(E) {
   const ls = todosLivros(E), vistos = paisesVistos(ls);
-  return { vistos, planejados: [...new Set(ls.map((l) => l.pais).filter(Boolean))].filter((p) => !vistos.includes(p)) };
+  return { vistos, planejados: [...new Set(ls.map(paisDoMapa).filter(Boolean))].filter((p) => !vistos.includes(p)) };
+}
+// Os livros que marcaram um país no Mapa (#865): os lidos primeiro, depois os que ainda estão no roteiro. É o que abre ao tocar no país.
+export function livrosDoPais(E, c) {
+  const cod = String(c || '').toUpperCase(), ordem = { lido: 0, lendo: 1, a_ler: 2, abandonado: 3 };
+  return todosLivros(E).filter((l) => String(paisDoMapa(l) || '').toUpperCase() === cod)
+    .sort((a, b) => (ordem[a.status] ?? 9) - (ordem[b.status] ?? 9) || String(a.titulo).localeCompare(String(b.titulo)));
 }
 export function secoes(r) {
   const out = [];
