@@ -1094,12 +1094,7 @@
       "meta": "META DIÁRIA",
       "meta_texto": "{min} minutos por dia · lembrete às {hora}",
       "sem_meta": "Sem meta diária definida.",
-      "conectar_titulo": "CONECTAR AOS SEUS DADOS",
-      "conectar_texto": "Só para quem já usa o FlipKin no Telegram: cole aqui o link que o bot mandou.",
-      "conectar": "Conectar",
-      "chave_errada": "Esse link não funciona. Peça um novo ao bot do Telegram.",
-      "chave_recusada": "Esse link não foi reconhecido. Peça um novo ao bot do Telegram.",
-      "conectado": "Conectado: seus dados chegaram!",
+      "chave_recusada": "Esse acesso não vale mais neste banco. Entre de novo.",
       "contato": "CONTATO",
       "contato_texto": "Dúvidas e pedidos de retirada de conteúdo: contato@flipkin.com.br",
       "versao": "VERSÃO",
@@ -1908,7 +1903,7 @@
         },
         "j_telegram": {
           "t": "Telegram",
-          "d": "Liga a sua conta ao bot do FlipKin no Telegram, ou desliga. Quem entrou pelo link do bot já aparece como conectado. Quem já usava o bot cola aqui o link que ele mandou para conectar aos seus dados."
+          "d": "Liga a sua conta ao bot do FlipKin no Telegram, ou desliga. O Telegram é opcional: o app funciona igual sem ele."
         },
         "j_dados": {
           "t": "Seus dados",

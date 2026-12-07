@@ -1094,12 +1094,7 @@
       "meta": "DAILY GOAL",
       "meta_texto": "{min} minutes a day · reminder at {hora}",
       "sem_meta": "No daily goal set.",
-      "conectar_titulo": "CONNECT YOUR DATA",
-      "conectar_texto": "Only if you already use FlipKin on Telegram: paste the link the bot sent you.",
-      "conectar": "Connect",
-      "chave_errada": "That link doesn’t work. Ask the Telegram bot for a new one.",
-      "chave_recusada": "That link wasn’t recognized. Ask the Telegram bot for a new one.",
-      "conectado": "Connected: your data is here!",
+      "chave_recusada": "This access is no longer valid here. Please sign in again.",
       "contato": "CONTACT",
       "contato_texto": "Questions and content removal requests: contato@flipkin.com.br",
       "versao": "VERSION",
@@ -1908,7 +1903,7 @@
         },
         "j_telegram": {
           "t": "Telegram",
-          "d": "Links your account to the FlipKin Telegram bot, or unlinks it. If you signed in through the bot’s link, it already shows as connected. If you already used the bot, paste here the link it sent to connect to your data."
+          "d": "Links your account to the FlipKin Telegram bot, or unlinks it. Telegram is optional: the app works the same without it."
         },
         "j_dados": {
           "t": "Your data",

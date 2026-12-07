@@ -2,7 +2,7 @@
 // token de uso único no fragmento do endereço (#entrar=…), o app o troca por uma sessão (função `conta`) e a guarda só neste
 // aparelho. O bot e o app se ligam por um botão: o app pede um código curto (função `vinculo`) e abre o Telegram com ele.
 // Tudo aqui é puro: o `fetch` e o armazenamento entram como argumento, para testar sem rede.
-import { BANCOS } from './banco.js?v=1cc7a4f';
+import { BANCOS } from './banco.js?v=c0b5229';
 
 const SESSAO = 'flipkin.sessao', QUAL = 'flipkin.banco', VINCULAR = 'flipkin.vincular';
 const LINGUAS = ['pt', 'en', 'es'];
@@ -41,7 +41,7 @@ export function limparEndereco(local = globalThis.location, historia = globalThi
   try { historia.replaceState(null, '', local.pathname); } catch (e) { /* sem histórico */ }
 }
 
-export function bancoSalvo(armazem = globalThis.localStorage) { try { const b = armazem.getItem(QUAL); return BANCOS[b] ? b : 'teste'; } catch (e) { return 'teste'; } }
+export function bancoSalvo(armazem = globalThis.localStorage) { try { const b = armazem.getItem(QUAL); return BANCOS[b] ? b : 'producao'; } catch (e) { return 'producao'; } }
 export function lerSessao(armazem = globalThis.localStorage) {
   try {
     const s = JSON.parse(armazem.getItem(SESSAO) || 'null');

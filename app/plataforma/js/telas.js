@@ -1,15 +1,15 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=1cc7a4f';
-import * as D from './dados.js?v=1cc7a4f';
-import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=1cc7a4f';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=1cc7a4f';
-import { t, num, data, diasDaSemana } from './textos.js?v=1cc7a4f';
-import { esc } from './ui.js?v=1cc7a4f';
-import { ESPECIES } from '../../pets/especies.mjs?v=1cc7a4f';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=1cc7a4f';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=1cc7a4f';
-import { VERSAO_APP } from './versoes.mjs?v=1cc7a4f';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=c0b5229';
+import * as D from './dados.js?v=c0b5229';
+import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=c0b5229';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=c0b5229';
+import { t, num, data, diasDaSemana } from './textos.js?v=c0b5229';
+import { esc } from './ui.js?v=c0b5229';
+import { ESPECIES } from '../../pets/especies.mjs?v=c0b5229';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=c0b5229';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=c0b5229';
+import { VERSAO_APP } from './versoes.mjs?v=c0b5229';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -833,9 +833,6 @@ function ajustes(E) {
       <button class="aj-linha" role="switch" aria-checked="${!avisoInstalar}" data-acao="aviso_instalar_alternar">${ico('sino', '#c9c2ff')}<span class="aj-txt"><b>${esc(t('app.aviso.titulo'))}</b><small>${esc(t('app.aviso.instalar_texto'))}</small></span><span class="sw" aria-hidden="true"><i></i></span></button>
       ${linhaInfo('mais', t('app.ajustes.versao'), 'v' + VERSAO_APP, 'versaoDoApp')}
       <details class="aj-instalar"><summary>${ico('baixar', '#c9c2ff')}<span class="aj-txt"><b>${esc(t('app.instalar.titulo'))}</b></span>${chevron}</summary><p class="fraco">${esc(t('app.instalar.texto'))}</p></details></section>`;
-  const chave = banco ? '' : `<section class="cartao"><p class="rot">${esc(t('app.ajustes.conectar_titulo'))}</p><p class="fraco">${esc(t('app.ajustes.conectar_texto'))}</p>
-      <label class="campo"><input class="lcdin" id="campoChave" type="password" autocomplete="off" spellcheck="false" aria-label="${esc(t('app.ajustes.conectar_titulo'))}"></label>
-      <button class="btn cheio" data-acao="conectar">${esc(t('app.ajustes.conectar'))}</button></section>`;
   return topo(E, t('app.ajustes.titulo'), E.pessoa.nome, 'mais') + `<div class="miolo aj">
     ${heroi}
     <div class="aj-grade">
@@ -846,8 +843,7 @@ function ajustes(E) {
     </div>
     ${cartaoPainel()}
     ${dados}
-    ${sobre}
-    ${chave}</div>`;
+    ${sobre}</div>`;
 }
 
 // ---------- REGISTRAR (sem pet e sem Telegram) ----------
