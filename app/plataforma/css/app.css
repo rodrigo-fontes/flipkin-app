@@ -779,14 +779,10 @@ body.web .cp-berco{width:min(200px,80%)}
   /* com a faixa do console reservada, sobram ~630px em notebook: os cartões em 4 colunas viram 2x2 até a tela largar espaço (1800px) */
   body.com-console:not(.console-recolhido) .grade2,body.com-console:not(.console-recolhido) .grade4{grid-template-columns:1fr 1fr}
 }
-/* coluna "Neste roteiro" ao lado da capinha só quando cabe (sem console aberto: 1360px; com console aberto: 1760px) */
-@media (min-width:1360px){
-  body.web:not(.com-console) .cartucho-pg .cp-topo,body.com-console.console-recolhido .cartucho-pg .cp-topo{grid-template-columns:minmax(0,1fr) 330px;gap:28px;align-items:start}
-  body.web:not(.com-console) .cp-col,body.com-console.console-recolhido .cp-col{grid-template-columns:1fr}
-}
-@media (min-width:1760px){
-  body.com-console:not(.console-recolhido) .cartucho-pg .cp-topo{grid-template-columns:minmax(0,1fr) 330px;gap:28px;align-items:start}
-  body.com-console:not(.console-recolhido) .cp-col{grid-template-columns:1fr}
+/* coluna "Neste roteiro" ao lado da capinha, como no desenho aprovado: a partir de 1400px, com ou sem o console aberto (a capinha encolhe) */
+@media (min-width:1400px){
+  body.web .cartucho-pg .cp-topo{grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+  body.web .cp-col{grid-template-columns:1fr}
 }
 
 /* Sinopse recolhida (#628): um trecho com degradê e o botão V; aberta, aparece inteira. */
