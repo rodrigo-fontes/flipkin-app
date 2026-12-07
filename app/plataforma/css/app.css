@@ -21,7 +21,7 @@ main::-webkit-scrollbar{display:none}
 .topo small{display:block;margin-top:2px;font-size:12.5px;color:var(--lc)}
 .av{width:36px;height:36px;border-radius:10px;background:var(--tinta);display:grid;place-items:center;font:11px var(--pixel);color:var(--lc);border:0}
 .voltar{border:0;background:none;color:var(--lc);font:22px var(--titulo);padding:0 4px 0 0;line-height:1}
-.miolo{padding:4px 16px 96px;display:flex;flex-direction:column;gap:11px}
+.miolo{padding:4px 16px 150px;display:flex;flex-direction:column;gap:11px}
 .cartao{background:rgba(255,255,255,.06);border:1.5px solid rgba(201,194,255,.18);border-radius:16px;padding:13px 14px}
 .rot{margin:0 0 6px;font:10px var(--pixel);letter-spacing:.14em;color:var(--lc)}
 .forte{font-weight:600;font-size:15px}
@@ -77,7 +77,7 @@ nav.abas{flex:none;height:72px;display:flex;justify-content:space-around;align-i
 nav.abas button{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;font:9px var(--pixel);letter-spacing:.06em;color:var(--apagado);padding:0 4px}
 nav.abas button svg{width:20px;height:20px;shape-rendering:crispEdges}
 nav.abas button[aria-selected=true]{color:var(--am)}
-.registrar{position:absolute;right:16px;bottom:86px;z-index:8;display:flex;align-items:center;gap:8px;height:50px;padding:0 16px;border:0;border-radius:14px;background:var(--am);color:var(--noite);font:11px var(--pixel);letter-spacing:.05em;box-shadow:4px 4px 0 var(--coral)}
+.registrar{position:absolute;right:14px;bottom:80px;z-index:8;display:flex;align-items:center;gap:6px;height:42px;padding:0 13px;border:0;border-radius:12px;background:var(--am);color:var(--noite);font:10px var(--pixel);letter-spacing:.05em;box-shadow:3px 3px 0 var(--coral)}
 .registrar:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--coral)}
 /* folha (registro, livro, nova citação) */
 .veu{position:absolute;inset:0;background:rgba(15,14,34,.6);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
@@ -860,3 +860,7 @@ body.web .cp-berco{width:min(200px,80%)}
 .aj-cab{flex-wrap:wrap;row-gap:6px}
 .aj-cab .rot{flex:1 1 90px;min-width:0}
 .aj-cab .st{margin-left:auto}
+
+/* Revisão (#498 · pedido do Rodrigo 06/12): linha do perfil com a marca de cada serviço, como nos cartões do Telegram e do Google. */
+.aj-marca{display:inline-flex;align-items:center;justify-content:center;flex:none;width:28px;height:28px;border-radius:8px}
+.aj-marca svg{width:22px;height:22px}.aj-marca.gg-ico .g-selo{width:24px;height:24px}.aj-marca.gg-ico .g-logo{width:16px;height:16px}

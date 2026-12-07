@@ -1,15 +1,15 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=1524948';
-import * as D from './dados.js?v=1524948';
-import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=1524948';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=1524948';
-import { t, num, data, diasDaSemana } from './textos.js?v=1524948';
-import { esc } from './ui.js?v=1524948';
-import { ESPECIES } from '../../pets/especies.mjs?v=1524948';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=1524948';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=1524948';
-import { VERSAO_APP } from './versoes.mjs?v=1524948';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=277a470';
+import * as D from './dados.js?v=277a470';
+import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=277a470';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=277a470';
+import { t, num, data, diasDaSemana } from './textos.js?v=277a470';
+import { esc } from './ui.js?v=277a470';
+import { ESPECIES } from '../../pets/especies.mjs?v=277a470';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=277a470';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=277a470';
+import { VERSAO_APP } from './versoes.mjs?v=277a470';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -256,14 +256,15 @@ export function perfilTela(E, conta, banco = 'teste') {
       ${logado || forma === 'web' ? `<div class="aj-acoes"><button class="btn sm" data-acao="perfil_abrir">${ico('lapis', '#14122e')}${esc(t('app.perfil.editar'))}</button></div>` : ''}</div></section>`;
   const numero = (k, cor, v, rot, acao, arg) => `<button class="pf-num" data-acao="${acao}" data-arg="${arg}">${ico(k, cor)}<b>${esc(num(v))}</b><span>${esc(rot)}</span></button>`;
   const numeros = `<div class="pf-nums">${numero('estante', '#7be0a4', lidos, t('app.perfil.livros_lidos'), 'ir', 'estante')}${numero('conquistas', '#ffd23f', E.conquistas.filter((c) => c.ganha).length, t('app.perfil.conquistas'), 'sub', 'conquistas')}${numero('notas', '#9ad0ff', E.notas.length, t('app.perfil.notas'), 'sub', 'notas')}${numero('mural', '#ff9bb0', E.citacoes.length, t('app.perfil.citacoes'), 'sub', 'mural')}</div>`;
+  const marca = (cls, svg, rot, extra) => `<div class="aj-linha info"><span class="aj-marca ${cls}">${svg}</span><span class="aj-txt"><b>${esc(rot)}</b></span><span class="aj-valor">${extra}</span></div>`;
   const dado = (k, rot, val, extra = '') => `<div class="aj-linha info">${ico(k, '#c9c2ff')}<span class="aj-txt"><b>${esc(rot)}</b></span><span class="aj-valor">${extra || esc(val)}</span></div>`;
   const conta_ = `<section class="cartao aj-lista"><p class="rot">${esc(t('app.perfil.conta'))}</p>
       ${logado ? dado('email', t('app.perfil.email'), quem, conta && !conta.email ? `<button class="btn sm" data-acao="email_abrir">${esc(t('app.email.adicionar'))}</button>` : '') + dado('chave', t('app.perfil.entrada'), entrada) + dado('mapa', t('app.perfil.ambiente'), t('app.conta_menu.ambiente_' + (banco === 'producao' ? 'producao' : 'teste'))) + dado('calendario', t('app.perfil.cadastro'), cad) : `<p class="fraco">${esc(t('app.conta.exemplo'))}</p>`}
       ${dado('relogio', t('app.perfil.fuso'), p.fuso || '—')}
       ${p.nascimento ? dado('relogio', t('app.perfil.nascimento'), data(p.nascimento)) : ''}
       ${p.pais || p.cidade ? dado('mapa', t('app.perfil.cidade') + ' · ' + t('app.perfil.pais'), [p.cidade, p.pais].filter(Boolean).join(', ')) : ''}
-      ${dado('painel', t('app.perfil.telegram'), '', `<span class="st ${tgOk ? 'on' : 'off'}">${esc(t(tgOk ? 'app.perfil.telegram_sim' : 'app.perfil.telegram_nao'))}</span>`)}
-      ${logado && gg.logado && conta ? dado('chave', t('app.perfil.google'), '', conta.google ? `<span class="st on">${esc(t('app.perfil.google_sim'))}</span>` : `<button class="btn sm btn-g" data-acao="google_vincular" aria-label="${esc(t('app.google.vincular'))}" title="${esc(t('app.google.vincular'))}">${ICONE_GOOGLE}${esc(t('app.google.vincular'))}</button>`) : ''}</section>`;
+      ${marca('tg-ico', ICONE_TG, t('app.perfil.telegram'), `<span class="st ${tgOk ? 'on' : 'off'}">${esc(t(tgOk ? 'app.perfil.telegram_sim' : 'app.perfil.telegram_nao'))}</span>`)}
+      ${logado && gg.logado && conta ? marca('gg-ico', ICONE_GOOGLE, t('app.perfil.google'), conta.google ? `<span class="st on">${esc(t('app.perfil.google_sim'))}</span>` : `<button class="btn sm btn-g" data-acao="google_vincular" aria-label="${esc(t('app.google.vincular'))}" title="${esc(t('app.google.vincular'))}">${ICONE_GOOGLE}${esc(t('app.google.vincular'))}</button>`) : ''}</section>`;
   return topo(E, t('app.perfil.titulo'), nome, 'mais') + `<div class="miolo aj">${heroi}${numeros}
     ${conta_}
     <details class="cartao aj-instalar"><summary><span class="aj-txt"><b>${esc(t('app.perfil.como_pontos'))}</b></span>${chevron}</summary><p class="fraco">${esc(t('app.nivel.regra'))}</p></details>

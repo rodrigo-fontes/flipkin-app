@@ -411,17 +411,17 @@ nav.abas button[aria-selected=true]{color:#a83117!important}
 .fita:not(.compacta) #fMais svg{rotate:180deg}
 /* compacto (padrão): uma linha só, com os botões de tocar, o progresso e os controles; o texto aparece ao expandir */
 .fita.compacta{display:flex;align-items:center;gap:8px;padding:5px 8px 5px 5px}
-.fita.compacta .fita-linha{flex:1 1 0;min-width:0;display:flex;gap:7px;padding:0;border:0}
+.fita.compacta .fita-linha{flex:1 1 0;min-width:76px;display:flex;gap:7px;padding:0;border:0}
 .fita.compacta .fita-linha.enviado .fita-play{margin-left:0}
 .fita.compacta .fita-play{width:34px;height:34px;flex:none}.fita.compacta .fita-linha.enviado .fita-play{width:28px;height:28px}
-.fita.compacta .fita-info{flex:1;min-width:0;display:flex;align-items:center;gap:6px}
-.fita.compacta .fita-info b{display:contents}.fita.compacta .fita-info .rot,.fita.compacta .fita-info>span{display:none}
+.fita.compacta .fita-info{flex:1;min-width:0;display:grid;align-content:center;gap:5px}
+.fita.compacta .fita-info b{display:flex;flex-wrap:wrap;align-items:center;gap:3px 5px;min-width:0}.fita.compacta .fita-info .rot,.fita.compacta .fita-info>span{display:none}
 .fita .tag{display:none}.fita.compacta .tag{display:inline-block;text-decoration:none;font:400 9px Silkscreen,monospace;letter-spacing:.05em;border-radius:4px;padding:2px 5px;color:#1c1a17}
 .fita.compacta .tag.eu{background:#6fa8ff}.fita.compacta .tag.traca{background:#3ddc6e}
 .fita-reabrir{display:flex;align-items:center;gap:6px;margin:6px auto 0;border:0;border-radius:999px;background:#3b3530;color:#f3ead6;font:400 10px Silkscreen,monospace;letter-spacing:.06em;padding:6px 12px 6px 8px;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.35)}
 .fita-reabrir[hidden]{display:none}.fita-reabrir svg{width:14px;height:14px;fill:#e0c99c}.fita-reabrir:active{translate:0 1px}
-.fita.compacta .fita-barra{flex:1;min-width:24px}
-.fita.compacta .fita-info em{order:2;font-size:8px;line-height:14px}
+.fita.compacta .fita-barra{width:100%;min-width:0}
+.fita.compacta .fita-info em{font-size:8px;line-height:14px}
 .fita.compacta .fita-ctl{flex:none}
 .fita-barra{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.15);overflow:hidden}.fita-barra i{display:block;height:100%;width:0;background:#3ddc6e;box-shadow:0 0 6px #3ddc6e}
 #t0{grid-template-rows:minmax(0,1fr) auto auto}

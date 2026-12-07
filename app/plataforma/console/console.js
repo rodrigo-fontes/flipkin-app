@@ -268,7 +268,7 @@ function ctxAudio() {
 // Guarda no aparelho os últimos acontecimentos de som, microfone e conversa (sem endereço nem chave), para
 // colar no chat quando algo der errado: assim a correção vem de dados, não de palpite.
 // Versão do pet (maior.menor.correção, Issue #452): o número que a pessoa vê. Igual a VERSAO_PET em js/versoes.mjs (teste confere).
-const VERSAO_PET = '1.2.0';
+const VERSAO_PET = '1.2.1';
 const DIAG = (() => { try { return JSON.parse(localStorage.getItem('traca_diag') || '[]'); } catch (e) { return []; } })();
 function diag(ev, dados) {
   try {
