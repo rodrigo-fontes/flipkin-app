@@ -1477,7 +1477,13 @@
       "falta_termos": "Falta aceitar os termos de uso e a política de privacidade",
       "comecar": "Começar",
       "ou": "ou",
-      "email_ajuda": "Você recebe um link por e-mail. Toque nele para entrar; se for a primeira vez, a conta é criada na hora."
+      "email_ajuda": "Você recebe um link por e-mail. Toque nele para entrar; se for a primeira vez, a conta é criada na hora.",
+      "entrar_titulo": "Entrar no FlipKin",
+      "entrar_sub": "Bem-vindo de volta. Entre para continuar de onde parou.",
+      "google_criar": "Criar conta com o Google",
+      "criar_conta": "Criar conta",
+      "ja_tenho": "Já tenho conta · Entrar",
+      "receber_link_criar": "Enviar link para criar minha conta"
     },
     "banco": {
       "falhou": "Não consegui ler o banco agora. Mostrando os últimos dados deste aparelho.",

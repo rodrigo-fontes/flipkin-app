@@ -1477,7 +1477,13 @@
       "falta_termos": "Please accept the terms of use and the privacy policy",
       "comecar": "Start",
       "ou": "or",
-      "email_ajuda": "You get a link by email. Tap it to sign in; if it is your first time, your account is created right away."
+      "email_ajuda": "You get a link by email. Tap it to sign in; if it is your first time, your account is created right away.",
+      "entrar_titulo": "Sign in to FlipKin",
+      "entrar_sub": "Welcome back. Sign in to pick up where you left off.",
+      "google_criar": "Create account with Google",
+      "criar_conta": "Create account",
+      "ja_tenho": "I already have an account · Sign in",
+      "receber_link_criar": "Email me a link to create my account"
     },
     "banco": {
       "falhou": "Could not reach the database. Showing the last data on this device.",
