@@ -1222,7 +1222,19 @@
       "guardada": "Guardada",
       "longa": "La cita pasa de {max} caracteres. Guarda solo el fragmento que más importa.",
       "contador": "{n} de {max} caracteres",
-      "posicao": "PÁGINA, CAPÍTULO O PORCENTAJE"
+      "posicao": "PÁGINA, CAPÍTULO O PORCENTAJE",
+      "editar": "Editar nota",
+      "escrever": "Escribir",
+      "ver": "Ver",
+      "titulo": "Título",
+      "negrito": "Negrita",
+      "lista": "Lista",
+      "formatar": "Dar formato a la nota",
+      "ver_vazio": "Nada que ver todavía. Escribe o di la nota.",
+      "guardar_vazio": "Escribe o di la nota para poder guardarla.",
+      "abrir": "Abrir la nota de {livro} para editar",
+      "editada": "Nota actualizada",
+      "nota_longa": "La nota tiene {n} caracteres y el máximo es {max}. Acórtala o divídela en dos notas para guardar."
     },
     "pilhas": {
       "pilha": "Pila AA: toca para ponerla",
@@ -2101,7 +2113,7 @@
         },
         "o_lista": {
           "t": "Tus notas",
-          "d": "Cada nota muestra el libro, la página y lo que escribiste. El interruptor Se puede compartir deja la nota disponible para ir en un cartucho enviado a un amigo."
+          "d": "Cada nota muestra el libro, la página y lo que escribiste. Toca una nota para abrirla y editarla. El interruptor Se puede compartir deja la nota disponible para ir en un cartucho enviado a un amigo."
         },
         "o_nova": {
           "t": "Nueva nota",
@@ -2234,6 +2246,14 @@
         "u_comp": {
           "t": "Se puede compartir",
           "d": "En la nota (y en ⋯ en la cita) el interruptor Se puede compartir marca el fragmento para ir en un cartucho. Solo vale hasta 280 caracteres y con libro; si no, el interruptor queda apagado y dice el motivo. No incluyas fechas, horas ni lugares. La primera vez aparece un aviso, que confirmas. Desmarcar solo vale para los próximos envíos: quien ya lo recibió conserva la copia."
+        },
+        "o_voz": {
+          "t": "Decir la nota",
+          "d": "Toca Decir la nota, acepta la voz y la IA si aún no lo hiciste, y habla hasta un minuto. Puedes pausar y cancelar. El audio va a Google solo para convertirse en texto; FlipKin no lo guarda y Google guarda registros hasta 55 días. Si prefieres, toca Prefiero escribir."
+        },
+        "o_editor": {
+          "t": "Escribir y Ver",
+          "d": "En Escribir, Título, Negrita y Lista actúan donde está el cursor o en el texto seleccionado. En Ver, la nota aparece con formato. Guardar solo se enciende cuando la nota tiene texto."
         }
       }
     },
@@ -2261,6 +2281,34 @@
       "aviso_ok": "Entendido, compartir",
       "marcou": "Marcado como compartible.",
       "desmarcou": "Desmarcado. Vale para los próximos envíos; quien ya lo recibió conserva la copia."
+    },
+    "voz": {
+      "falar": "🎤 Decir la nota",
+      "escrever": "Prefiero escribir",
+      "aviso": "El audio va a Google solo para convertirse en texto. FlipKin no guarda el audio; Google guarda registros hasta 55 días para detectar abusos, sin usarlos para entrenar.",
+      "aceite_titulo": "Para decir la nota",
+      "aceite_texto": "Falta tu consentimiento para la voz y la IA. Puedes retirarlo cuando quieras en Ajustes, y tus notas en texto siguen siendo tuyas.",
+      "aceitar": "Aceptar y grabar",
+      "gravando": "Grabando",
+      "pausado": "En pausa",
+      "pausar": "Pausar",
+      "continuar": "Continuar",
+      "pronto": "Listo",
+      "escrevendo": "Escribiendo tu nota…",
+      "tentar": "Intentar de nuevo",
+      "sem_conta": "Para decir la nota, entra con tu cuenta.",
+      "erro": {
+        "microfone": "El micrófono no está permitido. Permite el micrófono para este sitio en el navegador, o escribe la nota.",
+        "sem_suporte": "Este navegador no graba audio. Escribe la nota.",
+        "transcricao": "No pude convertir tu voz en texto ahora. Tu grabación sigue aquí: inténtalo de nuevo.",
+        "vazio": "No oí ninguna voz. Inténtalo de nuevo, más cerca del micrófono.",
+        "limite": "Llegaste al límite de {max} audios por día. Mañana hay más; por hoy, escribe la nota.",
+        "teto": "La voz descansa hasta que cambie el mes. Escribe la nota.",
+        "desligada": "La voz está apagada por ahora. Escribe la nota.",
+        "menor": "La nota por voz es solo para mayores de edad. Escribe la nota.",
+        "sessao": "Tu sesión venció. Entra de nuevo e inténtalo otra vez: tu grabación sigue aquí.",
+        "longa": "Tu voz se convirtió en un texto de más de {max} caracteres, el máximo de la nota. Graba en partes más cortas."
+      }
     }
   },
   "avulso": {

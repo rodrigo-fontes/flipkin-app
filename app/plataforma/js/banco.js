@@ -2,8 +2,8 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link da /traca),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=0666471';
-import { codigoDePais } from './paises.mjs?v=0666471';
+import { PAGINA_FOTO } from './exemplo.mjs?v=40722fd';
+import { codigoDePais } from './paises.mjs?v=40722fd';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -108,6 +108,10 @@ export const mudarLivro = (acesso, livro, acao, buscar = globalThis.fetch) => pe
 // Anotações e roteiros (#135). Mesmo formato: o resultado como o banco deu ({ ok: true, ... } ou { erro }).
 const gravar = (acao) => (acesso, valor, buscar = globalThis.fetch) => pedir(acesso, { acao, valor }, buscar).then((d) => d.resultado);
 export const anotar = gravar('nota');                // { livro, tipo: 'nota' | 'citacao', texto, pagina?, cor?, posicao? }
+export const editarNota = gravar('nota_editar');     // { nota, texto } → { ok } ou { erro: texto_vazio | nota_nao_encontrada } (#811)
+// Nota por voz (#811), só com a sessão: { audio (base64), mime } → { texto } ou { erro: consentimento (faltam) | limite (max) | teto |
+// desligada | vazio | transcricao }. O áudio vai neste pedido e não fica em lugar nenhum: nem aqui, nem no servidor.
+export const transcreverNota = gravar('nota_voz_transcrever');
 export const favoritar = gravar('favoritar');        // { citacao }
 export const corCitacao = gravar('citacao_cor');     // { citacao, cor: amarelo | verde | rosa | azul } (#810)
 export const marcarCompartilhavel = gravar('trecho_compartilhavel');   // { tipo: 'nota' | 'citacao', id, valor: boolean } → { ok } ou { erro: trecho_sem_obra | trecho_longo | nao_encontrado } (#831)

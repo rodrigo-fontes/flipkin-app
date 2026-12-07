@@ -1,28 +1,29 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=0666471';
-import * as T from './telas.js?v=0666471';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=0666471';
-import { cartuchosLiberados } from './recursos.mjs?v=0666471';
-import { apelidoValido } from './apelido.mjs?v=0666471';
-import { abrirCaixa } from './caixa.mjs?v=0666471';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=0666471';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=0666471';
-import { ESPECIES } from '../../pets/especies.mjs?v=0666471';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=0666471';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=0666471';
-import * as Estojo from './estojo.js?v=0666471';
-import * as C from './conta.js?v=0666471';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=0666471';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=0666471';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=0666471';
-import { telaDaAjuda } from './ajuda.mjs?v=0666471';
-import { retangulosDoQuadro } from './mini.mjs?v=0666471';
-import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=0666471';
-import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=0666471';
-import { sonsLigados, guardarSons } from './sons.mjs?v=0666471';
-import { passosDaTela } from './guia.mjs?v=0666471';
-import * as AS from './assistente.js?v=0666471';
-import { trocarEncarte, definirPaisAutor, corrigirPaisAutor, lerChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=0666471';
+import * as D from './dados.js?v=40722fd';
+import * as T from './telas.js?v=40722fd';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=40722fd';
+import { cartuchosLiberados } from './recursos.mjs?v=40722fd';
+import { apelidoValido } from './apelido.mjs?v=40722fd';
+import { abrirCaixa } from './caixa.mjs?v=40722fd';
+import { formatar, inserir, TETO_NOTA } from './editor.mjs?v=40722fd';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=40722fd';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=40722fd';
+import { ESPECIES } from '../../pets/especies.mjs?v=40722fd';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=40722fd';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=40722fd';
+import * as Estojo from './estojo.js?v=40722fd';
+import * as C from './conta.js?v=40722fd';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=40722fd';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=40722fd';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=40722fd';
+import { telaDaAjuda } from './ajuda.mjs?v=40722fd';
+import { retangulosDoQuadro } from './mini.mjs?v=40722fd';
+import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=40722fd';
+import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=40722fd';
+import { sonsLigados, guardarSons } from './sons.mjs?v=40722fd';
+import { passosDaTela } from './guia.mjs?v=40722fd';
+import * as AS from './assistente.js?v=40722fd';
+import { trocarEncarte, definirPaisAutor, corrigirPaisAutor, lerChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, transcreverNota, editarNota, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=40722fd';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -437,10 +438,91 @@ async function criarRoteiro() {
 // ---------- notas e citações ----------
 const ESPERA_APAGAR = 5000;   // ms: o aviso de apagar citação fica pelo menos 5 s antes de o botão acender (#810)
 // Contador de caracteres da citação (teto de 1.000): avisa perto do teto, sem esperar o salvar.
+// Guardar só acende com texto; o aviso diz por quê (#811).
+function avisoNotaVazia() {
+  if (!V.nova || V.nova.tipo !== 'nota') return;
+  const n = String(V.nova.texto || '').trim().length, vazio = !n, longa = n > TETO_NOTA, b = $('#folha [data-acao="salvar_nova"]'), msg = $('#nova_aviso');
+  if (b) b.disabled = vazio || longa;
+  if (msg) { msg.textContent = vazio ? t('app.nova.guardar_vazio') : longa ? t('app.nova.nota_longa', { n: num(n), max: num(TETO_NOTA) }) : ''; msg.classList.toggle('erro', longa); }
+}
 function contarCitacao() {
   const el = $('#folha [data-contador="nova_texto"]'); if (!el || !V.nova) return;
   const n = String(V.nova.texto || '').length; el.textContent = t('app.nova.contador', { n: num(n), max: num(D.TETO_CITACAO) });
   el.classList.toggle('erro', n > D.TETO_CITACAO);
+}
+// ---------- nota por voz e editor (#811) ----------
+// O áudio só existe na memória desta folha: vai à função plataforma, que devolve o texto, e some quando a nota recebe o texto,
+// quando a pessoa cancela ou fecha a folha. Se a transcrição falha, ele fica para "Tentar de novo" sem gravar outra vez.
+const MAX_VOZ_S = 60;
+let gravador = null;
+function redesenharNova(focar = false) {
+  if (!V.nova) return;
+  abrirFolha(T.novaNota(E, V.nova));
+  if (focar) { const ta = $('#folha [data-campo="nova_texto"]'); if (ta) { ta.focus(); const s = V.nova.sel || { ini: ta.value.length, fim: ta.value.length }; ta.setSelectionRange(s.ini, s.fim); } }
+}
+function lembrarSelecao() {
+  const ta = $('#folha [data-campo="nova_texto"]'); if (ta && V.nova) V.nova.sel = { ini: ta.selectionStart, fim: ta.selectionEnd };
+}
+const segundosGravados = (g) => (g ? g.acumulado + (g.rec.state === 'recording' ? (Date.now() - g.desde) / 1000 : 0) : 0);
+function soltarMicrofone(g) {
+  if (!g) return; clearInterval(g.timer);
+  try { g.stream.getTracks().forEach((x) => x.stop()); } catch (e) { /* já parado */ }
+  if (gravador === g) gravador = null;
+}
+function cancelarGravacao() {
+  const g = gravador; if (!g) return; g.cancelado = true;
+  if (g.rec.state !== 'inactive') g.rec.stop(); else soltarMicrofone(g);
+}
+function paraBase64(blob) {
+  return new Promise((ok, erro) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1] || ''); r.onerror = () => erro(r.error); r.readAsDataURL(blob); });
+}
+async function comecarGravacao() {
+  const n = V.nova; if (!n) return;
+  const md = globalThis.navigator && navigator.mediaDevices;
+  if (!md || !md.getUserMedia || typeof MediaRecorder === 'undefined') { n.voz = { estado: 'erro', codigo: 'sem_suporte' }; return redesenharNova(); }
+  let stream;
+  try { stream = await md.getUserMedia({ audio: true }); } catch (e) { n.voz = { estado: 'erro', codigo: 'microfone' }; return redesenharNova(); }
+  if (V.nova !== n) { stream.getTracks().forEach((x) => x.stop()); return; }
+  const tipo = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'].find((m) => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || '';
+  let rec;
+  try { rec = new MediaRecorder(stream, tipo ? { mimeType: tipo, audioBitsPerSecond: 32000 } : undefined); } catch (e) { stream.getTracks().forEach((x) => x.stop()); n.voz = { estado: 'erro', codigo: 'sem_suporte' }; return redesenharNova(); }
+  const g = { rec, stream, partes: [], desde: Date.now(), acumulado: 0, timer: null, cancelado: false };
+  rec.ondataavailable = (e) => { if (e.data && e.data.size) g.partes.push(e.data); };
+  rec.onstop = () => {
+    soltarMicrofone(g);
+    if (g.cancelado || V.nova !== n) return;
+    enviarVoz(new Blob(g.partes, { type: (rec.mimeType || tipo || 'audio/webm').split(';')[0] }));
+  };
+  gravador = g; rec.start(1000);
+  n.voz = { estado: 'gravando', segundos: 0, max: MAX_VOZ_S }; redesenharNova();
+  g.timer = setInterval(() => {
+    if (V.nova !== n || !$('#folha.on')) return cancelarGravacao();   // a folha fechou: nada é enviado
+    const s = segundosGravados(g), el = $('#vozTempo'); n.voz.segundos = s;
+    if (el) el.textContent = `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+    if (s >= MAX_VOZ_S && rec.state !== 'inactive') rec.stop();
+  }, 500);
+}
+async function enviarVoz(blob) {
+  const n = V.nova; if (!n) return;
+  n.voz = { estado: 'escrevendo', blob }; redesenharNova();
+  let r;
+  try { r = await transcreverNota(acesso, { audio: await paraBase64(blob), mime: blob.type || 'audio/webm' }); }
+  catch (e) { r = { erro: e && e.codigo === 'sessao' ? 'sessao' : 'transcricao' }; }
+  if (V.nova !== n) return;
+  if (r && r.texto) {
+    const s = n.sel || { ini: String(n.texto || '').length, fim: String(n.texto || '').length }, ins = inserir(n.texto, s.ini, s.fim, r.texto);
+    n.texto = ins.texto; n.sel = { ini: ins.ini, fim: ins.fim }; n.voz = null; n.escrever = true; n.aba = 'escrever';
+    return redesenharNova(true);
+  }
+  const erro = (r && r.erro) || 'transcricao';
+  if (erro === 'consentimento') n.voz = { estado: 'aceite', faltam: r.faltam || ['voz', 'ia'], blob };
+  else n.voz = { estado: 'erro', codigo: erro, blob: erro === 'transcricao' || erro === 'sessao' ? blob : null, max: r && r.max };   // longa: a fala passa do teto da nota e não é cortada
+  redesenharNova();
+}
+function abrirNotaGuardada(id) {
+  const x = E.notas.find((k) => k.id === id); if (!x) return;
+  V.nova = { tipo: 'nota', id: x.id, livro: x.livro_id, texto: x.texto || '', pagina: x.pagina || '', cor: 'amarelo', linhas: [], escrever: true, aba: 'escrever' };
+  redesenharNova(true);
 }
 function abrirNova(tipo) {
   const livros = D.todosLivros(E).filter((l) => l.status !== 'a_ler');
@@ -1101,18 +1183,79 @@ const ACOES = {
     if (gravando) return; gravando = true;
     try { const r = await apagarCitacaoNoBanco(acesso, { citacao: id }); if (r.erro && r.erro !== 'citacao_nao_encontrada') return aviso(t('app.banco.registro_falhou')); V.cit = null; fecharFolha(); await reler(); aviso(t('app.mural.apagada')); } catch (e) { falhou(e); } finally { gravando = false; }
   },
+  // Nota por voz e editor (#811)
+  voz: async () => {
+    const n = V.nova; if (!n || gravador) return;
+    lembrarSelecao();
+    if (!comBanco() || !acesso.sessao) return aviso(t('app.voz.sem_conta'));
+    let r;
+    try { r = await consentimentosDoBanco(acesso); } catch (e) { n.voz = { estado: 'erro', codigo: 'transcricao' }; return redesenharNova(); }
+    if (r && r.menor) { n.voz = { estado: 'erro', codigo: 'menor' }; return redesenharNova(); }
+    const faltam = ['voz', 'ia'].filter((k) => !(r && r.recursos && r.recursos[k] && r.recursos[k].ativo));
+    if (faltam.length) { n.voz = { estado: 'aceite', faltam }; return redesenharNova(); }
+    await comecarGravacao();
+  },
+  voz_aceitar: async () => {
+    const n = V.nova; if (!n || !n.voz || gravando) return; gravando = true;
+    try {
+      for (const k of n.voz.faltam || ['voz', 'ia']) {
+        const r = await mudarConsentimento(acesso, k, 'aceitar');
+        if (r && r.erro) { n.voz = { estado: 'erro', codigo: r.erro === 'menor' ? 'menor' : 'transcricao' }; return redesenharNova(); }
+      }
+    } catch (e) { n.voz = { estado: 'erro', codigo: 'transcricao' }; return redesenharNova(); } finally { gravando = false; }
+    aceitesLidos = false;
+    const blob = n.voz && n.voz.blob;
+    if (blob) return enviarVoz(blob);
+    await comecarGravacao();
+  },
+  voz_escrever: () => { cancelarGravacao(); if (!V.nova) return; V.nova.voz = null; V.nova.escrever = true; V.nova.aba = 'escrever'; redesenharNova(true); },
+  voz_cancelar: () => { cancelarGravacao(); if (V.nova) { V.nova.voz = null; redesenharNova(); } },
+  voz_pausar: () => {
+    const g = gravador, n = V.nova; if (!g || !n) return;
+    if (g.rec.state === 'recording') { g.acumulado = segundosGravados(g); g.rec.pause(); n.voz.estado = 'pausado'; }
+    else if (g.rec.state === 'paused') { g.desde = Date.now(); g.rec.resume(); n.voz.estado = 'gravando'; }
+    n.voz.segundos = segundosGravados(g); redesenharNova();
+  },
+  voz_pronto: () => { const g = gravador; if (g && g.rec.state !== 'inactive') g.rec.stop(); },
+  voz_reenviar: () => { const b = V.nova && V.nova.voz && V.nova.voz.blob; if (b) enviarVoz(b); },
+  ed_aba: (a) => { if (!V.nova) return; if (a === 'ver') lembrarSelecao(); V.nova.aba = a === 'ver' ? 'ver' : 'escrever'; redesenharNova(a !== 'ver'); const b = $('#ed_aba_' + V.nova.aba); if (a === 'ver' && b) b.focus(); },
+  ed_fmt: (a) => {
+    const ta = $('#folha [data-campo="nova_texto"]'); if (!ta || !V.nova) return;
+    const r = formatar(ta.value, ta.selectionStart, ta.selectionEnd, a);
+    ta.value = r.texto; V.nova.texto = r.texto; V.nova.sel = { ini: r.ini, fim: r.fim };
+    ta.focus(); ta.setSelectionRange(r.ini, r.fim); avisoNotaVazia();
+  },
+  nota_abrir: (a) => abrirNotaGuardada(a),
   nova: (a) => abrirNova(a), foto: () => { V.nova.foto = true; V.nova.pagina = V.nova.pagina || 93; abrirFolha(T.novaNota(E, V.nova)); },
   cor: (a) => { V.nova.cor = a; abrirFolha(T.novaNota(E, V.nova)); },
   linha: (a, el) => { const i = +a, n = V.nova; n.linhas = n.linhas.includes(i) ? n.linhas.filter((x) => x !== i) : [...n.linhas, i].sort((x, y) => x - y); el.classList.toggle('on'); n.texto = n.linhas.map((k) => E.paginaFoto[k]).join(' '); $('[data-campo="nova_texto"]').value = n.texto; contarCitacao(); },
   salvar_nova: async () => {
     const n = V.nova;
+    if (n && n.id) {   // editar a nota guardada (#811)
+      if (!String(n.texto || '').trim()) return marcarErro('[data-campo="nova_texto"]', t('app.nova.guardar_vazio'));
+      if (String(n.texto).trim().length > TETO_NOTA) return marcarErro('[data-campo="nova_texto"]', t('app.nova.nota_longa', { n: num(String(n.texto).trim().length), max: num(TETO_NOTA) }));
+      if (comBanco()) {
+        if (gravando) return; gravando = true;
+        try {
+          const r = await editarNota(acesso, { nota: n.id, texto: n.texto });
+          if (r.erro === 'nota_longa') return marcarErro('[data-campo="nova_texto"]', t('app.nova.nota_longa', { n: num(String(n.texto).trim().length), max: num(TETO_NOTA) }));
+          if (r.erro) return aviso(t(r.erro === 'texto_vazio' ? 'app.nova.guardar_vazio' : 'app.banco.registro_falhou'));
+          V.nova = null; fecharFolha(); await fila; await lerDoBanco(); aviso(t('app.nova.editada'));
+        } catch (e) { falhou(e); } finally { gravando = false; }
+        return;
+      }
+      const x = E.notas.find((k) => k.id === n.id); if (x) x.texto = String(n.texto).trim();
+      V.nova = null; salvar(); fecharFolha(); desenhar(); return aviso(t('app.nova.editada'));
+    }
     if (comBanco()) {
       if (!String(n.texto || '').trim()) return marcarErro('[data-campo="nova_texto"]', t('app.nova.vazio'));
       if (n.tipo === 'citacao' && String(n.texto).trim().length > D.TETO_CITACAO) return marcarErro('[data-campo="nova_texto"]', t('app.nova.longa', { max: num(D.TETO_CITACAO) }));
+      if (n.tipo === 'nota' && String(n.texto).trim().length > TETO_NOTA) return marcarErro('[data-campo="nova_texto"]', t('app.nova.nota_longa', { n: num(String(n.texto).trim().length), max: num(TETO_NOTA) }));
       if (!n.livro || gravando) return; gravando = true;
       try {
         const pos = n.tipo === 'citacao' ? D.posicaoDaCitacao(n.pagina) : { pagina: +n.pagina || null, posicao: null };
         const r = await anotar(acesso, { livro: n.livro, tipo: n.tipo, texto: n.texto, pagina: pos.pagina, ...(n.tipo === 'citacao' ? { cor: n.cor, ...(pos.posicao ? { posicao: pos.posicao } : {}) } : {}) });
+        if (r.erro === 'nota_longa') return marcarErro('[data-campo="nova_texto"]', t('app.nova.nota_longa', { n: num(String(n.texto).trim().length), max: num(TETO_NOTA) }));
         if (r.erro === 'citacao_longa') return marcarErro('[data-campo="nova_texto"]', t('app.nova.longa', { max: num(D.TETO_CITACAO) }));
         if (r.erro) return aviso(t(r.erro === 'texto_vazio' ? 'app.nova.vazio' : 'app.banco.registro_falhou'));
         fecharFolha(); await fila; await lerDoBanco(); ir('mais', n.tipo === 'citacao' ? 'mural' : 'notas'); aviso(t('app.nova.guardada'));
@@ -1120,6 +1263,7 @@ const ACOES = {
       return;
     }
     if (n.tipo === 'citacao' && String(n.texto || '').trim().length > D.TETO_CITACAO) return marcarErro('[data-campo="nova_texto"]', t('app.nova.longa', { max: num(D.TETO_CITACAO) }));
+    if (n.tipo === 'nota' && String(n.texto || '').trim().length > TETO_NOTA) return marcarErro('[data-campo="nova_texto"]', t('app.nova.nota_longa', { n: num(String(n.texto).trim().length), max: num(TETO_NOTA) }));
     const item = D.guardarNota(E, { tipo: n.tipo, livroId: n.livro, texto: n.texto, pagina: n.pagina, cor: n.cor }); if (!item) return marcarErro('[data-campo="nova_texto"]', t('app.nova.vazio')); salvar(); fecharFolha(); ir('mais', n.tipo === 'citacao' ? 'mural' : 'notas'); aviso(t('app.nova.guardada'));
   },
   // ajustes
@@ -1238,7 +1382,7 @@ document.addEventListener('input', (ev) => {
   else if (c === 'novo_item_titulo' || c === 'novo_item_autor' || c === 'novo_item_paginas') { if (V.novo && V.novo.item) V.novo.item[c.slice(10)] = c === 'novo_item_paginas' ? String(v).replace(/\D/g, '') : v; }
   else if (c.startsWith('ed_u:')) { const [, id, k] = c.split(':'); if (V.ed && V.ed.unidades && V.ed.unidades[id] && ['unidade', 'de', 'ate'].includes(k)) V.ed.unidades[id][k] = k === 'unidade' ? v : String(v).replace(/\D/g, ''); }
   else if (c === 'pagina') { V.reg.pagina = +v; atualizarResumo(); }
-  else if (c === 'nova_livro') V.nova.livro = v; else if (c === 'nova_texto') { V.nova.texto = v; contarCitacao(); } else if (c === 'nova_pagina') V.nova.pagina = v;
+  else if (c === 'nova_livro') V.nova.livro = v; else if (c === 'nova_texto') { V.nova.texto = v; V.nova.sel = { ini: el.selectionStart, fim: el.selectionEnd }; contarCitacao(); avisoNotaVazia(); } else if (c === 'nova_pagina') V.nova.pagina = v;
   else if (c === 'cad_nome') { V.cad.nome = v; const b = $('#cad [data-arg="3"]'); if (b) b.disabled = !(V.cad.idade === 'adulto' && v.trim() && (!V.cad.apelido || apelidoValido(V.cad.apelido))); }
   else if (c === 'cad_apelido') { V.cad.apelido = v.trim(); conferirApelidoCad(); }
   else if (c === 'cad_termos') V.cad.termos = v;

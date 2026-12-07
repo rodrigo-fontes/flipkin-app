@@ -985,3 +985,22 @@ blockquote.citacao p{margin:0}
 .comp-chave:disabled{opacity:.55;cursor:not-allowed}
 .comp-chave:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.comp-chave i,.comp-chave i::after{transition:none}}
+/* Nota por voz e editor (#811): alvos de 44 px; estados em passos dentro da mesma folha (sem rolagem interna própria). */
+.voz-escolha,.voz-botoes,.ed-barra,.ed-abas{display:flex;flex-wrap:wrap;gap:8px}
+.voz-escolha .btn,.voz-botoes .btn,.ed-barra .btn{min-height:44px;flex:1 1 auto}
+.ed-abas .chip{min-height:44px;min-width:88px;font-size:11px}
+.ed-abas .chip[aria-selected="true"]{background:var(--am);color:var(--noite)}
+.voz-caixa{display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:14px;background:rgba(255,255,255,.06);border:1.5px solid rgba(201,194,255,.25)}
+.voz-caixa.erro{border-color:var(--coral)}
+.voz-estado{display:flex;align-items:center;gap:8px;margin:0}
+.voz-ponto{width:12px;height:12px;border-radius:50%;background:var(--coral);flex:none}
+.voz-caixa.pausado .voz-ponto{background:#c9c2ff}
+.voz-aviso{font-size:12px;margin:0}
+.nota-ver h3{font-size:15px;margin:6px 0 4px}.nota-ver p{margin:0 0 6px}.nota-ver ul{margin:0 0 6px;padding-left:20px}
+.cartao.nota{position:relative}
+.nota-abrir{position:absolute;inset:0;width:100%;min-height:44px;border:0;background:transparent;border-radius:inherit;cursor:pointer}
+.nota-abrir:focus-visible{outline:2px solid var(--am);outline-offset:2px}
+.salvar-vazio,.btn[disabled]{opacity:.5}
+@media (prefers-reduced-motion:no-preference){.voz-caixa.gravando .voz-ponto,.voz-caixa:not(.erro):not(.pausado) .voz-ponto{animation:voz-pulso 1s ease-in-out infinite alternate}}
+@keyframes voz-pulso{from{opacity:1}to{opacity:.3}}
+.cartao.nota .comp-linha{position:relative;z-index:1}   /* o interruptor fica acima do botão que abre a nota (#811) */

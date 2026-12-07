@@ -1222,7 +1222,19 @@
       "guardada": "Saved",
       "longa": "The quote is over {max} characters. Keep just the part that matters most.",
       "contador": "{n} of {max} characters",
-      "posicao": "PAGE, CHAPTER OR PERCENTAGE"
+      "posicao": "PAGE, CHAPTER OR PERCENTAGE",
+      "editar": "Edit note",
+      "escrever": "Write",
+      "ver": "Preview",
+      "titulo": "Heading",
+      "negrito": "Bold",
+      "lista": "List",
+      "formatar": "Format the note",
+      "ver_vazio": "Nothing to preview yet. Write or speak the note.",
+      "guardar_vazio": "Write or speak the note to save it.",
+      "abrir": "Open the note on {livro} to edit",
+      "editada": "Note updated",
+      "nota_longa": "The note has {n} characters and the maximum is {max}. Shorten it or split it into two notes to save."
     },
     "pilhas": {
       "pilha": "AA battery: tap to insert",
@@ -2101,7 +2113,7 @@
         },
         "o_lista": {
           "t": "Your notes",
-          "d": "Each note shows the book, the page and what you wrote. The Can be shared switch makes the note available to go along in a cartridge sent to a friend."
+          "d": "Each note shows the book, the page and what you wrote. Tap a note to open and edit it. The Can be shared switch makes the note available to go along in a cartridge sent to a friend."
         },
         "o_nova": {
           "t": "New note",
@@ -2234,6 +2246,14 @@
         "u_comp": {
           "t": "Can be shared",
           "d": "On a note (and under ⋯ on a quote) the Can be shared switch marks the excerpt to go along in a cartridge. It only works up to 280 characters and with a book; otherwise the switch is dimmed and says why. Do not include dates, times or places. The first time a notice appears, which you confirm. Unmarking only applies to future sends: anyone who already received it keeps the copy."
+        },
+        "o_voz": {
+          "t": "Speak the note",
+          "d": "Tap Speak the note, accept voice and AI if you have not yet, and speak for up to a minute. You can pause and cancel. The audio goes to Google only to become text; FlipKin does not keep it and Google keeps logs for up to 55 days. If you prefer, tap I'd rather type."
+        },
+        "o_editor": {
+          "t": "Write and Preview",
+          "d": "In Write, Heading, Bold and List act where the cursor is or on the selected text. Preview shows the formatted note. Save only lights up when the note has text."
         }
       }
     },
@@ -2261,6 +2281,34 @@
       "aviso_ok": "Got it, share",
       "marcou": "Marked as shareable.",
       "desmarcou": "Unmarked. It applies to future sends; anyone who already received it keeps the copy."
+    },
+    "voz": {
+      "falar": "🎤 Speak the note",
+      "escrever": "I'd rather type",
+      "aviso": "The audio goes to Google only to become text. FlipKin does not keep the audio; Google keeps logs for up to 55 days to detect abuse, without using them for training.",
+      "aceite_titulo": "To speak the note",
+      "aceite_texto": "We still need your consent for voice and AI. You can withdraw it anytime in Settings, and your text notes stay yours.",
+      "aceitar": "Accept and record",
+      "gravando": "Recording",
+      "pausado": "Paused",
+      "pausar": "Pause",
+      "continuar": "Resume",
+      "pronto": "Done",
+      "escrevendo": "Writing your note…",
+      "tentar": "Try again",
+      "sem_conta": "To speak the note, sign in to your account.",
+      "erro": {
+        "microfone": "The microphone was not allowed. Allow the microphone for this site in your browser, or type the note.",
+        "sem_suporte": "This browser cannot record audio. Type the note.",
+        "transcricao": "I could not turn your speech into text right now. Your recording is still here: try again.",
+        "vazio": "I heard no speech. Try again, closer to the microphone.",
+        "limite": "You reached the limit of {max} audios per day. More tomorrow; for today, type the note.",
+        "teto": "Voice is resting until the month turns. Type the note.",
+        "desligada": "Voice is off for now. Type the note.",
+        "menor": "Voice notes are for adults only. Type the note.",
+        "sessao": "Your sign-in expired. Sign in again and retry: your recording is still here.",
+        "longa": "Your speech became a text longer than {max} characters, the note maximum. Record in shorter parts."
+      }
     }
   },
   "avulso": {

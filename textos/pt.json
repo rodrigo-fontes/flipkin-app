@@ -1222,7 +1222,19 @@
       "guardada": "Guardada",
       "longa": "A citação passa de {max} caracteres. Guarde só o trecho que mais importa.",
       "contador": "{n} de {max} caracteres",
-      "posicao": "PÁGINA, CAPÍTULO OU PORCENTAGEM"
+      "posicao": "PÁGINA, CAPÍTULO OU PORCENTAGEM",
+      "editar": "Editar nota",
+      "escrever": "Escrever",
+      "ver": "Ver",
+      "titulo": "Título",
+      "negrito": "Negrito",
+      "lista": "Lista",
+      "formatar": "Formatar a nota",
+      "ver_vazio": "Nada para ver ainda. Escreva ou fale a nota.",
+      "guardar_vazio": "Escreva ou fale a nota para poder guardar.",
+      "abrir": "Abrir a nota de {livro} para editar",
+      "editada": "Nota atualizada",
+      "nota_longa": "A nota tem {n} caracteres e o máximo é {max}. Encurte ou divida em duas notas para guardar."
     },
     "pilhas": {
       "pilha": "Pilha AA: toque para colocar",
@@ -2101,7 +2113,7 @@
         },
         "o_lista": {
           "t": "Suas notas",
-          "d": "Cada nota mostra o livro, a página e o que você escreveu. A chave Pode compartilhar deixa a nota disponível para ir junto num cartucho enviado a um amigo."
+          "d": "Cada nota mostra o livro, a página e o que você escreveu. Toque na nota para abrir e editar. A chave Pode compartilhar deixa a nota disponível para ir junto num cartucho enviado a um amigo."
         },
         "o_nova": {
           "t": "Nova nota",
@@ -2234,6 +2246,14 @@
         "u_comp": {
           "t": "Pode compartilhar",
           "d": "Na nota (e em ⋯ na citação) a chave Pode compartilhar marca o trecho para ir junto num cartucho. Vale só até 280 caracteres e com livro; senão a chave fica apagada e diz o motivo. Não inclua datas, horários nem lugares. Na primeira vez aparece um aviso, que você confirma. Desmarcar vale só para os próximos envios: quem já recebeu mantém a cópia."
+        },
+        "o_voz": {
+          "t": "Falar a nota",
+          "d": "Toque em Falar a nota, aceite a voz e a IA se ainda não aceitou, e fale até um minuto. Dá para pausar e cancelar. O áudio vai ao Google só para virar texto; o FlipKin não guarda o áudio e o Google guarda registros por até 55 dias. Se preferir, toque em Prefiro escrever."
+        },
+        "o_editor": {
+          "t": "Escrever e Ver",
+          "d": "Em Escrever, Título, Negrito e Lista agem onde está o cursor ou no trecho selecionado. Em Ver, a nota aparece formatada. Guardar só acende quando a nota tem texto."
         }
       }
     },
@@ -2261,6 +2281,34 @@
       "aviso_ok": "Entendi, compartilhar",
       "marcou": "Marcado como compartilhável.",
       "desmarcou": "Desmarcado. Vale para os próximos envios; quem já recebeu mantém a cópia."
+    },
+    "voz": {
+      "falar": "🎤 Falar a nota",
+      "escrever": "Prefiro escrever",
+      "aviso": "O áudio vai ao Google só para virar texto. O FlipKin não guarda o áudio; o Google guarda registros por até 55 dias para detectar abuso, sem usar para treinar.",
+      "aceite_titulo": "Para falar a nota",
+      "aceite_texto": "Falta o seu aceite da voz e da IA. Você pode retirar quando quiser em Ajustes, e as notas em texto continuam suas.",
+      "aceitar": "Aceitar e gravar",
+      "gravando": "Gravando",
+      "pausado": "Pausado",
+      "pausar": "Pausar",
+      "continuar": "Continuar",
+      "pronto": "Pronto",
+      "escrevendo": "Escrevendo a sua nota…",
+      "tentar": "Tentar de novo",
+      "sem_conta": "Para falar a nota, entre com a sua conta.",
+      "erro": {
+        "microfone": "O microfone não foi liberado. Libere o microfone para este site no navegador, ou escreva a nota.",
+        "sem_suporte": "Este navegador não grava áudio. Escreva a nota.",
+        "transcricao": "Não consegui transformar a fala em texto agora. A sua fala continua aqui: tente de novo.",
+        "vazio": "Não ouvi nenhuma fala. Tente de novo, mais perto do microfone.",
+        "limite": "Você chegou ao limite de {max} áudios por dia. Amanhã tem mais; por hoje, escreva a nota.",
+        "teto": "A voz descansa até o mês virar. Escreva a nota.",
+        "desligada": "A voz está desligada por enquanto. Escreva a nota.",
+        "menor": "A nota por voz é só para maiores de idade. Escreva a nota.",
+        "sessao": "O seu login venceu. Entre de novo e tente outra vez: a sua fala continua aqui.",
+        "longa": "A fala virou um texto maior que {max} caracteres, o máximo da nota. Grave em partes menores."
+      }
     }
   },
   "avulso": {
