@@ -2,8 +2,8 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link da /traca),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=b06674c';
-import { codigoDePais } from './paises.mjs?v=b06674c';
+import { PAGINA_FOTO } from './exemplo.mjs?v=ff334bc';
+import { codigoDePais } from './paises.mjs?v=ff334bc';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -56,18 +56,24 @@ export function esquecerChave(armazem = globalThis.localStorage) { try { armazem
 // O acesso é a chave do app de hoje ({ chave, banco }) ou a sessão de quem entrou por e-mail ({ sessao, banco }, Issue #268).
 // Com sessão, `acesso.renovar` (posto pelo app) troca a sessão vencida por uma nova, uma vez, e o pedido é refeito.
 const cabecalho = (acesso) => (acesso.chave ? { 'x-flipkin-chave': acesso.chave } : { authorization: 'Bearer ' + acesso.sessao.access_token });
-async function pedir(acesso, corpo, buscar, jaRenovou = false) {
+async function pedir(acesso, corpo, buscar, jaRenovou = false, hashAntes = null, saida = null) {
   const r = await buscar(BANCOS[acesso.banco], {
     method: corpo ? 'POST' : 'GET', cache: 'no-store',
-    headers: { ...cabecalho(acesso), ...(corpo ? { 'content-type': 'application/json' } : {}) },
+    headers: { ...cabecalho(acesso), ...(corpo ? { 'content-type': 'application/json' } : {}), ...(hashAntes ? { 'if-none-match': hashAntes } : {}) },
     ...(corpo ? { body: JSON.stringify(corpo) } : {}),
   });
+  if (saida) { saida.hash = (r.headers && r.headers.get && r.headers.get('etag')) || null; if (r.status === 304) { saida.igual = true; return null; } }
   const dados = await r.json().catch(() => null);
-  if (r.status === 401 && acesso.sessao && acesso.renovar && !jaRenovou) { await acesso.renovar(); return pedir(acesso, corpo, buscar, true); }
+  if (r.status === 401 && acesso.sessao && acesso.renovar && !jaRenovou) { await acesso.renovar(); return pedir(acesso, corpo, buscar, true, hashAntes, saida); }
   if (!r.ok || !dados || dados.erro) throw Object.assign(new Error('banco'), { codigo: (dados && dados.erro) || 'rede', status: r.status });
   return dados;
 }
 export const buscarEstado = (acesso, buscar = globalThis.fetch) => pedir(acesso, null, buscar).then(doBanco);
+// Sincronia (#848): manda o hash da vez anterior; { igual: true, hash } se nada mudou (304, sem corpo), senão { igual: false, hash }.
+export async function estadoMudou(acesso, hashAntes, buscar = globalThis.fetch) {
+  const saida = {}; await pedir(acesso, null, buscar, false, hashAntes, saida);
+  return { igual: !!saida.igual, hash: saida.hash || hashAntes || null };
+}
 // acao: pilhas | ligar | usar | encaixar. Devolve o console como ficou no banco.
 export const mudarConsole = (acesso, acao, valor, buscar = globalThis.fetch) => pedir(acesso, { acao, valor }, buscar).then((d) => d.console);
 // Leitura (#135): as regras são as do bot, no banco. Devolvem o resultado como o banco deu: { ok: true, ... } ou { erro: ... }.

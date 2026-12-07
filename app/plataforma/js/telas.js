@@ -1,19 +1,19 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=b06674c';
-import * as D from './dados.js?v=b06674c';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=b06674c';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=b06674c';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=b06674c';
-import { animacoesLigadas } from './animacoes.mjs?v=b06674c';
-import { sonsLigados } from './sons.mjs?v=b06674c';
-import { esc } from './ui.js?v=b06674c';
-import { notaHtml, TETO_NOTA } from './editor.mjs?v=b06674c';
-import { ESPECIES } from '../../pets/especies.mjs?v=b06674c';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=b06674c';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=b06674c';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=b06674c';
-import { VERSAO_APP } from './versoes.mjs?v=b06674c';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=ff334bc';
+import * as D from './dados.js?v=ff334bc';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=ff334bc';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=ff334bc';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=ff334bc';
+import { animacoesLigadas } from './animacoes.mjs?v=ff334bc';
+import { sonsLigados } from './sons.mjs?v=ff334bc';
+import { esc } from './ui.js?v=ff334bc';
+import { notaHtml, TETO_NOTA } from './editor.mjs?v=ff334bc';
+import { ESPECIES } from '../../pets/especies.mjs?v=ff334bc';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=ff334bc';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=ff334bc';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=ff334bc';
+import { VERSAO_APP } from './versoes.mjs?v=ff334bc';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
