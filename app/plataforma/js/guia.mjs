@@ -2,7 +2,7 @@
 // dica retrô do passeio da tela inicial. Os passos saem dos itens de ajuda.mjs: o alvo de um item é o primeiro destes seletores que
 // esteja na tela (ALVOS) ou, sem seletor, o primeiro botão com uma das ações do item. Item sem alvo visível fica só no texto da ajuda.
 // REGRA (docs/PRINCIPIOS.md): mudou um elemento de tela? Revise o item de ajuda e, se o lugar mudou, o seletor aqui.
-import { TELAS, ITENS } from './ajuda.mjs?v=9700222';
+import { TELAS, ITENS } from './ajuda.mjs?v=2daa825';
 
 export const ALVOS = {
   // painel
@@ -10,7 +10,7 @@ export const ALVOS = {
   // estante
   e_busca: ['#tela label.busca'], e_filtros: ['#tela .filtros', '#tela .chips'], e_ficha: ['#tela .capas .capa', '#tela table tbody tr'],
   // roteiro
-  r_resumo: ['#tela .miolo .linha:has(.caixinha)'], r_livros: ['#tela .secoes'], c_capinha: ['#tela .capinha'], c_acoes: ['#tela .cp-col'], c_livros: ['#tela .secoes'], r_lixeira: ['#tela details.mais-roteiro', '#tela .lixeira-btn'],
+  r_resumo: ['#tela .miolo .linha:has(.caixinha)'], r_livros: ['#tela .secoes'], c_capinha: ['#tela .capinha'], c_acoes: ['#tela .cp-col'], c_livros: ['#tela .secoes'], r_lixeira: ['#tela .btn.perigo', '#tela .lixeira-btn'],
   // novo roteiro
   n_nome: ['#tela input'],
   // mapa

@@ -902,6 +902,7 @@
       "pais_erro": "No pude guardar el país ahora"
     },
     "lixeira": {
+      "jogar": "Tirar a la basura",
       "mais": "Más opciones",
       "colocar": "Mover a la papelera",
       "cancelar": "Cancelar",
@@ -1919,7 +1920,7 @@
         },
         "r_lixeira": {
           "t": "Papelera",
-          "d": "En Más opciones pones la hoja de ruta en la papelera. Queda 60 días y se puede restaurar; después desaparece. También puedes borrarla antes, desde la propia papelera."
+          "d": "Para tirar la lista a la basura, toca el botón rojo Tirar a la basura, junto a Enviar este cartucho. Queda 60 días en la papelera y se puede restaurar; después desaparece. También puedes borrarla antes, desde la propia papelera."
         },
         "r_enviar": {
           "t": "Enviar este cartucho",

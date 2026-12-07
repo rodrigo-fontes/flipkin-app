@@ -1,15 +1,15 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=9700222';
-import * as D from './dados.js?v=9700222';
-import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=9700222';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=9700222';
-import { t, num, data, diasDaSemana } from './textos.js?v=9700222';
-import { esc } from './ui.js?v=9700222';
-import { ESPECIES } from '../../pets/especies.mjs?v=9700222';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=9700222';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=9700222';
-import { VERSAO_APP } from './versoes.mjs?v=9700222';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=2daa825';
+import * as D from './dados.js?v=2daa825';
+import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=2daa825';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=2daa825';
+import { t, num, data, diasDaSemana } from './textos.js?v=2daa825';
+import { esc } from './ui.js?v=2daa825';
+import { ESPECIES } from '../../pets/especies.mjs?v=2daa825';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=2daa825';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=2daa825';
+import { VERSAO_APP } from './versoes.mjs?v=2daa825';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -108,6 +108,7 @@ export const ICONES = {
   baixar: 'M4 0h2v5h2v1H7v1H6v1H4V7H3V6H2V5h2zM1 9h8v1H1z',
   subir: 'M4 0h2v1h1v1h1v1h1v1H6v4H4V4H1V3h1V2h1V1h1zM1 9h8v1H1z',
   sair: 'M0 0h6v1H1v8h5v1H0zM7 3h1v1h2v2H8v1H7V6H4V4h3z',
+  lixeira: 'M3 0h4v1H3zM1 1h8v1H1zM2 3h6v7H2zM3 4h1v5H3zM6 4h1v5H6z',
   cadeado: 'M3 0h4v1h1v3h1v6H1V4h1V1h1zM3 1v3h4V1zM4 6h2v2H4z',
   sino: 'M4 0h2v1h1v1h1v3h1v2H1V5h1V2h1V1h1zM4 8h2v1H4z',
   email: 'M0 1h10v8H0zM1 3v5h8V3L5 6z',
@@ -532,8 +533,11 @@ export function ajudaFolha(tela) {
 // ---------- CARTUCHOS COMPARTILHADOS (#443) ----------
 const MODOS_CARTUCHO = ['vazio', 'atual', 'completo'];
 // Cartão no fim da tela do roteiro (só com o banco): enviar este cartucho, abrir os Recebidos e ver o código de amigo.
+const botaoLixo = (rotId) => `<button class="btn sm perigo" data-acao="lixeira_abrir" data-arg="${esc(rotId)}">${ico('lixeira', 'currentColor')}${esc(t('app.lixeira.jogar'))}</button>`;
+// Sem o recurso de cartuchos liberado, o jogar no lixo ainda precisa estar à vista: um cartão só com ele.
+export const lixoCartao = (rotId) => `<section class="cartao"><div class="linha" style="gap:8px;flex-wrap:wrap">${botaoLixo(rotId)}</div></section>`;
 export const cartuchosCartao = (E, rotId, recebidos) => (E.fonte !== 'banco' || !E.cartuchos ? '' : `<section class="cartao"><p class="rot">${esc(t('app.cartucho.titulo'))}</p>
-  <div class="linha" style="gap:8px;flex-wrap:wrap"><button class="btn sm" data-acao="cart_enviar_abrir" data-arg="${esc(rotId)}">${ico('subir', 'currentColor')}${esc(t('app.cartucho.enviar'))}</button>
+  <div class="linha" style="gap:8px;flex-wrap:wrap"><div class="cart-par"><button class="btn sm" data-acao="cart_enviar_abrir" data-arg="${esc(rotId)}">${ico('subir', 'currentColor')}${esc(t('app.cartucho.enviar'))}</button>${botaoLixo(rotId)}</div>
   <button class="btn sm ghost" data-acao="cart_recebidos">${esc(t('app.cartucho.recebidos'))}${recebidos ? ` (${num(recebidos)})` : ''}</button>
   <button class="btn sm ghost" data-acao="cart_codigo">${esc(t('app.cartucho.codigo_botao'))}</button></div></section>`);
 // Aviso no painel: só aparece quando há cartucho esperando.
@@ -604,8 +608,8 @@ export function roteiroTela(E, rotId, textos, recebidos = 0) {
         ${l.pag_de ? `<span class="fraco">${esc(t('app.roteiro.intervalo', { de: num(l.pag_de), ate: num(l.pag_ate), lidas: num(l.lidas_int), total: num(l.total_int) }))}</span>` : ''}<span class="fraco">${l.status === 'lido' && l.fim ? esc(t('app.roteiro.lido_em', { mes: data(l.fim, 'mes') })) : l.status === 'lendo' ? Math.round(l.progresso * 100) + '%' : ''}</span>
         ${l.status === 'a_ler' && r.cartucho.estado !== 'concluido' ? `<button class="seta" data-acao="mover" data-arg="${r.id}:${i}:-1" aria-label="${esc(t('app.roteiro.subir'))}">▲</button><button class="seta" data-acao="mover" data-arg="${r.id}:${i}:1" aria-label="${esc(t('app.roteiro.descer'))}">▼</button>` : ''}
         <span class="check ${l.status === 'lido' ? 'ok' : ''}">${l.status === 'lido' ? '✓' : l.status === 'lendo' ? '▶' : ''}</span></div>`).join('')}</section>`).join('')}</div>
-    <div class="linha" style="gap:10px">${E.fonte === 'banco' && r.tipo === 'estudo' ? `<button class="btn sm ghost" data-acao="revisao" data-arg="${r.id}">${esc(t('app.revisao.abrir'))}</button>` : ''}${forma === 'web' ? `<button class="btn sm ghost" data-acao="editar_roteiro" data-arg="${r.id}">${esc(t('app.editor.editar'))}</button>` : ''}${!r.cartucho.no_console ? `<button class="btn sm" data-acao="instalar" data-arg="${r.id}" style="flex:1">${esc(t('app.roteiro.instalar'))}</button>` : ''}<button class="btn sm ghost" data-acao="novo" style="flex:1">${esc(t('app.roteiro.novo'))}</button><details class="mais-roteiro"><summary aria-label="${esc(t('app.lixeira.mais'))}">⋯</summary><button class="btn sm ghost" data-acao="lixeira_abrir" data-arg="${r.id}">${esc(t('app.lixeira.colocar'))}</button></details></div>
-    ${cartuchosCartao(E, r.id, recebidos)}
+    <div class="linha" style="gap:10px">${E.fonte === 'banco' && r.tipo === 'estudo' ? `<button class="btn sm ghost" data-acao="revisao" data-arg="${r.id}">${esc(t('app.revisao.abrir'))}</button>` : ''}${forma === 'web' ? `<button class="btn sm ghost" data-acao="editar_roteiro" data-arg="${r.id}">${esc(t('app.editor.editar'))}</button>` : ''}${!r.cartucho.no_console ? `<button class="btn sm" data-acao="instalar" data-arg="${r.id}" style="flex:1">${esc(t('app.roteiro.instalar'))}</button>` : ''}<button class="btn sm ghost" data-acao="novo" style="flex:1">${esc(t('app.roteiro.novo'))}</button></div>
+    ${cartuchosCartao(E, r.id, recebidos) || lixoCartao(r.id)}
   </div>`;
 }
 // Lixeira de roteiros (#518): fica 60 dias e depois é apagada de vez; Restaurar traz o roteiro de volta.
@@ -696,8 +700,8 @@ export function cartuchoPagina(E, rotId, textos, opcoes = {}, recebidos = 0) {
     <div class="cp-topo"><div class="cp-lado">${capinha(E, r, textos, opcoes)}${especial ? `<div class="capa-grande"><span class="selo-especial">${esc(t('app.roteiro.edicao_especial'))}</span></div>` : ''}</div>${colunaAcoes}</div>
     <p class="fraco">${esc(t('app.roteiro.termina'))}: ${esc(p.previsao ? data(p.previsao) : especial ? t('app.roteiro.concluido') : '—')}</p>
     <div class="secoes" id="cpLivros">${secoes}</div>
-    <div class="linha" style="gap:10px">${E.fonte === 'banco' && r.tipo === 'estudo' ? `<button class="btn sm ghost" data-acao="revisao" data-arg="${r.id}">${esc(t('app.revisao.abrir'))}</button>` : ''}<details class="mais-roteiro"><summary aria-label="${esc(t('app.lixeira.mais'))}">⋯</summary><button class="btn sm ghost" data-acao="lixeira_abrir" data-arg="${r.id}">${esc(t('app.lixeira.colocar'))}</button></details></div>
-    ${cartuchosCartao(E, r.id, recebidos)}
+    <div class="linha" style="gap:10px">${E.fonte === 'banco' && r.tipo === 'estudo' ? `<button class="btn sm ghost" data-acao="revisao" data-arg="${r.id}">${esc(t('app.revisao.abrir'))}</button>` : ''}</div>
+    ${cartuchosCartao(E, r.id, recebidos) || lixoCartao(r.id)}
   </div>`;
 }
 // Estante vazia: receber um cartucho colando o link ou o código que a pessoa recebeu.

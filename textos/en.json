@@ -902,6 +902,7 @@
       "pais_erro": "Couldn’t save the country right now"
     },
     "lixeira": {
+      "jogar": "Throw away",
       "mais": "More options",
       "colocar": "Move to trash",
       "cancelar": "Cancel",
@@ -1919,7 +1920,7 @@
         },
         "r_lixeira": {
           "t": "Trash",
-          "d": "Under More options you put the roadmap in the trash. It stays for 60 days and can be restored; then it is gone for good. You can also delete it earlier from the trash itself."
+          "d": "To throw a reading list away, tap the red Throw away button, next to Send this cartridge. It stays 60 days in the trash and can be restored; after that it is gone for good. You can also delete it for good earlier, from the trash itself."
         },
         "r_enviar": {
           "t": "Send this cartridge",

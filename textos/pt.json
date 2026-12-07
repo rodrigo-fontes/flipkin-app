@@ -902,6 +902,7 @@
       "pais_erro": "Não consegui guardar o país agora"
     },
     "lixeira": {
+      "jogar": "Jogar no lixo",
       "mais": "Mais opções",
       "colocar": "Colocar na lixeira",
       "cancelar": "Cancelar",
@@ -1919,7 +1920,7 @@
         },
         "r_lixeira": {
           "t": "Lixeira",
-          "d": "Em Mais opções você coloca o roteiro na lixeira. Ele fica 60 dias e pode ser restaurado; depois some de vez. Dá também para apagar de vez antes, na própria lixeira."
+          "d": "Para jogar o roteiro no lixo, toque no botão vermelho Jogar no lixo, ao lado de Enviar este cartucho. Ele fica 60 dias na lixeira e pode ser restaurado; depois some de vez. Dá também para apagar de vez antes, na própria lixeira."
         },
         "r_enviar": {
           "t": "Enviar este cartucho",

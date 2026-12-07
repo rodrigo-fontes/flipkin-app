@@ -558,8 +558,6 @@ blockquote.citacao p{margin:0}
 .nivel-num{font:22px var(--titulo);color:var(--am);margin:4px 0 8px}
 .barra-nivel{height:10px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:8px}
 .barra-nivel i{display:block;height:100%;background:var(--am);border-radius:6px}
-.mais-roteiro{position:relative}.mais-roteiro summary{list-style:none;cursor:pointer;padding:6px 12px;border:2px solid var(--borda,#1d1b3a);border-radius:8px;font:400 14px var(--pixel)}
-.mais-roteiro summary::-webkit-details-marker{display:none}.mais-roteiro[open] .btn{position:absolute;right:0;bottom:calc(100% + 6px);white-space:nowrap;z-index:5}
 .lixeira-linha{display:flex;justify-content:flex-end;margin:-4px 0 4px}
 .lixeira-btn{position:relative;background:none;border:0;padding:4px;cursor:pointer;border-radius:8px}
 .lixeira-btn:focus-visible{outline:2px solid #ffd23f;outline-offset:2px}
@@ -736,6 +734,8 @@ body.web .cp-berco{width:min(200px,80%)}
 .pf-abas button[aria-selected=true] .pf-n{background:#14122e;box-shadow:0 0 0 2px #ffd23f}
 .pf-painel{display:none;padding:10px 0 4px}.pf-painel.on{display:block}
 .pf-dica{margin:0 0 10px}
+.cart-par{display:flex;gap:8px;width:100%}.cart-par .btn{flex:1 1 auto;padding-left:8px;padding-right:8px;letter-spacing:0;min-width:0}
+.btn.perigo{background:#c62f2f;color:#fff;border-color:#1d1b3a;box-shadow:3px 3px 0 #1d1b3a}.btn.perigo:hover{background:#d93a3a}.btn.perigo .ico{vertical-align:middle}
 .campo.erro .lcdin{border-color:#ff5a4d;outline:2px solid #ff5a4d;outline-offset:1px}
 .campo.erro>small,.hint-erro{color:#ff9d8f;font-size:12px;line-height:1.4}
 .campo.erro .rot{color:#ff9d8f}
