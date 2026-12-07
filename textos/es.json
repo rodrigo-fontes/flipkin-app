@@ -1896,6 +1896,10 @@
           "t": "No es esta portada",
           "d": "Si la portada de la ficha es incorrecta, toca el (!) en su esquina. Busca otra entre hasta 10 opciones, deja el libro sin portada o vuelve a la automática. La elección es solo tuya: cartuchos y lo que compartes muestran la portada del catálogo."
         },
+        "e_capa_aparelho": {
+          "t": "Portadas en tu dispositivo",
+          "d": "La app guarda en tu dispositivo las portadas que ya viste, hasta 30 días, y la estantería abre más rápido y gasta menos datos. Nada de eso va al servidor. Si una portada cambia, se descarga de nuevo pasado ese plazo o cuando cambies la portada del libro."
+        },
         "e_pais": {
           "t": "País del autor",
           "d": "Si el libro aún no tiene país del autor, la ficha te deja elegirlo. Solo los libros con país aparecen en el Mapa."

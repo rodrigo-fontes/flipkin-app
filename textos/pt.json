@@ -1896,6 +1896,10 @@
           "t": "Não é essa capa",
           "d": "Se a capa da ficha estiver errada, toque no (!) no canto dela. Busque outra entre até 10 opções, deixe o livro sem capa ou volte à capa automática. A escolha vale só para você: cartuchos e compartilhamentos mostram a capa do catálogo."
         },
+        "e_capa_aparelho": {
+          "t": "Capas no aparelho",
+          "d": "O app guarda no seu aparelho as capas que você já viu, por até 30 dias, e a estante abre mais rápido e gasta menos internet. Nada disso vai para o servidor. Se uma capa mudar, ela é baixada de novo depois desse prazo ou quando você trocar a capa do livro."
+        },
         "e_pais": {
           "t": "País do autor",
           "d": "Se o livro ainda não tem país do autor, a ficha deixa você escolher. Só livro com país aparece no Mapa."

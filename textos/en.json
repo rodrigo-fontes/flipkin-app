@@ -1896,6 +1896,10 @@
           "t": "Not this cover",
           "d": "If the cover on the book page is wrong, tap the (!) on its corner. Search among up to 10 options, leave the book without a cover, or go back to the automatic one. The choice is only yours: cartridges and shares show the catalog cover."
         },
+        "e_capa_aparelho": {
+          "t": "Covers on your device",
+          "d": "The app keeps the covers you have already seen on your device for up to 30 days, so the shelf opens faster and uses less data. None of it goes to the server. If a cover changes, it is downloaded again after that time or when you change the book's cover."
+        },
         "e_pais": {
           "t": "Author’s country",
           "d": "If the book has no author’s country yet, the sheet lets you pick one. Only books with a country show on the Map."
