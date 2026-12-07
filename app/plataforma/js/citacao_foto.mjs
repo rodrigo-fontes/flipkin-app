@@ -4,7 +4,7 @@
 // o trecho que a foto já traz marcado (grifo ou seleção do Kindle) e as palavras em dúvida no texto conferido.
 //
 // A FOTO NÃO É GUARDADA: nada aqui escreve em cache, service worker, IndexedDB ou localStorage, nem em log.
-import { aplicarArrasto, intervalo, moverPonta, palavrasEmOrdem, textoDoTrecho, TETO } from './leitura_foto.mjs?v=4497e0c';
+import { aplicarArrasto, intervalo, moverPonta, palavrasEmOrdem, textoDoTrecho, TETO } from './leitura_foto.mjs?v=8db0a22';
 
 // ---------- Passos ----------
 export const PASSOS = Object.freeze(['foto', 'marcar', 'conferir']);
