@@ -1138,11 +1138,15 @@
       "st_pet_on": "Encendido",
       "st_pet_off": "Hibernando",
       "st_pet_none": "Sin pilas",
-      "g_tela": "Pantalla",
+      "g_tela": "Pantalla y sonidos",
       "animacoes": "Animaciones",
       "animacoes_texto": "Movimientos y transiciones de la app. Apágalas si te molestan. La consola no cambia.",
       "animacoes_on": "Activadas",
       "animacoes_off": "Desactivadas",
+      "sons": "Sonidos",
+      "sons_texto": "Sonidos de la app, como el de la carcasa al abrir y cerrar. Desactívalos si prefieres silencio. La consola tiene su propio botón.",
+      "sons_on": "Activados",
+      "sons_off": "Desactivados",
       "fonte_banco_adm": "Datos de tu cuenta ({banco})."
     },
     "registro": {
@@ -2107,6 +2111,10 @@
         "j_animacoes": {
           "t": "Animaciones",
           "d": "Activa o desactiva las animaciones y transiciones de la app, solo en este dispositivo. Empieza desactivado si el dispositivo pide movimiento reducido. La consola no cambia."
+        },
+        "j_sons": {
+          "t": "Sonidos",
+          "d": "Activa o desactiva los sonidos de la app (la carcasa abriéndose y cerrándose, la papelera y otros), solo en este dispositivo. El sonido de la consola tiene su propio botón."
         },
         "j_telegram": {
           "t": "Telegram",

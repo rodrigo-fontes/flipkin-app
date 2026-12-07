@@ -1,16 +1,18 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=25bad78';
-import * as D from './dados.js?v=25bad78';
-import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=25bad78';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=25bad78';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=25bad78';
-import { animacoesLigadas } from './animacoes.mjs?v=25bad78';
-import { esc } from './ui.js?v=25bad78';
-import { ESPECIES } from '../../pets/especies.mjs?v=25bad78';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=25bad78';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=25bad78';
-import { VERSAO_APP } from './versoes.mjs?v=25bad78';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=df8a6ac';
+import * as D from './dados.js?v=df8a6ac';
+import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=df8a6ac';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=df8a6ac';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=df8a6ac';
+import { animacoesLigadas } from './animacoes.mjs?v=df8a6ac';
+import { sonsLigados } from './sons.mjs?v=df8a6ac';
+import { esc } from './ui.js?v=df8a6ac';
+import { ESPECIES } from '../../pets/especies.mjs?v=df8a6ac';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=df8a6ac';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=df8a6ac';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=df8a6ac';
+import { VERSAO_APP } from './versoes.mjs?v=df8a6ac';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -659,7 +661,7 @@ export function dadosCapinha(E, r, textos) {
     livros: livros.map((l) => ({ titulo: l.titulo, status: l.status, progresso: l.progresso, cor: corDe(l.livro_id) })),
     pct: Math.round((p.pct || 0) * 100), lidas: p.livrosLidos || 0, paginasLidas: lidasPag, paginasTotal: total, previsao: p.previsao ? data(p.previsao) : '' };
 }
-export function capinha(E, r, textos, { pose = 'aberta', escolhendo = false } = {}) {
+export function capinha(E, r, textos, { pose = 'aberta', escolhendo = false, dica = false } = {}) {
   const c = r.cartucho, enc = ESTILOS.includes(c.encarte) ? c.encarte : null, d = dadosCapinha(E, r, textos), lingua = textos.lingua;
   const atual = CAPINHA_POSES.includes(pose) && enc ? pose : 'aberta', nome = nomeRoteiro(r), semente = String(c.semente);
   const lendo = (r.estado_app.livros || []).find((l) => l.status === 'lendo');
@@ -681,7 +683,7 @@ export function capinha(E, r, textos, { pose = 'aberta', escolhendo = false } = 
   const cena = `<div class="cp3-caixa">
       ${enc ? zona('cp3-zona cp3-zf-fechar', 'frente', rFechar, aFechar) + zona('cp3-zlado cp3-zl-abrir', 'aberta', rAbrir, aAbrir, ' tabindex="-1"') + zona('cp3-zlado cp3-zl-fechar', 'frente', rFechar, aFechar, ' tabindex="-1"') : ''}
       <div class="cp3-f cp3-bv">${enc ? `<span class="cp3-arte">${encarteVerso(d)}</span><i class="cp3-brilho"></i>` : ''}</div>
-      <div class="cp3-f cp3-be" aria-hidden="true"><div class="cp3-lom"><i class="cp3-lf">FLIPKIN</i><b class="cp3-lt">${esc(nome)}</b><i class="cp3-ln">${esc(serie)}</i></div></div>
+      <div class="cp3-f cp3-be" aria-hidden="true">${lombadaHtml({ nome, serie })}</div>
       <div class="cp3-f cp3-bd" aria-hidden="true"><i class="cp3-ent"></i></div><div class="cp3-f cp3-bt"></div><div class="cp3-f cp3-bb"></div>
       <div class="cp3-f cp3-bf"><i class="cp3-degrau" aria-hidden="true"></i><div class="cp3-bandeja" role="group" aria-label="${esc(serie)}"><i class="cp3-ribs" aria-hidden="true"></i>
         <div class="cp3-nicho"><i class="cp3-orelha e t"></i><i class="cp3-orelha e i"></i><i class="cp3-orelha d t"></i><i class="cp3-orelha d i"></i><div class="cp3-cart">${cartucho(dadosCartucho(E, r, textos))}</div><div class="cp3-selo">${esc(serie)}</div></div></div></div>
@@ -691,13 +693,13 @@ export function capinha(E, r, textos, { pose = 'aberta', escolhendo = false } = 
         <div class="cp3-f cp3-tl"></div><div class="cp3-f cp3-tr"></div><div class="cp3-f cp3-tt"></div><div class="cp3-f cp3-tb"></div>
         ${enc ? zona('cp3-zona cp3-zf-abrir', 'aberta', rAbrir, aAbrir) : ''}
       </div></div>`;
-  const palco = `<div class="cp3-palco"><div class="cp3-sombra"></div><div class="cp3-escala"><div class="cp3-persp"><div class="cp3-flutua"><div class="cp3-cena">${cena}</div></div></div></div></div>`;
+  const palco = `<div class="cp3-palco" style="--h:${matizDoPlastico(enc)}"><div class="cp3-sombra"></div><div class="cp3-escala"><div class="cp3-persp"><div class="cp3-flutua"><div class="cp3-cena">${cena}</div></div></div></div></div>`;
   const posicoes = enc ? `<div class="cp-pos" role="group" aria-label="${esc(t('app.capinha.posicao'))}">${CAPINHA_POSES.map((k) => `<button type="button" class="btn ghost sm" data-acao="capinha_pose" data-arg="${k}" aria-pressed="${k === atual}">${esc(t('app.capinha.' + k))}</button>`).join('')}</div>
     ${CAPINHA_POSES.map((k) => `<p class="fraco cp-dica" data-d="${k}">${esc(t('app.capinha.dica_' + k))}</p>`).join('')}` : '';
   const escolha = escolhendo ? `<div class="cp-escolha"><p class="rot">${esc(t('app.capinha.escolher'))}</p><div class="cp-artes">${ESTILOS.map((k) => `<button type="button" class="cp-arte${k === enc ? ' atual' : ''}" data-acao="encarte_definir" data-arg="${k}" aria-pressed="${k === enc}"><span class="cp-mini">${arteSvg(k, semente, { titulo: t('app.capinha.arte.' + k) })}</span><span>${esc(t('app.capinha.arte.' + k))}</span></button>`).join('')}</div>
       <button type="button" class="btn ghost cheio" data-acao="encarte_cancelar">${esc(t('app.capinha.cancelar'))}</button></div>`
     : `<div class="cp-acoes"><button type="button" class="btn ${enc ? 'ghost ' : ''}sm" data-acao="encarte_escolher">${esc(t(enc ? 'app.capinha.trocar' : 'app.capinha.criar'))}</button>${enc ? `<button type="button" class="btn ghost sm" data-acao="encarte_definir" data-arg="nenhum">${esc(t('app.capinha.tirar'))}</button>` : ''}</div>`;
-  return `<div class="capinha" data-rot="${esc(r.id)}" data-pose="${atual}" role="group" aria-label="${esc(t('app.capinha.aria', { nome }))}">${palco}${posicoes}${escolha}</div>`;
+  return `<div class="capinha" data-rot="${esc(r.id)}" data-pose="${atual}"${dica && enc && atual === 'frente' ? ' data-dica="1"' : ''} role="group" aria-label="${esc(t('app.capinha.aria', { nome }))}">${palco}${posicoes}${escolha}</div>`;
 }
 // Folha de detalhe do roteiro (#518): o roteiro só para ler, com o Instalar fixo no rodapé. Cartucho concluído é edição especial:
 // a arte inteira do FlipKin (gerada pelo app, nunca imagem de terceiros) e o selo. Já lido: "Voltar a este roteiro".
@@ -893,8 +895,10 @@ export const escolhaMeta = (atual, acao) => `<div class="aj-metas" role="group" 
 // Animações (#776): interruptor por aparelho; o estado vem do armazenamento + pedido do sistema.
 function cartaoTela() {
   const ligadas = animacoesLigadas(globalThis.localStorage, !!(globalThis.matchMedia && globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches));
+  const sons = sonsLigados(globalThis.localStorage);
   return `<section class="cartao aj-lista"><p class="rot">${esc(t('app.ajustes.g_tela'))}</p>
-      <button class="aj-linha" role="switch" aria-checked="${ligadas}" data-acao="animacoes_alternar">${ico('chama', '#c9c2ff')}<span class="aj-txt"><b>${esc(t('app.ajustes.animacoes'))}</b><small>${esc(t('app.ajustes.animacoes_texto'))}</small><small>${esc(t(ligadas ? 'app.ajustes.animacoes_on' : 'app.ajustes.animacoes_off'))}</small></span><span class="sw" aria-hidden="true"><i></i></span></button></section>`;
+      <button class="aj-linha" role="switch" aria-checked="${ligadas}" data-acao="animacoes_alternar">${ico('chama', '#c9c2ff')}<span class="aj-txt"><b>${esc(t('app.ajustes.animacoes'))}</b><small>${esc(t('app.ajustes.animacoes_texto'))}</small><small>${esc(t(ligadas ? 'app.ajustes.animacoes_on' : 'app.ajustes.animacoes_off'))}</small></span><span class="sw" aria-hidden="true"><i></i></span></button>
+      <button class="aj-linha" role="switch" aria-checked="${sons}" data-acao="sons_alternar">${ico('chama', '#c9c2ff')}<span class="aj-txt"><b>${esc(t('app.ajustes.sons'))}</b><small>${esc(t('app.ajustes.sons_texto'))}</small><small>${esc(t(sons ? 'app.ajustes.sons_on' : 'app.ajustes.sons_off'))}</small></span><span class="sw" aria-hidden="true"><i></i></span></button></section>`;
 }
 function ajustes(E) {
   const c = E.console, banco = E.fonte === 'banco', n = E.nivel, nome = E.pessoa.apelido || E.pessoa.nome || '—';

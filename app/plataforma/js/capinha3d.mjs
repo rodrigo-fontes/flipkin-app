@@ -11,13 +11,27 @@ export function escalaDaCapinha(largura, aberta, fixa = false) {
 }
 const soAberta = (c) => !c.querySelector('.cp-pos');   // sem encarte não há Frente, Verso nem Aberta
 
-let observador = null;
+// Dica de abrir (#803): na primeira visita à página do cartucho o círculo ABRIR pulsa algumas vezes; depois fica só com o mouse ou o dedo.
+export const CHAVE_DICA = 'flipkin.capinha.dica';
+export function dicaPendente(armazem) { try { return !(armazem && armazem.getItem(CHAVE_DICA)); } catch (e) { return true; } }
+export function marcarDica(armazem) { try { if (armazem) armazem.setItem(CHAVE_DICA, '1'); } catch (e) { /* sem armazenamento: a dica volta na próxima visita */ } }
+
+// Pausar a flutuação (#804): fora da tela (IntersectionObserver) e com a aba escondida; a CSS faz o resto com .parado e .aba-oculta.
+let observador = null, visivel = null, escondida = false;
 const vistos = new WeakSet();
+function ligarVisibilidade(doc = document) {
+  if (escondida) return; escondida = true;
+  doc.addEventListener('visibilitychange', () => doc.documentElement.classList.toggle('aba-oculta', doc.hidden));
+}
 export function ajustarCapinhas(raiz = document) {
   raiz.querySelectorAll('.cp3-palco').forEach((p) => {
     const c = p.closest('.capinha'), w = p.clientWidth; if (!c || !w) return;
     const { esc, altura } = escalaDaCapinha(w, c.dataset.pose === 'aberta', soAberta(c));
     p.style.setProperty('--esc', esc.toFixed(3)); p.style.height = altura + 'px';
+    if (!vistos.has(p) && globalThis.IntersectionObserver) {
+      visivel = visivel || new IntersectionObserver((lista) => lista.forEach((x) => x.target.classList.toggle('parado', !x.isIntersecting)));
+      visivel.observe(p); ligarVisibilidade();
+    }
     if (!vistos.has(p) && globalThis.ResizeObserver) {   // o console abrindo ou a janela mudando muda a largura sem recarregar a tela
       vistos.add(p); observador = observador || new ResizeObserver((lista) => lista.forEach((x) => { const q = x.target, cc = q.closest('.capinha'); if (!cc || !q.clientWidth) return; const r = escalaDaCapinha(q.clientWidth, cc.dataset.pose === 'aberta', soAberta(cc)); q.style.setProperty('--esc', r.esc.toFixed(3)); q.style.height = r.altura + 'px'; }));
       observador.observe(p);

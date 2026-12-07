@@ -1138,11 +1138,15 @@
       "st_pet_on": "On",
       "st_pet_off": "Hibernating",
       "st_pet_none": "No batteries",
-      "g_tela": "Screen",
+      "g_tela": "Screen and sounds",
       "animacoes": "Animations",
       "animacoes_texto": "Movements and transitions in the app. Turn off if they bother you. The console doesn’t change.",
       "animacoes_on": "On",
       "animacoes_off": "Off",
+      "sons": "Sounds",
+      "sons_texto": "App sounds, like the case opening and closing. Turn off if you prefer silence. The console has its own button.",
+      "sons_on": "On",
+      "sons_off": "Off",
       "fonte_banco_adm": "Your account data ({banco})."
     },
     "registro": {
@@ -2107,6 +2111,10 @@
         "j_animacoes": {
           "t": "Animations",
           "d": "Turns the app’s animations and transitions on or off, on this device only. It starts off if the device asks for reduced motion. The console doesn’t change."
+        },
+        "j_sons": {
+          "t": "Sounds",
+          "d": "Turns the app’s sounds on or off (the case opening and closing, the trash and others), on this device only. The console’s sound has its own button."
         },
         "j_telegram": {
           "t": "Telegram",

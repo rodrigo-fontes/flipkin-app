@@ -1138,11 +1138,15 @@
       "st_pet_on": "Ligado",
       "st_pet_off": "Hibernando",
       "st_pet_none": "Sem pilhas",
-      "g_tela": "Tela",
+      "g_tela": "Tela e sons",
       "animacoes": "Animações",
       "animacoes_texto": "Movimentos e transições do app. Desligue se incomodam. O console não muda.",
       "animacoes_on": "Ligadas",
       "animacoes_off": "Desligadas",
+      "sons": "Sons",
+      "sons_texto": "Sons do app, como o da capinha ao abrir e fechar. Desligue se preferir silêncio. O console tem o botão dele.",
+      "sons_on": "Ligados",
+      "sons_off": "Desligados",
       "fonte_banco_adm": "Dados da sua conta ({banco})."
     },
     "registro": {
@@ -2107,6 +2111,10 @@
         "j_animacoes": {
           "t": "Animações",
           "d": "Liga ou desliga as animações e transições do app, só neste aparelho. Já vem desligado se o aparelho pede movimento reduzido. O console não muda."
+        },
+        "j_sons": {
+          "t": "Sons",
+          "d": "Liga ou desliga os sons do app (a capinha abrindo e fechando, a lixeira e outros), só neste aparelho. O som do console tem o botão dele."
         },
         "j_telegram": {
           "t": "Telegram",

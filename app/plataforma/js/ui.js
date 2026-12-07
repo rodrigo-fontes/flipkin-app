@@ -51,7 +51,10 @@ export function dica(alvo, html, lado = 'cima') {
 
 // Sons sintetizados, no estilo do som do cartucho do console: mola da pilha, tampa e o switch da barra.
 let audio = null;
+let sonsOn = true;   // interruptor Sons de Ajustes (#802); o app.js liga ao abrir e ao mudar
+export const definirSons = (ligados) => { sonsOn = !!ligados; };
 export function som(tipo) {
+  if (!sonsOn) return;
   try {
     audio = audio || new (window.AudioContext || window.webkitAudioContext)();
     const t = audio.currentTime;
