@@ -1,30 +1,30 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=7c1356d';
-import * as T from './telas.js?v=7c1356d';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=7c1356d';
-import { cartuchosLiberados } from './recursos.mjs?v=7c1356d';
-import { apelidoValido } from './apelido.mjs?v=7c1356d';
-import { abrirCaixa } from './caixa.mjs?v=7c1356d';
-import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=7c1356d';
-import { nivelDoVolume, alturas } from './ondas.mjs?v=7c1356d';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=7c1356d';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=7c1356d';
-import { ESPECIES } from '../../pets/especies.mjs?v=7c1356d';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=7c1356d';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=7c1356d';
-import * as Estojo from './estojo.js?v=7c1356d';
-import * as C from './conta.js?v=7c1356d';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=7c1356d';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=7c1356d';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=7c1356d';
-import { telaDaAjuda } from './ajuda.mjs?v=7c1356d';
-import { retangulosDoQuadro } from './mini.mjs?v=7c1356d';
-import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=7c1356d';
-import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=7c1356d';
-import { sonsLigados, guardarSons } from './sons.mjs?v=7c1356d';
-import { passosDaTela } from './guia.mjs?v=7c1356d';
-import * as AS from './assistente.js?v=7c1356d';
-import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=7c1356d';
+import * as D from './dados.js?v=248ece6';
+import * as T from './telas.js?v=248ece6';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=248ece6';
+import { cartuchosLiberados } from './recursos.mjs?v=248ece6';
+import { apelidoValido } from './apelido.mjs?v=248ece6';
+import { abrirCaixa } from './caixa.mjs?v=248ece6';
+import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=248ece6';
+import { nivelDoVolume, alturas } from './ondas.mjs?v=248ece6';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=248ece6';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=248ece6';
+import { ESPECIES } from '../../pets/especies.mjs?v=248ece6';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=248ece6';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=248ece6';
+import * as Estojo from './estojo.js?v=248ece6';
+import * as C from './conta.js?v=248ece6';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=248ece6';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=248ece6';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=248ece6';
+import { telaDaAjuda } from './ajuda.mjs?v=248ece6';
+import { retangulosDoQuadro } from './mini.mjs?v=248ece6';
+import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=248ece6';
+import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=248ece6';
+import { sonsLigados, guardarSons } from './sons.mjs?v=248ece6';
+import { passosDaTela } from './guia.mjs?v=248ece6';
+import * as AS from './assistente.js?v=248ece6';
+import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=248ece6';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -552,13 +552,27 @@ function cursorVisivel(c) {
   if (f && r2.bottom > base - 8) f.scrollTop += r2.bottom - base + 16;
 }
 if (globalThis.visualViewport) visualViewport.addEventListener('resize', () => { const c = campoNota(); if (c && document.activeElement === c) cursorVisivel(c); });
-let faixaNota = null;   // a seleção do campo, para o botão acionado pelo teclado (que tira o foco do campo)
-document.addEventListener('selectionchange', () => {
+let faixaNota = null;   // a seleção do campo, para o botão acionado pelo teclado ou pelo toque (que podem tirá-la do campo)
+let toqueNaBarra = 0;   // instante do último toque num botão B I U: a seleção que o iOS desfaz nesse toque não vale como nova
+const noBotaoFmt = (e) => e.target && e.target.closest && e.target.closest('.ed-barra [data-acao="ed_fmt"]');
+function guardarFaixa() {
   const c = campoNota(), sel = globalThis.getSelection && getSelection();
-  if (c && sel && sel.rangeCount && c.contains(sel.anchorNode)) { faixaNota = sel.getRangeAt(0).cloneRange(); atualizarBarra(); }
+  if (c && sel && sel.rangeCount && c.contains(sel.anchorNode)) faixaNota = sel.getRangeAt(0).cloneRange();
+}
+document.addEventListener('selectionchange', () => {
+  if (Date.now() - toqueNaBarra < 700) return;   // o toque no botão não troca a seleção guardada
+  const c = campoNota(), sel = globalThis.getSelection && getSelection();
+  if (c && sel && sel.rangeCount && c.contains(sel.anchorNode)) { guardarFaixa(); atualizarBarra(); }
 });
-// O botão não tira o foco nem a seleção do campo (mouse e toque).
-for (const ev of ['mousedown', 'pointerdown']) document.addEventListener(ev, (e) => { if (e.target.closest && e.target.closest('.ed-barra [data-acao="ed_fmt"]')) e.preventDefault(); });
+// O botão não tira o foco nem a seleção do campo. No iOS o preventDefault de mousedown e pointerdown não basta: o toque
+// desfaz a seleção antes do clique. Por isso a seleção é guardada no primeiro sinal do toque (touchstart, pointerdown, mousedown),
+// e ed_fmt a devolve ao campo antes do execCommand.
+for (const ev of ['touchstart', 'pointerdown', 'mousedown']) document.addEventListener(ev, (e) => {
+  if (!noBotaoFmt(e)) return;
+  if (ev !== 'mousedown' || Date.now() - toqueNaBarra >= 700) guardarFaixa();   // o mousedown do iOS vem depois do toque, com a seleção já desfeita
+  toqueNaBarra = Date.now();
+  if (ev !== 'touchstart' && e.cancelable) e.preventDefault();
+}, { passive: false, capture: true });
 document.addEventListener('beforeinput', (e) => {
   const c = e.target.closest && e.target.closest('.ed-campo'); if (!c) return;
   if (e.inputType === 'insertParagraph') { e.preventDefault(); document.execCommand('insertLineBreak'); }
@@ -1512,7 +1526,13 @@ const ACOES = {
   voz_reenviar: () => { const b = V.nova && V.nova.voz && V.nova.voz.blob; if (b) enviarVoz(b); },
   ed_fmt: (a) => {
     const c = campoNota(), bit = MARCAS[a]; if (!c || !V.nova || !bit) return;
-    if (document.activeElement !== c) { c.focus({ preventScroll: true }); const sel = getSelection(); if (faixaNota && c.contains(faixaNota.startContainer)) { sel.removeAllRanges(); sel.addRange(faixaNota); } }
+    if (document.activeElement !== c) c.focus({ preventScroll: true });
+    const sel = getSelection(), f = faixaNota;   // devolve a seleção guardada se o toque a desfez ou a encolheu
+    if (f && c.contains(f.startContainer) && c.contains(f.endContainer)) {
+      const atual = sel.rangeCount ? sel.getRangeAt(0) : null;
+      const igual = atual && c.contains(atual.startContainer) && atual.compareBoundaryPoints(Range.START_TO_START, f) === 0 && atual.compareBoundaryPoints(Range.END_TO_END, f) === 0;
+      if (!igual) { sel.removeAllRanges(); sel.addRange(f); }
+    }
     const cmd = { negrito: 'bold', italico: 'italic', sublinhado: 'underline' }[a]; let ok = false;
     try { ok = document.execCommand(cmd); } catch (e) { ok = false; }   // com execCommand o desfazer e refazer são os do navegador
     if (!ok) {   // plano B: a função pura refaz o campo com a marca; sem seleção ou se falhar, o texto fica como está e a pessoa é avisada
@@ -1522,7 +1542,7 @@ const ACOES = {
       } catch (e) { ok = false; }
       if (!ok) aviso(t('app.nova.fmt_falhou'));
     }
-    sincronizarNota(c);
+    sincronizarNota(c); guardarFaixa();
   },
   nota_abrir: (a) => abrirNotaGuardada(a),
   nova: (a) => abrirNova(a),
