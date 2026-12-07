@@ -2,8 +2,8 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link da /traca),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=34734da';
-import { codigoDePais } from './paises.mjs?v=34734da';
+import { PAGINA_FOTO } from './exemplo.mjs?v=ffeabb0';
+import { codigoDePais } from './paises.mjs?v=ffeabb0';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -74,7 +74,7 @@ export const mudarConsole = (acesso, acao, valor, buscar = globalThis.fetch) => 
 export const registrarLeitura = (acesso, valor, buscar = globalThis.fetch) => pedir(acesso, { acao: 'registrar', valor }, buscar).then((d) => d.resultado);
 // Ficha do livro (#537): { ano, sinopse, fonte, link } ou { erro }. A sinopse vem na hora do Google Books ou do Open Library e não é guardada.
 // Guardada só na memória desta página (nada em disco nem no servidor): abrir a mesma ficha de novo, depois de uma ação ou de voltar à tela, não refaz a
-// consulta. Vale até recarregar, sair da conta ou o livro mudar (capa escolhida); a ficha que veio com erro não entra, para tentar de novo (#745).
+// consulta. Vale até recarregar, sair da conta ou o livro mudar (capa escolhida); a ficha que veio com erro não entra, para tentar de novo (#745), nem a que veio com a IA pendente (falha ou teto do mês: `ia_pendente`, #867); "a IA não conhece o livro" é resposta e fica guardada.
 const fichasGuardadas = new Map();
 export const limparFichas = (livro) => { if (livro === undefined) fichasGuardadas.clear(); else for (const k of [...fichasGuardadas.keys()]) if (k.split('|')[1] === livro) fichasGuardadas.delete(k); };
 export const fichaDoLivro = (acesso, livro, lingua, buscar = globalThis.fetch) => {
@@ -82,7 +82,7 @@ export const fichaDoLivro = (acesso, livro, lingua, buscar = globalThis.fetch) =
   if (fichasGuardadas.has(k)) return fichasGuardadas.get(k);
   const p = pedir(acesso, { acao: 'ficha', valor: { livro, lingua } }, buscar).then((d) => d.resultado);
   fichasGuardadas.set(k, p);
-  p.then((f) => { if (!f || f.erro) fichasGuardadas.delete(k); }, () => fichasGuardadas.delete(k));
+  p.then((f) => { if (!f || f.erro || f.ia_pendente) fichasGuardadas.delete(k); }, () => fichasGuardadas.delete(k));
   return p;
 };
 // Capas da estante (#628): o servidor busca a capa de até 4 livros sem capa (ou com a do Open Library que não carrega) e devolve { guardadas }.
