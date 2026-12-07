@@ -1372,7 +1372,7 @@
       "trechos_explica": "Escolha uma a uma o que vai junto, se quiser. Só texto, nunca foto, e no máximo {max} caracteres cada. Vai o trecho com o livro e o autor; nada de data, hora ou lugar.",
       "trechos_n": "{n} de {max} escolhidas",
       "trechos_so_marcados": "Só aparecem as notas e citações que você marcou como compartilháveis; o resto fica só com você.",
-      "trechos_nenhum_marcado": "Você ainda não marcou nenhuma nota ou citação deste roteiro como compartilhável. Só as marcadas podem ir junto; o pacote segue sem elas.",
+      "trechos_nenhum_marcado": "Ainda não há trechos para enviar. Para escolher, marque uma nota (em Mais › Notas) ou uma citação (em Mais › Mural, toque em ⋯) como \"Pode compartilhar\": só os marcados aparecem aqui.",
       "trecho_nota": "Nota",
       "trecho_citacao": "Citação",
       "trecho_longo": "(longa demais: acima de {max} caracteres, não vai)",
@@ -2020,7 +2020,7 @@
         },
         "r_enviar": {
           "t": "Enviar este cartucho",
-          "d": "Manda o roteiro a um amigo, vazio, no ponto atual ou completo. Em Notas e citações você escolhe, uma a uma, o que vai junto (só texto curto, com livro e autor, nunca foto). Você gera um link que pode copiar ou enviar, e vê os links ativos para cancelar qualquer um."
+          "d": "Manda o roteiro a um amigo, vazio, no ponto atual ou completo. Em Notas e citações você escolhe, uma a uma, o que vai junto (só texto curto, com livro e autor, nunca foto); só aparecem os trechos que você marcou como \"Pode compartilhar\" nas Notas e no Mural. Você gera um link que pode copiar ou enviar, e vê os links ativos para cancelar qualquer um."
         },
         "r_receber": {
           "t": "Receber cartuchos",
@@ -2100,7 +2100,7 @@
         },
         "o_lista": {
           "t": "Suas notas",
-          "d": "Cada nota mostra o livro, a página e o que você escreveu."
+          "d": "Cada nota mostra o livro, a página e o que você escreveu. A chave Pode compartilhar deixa a nota disponível para ir junto num cartucho enviado a um amigo."
         },
         "o_nova": {
           "t": "Nova nota",
@@ -2225,6 +2225,14 @@
         "u_fixa": {
           "t": "Texto fixo",
           "d": "A citação guarda a palavra do autor como foi lida, até 1.000 caracteres. Não há como editar o texto: se a leitura saiu errada, apague e guarde de novo (fotografe a página outra vez)."
+        },
+        "o_comp": {
+          "t": "Pode compartilhar",
+          "d": "Na nota (e em ⋯ na citação) a chave Pode compartilhar marca o trecho para ir junto num cartucho. Vale só até 280 caracteres e com livro; senão a chave fica apagada e diz o motivo. Não inclua datas, horários nem lugares. Na primeira vez aparece um aviso, que você confirma. Desmarcar vale só para os próximos envios: quem já recebeu mantém a cópia."
+        },
+        "u_comp": {
+          "t": "Pode compartilhar",
+          "d": "Na nota (e em ⋯ na citação) a chave Pode compartilhar marca o trecho para ir junto num cartucho. Vale só até 280 caracteres e com livro; senão a chave fica apagada e diz o motivo. Não inclua datas, horários nem lugares. Na primeira vez aparece um aviso, que você confirma. Desmarcar vale só para os próximos envios: quem já recebeu mantém a cópia."
         }
       }
     },
@@ -2241,6 +2249,17 @@
       "texto_vinculado": "Você pode entrar com o Google, na mesma conta.",
       "texto_sem_email": "Para juntar o Google, primeiro adicione o seu e-mail à conta.",
       "titulo": "GOOGLE"
+    },
+    "compartilhar_trecho": {
+      "rotulo": "Pode compartilhar",
+      "fixo": "Não inclua datas, horários nem lugares.",
+      "nao_longo": "Trecho acima de {max} caracteres não pode ser compartilhado.",
+      "nao_sem_livro": "Falta o livro: só trecho com livro e autor pode ser compartilhado.",
+      "aviso_titulo": "Compartilhar este trecho?",
+      "aviso_texto": "Marcado, ele pode ir junto quando você enviar um cartucho a um amigo. Só trecho de até {max} caracteres, sempre com o livro e o autor. Quem receber guarda uma cópia: se você desmarcar depois, ela continua com a pessoa.",
+      "aviso_ok": "Entendi, compartilhar",
+      "marcou": "Marcado como compartilhável.",
+      "desmarcou": "Desmarcado. Vale para os próximos envios; quem já recebeu mantém a cópia."
     }
   },
   "avulso": {

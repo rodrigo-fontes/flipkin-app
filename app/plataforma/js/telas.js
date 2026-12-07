@@ -1,18 +1,18 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=8721479';
-import * as D from './dados.js?v=8721479';
-import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=8721479';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=8721479';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=8721479';
-import { animacoesLigadas } from './animacoes.mjs?v=8721479';
-import { sonsLigados } from './sons.mjs?v=8721479';
-import { esc } from './ui.js?v=8721479';
-import { ESPECIES } from '../../pets/especies.mjs?v=8721479';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=8721479';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=8721479';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=8721479';
-import { VERSAO_APP } from './versoes.mjs?v=8721479';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=296f90f';
+import * as D from './dados.js?v=296f90f';
+import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=296f90f';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=296f90f';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=296f90f';
+import { animacoesLigadas } from './animacoes.mjs?v=296f90f';
+import { sonsLigados } from './sons.mjs?v=296f90f';
+import { esc } from './ui.js?v=296f90f';
+import { ESPECIES } from '../../pets/especies.mjs?v=296f90f';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=296f90f';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=296f90f';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=296f90f';
+import { VERSAO_APP } from './versoes.mjs?v=296f90f';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -579,6 +579,21 @@ export function trechosRecebidos(pk) {
     return `<blockquote class="citacao"><p class="rot">${esc(t('app.cartucho.trecho_' + (x.tipo === 'nota' ? 'nota' : 'citacao')))}</p><p>${esc(String(x.texto || '').slice(0, TRECHO_MAX))}</p><p class="fraco">${esc([l.autor, l.titulo].filter(Boolean).join(' · '))}${x.pagina ? ' · ' + esc(t('app.notas.pagina', { n: num(x.pagina) })) : ''}</p></blockquote>`; }).join('');
   return itens ? `<p class="rot">${esc(t('app.cartucho.trechos_recebidos'))}</p>${itens}` : '';
 }
+// Interruptor "pode compartilhar" da nota e da citação (#831): só com o banco (cartucho é coisa da conta). Desabilitado, com o motivo
+// escrito, quando o trecho passa de 280 caracteres ou falta o livro (o servidor recusa do mesmo jeito); quem já está marcada sempre pode desmarcar.
+export const motivoNaoCompartilha = (x) => (!x.livro_id ? 'sem_livro' : String(x.texto || '').length > TRECHO_MAX ? 'longo' : '');
+export function interruptorCompartilhar(E, x, tipo) {
+  if (!E || E.fonte !== 'banco') return '';
+  const on = x.compartilhavel === true, motivo = on ? '' : motivoNaoCompartilha(x), id = `comp-${tipo}-${x.id}`;
+  return `<div class="comp-linha"><button type="button" class="comp-chave" role="switch" id="${esc(id)}" aria-checked="${on}" aria-describedby="${esc(id)}-d" data-acao="trecho_comp" data-arg="${esc(tipo + ':' + x.id)}" ${motivo ? 'disabled' : ''}><i aria-hidden="true"></i><span>${esc(t('app.compartilhar_trecho.rotulo'))}</span></button>
+    <p class="fraco" id="${esc(id)}-d">${esc(motivo ? t('app.compartilhar_trecho.nao_' + motivo, { max: num(TRECHO_MAX) }) : t('app.compartilhar_trecho.fixo'))}</p></div>`;
+}
+// Aviso da primeira marcação (a pessoa pode dispensar de vez; vale na conta). Confirmar marca o trecho.
+export function compartilharAvisoFolha(E, tipo, id) {
+  return `<h2>${esc(t('app.compartilhar_trecho.aviso_titulo'))}</h2><p>${esc(t('app.compartilhar_trecho.aviso_texto', { max: num(TRECHO_MAX) }))}</p>
+    <p class="fraco" role="note">${esc(t('app.compartilhar_trecho.fixo'))}</p>
+    <div class="linha" style="gap:10px"><button class="btn ghost sm" data-acao="fechar" style="flex:1">${esc(t('app.geral.cancelar'))}</button><button class="btn sm" data-acao="trecho_comp_ok" data-arg="${esc(tipo + ':' + id)}" style="flex:1">${esc(t('app.compartilhar_trecho.aviso_ok'))}</button></div>`;
+}
 // Cartão no fim da tela do roteiro (só com o banco): enviar este cartucho, abrir os Recebidos e ver o código de amigo.
 const botaoLixo = (rotId) => `<button class="btn sm perigo" data-acao="lixeira_abrir" data-arg="${esc(rotId)}">${ico('lixeira', 'currentColor')}${esc(t('app.lixeira.jogar'))}</button>`;
 // Sem o recurso de cartuchos liberado, o jogar no lixo ainda precisa estar à vista: um cartão só com ele.
@@ -888,7 +903,7 @@ export function mais(E, sub, estado = {}) {
   if (sub === 'mural') return mural(E, estado.filtroMural || 'todas');
   if (sub === 'perfil') return perfilTela(E, estado.conta || null, estado.banco || 'teste');
   if (sub === 'notas') return topo(E, t('app.notas.titulo'), t('app.notas.sub', { n: num(E.notas.length) }, E.notas.length), 'mais') + `<div class="miolo">
-    ${E.notas.length ? `<div class="notas-grade">${E.notas.map((n) => { const l = D.livro(E, n.livro_id) || { titulo: '' }; return `<section class="cartao nota"><span class="lombada" style="background:${corDe(n.livro_id)}"></span><div><p class="rot">${esc(l.titulo.toUpperCase())}${n.pagina ? ' · ' + esc(t('app.notas.pagina', { n: num(n.pagina) })) : ''}</p><p>${esc(n.texto)}</p></div></section>`; }).join('')}</div>` : vazio('notas', '#8f82ff', t('app.notas.vazio'))}
+    ${E.notas.length ? `<div class="notas-grade">${E.notas.map((n) => { const l = D.livro(E, n.livro_id) || { titulo: '' }; return `<section class="cartao nota"><span class="lombada" style="background:${corDe(n.livro_id)}"></span><div><p class="rot">${esc(l.titulo.toUpperCase())}${n.pagina ? ' · ' + esc(t('app.notas.pagina', { n: num(n.pagina) })) : ''}</p><p>${esc(n.texto)}</p>${interruptorCompartilhar(E, n, 'nota')}</div></section>`; }).join('')}</div>` : vazio('notas', '#8f82ff', t('app.notas.vazio'))}
     <button class="btn cheio" data-acao="nova" data-arg="nota">${esc(t('app.notas.nova'))}</button></div>`;
   if (sub === 'conquistas') { const g = E.conquistas.filter((c) => c.ganha).length; return topo(E, t('app.conquistas.titulo'), t('app.conquistas.sub'), 'mais') + `<div class="miolo">
     ${E.conquistas.length ? `<section class="cartao heroi linha" style="gap:14px">${ico('conquistas', '#ffd23f')}<div style="flex:1"><span class="forte">${esc(t('app.conquistas.de', { n: num(g), total: num(E.conquistas.length) }))}</span>
@@ -929,6 +944,7 @@ export function citacaoFolha(E, cit) {
   return `<h2>${esc(t('app.mural.opcoes_titulo'))}</h2>
     <figure class="papel cit-previa"><span class="fita" style="background:${FITAS[cor]}" aria-hidden="true"></span><blockquote>${esc(c.texto)}</blockquote><figcaption><span>${esc(l.titulo.toUpperCase())}${pos ? ' · ' + esc(pos) : ''}</span></figcaption></figure>
     <p class="fraco">${esc(t('app.mural.texto_fixo'))}</p>
+    ${interruptorCompartilhar(E, c, 'citacao')}
     <p class="rot">${esc(t('app.mural.cor'))}</p>
     <div class="chips cit-cores" role="group" aria-label="${esc(t('app.mural.cor'))}">${D.CORES_CITACAO.map((k) => `<button class="chip cit-cor" aria-pressed="${cor === k}" data-acao="cit_cor" data-arg="${k}"><i style="background:${FITAS[k]}" aria-hidden="true"></i>${esc(t('app.mural.cor_nome.' + k))}</button>`).join('')}</div>
     <button class="btn perigo" data-acao="cit_apagar_abrir">${esc(t('app.mural.apagar'))}</button>`;

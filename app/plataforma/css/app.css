@@ -976,3 +976,12 @@ blockquote.citacao p{margin:0}
 .chip.cit-cor i{width:14px;height:14px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
 .contador{display:block;margin-top:4px;text-align:right}
 .contador.erro{color:#ff8a8a}
+/* Interruptor "Pode compartilhar" da nota e da citação (#831) */
+.comp-linha{margin-top:8px}.comp-linha p{margin:4px 0 0}
+.comp-chave{display:inline-flex;align-items:center;gap:8px;min-height:44px;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
+.comp-chave i{width:40px;height:24px;border-radius:12px;background:#5b5a7a;position:relative;flex:none;transition:background .15s}
+.comp-chave i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .15s}
+.comp-chave[aria-checked="true"] i{background:#2e9e6b}.comp-chave[aria-checked="true"] i::after{transform:translateX(16px)}
+.comp-chave:disabled{opacity:.55;cursor:not-allowed}
+.comp-chave:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.comp-chave i,.comp-chave i::after{transition:none}}

@@ -1,27 +1,27 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=8721479';
-import * as T from './telas.js?v=8721479';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=8721479';
-import { cartuchosLiberados } from './recursos.mjs?v=8721479';
-import { apelidoValido } from './apelido.mjs?v=8721479';
-import { abrirCaixa } from './caixa.mjs?v=8721479';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=8721479';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=8721479';
-import { ESPECIES } from '../../pets/especies.mjs?v=8721479';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=8721479';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=8721479';
-import * as Estojo from './estojo.js?v=8721479';
-import * as C from './conta.js?v=8721479';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=8721479';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=8721479';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=8721479';
-import { telaDaAjuda } from './ajuda.mjs?v=8721479';
-import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=8721479';
-import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=8721479';
-import { sonsLigados, guardarSons } from './sons.mjs?v=8721479';
-import { passosDaTela } from './guia.mjs?v=8721479';
-import * as AS from './assistente.js?v=8721479';
-import { trocarEncarte, definirPaisAutor, corrigirPaisAutor, lerChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, anotar, favoritar, corCitacao, apagarCitacaoNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=8721479';
+import * as D from './dados.js?v=296f90f';
+import * as T from './telas.js?v=296f90f';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=296f90f';
+import { cartuchosLiberados } from './recursos.mjs?v=296f90f';
+import { apelidoValido } from './apelido.mjs?v=296f90f';
+import { abrirCaixa } from './caixa.mjs?v=296f90f';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=296f90f';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=296f90f';
+import { ESPECIES } from '../../pets/especies.mjs?v=296f90f';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=296f90f';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=296f90f';
+import * as Estojo from './estojo.js?v=296f90f';
+import * as C from './conta.js?v=296f90f';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=296f90f';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=296f90f';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=296f90f';
+import { telaDaAjuda } from './ajuda.mjs?v=296f90f';
+import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=296f90f';
+import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=296f90f';
+import { sonsLigados, guardarSons } from './sons.mjs?v=296f90f';
+import { passosDaTela } from './guia.mjs?v=296f90f';
+import * as AS from './assistente.js?v=296f90f';
+import { trocarEncarte, definirPaisAutor, corrigirPaisAutor, lerChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=296f90f';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -69,6 +69,15 @@ async function guardarNaoAvisar(dispensar) {
   }
   try { if (dispensar) localStorage.setItem(CHAVE_NAO_AVISAR, '1'); else localStorage.removeItem(CHAVE_NAO_AVISAR); } catch (e) { /* sem armazenamento */ }
   return true;
+}
+async function gravarCompartilhavel(tipo, id, valor) {
+  if (gravando) return; gravando = true;
+  try {
+    const r = await marcarCompartilhavel(acesso, { tipo, id, valor });
+    if (r.erro) return aviso(t(r.erro === 'trecho_longo' ? 'app.compartilhar_trecho.nao_longo' : r.erro === 'trecho_sem_obra' ? 'app.compartilhar_trecho.nao_sem_livro' : 'app.banco.registro_falhou', { max: num(T.TRECHO_MAX) }));
+    await reler(); if (V.cit && tipo === 'citacao') abrirFolha(T.citacaoFolha(E, V.cit));
+    aviso(t(valor ? 'app.compartilhar_trecho.marcou' : 'app.compartilhar_trecho.desmarcou'));
+  } catch (e) { falhou(e); } finally { gravando = false; }
 }
 const nomeDe = (r) => (r && r.nome) || t('app.roteiro.sem_nome');
 // A arte do rótulo do roteiro no cartucho de trás do console (a mesma da estante).
@@ -1044,6 +1053,19 @@ const ACOES = {
     if (!comBanco()) { const on = D.favoritar(E, a); salvar(); desenhar(); return aviso(t(on ? 'app.mural.virou_favorita' : 'app.mural.deixou_favorita')); }
     if (gravando) return; gravando = true;
     try { const r = await favoritar(acesso, { citacao: a }); if (r.erro) return aviso(t('app.banco.registro_falhou')); await reler(); aviso(t(r.favorita ? 'app.mural.virou_favorita' : 'app.mural.deixou_favorita')); } catch (e) { falhou(e); } finally { gravando = false; }
+  },
+  // Interruptor de compartilhar nota/citação (#831). A primeira marcação mostra o aviso (dispensável, guardado na conta); o servidor é a barreira.
+  trecho_comp: (a) => {
+    const [tipo, id] = a.split(':'), x = (tipo === 'nota' ? E.notas : E.citacoes).find((y) => y.id === id); if (!x || !comBanco()) return;
+    if (x.compartilhavel === true) return gravarCompartilhavel(tipo, id, false);
+    if (T.motivoNaoCompartilha(x)) return aviso(t('app.compartilhar_trecho.nao_' + T.motivoNaoCompartilha(x), { max: num(T.TRECHO_MAX) }));
+    if (((E.pessoa && E.pessoa.avisos_dispensados) || []).includes('compartilhar_trecho')) return gravarCompartilhavel(tipo, id, true);
+    abrirFolha(T.compartilharAvisoFolha(E, tipo, id));
+  },
+  trecho_comp_ok: async (a) => {
+    const [tipo, id] = a.split(':'); fecharFolha();
+    try { const x = await avisoDispensar(acesso, { aviso: 'compartilhar_trecho' }); if (!x.erro && E.pessoa) E.pessoa.avisos_dispensados = [...new Set([...(E.pessoa.avisos_dispensados || []), 'compartilhar_trecho'])]; } catch (e) { /* o aviso volta na próxima; marcar segue */ }
+    return gravarCompartilhavel(tipo, id, true);
   },
   // Citação de texto fixo (#810): opções = cor e apagar; não há caminho para editar o texto (para corrigir: apagar e guardar de novo).
   cit_opcoes: (a) => { V.cit = { id: a }; abrirFolha(T.citacaoFolha(E, V.cit)); },

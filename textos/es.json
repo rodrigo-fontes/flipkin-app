@@ -1372,7 +1372,7 @@
       "trechos_explica": "Elige una por una lo que va incluido, si quieres. Solo texto, nunca fotos, y como máximo {max} caracteres cada una. Va el fragmento con el libro y el autor; nada de fecha, hora ni lugar.",
       "trechos_n": "{n} de {max} elegidas",
       "trechos_so_marcados": "Solo aparecen las notas y citas que marcaste como compartibles; el resto queda solo contigo.",
-      "trechos_nenhum_marcado": "Todavía no marcaste ninguna nota o cita de esta ruta como compartible. Solo las marcadas pueden ir; el paquete va sin ellas.",
+      "trechos_nenhum_marcado": "Todavía no hay fragmentos para enviar. Para elegir, marca una nota (en Más › Notas) o una cita (en Más › Mural, toca ⋯) como \"Se puede compartir\": solo las marcadas aparecen aquí.",
       "trecho_nota": "Nota",
       "trecho_citacao": "Cita",
       "trecho_longo": "(demasiado larga: más de {max} caracteres, no va)",
@@ -2020,7 +2020,7 @@
         },
         "r_enviar": {
           "t": "Enviar este cartucho",
-          "d": "Envía el guion a un amigo, vacío, en el punto actual o completo. En Notas y citas eliges, una por una, lo que va incluido (solo texto corto, con libro y autor, nunca fotos). Generas un enlace que puedes copiar o compartir, y ves los enlaces activos para cancelar cualquiera."
+          "d": "Envía la hoja de ruta a un amigo, vacía, en el punto actual o completa. En Notas y citas eliges, una por una, lo que va incluido (solo texto corto, con libro y autor, nunca fotos); solo aparecen los fragmentos que marcaste como \"Se puede compartir\" en Notas y en el Mural. Generas un enlace que puedes copiar o compartir, y ves los enlaces activos para cancelar cualquiera."
         },
         "r_receber": {
           "t": "Recibir cartuchos",
@@ -2100,7 +2100,7 @@
         },
         "o_lista": {
           "t": "Tus notas",
-          "d": "Cada nota muestra el libro, la página y lo que escribiste."
+          "d": "Cada nota muestra el libro, la página y lo que escribiste. El interruptor Se puede compartir deja la nota disponible para ir en un cartucho enviado a un amigo."
         },
         "o_nova": {
           "t": "Nueva nota",
@@ -2225,6 +2225,14 @@
         "u_fixa": {
           "t": "Texto fijo",
           "d": "La cita guarda la palabra del autor tal como se leyó, hasta 1.000 caracteres. No hay forma de editar el texto: si la lectura salió mal, bórrala y guárdala de nuevo (fotografía la página otra vez)."
+        },
+        "o_comp": {
+          "t": "Se puede compartir",
+          "d": "En la nota (y en ⋯ en la cita) el interruptor Se puede compartir marca el fragmento para ir en un cartucho. Solo vale hasta 280 caracteres y con libro; si no, el interruptor queda apagado y dice el motivo. No incluyas fechas, horas ni lugares. La primera vez aparece un aviso, que confirmas. Desmarcar solo vale para los próximos envíos: quien ya lo recibió conserva la copia."
+        },
+        "u_comp": {
+          "t": "Se puede compartir",
+          "d": "En la nota (y en ⋯ en la cita) el interruptor Se puede compartir marca el fragmento para ir en un cartucho. Solo vale hasta 280 caracteres y con libro; si no, el interruptor queda apagado y dice el motivo. No incluyas fechas, horas ni lugares. La primera vez aparece un aviso, que confirmas. Desmarcar solo vale para los próximos envíos: quien ya lo recibió conserva la copia."
         }
       }
     },
@@ -2241,6 +2249,17 @@
       "texto_vinculado": "Puedes entrar con Google, en la misma cuenta.",
       "texto_sem_email": "Para conectar Google, primero añade tu e-mail a la cuenta.",
       "titulo": "GOOGLE"
+    },
+    "compartilhar_trecho": {
+      "rotulo": "Se puede compartir",
+      "fixo": "No incluyas fechas, horas ni lugares.",
+      "nao_longo": "Un fragmento de más de {max} caracteres no se puede compartir.",
+      "nao_sem_livro": "Falta el libro: solo un fragmento con libro y autor se puede compartir.",
+      "aviso_titulo": "¿Compartir este fragmento?",
+      "aviso_texto": "Marcado, puede ir incluido cuando envíes un cartucho a un amigo. Solo fragmentos de hasta {max} caracteres, siempre con el libro y el autor. Quien lo reciba guarda una copia: si luego lo desmarcas, la persona la conserva.",
+      "aviso_ok": "Entendido, compartir",
+      "marcou": "Marcado como compartible.",
+      "desmarcou": "Desmarcado. Vale para los próximos envíos; quien ya lo recibió conserva la copia."
     }
   },
   "avulso": {

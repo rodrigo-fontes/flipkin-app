@@ -1372,7 +1372,7 @@
       "trechos_explica": "Pick, one by one, what goes along, if you like. Text only, never photos, and at most {max} characters each. The excerpt goes with the book and author; no date, time or place.",
       "trechos_n": "{n} of {max} chosen",
       "trechos_so_marcados": "Only notes and quotes you marked as shareable appear here; the rest stays with you.",
-      "trechos_nenhum_marcado": "You haven't marked any note or quote from this route as shareable yet. Only marked ones can go along; the package goes without them.",
+      "trechos_nenhum_marcado": "There are no excerpts to send yet. To pick some, mark a note (More › Notes) or a quote (More › Wall, tap ⋯) as \"Can be shared\": only the marked ones show up here.",
       "trecho_nota": "Note",
       "trecho_citacao": "Quote",
       "trecho_longo": "(too long: over {max} characters, will not go)",
@@ -2020,7 +2020,7 @@
         },
         "r_enviar": {
           "t": "Send this cartridge",
-          "d": "Sends the script to a friend, empty, as it stands or complete. In Notes and quotes you pick, one by one, what goes along (short text only, with book and author, never photos). You make a link you can copy or share, and you see the active links to cancel any of them."
+          "d": "Sends the roadmap to a friend, empty, as it stands or complete. In Notes and quotes you pick, one by one, what goes along (short text only, with book and author, never photos); only excerpts you marked as \"Can be shared\" in Notes and on the Wall appear. You make a link you can copy or share, and you see the active links to cancel any of them."
         },
         "r_receber": {
           "t": "Receive cartridges",
@@ -2100,7 +2100,7 @@
         },
         "o_lista": {
           "t": "Your notes",
-          "d": "Each note shows the book, the page and what you wrote."
+          "d": "Each note shows the book, the page and what you wrote. The Can be shared switch makes the note available to go along in a cartridge sent to a friend."
         },
         "o_nova": {
           "t": "New note",
@@ -2225,6 +2225,14 @@
         "u_fixa": {
           "t": "Fixed text",
           "d": "A quote keeps the author's words as they were read, up to 1,000 characters. There's no way to edit the text: if the reading came out wrong, delete it and save it again (photograph the page again)."
+        },
+        "o_comp": {
+          "t": "Can be shared",
+          "d": "On a note (and under ⋯ on a quote) the Can be shared switch marks the excerpt to go along in a cartridge. It only works up to 280 characters and with a book; otherwise the switch is dimmed and says why. Do not include dates, times or places. The first time a notice appears, which you confirm. Unmarking only applies to future sends: anyone who already received it keeps the copy."
+        },
+        "u_comp": {
+          "t": "Can be shared",
+          "d": "On a note (and under ⋯ on a quote) the Can be shared switch marks the excerpt to go along in a cartridge. It only works up to 280 characters and with a book; otherwise the switch is dimmed and says why. Do not include dates, times or places. The first time a notice appears, which you confirm. Unmarking only applies to future sends: anyone who already received it keeps the copy."
         }
       }
     },
@@ -2241,6 +2249,17 @@
       "texto_vinculado": "You can sign in with Google, on the same account.",
       "texto_sem_email": "To connect Google, first add your e-mail to this account.",
       "titulo": "GOOGLE"
+    },
+    "compartilhar_trecho": {
+      "rotulo": "Can be shared",
+      "fixo": "Do not include dates, times or places.",
+      "nao_longo": "An excerpt over {max} characters cannot be shared.",
+      "nao_sem_livro": "The book is missing: only an excerpt with a book and author can be shared.",
+      "aviso_titulo": "Share this excerpt?",
+      "aviso_texto": "Once marked, it can go along when you send a cartridge to a friend. Only excerpts up to {max} characters, always with the book and author. Whoever receives it keeps a copy: if you unmark it later, they still have it.",
+      "aviso_ok": "Got it, share",
+      "marcou": "Marked as shareable.",
+      "desmarcou": "Unmarked. It applies to future sends; anyone who already received it keeps the copy."
     }
   },
   "avulso": {
