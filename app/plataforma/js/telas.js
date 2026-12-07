@@ -1,19 +1,19 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=9c383fe';
-import * as D from './dados.js?v=9c383fe';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=9c383fe';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=9c383fe';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=9c383fe';
-import { animacoesLigadas } from './animacoes.mjs?v=9c383fe';
-import { sonsLigados } from './sons.mjs?v=9c383fe';
-import { esc } from './ui.js?v=9c383fe';
-import { notaHtml, TETO_NOTA } from './editor.mjs?v=9c383fe';
-import { ESPECIES } from '../../pets/especies.mjs?v=9c383fe';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=9c383fe';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=9c383fe';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=9c383fe';
-import { VERSAO_APP } from './versoes.mjs?v=9c383fe';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=f44d15f';
+import * as D from './dados.js?v=f44d15f';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=f44d15f';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=f44d15f';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=f44d15f';
+import { animacoesLigadas } from './animacoes.mjs?v=f44d15f';
+import { sonsLigados } from './sons.mjs?v=f44d15f';
+import { esc } from './ui.js?v=f44d15f';
+import { notaHtml, TETO_NOTA } from './editor.mjs?v=f44d15f';
+import { ESPECIES } from '../../pets/especies.mjs?v=f44d15f';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=f44d15f';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=f44d15f';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=f44d15f';
+import { VERSAO_APP } from './versoes.mjs?v=f44d15f';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -1147,13 +1147,15 @@ export function vozNota(nova) {
   const escrever = `<button class="btn ghost sm" data-acao="voz_escrever">${esc(t('app.voz.escrever'))}</button>`;
   if (!v) return nova.escrever ? '' : `<div class="voz-escolha"><button class="btn sm" data-acao="voz">${esc(t('app.voz.falar'))}</button>${escrever}</div>`;
   if (v.estado === 'aceite') return `<div class="voz-caixa"><p class="forte">${esc(t('app.voz.aceite_titulo'))}</p><p>${esc(t('app.voz.aceite_texto'))}</p>${aviso}
-    <div class="voz-botoes"><button class="btn sm" data-acao="voz_aceitar">${esc(t('app.voz.aceitar'))}</button>${escrever}</div></div>`;
+    <div class="voz-botoes"><button class="btn sm" data-acao="voz_aceitar"${v.ocupado ? ' disabled aria-busy="true"' : ''}>${esc(t('app.voz.aceitar'))}</button>${escrever}</div></div>`;
+  if (v.estado === 'preparando') return `<div class="voz-caixa" aria-busy="true"><p class="voz-estado" role="status"><span class="voz-ponto" aria-hidden="true"></span>${esc(t('app.voz.preparando'))}</p>
+    <div class="voz-botoes"><button class="btn ghost sm" data-acao="voz_cancelar">${esc(t('app.geral.cancelar'))}</button></div></div>`;
   if (v.estado === 'gravando' || v.estado === 'pausado') {
     const pausado = v.estado === 'pausado';
-    return `<div class="voz-caixa ${pausado ? 'pausado' : 'gravando'}"><p class="voz-estado" role="status"><span class="voz-ponto" aria-hidden="true"></span>${esc(t(pausado ? 'app.voz.pausado' : 'app.voz.gravando'))} <b id="vozTempo">${mmss(v.segundos || 0)}</b> <span class="fraco">/ ${mmss(v.max || 60)}</span></p>${aviso}
-      <div class="voz-botoes"><button class="btn ghost sm" data-acao="voz_cancelar">${esc(t('app.geral.cancelar'))}</button><button class="btn ghost sm" data-acao="voz_pausar" aria-pressed="${pausado}">${esc(t(pausado ? 'app.voz.continuar' : 'app.voz.pausar'))}</button><button class="btn sm" data-acao="voz_pronto">${esc(t('app.voz.pronto'))}</button></div></div>`;
+    return `<div class="voz-caixa ${pausado ? 'pausado' : 'gravando'}"><p class="voz-estado"><span role="status"><span class="voz-ponto" aria-hidden="true"></span>${esc(t(pausado ? 'app.voz.pausado' : 'app.voz.gravando'))}</span> <b id="vozTempo">${mmss(v.segundos || 0)}</b> <span class="fraco">/ ${mmss(v.max || 60)}</span></p><div class="voz-ondas" aria-hidden="true">${'<i></i>'.repeat(5)}</div>${aviso}
+      <div class="voz-botoes"><button class="btn ghost sm" data-acao="voz_cancelar">${esc(t('app.geral.cancelar'))}</button><button class="btn ghost sm" data-acao="voz_pausar">${esc(t(pausado ? 'app.voz.continuar' : 'app.voz.pausar'))}</button><button class="btn sm" data-acao="voz_pronto">${esc(t('app.voz.pronto'))}</button></div></div>`;
   }
-  if (v.estado === 'escrevendo') return `<div class="voz-caixa"><p class="voz-estado" role="status"><span class="voz-ponto" aria-hidden="true"></span>${esc(t('app.voz.escrevendo'))}</p></div>`;
+  if (v.estado === 'escrevendo') return `<div class="voz-caixa" aria-busy="true"><p class="voz-estado" role="status"><span class="voz-ponto" aria-hidden="true"></span>${esc(t('app.voz.escrevendo'))}</p></div>`;
   const codigo = ['microfone', 'sem_suporte', 'transcricao', 'longa', 'vazio', 'limite', 'teto', 'desligada', 'menor', 'sessao'].includes(v.codigo) ? v.codigo : 'transcricao';
   const tentar = v.blob && (codigo === 'transcricao' || codigo === 'sessao') ? 'voz_reenviar' : ['microfone', 'vazio', 'transcricao'].includes(codigo) ? 'voz' : '';
   return `<div class="voz-caixa erro"><p role="status">${esc(t('app.voz.erro.' + codigo, { max: num(v.max || (codigo === 'longa' ? TETO_NOTA : 30)) }))}</p>

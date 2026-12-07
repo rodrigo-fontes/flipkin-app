@@ -1092,57 +1092,10 @@ function pararGravar(cancelar) {
   try { ctxNovo(); } catch (e) { /* sem som */ }                  // contexto novo, criado no toque: a resposta pode tocar sozinha no alto-falante
   somGravador(cancelar ? 'cancela' : 'envia');                     // com o microfone fechado, o som sai no alto-falante
 }
-// Converte o que foi gravado (webm/mp4, conforme o navegador) em WAV 8 kHz mono (qualidade de telefone: basta para fala e envia rápido).
-// Antes, corta o silêncio do começo e do fim (com uma folga de 0,15 s): sobe menos e a IA escuta menos.
-function cortarSilencio(am, taxa) {
-  const jan = Math.floor(taxa * .02), nj = Math.floor(am.length / jan); if (nj < 5) return am;
-  const rms = new Float32Array(nj); let pico = 0;
-  for (let j = 0; j < nj; j++) { let q = 0; for (let k = j * jan; k < (j + 1) * jan; k++) q += am[k] * am[k]; rms[j] = Math.sqrt(q / jan); pico = Math.max(pico, rms[j]); }
-  const lim = Math.max(.01, pico * .1);
-  let ini = 0; while (ini < nj && rms[ini] < lim) ini++;
-  let fim = nj - 1; while (fim > ini && rms[fim] < lim) fim--;
-  if (ini >= nj) return am;                                         // só silêncio: manda como está
-  const folga = Math.floor(taxa * .15), a = Math.max(0, ini * jan - folga), b = Math.min(am.length, (fim + 1) * jan + folga);
-  return (b - a) < taxa * .3 ? am : am.subarray(a, b);
-}
-// Tem fala de verdade? Pelo menos ~0,2 s com som acima do ruído de fundo (gravação muda ou só chiado não vai).
-function temVoz(am, taxa) {
-  // Ignora o começo (resto do bip e o clique do botão) e o fim (clique de soltar): ruído de botão não conta como fala.
-  am = am.subarray(Math.floor(taxa * .25), Math.max(Math.floor(taxa * .25), am.length - Math.floor(taxa * .15)));
-  const jan = Math.floor(taxa * .02), nj = Math.floor(am.length / jan); if (nj < 10) { temVoz.ult = { janelas: nj }; return false; }
-  const rms = []; for (let j = 0; j < nj; j++) { let q = 0; for (let k = j * jan; k < (j + 1) * jan; k++) q += am[k] * am[k]; rms.push(Math.sqrt(q / jan)); }
-  const ord = rms.slice().sort((a, b) => a - b), fundo = ord[Math.floor(nj * .2)], pico = ord[nj - 1];   // "silêncio" e pico desta gravação
-  // O microfone do iPhone pode entregar a fala bem baixinha (controle automático de ganho): o limite é relativo ao
-  // fundo desta gravação, com um mínimo baixo. Fala = ~0,24 s acima de 3,5× o fundo e um pico bem destacado.
-  const lim = Math.max(.004, fundo * 3.5), acima = rms.filter((r) => r > lim).length;
-  temVoz.ult = { janelas: nj, acima: acima, fundo: +fundo.toFixed(4), pico: +pico.toFixed(3), lim: +lim.toFixed(4) };
-  return acima >= 12 && pico > fundo * 5;
-}
+// A conversão para WAV 8 kHz mono (corte de silêncio, detecção de fala) é o módulo compartilhado js/audio_wav.mjs, o mesmo da nota por voz do app (#891).
 async function paraWav(blob) {
-  const ac = new (window.AudioContext || window.webkitAudioContext)();
-  let buf;
-  try { buf = await ac.decodeAudioData(await blob.arrayBuffer()); }
-  finally { ac.close().catch(() => {}); }
-  const taxa = 8000, src = buf.getChannelData(0), passo = buf.sampleRate / taxa, total = Math.floor(buf.duration * taxa);
-  const am = new Float32Array(total);
-  for (let i = 0; i < total; i++) {                                 // média de cada janela: evita chiado ao reduzir
-    const a = Math.floor(i * passo), b = Math.max(a + 1, Math.floor((i + 1) * passo));
-    let soma = 0; for (let k = a; k < b; k++) soma += src[k] || 0;
-    am[i] = Math.max(-1, Math.min(1, soma / (b - a)));
-  }
-  const semBip = am.subarray(Math.min(am.length, Math.floor(taxa * .15)));   // o começo pode ter o finzinho do bip de início
-  const ok = temVoz(semBip, taxa); diag('áudio', Object.assign({ s: +(am.length / taxa).toFixed(1), voz: ok }, temVoz.ult || {}));
-  if (!ok) { const e = new Error('não ouvi nada'); e.vazio = true; throw e; }
-  const fala = cortarSilencio(semBip, taxa), n = fala.length, out = new DataView(new ArrayBuffer(44 + n * 2));
-  let maxA = 0; for (let i = 0; i < n; i++) maxA = Math.max(maxA, Math.abs(fala[i]));
-  const ganho = maxA > 0 ? Math.min(10, .9 / maxA) : 1;          // fala baixinha sobe de volume: a IA ouve melhor
-  const str = (o, t) => { for (let i = 0; i < t.length; i++) out.setUint8(o + i, t.charCodeAt(i)); };
-  str(0, 'RIFF'); out.setUint32(4, 36 + n * 2, true); str(8, 'WAVE'); str(12, 'fmt '); out.setUint32(16, 16, true); out.setUint16(20, 1, true); out.setUint16(22, 1, true);
-  out.setUint32(24, taxa, true); out.setUint32(28, taxa * 2, true); out.setUint16(32, 2, true); out.setUint16(34, 16, true); str(36, 'data'); out.setUint32(40, n * 2, true);
-  for (let i = 0; i < n; i++) { const v = Math.max(-1, Math.min(1, fala[i] * ganho)); out.setInt16(44 + i * 2, v < 0 ? v * 0x8000 : v * 0x7fff, true); }
-  diag('envio', { s: +(n / taxa).toFixed(1), ganho: +ganho.toFixed(1) });
-  const u8 = new Uint8Array(out.buffer); let bin = ''; for (let i = 0; i < u8.length; i += 0x8000) bin += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
-  return { b64: btoa(bin), wav: new Blob([u8], { type: 'audio/wav' }) };
+  const { blobParaWav } = await import('../js/audio_wav.mjs');
+  return blobParaWav(blob, { diag, exigirVoz: true });
 }
 async function jsonComPrazo(url, opcoes, ms = 45000) {
   const ctrl = opcoes.signal ? null : new AbortController();

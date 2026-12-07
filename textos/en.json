@@ -2256,7 +2256,7 @@
         },
         "o_voz": {
           "t": "Speak the note",
-          "d": "Tap Speak the note, accept voice and AI if you have not yet, and speak for up to a minute. You can pause and cancel. The audio goes to Google only to become text; FlipKin does not keep it and Google keeps logs for up to 55 days. If you prefer, tap I'd rather type."
+          "d": "Tap Speak the note, accept voice and AI if you have not yet, and speak for up to a minute; the bars move with the volume of your voice and stay still while paused, and also when your device is set to reduced motion. You can pause and cancel. The audio goes to Google only to become text; FlipKin does not keep it and Google keeps logs for up to 55 days. If turning the speech into text fails, Try again sends the same recording again, without recording anew. If you prefer, tap I'd rather type."
         },
         "o_editor": {
           "t": "Write and Preview",
@@ -2314,6 +2314,7 @@
       "continuar": "Resume",
       "pronto": "Done",
       "escrevendo": "Writing your note…",
+      "preparando": "Opening the microphone… If the browser asks, allow the microphone.",
       "tentar": "Try again",
       "sem_conta": "To speak the note, sign in to your account.",
       "erro": {

@@ -1001,7 +1001,13 @@ blockquote.citacao p{margin:0}
 .nota-abrir{position:absolute;inset:0;width:100%;min-height:44px;border:0;background:transparent;border-radius:inherit;cursor:pointer}
 .nota-abrir:focus-visible{outline:2px solid var(--am);outline-offset:2px}
 .salvar-vazio,.btn[disabled]{opacity:.5}
-@media (prefers-reduced-motion:no-preference){.voz-caixa.gravando .voz-ponto,.voz-caixa:not(.erro):not(.pausado) .voz-ponto{animation:voz-pulso 1s ease-in-out infinite alternate}}
+@media (prefers-reduced-motion:no-preference){.voz-caixa:not(.erro):not(.pausado) .voz-ponto{animation:voz-pulso 1s ease-in-out infinite alternate}}
+.voz-ondas{display:flex;align-items:center;justify-content:center;gap:6px;height:36px}
+.voz-ondas i{display:block;width:6px;height:100%;border-radius:3px;background:var(--coral);transform:scaleY(.15);transform-origin:center}
+.voz-caixa.gravando .voz-ondas i{will-change:transform}
+@media (max-height:480px){.voz-ondas{height:24px}}
+.voz-caixa.pausado .voz-ondas i{background:#c9c2ff;transform:scaleY(.15)!important}
+@media (prefers-reduced-motion:reduce){.voz-caixa.gravando .voz-ondas i{transform:scaleY(.5)!important;transition:none}}
 @keyframes voz-pulso{from{opacity:1}to{opacity:.3}}
 .cartao.nota .comp-linha{position:relative;z-index:1}   /* o interruptor fica acima do botão que abre a nota (#811) */
 

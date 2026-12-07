@@ -2256,7 +2256,7 @@
         },
         "o_voz": {
           "t": "Decir la nota",
-          "d": "Toca Decir la nota, acepta la voz y la IA si aún no lo hiciste, y habla hasta un minuto. Puedes pausar y cancelar. El audio va a Google solo para convertirse en texto; FlipKin no lo guarda y Google guarda registros hasta 55 días. Si prefieres, toca Prefiero escribir."
+          "d": "Toca Decir la nota, acepta la voz y la IA si aún no lo hiciste, y habla hasta un minuto; las barras se mueven con el volumen de tu voz y quedan quietas en pausa, y también si tu dispositivo tiene el movimiento reducido. Puedes pausar y cancelar. El audio va a Google solo para convertirse en texto; FlipKin no lo guarda y Google guarda registros hasta 55 días. Si falla pasar la voz a texto, Intentar de nuevo envía la misma grabación otra vez, sin grabar de nuevo. Si prefieres, toca Prefiero escribir."
         },
         "o_editor": {
           "t": "Escribir y Ver",
@@ -2314,6 +2314,7 @@
       "continuar": "Continuar",
       "pronto": "Listo",
       "escrevendo": "Escribiendo tu nota…",
+      "preparando": "Abriendo el micrófono… Si el navegador lo pide, permite el micrófono.",
       "tentar": "Intentar de nuevo",
       "sem_conta": "Para decir la nota, entra con tu cuenta.",
       "erro": {
