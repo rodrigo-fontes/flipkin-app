@@ -585,7 +585,7 @@ blockquote.citacao p{margin:0}
 .xp .fraco{margin:0}
 .conta-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}.conta-stats .tile{padding:10px;min-width:0}.conta-stats .tile b{font-size:15px;overflow-wrap:anywhere}
 @media(max-width:420px){.conta-stats .tile.com-icone{flex-direction:column;text-align:center;gap:6px;padding:10px 4px}}
-@media (max-width:480px){.conta-nome{max-width:84px}}
+@media (max-width:1099px){.conta-nome{display:none}.conta-chip{padding:4px 8px}}
 .nav-fim .conta-chip{width:100%;max-width:none;margin-bottom:10px;justify-content:flex-start}
 .nav-fim .conta-nome{flex:1;text-align:left;max-width:none}
 
@@ -833,7 +833,7 @@ body.web .cp-berco{width:min(200px,80%)}
 .cons-estado[data-estado=sem_pilhas]{color:#ffd23f}
 .cons-estado[data-estado=sem_pilhas] i{background:#ffd23f;box-shadow:0 0 6px #ffd23f}
 .nav-fim .cons-estado{padding:0 12px 8px}
-@media (max-width:699px){.cons-estado span{max-width:84px;overflow:hidden;text-overflow:ellipsis}}
+@media (max-width:1099px){.cons-estado{white-space:normal;line-height:1.35;max-width:122px}.cons-estado i{flex:none}.cons-estado span{overflow-wrap:anywhere}}
 
 /* Ícones retrô nas ações principais e botões das folhas do tamanho do texto no computador (#704) */
 .btn .ico{width:16px;height:16px;border-radius:0;background:none;flex:none}
@@ -848,3 +848,15 @@ body.web .cp-berco{width:min(200px,80%)}
   .folha .btn.ghost.cheio{min-width:0}
   .folha .conta-itens .btn.cheio{width:100%;min-width:0}   /* o menu da conta mantém a coluna alinhada */
 }
+
+/* #713: barras de Números em cartão estreito: nome e contagem na primeira linha, barra embaixo (antes a barra sumia e a contagem soltava) */
+.hb{grid-template-columns:minmax(0,1fr) auto;gap:3px 10px}
+.hb span{grid-column:1;grid-row:1}
+.hb b{grid-column:2;grid-row:1}
+.hb i{grid-column:1 / -1;grid-row:2;min-width:4px}
+/* #713: Ajustes sem texto vazando: língua em colunas que cabem; cabeçalho do cartão quebra linha em vez de empilhar o selo sobre o título */
+.aj-lingua{grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}
+.aj-lingua button{min-width:0;letter-spacing:.02em}
+.aj-cab{flex-wrap:wrap;row-gap:6px}
+.aj-cab .rot{flex:1 1 90px;min-width:0}
+.aj-cab .st{margin-left:auto}
