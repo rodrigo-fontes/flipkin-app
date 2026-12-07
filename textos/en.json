@@ -75,7 +75,7 @@
   },
   "ajuda": {
     "titulo": "📚 <b>{marca} · help</b>",
-    "fale": "💬 Talk your way, by text, voice or photo:\n<code>read up to 150 of stoner</code>\n<code>already read sapiens</code>\nCommands with / are just shortcuts.",
+    "fale": "💬 Talk your way, by text, voice or photo:\n<code>read up to 150 of stoner</code>\n<code>already read sapiens</code>\nBefore saving anything, I confirm: tap Yes or Cancel.\nCommands with / are just shortcuts.",
     "registrar": "✏️ <b>LOGGING</b>",
     "registrar_pagina": "▪️ <code>120</code> · stopped at page 120 of the current book\n▪️ <code>120 yesterday</code> or <code>120 28/11</code> (day/month) · another day",
     "registrar_porcentagem": "▪️ <code>35%</code> · page from your e-reader's percentage\n▪️ <code>/li 120 hamlet</code> · picking the book",
@@ -232,6 +232,12 @@
     "meta_ano_50": "🎯 <b>Halfway to your yearly goal!</b> {feito} of {meta}.",
     "meta_ano_75": "🎯 <b>75% of your yearly goal!</b> {feito} of {meta}. Almost there.",
     "meta_ano_100": "🎉 <b>Yearly goal reached!</b> {feito} of {meta}."
+  },
+  "texto_livre": {
+    "entendi": "🤔 I understood: <code>{comando}</code>\nConfirm?",
+    "sim": "✅ Yes",
+    "cancelar": "✖️ Cancel",
+    "cancelado": "Okay, I did nothing."
   },
   "ritual": {
     "inicio": "🎬 <b>End-of-book ritual</b> · 3 questions (/pular to skip)",

@@ -75,7 +75,7 @@
   },
   "ajuda": {
     "titulo": "📚 <b>{marca} · ajuda</b>",
-    "fale": "💬 Fale do seu jeito, por texto, áudio ou foto:\n<code>li até a 150 do stoner</code>\n<code>já li sapiens</code>\nOs comandos com / são só atalhos.",
+    "fale": "💬 Fale do seu jeito, por texto, áudio ou foto:\n<code>li até a 150 do stoner</code>\n<code>já li sapiens</code>\nAntes de gravar algo, eu confirmo: toque em Sim ou Cancelar.\nOs comandos com / são só atalhos.",
     "registrar": "✏️ <b>REGISTRAR</b>",
     "registrar_pagina": "▪️ <code>120</code> · parei na página 120 do livro atual\n▪️ <code>120 ontem</code> ou <code>120 28/11</code> · em outro dia",
     "registrar_porcentagem": "▪️ <code>35%</code> · página pela porcentagem do leitor digital\n▪️ <code>/li 120 hamlet</code> · escolhendo o livro",
@@ -232,6 +232,12 @@
     "meta_ano_50": "🎯 <b>Metade da meta do ano!</b> {feito} de {meta}.",
     "meta_ano_75": "🎯 <b>75% da meta do ano!</b> {feito} de {meta}. Falta pouco.",
     "meta_ano_100": "🎉 <b>Meta do ano batida!</b> {feito} de {meta}."
+  },
+  "texto_livre": {
+    "entendi": "🤔 Entendi: <code>{comando}</code>\nConfirma?",
+    "sim": "✅ Sim",
+    "cancelar": "✖️ Cancelar",
+    "cancelado": "Tudo bem, não fiz nada."
   },
   "ritual": {
     "inicio": "🎬 <b>Ritual de fim de livro</b> · 3 perguntas (/pular para sair)",
