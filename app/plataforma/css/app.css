@@ -726,7 +726,20 @@ body.web .cp-berco{width:min(200px,80%)}
 .pf-cab{display:flex;align-items:center;gap:14px;margin-bottom:6px}.pf-cab h2{margin:0}.pf-cab .fraco{margin:2px 0 0}
 .pf-bloco{display:grid;gap:10px;padding:12px 0;border-top:1px solid rgba(255,255,255,.1)}
 .pf-bloco>.rot{display:flex;align-items:center;gap:8px;margin:0}.pf-bloco>.rot .ico{width:24px;height:24px}.pf-bloco>.rot .ico svg{width:16px;height:16px}
-.pf-salvar{position:sticky;bottom:0}
+.pf-abas{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 4px}
+.pf-abas button{display:grid;justify-items:center;gap:4px;padding:9px 4px 8px;background:rgba(255,255,255,.05);border:2px solid rgba(201,194,255,.25);border-radius:12px;color:#c9c2ff;font:inherit;cursor:pointer;transition:transform .12s,background .12s,border-color .12s}
+.pf-abas button b{font:11px var(--pixel);font-weight:400;letter-spacing:.04em}
+.pf-abas .pf-n{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:rgba(0,0,0,.28)}.pf-abas .pf-n .ico{width:22px;height:22px}.pf-abas .pf-n .ico svg{width:16px;height:16px}
+.pf-abas button[aria-selected=true]{background:#2f2a78;border-color:#ffd23f;color:#fff;box-shadow:3px 3px 0 #e85a3c;transform:translateY(-2px)}
+.pf-abas button[aria-selected=true] .pf-n{background:#14122e;box-shadow:0 0 0 2px #ffd23f}
+.pf-painel{display:none;padding:10px 0 4px}.pf-painel.on{display:block}
+.pf-dica{margin:0 0 10px}
+@media (max-height:780px){.pf-dica{display:none}.pf-abas{margin-top:8px}.pf-grade{gap:8px 12px}}
+.pf-grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.pf-grade .campo.largo{grid-column:1 / -1}
+.pf-pe{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1)}
+.pf-pe .btn{min-width:110px}.pf-pe [hidden]{display:none}
+@media (prefers-reduced-motion:no-preference){.pf-painel.on{animation:pf-entra .22s ease-out}@keyframes pf-entra{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}}
 @media(min-width:1100px){
   .aj-grade{grid-template-columns:1fr 1fr}
   .pf-nums{grid-template-columns:repeat(4,1fr)}

@@ -1591,6 +1591,13 @@
       "regra": "Finished books, reading days, plans, notes and achievements add points. Each day has a cap."
     },
     "perfil": {
+      "aba_voce": "You",
+      "aba_lugar": "Place",
+      "aba_rotina": "Routine",
+      "proximo": "Next",
+      "dica_voce": "How you appear in FlipKin.",
+      "dica_lugar": "Where you read. It sets your reminder time.",
+      "dica_rotina": "A small goal you can keep.",
       "titulo": "Your profile",
       "resumo": "{nome} · time zone {fuso}",
       "editar": "Edit profile",
@@ -1980,7 +1987,7 @@
         },
         "f_editar": {
           "t": "Edit profile",
-          "d": "Tap Edit profile to change the name, display name, language, time zone, daily goal and reminder time. Tap Save to apply."
+          "d": "Tap Edit profile. There are three tabs in sequence: You (name, display name, birth date and language), Place (city, country and time zone) and Routine (daily goal and reminder time). Use Next and Back, or tap a tab directly. On the last one, tap Save to apply."
         },
         "f_nivel": {
           "t": "Level and points",

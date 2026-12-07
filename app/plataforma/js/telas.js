@@ -1,15 +1,15 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=fb7521b';
-import * as D from './dados.js?v=fb7521b';
-import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=fb7521b';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=fb7521b';
-import { t, num, data, diasDaSemana } from './textos.js?v=fb7521b';
-import { esc } from './ui.js?v=fb7521b';
-import { ESPECIES } from '../../pets/especies.mjs?v=fb7521b';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=fb7521b';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=fb7521b';
-import { VERSAO_APP } from './versoes.mjs?v=fb7521b';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=ebbc9a1';
+import * as D from './dados.js?v=ebbc9a1';
+import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=ebbc9a1';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=ebbc9a1';
+import { t, num, data, diasDaSemana } from './textos.js?v=ebbc9a1';
+import { esc } from './ui.js?v=ebbc9a1';
+import { ESPECIES } from '../../pets/especies.mjs?v=ebbc9a1';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=ebbc9a1';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=ebbc9a1';
+import { VERSAO_APP } from './versoes.mjs?v=ebbc9a1';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -258,19 +258,24 @@ export function perfilFolha(E, pf) {
   if (pf.fuso && !zonas.includes(pf.fuso)) zonas.unshift(pf.fuso);
   const horas = [...Array(24).keys()];
   const n = E.nivel, nome = pf.nome || E.pessoa.nome || '—';
+  const aba = Math.max(0, Math.min(2, Number(pf.aba) || 0)), banco = E.fonte === 'banco';
+  const campo = (rot, html, largo) => `<label class="campo${largo ? ' largo' : ''}"><span class="rot">${esc(rot)}</span>${html}</label>`;
+  const abas = [['lapis', '#ffd23f', 'app.perfil.aba_voce'], ['mapa', '#7be0a4', 'app.perfil.aba_lugar'], ['alvo', '#ff8a6b', 'app.perfil.aba_rotina']];
+  const painel = (i, dica, miolo) => `<div class="pf-painel${i === aba ? ' on' : ''}" role="tabpanel" id="pfp${i}" aria-labelledby="pfa${i}" data-painel="${i}"><p class="fraco pf-dica">${esc(t(dica))}</p><div class="pf-grade">${miolo}</div></div>`;
   return `<div class="pf-cab">${seloNivel(n ? n.nivel : 1, 56)}<div><h2>${esc(t('app.perfil.titulo'))}</h2><p class="fraco">${esc(nome)}</p></div></div>
-    <div class="pf-bloco"><p class="rot">${ico('lapis', '#c9c2ff')}${esc(t('app.perfil.conta'))}</p>
-    <label class="campo"><span class="rot">${esc(t('app.perfil.nome'))}</span><input class="lcdin" data-campo="pf_nome" maxlength="60" value="${esc(pf.nome)}"></label>
-    ${E.fonte === 'banco' ? `<label class="campo"><span class="rot">${esc(t('app.perfil.apelido'))}</span><input class="lcdin" data-campo="pf_apelido" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="pf_apelido_msg" value="${esc(pf.apelido || '')}"><small id="pf_apelido_msg" class="fraco" role="status">${esc(t('app.perfil.apelido_dica'))}</small></label>` : ''}
-    ${E.fonte === 'banco' ? `<label class="campo"><span class="rot">${esc(t('app.perfil.nascimento'))}</span><input class="lcdin" data-campo="pf_nascimento" type="date" min="1900-01-01" autocomplete="bday" value="${esc(pf.nascimento || '')}"></label>
-    <label class="campo"><span class="rot">${esc(t('app.perfil.cidade'))}</span><input class="lcdin" data-campo="pf_cidade" maxlength="80" autocomplete="address-level2" value="${esc(pf.cidade || '')}"></label>
-    <label class="campo"><span class="rot">${esc(t('app.perfil.pais'))}</span><input class="lcdin" data-campo="pf_pais" maxlength="60" autocomplete="country-name" value="${esc(pf.pais || '')}"></label>` : ''}</div>
-    <div class="pf-bloco"><p class="rot">${ico('globo', '#c9c2ff')}${esc(t('app.ajustes.lingua'))}</p>${escolhaLingua(pf.lingua, 'pf_lingua')}
-    <label class="campo"><span class="rot">${esc(t('app.perfil.fuso'))}</span><select class="lcdin" data-campo="pf_fuso">${zonas.map((z) => `<option value="${esc(z)}"${z === pf.fuso ? ' selected' : ''}>${esc(z)}</option>`).join('')}</select></label></div>
-    <div class="pf-bloco"><p class="rot">${ico('alvo', '#ffd23f')}${esc(t('app.perfil.meta'))}</p>${escolhaMeta(pf.meta, 'pf_meta_rapida')}
-    <label class="campo"><input class="lcdin" data-campo="pf_meta" type="number" min="1" max="1440" inputmode="numeric" aria-label="${esc(t('app.perfil.meta'))}" placeholder="${esc(t('app.perfil.sem_meta'))}" value="${esc(pf.meta)}"></label>
-    <label class="campo"><span class="rot">${esc(t('app.perfil.lembrete'))}</span><select class="lcdin" data-campo="pf_lembrete"><option value="">${esc(t('app.perfil.sem_lembrete'))}</option>${horas.map((h) => `<option value="${h}"${String(h) === String(pf.lembrete) ? ' selected' : ''}>${String(h).padStart(2, '0')}:00</option>`).join('')}</select></label></div>
-    <button class="btn cheio pf-salvar" data-acao="pf_salvar">${esc(t('app.perfil.salvar'))}</button>`;
+    <div class="pf-abas" role="tablist" aria-label="${esc(t('app.perfil.titulo'))}">${abas.map(([k, cor, rot], i) => `<button role="tab" id="pfa${i}" aria-controls="pfp${i}" aria-selected="${i === aba}" data-acao="pf_aba" data-arg="${i}"><span class="pf-n">${ico(k, cor)}</span><b>${esc(t(rot))}</b></button>`).join('')}</div>
+    ${painel(0, 'app.perfil.dica_voce', campo(t('app.perfil.nome'), `<input class="lcdin" data-campo="pf_nome" aria-label="${esc(t('app.perfil.nome'))}" maxlength="60" value="${esc(pf.nome)}">`, !banco)
+      + (banco ? campo(t('app.perfil.nascimento'), `<input class="lcdin" data-campo="pf_nascimento" aria-label="${esc(t('app.perfil.nascimento'))}" type="date" min="1900-01-01" autocomplete="bday" value="${esc(pf.nascimento || '')}">`) : '')
+      + (banco ? `<label class="campo largo"><span class="rot">${esc(t('app.perfil.apelido'))}</span><input class="lcdin" data-campo="pf_apelido" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="pf_apelido_msg" value="${esc(pf.apelido || '')}"><small id="pf_apelido_msg" class="fraco" role="status">${esc(t('app.perfil.apelido_dica'))}</small></label>` : '')
+      + `<div class="campo largo"><span class="rot">${esc(t('app.ajustes.lingua'))}</span>${escolhaLingua(pf.lingua, 'pf_lingua')}</div>`)}
+    ${painel(1, 'app.perfil.dica_lugar', (banco ? campo(t('app.perfil.cidade'), `<input class="lcdin" data-campo="pf_cidade" aria-label="${esc(t('app.perfil.cidade'))}" maxlength="80" autocomplete="address-level2" value="${esc(pf.cidade || '')}">`)
+        + campo(t('app.perfil.pais'), `<input class="lcdin" data-campo="pf_pais" aria-label="${esc(t('app.perfil.pais'))}" maxlength="60" autocomplete="country-name" value="${esc(pf.pais || '')}">`) : '')
+      + campo(t('app.perfil.fuso'), `<select class="lcdin" data-campo="pf_fuso" aria-label="${esc(t('app.perfil.fuso'))}">${zonas.map((z) => `<option value="${esc(z)}"${z === pf.fuso ? ' selected' : ''}>${esc(z)}</option>`).join('')}</select>`, true))}
+    ${painel(2, 'app.perfil.dica_rotina', `<div class="campo largo"><span class="rot">${esc(t('app.perfil.meta'))}</span>${escolhaMeta(pf.meta, 'pf_meta_rapida')}<input class="lcdin" data-campo="pf_meta" type="number" min="1" max="1440" inputmode="numeric" aria-label="${esc(t('app.perfil.meta'))}" placeholder="${esc(t('app.perfil.sem_meta'))}" value="${esc(pf.meta)}"></div>`
+      + campo(t('app.perfil.lembrete'), `<select class="lcdin" data-campo="pf_lembrete" aria-label="${esc(t('app.perfil.lembrete'))}"><option value="">${esc(t('app.perfil.sem_lembrete'))}</option>${horas.map((h) => `<option value="${h}"${String(h) === String(pf.lembrete) ? ' selected' : ''}>${String(h).padStart(2, '0')}:00</option>`).join('')}</select>`, true))}
+    <div class="pf-pe"><button class="btn ghost" data-acao="pf_aba" data-arg="${aba - 1}" data-nav="volta"${aba === 0 ? ' hidden' : ''}>${esc(t('app.geral.voltar'))}</button>
+      <button class="btn" data-acao="pf_aba" data-arg="${aba + 1}" data-nav="proximo"${aba === 2 ? ' hidden' : ''}>${esc(t('app.perfil.proximo'))}</button>
+      <button class="btn pf-salvar" data-acao="pf_salvar" data-nav="salvar"${aba === 2 ? '' : ' hidden'}>${esc(t('app.perfil.salvar'))}</button></div>`;
 }
 // Folha de importação (só web, com os dados conectados): escolher o arquivo, ver a prévia, confirmar.
 export function importar(E, imp) {

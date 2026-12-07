@@ -1591,6 +1591,13 @@
       "regra": "Libros terminados, días de lectura, planes, notas y logros suman puntos. Cada día tiene un tope."
     },
     "perfil": {
+      "aba_voce": "Tú",
+      "aba_lugar": "Lugar",
+      "aba_rotina": "Rutina",
+      "proximo": "Siguiente",
+      "dica_voce": "Cómo apareces en FlipKin.",
+      "dica_lugar": "Dónde lees. Ayuda con la hora del recordatorio.",
+      "dica_rotina": "Una meta pequeña que puedas cumplir.",
       "titulo": "Tu perfil",
       "resumo": "{nome} · zona horaria {fuso}",
       "editar": "Editar perfil",
@@ -1980,7 +1987,7 @@
         },
         "f_editar": {
           "t": "Editar perfil",
-          "d": "Toca Editar perfil para cambiar el nombre, el nombre para mostrar, el idioma, la zona horaria, la meta diaria y la hora del recordatorio. Toca Guardar para aplicar."
+          "d": "Toca Editar perfil. Son tres pestañas en secuencia: Tú (nombre, nombre visible, nacimiento e idioma), Lugar (ciudad, país y huso) y Rutina (meta diaria y hora del recordatorio). Usa Siguiente y Volver, o toca la pestaña. En la última, toca Guardar para aplicar."
         },
         "f_nivel": {
           "t": "Nivel y puntos",
