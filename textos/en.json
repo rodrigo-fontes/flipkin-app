@@ -2103,12 +2103,12 @@
           "d": "Below the case are the sections with the books, what is already read and the expected end date. Tap a book to open its sheet."
         },
         "f_google": {
-          "t": "Link Google",
-          "d": "Next to Google, tap Link to connect your Google account to this one (you need to be signed in by e-mail). After that, signing in with Google opens the same account."
+          "t": "Sign in with Google",
+          "d": "If the account has an e-mail, Google next to it signs in with the Google account of that same e-mail and merges everything into this account. Without an e-mail, add one first."
         },
         "j_google": {
           "t": "Google",
-          "d": "Connects your Google account to this one so you can sign in with it too. Optional, and in the same place as Telegram."
+          "d": "Merges your Google account into this one (it must be the Google account of the same e-mail) so you can sign in with it too. It sits next to Telegram."
         }
       }
     },
@@ -2120,12 +2120,10 @@
       "nota": "Send cartridge sends a copy of the roadmap, without your readings, to another person."
     },
     "google": {
-      "vincular": "Link Google",
-      "vinculado": "Google linked. You can now sign in with it too.",
-      "texto_vincular": "Link your Google account to sign in with it, on the same account. Optional.",
+      "entrar": "Sign in with Google",
+      "texto_juntar": "To also sign in with Google, use the Google account for {email}: the accounts merge on their own. With a different e-mail, Google would open a separate account.",
       "texto_vinculado": "You can sign in with Google, on the same account.",
-      "desligado": "Linking a different Google account is not available yet. Try signing in with the Google account that uses the same e-mail.",
-      "falhou": "Could not link Google right now. Try again in a moment.",
+      "texto_sem_email": "To connect Google, first add your e-mail to this account.",
       "titulo": "GOOGLE"
     }
   },

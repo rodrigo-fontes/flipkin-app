@@ -2,7 +2,7 @@
 // token de uso único no fragmento do endereço (#entrar=…), o app o troca por uma sessão (função `conta`) e a guarda só neste
 // aparelho. O bot e o app se ligam por um botão: o app pede um código curto (função `vinculo`) e abre o Telegram com ele.
 // Tudo aqui é puro: o `fetch` e o armazenamento entram como argumento, para testar sem rede.
-import { BANCOS } from './banco.js?v=d0fcb1b';
+import { BANCOS } from './banco.js?v=7b28ced';
 
 const SESSAO = 'flipkin.sessao', QUAL = 'flipkin.banco', VINCULAR = 'flipkin.vincular';
 const LINGUAS = ['pt', 'en', 'es'];
@@ -154,7 +154,3 @@ export async function codigoTelegram(acesso, buscar = globalThis.fetch, armazem 
 export const telegramLigado = (acesso, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'vinculo', { acao: 'ligado' }, buscar, armazem).then((d) => d.ligado === true);
 export const entrarComCodigo = (acesso, codigo, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'vinculo', { acao: 'entrar', codigo }, buscar, armazem).then((d) => d.resultado);
 export const desligarTelegram = (acesso, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'vinculo', { acao: 'desligar' }, buscar, armazem).then(() => true);
-
-// Vincular o Google a esta conta (#693): a função pede ao Auth o endereço do Google; o app leva a pessoa até lá e ela volta com a sessão.
-// Só vale para quem entrou por conta (sessão). `voltar` é o endereço do próprio app.
-export const vincularGoogle = (acesso, voltar, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'conta', { acao: 'google_vincular', voltar: String(voltar || '').split(/[?#]/)[0] }, buscar, armazem).then((d) => d.url);

@@ -2103,12 +2103,12 @@
           "d": "Abaixo da capinha estão as seções com os livros, o que já foi lido e a data prevista de término. Toque num livro para abrir a ficha."
         },
         "f_google": {
-          "t": "Vincular Google",
-          "d": "Em Vincular, ao lado de Google, você liga o seu Google a esta conta (precisa estar entrando por e-mail). Depois, entrar com o Google abre a mesma conta."
+          "t": "Entrar com o Google",
+          "d": "Se a conta tem e-mail, Google ao lado entra com o Google do mesmo e-mail e junta tudo na mesma conta. Sem e-mail, adicione primeiro."
         },
         "j_google": {
           "t": "Google",
-          "d": "Liga o seu Google a esta conta para entrar por ele também. É opcional e fica no mesmo lugar do Telegram."
+          "d": "Junta o seu Google a esta conta (precisa ser o Google do mesmo e-mail) para entrar por ele também. Fica no mesmo lugar do Telegram."
         }
       }
     },
@@ -2120,12 +2120,10 @@
       "nota": "Enviar cartucho manda uma cópia do roteiro, sem as suas leituras, para outra pessoa."
     },
     "google": {
-      "vincular": "Vincular Google",
-      "vinculado": "Google vinculado. Agora você também pode entrar por ele.",
-      "texto_vincular": "Vincule o seu Google para entrar por ele, na mesma conta. É opcional.",
+      "entrar": "Entrar com o Google",
+      "texto_juntar": "Para entrar também com o Google, use o Google do e-mail {email}: as contas se juntam sozinhas. Com outro e-mail, o Google abriria outra conta.",
       "texto_vinculado": "Você pode entrar com o Google, na mesma conta.",
-      "desligado": "Ainda não dá para vincular outro Google nesta conta. Tente entrar com o Google do mesmo e-mail.",
-      "falhou": "Não foi possível vincular o Google agora. Tente de novo em instantes.",
+      "texto_sem_email": "Para juntar o Google, primeiro adicione o seu e-mail à conta.",
       "titulo": "GOOGLE"
     }
   },
