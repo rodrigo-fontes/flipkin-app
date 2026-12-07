@@ -1,15 +1,15 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=14681cb';
-import * as D from './dados.js?v=14681cb';
-import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=14681cb';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=14681cb';
-import { t, num, data, diasDaSemana } from './textos.js?v=14681cb';
-import { esc } from './ui.js?v=14681cb';
-import { ESPECIES } from '../../pets/especies.mjs?v=14681cb';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=14681cb';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=14681cb';
-import { VERSAO_APP } from './versoes.mjs?v=14681cb';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=40bcc33';
+import * as D from './dados.js?v=40bcc33';
+import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=40bcc33';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=40bcc33';
+import { t, num, data, diasDaSemana } from './textos.js?v=40bcc33';
+import { esc } from './ui.js?v=40bcc33';
+import { ESPECIES } from '../../pets/especies.mjs?v=40bcc33';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=40bcc33';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=40bcc33';
+import { VERSAO_APP } from './versoes.mjs?v=40bcc33';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -891,7 +891,8 @@ function ajustes(E) {
       : `<p class="fraco">${esc(t('app.ajustes.fonte_exemplo'))}</p>${linhaAcao('sair', t('app.ajustes.recomecar'), '', 'recomecar', '', true)}`}</section>`;
   const avisoInstalar = naoAvisarInstalarE(E);
   const sobre = `<section class="cartao aj-lista"><p class="rot">${esc(t('app.ajustes.g_sobre'))}</p>
-      <a class="aj-linha" href="mailto:compliance@flipkin.com.br">${ico('email', '#c9c2ff')}<span class="aj-txt"><b>${esc(t('app.ajustes.contato'))}</b><small>${esc(t('app.ajustes.contato_texto'))}</small></span>${chevron}</a>
+      <a class="aj-linha" href="mailto:contato@flipkin.com.br">${ico('email', '#c9c2ff')}<span class="aj-txt"><b>${esc(t('app.ajustes.contato'))}</b><small>${esc(t('app.ajustes.contato_texto'))}</small></span>${chevron}</a>
+      <a class="aj-linha" href="mailto:compliance@flipkin.com.br">${ico('cadeado', '#c9c2ff')}<span class="aj-txt"><b>${esc(t('app.ajustes.compliance'))}</b><small>${esc(t('app.ajustes.compliance_texto'))}</small></span>${chevron}</a>
       ${linhaAcao('cadeado', t('app.privacidade.titulo'), t('app.privacidade.botao'), 'privacidade')}${linhaAcao('info', t('app.licencas.titulo'), t('app.licencas.botao'), 'licencas')}
       <button class="aj-linha" role="switch" aria-checked="${!avisoInstalar}" data-acao="aviso_instalar_alternar">${ico('sino', '#c9c2ff')}<span class="aj-txt"><b>${esc(t('app.aviso.titulo'))}</b><small>${esc(t('app.aviso.instalar_texto'))}</small></span><span class="sw" aria-hidden="true"><i></i></span></button>
       ${linhaInfo('mais', t('app.ajustes.versao'), 'v' + VERSAO_APP, 'versaoDoApp')}
