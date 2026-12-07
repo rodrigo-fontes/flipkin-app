@@ -1,25 +1,25 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=74db861';
-import * as T from './telas.js?v=74db861';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=74db861';
-import { cartuchosLiberados } from './recursos.mjs?v=74db861';
-import { apelidoValido } from './apelido.mjs?v=74db861';
-import { abrirCaixa } from './caixa.mjs?v=74db861';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=74db861';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=74db861';
-import { ESPECIES } from '../../pets/especies.mjs?v=74db861';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=74db861';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=74db861';
-import * as Estojo from './estojo.js?v=74db861';
-import * as C from './conta.js?v=74db861';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=74db861';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=74db861';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=74db861';
-import { telaDaAjuda } from './ajuda.mjs?v=74db861';
-import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=74db861';
-import { passosDaTela } from './guia.mjs?v=74db861';
-import * as AS from './assistente.js?v=74db861';
-import { trocarEncarte, definirPaisAutor, lerChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=74db861';
+import * as D from './dados.js?v=3d4e050';
+import * as T from './telas.js?v=3d4e050';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=3d4e050';
+import { cartuchosLiberados } from './recursos.mjs?v=3d4e050';
+import { apelidoValido } from './apelido.mjs?v=3d4e050';
+import { abrirCaixa } from './caixa.mjs?v=3d4e050';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som } from './ui.js?v=3d4e050';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=3d4e050';
+import { ESPECIES } from '../../pets/especies.mjs?v=3d4e050';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=3d4e050';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=3d4e050';
+import * as Estojo from './estojo.js?v=3d4e050';
+import * as C from './conta.js?v=3d4e050';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=3d4e050';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=3d4e050';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=3d4e050';
+import { telaDaAjuda } from './ajuda.mjs?v=3d4e050';
+import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=3d4e050';
+import { passosDaTela } from './guia.mjs?v=3d4e050';
+import * as AS from './assistente.js?v=3d4e050';
+import { trocarEncarte, definirPaisAutor, lerChave, esquecerChave, buscarEstado, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, anotar, favoritar, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=3d4e050';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -95,6 +95,7 @@ LARGA.addEventListener('change', () => { if (V.aba === 'console' && naWeb()) V.a
 // Até a entrada ser decidida (login guardado, link ou tela de cadastro) nada de app desenhado: antes, sem login, o app aparecia
 // com dados de exemplo por um instante e só depois vinha a tela de entrada (relato do Rodrigo, 06/12).
 let pronto = false;
+let telaChave = null, telaHtml = null;
 function desenhar(manterRolagem = false) {
   if (!pronto) return;
   atualizarPilula();
@@ -116,7 +117,12 @@ function desenhar(manterRolagem = false) {
   document.body.classList.toggle('com-console', web && E.console.usar);
   const html = { painel: () => T.painel(E, recebidosN()), estante: () => T.estante(E, V), roteiro: () => (V.sub === 'novo' ? T.novoRoteiro(E, V.novo) : V.sub === 'cartucho' && T.cartuchoPagina(E, V.rot, textos, V.capa, recebidosN()) ? T.cartuchoPagina(E, V.rot, textos, V.capa, recebidosN()) : T.roteiroTela(E, V.rot, textos, recebidosN())),
     mapa: () => T.mapa(E), estatisticas: () => T.estatisticas(E), mais: () => T.mais(E, V.sub, { ...V, conta: contaInfo, banco: bancoDoLink() }) }[V.aba]();
-  $('#tela').innerHTML = html; $('#tela').scrollTop = rolagem; pintarMini();
+  // Sem tremida (#770): Perfil e Ajustes recebem várias leituras assíncronas (Telegram, uso, conta, aceites) e cada uma redesenhava a tela inteira,
+  // piscando e voltando ao topo. HTML idêntico não troca nada; na mesma tela (fora da Estante, onde filtrar volta ao topo) a rolagem fica onde estava.
+  const chaveTela = V.aba + '|' + V.sub, mesmaTela = chaveTela === telaChave && V.aba !== 'estante';
+  if (chaveTela === telaChave && html === telaHtml) pintarMini();
+  else { const topo = $('#tela').scrollTop; $('#tela').innerHTML = html; $('#tela').scrollTop = manterRolagem ? rolagem : mesmaTela ? topo : 0; pintarMini(); }
+  telaChave = chaveTela; telaHtml = html;
   if (V.aba === 'estante') completarCapas();
 }
 function ir(aba, sub = null) {
@@ -1230,6 +1236,7 @@ addEventListener('message', async (e) => {
   aplicarAnimacoes(document, animacoesLigadas(localStorage, !!(globalThis.matchMedia && globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches)));
   await carregarTextos((navigator.language || 'pt').slice(0, 2));   // os avisos de erro do banco precisam do catálogo já carregado (antes saíam como APP.AJUSTES.…)
   // Com login guardado (ou link de entrada), ler o banco leva alguns segundos: até lá a tela não pode ficar vazia (relato do Rodrigo, 06/12).
+  telaChave = null; telaHtml = null;   // a tela de abertura apagou o conteúdo: o próximo desenho é completo
   $('#tela').innerHTML = '<div class="abrindo" role="status" aria-label="FlipKin">' + LIVRO_ABRINDO + '<div class="logo"><p class="word">FlipKin</p><span class="bars"><i></i><i></i><i></i><i></i></span></div></div>';
   if (link.entrar) await entrarPeloLink(link.entrar);
   else if (link.google) await entrarPeloGoogle({ sessao: link.google.sessao, banco: link.banco || C.bancoSalvo() });
