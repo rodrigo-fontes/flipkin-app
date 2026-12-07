@@ -1,18 +1,18 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=179888e';
-import * as D from './dados.js?v=179888e';
-import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=179888e';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=179888e';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=179888e';
-import { animacoesLigadas } from './animacoes.mjs?v=179888e';
-import { sonsLigados } from './sons.mjs?v=179888e';
-import { esc } from './ui.js?v=179888e';
-import { ESPECIES } from '../../pets/especies.mjs?v=179888e';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=179888e';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=179888e';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=179888e';
-import { VERSAO_APP } from './versoes.mjs?v=179888e';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=76ee624';
+import * as D from './dados.js?v=76ee624';
+import { CODIGOS_PAIS, nomePaisDe } from './paises.mjs?v=76ee624';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=76ee624';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=76ee624';
+import { animacoesLigadas } from './animacoes.mjs?v=76ee624';
+import { sonsLigados } from './sons.mjs?v=76ee624';
+import { esc } from './ui.js?v=76ee624';
+import { ESPECIES } from '../../pets/especies.mjs?v=76ee624';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=76ee624';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=76ee624';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=76ee624';
+import { VERSAO_APP } from './versoes.mjs?v=76ee624';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -870,13 +870,39 @@ export function mais(E, sub, estado = {}) {
     ${it('conquistas', t('app.conquistas.titulo'), t('app.conquistas.de', { n: num(E.conquistas.filter((c) => c.ganha).length), total: num(E.conquistas.length) }))}
     ${forma === 'web' ? '' : it('retrospectiva', t('app.retro.titulo'), t('app.retro.so_web'))}${forma === 'web' ? '' : it('estatisticas', t('app.estatisticas.titulo'), t('app.estatisticas.so_web'))}</div>`;
 }
+// Mural (#810): a citação tem texto fixo (palavra do autor). No cartão: favoritar (estrela) e "opções" (cor e apagar); a cor
+// também vai em texto para leitor de tela; "p." só quando a posição é número, nada quando está vazia.
+const FITAS = { amarelo: '#ffd23f', verde: '#4fae32', rosa: '#ff6fae', azul: '#3aa6e8' };
+const corCit = (c) => (FITAS[c.cor] ? c.cor : 'amarelo');
+export function posicaoCitacao(c) {
+  if (c.pagina != null && c.pagina !== '' && Number.isFinite(+c.pagina)) return t('app.mural.pagina', { n: num(+c.pagina) });
+  return c.posicao ? String(c.posicao) : '';
+}
 function mural(E, filtro) {
-  const fitas = { amarelo: '#ffd23f', verde: '#4fae32', rosa: '#ff6fae', azul: '#3aa6e8' };
   const ls = E.citacoes.filter((c) => filtro !== 'favoritas' || c.favorita);
   return topo(E, t('app.mural.titulo'), t('app.mural.sub', { n: num(E.citacoes.length) }, E.citacoes.length), 'mais') + `<div class="miolo">
     <div class="chips"><button class="chip" aria-pressed="${filtro === 'todas'}" data-acao="fmural" data-arg="todas">${esc(t('app.mural.todas'))}</button><button class="chip" aria-pressed="${filtro === 'favoritas'}" data-acao="fmural" data-arg="favoritas">${esc(t('app.mural.favoritas'))}</button></div>
-    ${!ls.length ? vazio('mural', '#ffd23f', t('app.mural.vazio')) : ''}<div class="mural-grade">${ls.map((c) => { const l = D.livro(E, c.livro_id) || { titulo: '' }; return `<figure class="papel"><span class="fita" style="background:${fitas[c.cor] || '#ffd23f'}"></span><blockquote>${esc(c.texto)}</blockquote><figcaption><span>${esc(l.titulo.toUpperCase())}${c.pagina ? ' · ' + esc(t('app.notas.pagina', { n: num(c.pagina) })) : ''}</span><button class="estrela" data-acao="fav" data-arg="${c.id}" aria-pressed="${!!c.favorita}" aria-label="${esc(t('app.mural.favorita'))}">${c.favorita ? '★' : '☆'}</button></figcaption></figure>`; }).join('')}</div>
+    ${!ls.length ? vazio('mural', '#ffd23f', t('app.mural.vazio')) : ''}<div class="mural-grade">${ls.map((c) => {
+      const l = D.livro(E, c.livro_id) || { titulo: '' }, cor = corCit(c), pos = posicaoCitacao(c), nomeCor = t('app.mural.cor_nome.' + cor);
+      return `<figure class="papel"><span class="fita" style="background:${FITAS[cor]}" aria-hidden="true"></span><blockquote>${esc(c.texto)}</blockquote><figcaption><span>${esc(l.titulo.toUpperCase())}${pos ? ' · ' + esc(pos) : ''}<span class="so-leitor"> · ${esc(t('app.mural.cor_rotulo', { cor: nomeCor }))}</span></span><span class="papel-acoes"><button class="estrela" data-acao="fav" data-arg="${c.id}" aria-pressed="${!!c.favorita}" aria-label="${esc(t('app.mural.favorita'))}">${c.favorita ? '★' : '☆'}</button><button class="papel-mais" data-acao="cit_opcoes" data-arg="${c.id}" aria-label="${esc(t('app.mural.opcoes'))}" title="${esc(t('app.mural.opcoes'))}">⋯</button></span></figcaption></figure>`;
+    }).join('')}</div>
     <button class="convite" data-acao="nova" data-arg="citacao">📷 <span class="fraco">${esc(t('app.mural.foto'))}</span></button></div>`;
+}
+// Opções de uma citação: o texto aparece como está (não se edita), a cor (com o nome) e apagar.
+export function citacaoFolha(E, cit) {
+  const c = E.citacoes.find((x) => x.id === cit.id); if (!c) return `<p class="fraco">${esc(t('app.mural.sumiu'))}</p>`;
+  const l = D.livro(E, c.livro_id) || { titulo: '' }, cor = corCit(c), pos = posicaoCitacao(c);
+  return `<h2>${esc(t('app.mural.opcoes_titulo'))}</h2>
+    <figure class="papel cit-previa"><span class="fita" style="background:${FITAS[cor]}" aria-hidden="true"></span><blockquote>${esc(c.texto)}</blockquote><figcaption><span>${esc(l.titulo.toUpperCase())}${pos ? ' · ' + esc(pos) : ''}</span></figcaption></figure>
+    <p class="fraco">${esc(t('app.mural.texto_fixo'))}</p>
+    <p class="rot">${esc(t('app.mural.cor'))}</p>
+    <div class="chips cit-cores" role="group" aria-label="${esc(t('app.mural.cor'))}">${D.CORES_CITACAO.map((k) => `<button class="chip cit-cor" aria-pressed="${cor === k}" data-acao="cit_cor" data-arg="${k}"><i style="background:${FITAS[k]}" aria-hidden="true"></i>${esc(t('app.mural.cor_nome.' + k))}</button>`).join('')}</div>
+    <button class="btn perigo" data-acao="cit_apagar_abrir">${esc(t('app.mural.apagar'))}</button>`;
+}
+// Confirmação de apagar: não dá para desfazer; o botão só acende depois da espera (app.js conta os segundos).
+export function citacaoApagarFolha(E, cit, segundos) {
+  return `<h2>${esc(t('app.mural.apagar_titulo'))}</h2><p class="fraco" role="alert">${esc(t('app.mural.apagar_texto'))}</p>
+    <div class="linha" style="gap:10px"><button class="btn ghost sm" data-acao="fechar" style="flex:1">${esc(t('app.geral.cancelar'))}</button><button class="btn sm perigo" data-acao="cit_apagar_ok" style="flex:1" disabled>${esc(t('app.mural.apagar_espera', { n: num(segundos) }))}</button></div>`;
 }
 const naoAvisarInstalarE = (E) => E.fonte === 'banco' ? ((E.pessoa && E.pessoa.avisos_dispensados) || []).includes('instalar_roteiro') : (() => { try { return localStorage.getItem('flipkin.nao_avisar_instalar') === '1'; } catch (e) { return false; } })();
 // Painel de uso do dono (#574): só aparece quando o servidor devolveu os números (só para o e-mail do dono).
@@ -979,8 +1005,11 @@ export function novaNota(E, nova) {
     ${cit ? `<button class="btn ghost sm" data-acao="foto">${esc(t('app.nova.foto'))}</button>
       ${nova.foto ? `<p class="fraco">${esc(t('app.nova.foto_dica'))}</p><div class="chips">${Object.keys(CORES_MARCA).map((c) => `<button class="chip" aria-pressed="${nova.cor === c}" data-acao="cor" data-arg="${c}">${esc(t('app.nova.cor_' + c))}</button>`).join('')}</div>
         <div class="marca-texto" style="--hl:${CORES_MARCA[nova.cor]}">${E.paginaFoto.map((s, i) => `<span data-acao="linha" data-arg="${i}" class="${nova.linhas.includes(i) ? 'on' : ''}">${esc(s)}</span>`).join('')}</div>` : ''}` : ''}
-    <label class="campo"><span class="rot">${esc(t(cit ? 'app.nova.trecho' : 'app.nova.sua_nota'))}</span><textarea class="lcdin" data-campo="nova_texto" rows="4">${esc(nova.texto || '')}</textarea></label>
-    <label class="campo"><span class="rot">${esc(t('app.nova.pagina'))}</span><input class="lcdin" data-campo="nova_pagina" type="number" inputmode="numeric" value="${esc(nova.pagina || '')}"></label>
+    ${/* #810: a caixa livre do trecho fica até a entrada por foto (#812) chegar; sem ela o app não teria como criar citação.
+         Ela só cria: depois de guardada, a citação não se edita (o banco recusa mudar o texto) e tem o teto de 1.000 caracteres. */ ''}
+    <label class="campo"><span class="rot">${esc(t(cit ? 'app.nova.trecho' : 'app.nova.sua_nota'))}</span><textarea class="lcdin" data-campo="nova_texto" rows="4"${cit ? ' aria-describedby="nova_texto_conta"' : ''}>${esc(nova.texto || '')}</textarea>${cit ? `<small class="fraco contador${String(nova.texto || '').length > D.TETO_CITACAO ? ' erro' : ''}" id="nova_texto_conta" data-contador="nova_texto" aria-live="polite">${esc(t('app.nova.contador', { n: num(String(nova.texto || '').length), max: num(D.TETO_CITACAO) }))}</small>` : ''}</label>
+    ${cit ? `<label class="campo"><span class="rot">${esc(t('app.nova.posicao'))}</span><input class="lcdin" data-campo="nova_pagina" type="text" maxlength="40" autocomplete="off" value="${esc(nova.pagina || '')}"></label>`
+      : `<label class="campo"><span class="rot">${esc(t('app.nova.pagina'))}</span><input class="lcdin" data-campo="nova_pagina" type="number" inputmode="numeric" value="${esc(nova.pagina || '')}"></label>`}
     <button class="btn cheio" data-acao="salvar_nova">${esc(t('app.geral.salvar'))}</button>`;
 }
 export function confirmarTirar() {

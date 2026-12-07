@@ -2,9 +2,9 @@
 // no git deste repositório desde a #254; nasceu do roteiro-de-leitura-bot) carregada dentro do app.
 // Sem pilhas, ele abre de costas, com as 4 pilhas AA na mesa; tocar nelas põe uma de cada vez, a tampa fecha devagar e ele
 // desvira (virarConsole, a animação dele), desligado. O switch OFF/ON dele liga (acorda) e desliga (hiberna) o pet.
-import * as D from './dados.js?v=179888e';
-import { t } from './textos.js?v=179888e';
-import { $, esc, espera, dica, tirarDica, som } from './ui.js?v=179888e';
+import * as D from './dados.js?v=76ee624';
+import { t } from './textos.js?v=76ee624';
+import { $, esc, espera, dica, tirarDica, som } from './ui.js?v=76ee624';
 
 const CSS_PILHAS = `
 .game .costas .tampa{transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity .6s}
@@ -30,7 +30,7 @@ let f = null, cena = null, ctx = null;   // ctx: { E, salvar, mudou, voltar }
 export function iniciarConsole(contexto) {
   ctx = contexto;
   porSwitch(ctx.E.console.pilhas && ctx.E.console.ligado);   // o console nasce na posição certa do switch (sem pilhas, desligado)
-  f = document.createElement('iframe'); f.className = 'console carregando'; f.title = t('app.abas.console'); f.src = new URL('../console/index.html?v=179888e', import.meta.url);
+  f = document.createElement('iframe'); f.className = 'console carregando'; f.title = t('app.abas.console'); f.src = new URL('../console/index.html?v=76ee624', import.meta.url);
   f.addEventListener('load', () => f.classList.remove('carregando'), { once: true });
   f.addEventListener('load', () => { if (rotuloAtual) pintarCartucho(rotuloAtual); });   // o console recarregado também mostra o cartucho instalado
   f.classList.add('fora'); $('#tela').after(f);   // escondido sem display:none, para o console desenhar com o tamanho certo
@@ -160,4 +160,4 @@ export async function trocarCartucho(svg) {
   } catch (e) { /* sem animação: o rótulo novo entra do mesmo jeito */ } finally { trocando = false; pintarCartucho(rotuloAtual); }
 }
 // O pet pequeno na tira de LCD do Painel usa o mesmo motor da tela de pontos.
-export { quadro, LARGURA } from '../../pets/motor.mjs?v=179888e';
+export { quadro, LARGURA } from '../../pets/motor.mjs?v=76ee624';

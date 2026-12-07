@@ -963,3 +963,16 @@ blockquote.citacao p{margin:0}
 
 /* Animações desligadas em Ajustes (#776): para animações e transições do app todo, menos as de uso do console (alça, guardar, caixa do cartucho). */
 .sem-anim *:not(.alca-console, .alca-console *, .guardar-console, .guardar-console *, .cx-palco, .cx-palco *, .cx-caixa, .cx-caixa *, iframe.console){animation:none!important;transition:none!important;scroll-behavior:auto!important}
+/* Mural (#810): citação de texto fixo. Estrela e "opções" com alvo de 44 px; a cor também vai em texto (so-leitor e chips). */
+.so-leitor{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.papel figcaption>span:first-child{min-width:0;overflow-wrap:anywhere}
+.papel-acoes{display:flex;align-items:center;flex:none}
+.papel .estrela,.papel-mais{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.papel-mais{border:0;background:none;padding:0;font-size:20px;line-height:1;color:#6b65a8;cursor:pointer}
+.papel .estrela:focus-visible,.papel-mais:focus-visible{outline:2px solid #c8195c;outline-offset:-4px;border-radius:8px}
+.cit-previa{transform:none!important;margin:14px 0 10px}
+.cit-cores{flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.chip.cit-cor{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 14px}
+.chip.cit-cor i{width:14px;height:14px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
+.contador{display:block;margin-top:4px;text-align:right}
+.contador.erro{color:#ff8a8a}

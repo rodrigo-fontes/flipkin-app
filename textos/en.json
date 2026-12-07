@@ -256,6 +256,7 @@
     "citacao_salva": "💬 Quote from <b>{titulo}</b> saved to your wall. The wall has {citacoes}.",
     "nota_vazia": "Write the note after the command, for example: <code>/nota Boredom pushes us toward amusement.</code>",
     "citacao_vazia": "Write the passage after the command: <code>/citacao text</code>. Or send a photo of the highlight.",
+    "citacao_longa": "That quote is too long: the limit is {max} characters. Keep just the part that matters most.",
     "notas_titulo": "📝 <b>{titulo}</b> · {notas}",
     "sem_notas": "No notes on <b>{titulo}</b> yet. Use <code>/nota text</code>.",
     "mural_titulo": "💬 <b>Quote wall</b> · {citacoes}",
@@ -1065,7 +1066,27 @@
       "virou_favorita": "Plan favorite",
       "deixou_favorita": "Removed from favorites",
       "foto": "Snap a page and highlight the passage",
-      "vazio": "Your wall is empty. Save a passage that stayed with you."
+      "vazio": "Your wall is empty. Save a passage that stayed with you.",
+      "pagina": "p. {n}",
+      "opcoes": "Quote options: color and delete",
+      "opcoes_titulo": "Quote",
+      "texto_fixo": "The text stays as it was saved: these are the author's words. To fix a wrong reading, delete it and save it again.",
+      "cor": "COLOR",
+      "cor_rotulo": "{cor} color",
+      "cor_mudou": "Color: {cor}",
+      "cor_nome": {
+        "amarelo": "yellow",
+        "verde": "green",
+        "rosa": "pink",
+        "azul": "blue"
+      },
+      "apagar": "Delete quote",
+      "apagar_titulo": "Delete this quote?",
+      "apagar_texto": "This can't be undone: the quote leaves the wall and your account for good.",
+      "apagar_espera": "Delete ({n})",
+      "apagar_sim": "Delete for good",
+      "apagada": "Quote deleted",
+      "sumiu": "This quote is no longer on the wall."
     },
     "notas": {
       "titulo": "Notes",
@@ -1195,7 +1216,10 @@
       "sua_nota": "YOUR NOTE",
       "pagina": "PAGE",
       "vazio": "Write or highlight the passage",
-      "guardada": "Saved"
+      "guardada": "Saved",
+      "longa": "The quote is over {max} characters. Keep just the part that matters most.",
+      "contador": "{n} of {max} characters",
+      "posicao": "PAGE, CHAPTER OR PERCENTAGE"
     },
     "pilhas": {
       "pilha": "AA battery: tap to insert",
@@ -1868,7 +1892,7 @@
         },
         "mural": {
           "t": "Quote wall",
-          "intro": "The passages that stayed with you, saved with the book and page."
+          "intro": "The passages that stayed with you, with the book and page. A quote's text can't be edited: these are the author's words."
         },
         "notas": {
           "t": "Notes",
@@ -2054,11 +2078,11 @@
         },
         "u_fav": {
           "t": "Favorite",
-          "d": "Tap a quote’s star to mark or unmark it as a favorite."
+          "d": "Tap the star (★ on, ☆ off) to mark or unmark the reading plan's favorite."
         },
         "u_nova": {
           "t": "New quote",
-          "d": "Pick the book and page, write the passage or photograph the page and tap lines to highlight them. Choose the color and save."
+          "d": "Pick the book, type the passage or photograph the page and tap the lines to highlight them. The position field takes a page, chapter or percentage; the card shows “p.” only for a number. Pick the color and save."
         },
         "o_lista": {
           "t": "Your notes",
@@ -2175,6 +2199,18 @@
         "j_google": {
           "t": "Google",
           "d": "Merges your Google account into this one (it must be the Google account of the same e-mail) so you can sign in with it too. It sits next to Telegram."
+        },
+        "u_opcoes": {
+          "t": "Options: color",
+          "d": "Tap ⋯ on a quote to see the text and change the tape color (yellow, green, pink or blue). The color is also written out."
+        },
+        "u_apagar": {
+          "t": "Delete",
+          "d": "In ⋯, Delete quote asks for confirmation: it can't be undone, and the button only lights up after 5 seconds. The quote leaves your account for good."
+        },
+        "u_fixa": {
+          "t": "Fixed text",
+          "d": "A quote keeps the author's words as they were read, up to 1,000 characters. There's no way to edit the text: if the reading came out wrong, delete it and save it again (photograph the page again)."
         }
       }
     },

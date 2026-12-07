@@ -2,7 +2,7 @@
 // dica retrô do passeio da tela inicial. Os passos saem dos itens de ajuda.mjs: o alvo de um item é o primeiro destes seletores que
 // esteja na tela (ALVOS) ou, sem seletor, o primeiro botão com uma das ações do item. Item sem alvo visível fica só no texto da ajuda.
 // REGRA (docs/PRINCIPIOS.md): mudou um elemento de tela? Revise o item de ajuda e, se o lugar mudou, o seletor aqui.
-import { TELAS, ITENS } from './ajuda.mjs?v=179888e';
+import { TELAS, ITENS } from './ajuda.mjs?v=76ee624';
 
 export const ALVOS = {
   // painel
@@ -20,7 +20,7 @@ export const ALVOS = {
   // retrospectiva
   t_destaques: ['#tela .hero-ano', '#tela .grade4'], t_lista: ['#tela .lista-2', '#tela .miolo > .cartao:last-child'],
   // mais, mural, notas, conquistas
-  x_menu: ['#tela .miolo > .cartao'], u_filtros: ['#tela .chips'], u_nova: ['#tela .convite'], o_lista: ['#tela .notas-grade'], q_medalhas: ['#tela .conq'],
+  x_menu: ['#tela .miolo > .cartao'], u_filtros: ['#tela .chips'], u_fav: ['#tela .papel .estrela'], u_opcoes: ['#tela .papel .papel-mais'], u_fixa: ['#tela .papel blockquote'], u_nova: ['#tela .convite'], o_lista: ['#tela .notas-grade'], q_medalhas: ['#tela .conq'],
   // perfil
   f_dados: ['#tela .perfil-heroi'], f_nivel: ['#tela .cartao.nivel', '#tela .barra-nivel'], f_jornada: ['#tela .pf-nums'], f_editar: ['#tela [data-acao="perfil_abrir"]'],
   // ajustes

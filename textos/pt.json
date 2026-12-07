@@ -256,6 +256,7 @@
     "citacao_salva": "💬 Citação guardada no mural, de <b>{titulo}</b>. O mural tem {citacoes}.",
     "nota_vazia": "Escreva a nota depois do comando, por exemplo: <code>/nota O tédio empurra para o divertimento.</code>",
     "citacao_vazia": "Escreva o trecho depois do comando: <code>/citacao texto</code>. Ou mande a foto do destaque.",
+    "citacao_longa": "Citação longa demais: o limite é de {max} caracteres. Guarde só o trecho que mais importa.",
     "notas_titulo": "📝 <b>{titulo}</b> · {notas}",
     "sem_notas": "Ainda não há notas sobre <b>{titulo}</b>. Use <code>/nota texto</code>.",
     "mural_titulo": "💬 <b>Mural de citações</b> · {citacoes}",
@@ -1065,7 +1066,27 @@
       "virou_favorita": "Favorita do roteiro",
       "deixou_favorita": "Tirada das favoritas",
       "foto": "Fotografar uma página e marcar o trecho",
-      "vazio": "O mural está vazio. Guarde um trecho que te marcou."
+      "vazio": "O mural está vazio. Guarde um trecho que te marcou.",
+      "pagina": "p. {n}",
+      "opcoes": "Opções da citação: cor e apagar",
+      "opcoes_titulo": "Citação",
+      "texto_fixo": "O texto fica como foi guardado: é a palavra do autor. Para corrigir uma leitura errada, apague e guarde de novo.",
+      "cor": "COR",
+      "cor_rotulo": "cor {cor}",
+      "cor_mudou": "Cor: {cor}",
+      "cor_nome": {
+        "amarelo": "amarelo",
+        "verde": "verde",
+        "rosa": "rosa",
+        "azul": "azul"
+      },
+      "apagar": "Apagar citação",
+      "apagar_titulo": "Apagar esta citação?",
+      "apagar_texto": "Não dá para desfazer: a citação sai do mural e da sua conta de vez.",
+      "apagar_espera": "Apagar ({n})",
+      "apagar_sim": "Apagar de vez",
+      "apagada": "Citação apagada",
+      "sumiu": "Esta citação não está mais no mural."
     },
     "notas": {
       "titulo": "Notas",
@@ -1195,7 +1216,10 @@
       "sua_nota": "SUA NOTA",
       "pagina": "PÁGINA",
       "vazio": "Escreva ou marque o trecho",
-      "guardada": "Guardada"
+      "guardada": "Guardada",
+      "longa": "A citação passa de {max} caracteres. Guarde só o trecho que mais importa.",
+      "contador": "{n} de {max} caracteres",
+      "posicao": "PÁGINA, CAPÍTULO OU PORCENTAGEM"
     },
     "pilhas": {
       "pilha": "Pilha AA: toque para colocar",
@@ -1868,7 +1892,7 @@
         },
         "mural": {
           "t": "Mural de citações",
-          "intro": "Os trechos que te marcaram, guardados com o livro e a página."
+          "intro": "Os trechos que te marcaram, com o livro e a página. O texto de uma citação não se edita: é a palavra do autor."
         },
         "notas": {
           "t": "Notas",
@@ -2054,11 +2078,11 @@
         },
         "u_fav": {
           "t": "Favoritar",
-          "d": "Toque na estrela de uma citação para marcá-la ou desmarcá-la como favorita."
+          "d": "Toque na estrela (★ marcada, ☆ não) para marcar ou desmarcar a favorita do roteiro."
         },
         "u_nova": {
           "t": "Nova citação",
-          "d": "Escolha o livro e a página, escreva o trecho ou fotografe a página e toque nas linhas para marcar com o marca-texto. Escolha a cor e salve."
+          "d": "Escolha o livro, escreva o trecho ou fotografe a página e toque nas linhas para marcar com o marca-texto. No campo de posição vale página, capítulo ou porcentagem; o cartão mostra “p.” só quando é número. Escolha a cor e salve."
         },
         "o_lista": {
           "t": "Suas notas",
@@ -2175,6 +2199,18 @@
         "j_google": {
           "t": "Google",
           "d": "Junta o seu Google a esta conta (precisa ser o Google do mesmo e-mail) para entrar por ele também. Fica no mesmo lugar do Telegram."
+        },
+        "u_opcoes": {
+          "t": "Opções: cor",
+          "d": "Toque em ⋯ numa citação para ver o texto e trocar a cor da fita (amarelo, verde, rosa ou azul). A cor também aparece escrita."
+        },
+        "u_apagar": {
+          "t": "Apagar",
+          "d": "Em ⋯, Apagar citação pede confirmação: não dá para desfazer, e o botão só acende depois de 5 segundos. A citação sai da sua conta de vez."
+        },
+        "u_fixa": {
+          "t": "Texto fixo",
+          "d": "A citação guarda a palavra do autor como foi lida, até 1.000 caracteres. Não há como editar o texto: se a leitura saiu errada, apague e guarde de novo (fotografe a página outra vez)."
         }
       }
     },

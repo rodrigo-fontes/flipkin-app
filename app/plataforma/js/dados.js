@@ -3,7 +3,7 @@
 // banco pela função `plataforma` (banco.js converte a resposta de estado_plataforma neste mesmo formato).
 // As funções são puras sobre o objeto de estado (E), para rodar igual no navegador e nos testes do Node.
 
-import * as EXEMPLO from './exemplo.mjs?v=179888e';
+import * as EXEMPLO from './exemplo.mjs?v=76ee624';
 
 const copia = (x) => JSON.parse(JSON.stringify(x));
 
@@ -157,17 +157,34 @@ export function criarRoteiro(E, { nome, prazo, livros }, sorteio = Math.random) 
       painel: { pct: 0, lidas: 0, paginasRoteiro: total, livrosTotal: ls.length, livrosLidos: 0, sequencia: 0, meta: prazo || null, semana: [0, 0, 0, 0, 0, 0, 0] } } };
   E.roteiros.push(r); return r;
 }
+// Citação de texto fixo (#810): no máximo 1.000 caracteres (o banco recusa acima disso); só cor, favorita e apagar mudam.
+export const TETO_CITACAO = 1000;
+export const CORES_CITACAO = ['amarelo', 'verde', 'rosa', 'azul'];
+// O campo "página, capítulo ou porcentagem": número vai para pagina; o resto, como escrito (até 40), para posicao.
+export function posicaoDaCitacao(v) {
+  const s = String(v ?? '').trim();
+  if (!s) return { pagina: null, posicao: null };
+  if (/^\d{1,6}$/.test(s) && +s <= 100000) return { pagina: +s, posicao: null };
+  return { pagina: null, posicao: s.slice(0, 40) };
+}
 export function guardarNota(E, { tipo, livroId, texto, pagina, cor }) {
   const t = String(texto || '').trim(); if (!t) return null;
-  const a = livroReal(E, livroId);
+  if (tipo === 'citacao' && t.length > TETO_CITACAO) return null;
+  const a = livroReal(E, livroId), pos = tipo === 'citacao' ? posicaoDaCitacao(pagina) : { pagina: +pagina || null, posicao: null };
   const item = { id: (tipo === 'citacao' ? 'c' : 'n') + Date.now().toString(36), roteiro_id: a && a.r ? a.r.id : null, livro_id: livroId,
-    pagina: +pagina || null, dia: E.hoje, texto: t, ...(tipo === 'citacao' ? { cor: cor || 'amarelo' } : {}) };
+    pagina: pos.pagina, dia: E.hoje, texto: t, ...(tipo === 'citacao' ? { cor: cor || 'amarelo', posicao: pos.posicao } : {}) };
   (tipo === 'citacao' ? E.citacoes : E.notas).unshift(item); return item;
 }
 // Só uma citação favorita por roteiro: é ela que vai no balão do cartucho concluído.
 export function favoritar(E, id) {
   const c = E.citacoes.find((x) => x.id === id); if (!c) return false;
   const agora = !c.favorita; E.citacoes.filter((x) => x.roteiro_id === c.roteiro_id).forEach((x) => (x.favorita = false)); c.favorita = agora; return agora;
+}
+export function mudarCorCitacao(E, id, cor) {
+  const c = E.citacoes.find((x) => x.id === id); if (!c || !CORES_CITACAO.includes(cor)) return false; c.cor = cor; return true;
+}
+export function apagarCitacao(E, id) {
+  const i = E.citacoes.findIndex((x) => x.id === id); if (i < 0) return false; E.citacoes.splice(i, 1); return true;
 }
 // Console: pilhas (só a primeira vez), switch OFF/ON (ligar = acordar; desligar = hibernar) e o switch da barra.
 export function porPilhas(E) { E.console.pilhas = true; E.console.ligado = false; }

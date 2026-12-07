@@ -256,6 +256,7 @@
     "citacao_salva": "💬 Cita de <b>{titulo}</b> guardada en el mural. El mural tiene {citacoes}.",
     "nota_vazia": "Escribe la nota después del comando, por ejemplo: <code>/nota El aburrimiento empuja a la diversión.</code>",
     "citacao_vazia": "Escribe el fragmento después del comando: <code>/citacao texto</code>. O manda la foto del subrayado.",
+    "citacao_longa": "La cita es demasiado larga: el límite es de {max} caracteres. Guarda solo el fragmento que más importa.",
     "notas_titulo": "📝 <b>{titulo}</b> · {notas}",
     "sem_notas": "Todavía no hay notas sobre <b>{titulo}</b>. Usa <code>/nota texto</code>.",
     "mural_titulo": "💬 <b>Mural de citas</b> · {citacoes}",
@@ -1065,7 +1066,27 @@
       "virou_favorita": "Favorita de la ruta",
       "deixou_favorita": "Quitada de favoritas",
       "foto": "Fotografiar una página y marcar el pasaje",
-      "vazio": "El mural está vacío. Guarda un pasaje que te marcó."
+      "vazio": "El mural está vacío. Guarda un pasaje que te marcó.",
+      "pagina": "p. {n}",
+      "opcoes": "Opciones de la cita: color y borrar",
+      "opcoes_titulo": "Cita",
+      "texto_fixo": "El texto queda como se guardó: es la palabra del autor. Para corregir una lectura equivocada, bórrala y guárdala de nuevo.",
+      "cor": "COLOR",
+      "cor_rotulo": "color {cor}",
+      "cor_mudou": "Color: {cor}",
+      "cor_nome": {
+        "amarelo": "amarillo",
+        "verde": "verde",
+        "rosa": "rosa",
+        "azul": "azul"
+      },
+      "apagar": "Borrar cita",
+      "apagar_titulo": "¿Borrar esta cita?",
+      "apagar_texto": "No se puede deshacer: la cita sale del mural y de tu cuenta para siempre.",
+      "apagar_espera": "Borrar ({n})",
+      "apagar_sim": "Borrar para siempre",
+      "apagada": "Cita borrada",
+      "sumiu": "Esta cita ya no está en el mural."
     },
     "notas": {
       "titulo": "Notas",
@@ -1195,7 +1216,10 @@
       "sua_nota": "TU NOTA",
       "pagina": "PÁGINA",
       "vazio": "Escribe o marca el pasaje",
-      "guardada": "Guardada"
+      "guardada": "Guardada",
+      "longa": "La cita pasa de {max} caracteres. Guarda solo el fragmento que más importa.",
+      "contador": "{n} de {max} caracteres",
+      "posicao": "PÁGINA, CAPÍTULO O PORCENTAJE"
     },
     "pilhas": {
       "pilha": "Pila AA: toca para ponerla",
@@ -1868,7 +1892,7 @@
         },
         "mural": {
           "t": "Mural de citas",
-          "intro": "Los fragmentos que te marcaron, guardados con el libro y la página."
+          "intro": "Los fragmentos que te marcaron, con el libro y la página. El texto de una cita no se edita: es la palabra del autor."
         },
         "notas": {
           "t": "Notas",
@@ -2054,11 +2078,11 @@
         },
         "u_fav": {
           "t": "Favorita",
-          "d": "Toca la estrella de una cita para marcarla o desmarcarla como favorita."
+          "d": "Toca la estrella (★ marcada, ☆ no) para marcar o desmarcar la favorita del itinerario."
         },
         "u_nova": {
           "t": "Nueva cita",
-          "d": "Elige el libro y la página, escribe el fragmento o fotografía la página y toca las líneas para marcarlas. Elige el color y guarda."
+          "d": "Elige el libro, escribe el fragmento o fotografía la página y toca las líneas para marcarlas. En el campo de posición vale página, capítulo o porcentaje; la tarjeta muestra “p.” solo cuando es número. Elige el color y guarda."
         },
         "o_lista": {
           "t": "Tus notas",
@@ -2175,6 +2199,18 @@
         "j_google": {
           "t": "Google",
           "d": "Une tu Google a esta cuenta (debe ser el Google del mismo e-mail) para entrar también con él. Está junto a Telegram."
+        },
+        "u_opcoes": {
+          "t": "Opciones: color",
+          "d": "Toca ⋯ en una cita para ver el texto y cambiar el color de la cinta (amarillo, verde, rosa o azul). El color también aparece escrito."
+        },
+        "u_apagar": {
+          "t": "Borrar",
+          "d": "En ⋯, Borrar cita pide confirmación: no se puede deshacer, y el botón solo se enciende después de 5 segundos. La cita sale de tu cuenta para siempre."
+        },
+        "u_fixa": {
+          "t": "Texto fijo",
+          "d": "La cita guarda la palabra del autor tal como se leyó, hasta 1.000 caracteres. No hay forma de editar el texto: si la lectura salió mal, bórrala y guárdala de nuevo (fotografía la página otra vez)."
         }
       }
     },

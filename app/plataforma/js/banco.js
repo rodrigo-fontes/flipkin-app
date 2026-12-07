@@ -2,7 +2,7 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link da /traca),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=179888e';
+import { PAGINA_FOTO } from './exemplo.mjs?v=76ee624';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -105,8 +105,10 @@ export const mudarLivro = (acesso, livro, acao, buscar = globalThis.fetch) => pe
 
 // Anotações e roteiros (#135). Mesmo formato: o resultado como o banco deu ({ ok: true, ... } ou { erro }).
 const gravar = (acao) => (acesso, valor, buscar = globalThis.fetch) => pedir(acesso, { acao, valor }, buscar).then((d) => d.resultado);
-export const anotar = gravar('nota');                // { livro, tipo: 'nota' | 'citacao', texto, pagina?, cor? }
+export const anotar = gravar('nota');                // { livro, tipo: 'nota' | 'citacao', texto, pagina?, cor?, posicao? }
 export const favoritar = gravar('favoritar');        // { citacao }
+export const corCitacao = gravar('citacao_cor');     // { citacao, cor: amarelo | verde | rosa | azul } (#810)
+export const apagarCitacaoNoBanco = gravar('citacao_apagar');   // { citacao }: apaga de verdade; o texto da citação nunca muda
 export const moverLivro = gravar('mover');           // { livro, delta: -1 | 1 }
 export const mudarMetaAno = gravar('meta_ano');       // { tipo: 'livros' | 'paginas', valor } | { tipo: null, valor: null } → { ok } ou { erro }
 export const mudarDesejo = gravar('desejo');         // { acao: 'adicionar', titulo } | { acao: 'tirar', livro } → { ok } ou { erro }
