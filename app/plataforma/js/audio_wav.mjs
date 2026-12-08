@@ -2,6 +2,7 @@
 // por isso o console sempre converteu antes de enviar, e a nota por voz passa a usar o mesmo caminho (esta função é dos dois).
 // WAV PCM 16 bits, mono, 8 kHz (qualidade de telefone: basta para fala): 60 s ≈ 960 KB, base64 ≈ 1,3 MB, dentro do teto do servidor (3 MB).
 // Nada é guardado: o áudio só existe nas variáveis desta chamada.
+import { marcar } from './falha_codigo.mjs?v=3f0bfdd';
 export const TAXA_WAV = 8000;
 export function cortarSilencio(am, taxa) {
   const jan = Math.floor(taxa * .02), nj = Math.floor(am.length / jan); if (nj < 5) return am;
@@ -52,21 +53,31 @@ export function wavDeAmostras(fala, taxa = TAXA_WAV) {
 export function base64DeBytes(u8) { let bin = ''; for (let i = 0; i < u8.length; i += 0x8000) bin += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(bin); }
 // Amostras já decodificadas → { b64, wav, segundos, ganho }. exigirVoz (console): sem fala, lança Error com .vazio.
 export function amostrasParaWav(src, taxaOrigem, duracao, { diag = () => {}, exigirVoz = true } = {}) {
-  const am = reduzir(src, taxaOrigem, duracao);
+  let am; try { am = reduzir(src, taxaOrigem, duracao); } catch (e) { throw marcar('audio_reamostrar', e); }
   const semBip = am.subarray(Math.min(am.length, Math.floor(TAXA_WAV * .15)));   // o começo pode ter o finzinho do bip de início
   if (exigirVoz) {
     const ok = temVoz(semBip, TAXA_WAV); diag('áudio', Object.assign({ s: +(am.length / TAXA_WAV).toFixed(1), voz: ok }, temVoz.ult || {}));
     if (!ok) { const e = new Error('não ouvi nada'); e.vazio = true; throw e; }
   }
-  const fala = cortarSilencio(semBip, TAXA_WAV), { bytes, ganho } = wavDeAmostras(fala);
+  let fala, bytes, ganho;
+  try { fala = cortarSilencio(semBip, TAXA_WAV); ({ bytes, ganho } = wavDeAmostras(fala)); } catch (e) { throw marcar('audio_wav', e); }
   diag('envio', { s: +(fala.length / TAXA_WAV).toFixed(1), ganho: +ganho.toFixed(1) });
-  return { b64: base64DeBytes(bytes), wav: new Blob([bytes], { type: 'audio/wav' }), segundos: fala.length / TAXA_WAV, ganho };
+  let b64; try { b64 = base64DeBytes(bytes); } catch (e) { throw marcar('audio_base64', e); }
+  return { b64, wav: new Blob([bytes], { type: 'audio/wav' }), segundos: fala.length / TAXA_WAV, ganho };
 }
+// Decodifica nas duas formas da API: o Safari antigo só aceita os callbacks (a forma de promessa devolve undefined), o novo aceita as duas.
+const decodificar = (ac, dados) => new Promise((ok, no) => { const p = ac.decodeAudioData(dados, ok, no); if (p && typeof p.then === 'function') p.then(ok, no); });
+const passo = async (ponto, f) => { try { return await f(); } catch (e) { throw marcar(ponto, e); } };   // cada falha sai com o ponto onde nasceu (e.ponto), para o código do cartão
 // O que o MediaRecorder gravou (webm/mp4/ogg) → WAV. Cria o AudioContext só para decodificar e o fecha em seguida.
+// Falhas (e.ponto): audio_vazio (sem bytes), audio_ler (blob), audio_semctx (sem AudioContext), audio_decodificar, audio_reamostrar, audio_wav, audio_base64.
 export async function blobParaWav(blob, opcoes = {}) {
-  const AC = globalThis.AudioContext || globalThis.webkitAudioContext, ac = new AC();
+  if (!blob || !blob.size) throw marcar('audio_vazio', new Error('vazio'));
+  const dados = await passo('audio_ler', () => blob.arrayBuffer());
+  const AC = globalThis.AudioContext || globalThis.webkitAudioContext;
+  if (!AC) throw marcar('audio_semctx', new Error('sem AudioContext'));
+  const ac = await passo('audio_semctx', () => new AC());
   let buf;
-  try { buf = await ac.decodeAudioData(await blob.arrayBuffer()); }
-  finally { ac.close().catch(() => {}); }
-  return amostrasParaWav(buf.getChannelData(0), buf.sampleRate, buf.duration, opcoes);
+  try { buf = await passo('audio_decodificar', () => decodificar(ac, dados)); }
+  finally { try { const p = ac.close(); if (p && p.catch) p.catch(() => {}); } catch (_) { /* já fechado */ } }
+  return amostrasParaWav(await passo('audio_reamostrar', () => buf.getChannelData(0)), buf.sampleRate, buf.duration, opcoes);
 }

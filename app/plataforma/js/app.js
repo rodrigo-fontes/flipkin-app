@@ -1,31 +1,32 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=494d06f';
-import * as T from './telas.js?v=494d06f';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=494d06f';
-import { cartuchosLiberados } from './recursos.mjs?v=494d06f';
-import { apelidoValido } from './apelido.mjs?v=494d06f';
-import { abrirCaixa } from './caixa.mjs?v=494d06f';
-import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=494d06f';
-import { nivelDoVolume, alturas } from './ondas.mjs?v=494d06f';
-import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=494d06f';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=494d06f';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=494d06f';
-import { ESPECIES } from '../../pets/especies.mjs?v=494d06f';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=494d06f';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=494d06f';
-import * as Estojo from './estojo.js?v=494d06f';
-import * as C from './conta.js?v=494d06f';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=494d06f';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=494d06f';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=494d06f';
-import { telaDaAjuda } from './ajuda.mjs?v=494d06f';
-import { retangulosDoQuadro } from './mini.mjs?v=494d06f';
-import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=494d06f';
-import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=494d06f';
-import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=494d06f';
-import { passosDaTela } from './guia.mjs?v=494d06f';
-import * as AS from './assistente.js?v=494d06f';
-import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=494d06f';
+import * as D from './dados.js?v=3f0bfdd';
+import * as T from './telas.js?v=3f0bfdd';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=3f0bfdd';
+import { cartuchosLiberados } from './recursos.mjs?v=3f0bfdd';
+import { apelidoValido } from './apelido.mjs?v=3f0bfdd';
+import { codigoDeFalha, marcar as marcarPonto } from './falha_codigo.mjs?v=3f0bfdd';
+import { abrirCaixa } from './caixa.mjs?v=3f0bfdd';
+import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=3f0bfdd';
+import { nivelDoVolume, alturas } from './ondas.mjs?v=3f0bfdd';
+import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=3f0bfdd';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=3f0bfdd';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=3f0bfdd';
+import { ESPECIES } from '../../pets/especies.mjs?v=3f0bfdd';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=3f0bfdd';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=3f0bfdd';
+import * as Estojo from './estojo.js?v=3f0bfdd';
+import * as C from './conta.js?v=3f0bfdd';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=3f0bfdd';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=3f0bfdd';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=3f0bfdd';
+import { telaDaAjuda } from './ajuda.mjs?v=3f0bfdd';
+import { retangulosDoQuadro } from './mini.mjs?v=3f0bfdd';
+import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=3f0bfdd';
+import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=3f0bfdd';
+import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=3f0bfdd';
+import { passosDaTela } from './guia.mjs?v=3f0bfdd';
+import * as AS from './assistente.js?v=3f0bfdd';
+import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=3f0bfdd';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -601,7 +602,7 @@ document.addEventListener('paste', (e) => {
 for (const ev of ['drop', 'dragover']) document.addEventListener(ev, (e) => { if (e.target.closest && e.target.closest('.ed-campo')) e.preventDefault(); });
 const segundosGravados = (g) => (g ? g.acumulado + (g.rec.state === 'recording' ? (Date.now() - g.desde) / 1000 : 0) : 0);
 function soltarMicrofone(g) {
-  if (!g) return; clearInterval(g.timer); pararOndas(g); fecharContextoVoz(g.contexto);
+  if (!g) return; clearInterval(g.timer); pararOndas(g); fecharContextoVoz(g.contexto); sessaoAudio('auto');
   try { g.stream.getTracks().forEach((x) => x.stop()); } catch (e) { /* já parado */ }
   if (gravador === g) gravador = null;
 }
@@ -609,27 +610,28 @@ function cancelarGravacao() {
   const g = gravador; if (!g) return fecharContextoVoz(contextoVoz); g.cancelado = true;
   if (g.rec.state !== 'inactive') g.rec.stop(); else soltarMicrofone(g);
 }
+// Como o console: o iOS só deixa o microfone abrir com a sessão de áudio em play-and-record, e volta a "auto" ao soltar (o som do app sai no alto-falante).
+function sessaoAudio(tipo) { try { if (navigator.audioSession && navigator.audioSession.type !== tipo) navigator.audioSession.type = tipo; } catch (e) { /* Safari antigo */ } }
 async function comecarGravacao() {
   const n = V.nova; if (!n) return;
   const md = globalThis.navigator && navigator.mediaDevices;
-  if (!md || !md.getUserMedia || typeof MediaRecorder === 'undefined') { fecharContextoVoz(contextoVoz); n.voz = { estado: 'erro', codigo: 'sem_suporte' }; return redesenharNova(); }
+  if (!md || !md.getUserMedia || typeof MediaRecorder === 'undefined') { fecharContextoVoz(contextoVoz); n.voz = { estado: 'erro', codigo: 'sem_suporte', motivo: !md || !md.getUserMedia ? 'mic_semapi' : 'rec_semapi' }; return redesenharNova(); }
   const espera = { estado: 'preparando' }; n.voz = espera; redesenharNova();   // sinal na hora: o navegador pode demorar a perguntar do microfone
   let stream;
-  try { stream = await somAntesDoMicrofone(somVoz, () => md.getUserMedia({ audio: true })); } catch (e) { fecharContextoVoz(contextoVoz); if (V.nova === n && n.voz === espera) { n.voz = { estado: 'erro', codigo: 'microfone' }; redesenharNova(); } return; }
-  if (V.nova !== n || n.voz !== espera) { stream.getTracks().forEach((x) => x.stop()); fecharContextoVoz(contextoVoz); return; }   // a pessoa cancelou ou fechou a folha enquanto o microfone abria
-  const tipo = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'].find((m) => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || '';
-  let rec;
-  try { rec = new MediaRecorder(stream, tipo ? { mimeType: tipo, audioBitsPerSecond: 32000 } : undefined); } catch (e) { stream.getTracks().forEach((x) => x.stop()); fecharContextoVoz(contextoVoz); n.voz = { estado: 'erro', codigo: 'sem_suporte' }; return redesenharNova(); }
+  try { stream = await somAntesDoMicrofone(somVoz, () => { sessaoAudio('play-and-record'); return md.getUserMedia({ audio: true }); }); } catch (e) { sessaoAudio('auto'); fecharContextoVoz(contextoVoz); if (V.nova === n && n.voz === espera) { n.voz = { estado: 'erro', codigo: 'microfone', motivo: codigoDeFalha('mic', e) }; redesenharNova(); } return; }
+  if (V.nova !== n || n.voz !== espera) { stream.getTracks().forEach((x) => x.stop()); sessaoAudio('auto'); fecharContextoVoz(contextoVoz); return; }   // a pessoa cancelou ou fechou a folha enquanto o microfone abria
+  let rec;   // o mesmo gravador do console, que funciona no iPhone: formato e taxa do próprio aparelho, sem mimeType forçado
+  try { rec = new MediaRecorder(stream); } catch (e) { stream.getTracks().forEach((x) => x.stop()); sessaoAudio('auto'); fecharContextoVoz(contextoVoz); n.voz = { estado: 'erro', codigo: 'sem_suporte', motivo: codigoDeFalha('rec_criar', e) }; return redesenharNova(); }
   const g = { rec, stream, contexto: null, analisador: null, barras: [], raf: 0, nivel: 0, partes: [], desde: Date.now(), acumulado: 0, timer: null, cancelado: false };
   rec.ondataavailable = (e) => { if (e.data && e.data.size) g.partes.push(e.data); };
   rec.onstop = () => {
     soltarMicrofone(g);
     if (g.cancelado || V.nova !== n) return;
     somVoz.tocar('fim');   // depois de o microfone ser solto: nunca entra no áudio; a transcrição não espera por ele
-    enviarVoz(new Blob(g.partes, { type: (rec.mimeType || tipo || 'audio/webm').split(';')[0] }));
+    enviarVoz(new Blob(g.partes, { type: (g.partes[0] && g.partes[0].type) || (rec.mimeType || 'audio/webm').split(';')[0] }));   // o tipo do primeiro pedaço, como o console
   };
-  rec.onerror = () => { const era = gravador === g; soltarMicrofone(g); if (era && V.nova === n && !g.cancelado) { n.voz = { estado: 'erro', codigo: 'sem_suporte' }; redesenharNova(); } };
-  try { rec.start(1000); } catch (e) { soltarMicrofone(g); n.voz = { estado: 'erro', codigo: 'sem_suporte' }; return redesenharNova(); }   // sem isto o gravador ficava preso e a tela não reagia mais
+  rec.onerror = (ev) => { const era = gravador === g; soltarMicrofone(g); if (era && V.nova === n && !g.cancelado) { n.voz = { estado: 'erro', codigo: 'sem_suporte', motivo: codigoDeFalha('rec_erro', ev && ev.error) }; redesenharNova(); } };
+  try { rec.start(); } catch (e) { soltarMicrofone(g); n.voz = { estado: 'erro', codigo: 'sem_suporte', motivo: codigoDeFalha('rec_iniciar', e) }; return redesenharNova(); }   // sem isto o gravador ficava preso e a tela não reagia mais
   gravador = g;
   try {   // ondas: sem o contexto a gravação segue igual, só sem as barras mexendo
     abrirContextoVoz(); g.contexto = contextoVoz;
@@ -645,7 +647,8 @@ async function comecarGravacao() {
 }
 const ESPERA_MIN_MS = 700, ESPERA_MAX_MS = 60000;   // o "escrevendo" fica visível ao menos 0,7 s (o erro não pisca sem a pessoa ver que tentou) e nunca mais de 60 s
 // Código curto do porquê da falha, para o cartão de erro (nunca texto livre): o do servidor (lista fechada), senão onde quebrou aqui.
-const motivoDeFalha = (e, passo) => (e && /^[a-z0-9_]{1,24}$/.test(String(e.motivo || '')) ? e.motivo : e && e.status ? 'http_' + e.status : passo === 'audio_wav' ? 'audio_wav' : 'rede_outro');
+// Sem motivo do banco.js: a conversão do áudio quebrou aqui (e.ponto: audio_ler, audio_decodificar, audio_reamostrar, audio_wav, audio_base64...) ou é erro do próprio app (app_<tipo>); sempre ponto + error.name, nunca "rede".
+const motivoDeFalha = (e, passo) => (e && /^[a-z0-9_]{1,24}$/.test(String(e.motivo || '')) ? e.motivo : e && e.status ? 'http_' + e.status : passo === 'audio_wav' ? codigoDeFalha(e && e.ponto && /^[a-z0-9_]+$/.test(e.ponto) ? e.ponto : 'audio_wav', e) : codigoDeFalha('app', e));
 const dormir = (ms) => new Promise((ok) => setTimeout(ok, ms));
 async function enviarVoz(blob) {
   const n = V.nova; if (!n || (n.voz && n.voz.estado === 'escrevendo')) return;   // toque duplo não manda duas vezes
@@ -654,7 +657,7 @@ async function enviarVoz(blob) {
   try {
     r = await Promise.race([
       // O Gemini aceita WAV, não o webm/mp4 do MediaRecorder: a nota vai como o console manda (WAV 8 kHz mono, #891). Sem fala o servidor devolve "vazio".
-      import('./audio_wav.mjs').then((m) => m.blobParaWav(blob, { exigirVoz: false })).then((w) => { passo = 'rede'; return transcreverNota(acesso, { audio: w.b64, mime: 'audio/wav' }); }),
+      import('./audio_wav.mjs').catch((e) => { throw marcarPonto('audio_modulo', e); }).then((m) => m.blobParaWav(blob, { exigirVoz: false })).then((w) => { passo = 'rede'; return transcreverNota(acesso, { audio: w.b64, mime: 'audio/wav' }); }),
       dormir(ESPERA_MAX_MS).then(() => ({ erro: 'transcricao', motivo: 'tempo_' + passo })),   // sem resposta: volta ao normal com Tentar de novo, nunca fica preso
     ]);
   } catch (e) { r = { erro: e && e.codigo === 'sessao' ? 'sessao' : 'transcricao', motivo: motivoDeFalha(e, passo) }; }

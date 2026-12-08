@@ -2,8 +2,9 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link da /traca),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=494d06f';
-import { codigoDePais } from './paises.mjs?v=494d06f';
+import { PAGINA_FOTO } from './exemplo.mjs?v=3f0bfdd';
+import { codigoDePais } from './paises.mjs?v=3f0bfdd';
+import { codigoDeFalha } from './falha_codigo.mjs?v=3f0bfdd';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -56,8 +57,10 @@ export function esquecerChave(armazem = globalThis.localStorage) { try { armazem
 // O acesso é a chave do app de hoje ({ chave, banco }) ou a sessão de quem entrou por e-mail ({ sessao, banco }, Issue #268).
 // Com sessão, `acesso.renovar` (posto pelo app) troca a sessão vencida por uma nova, uma vez, e o pedido é refeito.
 const cabecalho = (acesso) => (acesso.chave ? { 'x-flipkin-chave': acesso.chave } : { authorization: 'Bearer ' + acesso.sessao.access_token });
-// Por que o fetch não devolveu resposta (#904): lista fechada, para o cartão de erro dizer a causa em vez de só "rede".
-// TypeError = o navegador não entregou a resposta (Safari: "Load failed"; CORS recusado, conexão caída, app em segundo plano).
+// Por que o pedido falhou no aparelho (#904): lista fechada (ponto + error.name, nunca a mensagem), para o cartão de erro dizer a causa em vez de só "rede".
+//  rede_abort | rede_timeout | rede_offline | rede_fundo | rede_typeerror (o navegador não entregou a resposta; Safari: "Load failed")
+//  fetch_<tipo>: o fetch recusou com outro erro (fetch_noall, fetch_net, fetch_seguro...); corpo_<tipo>: o corpo ou os cabeçalhos não foram montados;
+//  renovar_<tipo> | renovar_http_<status>: a sessão venceu e a renovação falhou; sem_resultado: a resposta veio sem o resultado.
 export function causaDeRede(e, nav = globalThis.navigator, doc = globalThis.document) {
   const nome = e && e.name;
   if (nome === 'AbortError') return 'rede_abort';
@@ -65,18 +68,27 @@ export function causaDeRede(e, nav = globalThis.navigator, doc = globalThis.docu
   if (nav && nav.onLine === false) return 'rede_offline';
   if (doc && doc.visibilityState === 'hidden') return 'rede_fundo';
   if (nome === 'TypeError') return 'rede_typeerror';
-  return 'rede_outro';
+  return codigoDeFalha('fetch', e);
 }
 const falhaDeRede = (e) => Object.assign(new Error('banco'), { codigo: 'rede', motivo: causaDeRede(e) });
+// Mantém o erro da renovação como veio (o codigo e o status que os outros caminhos já leem) e só põe o motivo.
+const falhaDeRenovar = (e) => { const x = e && typeof e === 'object' ? e : new Error('renovar'), st = Number(x.status); try { x.motivo = st ? ('renovar_http_' + st).slice(0, 24) : codigoDeFalha('renovar', x); } catch (_) { /* congelado */ } return x; };
 async function pedir(acesso, corpo, buscar, jaRenovou = false, hashAntes = null, saida = null) {
-  const r = await buscar(BANCOS[acesso.banco], {
-    method: corpo ? 'POST' : 'GET', cache: 'no-store',
-    headers: { ...cabecalho(acesso), ...(corpo ? { 'content-type': 'application/json' } : {}), ...(hashAntes ? { 'if-none-match': hashAntes } : {}) },
-    ...(corpo ? { body: JSON.stringify(corpo) } : {}),
-  }).catch((e) => { throw falhaDeRede(e); });
+  let init;
+  try {
+    init = {
+      method: corpo ? 'POST' : 'GET', cache: 'no-store',
+      headers: { ...cabecalho(acesso), ...(corpo ? { 'content-type': 'application/json' } : {}), ...(hashAntes ? { 'if-none-match': hashAntes } : {}) },
+      ...(corpo ? { body: JSON.stringify(corpo) } : {}),
+    };
+  } catch (e) { throw Object.assign(new Error('banco'), { codigo: 'rede', motivo: codigoDeFalha('corpo', e) }); }
+  const r = await (async () => buscar(BANCOS[acesso.banco], init))().catch((e) => { throw falhaDeRede(e); });
   if (saida) { saida.hash = (r.headers && r.headers.get && r.headers.get('etag')) || null; if (r.status === 304) { saida.igual = true; return null; } }
   const dados = await r.json().catch(() => null);
-  if (r.status === 401 && acesso.sessao && acesso.renovar && !jaRenovou) { await acesso.renovar(); return pedir(acesso, corpo, buscar, true, hashAntes, saida); }
+  if (r.status === 401 && acesso.sessao && acesso.renovar && !jaRenovou) {
+    try { await acesso.renovar(); } catch (e) { throw falhaDeRenovar(e); }
+    return pedir(acesso, corpo, buscar, true, hashAntes, saida);
+  }
   if (!r.ok || !dados || dados.erro) throw Object.assign(new Error('banco'), { codigo: (dados && dados.erro) || 'rede', status: r.status, motivo: dados && typeof dados.motivo === 'string' ? dados.motivo : undefined });
   return dados;
 }
@@ -128,7 +140,10 @@ export const anotar = gravar('nota');                // { livro, tipo: 'nota' | 
 export const editarNota = gravar('nota_editar');     // { nota, texto } → { ok } ou { erro: texto_vazio | nota_nao_encontrada } (#811)
 // Nota por voz (#811), só com a sessão: { audio (base64), mime } → { texto } ou { erro: consentimento (faltam) | limite (max) | teto |
 // desligada | vazio | transcricao }. O áudio vai neste pedido e não fica em lugar nenhum: nem aqui, nem no servidor.
-export const transcreverNota = gravar('nota_voz_transcrever');
+export const transcreverNota = (acesso, valor, buscar = globalThis.fetch) => pedir(acesso, { acao: 'nota_voz_transcrever', valor }, buscar).then((d) => {
+  if (!d.resultado || typeof d.resultado !== 'object') throw Object.assign(new Error('banco'), { codigo: 'rede', status: undefined, motivo: 'sem_resultado' });
+  return d.resultado;
+});
 export const favoritar = gravar('favoritar');        // { citacao }
 export const corCitacao = gravar('citacao_cor');     // { citacao, cor: amarelo | verde | rosa | azul } (#810)
 export const marcarCompartilhavel = gravar('trecho_compartilhavel');   // { tipo: 'nota' | 'citacao', id, valor: boolean } → { ok } ou { erro: trecho_sem_obra | trecho_longo | nao_encontrado } (#831)
