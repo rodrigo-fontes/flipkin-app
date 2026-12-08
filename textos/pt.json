@@ -1351,8 +1351,14 @@
       "titulo": "Licenças",
       "texto": "O FlipKin usa fontes e bibliotecas livres. Estas são as licenças.",
       "fontes": "FONTES",
-      "ofl": "Todas sob a SIL Open Font License 1.1, que permite uso comercial. As fontes são pedidas ao Google Fonts a cada abertura do app.",
+      "ofl": "As fontes vêm com o próprio app, sob a SIL Open Font License 1.1, que permite uso comercial, sem pedir nada ao Google.",
       "bibliotecas": "BIBLIOTECAS",
+      "telegram": "Telegram Web App (só no console, dentro do Telegram) · Telegram",
+      "leitura": {
+        "titulo": "LEITURA DA FOTO (NO APARELHO)",
+        "texto": "A foto da citação é lida no seu aparelho, com arquivos servidos pelo próprio FlipKin. Nenhum serviço de terceiros é chamado para isso.",
+        "itens": "@tesseract.js-data/por, eng, spa 1.0.0 · Apache-2.0\ntesseract.js 7.0.0 · Apache-2.0 · o leitor da foto\ntesseract.js-core 7.0.0 · Apache-2.0 · o Tesseract OCR compilado para WebAssembly\nTesseract OCR 5.3.0 · Apache-2.0 · o reconhecimento do texto, dentro do núcleo\nLeptonica 1.83.0 · BSD-2-Clause\nlibjpeg 9a do IJG\nlibpng 1.6.38 · libpng-2.0\nzlib 1.2.12 · Zlib\ngiflib 5.1.4 · MIT\nlibtiff 4.3.0 · libtiff\nlibwebp 1.2.2 · BSD-3-Clause\nOpenLibm 0.8.0 · MIT, BSD, ISC (por precaução)\nEmscripten 4.0.15 · MIT ou UIUC; musl · MIT; libc++, libc++abi e compiler-rt · Apache-2.0 com exceção LLVM\nbuffer · MIT; ieee754 · BSD-3-Clause; regenerator-runtime · MIT; zlib.js · MIT; bmp-js · MIT; is-url · MIT; idb-keyval · Apache-2.0; wasm-feature-detect · Apache-2.0"
+      },
       "sons": "Os sons do app são sintetizados no seu aparelho e a arte é própria. Lista completa no repositório do projeto, em docs/LICENCAS.md."
     },
     "desejos": {

@@ -1,21 +1,21 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=86458be';
-import * as D from './dados.js?v=86458be';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=86458be';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=86458be';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=86458be';
-import { animacoesLigadas } from './animacoes.mjs?v=86458be';
-import { sonsLigados } from './sons.mjs?v=86458be';
-import { esc } from './ui.js?v=86458be';
-import * as R from './roteiro_rascunho.mjs?v=86458be';
-import { LUGAR_OK } from './falha_codigo.mjs?v=86458be';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=86458be';
-import { ESPECIES } from '../../pets/especies.mjs?v=86458be';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=86458be';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=86458be';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=86458be';
-import { VERSAO_APP } from './versoes.mjs?v=86458be';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=2c90733';
+import * as D from './dados.js?v=2c90733';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=2c90733';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=2c90733';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=2c90733';
+import { animacoesLigadas } from './animacoes.mjs?v=2c90733';
+import { sonsLigados } from './sons.mjs?v=2c90733';
+import { esc } from './ui.js?v=2c90733';
+import * as R from './roteiro_rascunho.mjs?v=2c90733';
+import { LUGAR_OK } from './falha_codigo.mjs?v=2c90733';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=2c90733';
+import { ESPECIES } from '../../pets/especies.mjs?v=2c90733';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=2c90733';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=2c90733';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=2c90733';
+import { VERSAO_APP } from './versoes.mjs?v=2c90733';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -175,11 +175,11 @@ const itemMenu = (k, sel) => `<button role="tab" data-acao="${MAIS.includes(k) ?
 export const botaoEstojo = () => `<button class="estojo" data-acao="tirar_console" aria-label="${esc(t('app.estojo.tirar'))}" title="${esc(t('app.estojo.tirar'))}">${icone('estojo', '#ffd23f')}<span><b>${esc(t('app.estojo.console'))}</b>${esc(t('app.estojo.no_estojo'))}</span></button>`;
 // Folha de licenças (#309): as fontes e bibliotecas que o app usa, com a licença de cada uma. Lista em docs/LICENCAS.md.
 export const FONTES_LICENCA = ['Inter', 'Russo One', 'Silkscreen', 'Press Start 2P', 'Bangers', 'Nunito', 'Kalam'];
-export const BIBLIOTECAS_LICENCA = [['Telegram Web App (só no console, dentro do Telegram)', 'Telegram']];
 export function licencas() {
   return `<h2>${esc(t('app.licencas.titulo'))}</h2><p class="fraco">${esc(t('app.licencas.texto'))}</p>
     <section class="cartao"><p class="rot">${esc(t('app.licencas.fontes'))}</p><p class="fraco">${FONTES_LICENCA.map(esc).join(', ')}</p><p class="fraco">${esc(t('app.licencas.ofl'))}</p></section>
-    <section class="cartao"><p class="rot">${esc(t('app.licencas.bibliotecas'))}</p>${BIBLIOTECAS_LICENCA.map(([n, l]) => `<p class="fraco">${esc(n)} · ${esc(l)}</p>`).join('')}</section>
+    <section class="cartao"><p class="rot">${esc(t('app.licencas.bibliotecas'))}</p><p class="fraco">${esc(t('app.licencas.telegram'))}</p></section>
+    <section class="cartao"><p class="rot">${esc(t('app.licencas.leitura.titulo'))}</p><p class="fraco">${esc(t('app.licencas.leitura.texto'))}</p>${t('app.licencas.leitura.itens').split('\n').map((l) => `<p class="fraco">${esc(l)}</p>`).join('')}</section>
     <p class="fraco">${esc(t('app.licencas.sons'))}</p>
     <button class="btn cheio" data-acao="fechar">${esc(t('app.geral.voltar'))}</button>`;
 }
