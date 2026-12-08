@@ -81,17 +81,17 @@
     "registrar_porcentagem": "▪️ <code>35%</code> · página según el porcentaje del lector digital\n▪️ <code>/li 120 hamlet</code> · eligiendo el libro",
     "registrar_estados": "▪️ /terminei · fin del libro\n▪️ /pausei · /retomar · /abandonei\n▪️ /desfazer · deshace la última acción",
     "cronometro": "⏱ <b>CRONÓMETRO</b>",
-    "cronometro_uso": "▪️ /comecar · lo inicia\n▪️ <code>/parar 150</code> · para y mide\n▪️ /cronometro · velocidad y cuánto falta",
+    "cronometro_uso": "▪️ /comecar · lo inicia\n▪️ <code>/parar 150</code> · para y mide\n▪️ /cronometro (o /velocidad) · velocidad y cuánto falta",
     "fora": "📕 <b>FUERA DE LA RUTA</b>",
     "fora_uso": "▪️ <code>/avulso Sapiens 50</code> · libro fuera de tu ruta\n▪️ <code>/jali Ensayos</code> · leído en el pasado\n▪️ <code>/quero Meditaciones</code> · lista de deseos",
     "notas": "📝 <b>NOTAS Y CITAS</b>",
-    "notas_uso": "▪️ <code>/nota texto</code> · /notas\n▪️ <code>/citacao texto</code> · /citacoes\n▪️ <code>/avaliar 92</code> · tu nota para el libro\n▪️ 📸 foto de un fragmento → cita",
+    "notas_uso": "▪️ <code>/nota texto</code> · /notas\n▪️ <code>/citacao texto</code> · /citacoes\n▪️ <code>/avaliar 92</code> · tu nota para el libro\n▪️ <code>/pergunta texto</code> (o /temas) · pregunta a tus notas\n▪️ 📸 foto de un fragmento → cita",
     "pet": "🐾 <b>MASCOTA</b>",
     "pet_uso": "▪️ /pet · medidores y fase\n▪️ 🎙 audio que empieza con su nombre: te responde con su voz\n▪️ <code>/pet desliga</code> · modo concentración",
     "jornada": "🧭 <b>RECORRIDO</b>",
     "jornada_uso": "▪️ /status · /estatisticas\n▪️ /livro · ficha con la portada\n▪️ /mapa · /conquistas · /desafio · /retrospectiva",
     "metas": "🎯 <b>METAS Y AVISOS</b>",
-    "metas_uso": "▪️ <code>/meta 30/06/2028</code> · fecha para terminar la ruta\n▪️ <code>/meta tempo 40</code> · minutos al día\n▪️ <code>/meta año 12</code> · libros en el año\n▪️ /folga · días de descanso de la racha\n▪️ <code>/lembrete 20</code> · hora del recordatorio · <code>/lembrete desliga</code>",
+    "metas_uso": "▪️ <code>/meta 30/06/2028</code> · fecha para terminar la ruta\n▪️ <code>/meta tempo 40</code> · minutos al día\n▪️ <code>/meta año 12</code> · libros en el año\n▪️ /folga · días de descanso de la racha\n▪️ <code>/lembrete 20</code> · hora del recordatorio · <code>/lembrete desliga</code>\n▪️ El recordatorio trae racha, descanso y (jue) meta de tiempo",
     "idioma": "🌐 <b>IDIOMA</b>",
     "idioma_uso": "▪️ <code>/lingua en</code> · English\n▪️ <code>/lingua pt</code> · português\n▪️ <code>/lingua es</code> · español",
     "menu": "🔘 /menu · muestra los botones de abajo",
@@ -2549,6 +2549,7 @@
     "desejo_varios": "Encontré más de uno en la lista: {lista}. Dime cuál por el título completo."
   },
   "consultas": {
+    "fio_so_sexta": "🧵 El hilo llega todos los viernes, solo. No hace falta pedirlo.",
     "avulsos_titulo": "📗 <b>Lecturas sueltas</b>{registradas}",
     "avulsos_registradas": " · {paginas} registradas",
     "avulsos_vazio": "Todavía no hay lecturas sueltas. ¿Y si empiezas con <code>/avulso Sapiens 50</code>?",
@@ -2918,7 +2919,9 @@
     "pet_fome_nome": "🐛 <b>{nome} está pendiente del libro.</b> Todavía no hay lectura hoy.",
     "sugestao": "¿Qué tal unas páginas de <b>{titulo}</b>?",
     "sequencia": "🔥 Racha de {dias}. ¡Una página la mantiene!",
-    "desafio": "⚡ Faltan {paginas} para el desafío de la semana."
+    "desafio": "⚡ Faltan {paginas} para el desafío de la semana.",
+    "folga": "🛟 Tu saldo es de {saldo}. Si hoy pasa sin lectura, uso uno mañana temprano y la racha sigue.",
+    "meta_tempo": "⏱ Meta de tiempo: la semana va en ~{atual} min/día, cerca de los {meta} min. Unos ~{por_dia} min al día hasta el domingo cierran el promedio."
   },
   "voz": {
     "so_audio": "🎙 <b>{nome}</b> solo conversa por <b>audio</b>. Mantén el micrófono y llámalo por su nombre para empezar.",

@@ -81,17 +81,17 @@
     "registrar_porcentagem": "▪️ <code>35%</code> · page from your e-reader's percentage\n▪️ <code>/li 120 hamlet</code> · picking the book",
     "registrar_estados": "▪️ /terminei · book finished\n▪️ /pausei · /retomar · /abandonei\n▪️ /desfazer · undo the last action",
     "cronometro": "⏱ <b>TIMER</b>",
-    "cronometro_uso": "▪️ /comecar · start\n▪️ <code>/parar 150</code> · stop and measure\n▪️ /cronometro · speed and time left",
+    "cronometro_uso": "▪️ /comecar · start\n▪️ <code>/parar 150</code> · stop and measure\n▪️ /cronometro (or /speed) · speed and time left",
     "fora": "📕 <b>OUTSIDE THE PLAN</b>",
     "fora_uso": "▪️ <code>/avulso Sapiens 50</code> · book outside your plan\n▪️ <code>/jali Essays</code> · read in the past\n▪️ <code>/quero Meditations</code> · wishlist",
     "notas": "📝 <b>NOTES AND QUOTES</b>",
-    "notas_uso": "▪️ <code>/nota text</code> · /notas\n▪️ <code>/citacao text</code> · /citacoes\n▪️ <code>/avaliar 92</code> · your score for the book\n▪️ 📸 photo of a passage → quote",
+    "notas_uso": "▪️ <code>/nota text</code> · /notas\n▪️ <code>/citacao text</code> · /citacoes\n▪️ <code>/avaliar 92</code> · your score for the book\n▪️ <code>/pergunta text</code> (or /temas) · ask your notes\n▪️ 📸 photo of a passage → quote",
     "pet": "🐾 <b>PET</b>",
     "pet_uso": "▪️ /pet · meters and stage\n▪️ 🎙 voice message starting with its name: it answers out loud\n▪️ <code>/pet desliga</code> · focus mode",
     "jornada": "🧭 <b>JOURNEY</b>",
     "jornada_uso": "▪️ /status · /estatisticas\n▪️ /livro · card with the cover\n▪️ /mapa · /conquistas · /desafio · /retrospectiva",
     "metas": "🎯 <b>GOALS AND REMINDERS</b>",
-    "metas_uso": "▪️ <code>/meta 30/06/2028</code> · finish date for the plan\n▪️ <code>/meta tempo 40</code> · minutes a day\n▪️ <code>/meta year 12</code> · books this year\n▪️ /folga · streak rest days\n▪️ <code>/lembrete 20</code> · reminder time · <code>/lembrete desliga</code>",
+    "metas_uso": "▪️ <code>/meta 30/06/2028</code> · finish date for the plan\n▪️ <code>/meta tempo 40</code> · minutes a day\n▪️ <code>/meta year 12</code> · books this year\n▪️ /folga · streak rest days\n▪️ <code>/lembrete 20</code> · reminder time · <code>/lembrete desliga</code>\n▪️ The reminder brings streak, rest days and (Thu) time goal",
     "idioma": "🌐 <b>LANGUAGE</b>",
     "idioma_uso": "▪️ <code>/lingua en</code> · English\n▪️ <code>/lingua pt</code> · português\n▪️ <code>/lingua es</code> · español",
     "menu": "🔘 /menu · shows the buttons below",
@@ -2549,6 +2549,7 @@
     "desejo_varios": "I found more than one on the list: {lista}. Tell me which one by the full title."
   },
   "consultas": {
+    "fio_so_sexta": "🧵 The thread arrives every Friday, on its own. No need to ask.",
     "avulsos_titulo": "📗 <b>Standalone reads</b>{registradas}",
     "avulsos_registradas": " · {paginas} logged",
     "avulsos_vazio": "No standalone reads yet. How about starting with <code>/avulso Sapiens 50</code>?",
@@ -2918,7 +2919,9 @@
     "pet_fome_nome": "🐛 <b>{nome} is keeping an eye on the book.</b> No reading yet today.",
     "sugestao": "How about a few pages of <b>{titulo}</b>?",
     "sequencia": "🔥 Streak of {dias}. One page keeps it going!",
-    "desafio": "⚡ {paginas} to go for this week's challenge."
+    "desafio": "⚡ {paginas} to go for this week's challenge.",
+    "folga": "🛟 You have {saldo} saved. If today goes by without reading, I'll use one tomorrow morning and your streak goes on.",
+    "meta_tempo": "⏱ Time goal: this week is at ~{atual} min/day, close to the {meta} min goal. About ~{por_dia} min a day until Sunday closes the average."
   },
   "voz": {
     "so_audio": "🎙 <b>{nome}</b> only talks by <b>voice message</b>. Hold the mic and call its name to start.",
