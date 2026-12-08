@@ -60,7 +60,7 @@
   "boas_vindas": {
     "titulo": "📚 <b>{marca}</b>",
     "ola": "¡Hola, {nome}! 👋",
-    "intro": "Acompaño tus lecturas y alimento a tu mascota con las páginas que lees.",
+    "intro": "Acompaño tus lecturas, y cada página que lees alimenta a tu mascota.",
     "o_que_faco": "<b>LO QUE HAGO</b>",
     "faco_registro": "✏️ Anoto dónde te quedaste, en segundos",
     "faco_ritmo": "📈 Calculo tu progreso, tu ritmo y cuándo terminarás",
@@ -71,11 +71,11 @@
     "faco_lembrete": "🔔 Te aviso por la noche si pasa un día sin lectura",
     "comece": "<b>EMPIEZA AHORA</b>",
     "comece_exemplo": "¿Leíste hasta la página 40? Solo envíame:",
-    "fim": "<i>¡Buena lectura!</i>"
+    "fim": "<i>¡Buena lectura! Manda tu primera página cuando quieras.</i>"
   },
   "ajuda": {
     "titulo": "📚 <b>{marca} · ayuda</b>",
-    "fale": "💬 Habla a tu manera, por texto, audio o foto:\n<code>leí hasta la 150 de stoner</code>\n<code>ya leí sapiens</code>\nAntes de guardar algo, confirmo: toca Sí o Cancelar.\nLos comandos con / son solo atajos.\nCuando tardo, muestro el paso en el que estoy.",
+    "fale": "💬 <b>Habla a tu manera</b>, por texto, audio o foto:\n<code>leí hasta la 150 de stoner</code>\n<code>ya leí sapiens</code>\nLos comandos con / son solo atajos. Cuando tardo, muestro el paso en el que estoy.\n✋ <b>Confirmo antes de guardar nada</b>: toca Sí o Cancelar.",
     "registrar": "✏️ <b>REGISTRAR</b>",
     "registrar_pagina": "▪️ <code>120</code> · me quedé en la página 120 del libro actual\n▪️ <code>120 ayer</code> o <code>120 28/11</code> · otro día",
     "registrar_porcentagem": "▪️ <code>35%</code> · página según el porcentaje del lector digital\n▪️ <code>/li 120 hamlet</code> · eligiendo el libro",
@@ -188,9 +188,9 @@
     "pausado": "⏸ <b>{titulo}</b> en pausa en la página {pagina}. Cuando quieras volver: /retomar",
     "retomado": "▶️ De vuelta a <b>{titulo}</b>, en la página {pagina}.",
     "abandonado": "🏳 <b>{titulo}</b> ya no cuenta en tus totales. Las páginas leídas siguen contando.",
-    "desfeito": "↩️ Deshecho: {o_que}.",
-    "nada_para_desfazer": "No hay nada que deshacer.",
-    "pagina_invalida": "No entendí la página. Envía solo el número, por ejemplo: <code>120</code>",
+    "desfeito": "↩️ Hecho, deshice: {o_que}.",
+    "nada_para_desfazer": "Nada que deshacer por aquí. 🙂",
+    "pagina_invalida": "Hmm, no puedo leer esa página. Envía solo el número, por ejemplo: <code>120</code>",
     "pagina_maior_que_livro": "<b>{titulo}</b> tiene {total} páginas. ¿Puedes revisar la página que enviaste?",
     "pagina_menor": "Ya estabas en la página {atual} de <b>{titulo}</b>. ¿De verdad quieres volver a la {pagina}?",
     "salto_suspeito": "🤔 ¿Página <b>{pagina}</b> de <b>{titulo}</b>? Serían {paginas} desde el último registro (pág. {atual}). ¿Confirmas?",
@@ -253,14 +253,14 @@
   },
   "anotacoes": {
     "nota_salva": "📝 Nota guardada en <b>{titulo}</b>. Tienes {notas} sobre él.",
-    "citacao_salva": "💬 Cita de <b>{titulo}</b> guardada en el mural. El mural tiene {citacoes}.",
+    "citacao_salva": "💬 Listo, la cita de <b>{titulo}</b> ya está en el mural. Ahora el mural tiene {citacoes}.",
     "nota_vazia": "Escribe la nota después del comando, por ejemplo: <code>/nota El aburrimiento empuja a la diversión.</code>",
     "citacao_vazia": "Escribe el fragmento después del comando: <code>/citacao texto</code>. O manda la foto del subrayado.",
     "citacao_longa": "La cita es demasiado larga: el límite es de {max} caracteres. Guarda solo el fragmento que más importa.",
     "notas_titulo": "📝 <b>{titulo}</b> · {notas}",
     "sem_notas": "Todavía no hay notas sobre <b>{titulo}</b>. Usa <code>/nota texto</code>.",
     "mural_titulo": "💬 <b>Mural de citas</b> · {citacoes}",
-    "mural_vazio": "El mural todavía está vacío. Usa <code>/citacao texto</code> o manda la foto de un subrayado.",
+    "mural_vazio": "El mural está vacío por ahora. Usa <code>/citacao texto</code> o manda la foto de un subrayado.",
     "desfeita_nota": "↩️ Borré la nota de <b>{titulo}</b>:\n<i>{trecho}</i>",
     "desfeita_citacao": "↩️ Quité la cita de <b>{titulo}</b> del mural:\n<i>{trecho}</i>"
   },
@@ -345,7 +345,7 @@
     "uso": "Usa <code>/lingua pt</code> (português), <code>/lingua en</code> (English) o <code>/lingua es</code> (español)."
   },
   "lembrete": {
-    "noite": "🔔 El día se está acabando y todavía no hay lectura. ¡Una página ya cuenta!",
+    "noite": "🔔 El día se acaba y todavía no hay lectura. ¡Una página ya ayuda!",
     "hora": "🔔 Recordatorio a las {hora}h.",
     "desligado": "🔕 <b>Recordatorio apagado.</b> Para volver: <code>/lembrete activar</code>",
     "fixo": "🔔 Recordatorio fijo a las <b>{hora}h</b>.",
@@ -537,19 +537,19 @@
     }
   },
   "cronometro": {
-    "ligado": "⏱ <b>Cronómetro en marcha</b> · {titulo} · desde la pág. {pagina} · {hora}\n\nCuando pares, manda la página (<code>{exemplo}</code>) o el porcentaje (<code>35%</code>).\n<i>Para descartar: /parar cancelar</i>",
+    "ligado": "⏱ <b>Cronómetro en marcha</b> · {titulo} · desde la pág. {pagina} · {hora}\n\n¡Buena lectura! Cuando pares, manda la página (<code>{exemplo}</code>) o el porcentaje (<code>35%</code>).\n<i>Para descartar: /parar cancelar</i>",
     "descartado_antes": "🔄 Se descartó el cronómetro anterior ({titulo}).",
     "ja_lido": "<b>{titulo}</b> ya está leído. Indica otro libro: <code>/comecar #2</code>",
-    "nao_ligado": "El cronómetro no está en marcha. Para iniciarlo: /comecar",
+    "nao_ligado": "No hay cronómetro en marcha. Para iniciarlo: /comecar",
     "descartado": "⏹ Cronómetro descartado, sin medición.",
     "falta_pagina": "⏸ Cronómetro parado en <b>{tempo}</b>. ¿Hasta dónde llegaste en <b>{titulo}</b>? Manda la página (<code>{exemplo}</code>) o el porcentaje (<code>35%</code>).\n<i>Para descartar: /parar cancelar</i>",
     "pagina_nao_passa": "La página final ({pagina}) no pasa de la inicial ({inicial}), así que no puedo medir. Revisa los números.",
     "sem_total": "No sé cuántas páginas tiene <b>{titulo}</b>, así que no puedo convertir el porcentaje. Manda el número de página.",
     "parar_invalido": "No entendí. Usa <code>/parar 120</code>, <code>/parar 35%</code> o <code>/parar cancelar</code>.",
-    "medida": "⏱ <b>Lectura cronometrada:</b> {paginas} en {minutos} min · {velocidade}",
-    "estranha_longo": "🤔 Medición rara: fueron {tempo} de lectura. ¿Se quedó el cronómetro encendido? Puedo usarla igual o solo registrar la página {pagina}.",
-    "estranha_curto": "🤔 Medición rara: {tempo} es muy poco para medir. Puedo usarla igual o solo registrar la página {pagina}.",
-    "estranha_rapido": "🤔 Medición rara: saldrían {velocidade}, demasiado rápido. Puedo usarla igual o solo registrar la página {pagina}.",
+    "medida": "⏱ ¡Buena! <b>Lectura cronometrada:</b> {paginas} en {minutos} min · {velocidade}",
+    "estranha_longo": "🤔 Eso fueron {tempo} de lectura. ¿Se quedó el cronómetro encendido? Puedo usarla igual o solo registrar la página {pagina}.",
+    "estranha_curto": "🤔 {tempo} es muy poco para medir. Puedo usarla igual o solo registrar la página {pagina}.",
+    "estranha_rapido": "🤔 Saldrían {velocidade}, demasiado rápido. Puedo usarla igual o solo registrar la página {pagina}.",
     "botao_usar": "✅ Usarla igual",
     "botao_registrar": "📖 Solo registrar",
     "botao_descartar": "✖️ Descartar",
@@ -569,8 +569,8 @@
     "medida_estranha": "🤔 {paginas} en {minutos} min saldría {velocidade}, algo raro. Revisa los números y mándalo otra vez."
   },
   "erros": {
-    "interno": "😕 Algo salió mal de mi lado. Ya lo anoté; inténtalo de nuevo en un momento.",
-    "nao_entendi": "No entendí. Envía la página donde te quedaste o /ajuda para ver los comandos.",
+    "interno": "Tropecé de mi lado. Ya anoté el problema. Inténtalo de nuevo en un momento.",
+    "nao_entendi": "No lo entendí bien. Envía la página donde te quedaste o /ajuda para ver los comandos.",
     "limite_audio": "Ya usaste los {n} audios de hoy. Mañana hay más; el texto sigue funcionando.",
     "sem_conta": "Todavía no te conozco. Abre FlipKin y toca <b>Conectar con Telegram</b>."
   },
@@ -2505,15 +2505,15 @@
     }
   },
   "avulso": {
-    "uso": "Manda el título y, si quieres, la página: <code>/avulso Sapiens 50</code>. Para un libro que ya leíste: <code>/jali Ensayos</code>. Para la lista de deseos: <code>/quero Meditaciones</code>.",
+    "uso": "Manda el título y, si quieres, la página.\n📖 <code>/avulso Sapiens 50</code>: un libro que estás leyendo\n✅ <code>/jali Ensayos</code>: un libro que ya leíste\n⭐ <code>/quero Meditaciones</code>: la lista de deseos",
     "tirar_vazio": "Dime cuál quitar de la lista: <code>/quero quitar Meditaciones</code>",
-    "criado_lendo": "📖 <b>{titulo}</b> entró en tus libros, en la página {pagina}.",
+    "criado_lendo": "📖 ¡Bien! <b>{titulo}</b> entró en tus libros, en la página {pagina}.",
     "criado_lendo_zero": "📖 <b>{titulo}</b> entró en tus libros. Manda la página cuando empieces a leer.",
     "criado_lido": "✅ <b>{titulo}</b> entró en tu historial como leído.",
     "pergunta_ano": "Si quieres, dime en qué año lo leíste (por ejemplo, 2019). O ignóralo: ya cuenta como leído.",
     "ano_gravado": "📅 Anotado: <b>{titulo}</b>, leído en {ano}.",
     "ano_invalido": "Ese año no vale. Envía un año entre 1900 y el actual, como 2019.",
-    "criado_quero": "⭐ <b>{titulo}</b> entró en tu lista de deseos.",
+    "criado_quero": "⭐ ¡Anotado! <b>{titulo}</b> entró en tu lista de deseos.",
     "existente": "<b>{titulo}</b> ya está en tus libros ({status}). No cambió nada.",
     "comecou": "▶️ Empezaste <b>{titulo}</b>. Manda la página cuando pares.",
     "leu_existente": "✅ <b>{titulo}</b> ya estaba en tus libros y quedó como leído.",
@@ -2523,7 +2523,7 @@
     "formato_digital": "Digital",
     "formato_gravado": "📚 <b>{titulo}</b> · formato {formato}.",
     "formato_invalido": "Elige Físico o Digital.",
-    "desejos_vazia": "⭐ Tu lista de deseos está vacía. Para sumar un libro: <code>/quero Meditaciones</code>",
+    "desejos_vazia": "⭐ Tu lista de deseos todavía está vacía. ¿Y si sumas un libro con <code>/quero Meditaciones</code>?",
     "desejos_lista": "⭐ <b>Lista de deseos</b> ({total})",
     "desejos_mais": "… y {n} más",
     "desejo_tirado": "🗑 <b>{titulo}</b> salió de la lista de deseos.",
@@ -2533,7 +2533,7 @@
   "consultas": {
     "avulsos_titulo": "📗 <b>Lecturas sueltas</b>{registradas}",
     "avulsos_registradas": " · {paginas} registradas",
-    "avulsos_vazio": "Aún no hay lecturas sueltas. Empieza con <code>/avulso Sapiens 50</code>.",
+    "avulsos_vazio": "Todavía no hay lecturas sueltas. ¿Y si empiezas con <code>/avulso Sapiens 50</code>?",
     "avulsos_item": "{marca} <b>{titulo}</b> · {progresso}",
     "avulsos_progresso": "{pct} (pág. {pagina} de {total})",
     "avulsos_progresso_simples": "pág. {pagina}",
@@ -2896,15 +2896,15 @@
   },
   "lembrete_envio": {
     "neutro": "📖 <b>Todavía no hay lectura hoy.</b>",
-    "pet_fome": "🐛 <b>Tu mascota tiene hambre.</b> Todavía no hay lectura hoy.",
-    "pet_fome_nome": "🐛 <b>{nome} tiene hambre.</b> Todavía no hay lectura hoy.",
+    "pet_fome": "🐛 <b>Tu mascota está pendiente del libro.</b> Todavía no hay lectura hoy.",
+    "pet_fome_nome": "🐛 <b>{nome} está pendiente del libro.</b> Todavía no hay lectura hoy.",
     "sugestao": "¿Qué tal unas páginas de <b>{titulo}</b>?",
-    "sequencia": "Tu racha es de {dias}. No la dejes caer.",
+    "sequencia": "🔥 Racha de {dias}. ¡Una página la mantiene!",
     "desafio": "⚡ Faltan {paginas} para el desafío de la semana."
   },
   "voz": {
-    "so_audio": "🎙 <b>{nome}</b> solo conversa por <b>audio</b>. Mantén el micrófono y empieza llamándolo por su nombre.",
-    "vazio": "🎙 No oí nada en ese audio. Mantén el micrófono, habla e inténtalo de nuevo.",
+    "so_audio": "🎙 <b>{nome}</b> solo conversa por <b>audio</b>. Mantén el micrófono y llámalo por su nombre para empezar.",
+    "vazio": "🎙 No pude oír nada en ese audio. Mantén el micrófono, habla y mándalo de nuevo.",
     "indisponivel": "🎙 La conversación por voz todavía no está activada aquí. El texto sigue valiendo.",
     "teto": "🎙 La conversación por voz descansa hasta el próximo mes. El texto sigue valiendo.",
     "longo": "🎙 Ese audio es demasiado largo (máximo {segundos} s). Envía uno más corto.",
@@ -2968,8 +2968,8 @@
     "previsao": "🏁 Previsión: {data}",
     "desafio_vencido": "⚡ Desafío cumplido: {lidas} de {meta}. 💪",
     "desafio_perdido": "⚡ Desafío: {lidas} de {meta}. Esta vez no.",
-    "fecho_parada": "Semana tranquila. ¿Y si retomas mañana con 10 páginas?",
-    "fecho_bom": "Buen ritmo. ¡Sigue así!",
+    "fecho_parada": "Semana más tranquila. ¿Y si retomas mañana con 10 páginas?",
+    "fecho_bom": "¡Buen ritmo! Sigue así.",
     "fecho_neutro": "¡Buena semana de lectura!"
   },
   "andamento": {
@@ -3042,8 +3042,8 @@
     }
   },
   "foto": {
-    "olhando": "🔎 Mirando la foto…",
-    "nao_reconheci": "No reconocí la foto. Entiendo la <b>pantalla del Kindle con un pasaje subrayado</b> (se vuelve cita), con la <b>página o el porcentaje</b> (registra la lectura) o la <b>portada de un libro</b> (te ofrezco guardarlo en tu lista de deseos). Para una cita también puedes escribir: <code>/citacao texto</code>.",
+    "olhando": "🔎 Echando un vistazo a la foto…",
+    "nao_reconheci": "No reconocí la foto. Entiendo:\n📱 la <b>pantalla del Kindle con un pasaje subrayado</b>: se vuelve cita\n🔖 la <b>página o el porcentaje</b>: registra la lectura\n📚 la <b>portada de un libro</b>: te ofrezco guardarlo en tu lista de deseos\nPara una cita, también puedes escribir: <code>/citacao texto</code>.",
     "so_posicao": "Veo la pantalla del Kindle, pero solo con la posición (Loc), que no puede volverse página. Toca el pie hasta que aparezca \"Página\" o el porcentaje, o envía el número de la página.",
     "indisponivel": "Las fotos aún no están activadas aquí. Para una cita, escribe: <code>/citacao texto</code>.",
     "erro": "No pude leer la foto ahora. Inténtalo en un momento, o escribe: <code>/citacao texto</code>.",

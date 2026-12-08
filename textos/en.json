@@ -60,7 +60,7 @@
   "boas_vindas": {
     "titulo": "📚 <b>{marca}</b>",
     "ola": "Hi, {nome}! 👋",
-    "intro": "I keep track of your reading and feed your pet with the pages you read.",
+    "intro": "I keep track of your reading, and every page you read feeds your pet.",
     "o_que_faco": "<b>WHAT I DO</b>",
     "faco_registro": "✏️ Log where you stopped, in seconds",
     "faco_ritmo": "📈 Work out progress, pace and finish date",
@@ -71,11 +71,11 @@
     "faco_lembrete": "🔔 Remind you at night if a day goes by without reading",
     "comece": "<b>START NOW</b>",
     "comece_exemplo": "Read up to page 40? Just send:",
-    "fim": "<i>Happy reading!</i>"
+    "fim": "<i>Happy reading! Send your first page whenever you like.</i>"
   },
   "ajuda": {
     "titulo": "📚 <b>{marca} · help</b>",
-    "fale": "💬 Talk your way, by text, voice or photo:\n<code>read up to 150 of stoner</code>\n<code>already read sapiens</code>\nBefore saving anything, I confirm: tap Yes or Cancel.\nCommands with / are just shortcuts.\nWhen I take a while, I show the step I am on.",
+    "fale": "💬 <b>Talk your way</b>, by text, voice or photo:\n<code>read up to 150 of stoner</code>\n<code>already read sapiens</code>\nCommands with / are just shortcuts. When I take a while, I show the step I am on.\n✋ <b>I confirm before saving anything</b>: tap Yes or Cancel.",
     "registrar": "✏️ <b>LOGGING</b>",
     "registrar_pagina": "▪️ <code>120</code> · stopped at page 120 of the current book\n▪️ <code>120 yesterday</code> or <code>120 28/11</code> (day/month) · another day",
     "registrar_porcentagem": "▪️ <code>35%</code> · page from your e-reader's percentage\n▪️ <code>/li 120 hamlet</code> · picking the book",
@@ -188,9 +188,9 @@
     "pausado": "⏸ <b>{titulo}</b> paused at page {pagina}. To pick it up again: /retomar",
     "retomado": "▶️ Back to <b>{titulo}</b>, at page {pagina}.",
     "abandonado": "🏳 <b>{titulo}</b> is out of your totals. The pages you read still count.",
-    "desfeito": "↩️ Undone: {o_que}.",
-    "nada_para_desfazer": "There's nothing to undo.",
-    "pagina_invalida": "I didn't get the page. Just send the number, for example: <code>120</code>",
+    "desfeito": "↩️ Done, I undid: {o_que}.",
+    "nada_para_desfazer": "Nothing to undo here. 🙂",
+    "pagina_invalida": "Hmm, I can't read that page. Just send the number, for example: <code>120</code>",
     "pagina_maior_que_livro": "<b>{titulo}</b> has {total} pages. Could you check the page you sent?",
     "pagina_menor": "You were already on page {atual} of <b>{titulo}</b>. Do you really want to go back to {pagina}?",
     "salto_suspeito": "🤔 Page <b>{pagina}</b> of <b>{titulo}</b>? That would be {paginas} since your last entry (p. {atual}). Confirm?",
@@ -253,14 +253,14 @@
   },
   "anotacoes": {
     "nota_salva": "📝 Note saved to <b>{titulo}</b>. You have {notas} on it.",
-    "citacao_salva": "💬 Quote from <b>{titulo}</b> saved to your wall. The wall has {citacoes}.",
+    "citacao_salva": "💬 Done, the quote from <b>{titulo}</b> is on your wall. The wall now has {citacoes}.",
     "nota_vazia": "Write the note after the command, for example: <code>/nota Boredom pushes us toward amusement.</code>",
     "citacao_vazia": "Write the passage after the command: <code>/citacao text</code>. Or send a photo of the highlight.",
     "citacao_longa": "That quote is too long: the limit is {max} characters. Keep just the part that matters most.",
     "notas_titulo": "📝 <b>{titulo}</b> · {notas}",
     "sem_notas": "No notes on <b>{titulo}</b> yet. Use <code>/nota text</code>.",
     "mural_titulo": "💬 <b>Quote wall</b> · {citacoes}",
-    "mural_vazio": "Your quote wall is still empty. Use <code>/citacao text</code> or send a photo of a highlight.",
+    "mural_vazio": "Your wall is empty for now. Use <code>/citacao text</code> or send a photo of a highlight.",
     "desfeita_nota": "↩️ Deleted the note on <b>{titulo}</b>:\n<i>{trecho}</i>",
     "desfeita_citacao": "↩️ Removed the quote from <b>{titulo}</b> from your wall:\n<i>{trecho}</i>"
   },
@@ -345,7 +345,7 @@
     "uso": "Use <code>/lingua pt</code> (português), <code>/lingua en</code> (English) or <code>/lingua es</code> (español)."
   },
   "lembrete": {
-    "noite": "🔔 The day is almost over and there's no reading yet. Even one page counts!",
+    "noite": "🔔 The day is almost over and there's no reading yet. Even one page helps!",
     "hora": "🔔 Reminder at {hora}:00.",
     "desligado": "🔕 <b>Reminder off.</b> To turn it back on: <code>/lembrete on</code>",
     "fixo": "🔔 Reminder fixed at <b>{hora}h</b>.",
@@ -537,19 +537,19 @@
     }
   },
   "cronometro": {
-    "ligado": "⏱ <b>Timer on</b> · {titulo} · from p. {pagina} · {hora}\n\nWhen you stop, send the page (<code>{exemplo}</code>) or the percentage (<code>35%</code>).\n<i>To discard: /parar cancelar</i>",
+    "ligado": "⏱ <b>Timer on</b> · {titulo} · from p. {pagina} · {hora}\n\nEnjoy the read! When you stop, send the page (<code>{exemplo}</code>) or the percentage (<code>35%</code>).\n<i>To discard: /parar cancelar</i>",
     "descartado_antes": "🔄 The previous timer ({titulo}) was discarded.",
     "ja_lido": "<b>{titulo}</b> is already finished. Name another book: <code>/comecar #2</code>",
-    "nao_ligado": "The timer isn't on. To start it: /comecar",
+    "nao_ligado": "No timer running. To start one: /comecar",
     "descartado": "⏹ Timer discarded, nothing measured.",
     "falta_pagina": "⏸ Timer stopped at <b>{tempo}</b>. How far did you get in <b>{titulo}</b>? Send the page (<code>{exemplo}</code>) or the percentage (<code>35%</code>).\n<i>To discard: /parar cancelar</i>",
     "pagina_nao_passa": "The final page ({pagina}) doesn't go past the starting page ({inicial}), so I can't measure it. Check the numbers.",
     "sem_total": "I don't know how many pages <b>{titulo}</b> has, so I can't convert the percentage. Send the page number.",
     "parar_invalido": "I didn't get that. Use <code>/parar 120</code>, <code>/parar 35%</code> or <code>/parar cancelar</code>.",
-    "medida": "⏱ <b>Timed reading:</b> {paginas} in {minutos} min · {velocidade}",
-    "estranha_longo": "🤔 Odd measurement: that's {tempo} of reading. Did the timer stay on? I can use it anyway or just log page {pagina}.",
-    "estranha_curto": "🤔 Odd measurement: {tempo} is too short to measure. I can use it anyway or just log page {pagina}.",
-    "estranha_rapido": "🤔 Odd measurement: that would be {velocidade}, too fast. I can use it anyway or just log page {pagina}.",
+    "medida": "⏱ Nice! <b>Timed reading:</b> {paginas} in {minutos} min · {velocidade}",
+    "estranha_longo": "🤔 That's {tempo} of reading. Did the timer stay on? I can use it anyway or just log page {pagina}.",
+    "estranha_curto": "🤔 {tempo} is too short to measure. I can use it anyway or just log page {pagina}.",
+    "estranha_rapido": "🤔 That would be {velocidade}, too fast. I can use it anyway or just log page {pagina}.",
     "botao_usar": "✅ Use it anyway",
     "botao_registrar": "📖 Just log it",
     "botao_descartar": "✖️ Discard",
@@ -569,8 +569,8 @@
     "medida_estranha": "🤔 {paginas} in {minutos} min would be {velocidade}, which looks odd. Check the numbers and send it again."
   },
   "erros": {
-    "interno": "😕 Something went wrong on my end. I've logged it, so please try again in a moment.",
-    "nao_entendi": "I didn't get that. Send the page you stopped at, or /ajuda to see the commands.",
+    "interno": "I stumbled on my end. I have noted the problem. Please try again in a moment.",
+    "nao_entendi": "I didn't quite get that. Send the page where you stopped, or /ajuda to see the commands.",
     "limite_audio": "You've used today's {n} voice messages. More tomorrow; text still works.",
     "sem_conta": "I don't know you yet. Open FlipKin and tap <b>Connect to Telegram</b>."
   },
@@ -2505,15 +2505,15 @@
     }
   },
   "avulso": {
-    "uso": "Send the title and, if you like, the page: <code>/avulso Sapiens 50</code>. For a book you already read: <code>/jali Essays</code>. For the wish list: <code>/quero Meditations</code>.",
+    "uso": "Send the title and, if you like, the page.\n📖 <code>/avulso Sapiens 50</code>: a book you are reading\n✅ <code>/jali Essays</code>: a book you already read\n⭐ <code>/quero Meditations</code>: the wish list",
     "tirar_vazio": "Say which one to remove from the list: <code>/quero remove Meditations</code>",
-    "criado_lendo": "📖 <b>{titulo}</b> is now in your books, on page {pagina}.",
+    "criado_lendo": "📖 Nice! <b>{titulo}</b> is now in your books, on page {pagina}.",
     "criado_lendo_zero": "📖 <b>{titulo}</b> is now in your books. Send the page when you start reading.",
     "criado_lido": "✅ <b>{titulo}</b> is now in your history as read.",
     "pergunta_ano": "If you like, tell me the year you read it (for example, 2019). Or skip it: it already counts as read.",
     "ano_gravado": "📅 Noted: <b>{titulo}</b>, read in {ano}.",
     "ano_invalido": "That year does not work. Send a year between 1900 and now, like 2019.",
-    "criado_quero": "⭐ <b>{titulo}</b> is now on your wish list.",
+    "criado_quero": "⭐ Noted! <b>{titulo}</b> is now on your wish list.",
     "existente": "<b>{titulo}</b> is already in your books ({status}). Nothing changed.",
     "comecou": "▶️ You started <b>{titulo}</b>. Send the page when you stop.",
     "leu_existente": "✅ <b>{titulo}</b> was already in your books and is now marked as read.",
@@ -2523,7 +2523,7 @@
     "formato_digital": "Digital",
     "formato_gravado": "📚 <b>{titulo}</b> · {formato} format.",
     "formato_invalido": "Choose Physical or Digital.",
-    "desejos_vazia": "⭐ Your wish list is empty. To add a book: <code>/quero Meditations</code>",
+    "desejos_vazia": "⭐ Your wish list is still empty. Why not add a book with <code>/quero Meditations</code>?",
     "desejos_lista": "⭐ <b>Wish list</b> ({total})",
     "desejos_mais": "… and {n} more",
     "desejo_tirado": "🗑 <b>{titulo}</b> was removed from the wish list.",
@@ -2533,7 +2533,7 @@
   "consultas": {
     "avulsos_titulo": "📗 <b>Standalone reads</b>{registradas}",
     "avulsos_registradas": " · {paginas} logged",
-    "avulsos_vazio": "No standalone reads yet. Start with <code>/avulso Sapiens 50</code>.",
+    "avulsos_vazio": "No standalone reads yet. How about starting with <code>/avulso Sapiens 50</code>?",
     "avulsos_item": "{marca} <b>{titulo}</b> · {progresso}",
     "avulsos_progresso": "{pct} (p. {pagina} of {total})",
     "avulsos_progresso_simples": "p. {pagina}",
@@ -2896,15 +2896,15 @@
   },
   "lembrete_envio": {
     "neutro": "📖 <b>No reading yet today.</b>",
-    "pet_fome": "🐛 <b>Your pet is hungry.</b> No reading yet today.",
-    "pet_fome_nome": "🐛 <b>{nome} is hungry.</b> No reading yet today.",
+    "pet_fome": "🐛 <b>Your pet is keeping an eye on the book.</b> No reading yet today.",
+    "pet_fome_nome": "🐛 <b>{nome} is keeping an eye on the book.</b> No reading yet today.",
     "sugestao": "How about a few pages of <b>{titulo}</b>?",
-    "sequencia": "Your streak is {dias}. Don't let it drop.",
+    "sequencia": "🔥 Streak of {dias}. One page keeps it going!",
     "desafio": "⚡ {paginas} to go for this week's challenge."
   },
   "voz": {
-    "so_audio": "🎙 <b>{nome}</b> only talks by <b>voice message</b>. Hold the microphone and start by calling the name.",
-    "vazio": "🎙 I didn't hear anything in that audio. Hold the microphone, speak and try again.",
+    "so_audio": "🎙 <b>{nome}</b> only talks by <b>voice message</b>. Hold the mic and call its name to start.",
+    "vazio": "🎙 I couldn't hear anything in that audio. Hold the mic, speak and send it again.",
     "indisponivel": "🎙 Voice chat isn't turned on here yet. Text still works.",
     "teto": "🎙 Voice chat is resting until next month. Text still works.",
     "longo": "🎙 That audio is too long (at most {segundos} s). Send a shorter one.",
@@ -2968,8 +2968,8 @@
     "previsao": "🏁 Forecast: {data}",
     "desafio_vencido": "⚡ Challenge won: {lidas} of {meta}. 💪",
     "desafio_perdido": "⚡ Challenge: {lidas} of {meta}. Not this time.",
-    "fecho_parada": "A quiet week. How about starting again tomorrow with 10 pages?",
-    "fecho_bom": "Great pace. Keep it up!",
+    "fecho_parada": "A quieter week. How about picking up tomorrow with 10 pages?",
+    "fecho_bom": "Great pace! Keep it up.",
     "fecho_neutro": "Have a good reading week!"
   },
   "andamento": {
@@ -3042,8 +3042,8 @@
     }
   },
   "foto": {
-    "olhando": "🔎 Looking at the photo…",
-    "nao_reconheci": "I didn't recognize the photo. I understand a <b>Kindle screen with a highlighted passage</b> (it becomes a quote), with the <b>page or percentage</b> (it logs your reading) or a <b>book cover</b> (I offer to save it to your wishlist). For a quote you can also type: <code>/citacao text</code>.",
+    "olhando": "🔎 Taking a look at the photo…",
+    "nao_reconheci": "I did not recognize the photo. I can read:\n📱 a <b>Kindle screen with a highlighted passage</b>: it becomes a quote\n🔖 the <b>page or percentage</b>: logs your reading\n📚 a <b>book cover</b>: I offer to save it to your wish list\nFor a quote, you can also type: <code>/citacao text</code>.",
     "so_posicao": "I can see the Kindle screen, but only the position (Loc), which can't become a page. Tap the footer until it shows \"Page\" or the percentage, or send the page number.",
     "indisponivel": "Photos aren't turned on here yet. For a quote, type: <code>/citacao text</code>.",
     "erro": "I couldn't read the photo right now. Try again in a moment, or type: <code>/citacao text</code>.",
