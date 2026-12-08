@@ -1,21 +1,21 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=12491de';
-import * as D from './dados.js?v=12491de';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=12491de';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=12491de';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=12491de';
-import { animacoesLigadas } from './animacoes.mjs?v=12491de';
-import { sonsLigados } from './sons.mjs?v=12491de';
-import { esc } from './ui.js?v=12491de';
-import * as R from './roteiro_rascunho.mjs?v=12491de';
-import { LUGAR_OK } from './falha_codigo.mjs?v=12491de';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=12491de';
-import { ESPECIES } from '../../pets/especies.mjs?v=12491de';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=12491de';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=12491de';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=12491de';
-import { VERSAO_APP } from './versoes.mjs?v=12491de';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=cac6bfd';
+import * as D from './dados.js?v=cac6bfd';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=cac6bfd';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=cac6bfd';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=cac6bfd';
+import { animacoesLigadas } from './animacoes.mjs?v=cac6bfd';
+import { sonsLigados } from './sons.mjs?v=cac6bfd';
+import { esc } from './ui.js?v=cac6bfd';
+import * as R from './roteiro_rascunho.mjs?v=cac6bfd';
+import { LUGAR_OK } from './falha_codigo.mjs?v=cac6bfd';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=cac6bfd';
+import { ESPECIES } from '../../pets/especies.mjs?v=cac6bfd';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=cac6bfd';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=cac6bfd';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=cac6bfd';
+import { VERSAO_APP } from './versoes.mjs?v=cac6bfd';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';

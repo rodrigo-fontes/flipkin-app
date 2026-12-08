@@ -3,7 +3,7 @@
 // banco pela função `plataforma` (banco.js converte a resposta de estado_plataforma neste mesmo formato).
 // As funções são puras sobre o objeto de estado (E), para rodar igual no navegador e nos testes do Node.
 
-import * as EXEMPLO from './exemplo.mjs?v=12491de';
+import * as EXEMPLO from './exemplo.mjs?v=cac6bfd';
 
 const copia = (x) => JSON.parse(JSON.stringify(x));
 
@@ -198,6 +198,15 @@ export function mudarCorCitacao(E, id, cor) {
 export function apagarNota(E, id) {
   const i = E.notas.findIndex((x) => x.id === id); if (i < 0) return false; E.notas.splice(i, 1); return true;
 }
+// Tirar na hora e devolver se o servidor falhar (#1036): guarda a nota e a posição para voltar ao mesmo lugar.
+export function retirarNota(E, id) {
+  const i = E.notas.findIndex((x) => x.id === id); if (i < 0) return null; return { nota: E.notas.splice(i, 1)[0], i };
+}
+export function devolverNota(E, reg) { if (reg && !E.notas.some((x) => x.id === reg.nota.id)) E.notas.splice(Math.min(reg.i, E.notas.length), 0, reg.nota); }
+export function retirarCitacao(E, id) {
+  const i = E.citacoes.findIndex((x) => x.id === id); if (i < 0) return null; return { citacao: E.citacoes.splice(i, 1)[0], i };
+}
+export function devolverCitacao(E, reg) { if (reg && !E.citacoes.some((x) => x.id === reg.citacao.id)) E.citacoes.splice(Math.min(reg.i, E.citacoes.length), 0, reg.citacao); }
 export function apagarCitacao(E, id) {
   const i = E.citacoes.findIndex((x) => x.id === id); if (i < 0) return false; E.citacoes.splice(i, 1); return true;
 }
