@@ -3096,5 +3096,21 @@
     "capa_ja_roteiro": "📌 This one is already no. {num} in your reading plan.",
     "capa_ja_avulso": "📌 This one is already in your standalone books.",
     "capa_ja_desejo": "📌 This one is already on your wish list."
+  },
+  "conversa": {
+    "quem_chave": "The key doesn't match.",
+    "quem_sessao": "Your login expired. Open the app again to chat.",
+    "quem_sem_conta": "I couldn't find your account. Sign in to the app again.",
+    "grande": "Audio too large. Speak for up to one minute.",
+    "desligada": "Voice chat is turned off for now.",
+    "teto": "Voice chat is resting until next month. Text still works.",
+    "consentimento": "To chat by voice, accept voice and AI in the app settings.",
+    "sem_pilhas": "No batteries: it cannot chat. Put batteries in on the Panel.",
+    "desligado": "It is turned off (OFF). Turn the console on to chat.",
+    "limite": "You've reached the limit of {n} audios per day. There's more tomorrow.",
+    "nao_ouvi": "heard nothing",
+    "erro_ouvir": "I couldn't hear that right now. Try again.",
+    "sem_fala": "It didn't know what to answer. Try again.",
+    "sem_voz": "It answered, but the voice didn't arrive: {fala}"
   }
 }

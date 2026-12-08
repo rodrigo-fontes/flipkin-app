@@ -3096,5 +3096,21 @@
     "capa_ja_roteiro": "📌 Esse já é o nº {num} do seu roteiro.",
     "capa_ja_avulso": "📌 Esse já está nos seus avulsos.",
     "capa_ja_desejo": "📌 Esse já está na sua lista de desejos."
+  },
+  "conversa": {
+    "quem_chave": "A chave não confere.",
+    "quem_sessao": "O seu login venceu. Abra o app de novo para conversar.",
+    "quem_sem_conta": "Não achei a sua conta. Entre no app de novo.",
+    "grande": "Áudio grande demais. Fale em até um minuto.",
+    "desligada": "A conversa por voz está desligada por enquanto.",
+    "teto": "A conversa por voz descansa até o mês virar. O texto continua valendo.",
+    "consentimento": "Para conversar por voz, aceite a voz e a IA nas configurações do app.",
+    "sem_pilhas": "Sem pilhas: ela não conversa. Ponha as pilhas no Painel.",
+    "desligado": "Ela está desligada (OFF). Ligue o console para conversar.",
+    "limite": "Você chegou ao limite de {n} áudios por dia. Amanhã tem mais.",
+    "nao_ouvi": "não ouvi nada",
+    "erro_ouvir": "Não consegui ouvir agora. Tente de novo.",
+    "sem_fala": "Ela não soube o que responder. Tente de novo.",
+    "sem_voz": "Ela respondeu, mas a voz não chegou: {fala}"
   }
 }

@@ -222,14 +222,14 @@ function calaBalao() { balao.classList.remove('on'); falaAte = 0; posBalao(); }
 function fala(chave) {
   if (ocupadaFalando() || tela2 !== null) return;
   const lg = lingua(), f = FRASES[lg][CHAVE[chave]]; if (!f) return;
-  const [orig, pron] = f, trad = TRAD[CHAVE[chave]];
-  balao.innerHTML = '<b lang="' + esc_(lg) + '">' + esc_(orig) + '</b>' + (pron ? ' <span class="pron">' + esc_(pron) + '</span>' : '') + (lg === 'pt' ? '' : ' · ' + esc_(trad));
+  const [orig, pron] = f, trad = tr(TRAD[CHAVE[chave]]), ui = window.linguaConsole ? window.linguaConsole() : 'pt';
+  balao.innerHTML = '<b lang="' + esc_(lg) + '">' + esc_(orig) + '</b>' + (pron ? ' <span class="pron">' + esc_(pron) + '</span>' : '') + (lg === ui ? '' : ' · ' + esc_(trad));
   balao.classList.add('on'); falaAte = tick + 12; bip(2600, 30, 2); requestAnimationFrame(posBalao);
 }
 function citacao() {
   if (ocupadaFalando() || tela2 !== null) return;
   if (!s.cit) return fala(saudacao());
-  balao.innerHTML = '<span class="tit">Uma citação sua</span>“' + esc_(s.cit.texto.length > 160 ? s.cit.texto.slice(0, 157) + '…' : s.cit.texto) + '” <span class="pron">— ' + esc_(s.cit.livro) + '</span>';
+  balao.innerHTML = '<span class="tit">' + esc_(tr('Uma citação sua')) + '</span>“' + esc_(s.cit.texto.length > 160 ? s.cit.texto.slice(0, 157) + '…' : s.cit.texto) + '” <span class="pron">— ' + esc_(s.cit.livro) + '</span>';
   balao.classList.add('on'); falaAte = tick + 24; bip(2200, 40, 3); requestAnimationFrame(posBalao);
 }
 function saudacao() {
@@ -277,12 +277,13 @@ function diag(ev, dados) {
     localStorage.setItem('traca_diag', JSON.stringify(DIAG));
   } catch (e) { /* diagnóstico nunca atrapalha */ }
 }
+const loc = () => (window.localeConsole ? window.localeConsole() : 'pt-BR');
 function textoDiag() {
   const n = navigator, ua = (n.userAgent.match(/\(([^)]+)\)/) || [])[1] || '';
-  const cab = ['FlipKin · diagnóstico do app', 'pet ' + VERSAO_PET + ' · ' + new Date().toLocaleString('pt-BR'), 'aparelho: ' + ua,
-    'instalado: ' + matchMedia('(display-mode: standalone)').matches + ' · som: ' + (som ? 'ON' : 'OFF'),
-    'sessão de áudio: ' + (n.audioSession ? n.audioSession.type : 'não suportada') + ' · contexto: ' + (audio ? audio.state + ' ' + audio.sampleRate + ' Hz' : 'nenhum'),
-    'microfone: ' + (n.mediaDevices ? 'sim' : 'não') + ' · gravador: ' + (window.MediaRecorder ? 'sim' : 'não'), ''];
+  const cab = [tr('FlipKin · diagnóstico do app'), 'pet ' + VERSAO_PET + ' · ' + new Date().toLocaleString(loc()), tr('aparelho: ') + ua,
+    tr('instalado: ') + matchMedia('(display-mode: standalone)').matches + tr(' · som: ') + (som ? 'ON' : 'OFF'),
+    tr('sessão de áudio: ') + (n.audioSession ? n.audioSession.type : tr('não suportada')) + tr(' · contexto: ') + (audio ? audio.state + ' ' + audio.sampleRate + ' Hz' : tr('nenhum')),
+    tr('microfone: ') + (n.mediaDevices ? tr('sim') : tr('não')) + tr(' · gravador: ') + (window.MediaRecorder ? tr('sim') : tr('não')), ''];
   const linha = (l) => l.t + ' ' + l.ev + ' ' + Object.keys(l).filter((k) => k !== 't' && k !== 'ev')
     .map((k) => k + '=' + (typeof l[k] === 'string' ? l[k].slice(0, 90) : JSON.stringify(l[k]))).join(' ');
   return cab.concat(DIAG.slice(-90).map(linha)).join('\n');
@@ -311,10 +312,14 @@ const ICONES = [
   ['Mapa', '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>'],
   ['Chamado', '<path d="M12 4v10"/><circle cx="12" cy="19" r="1.2"/>'],
 ];
-const svgs = ICONES.map(([t, p]) => `<svg viewBox="0 0 24 24" role="img" aria-label="${t}"><title>${t}</title>${p}</svg>`);
-document.getElementById('iconsTop').innerHTML = svgs.slice(0, 4).join('');
-document.getElementById('iconsBot').innerHTML = svgs.slice(4).join('');
-const ic = [...document.querySelectorAll('.icons svg')];
+let ic = [];
+function desenharIcones() {
+  const svgs = ICONES.map(([t, p]) => `<svg viewBox="0 0 24 24" role="img" aria-label="${esc_(tr(t))}"><title>${esc_(tr(t))}</title>${p}</svg>`);
+  document.getElementById('iconsTop').innerHTML = svgs.slice(0, 4).join('');
+  document.getElementById('iconsBot').innerHTML = svgs.slice(4).join('');
+  ic = [...document.querySelectorAll('.icons svg')];
+}
+desenharIcones();
 function marcarIcones() {
   const chama = !['bem', 'dorme'].includes(nivel()) || s.bolinhas > 0;
   ic.forEach((e, i) => { e.classList.toggle('on', i === sel); e.classList.toggle('alerta', i === 7 && chama && sel !== 7); });
@@ -327,24 +332,24 @@ const FASE_TXT = { ovo: 'OVO', larvinha: 'LARVA', lagarta: 'LAGARTA', casulo: 'C
 function desenharTela() {
   buf.fill(0);
   const t = tela2;
-  if (t === 0) { texto('HOJE', 2); texto(s.hoje + ' PAG', 10); sprite(LIVRO, 13, 17); texto(s.curto || '-', 25); }
+  if (t === 0) { texto(tr('HOJE'), 2); texto(s.hoje + tr(' PAG'), 10); sprite(LIVRO, 13, 17); texto(s.curto || '-', 25); }
   if (t === 1) {
-    if (pag < 4) { texto(MEDIDOR[pag][0], 6); coracoes(MEDIDOR[pag][1](), 17); }
-    else if (pag === 4) { texto('IDADE', 2); texto(s.dias + ' DIAS', 9); texto('FASE', 18); texto(FASE_TXT[s.fase] || 'OVO', 25); }
-    else { texto('LISTRAS', 3); const ng = s.faixa ? s.faixa.graus : 0; for (let g = 0; g < 4; g++) { const x0 = 4 + g * 6; for (let i = 0; i < 5; i++) for (let j = 12; j < 18; j++) if (g < ng || i === 0 || i === 4 || j === 12 || j === 17) px(x0 + i, j); } texto(FASE_TXT[s.fase] || 'OVO', 24); }
+    if (pag < 4) { texto(tr(MEDIDOR[pag][0]), 6); coracoes(MEDIDOR[pag][1](), 17); }
+    else if (pag === 4) { texto(tr('IDADE'), 2); texto(s.dias + tr(' DIAS'), 9); texto(tr('FASE'), 18); texto(tr(FASE_TXT[s.fase] || 'OVO'), 25); }
+    else { texto(tr('LISTRAS'), 3); const ng = s.faixa ? s.faixa.graus : 0; for (let g = 0; g < 4; g++) { const x0 = 4 + g * 6; for (let i = 0; i < 5; i++) for (let j = 12; j < 18; j++) if (g < ng || i === 0 || i === 4 || j === 12 || j === 17) px(x0 + i, j); } texto(tr(FASE_TXT[s.fase] || 'OVO'), 24); }
   }
-  if (t === 3) { texto('JOGO', 6); texto('ETAPA 4', 16); }
-  if (t === 4) { texto(s.curto || '-', 2); for (let i = 2; i < 30; i++) { px(i, 9); px(i, 13); } [10, 11, 12].forEach((j) => { px(2, j); px(29, j); }); const w = s.total ? Math.round(26 * s.vida / s.total) : 0; for (let i = 0; i < w; i++) for (let j = 10; j < 13; j++) px(3 + i, j); texto(s.vida + '/' + s.total, 17); texto('REF ' + s.round, 25); }
-  if (t === 5) { texto('ROUPAS', 6); texto('ETAPA 4', 16); }
+  if (t === 3) { texto(tr('JOGO'), 6); texto(tr('ETAPA 4'), 16); }
+  if (t === 4) { texto(s.curto || '-', 2); for (let i = 2; i < 30; i++) { px(i, 9); px(i, 13); } [10, 11, 12].forEach((j) => { px(2, j); px(29, j); }); const w = s.total ? Math.round(26 * s.vida / s.total) : 0; for (let i = 0; i < w; i++) for (let j = 10; j < 13; j++) px(3 + i, j); texto(s.vida + '/' + s.total, 17); texto(tr('REF ') + s.round, 25); }
+  if (t === 5) { texto(tr('ROUPAS'), 6); texto(tr('ETAPA 4'), 16); }
   if (t === 6) {                                       // mapa-múndi em pixels: visitados acesos, a casa piscando
-    texto('MAPA', 1);
+    texto(tr('MAPA'), 1);
     const ps = passaporte(), vis = new Set(ps.filter((x) => x.visitado).map((x) => ALIAS[norm(x.pais)])), casaK = ALIAS[norm(s.pais)], inv = {};
     Object.keys(MAPA.letras).forEach((k) => { inv[MAPA.letras[k]] = k; });
     MAPA.lcd.forEach((row, y) => [...row].forEach((c, x) => { if (c === '.') return; const k = inv[c];
       px(x, 8 + y, k && (vis.has(k) || (k === casaK && tick % 2)) ? 1 : 2); }));
     texto(vis.size + '/' + (ps.length || 17), 26);
   }
-  if (t === 7) { const n = nivel(); texto('ATENCAO', 3); texto(n === 'fome' ? 'FOME' : n === 'doente' ? 'DOENTE' : n === 'hiberna' ? 'SONO' : s.bolinhas ? 'SUJEIRA' : 'TUDO OK', 14); if (s.bolinhas) texto('LEIA!', 24); }
+  if (t === 7) { const n = nivel(); texto(tr('ATENCAO'), 3); texto(tr(n === 'fome' ? 'FOME' : n === 'doente' ? 'DOENTE' : n === 'hiberna' ? 'SONO' : s.bolinhas ? 'SUJEIRA' : 'TUDO OK'), 14); if (s.bolinhas) texto(tr('LEIA!'), 24); }
 }
 
 // ---------- a vida na tela ----------
@@ -526,13 +531,13 @@ function contarAcordar() {                                        // a fala do d
   const r = resumoAcordar; resumoAcordar = null;
   evento = { tipo: 'feliz', q: 0, fim: 6 };
   const dias = r.dias || 0, pags = r.paginas || 0;
-  aviso(dias ? 'Dormi ' + dias + (dias === 1 ? ' dia' : ' dias') + (pags ? ' e você leu ' + pags + ' páginas! Que banquete!' : '. Que saudade das páginas!') :
-    pags ? 'Você leu ' + pags + ' páginas enquanto eu cochilava!' : 'Voltei! Senti falta das páginas.', 14);
+  aviso(dias ? tr('Dormi ') + dias + (dias === 1 ? tr(' dia') : tr(' dias')) + (pags ? tr(' e você leu ') + pags + tr(' páginas! Que banquete!') : tr('. Que saudade das páginas!')) :
+    pags ? tr('Você leu ') + pags + tr(' páginas enquanto eu cochilava!') : tr('Voltei! Senti falta das páginas.'), 14);
   if (r.fase && r.faseAntes && r.fase !== r.faseAntes) setTimeout(() => { try { evoluir(); } catch (e) { /* sem animação */ } }, 3500);
 }
 function aplicarLiga(animar) {
   const bt = document.getElementById('sLiga'), palco = document.getElementById('stage');
-  bt.setAttribute('aria-pressed', String(tracaLigada)); bt.setAttribute('aria-label', tracaLigada ? 'Traça ligada: toque para desligar' : 'Traça desligada: toque para ligar');
+  bt.setAttribute('aria-pressed', String(tracaLigada)); bt.setAttribute('aria-label', tracaLigada ? tr('Traça ligada: toque para desligar') : tr('Traça desligada: toque para ligar'));
   palco.classList.toggle('traca-off', !tracaLigada);
   document.documentElement.classList.toggle('traca-off', !tracaLigada);   // o Card esconde o que é só dela
   if (!animar) { game.classList.toggle('desligado', !tracaLigada); return; }
@@ -608,19 +613,24 @@ document.getElementById('sRes').addEventListener('click', (e) => { const b = e.c
 
 
 // ---------- formatação ----------
-const fmt = (n, c = 0) => (n === null || n === undefined || isNaN(n) ? '—' : Number(n).toLocaleString('pt-BR', { minimumFractionDigits: c, maximumFractionDigits: c }));
+const fmt = (n, c = 0) => (n === null || n === undefined || isNaN(n) ? '—' : Number(n).toLocaleString(loc(), { minimumFractionDigits: c, maximumFractionDigits: c }));
 const pct = (n, c = 0) => (n === null || n === undefined ? '—' : fmt(n * 100, c) + '%');
-const dataBR = (k) => { if (!k) return '—'; const [y, m, dd] = k.split('-'); return dd + '/' + m + '/' + y; };
-const diaMes = (k) => { const [, m, dd] = k.split('-'); return dd + '/' + m; };
+const dataBR = (k) => { if (!k) return '—'; const [y, m, dd] = k.split('-'); return loc() === 'en-US' ? m + '/' + dd + '/' + y : dd + '/' + m + '/' + y; };
+const diaMes = (k) => { const [, m, dd] = k.split('-'); return loc() === 'en-US' ? m + '/' + dd : dd + '/' + m; };
 const pl = (n, um, v) => fmt(n) + ' ' + (Number(n) === 1 ? um : v);
 const horasTxt = (h) => { const t = Math.round(h * 60); return Math.floor(t / 60) + 'h' + String(t % 60).padStart(2, '0'); };
 
-// ---------- idioma e país em português ----------
+// ---------- idioma e país ----------
 const IDIOMAS = { ru: 'russo', en: 'inglês', fr: 'francês', de: 'alemão', it: 'italiano', es: 'espanhol', pt: 'português', el: 'grego', grc: 'grego antigo',
   zh: 'chinês', ja: 'japonês', sa: 'sânscrito', hi: 'híndi', cs: 'tcheco', la: 'latim' };
-const idiomaNome = (c) => IDIOMAS[String(c || '').toLowerCase()] || String(c || '—');
+const idiomaNome = (c) => { const k = IDIOMAS[String(c || '').toLowerCase()]; return k ? tr(k) : String(c || '—'); };
 const ARTIGO = { 'EUA': 'nos', 'Estados Unidos': 'nos', 'Reino Unido': 'no', 'Japão': 'no', 'Brasil': 'no', 'México': 'no' };
-const emPais = (p) => (ARTIGO[p] || 'na') + ' ' + p;
+const emPais = (p) => {
+  const l = window.linguaConsole ? window.linguaConsole() : 'pt', nome = tr(p);
+  if (l === 'en') return (p === 'EUA' || p === 'Estados Unidos' || p === 'Reino Unido' ? 'in the ' : 'in ') + nome;
+  if (l === 'es') return 'en ' + nome;
+  return (ARTIGO[p] || 'na') + ' ' + nome;
+};
 
 // ---------- aba Ficha ----------
 const ESTADO = { bem: 'feliz', fome: 'com fome', doente: 'doente', hiberna: 'hibernando', dorme: 'dormindo' };
@@ -631,34 +641,35 @@ function painel() {
   const cores = { ovo: '#fdfdf8', larvinha: '#b8e986', lagarta: '#3ddc6e', casulo: '#c9a46a', mariposa: '#9b7bd8', sabia: '#5b4fb0', campea: '#d9844a' };
   const fxEl = document.getElementById('faixa'); fxEl.style.background = cores[s.fase] || '#fdfdf8';
   fxEl.querySelector('.ponta').style.background = '#1f1b18';
-  fxEl.setAttribute('aria-label', (s.faseNome || 'Ovo') + ', ' + g + (g === 1 ? ' listra' : ' listras'));
+  const nomeFase = tr(FASE_FALA[s.fase] || s.faseNome || 'Ovo');
+  fxEl.setAttribute('aria-label', nomeFase + ', ' + g + (g === 1 ? tr(' listra') : tr(' listras')));
   const casa = document.getElementById('casa');
-  casa.innerHTML = P().band; casa.title = 'Mora ' + (s.pais ? emPais(s.pais) : 'em ?'); casa.setAttribute('aria-label', 'Mora em ' + (s.pais || 'país desconhecido'));
-  document.getElementById('resumo').textContent = (s.faseNome || 'Ovo') + ' · ' + g + (g === 1 ? ' listra' : ' listras');
-  document.getElementById('chip').textContent = ESTADO[nivel()];
-  const M = [['Fome', s.fome], ['Energia', s.energia], ['Humor', s.humor], ['Sabedoria', s.sab]];
-  document.getElementById('med').innerHTML = M.map(([a, n]) => `<div><span>${a}</span><b aria-label="${n} de 4">${h4(n)}</b></div>`).join('');
+  casa.innerHTML = P().band; casa.title = tr('Mora ') + (s.pais ? emPais(s.pais) : tr('em ?')); casa.setAttribute('aria-label', tr('Mora em ') + tr(s.pais || 'país desconhecido'));
+  document.getElementById('resumo').textContent = nomeFase + ' · ' + g + (g === 1 ? tr(' listra') : tr(' listras'));
+  document.getElementById('chip').textContent = tr(ESTADO[nivel()]);
+  const M = [[tr('Fome'), s.fome], [tr('Energia'), s.energia], [tr('Humor'), s.humor], [tr('Sabedoria'), s.sab]];
+  document.getElementById('med').innerHTML = M.map(([a, n]) => `<div><span>${esc_(a)}</span><b aria-label="${n}${esc_(tr(' de 4'))}">${h4(n)}</b></div>`).join('');
   const lu = dados && dados.luta ? dados.luta : {};
   const vida = s.total ? Math.round(100 * s.vida / s.total) : 0;
-  const rec = [lu.maisRapida ? '⚡ devorado mais rápido: ' + esc_(lu.maisRapida.titulo) + ' (' + pl(lu.maisRapida.rounds, 'refeição', 'refeições') + ')' : ''].filter(Boolean).join(' · ');
+  const rec = [lu.maisRapida ? tr('⚡ devorado mais rápido: ') + esc_(lu.maisRapida.titulo) + ' (' + pl(lu.maisRapida.rounds, tr('refeição'), tr('refeições')) + ')' : ''].filter(Boolean).join(' · ');
   document.getElementById('luta').innerHTML = s.titulo && s.total
-    ? `<div class="t">🍽 ${esc_(s.titulo)}<span>${s.round}ª REFEIÇÃO</span></div><div class="vida" role="img" aria-label="Falta no prato: ${s.vida} de ${s.total} páginas"><i style="width:${vida}%"></i></div>
-       <span class="nota">${fmt(s.vida)} de ${fmt(s.total)} páginas no prato · ✨ ${pl(s.nocautes, 'prato limpo', 'pratos limpos')}${lu.desistencias ? ' · ' + pl(lu.desistencias, 'deixado', 'deixados') + ' no prato' : ''}${rec ? '<br>' + rec : ''}</span>`
-    : `<div class="t">🍽 Sem prato agora<span>${pl(s.nocautes, 'PRATO LIMPO', 'PRATOS LIMPOS')}</span></div>`;
+    ? `<div class="t">🍽 ${esc_(s.titulo)}<span>${s.round}${esc_(tr('ª REFEIÇÃO'))}</span></div><div class="vida" role="img" aria-label="${esc_(tr('Falta no prato: '))}${s.vida}${esc_(tr(' de '))}${s.total}${esc_(tr(' páginas'))}"><i style="width:${vida}%"></i></div>
+       <span class="nota">${fmt(s.vida)}${esc_(tr(' de '))}${fmt(s.total)}${esc_(tr(' páginas no prato · ✨ '))}${pl(s.nocautes, tr('prato limpo'), tr('pratos limpos'))}${lu.desistencias ? ' · ' + pl(lu.desistencias, tr('deixado'), tr('deixados')) + esc_(tr(' no prato')) : ''}${rec ? '<br>' + rec : ''}</span>`
+    : `<div class="t">🍽 ${esc_(tr('Sem prato agora'))}<span>${pl(s.nocautes, tr('PRATO LIMPO'), tr('PRATOS LIMPOS'))}</span></div>`;
   const L = (dados && dados.livro) || {};
-  if (s.titulo && (L.horasFaltam || L.previsao)) document.getElementById('luta').insertAdjacentHTML('beforeend', `<span class="nota">⏱ ${L.horasFaltam ? 'faltam ~' + horasTxt(L.horasFaltam) + ' de leitura' : ''}${L.horasFaltam && L.previsao ? ' · ' : ''}${L.previsao ? 'previsão ' + dataBR(L.previsao).slice(0, 5) : ''}</span>`);
+  if (s.titulo && (L.horasFaltam || L.previsao)) document.getElementById('luta').insertAdjacentHTML('beforeend', `<span class="nota">⏱ ${L.horasFaltam ? tr('faltam ~') + horasTxt(L.horasFaltam) + tr(' de leitura') : ''}${L.horasFaltam && L.previsao ? ' · ' : ''}${L.previsao ? tr('previsão ') + dataBR(L.previsao).slice(0, 5) : ''}</span>`);
   const pn = (dados && dados.painel) || {}, tot = pn.totalPaginas || (pn.pct ? Math.round(pn.lidas / pn.pct) : 0);
-  document.getElementById('jorn').innerHTML = `<div class="t">🧭 Jornada<span>${pct(pn.pct, 1)} DO ROTEIRO</span></div>
-    <div class="prog" role="img" aria-label="Progresso do roteiro: ${pct(pn.pct, 1)}"><i style="width:${Math.min(100, 100 * (pn.pct || 0)).toFixed(2)}%"></i></div>
-    <span class="nota">${fmt(pn.lidas)} de ${fmt(tot)} páginas</span>
-    <div class="mini"><div><b>${fmt(pn.livrosLidos)}/${fmt(pn.livrosTotal)}</b><span>livros terminados</span></div><div><b>${fmt(pn.media30, 1)}</b><span>págs. por dia (30 dias)</span></div>
-    <div><b>${fmt(pn.mes)}</b><span>páginas no mês</span></div><div><b>${dataBR(pn.previsao)}</b><span>previsão de término</span></div></div>`;
+  document.getElementById('jorn').innerHTML = `<div class="t">${esc_(tr('🧭 Jornada'))}<span>${pct(pn.pct, 1)}${esc_(tr(' DO ROTEIRO'))}</span></div>
+    <div class="prog" role="img" aria-label="${esc_(tr('Progresso do roteiro: '))}${pct(pn.pct, 1)}"><i style="width:${Math.min(100, 100 * (pn.pct || 0)).toFixed(2)}%"></i></div>
+    <span class="nota">${fmt(pn.lidas)}${esc_(tr(' de '))}${fmt(tot)}${esc_(tr(' páginas'))}</span>
+    <div class="mini"><div><b>${fmt(pn.livrosLidos)}/${fmt(pn.livrosTotal)}</b><span>${esc_(tr('livros terminados'))}</span></div><div><b>${fmt(pn.media30, 1)}</b><span>${esc_(tr('págs. por dia (30 dias)'))}</span></div>
+    <div><b>${fmt(pn.mes)}</b><span>${esc_(tr('páginas no mês'))}</span></div><div><b>${dataBR(pn.previsao)}</b><span>${esc_(tr('previsão de término'))}</span></div></div>`;
   const ult = ((dados && dados.porDia) || []).slice(-7), mx7 = Math.max(1, ...ult.map((x) => x.p)), soma7 = ult.reduce((a, x) => a + x.p, 0);
-  const SEM = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
-  document.getElementById('sem').innerHTML = `<div class="t">📅 Últimos 7 dias<span>${fmt(soma7)} PÁGS.</span></div><div class="dias" role="img" aria-label="Páginas nos últimos 7 dias: ${ult.map((x) => diaMes(x.d) + ' ' + x.p).join(', ')}">` +
+  const SEM = tr('D,S,T,Q,Q,S,S').split(',');
+  document.getElementById('sem').innerHTML = `<div class="t">${esc_(tr('📅 Últimos 7 dias'))}<span>${fmt(soma7)}${esc_(tr(' PÁGS.'))}</span></div><div class="dias" role="img" aria-label="${esc_(tr('Páginas nos últimos 7 dias: '))}${ult.map((x) => diaMes(x.d) + ' ' + x.p).join(', ')}">` +
     ult.map((x, k) => { const [y, m, dd] = x.d.split('-').map(Number); const dw = new Date(y, m - 1, dd).getDay();
-      return `<div class="${k === ult.length - 1 ? 'hoje' : ''}"><i class="${x.p ? '' : 'z'}" style="height:${(100 * x.p / mx7).toFixed(0)}%"></i><b>${x.p || ''}</b><span>${k === ult.length - 1 ? 'hoje' : SEM[dw]}</span></div>`; }).join('') + '</div>';
-  const F = [[fmt(s.seq), s.seq === 1 ? 'dia seguido' : 'dias seguidos'], [fmt(s.hoje), 'págs. hoje'], [fmt(s.dias), s.dias === 1 ? 'dia de vida' : 'dias de vida'], [idiomaNome(s.idioma || P().ling), 'ela fala']];
+      return `<div class="${k === ult.length - 1 ? 'hoje' : ''}"><i class="${x.p ? '' : 'z'}" style="height:${(100 * x.p / mx7).toFixed(0)}%"></i><b>${x.p || ''}</b><span>${k === ult.length - 1 ? esc_(tr('hoje')) : SEM[dw]}</span></div>`; }).join('') + '</div>';
+  const F = [[fmt(s.seq), s.seq === 1 ? tr('dia seguido') : tr('dias seguidos')], [fmt(s.hoje), tr('págs. hoje')], [fmt(s.dias), s.dias === 1 ? tr('dia de vida') : tr('dias de vida')], [idiomaNome(s.idioma || P().ling), tr('ela fala')]];
   document.getElementById('rodape').innerHTML = F.map(([a, b]) => `<div><b>${esc_(a)}</b><span>${esc_(b)}</span></div>`).join('');
   extrasCard(); atualizarFita(); mapa(); quadroPainel();
 }
@@ -674,8 +685,8 @@ function ocupadaFalando() {
 // Nome da fase do tamagotchi em que ela falou (Larvinha, Lagarta leitora…), e não o tipo de voz.
 const FASE_FALA = { ovo: 'Ovo', larvinha: 'Larvinha', lagarta: 'Lagarta leitora', casulo: 'Casulo', mariposa: 'Mariposa', sabia: 'Mariposa sábia', campea: 'Mariposa-atlas' };
 const VOZ_FASE = { 'bebê': 'ovo', 'criança': 'larvinha', 'adolescente': 'lagarta', 'jovem adulta': 'casulo', 'adulta': 'mariposa', 'adulta sábia': 'sabia', 'idosa': 'campea' };
-const faseDaFala = (f) => FASE_FALA[f.fase] || FASE_FALA[VOZ_FASE[f.estagio]] || (s && s.faseNome) || 'Traça';
-const quandoTxt = (q) => { const d = new Date(q); return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); };
+const faseDaFala = (f) => tr(FASE_FALA[f.fase] || FASE_FALA[VOZ_FASE[f.estagio]] || (s && s.faseNome) || 'Traça');
+const quandoTxt = (q) => { const d = new Date(q); return d.toLocaleDateString(loc(), { day: '2-digit', month: '2-digit' }) + ' ' + d.toLocaleTimeString(loc(), { hour: '2-digit', minute: '2-digit' }); };
 function atualizarFita() {
   document.getElementById('sFalar').hidden = !(temAcesso() && navigator.mediaDevices && window.MediaRecorder);
   const f = dados && dados.ultimaFala, pg = dados && dados.ultimaPergunta, el = document.getElementById('fita');
@@ -684,13 +695,13 @@ function atualizarFita() {
   if (el.hidden === mostrar) { el.hidden = !mostrar; requestAnimationFrame(() => { try { caber(); } catch (e) { /* ainda montando */ } }); }
   if (!mostrar) return;
   const ouvida = guarda.ler('falaVista') === f.quando || (falaAudio && falaQuando === f.quando && !falaAudio.paused);   // a fala só aparece depois de ouvida (surpresa)
-  document.getElementById('fInfo').textContent = faseDaFala(f) + ' · ' + quandoTxt(f.quando) + ' · ' + (ouvida ? '“' + (f.texto || '') + '”' : 'nova! toque ▶ para ouvir');
+  document.getElementById('fInfo').textContent = faseDaFala(f) + ' · ' + quandoTxt(f.quando) + ' · ' + (ouvida ? '“' + (f.texto || '') + '”' : tr('nova! toque ▶ para ouvir'));
   document.getElementById('fNova').hidden = guarda.ler('falaVista') === f.quando;
   const temEnv = !!((pg && pg.quando) || envBlob), eL = document.getElementById('eLinha');
   if (eL.hidden === temEnv) { eL.hidden = !temEnv; requestAnimationFrame(() => { try { caber(); } catch (e) { /* ainda montando */ } }); }
   preBaixar('1', f.quando, 'fPlay', guarda.ler('falaVista') === f.quando);
   if (pg && pg.quando && !envBlob) preBaixar('enviado', pg.quando, 'ePlay', true);
-  if (temEnv) document.getElementById('eInfo').textContent = 'você · ' + quandoTxt((pg && pg.quando) || f.quando) + ' · “' + ((pg && pg.texto) || f.pergunta || '') + '”';
+  if (temEnv) document.getElementById('eInfo').textContent = tr('você · ') + quandoTxt((pg && pg.quando) || f.quando) + ' · “' + ((pg && pg.texto) || f.pergunta || '') + '”';
 }
 document.getElementById('fReabrir').addEventListener('click', () => { guarda.por('fitaFechada', null); atualizarFita(); });
 // Controles da fita (compacta por padrão): expandir mostra os textos; esconder some até a próxima fala. A escolha de expandir fica guardada.
@@ -739,7 +750,7 @@ async function guardarFala(qual, quando, blob) {
 async function obterFala(qual, quando) {
   const g = await lerFalaGuardada(qual, quando);
   if (g) return g;
-  throw new Error('sem áudio guardado');                          // o banco guarda só o texto: a voz vem na hora da conversa e fica neste aparelho
+  throw new Error(tr('sem áudio guardado'));                          // o banco guarda só o texto: a voz vem na hora da conversa e fica neste aparelho
 }
 const preBaixando = {};
 async function preBaixar(qual, quando, bt, ouvida) {
@@ -789,7 +800,7 @@ class TocadorWA {
     return Promise.race([ctx.resume().then(() => { if (ctx.state !== 'running') throw 0; }),          // sem toque recente, o aparelho pode não deixar
       new Promise((_, nao) => setTimeout(nao, 1200))]).then(tocar, () => {
         this._parar(); this.paused = true; clearInterval(this._t); this._emit('pause'); diag('play bloqueado', { estado: ctx.state });
-        const e = new Error('o aparelho pediu um toque'); e.name = 'NotAllowedError'; throw e;
+        const e = new Error(tr('o aparelho pediu um toque')); e.name = 'NotAllowedError'; throw e;
       });
   }
   nivel() {                                                       // volume de agora (0 a ~0,5)
@@ -833,7 +844,7 @@ function player(cfg) {
     try {
       if (!pronto && (!a || estado.q !== info.quando)) {         // ainda não baixado: baixa e deixa pronto
         bt.classList.add('carregando'); bt.setAttribute('aria-busy', 'true');
-        document.getElementById(cfg.txt).textContent = 'Abrindo o áudio…';
+        document.getElementById(cfg.txt).textContent = tr('Abrindo o áudio…');
         const ctrl = new AbortController(); cfg.baixando = ctrl;
         const limite = setTimeout(() => ctrl.abort('demorou'), 30000);   // nunca fica girando para sempre
         let blob;
@@ -841,7 +852,7 @@ function player(cfg) {
         catch (e) {
           if (cfg.baixando !== ctrl) return;                      // foi trocado por uma resposta nova: nada a fazer
           if (/sem áudio|não encontrado|nenhum/.test(e.message || '')) throw e;
-          throw new Error(ctrl.signal.aborted ? 'o áudio demorou demais' : 'sem conexão');
+          throw new Error(ctrl.signal.aborted ? tr('o áudio demorou demais') : tr('sem conexão'));
         } finally { clearTimeout(limite); if (cfg.baixando === ctrl) cfg.baixando = null; }
         await montar(blob);
         if (!(a instanceof TocadorWA)) await new Promise((ok) => { a.addEventListener('canplaythrough', ok, { once: true }); a.addEventListener('error', ok, { once: true }); a.load(); setTimeout(ok, 4000); });
@@ -856,7 +867,7 @@ function player(cfg) {
       catch (e) {
         if (e && e.name === 'NotAllowedError') {                  // o aparelho não deixou tocar sozinho: espera um toque
           bt.classList.add('pronto'); atualizarFita();
-          document.getElementById(cfg.txt).textContent = 'Chegou! Toque ▶ para ouvir.';
+          document.getElementById(cfg.txt).textContent = tr('Chegou! Toque ▶ para ouvir.');
           return;
         }
         throw e;
@@ -865,7 +876,7 @@ function player(cfg) {
       atualizarFita();
     } catch (e) {
       bt.classList.remove('carregando', 'pronto'); bt.removeAttribute('aria-busy');
-      document.getElementById(cfg.txt).textContent = 'Não consegui baixar agora (' + (e.message || 'erro') + '). Toque ▶ para tentar de novo.';
+      document.getElementById(cfg.txt).textContent = tr('Não consegui baixar agora (') + (e.message || tr('erro')) + tr('). Toque ▶ para tentar de novo.');
     }
   };
 }
@@ -925,7 +936,7 @@ function progresso(liga) {
   pensando = !!liga; document.getElementById('led').classList.toggle('pensa', !!liga);   // "…" na tela e o LED piscando
   if (!liga) { envio.hidden = true; envioBarra.style.width = '0'; return; }
   envio.hidden = false; balao.classList.remove('on'); posBalao(); posEnvio();
-  const t0 = Date.now(), etapas = [[0, '✓ Enviando…'], [1500, 'Ouvindo e pensando…']];
+  const t0 = Date.now(), etapas = [[0, tr('✓ Enviando…')], [1500, tr('Ouvindo e pensando…')]];
   const passo = () => {
     const dt = Date.now() - t0;
     envioTxt.textContent = etapas.filter((e) => dt >= e[0]).pop()[1];
@@ -988,8 +999,8 @@ document.getElementById('pedeMicSim').addEventListener('click', async () => {
     const st = await navigator.mediaDevices.getUserMedia({ audio: true });   // o aparelho mostra o pedido de permissão
     st.getTracks().forEach((t) => t.stop());                     // só pediu: não fica gravando
     sessaoAudio('auto');
-    aviso('Obrigada! Agora é só segurar MIC 🎙', 8);
-  } catch (e) { aviso('Sem microfone eu não te ouço. Dá para liberar depois nos Ajustes do aparelho.', 10); }
+    aviso(tr('Obrigada! Agora é só segurar MIC 🎙'), 8);
+  } catch (e) { aviso(tr('Sem microfone eu não te ouço. Dá para liberar depois nos Ajustes do aparelho.'), 10); }
   guarda.por('micPedido', true); pedeMic.hidden = true;
 });
 document.getElementById('pedeMicNao').addEventListener('click', () => { guarda.por('micPedido', true); pedeMic.hidden = true; });
@@ -1052,7 +1063,7 @@ async function comecarGravar() {
   bFalar.classList.add('gravando');
   balao.classList.remove('on'); posBalao();
   ondaHist = []; gravaEl.classList.remove('cancelar'); gravaEl.classList.add('abrindo'); gravaEl.hidden = false; posGrava();
-  gravaTempo.textContent = 'abrindo…'; document.getElementById('gravaDica').textContent = 'Abrindo o microfone…';
+  gravaTempo.textContent = tr('abrindo…'); document.getElementById('gravaDica').textContent = tr('Abrindo o microfone…');
   try {
     sessaoAudio('play-and-record');
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -1067,14 +1078,14 @@ async function comecarGravar() {
     } catch (e) { analisador = null; }
     gravador.start(); inicioGrav = Date.now(); conversando = true; diag('gravando', { abrir_ms: inicioGrav - t0, tipo: gravador.mimeType || '' });
     gravaEl.classList.remove('abrindo');
-    document.getElementById('gravaDica').textContent = modoToque ? 'Fale agora · toque de novo para enviar' : 'Fale agora · solte para enviar · arraste para o lado para cancelar';
+    document.getElementById('gravaDica').textContent = modoToque ? tr('Fale agora · toque de novo para enviar') : tr('Fale agora · solte para enviar · arraste para o lado para cancelar');
     try { if (navigator.vibrate) navigator.vibrate(15); } catch (e) { /* sem vibração */ }
     cancelAnimationFrame(ondaRaf); desenharOnda();
     limiteGrav = setTimeout(pararGravar, 30000);                  // no máximo 30 segundos
   } catch (e) {
     pedindoGravar = false; sessaoAudio('auto'); gravador = null; bFalar.classList.remove('gravando'); diag('erro microfone', { nome: (e && e.name) || '', msg: String((e && e.message) || '').slice(0, 100) }); gravaEl.hidden = true; gravaEl.classList.remove('abrindo');
-    aviso(e && e.name === 'NotAllowedError' ? 'O microfone está bloqueado para o app. Libere em Ajustes › Apps › Safari › Microfone e abra o app de novo.'
-      : 'Não consegui ligar o microfone agora (' + ((e && e.name) || 'erro') + '). Feche e abra o app.', 12);
+    aviso(e && e.name === 'NotAllowedError' ? tr('O microfone está bloqueado para o app. Libere em Ajustes › Apps › Safari › Microfone e abra o app de novo.')
+      : tr('Não consegui ligar o microfone agora (') + ((e && e.name) || tr('erro')) + tr('). Feche e abra o app.'), 12);
   }
 }
 function pararGravar(cancelar) {
@@ -1085,7 +1096,7 @@ function pararGravar(cancelar) {
   }
   bFalar.classList.remove('gravando'); diag('solta', { gravou_ms: Date.now() - inicioGrav, cancelar: !!cancelar });
   cancelAnimationFrame(ondaRaf); gravaEl.hidden = true; analisador = null;
-  if (cancelar) { gravador.cancelado = true; conversando = false; aviso('Cancelado', 4); }
+  if (cancelar) { gravador.cancelado = true; conversando = false; aviso(tr('Cancelado'), 4); }
   try { gravador.stop(); } catch (e) { /* já parado */ }
   try { gravador.fluxo.getTracks().forEach((t) => t.stop()); } catch (e) { /* já fechado */ }   // fecha o microfone já
   sessaoAudio('auto');
@@ -1105,13 +1116,13 @@ async function jsonComPrazo(url, opcoes, ms = 45000) {
     if (!r.ok) throw new Error('HTTP ' + r.status);
     return await r.json();
   } catch (e) {
-    if (ctrl?.signal.aborted) throw new Error('A resposta demorou demais');
+    if (ctrl?.signal.aborted) throw new Error(tr('A resposta demorou demais'));
     throw e;
   } finally { if (ctrl) clearTimeout(limite); }
 }
 async function enviarGravacao() {
   const dur = Date.now() - inicioGrav; gravador = null;
-  if (dur < 600 || !pedacos.length) { conversando = false; aviso('Segure o botão enquanto fala 🙂', 6); return; }
+  if (dur < 600 || !pedacos.length) { conversando = false; aviso(tr('Segure o botão enquanto fala 🙂'), 6); return; }
   if (!ligacao()) { conversando = false; return; }
   const origem = conexao;
   bFalar.classList.add('enviando'); progresso(true);
@@ -1120,12 +1131,16 @@ async function enviarGravacao() {
     // Um pedido só: a função conversa devolve o texto e a voz juntos (o banco guarda só o texto).
     const tEnv = Date.now(); diag('enviando', { kb: Math.round(b64.length * .75 / 1024) });
     if (origem !== conexao) return;
-    const chamarConversa = () => { const l = ligacao(); return jsonComPrazo(l.base + 'conversa', { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, cabecalho(l)), body: JSON.stringify({ audio: b64, mime: 'audio/wav' }) }, 60000); };
+    const chamarConversa = () => { const l = ligacao(); return jsonComPrazo(l.base + 'conversa', { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, cabecalho(l)), body: JSON.stringify({ lingua: window.linguaConsole ? window.linguaConsole() : 'pt', audio: b64, mime: 'audio/wav' }) }, 60000); };
     let j = await chamarConversa();
     if (j.sessao && await pedirRenovacao()) j = await chamarConversa();   // login vencido: o app renova e tenta uma vez mais
     if (origem !== conexao) return;
     diag('resposta', { ms: Date.now() - tEnv, ok: !!j.b64, vazio: !!j.vazio, erro: j.erro || '' });
-    if (j.vazio || /não ouvi nada/.test(j.erro || '')) { const e = new Error('não ouvi nada'); e.vazio = true; throw e; }   // ela não ouviu fala: cancela
+    if (j.vazio) { const e = new Error('não ouvi nada'); e.vazio = true; throw e; }   // ela não ouviu fala: cancela
+    if (j.erro === 'consentimento') {   // falta aceitar voz e/ou IA: o app abre o aceite; aqui só o aviso, nunca a palavra crua
+      try { if (window.parent && window.parent !== window) window.parent.postMessage({ tipo: 'flipkin-consentimento', faltam: Array.isArray(j.faltam) ? j.faltam : ['voz', 'ia'] }, location.origin); } catch (x) { /* sem app pai */ }
+      const e = new Error(j.mensagem || tr('Aceite a voz e a IA nas configurações do app para conversar.')); e.frase = true; throw e;
+    }
     if (!j.b64) { const e = new Error(j.erro || 'sem resposta'); e.frase = true; throw e; }                                 // a frase já vem pronta do servidor
     envBlob = wav; // só agora vira o “Último enviado”
     if (envAudio) { envAudio.pause(); URL.revokeObjectURL(envAudio.src); }
@@ -1145,12 +1160,12 @@ async function enviarGravacao() {
     guardarFala('1', quando, resp); preBaixando['1'] = quando;
     await tocarFala(resp);
     if (falaAudio && !falaAudio.paused) falaAudio.addEventListener('ended', () => { conversando = false; proxFala = 30; }, { once: true });
-    else { conversando = false; aviso('Chegou! Toque ▶ para ouvir 🎧', 10); }   // o aparelho não deixou tocar sozinho: o texto só vem com a voz
+    else { conversando = false; aviso(tr('Chegou! Toque ▶ para ouvir 🎧'), 10); }   // o aparelho não deixou tocar sozinho: o texto só vem com a voz
   } catch (e) {
     progresso(false); conversando = false;
-    if (e && e.vazio) { somGravador('cancela'); aviso('Não ouvi nada 🙉 Segure MIC e fale pertinho do celular.', 8); diag('cancelado: sem fala'); }   // nem envia, nem responde
+    if (e && e.vazio) { somGravador('cancela'); aviso(tr('Não ouvi nada 🙉 Segure MIC e fale pertinho do celular.'), 8); diag('cancelado: sem fala'); }   // nem envia, nem responde
     else if (e && e.frase) { aviso(e.message, 12); diag('conversa recusada', { msg: String(e.message || '').slice(0, 120) }); }
-    else { aviso('Não consegui falar com ela agora: ' + (e.message || 'erro'), 10); diag('erro conversa', { msg: String(e.message || '').slice(0, 120) }); }
+    else { aviso(tr('Não consegui falar com ela agora: ') + (e.message || 'erro'), 10); diag('erro conversa', { msg: String(e.message || '').slice(0, 120) }); }
   }
   finally {
     if (origem !== conexao) { progresso(false); conversando = false; }
@@ -1167,12 +1182,12 @@ bFalar.addEventListener('pointermove', (e) => {                  // arrastar par
   if (!gravador || modoToque) return;
   vaiCancelar = Math.abs(e.clientX - gravaX0) > 70;
   gravaEl.classList.toggle('cancelar', vaiCancelar);
-  document.getElementById('gravaDica').textContent = vaiCancelar ? 'Solte para cancelar' : 'Solte para enviar · arraste para o lado para cancelar';
+  document.getElementById('gravaDica').textContent = vaiCancelar ? tr('Solte para cancelar') : tr('Solte para enviar · arraste para o lado para cancelar');
 });
 bFalar.addEventListener('pointerup', () => {
   if (!gravador) { if (pedindoGravar) modoToque = true; return; }   // toque rápido (durante o bip): vira "toque de novo para enviar"
   if (vaiCancelar) { vaiCancelar = false; pararGravar(true); return; }
-  if (Date.now() - inicioGrav < 400) { modoToque = true; document.getElementById('gravaDica').textContent = 'Toque de novo para enviar'; return; }
+  if (Date.now() - inicioGrav < 400) { modoToque = true; document.getElementById('gravaDica').textContent = tr('Toque de novo para enviar'); return; }
   pararGravar();
 });
 bFalar.addEventListener('pointercancel', () => pararGravar(true));
@@ -1180,12 +1195,12 @@ bFalar.addEventListener('contextmenu', (e) => e.preventDefault());
 
 function extrasCard() {
   const d = dados || {}, pr = d.proximo, c = d.ultimaCitacao, pn = d.painel || {}, rec = d.recordes || {};
-  document.getElementById('xProx').innerHTML = pr ? `<h3>Próximo livro</h3><p class="t2">${esc_(pr.titulo)}</p><p class="nota">${esc_(pr.autor || '')}${pr.paginas ? ' · ' + pl(pr.paginas, 'página', 'páginas') : ''}${pr.pais ? ' · <span class="bandeira mini-b">' + paisDe(pr.pais).band + '</span> ' + esc_(pr.pais) : ''}</p>` : '';
-  document.getElementById('xCit').innerHTML = c && c.texto ? `<h3>Última citação</h3><q>${esc_(c.texto)}</q><p class="nota" style="margin-top:6px">${esc_(c.livro || '')}${c.autor ? ', ' + esc_(c.autor) : ''}</p>` : '';
-  const R = [[pl(pn.maiorSequencia, 'dia', 'dias'), 'maior sequência'], [rec.dia ? fmt(rec.dia.p) + ' págs.' : '—', 'melhor dia'], [rec.semana ? fmt(rec.semana.p) + ' págs.' : '—', 'melhor semana']];
-  document.getElementById('xRec').innerHTML = pn.maiorSequencia !== undefined ? `<h3>Recordes</h3><div class="mini">${R.map(([a, b]) => `<div><b>${esc_(a)}</b><span>${esc_(b)}</span></div>`).join('')}</div>` : '';
+  document.getElementById('xProx').innerHTML = pr ? `<h3>${esc_(tr('Próximo livro'))}</h3><p class="t2">${esc_(pr.titulo)}</p><p class="nota">${esc_(pr.autor || '')}${pr.paginas ? ' · ' + pl(pr.paginas, tr('página'), tr('páginas')) : ''}${pr.pais ? ' · <span class="bandeira mini-b">' + paisDe(pr.pais).band + '</span> ' + esc_(tr(pr.pais)) : ''}</p>` : '';
+  document.getElementById('xCit').innerHTML = c && c.texto ? `<h3>${esc_(tr('Última citação'))}</h3><q>${esc_(c.texto)}</q><p class="nota" style="margin-top:6px">${esc_(c.livro || '')}${c.autor ? ', ' + esc_(c.autor) : ''}</p>` : '';
+  const R = [[pl(pn.maiorSequencia, tr('dia'), tr('dias')), tr('maior sequência')], [rec.dia ? fmt(rec.dia.p) + tr(' págs.') : '—', tr('melhor dia')], [rec.semana ? fmt(rec.semana.p) + tr(' págs.') : '—', tr('melhor semana')]];
+  document.getElementById('xRec').innerHTML = pn.maiorSequencia !== undefined ? `<h3>${esc_(tr('Recordes'))}</h3><div class="mini">${R.map(([a, b]) => `<div><b>${esc_(a)}</b><span>${esc_(b)}</span></div>`).join('')}</div>` : '';
   const L = d.livro || {};
-  document.getElementById('estadoLinha').textContent = [({ bem: '😊 ', fome: '🍽 ', doente: '🤒 ', hiberna: '💤 ', dorme: '😴 ' }[nivel()] || '') + ESTADO[nivel()], s.seq ? pl(s.seq, 'dia seguido', 'dias seguidos') : '', s.titulo ? 'lendo ' + s.titulo + (L.pagina && L.paginas ? ' (p. ' + fmt(L.pagina) + ' de ' + fmt(L.paginas) + ')' : '') : ''].filter(Boolean).join(' · ');
+  document.getElementById('estadoLinha').textContent = [({ bem: '😊 ', fome: '🍽 ', doente: '🤒 ', hiberna: '💤 ', dorme: '😴 ' }[nivel()] || '') + tr(ESTADO[nivel()]), s.seq ? pl(s.seq, tr('dia seguido'), tr('dias seguidos')) : '', s.titulo ? tr('lendo ') + s.titulo + (L.pagina && L.paginas ? tr(' (p. ') + fmt(L.pagina) + tr(' de ') + fmt(L.paginas) + ')' : '') : ''].filter(Boolean).join(' · ');
 }
 
 // ---------- aba Mapa ----------
@@ -1194,21 +1209,21 @@ function mapa() {
   const ps = passaporte(), porChave = {};
   ps.forEach((x) => { porChave[ALIAS[norm(x.pais)]] = x; });
   const casaK = ALIAS[norm(s.pais)];
-  const pathsR = Object.keys(MAPA.roteiro).map((k) => { const x = porChave[k]; return `<path class="${x && x.visitado ? 'v' : 'f'}" d="${MAPA.roteiro[k]}"><title>${esc_(x ? x.pais : k)}</title></path>`; }).join('');
+  const pathsR = Object.keys(MAPA.roteiro).map((k) => { const x = porChave[k]; return `<path class="${x && x.visitado ? 'v' : 'f'}" d="${MAPA.roteiro[k]}"><title>${esc_(x ? tr(x.pais) : k)}</title></path>`; }).join('');
   const c = MAPA.centro[casaK];
   const pino = c ? `<circle class="anel" cx="${c[2]}" cy="${c[3]}" r="5"/><circle class="pino" cx="${c[2]}" cy="${c[3]}" r="2.2"/>` : '';
-  document.getElementById('mundo').innerHTML = `<svg class="mundo" viewBox="0 0 ${MAPA.W} ${MAPA.H}" role="img" aria-label="Mapa-múndi com os países do roteiro; visitados em destaque"><path class="o" d="${MAPA.outros}"/>${pathsR}${pino}</svg>`;
+  document.getElementById('mundo').innerHTML = `<svg class="mundo" viewBox="0 0 ${MAPA.W} ${MAPA.H}" role="img" aria-label="${esc_(tr('Mapa-múndi com os países do roteiro; visitados em destaque'))}"><path class="o" d="${MAPA.outros}"/>${pathsR}${pino}</svg>`;
   const vis = ps.filter((x) => x.visitado).length, total = ps.length || 17;
   const conts = new Set(ps.filter((x) => x.visitado && x.continente).map((x) => x.continente)), contsT = new Set(ps.map((x) => x.continente).filter(Boolean));
-  document.getElementById('mapaLead').textContent = pl(vis, 'país visitado', 'países visitados') + ' de ' + total + (contsT.size ? ' · ' + conts.size + ' de ' + contsT.size + ' continentes' : '') + '. Ela mora ' + (s.pais ? emPais(s.pais) : 'em —') + '.';
-  document.getElementById('pass').innerHTML = ps.map((x) => `<div class="selo${x.visitado ? ' v' : ''}${x.casa || norm(x.pais) === norm(s.pais) ? ' casa' : ''}"><span class="bandeira" style="grid-row:1/3;grid-column:1">${paisDe(x.pais).band}</span><b>${esc_(x.pais)}</b><span>${x.visitado ? '✔ carimbado · ' : ''}${fmt(x.lidos)} de ${pl(x.livros, 'livro', 'livros')}</span></div>`).join('') ||
-    '<p class="nota">O passaporte aparece quando o banco responder.</p>';
+  document.getElementById('mapaLead').textContent = pl(vis, tr('país visitado'), tr('países visitados')) + tr(' de ') + total + (contsT.size ? ' · ' + conts.size + tr(' de ') + contsT.size + tr(' continentes') : '') + tr('. Ela mora ') + (s.pais ? emPais(s.pais) : tr('em —')) + '.';
+  document.getElementById('pass').innerHTML = ps.map((x) => `<div class="selo${x.visitado ? ' v' : ''}${x.casa || norm(x.pais) === norm(s.pais) ? ' casa' : ''}"><span class="bandeira" style="grid-row:1/3;grid-column:1">${paisDe(x.pais).band}</span><b>${esc_(tr(x.pais))}</b><span>${x.visitado ? esc_(tr('✔ carimbado · ')) : ''}${fmt(x.lidos)}${esc_(tr(' de '))}${pl(x.livros, tr('livro'), tr('livros'))}</span></div>`).join('') ||
+    `<p class="nota">${esc_(tr('O passaporte aparece quando o banco responder.'))}</p>`;
   const porCont = {};
   ps.forEach((x) => { if (!x.continente) return; const c = porCont[x.continente] = porCont[x.continente] || { t: 0, v: 0 }; c.t++; if (x.visitado) c.v++; });
   const pr = dados && dados.proximo, novo = pr && pr.pais && !ps.some((x) => x.visitado && norm(x.pais) === norm(pr.pais));
   const cs = Object.keys(porCont).sort((a, b) => porCont[b].t - porCont[a].t);
-  document.getElementById('xCont').innerHTML = cs.length ? `<h3>Continentes</h3><div class="cont">${cs.map((k) => `<div><span>${esc_(k)}</span><em>${porCont[k].v} de ${porCont[k].t}</em><span class="tr"><i style="width:${(100 * porCont[k].v / porCont[k].t).toFixed(0)}%"></i></span></div>`).join('')}</div>` +
-    (novo ? `<p class="nota" style="margin-top:10px">✈️ Próximo carimbo: <span class="bandeira mini-b">${paisDe(pr.pais).band}</span> <b>${esc_(pr.pais)}</b>, com ${esc_(pr.titulo)}</p>` : '') : '';
+  document.getElementById('xCont').innerHTML = cs.length ? `<h3>${esc_(tr('Continentes'))}</h3><div class="cont">${cs.map((k) => `<div><span>${esc_(tr(k))}</span><em>${porCont[k].v}${esc_(tr(' de '))}${porCont[k].t}</em><span class="tr"><i style="width:${(100 * porCont[k].v / porCont[k].t).toFixed(0)}%"></i></span></div>`).join('')}</div>` +
+    (novo ? `<p class="nota" style="margin-top:10px">${esc_(tr('✈️ Próximo carimbo: '))}<span class="bandeira mini-b">${paisDe(pr.pais).band}</span> <b>${esc_(tr(pr.pais))}</b>${esc_(tr(', com '))}${esc_(pr.titulo)}</p>` : '') : '';
 }
 
 // ---------- aba Painel ----------
@@ -1219,29 +1234,29 @@ function calendario(todos) {
   const cel = Array(dw).fill('<i class="fora"></i>');           // começa no domingo
   const vals = todos.map((x) => x.p).filter(Boolean).sort((a, b) => a - b), q = (f) => vals[Math.floor(f * (vals.length - 1))] || 1;
   const nv = (p) => (!p ? '' : p <= q(.25) ? 'n1' : p <= q(.5) ? 'n2' : p <= q(.8) ? 'n3' : 'n4');
-  todos.forEach((x) => cel.push(`<i class="${nv(x.p)}" title="${diaMes(x.d)}: ${x.p} págs."></i>`));
+  todos.forEach((x) => cel.push(`<i class="${nv(x.p)}" title="${diaMes(x.d)}: ${x.p}${esc_(tr(' págs.'))}"></i>`));
   const sem = Math.ceil(cel.length / 7), lidos = todos.filter((x) => x.p).length;
-  el.innerHTML = `<h3>Calendário · ${sem} semanas · ${pl(lidos, 'dia', 'dias')} com leitura</h3><div class="cal" style="--sem:${sem};--calw:${sem * 22}px" role="img" aria-label="Calendário de leitura das últimas ${sem} semanas">${cel.join('')}</div>
-    <div class="cal-leg">menos <i style="background:color-mix(in srgb,var(--ink) 9%,transparent)"></i><i class="n1" style="background:color-mix(in srgb,var(--egg2) 35%,var(--panel))"></i><i style="background:color-mix(in srgb,var(--egg2) 60%,var(--panel))"></i><i style="background:color-mix(in srgb,var(--egg2) 82%,var(--panel))"></i><i style="background:var(--egg2)"></i> mais</div>`;
+  el.innerHTML = `<h3>${esc_(tr('Calendário · '))}${sem}${esc_(tr(' semanas · '))}${pl(lidos, tr('dia'), tr('dias'))}${esc_(tr(' com leitura'))}</h3><div class="cal" style="--sem:${sem};--calw:${sem * 22}px" role="img" aria-label="${esc_(tr('Calendário de leitura das últimas '))}${sem}${esc_(tr(' semanas'))}">${cel.join('')}</div>
+    <div class="cal-leg">${esc_(tr('menos'))} <i style="background:color-mix(in srgb,var(--ink) 9%,transparent)"></i><i class="n1" style="background:color-mix(in srgb,var(--egg2) 35%,var(--panel))"></i><i style="background:color-mix(in srgb,var(--egg2) 60%,var(--panel))"></i><i style="background:color-mix(in srgb,var(--egg2) 82%,var(--panel))"></i><i style="background:var(--egg2)"></i> ${esc_(tr('mais'))}</div>`;
 }
 function quadroPainel() {
   const todos = (dados && dados.porDia) || [], dias = todos.slice(-30);
   calendario(todos);
   const p = (dados && dados.painel) || {}, secs = (dados && dados.secoes) || [], rec = (dados && dados.recordes) || {};
-  document.getElementById('painelLead').textContent = p.lidas !== undefined ? fmt(p.lidas) + ' páginas lidas · ' + pct(p.pct, 1) + ' do roteiro' : 'Os números aparecem quando o banco responder.';
+  document.getElementById('painelLead').textContent = p.lidas !== undefined ? fmt(p.lidas) + tr(' páginas lidas · ') + pct(p.pct, 1) + tr(' do roteiro') : tr('Os números aparecem quando o banco responder.');
   const max = Math.max(1, ...dias.map((x) => x.p), p.media30 || 0);
-  document.getElementById('barras').innerHTML = dias.map((x) => `<i class="${x.p ? '' : 'z'}" style="height:${(100 * x.p / max).toFixed(1)}%" title="${diaMes(x.d)}: ${x.p} págs."></i>`).join('') +
-    (p.media30 ? `<div class="media" style="bottom:${(100 * p.media30 / max).toFixed(1)}%"><span>média ${fmt(p.media30, 1)}</span></div>` : '');
-  document.getElementById('barras').setAttribute('aria-label', 'Páginas por dia: ' + dias.filter((x) => x.p).map((x) => diaMes(x.d) + ' ' + x.p).join(', '));
-  document.getElementById('eixo').innerHTML = dias.length ? `<span>${diaMes(dias[0].d)}</span><span>${diaMes(dias[Math.floor(dias.length / 2)].d)}</span><span>hoje</span>` : '';
+  document.getElementById('barras').innerHTML = dias.map((x) => `<i class="${x.p ? '' : 'z'}" style="height:${(100 * x.p / max).toFixed(1)}%" title="${diaMes(x.d)}: ${x.p}${esc_(tr(' págs.'))}"></i>`).join('') +
+    (p.media30 ? `<div class="media" style="bottom:${(100 * p.media30 / max).toFixed(1)}%"><span>${esc_(tr('média '))}${fmt(p.media30, 1)}</span></div>` : '');
+  document.getElementById('barras').setAttribute('aria-label', tr('Páginas por dia: ') + dias.filter((x) => x.p).map((x) => diaMes(x.d) + ' ' + x.p).join(', '));
+  document.getElementById('eixo').innerHTML = dias.length ? `<span>${diaMes(dias[0].d)}</span><span>${diaMes(dias[Math.floor(dias.length / 2)].d)}</span><span>${esc_(tr('hoje'))}</span>` : '';
   const nec = p.necessarias, rit = p.media30, mx = Math.max(nec || 0, rit || 0, 1), adiant = /adiant|ritmo/i.test(p.situacao || '');
-  document.getElementById('meta').innerHTML = `<p style="margin:0 0 8px;font-weight:700">Terminar até <b>${dataBR(p.meta)}</b><span class="selo-sit" style="color:${adiant ? '#2f8a4c' : 'var(--egg2)'}">${esc_(p.situacao || '—')}</span></p>
-    <div class="ritmo"><div><span>Precisa</span><span class="tr"><i style="width:${(100 * (nec || 0) / mx).toFixed(1)}%;background:var(--ink)"></i></span><em>${fmt(nec, 1)}</em></div>
-    <div><span>Seu ritmo</span><span class="tr"><i style="width:${(100 * (rit || 0) / mx).toFixed(1)}%;background:var(--egg2)"></i></span><em>${fmt(rit, 1)}</em></div></div>
-    <p class="nota" style="margin-top:8px">páginas por dia${p.horasRestantes ? ' · faltam ' + fmt(p.horasRestantes) + ' h de leitura' : ''}${p.metaTempoMin ? ' · ' + fmt(p.metaTempoMin) + ' min por dia' : ''}</p>`;
-  document.getElementById('secoes').innerHTML = secs.map((x) => `<div class="lsec"><b>${esc_(x.num)}</b><span>${esc_(x.nome)}</span><em>${pct(x.pct)}</em><span class="tr"><i style="width:${(100 * x.pct).toFixed(1)}%"></i></span><small>${fmt(x.lidos)} de ${pl(x.livros, 'livro', 'livros')} · previsão ${dataBR(x.previsao)}</small></div>`).join('') || '<p class="nota">—</p>';
-  const R = [[pl(p.sequencia, 'dia', 'dias'), 'sequência atual'], [pl(p.maiorSequencia, 'dia', 'dias'), 'maior sequência'],
-    [rec.dia ? fmt(rec.dia.p) + ' págs.' : '—', 'melhor dia' + (rec.dia ? ' · ' + dataBR(rec.dia.d) : '')], [rec.semana ? fmt(rec.semana.p) + ' págs.' : '—', 'melhor semana' + (rec.semana ? ' · ' + dataBR(rec.semana.d) : '')]];
+  document.getElementById('meta').innerHTML = `<p style="margin:0 0 8px;font-weight:700">${esc_(tr('Terminar até '))}<b>${dataBR(p.meta)}</b><span class="selo-sit" style="color:${adiant ? '#2f8a4c' : 'var(--egg2)'}">${esc_(tr(p.situacao || '—'))}</span></p>
+    <div class="ritmo"><div><span>${esc_(tr('Precisa'))}</span><span class="tr"><i style="width:${(100 * (nec || 0) / mx).toFixed(1)}%;background:var(--ink)"></i></span><em>${fmt(nec, 1)}</em></div>
+    <div><span>${esc_(tr('Seu ritmo'))}</span><span class="tr"><i style="width:${(100 * (rit || 0) / mx).toFixed(1)}%;background:var(--egg2)"></i></span><em>${fmt(rit, 1)}</em></div></div>
+    <p class="nota" style="margin-top:8px">${esc_(tr('páginas por dia'))}${p.horasRestantes ? esc_(tr(' · faltam ')) + fmt(p.horasRestantes) + esc_(tr(' h de leitura')) : ''}${p.metaTempoMin ? ' · ' + fmt(p.metaTempoMin) + esc_(tr(' min por dia')) : ''}</p>`;
+  document.getElementById('secoes').innerHTML = secs.map((x) => `<div class="lsec"><b>${esc_(x.num)}</b><span>${esc_(x.nome)}</span><em>${pct(x.pct)}</em><span class="tr"><i style="width:${(100 * x.pct).toFixed(1)}%"></i></span><small>${fmt(x.lidos)}${esc_(tr(' de '))}${pl(x.livros, tr('livro'), tr('livros'))} · ${esc_(tr('previsão '))}${dataBR(x.previsao)}</small></div>`).join('') || '<p class="nota">—</p>';
+  const R = [[pl(p.sequencia, tr('dia'), tr('dias')), tr('sequência atual')], [pl(p.maiorSequencia, tr('dia'), tr('dias')), tr('maior sequência')],
+    [rec.dia ? fmt(rec.dia.p) + tr(' págs.') : '—', tr('melhor dia') + (rec.dia ? ' · ' + dataBR(rec.dia.d) : '')], [rec.semana ? fmt(rec.semana.p) + tr(' págs.') : '—', tr('melhor semana') + (rec.semana ? ' · ' + dataBR(rec.semana.d) : '')]];
   document.getElementById('recordes').innerHTML = R.map(([a, b]) => `<div class="kpi"><b>${esc_(a)}</b><span>${esc_(b)}</span></div>`).join('');
 }
 
@@ -1252,8 +1267,8 @@ addEventListener('load', () => { try { const tw = window.Telegram && Telegram.We
 // Copiar diagnóstico: vai para a área de transferência (ou aparece numa caixa para copiar à mão).
 document.getElementById('bDiag').addEventListener('click', async (e) => {
   const b = e.currentTarget, t = textoDiag(), caixa = document.getElementById('diagTxt');
-  try { await navigator.clipboard.writeText(t); b.textContent = 'Copiado ✓ · cole no chat'; setTimeout(() => { b.textContent = 'Copiar diagnóstico'; }, 2500); }
-  catch (x) { caixa.hidden = false; caixa.value = t; caixa.focus(); caixa.select(); b.textContent = 'Selecione e copie o texto abaixo'; }
+  try { await navigator.clipboard.writeText(t); b.textContent = tr('Copiado ✓ · cole no chat'); setTimeout(() => { b.textContent = tr('Copiar diagnóstico'); }, 2500); }
+  catch (x) { caixa.hidden = false; caixa.value = t; caixa.focus(); caixa.select(); b.textContent = tr('Selecione e copie o texto abaixo'); }
 });
 // Versão nova do pet: em vez de fechar e abrir duas vezes, um aviso no topo; um toque recarrega já na nova.
 // Compara a VERSAO_PET deste aparelho com a da página publicada (a versão real, não o nome de um cache).
@@ -1277,11 +1292,13 @@ addEventListener('load', () => setTimeout(checarVersao, 3000));
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checarVersao(); });
 
 // ---------- ligação com o banco (estado e conversa do Supabase; a planilha do Apps Script saiu, #254) ----------
-const fonte = (txt, vivo) => {
-  document.getElementById('fonteTxt').textContent = txt;
+let ultimaFonte = null;
+const fonte = (gerar, vivo) => {
+  ultimaFonte = [gerar, vivo];
+  document.getElementById('fonteTxt').textContent = typeof gerar === 'function' ? gerar() : gerar;
   ['pt', 'led'].forEach((id) => document.getElementById(id).classList.toggle('vivo', !!vivo));
 };
-const hhmm = (d) => d.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+const hhmm = (d) => d.toLocaleString(loc(), { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
 function aplicar(d, origem) {
   if (origem === 'api' && typeof d.ligada === 'boolean' && d.ligada !== tracaLigada && !game.classList.contains('ligando') && !game.classList.contains('desligando')) {
     tracaLigada = d.ligada; guarda.por('ligada', d.ligada); aplicarLiga(false);   // a chave mudou pelo bot
@@ -1336,7 +1353,7 @@ function sinc(estado, texto, grande) {
   if (!el || !led) return;
   clearTimeout(sincFim);
   led.classList.remove('sincroniza', 'sincronizou', 'falhou');
-  if (estado === 'on') { txt.textContent = texto || 'SINCRONIZANDO'; el.classList.toggle('grande', !!grande); el.hidden = false; led.classList.add('sincroniza'); return; }
+  if (estado === 'on') { txt.textContent = texto || tr('SINCRONIZANDO'); el.classList.toggle('grande', !!grande); el.hidden = false; led.classList.add('sincroniza'); return; }
   el.hidden = true; el.classList.remove('grande');
   led.classList.add(estado === 'ok' ? 'sincronizou' : 'falhou');      // aceso por um instante: deu certo (verde) ou não (âmbar)
   sincFim = setTimeout(() => led.classList.remove('sincronizou', 'falhou'), estado === 'ok' ? 1500 : 6000);
@@ -1379,8 +1396,8 @@ let bancoRespondeu = false;
 function mostrarVersao() {
   const el = typeof document !== 'undefined' && document.getElementById('versaoApp'); if (!el) return;
   el.textContent = 'v' + VERSAO_PET + (bancoRespondeu ? ' · BD' : '');
-  const ln = document.getElementById('appVersao'); if (ln) ln.textContent = 'Versão do pet: ' + VERSAO_PET;
-  el.title = bancoRespondeu ? 'Estado lido do banco do FlipKin' : 'Estado ainda não lido do banco';
+  const ln = document.getElementById('appVersao'); if (ln) ln.textContent = tr('Versão do pet: ') + VERSAO_PET;
+  el.title = tr(bancoRespondeu ? 'Estado lido do banco do FlipKin' : 'Estado ainda não lido do banco');
 }
 mostrarVersao();
 function chaveBanco(api) { const m = String(api || '').match(/[?&]t=([0-9a-f]{64})(?:[&#]|$)/); return m ? m[1] : null; }
@@ -1390,10 +1407,10 @@ async function carregar(tentativa = 0, renovada = false) {
   const lig = ligacao();
   const copia = !dados || !lig ? mostrarCopia() : guarda.ler('ultimo');
   const dataCopia = copia && Date.parse(copia.geradoEm);
-  const salvoEm = Number.isFinite(dataCopia) ? ' · dados de ' + hhmm(new Date(dataCopia)) : '';
-  if (!lig) { fonte(copia ? 'Últimos dados salvos neste aparelho' + salvoEm : FOTO_TXT + '. Entre no app para ver os seus dados.', false); return; }
-  fonte((tentativa ? 'Tentando de novo…' : 'Buscando seus dados…') + salvoEm, false);
-  sinc('on', tentativa ? 'TENTANDO DE NOVO' : (copia ? 'SINCRONIZANDO' : 'CONECTANDO'), !copia);
+  const salvoEm = () => (Number.isFinite(dataCopia) ? tr(' · dados de ') + hhmm(new Date(dataCopia)) : '');
+  if (!lig) { fonte(() => (copia ? tr('Últimos dados salvos neste aparelho') + salvoEm() : tr(FOTO_TXT) + tr('. Entre no app para ver os seus dados.')), false); return; }
+  fonte(() => tr(tentativa ? 'Tentando de novo…' : 'Buscando seus dados…') + salvoEm(), false);
+  sinc('on', tentativa ? tr('TENTANDO DE NOVO') : (copia ? tr('SINCRONIZANDO') : tr('CONECTANDO')), !copia);
   const ctrl = new AbortController();
   consulta = ctrl;
   const limite = setTimeout(() => ctrl.abort(), 12000);
@@ -1408,21 +1425,22 @@ async function carregar(tentativa = 0, renovada = false) {
     aplicar(d, 'api');
     guarda.por('ultimo', d);
     exemplo(false);
-    fonte('Ao vivo · atualizado ' + hhmm(new Date()), true);
+    const agora = new Date();
+    fonte(() => tr('Ao vivo · atualizado ') + hhmm(agora), true);
     sinc('ok');
   } catch (e) {
     if (consulta !== ctrl) return;
     if (/HTTP 401/.test(e.message || '')) {                         // o banco não reconhece quem pede: tentar de novo igual não adianta
       if (lig.sessao && !renovada) reabrir = true;                  // login vencido: o app renova e tenta uma vez mais
-      else { sinc('erro'); fonte('Entre no app de novo.' + salvoEm, false); return; }
+      else { sinc('erro'); fonte(() => tr('Entre no app de novo.') + salvoEm(), false); return; }
     } else {
       mostrarCopia();
       if (tentativa < RETENTATIVAS.length) {
-        fonte('O banco está demorando… tentando de novo' + salvoEm, false);
-        sinc('on', 'BANCO DEMORANDO…', !copia);
+        fonte(() => tr('O banco está demorando… tentando de novo') + salvoEm(), false);
+        sinc('on', tr('BANCO DEMORANDO…'), !copia);
         retentativa = setTimeout(() => carregar(tentativa + 1), RETENTATIVAS[tentativa]);
       } else {
-        fonte('Sem conexão com o banco' + salvoEm + '. Toque em Atualizar agora, nos Ajustes.', false);
+        fonte(() => tr('Sem conexão com o banco') + salvoEm() + tr('. Toque em Atualizar agora, nos Ajustes.'), false);
         sinc('erro');
       }
     }
@@ -1432,7 +1450,7 @@ async function carregar(tentativa = 0, renovada = false) {
   }
   if (reabrir) {
     if (await pedirRenovacao()) return carregar(tentativa, true);
-    sinc('erro'); fonte('Entre no app de novo.' + salvoEm, false);
+    sinc('erro'); fonte(() => tr('Entre no app de novo.') + salvoEm(), false);
   }
 }
 
@@ -1577,7 +1595,7 @@ function encaixar() {
       while (n > l[2] && transborda(aba)) {
         itens[--n].classList.add('oculto');
         let m = box.querySelector('.mais-n'); if (!m) { m = document.createElement('div'); m.className = 'mais-n'; box.appendChild(m); }
-        m.textContent = '+' + (itens.length - n) + ' ' + (itens.length - n === 1 ? l[3] : l[4]);
+        m.textContent = '+' + (itens.length - n) + ' ' + tr(itens.length - n === 1 ? l[3] : l[4]);
       }
     }
     for (const sel of SAIDA[id]) {                              // 2) blocos menos importantes saem
@@ -1611,5 +1629,18 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) desli
 aplicar(guarda.ler('ultimo') || FOTO, 'foto');
 atual = Number(guarda.ler('aba')) || 0;
 arrumar(); passo(); ligar(); carregar();
+window.aoMudarLinguaConsole = () => {
+  mostrarVersao();
+  aplicarLiga(false);
+  if (ultimaFonte) fonte(ultimaFonte[0], ultimaFonte[1]);
+  if (dados) painel();
+  if (typeof desenharIcones === 'function') desenharIcones();
+  if (tela2 === null) quadro(); else desenharTela();
+  marcarIcones();
+  const bd = document.getElementById('bDiag');
+  if (bd) bd.textContent = tr('Copiar diagnóstico');
+  arrumar();
+};
+if (typeof window.linguaConsole === 'function' && window.linguaConsole() !== 'pt') window.aoMudarLinguaConsole();
 window.__traca = { fala: (c) => fala(c), balaoLigado: () => balao.classList.contains('on'), estado: () => s, buf, quadro, desenharTela, ir, tela: (t, p) => { tela2 = t; pag = p || 0; }, set: (o) => Object.assign(s, o), evento: (e) => { evento = e; } };
 }

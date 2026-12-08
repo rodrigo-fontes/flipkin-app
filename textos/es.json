@@ -3096,5 +3096,21 @@
     "capa_ja_roteiro": "📌 Este ya es el n.º {num} de tu plan de lectura.",
     "capa_ja_avulso": "📌 Este ya está en tus libros sueltos.",
     "capa_ja_desejo": "📌 Este ya está en tu lista de deseos."
+  },
+  "conversa": {
+    "quem_chave": "La clave no coincide.",
+    "quem_sessao": "Tu sesión venció. Abre la app de nuevo para conversar.",
+    "quem_sem_conta": "No encontré tu cuenta. Entra de nuevo en la app.",
+    "grande": "Audio demasiado grande. Habla hasta un minuto.",
+    "desligada": "La conversación por voz está desactivada por ahora.",
+    "teto": "La conversación por voz descansa hasta el próximo mes. El texto sigue funcionando.",
+    "consentimento": "Para conversar por voz, acepta la voz y la IA en los ajustes de la app.",
+    "sem_pilhas": "Sin pilas: no conversa. Pon las pilas en el Panel.",
+    "desligado": "Está apagada (OFF). Enciende la consola para conversar.",
+    "limite": "Llegaste al límite de {n} audios por día. Mañana hay más.",
+    "nao_ouvi": "no escuché nada",
+    "erro_ouvir": "No pude escuchar ahora. Inténtalo de nuevo.",
+    "sem_fala": "No supo qué responder. Inténtalo de nuevo.",
+    "sem_voz": "Respondió, pero la voz no llegó: {fala}"
   }
 }
