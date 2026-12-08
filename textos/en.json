@@ -1035,7 +1035,66 @@
       "criar_cartucho": "Create and seal the cartridge",
       "criado": "Plan created",
       "lacrado": "Cartridge No. {n} sealed!",
-      "ver": "See the plan"
+      "ver": "See the plan",
+      "trilha_nome": "Name",
+      "trilha_livros": "Books",
+      "trilha_revisar": "Review",
+      "trilha_rotulo": "New plan progress",
+      "rascunho_tag": "DRAFT",
+      "rascunho_aviso": "Nothing has been created yet. Saved on this device.",
+      "rascunho_aviso3": "Last step: the plan only exists once you tap Create plan.",
+      "no_roteiro": "IN YOUR PLAN",
+      "n_livros": {
+        "um": "{n} book",
+        "outros": "{n} books"
+      },
+      "n_livros_cx": {
+        "um": "{n} BOOK",
+        "outros": "{n} BOOKS"
+      },
+      "dica_ordem": "Use ▲ and ▼ to reorder. At the top of a section, ▲ moves the book to the end of the section above.",
+      "vazio_roteiro": "No books here yet. Tap + Add book.",
+      "sec_vazia": "Empty section",
+      "sec_renomear": "✎ Rename",
+      "sec_remover": "Remove section",
+      "sec_nova": "+ New section",
+      "add_livro": "+ Add book",
+      "mover_para": "Move to…",
+      "remover": "Remove",
+      "remover_livro": "Take {titulo} out of the plan",
+      "sobe": "Move {titulo} up",
+      "desce": "Move {titulo} down",
+      "mover_titulo": "Move to which section?",
+      "mover_aqui": "(it is here)",
+      "mover_ok": "Moved to {secao}",
+      "sec_folha_renomear": "Rename section",
+      "sec_folha_nova": "New section",
+      "sec_nome": "SECTION NAME",
+      "sec_exemplo": "E.g.: Brazilian classics",
+      "sec_erro_vazio": "Write the section name",
+      "sec_erro_longo": "Use up to 60 characters",
+      "sec_erro_repetido": "A section with this name already exists",
+      "add_folha_titulo": "Add book",
+      "add_nota": "A new book you create here also stays on your shelf, even if the plan is never created.",
+      "add_pronto": "Done",
+      "add_em": "Goes into: {secao}",
+      "sec_sem_nome": "Books",
+      "revisar": "Review and create",
+      "revisar_texto": "Check everything. The plan has not been created yet.",
+      "sair_titulo": "Leave the new plan?",
+      "sair_texto": "The plan has not been created yet. Your draft stays saved on this device and you can continue later.",
+      "sair_ficar": "Keep editing",
+      "sair_sair": "Leave and keep the draft",
+      "sair_descartar": "Discard the draft",
+      "rascunho_descartado": "Draft discarded",
+      "rasc_titulo": "Pick up where you left off?",
+      "rasc_resumo": "{nome} · {livros} · step {passo} of 3",
+      "rasc_continuar": "Pick up where I left off",
+      "rasc_descartar": "Discard and start over",
+      "rasc_perdidos": {
+        "um": "{n} book is no longer on your shelf and was left out.",
+        "outros": "{n} books are no longer on your shelf and were left out."
+      }
     },
     "mapa": {
       "titulo": "Map",
@@ -1913,7 +1972,7 @@
         },
         "roteiro_novo": {
           "t": "New roadmap",
-          "intro": "Building a roadmap takes three steps: name, books and reading order."
+          "intro": "Building a plan takes three steps: name, books (with sections, if you want) and review. Nothing is created before the last one."
         },
         "mapa": {
           "t": "Map",
@@ -2059,15 +2118,15 @@
         },
         "n_escolher": {
           "t": "Step 2 · Books",
-          "d": "Search by book or author and tap to pick. If the book isn't on your shelf, use \"Search the internet\": FlipKin brings the title, author, pages and cover, and you tap Add; or type it in. For a handout, exercise list or article, create it with just a name, author and pages: FlipKin doesn't keep the file or the text."
+          "d": "Nothing has been created yet here. Tap + Add book (inside a section) to pick from your shelf, search the internet or type it in; the book shows up under \"In your plan\", and Remove takes it out. For a workbook, list or article, create it with just a name, author and pages: FlipKin does not keep the file or the text. Review and create takes you to the last step."
         },
         "n_ordem": {
-          "t": "Step 3 · Order",
-          "d": "Use the arrows to put the books in the order you want to read them."
+          "t": "Reading order",
+          "d": "Use ▲ and ▼ on each book to set the order you want to read. The order of the sections, top to bottom, comes first."
         },
         "n_resumo": {
-          "t": "Summary and create",
-          "d": "Before creating, the summary shows total books and pages, the end date and the approximate daily pace. Tapping Create seals the cartridge with a random pet."
+          "t": "Step 3 · Review and create",
+          "d": "The summary shows the name, deadline, books by section, total pages and the approximate daily pace. The plan only exists once you tap Create plan."
         },
         "m_pontos": {
           "t": "Dot world map",
@@ -2284,6 +2343,18 @@
         "u_conferir": {
           "t": "Step 3: check",
           "d": "The box shows the text that was read, and it cannot be edited. Uncertain words are highlighted and the automatic fixes (split word joined, verse numbers removed, […]) are in a summary that opens when tapped. If something came out wrong, tap Redo the marking or take another photo. Choose the highlighter color (you can change it later on the Quote wall). If it is right, add the page, chapter or percentage (optional) and tap Finish quote. The maximum is 1,000 characters: above that, mark less."
+        },
+        "n_progresso": {
+          "t": "Progress",
+          "d": "The strip at the top shows the 3 steps: Name, Books and Review. The current step is highlighted. Nothing is created until the last step; meanwhile the draft stays saved on this device."
+        },
+        "n_secoes": {
+          "t": "Sections",
+          "d": "Group books into sections, like \"Classics\". The ▲ and ▼ arrows change the reading order and, at the edge of a section, move the book into the neighboring section. \"Move to…\" picks the section directly; Rename changes its name; + New section adds another."
+        },
+        "n_rascunho": {
+          "t": "Draft",
+          "d": "What you fill in stays saved on this device. When you come back, FlipKin asks whether to pick up where you left off or discard it. Leaving with a draft asks for confirmation."
         }
       }
     },

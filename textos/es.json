@@ -1035,7 +1035,66 @@
       "criar_cartucho": "Crear y sellar el cartucho",
       "criado": "Ruta creada",
       "lacrado": "¡Cartucho N.º {n} sellado!",
-      "ver": "Ver la ruta"
+      "ver": "Ver la ruta",
+      "trilha_nome": "Nombre",
+      "trilha_livros": "Libros",
+      "trilha_revisar": "Revisar",
+      "trilha_rotulo": "Progreso del nuevo plan",
+      "rascunho_tag": "BORRADOR",
+      "rascunho_aviso": "Todavía no se creó nada. Guardado en este dispositivo.",
+      "rascunho_aviso3": "Último paso: el plan solo existe cuando toques Crear plan.",
+      "no_roteiro": "EN TU PLAN",
+      "n_livros": {
+        "um": "{n} libro",
+        "outros": "{n} libros"
+      },
+      "n_livros_cx": {
+        "um": "{n} LIBRO",
+        "outros": "{n} LIBROS"
+      },
+      "dica_ordem": "Usa ▲ y ▼ para ordenar. Al inicio de una sección, ▲ lleva el libro al final de la sección de arriba.",
+      "vazio_roteiro": "Aún no hay libros aquí. Toca + Añadir libro.",
+      "sec_vazia": "Sección vacía",
+      "sec_renomear": "✎ Renombrar",
+      "sec_remover": "Quitar sección",
+      "sec_nova": "+ Nueva sección",
+      "add_livro": "+ Añadir libro",
+      "mover_para": "Mover a…",
+      "remover": "Quitar",
+      "remover_livro": "Quitar {titulo} del plan",
+      "sobe": "Subir {titulo}",
+      "desce": "Bajar {titulo}",
+      "mover_titulo": "¿A qué sección lo mueves?",
+      "mover_aqui": "(está aquí)",
+      "mover_ok": "Movido a {secao}",
+      "sec_folha_renomear": "Renombrar sección",
+      "sec_folha_nova": "Nueva sección",
+      "sec_nome": "NOMBRE DE LA SECCIÓN",
+      "sec_exemplo": "Ej.: Clásicos brasileños",
+      "sec_erro_vazio": "Escribe el nombre de la sección",
+      "sec_erro_longo": "Usa hasta 60 letras",
+      "sec_erro_repetido": "Ya existe una sección con ese nombre",
+      "add_folha_titulo": "Añadir libro",
+      "add_nota": "Un libro nuevo que crees aquí también queda en tu estante, aunque el plan no se cree.",
+      "add_pronto": "Listo",
+      "add_em": "Entra en: {secao}",
+      "sec_sem_nome": "Libros",
+      "revisar": "Revisar y crear",
+      "revisar_texto": "Revisa todo. El plan todavía no se creó.",
+      "sair_titulo": "¿Salir del nuevo plan?",
+      "sair_texto": "El plan todavía no se creó. Tu borrador queda guardado en este dispositivo y puedes seguir después.",
+      "sair_ficar": "Seguir editando",
+      "sair_sair": "Salir y guardar el borrador",
+      "sair_descartar": "Descartar el borrador",
+      "rascunho_descartado": "Borrador descartado",
+      "rasc_titulo": "¿Seguir donde lo dejaste?",
+      "rasc_resumo": "{nome} · {livros} · paso {passo} de 3",
+      "rasc_continuar": "Seguir donde lo dejé",
+      "rasc_descartar": "Descartar y empezar de nuevo",
+      "rasc_perdidos": {
+        "um": "{n} libro ya no está en tu estante y quedó fuera.",
+        "outros": "{n} libros ya no están en tu estante y quedaron fuera."
+      }
     },
     "mapa": {
       "titulo": "Mapa",
@@ -1913,7 +1972,7 @@
         },
         "roteiro_novo": {
           "t": "Nueva hoja de ruta",
-          "intro": "Armar una hoja de ruta lleva tres pasos: nombre, libros y orden de lectura."
+          "intro": "Armar un plan lleva tres pasos: nombre, libros (con secciones, si quieres) y revisión. No se crea nada antes del último."
         },
         "mapa": {
           "t": "Mapa",
@@ -2059,15 +2118,15 @@
         },
         "n_escolher": {
           "t": "Paso 2 · Libros",
-          "d": "Busca por libro o autor y toca para elegir. Si el libro no está en tu estantería, usa \"Buscar en internet\": FlipKin trae título, autor, páginas y portada, y tocas Agregar; o escríbelo a mano. Si es un apunte, una lista o un artículo, créalo solo con nombre, autor y páginas: FlipKin no guarda el archivo ni el texto."
+          "d": "Aquí todavía no se creó nada. Toca + Añadir libro (dentro de una sección) para elegir de tu estante, buscar en internet o escribirlo a mano; el libro aparece en \"En tu plan\" y Quitar lo saca de ahí. Si es un apunte, lista o artículo, créalo solo con nombre, autor y páginas: FlipKin no guarda el archivo ni el texto. Revisar y crear lleva al último paso."
         },
         "n_ordem": {
-          "t": "Paso 3 · Orden",
-          "d": "Usa las flechas para poner los libros en el orden en que quieres leerlos."
+          "t": "Orden de lectura",
+          "d": "Usa ▲ y ▼ en cada libro para ponerlos en el orden en que quieres leer. Primero vale el orden de las secciones, de arriba abajo."
         },
         "n_resumo": {
-          "t": "Resumen y crear",
-          "d": "Antes de crear, el resumen muestra el total de libros y páginas, la fecha final y el ritmo diario aproximado. Al tocar Crear se sella el cartucho con una mascota sorteada."
+          "t": "Paso 3 · Revisar y crear",
+          "d": "El resumen muestra nombre, plazo, libros por sección, total de páginas y el ritmo diario aproximado. El plan solo existe cuando toques Crear plan."
         },
         "m_pontos": {
           "t": "Mapamundi de puntos",
@@ -2284,6 +2343,18 @@
         "u_conferir": {
           "t": "Paso 3: revisar",
           "d": "La caja muestra el texto leído, que no se puede editar. Las palabras en duda aparecen resaltadas y los ajustes automáticos (palabra cortada unida, versículos quitados, […]) quedan en un resumen que se abre al tocar. Si algo salió mal, toca Rehacer la marca o toma otra foto. Elige el color del marcador (se puede cambiar después en el mural). Si está bien, indica la página, el capítulo o el porcentaje (opcional) y toca Terminar cita. El máximo es 1.000 caracteres: si pasa de eso, marca menos."
+        },
+        "n_progresso": {
+          "t": "Progreso",
+          "d": "La franja de arriba muestra los 3 pasos: Nombre, Libros y Revisar. El paso actual aparece resaltado. No se crea nada hasta el último paso; mientras tanto el borrador queda guardado en este dispositivo."
+        },
+        "n_secoes": {
+          "t": "Secciones",
+          "d": "Agrupa los libros en secciones, como \"Clásicos\". Las flechas ▲ y ▼ cambian el orden de lectura y, en el límite de una sección, llevan el libro a la sección vecina. \"Mover a…\" elige la sección directamente; Renombrar cambia el nombre; + Nueva sección crea otra."
+        },
+        "n_rascunho": {
+          "t": "Borrador",
+          "d": "Lo que rellenas queda guardado en este dispositivo. Al volver, FlipKin pregunta si quieres seguir donde lo dejaste o descartarlo. Salir con un borrador pide confirmación."
         }
       }
     },

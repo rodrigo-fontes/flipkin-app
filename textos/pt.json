@@ -1035,7 +1035,66 @@
       "criar_cartucho": "Criar e lacrar o cartucho",
       "criado": "Roteiro criado",
       "lacrado": "Cartucho Nº {n} lacrado!",
-      "ver": "Ver o roteiro"
+      "ver": "Ver o roteiro",
+      "trilha_nome": "Nome",
+      "trilha_livros": "Livros",
+      "trilha_revisar": "Revisar",
+      "trilha_rotulo": "Progresso do novo roteiro",
+      "rascunho_tag": "RASCUNHO",
+      "rascunho_aviso": "Nada foi criado ainda. Salvo neste aparelho.",
+      "rascunho_aviso3": "Última etapa: o roteiro só passa a existir quando você tocar em Criar roteiro.",
+      "no_roteiro": "NO SEU ROTEIRO",
+      "n_livros": {
+        "um": "{n} livro",
+        "outros": "{n} livros"
+      },
+      "n_livros_cx": {
+        "um": "{n} LIVRO",
+        "outros": "{n} LIVROS"
+      },
+      "dica_ordem": "Use ▲ e ▼ para ordenar. No começo de uma seção, ▲ leva o livro para o fim da seção de cima.",
+      "vazio_roteiro": "Ainda não tem livro aqui. Toque em + Adicionar livro.",
+      "sec_vazia": "Seção vazia",
+      "sec_renomear": "✎ Renomear",
+      "sec_remover": "Remover seção",
+      "sec_nova": "+ Nova seção",
+      "add_livro": "+ Adicionar livro",
+      "mover_para": "Mover para…",
+      "remover": "Remover",
+      "remover_livro": "Tirar {titulo} do roteiro",
+      "sobe": "Subir {titulo}",
+      "desce": "Descer {titulo}",
+      "mover_titulo": "Mover para qual seção?",
+      "mover_aqui": "(está aqui)",
+      "mover_ok": "Movido para {secao}",
+      "sec_folha_renomear": "Renomear seção",
+      "sec_folha_nova": "Nova seção",
+      "sec_nome": "NOME DA SEÇÃO",
+      "sec_exemplo": "Ex.: Clássicos brasileiros",
+      "sec_erro_vazio": "Escreva o nome da seção",
+      "sec_erro_longo": "Use até 60 letras",
+      "sec_erro_repetido": "Já existe uma seção com esse nome",
+      "add_folha_titulo": "Adicionar livro",
+      "add_nota": "Livro novo que você criar aqui também fica na sua estante, mesmo que o roteiro não seja criado.",
+      "add_pronto": "Pronto",
+      "add_em": "Entra em: {secao}",
+      "sec_sem_nome": "Livros",
+      "revisar": "Revisar e criar",
+      "revisar_texto": "Confira tudo. O roteiro ainda não foi criado.",
+      "sair_titulo": "Sair do novo roteiro?",
+      "sair_texto": "O roteiro ainda não foi criado. Seu rascunho fica salvo neste aparelho e você pode continuar depois.",
+      "sair_ficar": "Continuar editando",
+      "sair_sair": "Sair e guardar o rascunho",
+      "sair_descartar": "Descartar o rascunho",
+      "rascunho_descartado": "Rascunho descartado",
+      "rasc_titulo": "Continuar de onde parou?",
+      "rasc_resumo": "{nome} · {livros} · passo {passo} de 3",
+      "rasc_continuar": "Continuar de onde parou",
+      "rasc_descartar": "Descartar e começar de novo",
+      "rasc_perdidos": {
+        "um": "{n} livro não está mais na sua estante e ficou de fora.",
+        "outros": "{n} livros não estão mais na sua estante e ficaram de fora."
+      }
     },
     "mapa": {
       "titulo": "Mapa",
@@ -1913,7 +1972,7 @@
         },
         "roteiro_novo": {
           "t": "Novo roteiro",
-          "intro": "Montar um roteiro leva três passos: nome, livros e ordem de leitura."
+          "intro": "Montar um roteiro leva três passos: nome, livros (com seções, se quiser) e revisão. Nada é criado antes do último."
         },
         "mapa": {
           "t": "Mapa",
@@ -2059,15 +2118,15 @@
         },
         "n_escolher": {
           "t": "Passo 2 · Livros",
-          "d": "Busque por livro ou autor e toque para escolher. Se o livro não estiver na sua estante, use \"Buscar na internet\": o FlipKin traz nome, autor, páginas e capa, e você toca em Adicionar; ou escreva na mão. Se for uma apostila, lista ou artigo, crie só com nome, autor e páginas: o FlipKin não guarda o arquivo nem o texto."
+          "d": "Aqui nada foi criado ainda. Toque em + Adicionar livro (dentro de uma seção) para escolher da sua estante, buscar na internet ou escrever na mão; o livro aparece em \"No seu roteiro\", e Remover o tira de lá. Se for apostila, lista ou artigo, crie só com nome, autor e páginas: o FlipKin não guarda o arquivo nem o texto. Revisar e criar leva ao último passo."
         },
         "n_ordem": {
-          "t": "Passo 3 · Ordem",
-          "d": "Use as setas para pôr os livros na ordem em que quer ler."
+          "t": "Ordem de leitura",
+          "d": "Use ▲ e ▼ em cada livro para pôr na ordem em que quer ler. A ordem das seções, de cima para baixo, vale primeiro."
         },
         "n_resumo": {
-          "t": "Resumo e criar",
-          "d": "Antes de criar, o resumo mostra o total de livros e páginas, a data final e o ritmo diário aproximado. Tocar em Criar lacra o cartucho com um pet sorteado."
+          "t": "Passo 3 · Revisar e criar",
+          "d": "O resumo mostra nome, prazo, livros por seção, total de páginas e o ritmo diário aproximado. Só ao tocar em Criar roteiro ele passa a existir."
         },
         "m_pontos": {
           "t": "Mapa-múndi de pontos",
@@ -2284,6 +2343,18 @@
         "u_conferir": {
           "t": "Passo 3: conferir",
           "d": "A caixa mostra o texto lido, que não dá para editar. Palavras em dúvida aparecem destacadas e os ajustes automáticos (palavra partida juntada, versículos tirados, […]) ficam num resumo que abre ao tocar. Se algo saiu errado, toque em Refazer a marcação ou tire outra foto. Escolha a cor do marca-texto (dá para trocar depois no mural). Se está certo, informe a página, o capítulo ou a porcentagem (opcional) e toque em Concluir citação. O máximo é 1.000 caracteres: passou disso, diminua a marcação."
+        },
+        "n_progresso": {
+          "t": "Progresso",
+          "d": "A faixa no alto mostra os 3 passos: Nome, Livros e Revisar. O passo atual fica destacado. Nada é criado até o último passo; enquanto isso, o rascunho fica salvo neste aparelho."
+        },
+        "n_secoes": {
+          "t": "Seções",
+          "d": "Agrupe os livros em seções, como \"Clássicos\". As setas ▲ e ▼ mudam a ordem de leitura e, no limite de uma seção, levam o livro para a seção vizinha. \"Mover para…\" escolhe a seção direto; Renomear muda o nome; + Nova seção cria outra."
+        },
+        "n_rascunho": {
+          "t": "Rascunho",
+          "d": "O que você preenche fica salvo neste aparelho. Ao voltar, o FlipKin pergunta se você quer continuar de onde parou ou descartar. Sair com rascunho pede confirmação."
         }
       }
     },
