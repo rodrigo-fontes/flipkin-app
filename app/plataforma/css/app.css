@@ -10,7 +10,7 @@ body{background:#0f0e22;color:var(--tx);font:15px/1.45 var(--corpo);-webkit-font
 @media(min-width:520px){body{height:auto;min-height:100dvh}}
 button{font:inherit;color:inherit;cursor:pointer}
 p{margin:0}
-#app{position:relative;width:100%;max-width:400px;margin:0 auto;flex:1;min-height:0;overflow:hidden;background:linear-gradient(180deg,var(--noite) 0%,var(--noite2) 100%);display:flex;flex-direction:column}
+#app{position:relative;width:100%;max-width:400px;margin:0 auto;flex:1;min-height:0;overflow:hidden;overflow:clip;background:linear-gradient(180deg,var(--noite) 0%,var(--noite2) 100%);display:flex;flex-direction:column}   /* clip: a folha fechada fica 39 px abaixo e, com hidden, o foco de um campo no iPhone rolava o #app e empurrava o menu (#931) */
 @media(min-width:520px){#app{flex:none;height:min(844px,calc(100dvh - 42px));margin:14px auto 28px;border-radius:44px;border:10px solid #0f0e22;box-shadow:0 0 0 2px #2e2b6e,0 30px 80px rgba(0,0,0,.6)}}
 #app::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:40;background:repeating-linear-gradient(180deg,rgba(255,255,255,.03) 0 2px,transparent 2px 6px)}
 main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}

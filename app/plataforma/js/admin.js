@@ -1,9 +1,9 @@
 // FlipKin · painel do administrador (#652). Página só do dono: o servidor confere o e-mail (ação `admin`); aqui só desenha.
 // Usa a mesma sessão do app (entrar no app primeiro). Atualiza sozinho: ping a cada 10 s, o painel a cada 60 s.
-import * as C from './conta.js?v=d0d377f';
-import { painelAdmin, lerChave, BANCOS } from './banco.js?v=d0d377f';
-import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=d0d377f';
-import { CODIGOS_PAIS } from './paises.mjs?v=d0d377f';
+import * as C from './conta.js?v=663daa3';
+import { painelAdmin, lerChave, BANCOS } from './banco.js?v=663daa3';
+import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=663daa3';
+import { CODIGOS_PAIS } from './paises.mjs?v=663daa3';
 
 const $ = (s) => document.querySelector(s);
 const acesso = lerChave() || C.lerSessao();   // a mesma entrada do app: a chave do Telegram ou a sessão de e-mail
