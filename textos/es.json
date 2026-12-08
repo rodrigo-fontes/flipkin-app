@@ -2248,7 +2248,7 @@
         },
         "o_voz": {
           "t": "Grabar con voz",
-          "d": "Toca Grabar con voz (el botón azul en la barra sobre el campo, junto a B, I y U), acepta la voz y la IA si aún no lo hiciste, y habla hasta un minuto; las barras se mueven con el volumen de tu voz y quedan quietas en pausa, y también si tu dispositivo tiene el movimiento reducido. Mientras grabas, el mismo botón pasa a Transcribir (termina la grabación y envía tu voz para convertirla en texto), y puedes pausar y cancelar. Un sonido corto y bajo marca el comienzo (ascendente, antes de que se abra el micrófono) y el final (descendente); no entran en la nota, y el interruptor Sonidos, en Ajustes, los desactiva (en el iPhone, el botón de silencio también). El audio va a Google solo para convertirse en texto; FlipKin no lo guarda y Google guarda registros hasta 55 días. Si falla pasar la voz a texto, Intentar de nuevo envía la misma grabación otra vez, sin grabar de nuevo. Cuando falla, la tarjeta muestra una línea pequeña \"Código: ...\" con el motivo; si sigue, dile ese código a quien cuida de FlipKin. Si prefieres, solo escribe en el campo."
+          "d": "Toca Grabar con voz (el botón azul en la barra sobre el campo, junto a B, I y U), acepta la voz y la IA si aún no lo hiciste, y habla hasta un minuto; las barras se mueven con el volumen de tu voz y quedan quietas en pausa, y también si tu dispositivo tiene el movimiento reducido. Mientras grabas, el mismo botón pasa a Transcribir (termina la grabación y envía tu voz para convertirla en texto), y puedes pausar y cancelar. Un sonido corto y bajo marca el comienzo (ascendente, antes de que se abra el micrófono) y el final (descendente); no entran en la nota, y el interruptor Sonidos, en Ajustes, los desactiva (en el iPhone, el botón de silencio también). El audio va a Google solo para convertirse en texto; FlipKin no lo guarda y Google guarda registros hasta 55 días. Si falla pasar la voz a texto, Intentar de nuevo envía la misma grabación otra vez, sin grabar de nuevo. Cuando falla, la tarjeta muestra una línea pequeña \"Código: ...\" con el motivo (y, si el error nació en la propia app, el archivo y la línea, como \"app.js:1234\"); si sigue, dile ese código a quien cuida de FlipKin. Si prefieres, solo escribe en el campo."
         },
         "o_editor": {
           "t": "Escribir con formato",
@@ -2308,6 +2308,7 @@
       "parar": "Transcribir",
       "escrevendo": "Escribiendo tu nota…",
       "erro_codigo": "Código: {motivo}",
+      "erro_codigo_lugar": "Código: {motivo} · {lugar}",
       "preparando": "Abriendo el micrófono… Si el navegador lo pide, permite el micrófono.",
       "tentar": "Intentar de nuevo",
       "sem_conta": "Para decir la nota, entra con tu cuenta.",

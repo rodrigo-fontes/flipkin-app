@@ -2248,7 +2248,7 @@
         },
         "o_voz": {
           "t": "Record with voice",
-          "d": "Tap Record with voice (the blue button in the bar above the field, next to B, I and U), accept voice and AI if you have not yet, and speak for up to a minute; the bars move with the volume of your voice and stay still while paused, and also when your device is set to reduced motion. While recording, the same button becomes Transcribe (it ends the recording and sends your speech to be turned into text), and you can pause and cancel. A short, quiet sound marks the start (rising, before the microphone opens) and the end (falling); they do not end up in the note, and the Sounds switch in Settings turns them off (on iPhone, the silent switch does too). The audio goes to Google only to become text; FlipKin does not keep it and Google keeps logs for up to 55 days. If turning the speech into text fails, Try again sends the same recording again, without recording anew. When it fails, the card shows a small \"Code: ...\" line with the reason; if it keeps happening, tell that code to whoever looks after FlipKin. If you prefer, just type in the field."
+          "d": "Tap Record with voice (the blue button in the bar above the field, next to B, I and U), accept voice and AI if you have not yet, and speak for up to a minute; the bars move with the volume of your voice and stay still while paused, and also when your device is set to reduced motion. While recording, the same button becomes Transcribe (it ends the recording and sends your speech to be turned into text), and you can pause and cancel. A short, quiet sound marks the start (rising, before the microphone opens) and the end (falling); they do not end up in the note, and the Sounds switch in Settings turns them off (on iPhone, the silent switch does too). The audio goes to Google only to become text; FlipKin does not keep it and Google keeps logs for up to 55 days. If turning the speech into text fails, Try again sends the same recording again, without recording anew. When it fails, the card shows a small \"Code: ...\" line with the reason (and, if the error began inside the app itself, the file and line, such as \"app.js:1234\"); if it keeps happening, tell that code to whoever looks after FlipKin. If you prefer, just type in the field."
         },
         "o_editor": {
           "t": "Write with formatting",
@@ -2308,6 +2308,7 @@
       "parar": "Transcribe",
       "escrevendo": "Writing your note…",
       "erro_codigo": "Code: {motivo}",
+      "erro_codigo_lugar": "Code: {motivo} · {lugar}",
       "preparando": "Opening the microphone… If the browser asks, allow the microphone.",
       "tentar": "Try again",
       "sem_conta": "To speak the note, sign in to your account.",

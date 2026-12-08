@@ -1,32 +1,32 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=3f0bfdd';
-import * as T from './telas.js?v=3f0bfdd';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=3f0bfdd';
-import { cartuchosLiberados } from './recursos.mjs?v=3f0bfdd';
-import { apelidoValido } from './apelido.mjs?v=3f0bfdd';
-import { codigoDeFalha, marcar as marcarPonto } from './falha_codigo.mjs?v=3f0bfdd';
-import { abrirCaixa } from './caixa.mjs?v=3f0bfdd';
-import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=3f0bfdd';
-import { nivelDoVolume, alturas } from './ondas.mjs?v=3f0bfdd';
-import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=3f0bfdd';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=3f0bfdd';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=3f0bfdd';
-import { ESPECIES } from '../../pets/especies.mjs?v=3f0bfdd';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=3f0bfdd';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=3f0bfdd';
-import * as Estojo from './estojo.js?v=3f0bfdd';
-import * as C from './conta.js?v=3f0bfdd';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=3f0bfdd';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=3f0bfdd';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=3f0bfdd';
-import { telaDaAjuda } from './ajuda.mjs?v=3f0bfdd';
-import { retangulosDoQuadro } from './mini.mjs?v=3f0bfdd';
-import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=3f0bfdd';
-import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=3f0bfdd';
-import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=3f0bfdd';
-import { passosDaTela } from './guia.mjs?v=3f0bfdd';
-import * as AS from './assistente.js?v=3f0bfdd';
-import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=3f0bfdd';
+import * as D from './dados.js?v=00f0d2c';
+import * as T from './telas.js?v=00f0d2c';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=00f0d2c';
+import { cartuchosLiberados } from './recursos.mjs?v=00f0d2c';
+import { apelidoValido } from './apelido.mjs?v=00f0d2c';
+import { codigoDeFalha, lugarDoErro, marcar as marcarPonto } from './falha_codigo.mjs?v=00f0d2c';
+import { abrirCaixa } from './caixa.mjs?v=00f0d2c';
+import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=00f0d2c';
+import { nivelDoVolume, alturas } from './ondas.mjs?v=00f0d2c';
+import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=00f0d2c';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=00f0d2c';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=00f0d2c';
+import { ESPECIES } from '../../pets/especies.mjs?v=00f0d2c';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=00f0d2c';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=00f0d2c';
+import * as Estojo from './estojo.js?v=00f0d2c';
+import * as C from './conta.js?v=00f0d2c';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=00f0d2c';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=00f0d2c';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=00f0d2c';
+import { telaDaAjuda } from './ajuda.mjs?v=00f0d2c';
+import { retangulosDoQuadro } from './mini.mjs?v=00f0d2c';
+import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=00f0d2c';
+import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=00f0d2c';
+import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=00f0d2c';
+import { passosDaTela } from './guia.mjs?v=00f0d2c';
+import * as AS from './assistente.js?v=00f0d2c';
+import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, transcreverNota, editarNota, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=00f0d2c';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -660,7 +660,7 @@ async function enviarVoz(blob) {
       import('./audio_wav.mjs').catch((e) => { throw marcarPonto('audio_modulo', e); }).then((m) => m.blobParaWav(blob, { exigirVoz: false })).then((w) => { passo = 'rede'; return transcreverNota(acesso, { audio: w.b64, mime: 'audio/wav' }); }),
       dormir(ESPERA_MAX_MS).then(() => ({ erro: 'transcricao', motivo: 'tempo_' + passo })),   // sem resposta: volta ao normal com Tentar de novo, nunca fica preso
     ]);
-  } catch (e) { r = { erro: e && e.codigo === 'sessao' ? 'sessao' : 'transcricao', motivo: motivoDeFalha(e, passo) }; }
+  } catch (e) { const m = motivoDeFalha(e, passo); r = { erro: e && e.codigo === 'sessao' ? 'sessao' : 'transcricao', motivo: m, lugar: /^(app|audio_)/.test(m) ? lugarDoErro(e) : '' }; }   // o lugar (app.js:660) só para falha daqui, nunca para a do servidor
   if (!(r && r.texto) && Date.now() - t0 < ESPERA_MIN_MS) await dormir(ESPERA_MIN_MS - (Date.now() - t0));
   if (V.nova !== n) return;
   if (r && r.texto) {
@@ -670,7 +670,7 @@ async function enviarVoz(blob) {
   }
   const erro = (r && r.erro) || 'transcricao';
   if (erro === 'consentimento') n.voz = { estado: 'aceite', faltam: r.faltam || ['voz', 'ia'], blob };
-  else n.voz = { estado: 'erro', codigo: erro, blob: erro === 'transcricao' || erro === 'sessao' ? blob : null, max: r && r.max, motivo: r && r.motivo };   // longa: a fala passa do teto da nota e não é cortada
+  else n.voz = { estado: 'erro', codigo: erro, blob: erro === 'transcricao' || erro === 'sessao' ? blob : null, max: r && r.max, motivo: r && r.motivo, lugar: r && r.lugar };   // longa: a fala passa do teto da nota e não é cortada
   redesenharNova();
 }
 // ---------- citação por foto (#812, etapa 2a) ----------
