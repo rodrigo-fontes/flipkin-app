@@ -990,7 +990,7 @@ blockquote.citacao p{margin:0}
 .voz-escolha .btn,.voz-botoes .btn{min-height:44px;flex:1 1 auto}
 /* Editor da nota (proposta A, #892): a faixa B I U faz parte do campo; pílula azul de voz embaixo; amarelo só no Salvar */
 .ed-caixa{height:auto;padding:0;overflow:hidden}
-.ed-barra{display:flex;background:#a9b27d;border-bottom:3px solid var(--lt)}
+.ed-barra{display:flex;gap:0;background:#a9b27d;border-bottom:3px solid var(--lt)}
 .ed-barra .ed-marca{flex:0 0 auto;min-width:48px;min-height:44px;padding:0 12px;font-size:17px;border:0;border-right:2px solid rgba(47,58,31,.35);border-radius:0;background:transparent;color:var(--lt);box-shadow:none}
 .ed-barra .ed-marca b,.ed-barra .ed-marca i,.ed-barra .ed-marca u{font-family:var(--corpo);font-weight:800}
 .ed-barra .ed-marca[aria-pressed="true"]{background:var(--lt);color:var(--lcd)}
