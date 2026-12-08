@@ -1,9 +1,12 @@
 // FlipKin · painel do administrador (#652). Página só do dono: o servidor confere o e-mail (ação `admin`); aqui só desenha.
 // Usa a mesma sessão do app (entrar no app primeiro). Atualiza sozinho: ping a cada 10 s, o painel a cada 60 s.
-import * as C from './conta.js?v=280f207';
-import { painelAdmin, lerChave, BANCOS } from './banco.js?v=280f207';
-import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=280f207';
-import { CODIGOS_PAIS } from './paises.mjs?v=280f207';
+import * as C from './conta.js?v=89635e3';
+import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=89635e3';
+import { carregarTextos, t } from './textos.js?v=89635e3';
+import { secaoConvites, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=89635e3';
+import { dataCurta } from './convites_vis.mjs?v=89635e3';
+import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=89635e3';
+import { CODIGOS_PAIS } from './paises.mjs?v=89635e3';
 
 const $ = (s) => document.querySelector(s);
 const acesso = lerChave() || C.lerSessao();   // a mesma entrada do app: a chave do Telegram ou a sessão de e-mail
@@ -11,6 +14,7 @@ if (acesso && acesso.sessao) acesso.renovar = () => C.renovar(acesso);
 const estado = { painel: null, pings: [], servidorMs: [], redeMs: [], authMs: [], pessoas: null, busca: '', pag: 0, erro: null,
   pais: { busca: '', obras: null, escolha: {}, aviso: '', carregando: false } };   // país do autor (#816)
 const POR_PAGINA = 25;
+const cv = { itens: [], total: 0, carregando: true, erro: false, semPermissao: false, email: '', nome: '', enviando: false, confirmar: false, msg: null, dialogo: null };   // convites (#1048)
 
 const chamar = (valor) => painelAdmin(acesso, valor);
 const kpi = (rot, n, sub = '') => `<div class="cartao kpi"><p class="rot">${esc(rot)}</p><p class="n">${esc(n)}</p><p class="sub">${esc(sub)}</p></div>`;
@@ -114,6 +118,61 @@ async function trocarPais(obra) {
   } catch (e) { if (e && e.codigo === 'acao') return naoDono(); ps.aviso = 'Não consegui trocar o país agora.'; }
   desenhar();
 }
+// Convites (#1048): bloco próprio, redesenhado só por suas ações (o painel redesenha a página a cada 60 s e não pode apagar o que se digita aqui).
+function desenharConvites() {
+  const raiz = $('#convites-raiz'); if (!raiz) return;
+  const foco = document.activeElement && document.activeElement.id;
+  if (cv.semPermissao) { raiz.innerHTML = `<section><h2>${esc(t('convites_admin.titulo'))}</h2><p class="aviso">${esc(t('convites_admin.sem_permissao'))}</p></section>`; return; }
+  raiz.innerHTML = secaoConvites(cv, t);
+  const f = $('#cv-form');
+  $('#cv-email').oninput = (e) => { cv.email = e.target.value; cv.confirmar = false; };
+  $('#cv-nome').oninput = (e) => { cv.nome = e.target.value; };
+  f.onsubmit = (e) => { e.preventDefault(); enviarConvite(cv.confirmar); };
+  $('#cv-limpar').onclick = () => { cv.email = ''; cv.nome = ''; cv.msg = null; cv.confirmar = false; desenharConvites(); $('#cv-email').focus(); };
+  if ($('#cv-atualizar')) $('#cv-atualizar').onclick = () => carregarConvites(false);
+  if ($('#cv-mais')) $('#cv-mais').onclick = () => carregarConvites(true);
+  for (const b of raiz.querySelectorAll('button[data-reenviar]')) b.onclick = () => { const c = cv.itens.find((x) => x.id === b.dataset.reenviar); if (c) { cv.dialogo = { tipo: 'reenviar', id: c.id, email: c.email, enviado_em: c.enviado_em, volta: b.dataset.reenviar }; desenharConvites(); } };
+  for (const b of raiz.querySelectorAll('button[data-cancelar]')) b.onclick = () => { const c = cv.itens.find((x) => x.id === b.dataset.cancelar); if (c) { cv.dialogo = { tipo: 'cancelar', id: c.id, email: c.email, volta: b.dataset.cancelar }; desenharConvites(); } };
+  if (cv.dialogo) {
+    const fechar = () => { const v = cv.dialogo.volta, tipo = cv.dialogo.tipo; cv.dialogo = null; desenharConvites(); const b = raiz.querySelector(`button[data-${tipo}="${v}"]`); if (b) b.focus(); };
+    $('#cv-voltar').onclick = fechar; $('#cv-confirma').onclick = () => agirConvite(cv.dialogo);
+    $('.cv-dlg').onkeydown = (e) => { if (e.key === 'Escape') fechar(); };
+    $('#cv-voltar').focus();
+  } else if (foco && $('#' + foco)) { try { $('#' + foco).focus(); } catch (e) { /* */ } }
+}
+async function carregarConvites(mais) {
+  cv.carregando = true; cv.erro = false; if (!mais) cv.itens = []; desenharConvites();
+  try {
+    const r = await convitesAdmin(acesso, { secao: 'listar', limite: POR_PAGINA_CONVITES, desloc: mais ? cv.itens.length : 0 });
+    cv.itens = mais ? cv.itens.concat(r.itens || []) : (r.itens || []); cv.total = r.total || 0;
+  } catch (e) { if (e && e.codigo === 'acao') { cv.semPermissao = true; return naoDono(); } cv.erro = true; }
+  cv.carregando = false; desenharConvites();
+}
+async function enviarConvite(confirmar) {
+  if (cv.enviando) return;
+  if (!EMAIL_OK(cv.email)) { cv.msg = { erro: true, campo: true, texto: t('convites_admin.invalido') }; desenharConvites(); $('#cv-email').focus(); return; }
+  cv.enviando = true; cv.msg = null; desenharConvites();
+  const email = cv.email.trim();
+  try {
+    const r = await convitesAdmin(acesso, { secao: 'enviar', email, nome: cv.nome.trim() || undefined, confirmar });
+    if (r.ok) { cv.msg = { texto: t(r.simulado ? 'convites_admin.ok_simulado' : 'convites_admin.ok', { email }) }; cv.email = ''; cv.nome = ''; cv.confirmar = false; await recarregarConvites(); }
+    else if (r.erro === 'ja_convidado') { cv.msg = { erro: true, texto: t('convites_admin.ja_form', { data: dataCurta(r.enviado_em) }) }; cv.confirmar = true; }
+    else if (r.erro === 'email' || r.erro === 'nome') cv.msg = { erro: true, campo: true, texto: t('convites_admin.invalido') };
+    else cv.msg = { erro: true, texto: t('convites_admin.falha') };
+  } catch (e) { if (e && e.codigo === 'acao') { cv.semPermissao = true; cv.enviando = false; return naoDono(); } cv.msg = { erro: true, texto: t('convites_admin.falha') }; }
+  cv.enviando = false; desenharConvites();
+  if (cv.confirmar) { const b = $('#cv-enviar'); if (b) b.focus(); }
+}
+async function recarregarConvites() { const n = Math.max(POR_PAGINA_CONVITES, cv.itens.length); try { const r = await convitesAdmin(acesso, { secao: 'listar', limite: n, desloc: 0 }); cv.itens = r.itens || []; cv.total = r.total || 0; } catch (e) { /* a lista fica como estava */ } }
+async function agirConvite(d) {
+  cv.dialogo = null; cv.msg = null;
+  try {
+    const r = await convitesAdmin(acesso, { secao: d.tipo, id: d.id });
+    if (r.ok) cv.msg = { texto: t(d.tipo === 'reenviar' ? 'convites_admin.reenviado' : 'convites_admin.cancelado_ok', { email: d.email }) };
+    else cv.msg = { erro: true, texto: t(r.erro === 'ja_criou' ? 'convites_admin.ja_criou' : r.erro === 'cancelado' ? 'convites_admin.ja_cancelado' : 'convites_admin.falha') };
+  } catch (e) { if (e && e.codigo === 'acao') { cv.semPermissao = true; return naoDono(); } cv.msg = { erro: true, texto: t('convites_admin.falha') }; }
+  await recarregarConvites(); desenharConvites();
+}
 function desenharSaude() { const e = $('#saude'); if (e) e.innerHTML = saude(); }
 function baixar() {
   const d = estado.pessoas; if (!d) return;
@@ -149,17 +208,18 @@ async function carregarPessoas() {
   desenhar();
 }
 let parou = false;
-function naoDono() { parou = true; clearInterval(ping.t); clearInterval(carregarPainel.t); bloqueio('Acesso restrito', 'Esta página é só do administrador. A conta com que você entrou no app precisa ter o e-mail do administrador, confirmado. Entre com esse e-mail e abra a página de novo.'); }
+function naoDono() { parou = true; const rz = $('#convites-raiz'); if (rz) rz.innerHTML = ''; clearInterval(ping.t); clearInterval(carregarPainel.t); bloqueio('Acesso restrito', 'Esta página é só do administrador. A conta com que você entrou no app precisa ter o e-mail do administrador, confirmado. Entre com esse e-mail e abra a página de novo.'); }
 
 (async () => {
   if (!acesso) return bloqueio('Entre primeiro', 'Para ver o painel, entre no app com a conta do administrador e volte aqui.');
   const b = $('#banco'); b.hidden = false; b.textContent = acesso.banco === 'producao' ? 'Produção' : 'Teste'; b.classList.toggle('prod', acesso.banco === 'producao');
   void BANCOS;
-  $('#atualizar').onclick = () => { ping(false); carregarPainel(); carregarPessoas(); };
+  try { await carregarTextos((navigator.language || 'pt').slice(0, 2)); } catch (e) { /* sem texto, aparece a chave */ }
+  $('#atualizar').onclick = () => { ping(false); carregarPainel(); carregarPessoas(); carregarConvites(false); };
   desenhar();
   await ping(true);
   if (parou) return;
-  await Promise.all([ping(), carregarPainel(), carregarPessoas()]);
+  await Promise.all([ping(), carregarPainel(), carregarPessoas(), carregarConvites(false)]);
   if (parou) return;
   ping.t = setInterval(ping, 10000); carregarPainel.t = setInterval(() => { carregarPainel(); }, 60000);
 })();

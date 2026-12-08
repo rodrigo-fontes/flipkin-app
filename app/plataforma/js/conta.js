@@ -2,7 +2,7 @@
 // token de uso único no fragmento do endereço (#entrar=…), o app o troca por uma sessão (função `conta`) e a guarda só neste
 // aparelho. O bot e o app se ligam por um botão: o app pede um código curto (função `vinculo`) e abre o Telegram com ele.
 // Tudo aqui é puro: o `fetch` e o armazenamento entram como argumento, para testar sem rede.
-import { BANCOS } from './banco.js?v=280f207';
+import { BANCOS } from './banco.js?v=89635e3';
 
 const SESSAO = 'flipkin.sessao', QUAL = 'flipkin.banco', VINCULAR = 'flipkin.vincular';
 const LINGUAS = ['pt', 'en', 'es'];
@@ -37,6 +37,15 @@ export function lerLink(local = globalThis.location) {
   return r;
 }
 // Tira o token do endereço (ele vale uma vez, e não deve ficar no histórico nem ser copiado junto com a página).
+// Convite do beta (#1048): o link do e-mail traz ?convite=<código de 32 letras e números>. O app guarda o código neste aparelho (a pessoa pode criar a
+// conta depois, com qualquer e-mail), avisa o servidor que o link foi aberto e, ao ter sessão, liga a conta ao convite.
+const CONVITE = 'flipkin.convite';
+export function lerConviteDoLink(local = globalThis.location) {
+  try { const c = new URLSearchParams(String(local.search || '')).get('convite'); return /^[0-9a-f]{32}$/i.test(c || '') ? c.toLowerCase() : null; } catch (e) { return null; }
+}
+export function guardarConvite(codigo, armazem = globalThis.localStorage) { try { armazem.setItem(CONVITE, codigo); } catch (e) { /* sem armazenamento */ } }
+export function lerConvite(armazem = globalThis.localStorage) { try { const c = armazem.getItem(CONVITE); return /^[0-9a-f]{32}$/.test(c || '') ? c : null; } catch (e) { return null; } }
+export function esquecerConvite(armazem = globalThis.localStorage) { try { armazem.removeItem(CONVITE); } catch (e) { /* */ } }
 export function limparEndereco(local = globalThis.location, historia = globalThis.history) {
   try { historia.replaceState(null, '', local.pathname); } catch (e) { /* sem histórico */ }
 }
@@ -80,6 +89,8 @@ async function chamar(banco, funcao, corpo, sessao, buscar, chave = null) {
   return dados;
 }
 
+export const conviteAbriu = (banco, codigo, buscar = globalThis.fetch) => chamar(banco, 'conta', { acao: 'convite_abriu', codigo }, null, buscar).then(() => true, () => false);
+export const conviteLigar = (acesso, codigo, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'conta', { acao: 'convite_ligar', codigo }, buscar, armazem).then(() => true);
 // 1. A pessoa digita o e-mail: o link vai por e-mail. A resposta é sempre a mesma (não diz se a conta existe).
 export const pedirLink = (email, lingua, banco = 'teste', buscar = globalThis.fetch) => chamar(banco, 'conta', { acao: 'entrar', email: String(email || '').trim(), lingua }, null, buscar).then(() => true);
 // 2. Ela toca no link: o app troca o token por uma sessão. Devolve { acesso, pessoa } (pessoa null = ainda falta o cadastro).
