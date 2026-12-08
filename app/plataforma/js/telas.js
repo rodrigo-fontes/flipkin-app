@@ -1,21 +1,21 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=0c16ab6';
-import * as D from './dados.js?v=0c16ab6';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=0c16ab6';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=0c16ab6';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=0c16ab6';
-import { animacoesLigadas } from './animacoes.mjs?v=0c16ab6';
-import { sonsLigados } from './sons.mjs?v=0c16ab6';
-import { esc } from './ui.js?v=0c16ab6';
-import * as R from './roteiro_rascunho.mjs?v=0c16ab6';
-import { LUGAR_OK } from './falha_codigo.mjs?v=0c16ab6';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=0c16ab6';
-import { ESPECIES } from '../../pets/especies.mjs?v=0c16ab6';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=0c16ab6';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=0c16ab6';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=0c16ab6';
-import { VERSAO_APP } from './versoes.mjs?v=0c16ab6';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=21797c5';
+import * as D from './dados.js?v=21797c5';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=21797c5';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=21797c5';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=21797c5';
+import { animacoesLigadas } from './animacoes.mjs?v=21797c5';
+import { sonsLigados } from './sons.mjs?v=21797c5';
+import { esc } from './ui.js?v=21797c5';
+import * as R from './roteiro_rascunho.mjs?v=21797c5';
+import { LUGAR_OK } from './falha_codigo.mjs?v=21797c5';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=21797c5';
+import { ESPECIES } from '../../pets/especies.mjs?v=21797c5';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=21797c5';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=21797c5';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=21797c5';
+import { VERSAO_APP } from './versoes.mjs?v=21797c5';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -175,7 +175,7 @@ const MAIS = ['mural', 'notas', 'conquistas', 'retrospectiva', 'ajustes'];
 const itemMenu = (k, sel) => `<button role="tab" data-acao="${MAIS.includes(k) ? 'sub' : 'ir'}" data-arg="${k}" aria-selected="${sel}">${icone(k, sel ? '#ffd23f' : '#9d97d9')}<span>${esc(t('app.abas.' + k))}</span></button>`;
 export const botaoEstojo = () => `<button class="estojo" data-acao="tirar_console" aria-label="${esc(t('app.estojo.tirar'))}" title="${esc(t('app.estojo.tirar'))}">${icone('estojo', '#ffd23f')}<span><b>${esc(t('app.estojo.console'))}</b>${esc(t('app.estojo.no_estojo'))}</span></button>`;
 // Folha de licenças (#309): as fontes e bibliotecas que o app usa, com a licença de cada uma. Lista em docs/LICENCAS.md.
-export const FONTES_LICENCA = ['Inter', 'Russo One', 'Silkscreen', 'Press Start 2P', 'Bangers', 'Nunito', 'Kalam'];
+export const FONTES_LICENCA = ['Inter', 'Russo One', 'Silkscreen', 'Press Start 2P', 'Bangers', 'Nunito', 'Kalam', 'Crimson Pro'];
 export function licencas() {
   return `<h2>${esc(t('app.licencas.titulo'))}</h2><p class="fraco">${esc(t('app.licencas.texto'))}</p>
     <section class="cartao"><p class="rot">${esc(t('app.licencas.fontes'))}</p><p class="fraco">${FONTES_LICENCA.map(esc).join(', ')}</p><p class="fraco">${esc(t('app.licencas.ofl'))}</p></section>

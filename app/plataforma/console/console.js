@@ -223,12 +223,14 @@ function fala(chave) {
   if (ocupadaFalando() || tela2 !== null) return;
   const lg = lingua(), f = FRASES[lg][CHAVE[chave]]; if (!f) return;
   const [orig, pron] = f, trad = tr(TRAD[CHAVE[chave]]), ui = window.linguaConsole ? window.linguaConsole() : 'pt';
+  balao.classList.remove('cit');
   balao.innerHTML = '<b lang="' + esc_(lg) + '">' + esc_(orig) + '</b>' + (pron ? ' <span class="pron">' + esc_(pron) + '</span>' : '') + (lg === ui ? '' : ' · ' + esc_(trad));
   balao.classList.add('on'); falaAte = tick + 12; bip(2600, 30, 2); requestAnimationFrame(posBalao);
 }
 function citacao() {
   if (ocupadaFalando() || tela2 !== null) return;
   if (!s.cit) return fala(saudacao());
+  balao.classList.add('cit');
   balao.innerHTML = '<span class="tit">' + esc_(tr('Uma citação sua')) + '</span>“' + esc_(s.cit.texto.length > 160 ? s.cit.texto.slice(0, 157) + '…' : s.cit.texto) + '” <span class="pron">— ' + esc_(s.cit.livro) + '</span>';
   balao.classList.add('on'); falaAte = tick + 24; bip(2200, 40, 3); requestAnimationFrame(posBalao);
 }
