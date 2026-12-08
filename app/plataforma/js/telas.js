@@ -1,19 +1,19 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=034c9c4';
-import * as D from './dados.js?v=034c9c4';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=034c9c4';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=034c9c4';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=034c9c4';
-import { animacoesLigadas } from './animacoes.mjs?v=034c9c4';
-import { sonsLigados } from './sons.mjs?v=034c9c4';
-import { esc } from './ui.js?v=034c9c4';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=034c9c4';
-import { ESPECIES } from '../../pets/especies.mjs?v=034c9c4';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=034c9c4';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=034c9c4';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=034c9c4';
-import { VERSAO_APP } from './versoes.mjs?v=034c9c4';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=22267bd';
+import * as D from './dados.js?v=22267bd';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=22267bd';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=22267bd';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=22267bd';
+import { animacoesLigadas } from './animacoes.mjs?v=22267bd';
+import { sonsLigados } from './sons.mjs?v=22267bd';
+import { esc } from './ui.js?v=22267bd';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=22267bd';
+import { ESPECIES } from '../../pets/especies.mjs?v=22267bd';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=22267bd';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=22267bd';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=22267bd';
+import { VERSAO_APP } from './versoes.mjs?v=22267bd';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -1163,7 +1163,7 @@ export function vozNota(nova) {
   if (v.estado === 'escrevendo') return `<div class="voz-caixa" aria-busy="true"><p class="voz-estado" role="status"><span class="voz-ponto" aria-hidden="true"></span>${esc(t('app.voz.escrevendo'))}</p></div>`;
   const codigo = ['microfone', 'sem_suporte', 'transcricao', 'longa', 'vazio', 'limite', 'teto', 'desligada', 'menor', 'sessao'].includes(v.codigo) ? v.codigo : 'transcricao';
   const tentar = v.blob && (codigo === 'transcricao' || codigo === 'sessao') ? 'voz_reenviar' : ['microfone', 'vazio', 'transcricao'].includes(codigo) ? 'voz' : '';
-  return `<div class="voz-caixa erro"><p role="status">${esc(t('app.voz.erro.' + codigo, { max: num(v.max || (codigo === 'longa' ? TETO_NOTA : 30)) }))}</p>
+  return `<div class="voz-caixa erro"><p role="status">${esc(t('app.voz.erro.' + codigo, { max: num(v.max || (codigo === 'longa' ? TETO_NOTA : 30)) }))}</p>${/^[a-z0-9_]{1,24}$/.test(String(v.motivo || '')) && v.motivo !== 'ok' ? `<p class="fraco voz-codigo">${esc(t('app.voz.erro_codigo', { motivo: v.motivo }))}</p>` : ''}
     <div class="voz-botoes">${tentar === 'voz_reenviar' ? `<button class="btn sm" data-acao="voz_reenviar">${esc(t('app.voz.tentar'))}</button>` : tentar ? `<button class="btn sm" data-acao="voz">${esc(t('app.voz.tentar'))}</button>` : ''}${escrever}</div></div>`;
 }
 export function notaEditor(E, nova, livros) {

@@ -1,31 +1,31 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=034c9c4';
-import * as T from './telas.js?v=034c9c4';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=034c9c4';
-import { cartuchosLiberados } from './recursos.mjs?v=034c9c4';
-import { apelidoValido } from './apelido.mjs?v=034c9c4';
-import { abrirCaixa } from './caixa.mjs?v=034c9c4';
-import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=034c9c4';
-import { nivelDoVolume, alturas } from './ondas.mjs?v=034c9c4';
-import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=034c9c4';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=034c9c4';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=034c9c4';
-import { ESPECIES } from '../../pets/especies.mjs?v=034c9c4';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=034c9c4';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=034c9c4';
-import * as Estojo from './estojo.js?v=034c9c4';
-import * as C from './conta.js?v=034c9c4';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=034c9c4';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=034c9c4';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=034c9c4';
-import { telaDaAjuda } from './ajuda.mjs?v=034c9c4';
-import { retangulosDoQuadro } from './mini.mjs?v=034c9c4';
-import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=034c9c4';
-import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=034c9c4';
-import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=034c9c4';
-import { passosDaTela } from './guia.mjs?v=034c9c4';
-import * as AS from './assistente.js?v=034c9c4';
-import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=034c9c4';
+import * as D from './dados.js?v=22267bd';
+import * as T from './telas.js?v=22267bd';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=22267bd';
+import { cartuchosLiberados } from './recursos.mjs?v=22267bd';
+import { apelidoValido } from './apelido.mjs?v=22267bd';
+import { abrirCaixa } from './caixa.mjs?v=22267bd';
+import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=22267bd';
+import { nivelDoVolume, alturas } from './ondas.mjs?v=22267bd';
+import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=22267bd';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=22267bd';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=22267bd';
+import { ESPECIES } from '../../pets/especies.mjs?v=22267bd';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=22267bd';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=22267bd';
+import * as Estojo from './estojo.js?v=22267bd';
+import * as C from './conta.js?v=22267bd';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=22267bd';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=22267bd';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=22267bd';
+import { telaDaAjuda } from './ajuda.mjs?v=22267bd';
+import { retangulosDoQuadro } from './mini.mjs?v=22267bd';
+import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=22267bd';
+import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=22267bd';
+import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=22267bd';
+import { passosDaTela } from './guia.mjs?v=22267bd';
+import * as AS from './assistente.js?v=22267bd';
+import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=22267bd';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -644,18 +644,20 @@ async function comecarGravacao() {
   }, 500);
 }
 const ESPERA_MIN_MS = 700, ESPERA_MAX_MS = 60000;   // o "escrevendo" fica visível ao menos 0,7 s (o erro não pisca sem a pessoa ver que tentou) e nunca mais de 60 s
+// Código curto do porquê da falha, para o cartão de erro (nunca texto livre): o do servidor (lista fechada), senão onde quebrou aqui.
+const motivoDeFalha = (e, passo) => (e && /^[a-z0-9_]{1,24}$/.test(String(e.motivo || '')) ? e.motivo : e && e.status ? 'http_' + e.status : passo === 'audio_wav' ? 'audio_wav' : 'rede');
 const dormir = (ms) => new Promise((ok) => setTimeout(ok, ms));
 async function enviarVoz(blob) {
   const n = V.nova; if (!n || (n.voz && n.voz.estado === 'escrevendo')) return;   // toque duplo não manda duas vezes
   n.voz = { estado: 'escrevendo', blob }; redesenharNova();
-  const t0 = Date.now(); let r;
+  const t0 = Date.now(); let r, passo = 'audio_wav';
   try {
     r = await Promise.race([
       // O Gemini aceita WAV, não o webm/mp4 do MediaRecorder: a nota vai como o console manda (WAV 8 kHz mono, #891). Sem fala o servidor devolve "vazio".
-      import('./audio_wav.mjs').then((m) => m.blobParaWav(blob, { exigirVoz: false })).then((w) => transcreverNota(acesso, { audio: w.b64, mime: 'audio/wav' })),
-      dormir(ESPERA_MAX_MS).then(() => ({ erro: 'transcricao' })),   // sem resposta: volta ao normal com Tentar de novo, nunca fica preso
+      import('./audio_wav.mjs').then((m) => m.blobParaWav(blob, { exigirVoz: false })).then((w) => { passo = 'rede'; return transcreverNota(acesso, { audio: w.b64, mime: 'audio/wav' }); }),
+      dormir(ESPERA_MAX_MS).then(() => ({ erro: 'transcricao', motivo: 'tempo_' + passo })),   // sem resposta: volta ao normal com Tentar de novo, nunca fica preso
     ]);
-  } catch (e) { r = { erro: e && e.codigo === 'sessao' ? 'sessao' : 'transcricao' }; }
+  } catch (e) { r = { erro: e && e.codigo === 'sessao' ? 'sessao' : 'transcricao', motivo: motivoDeFalha(e, passo) }; }
   if (!(r && r.texto) && Date.now() - t0 < ESPERA_MIN_MS) await dormir(ESPERA_MIN_MS - (Date.now() - t0));
   if (V.nova !== n) return;
   if (r && r.texto) {
@@ -665,7 +667,7 @@ async function enviarVoz(blob) {
   }
   const erro = (r && r.erro) || 'transcricao';
   if (erro === 'consentimento') n.voz = { estado: 'aceite', faltam: r.faltam || ['voz', 'ia'], blob };
-  else n.voz = { estado: 'erro', codigo: erro, blob: erro === 'transcricao' || erro === 'sessao' ? blob : null, max: r && r.max };   // longa: a fala passa do teto da nota e não é cortada
+  else n.voz = { estado: 'erro', codigo: erro, blob: erro === 'transcricao' || erro === 'sessao' ? blob : null, max: r && r.max, motivo: r && r.motivo };   // longa: a fala passa do teto da nota e não é cortada
   redesenharNova();
 }
 // ---------- citação por foto (#812, etapa 2a) ----------

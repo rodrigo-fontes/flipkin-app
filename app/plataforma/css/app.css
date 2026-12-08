@@ -1020,6 +1020,7 @@ blockquote.citacao p{margin:0}
 .voz-ponto{width:12px;height:12px;border-radius:50%;background:var(--coral);flex:none}
 .voz-caixa.pausado .voz-ponto{background:#c9c2ff}
 .voz-aviso{font-size:12px;margin:0}
+.voz-codigo{font-size:12px;margin:4px 0 0}
 .nota-ver u{text-underline-offset:2px}
 .nota-ver h3{font-size:15px;margin:6px 0 4px}.nota-ver p{margin:0 0 6px}.nota-ver ul{margin:0 0 6px;padding-left:20px}
 .cartao.nota{position:relative}
