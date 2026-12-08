@@ -2035,7 +2035,7 @@
         },
         "r_lixeira": {
           "t": "Trash",
-          "d": "To throw a reading list away, tap the red Throw away button, next to Send this cartridge. It stays 60 days in the trash and can be restored; after that it is gone for good. You can also delete it for good earlier, from the trash itself."
+          "d": "The Trash button, with an icon and a label, sits just below your roadmaps and opens the deleted ones. They stay saved for 60 days and any of them can be restored; after that they are gone for good. To throw a roadmap away, use the red Throw away button on the cartridge. You can also delete one for good earlier, from the trash itself. The button only shows when there is a roadmap or something in the trash."
         },
         "r_enviar": {
           "t": "Send this cartridge",

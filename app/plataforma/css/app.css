@@ -40,6 +40,7 @@ main::-webkit-scrollbar{display:none}
 .btn.sm{min-height:38px;padding:0 12px;font-size:10px;box-shadow:3px 3px 0 var(--coral)}
 .btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.8);box-shadow:none}
 .btn.cheio{width:100%}
+.novo-roteiro-primario{margin-top:12px}.novo-roteiro-primario .btn{width:100%;min-height:44px}   /* #934: ação principal do Roteiro, em linha própria */
 .btn.tg{background:#0a6ea8;color:#fff;box-shadow:4px 4px 0 #064467}
 .btn.tg:active{box-shadow:1px 1px 0 #064467}
 .cartao p.fraco+.btn,.cartao .aviso-lcd+.btn{margin-top:12px}   /* o botão não encosta no texto do cartão (Telegram em Ajustes) */
@@ -77,7 +78,7 @@ nav.abas{flex:none;height:72px;display:flex;justify-content:space-around;align-i
 nav.abas button{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;font:9px var(--pixel);letter-spacing:.06em;color:var(--apagado);padding:0 4px}
 nav.abas button svg{width:20px;height:20px;shape-rendering:crispEdges}
 nav.abas button[aria-selected=true]{color:var(--am)}
-.registrar{position:absolute;right:14px;bottom:80px;z-index:8;display:flex;align-items:center;gap:6px;height:42px;padding:0 13px;border:0;border-radius:12px;background:var(--am);color:var(--noite);font:10px var(--pixel);letter-spacing:.05em;box-shadow:3px 3px 0 var(--coral)}
+.registrar{position:absolute;right:14px;bottom:80px;z-index:8;display:flex;align-items:center;gap:6px;height:42px;padding:0 13px;border:0;border-radius:12px;background:rgba(143,130,255,.88);color:#0f0e22;font:10px var(--pixel);letter-spacing:.05em;box-shadow:3px 3px 0 var(--coral)}
 .registrar:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--coral)}
 /* folha (registro, livro, nova citação) */
 .veu{position:absolute;inset:0;background:rgba(15,14,34,.6);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
@@ -560,7 +561,9 @@ blockquote.citacao p{margin:0}
 .barra-nivel{height:10px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:8px}
 .barra-nivel i{display:block;height:100%;background:var(--am);border-radius:6px}
 .lixeira-linha{display:flex;justify-content:flex-end;margin:-4px 0 4px}
-.lixeira-btn{position:relative;background:none;border:0;padding:4px;cursor:pointer;border-radius:8px}
+.lixeira-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;max-width:100%;background:none;border:0;padding:4px 8px 4px 4px;cursor:pointer;border-radius:8px;color:var(--lc)}
+.lixeira-rot{font:11px/1 var(--pixel);letter-spacing:.08em;white-space:nowrap;color:var(--lc)}
+.lixeira-ic{position:relative;display:block;flex:none}
 .lixeira-btn:focus-visible{outline:2px solid #ffd23f;outline-offset:2px}
 .lixeira-ico{display:block}.lixeira-btn:active .lixeira-ico{transform:translateY(1px) scale(.96)}
 .lixeira-n{position:absolute;top:0;right:-2px;min-width:16px;height:16px;padding:0 3px;border-radius:8px;background:#ffd23f;color:#1d1b3a;font:400 9px/16px var(--pixel);text-align:center}

@@ -1,20 +1,20 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=663daa3';
-import * as D from './dados.js?v=663daa3';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=663daa3';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=663daa3';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=663daa3';
-import { animacoesLigadas } from './animacoes.mjs?v=663daa3';
-import { sonsLigados } from './sons.mjs?v=663daa3';
-import { esc } from './ui.js?v=663daa3';
-import { LUGAR_OK } from './falha_codigo.mjs?v=663daa3';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=663daa3';
-import { ESPECIES } from '../../pets/especies.mjs?v=663daa3';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=663daa3';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=663daa3';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=663daa3';
-import { VERSAO_APP } from './versoes.mjs?v=663daa3';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=9633f0f';
+import * as D from './dados.js?v=9633f0f';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=9633f0f';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=9633f0f';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=9633f0f';
+import { animacoesLigadas } from './animacoes.mjs?v=9633f0f';
+import { sonsLigados } from './sons.mjs?v=9633f0f';
+import { esc } from './ui.js?v=9633f0f';
+import { LUGAR_OK } from './falha_codigo.mjs?v=9633f0f';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=9633f0f';
+import { ESPECIES } from '../../pets/especies.mjs?v=9633f0f';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=9633f0f';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=9633f0f';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=9633f0f';
+import { VERSAO_APP } from './versoes.mjs?v=9633f0f';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -668,7 +668,8 @@ export function caixaFolha(E, c, textos, aberta) {
 
 // ---------- ROTEIRO ----------
 export function roteiroTela(E, rotId, textos, recebidos = 0) {
-  if (!D.vivos(E).length) return semRoteiro(E, t('app.roteiro.titulo')).replace(/<\/div>$/, lixeiraLink(E) + '</div>');
+  // Sem roteiro vivo, a lixeira só aparece se houver apagados (#934): vazia, ela some.
+  if (!D.vivos(E).length) return semRoteiro(E, t('app.roteiro.titulo')).replace(/<\/div>$/, (D.naLixeira(E).length ? lixeiraLink(E) : '') + '</div>');
   const sel = D.roteiro(E, rotId), r = (sel && !sel.lixeira_em ? sel : null) || D.noConsole(E), e = r.estado_app, p = e.painel, pilhas = E.console.pilhas;
   const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI'];
   const caixa = (rot, valor, amarela) => `<span class="caixinha${amarela ? ' amarela' : ''}"><span>${esc(rot)}</span><b>${esc(valor)}</b></span>`;
@@ -683,14 +684,16 @@ export function roteiroTela(E, rotId, textos, recebidos = 0) {
         ${l.pag_de ? `<span class="fraco">${esc(t('app.roteiro.intervalo', { de: num(l.pag_de), ate: num(l.pag_ate), lidas: num(l.lidas_int), total: num(l.total_int) }))}</span>` : ''}<span class="fraco">${l.status === 'lido' && l.fim ? esc(t('app.roteiro.lido_em', { mes: data(l.fim, 'mes') })) : l.status === 'lendo' ? Math.round(l.progresso * 100) + '%' : ''}</span>
         ${l.status === 'a_ler' && r.cartucho.estado !== 'concluido' ? `<button class="seta" data-acao="mover" data-arg="${r.id}:${i}:-1" aria-label="${esc(t('app.roteiro.subir'))}">▲</button><button class="seta" data-acao="mover" data-arg="${r.id}:${i}:1" aria-label="${esc(t('app.roteiro.descer'))}">▼</button>` : ''}
         <span class="check ${l.status === 'lido' ? 'ok' : ''}">${l.status === 'lido' ? '✓' : l.status === 'lendo' ? '▶' : ''}</span></div>`).join('')}</section>`).join('')}</div>
-    <div class="linha" style="gap:10px">${E.fonte === 'banco' && r.tipo === 'estudo' ? `<button class="btn sm ghost" data-acao="revisao" data-arg="${r.id}">${esc(t('app.revisao.abrir'))}</button>` : ''}${forma === 'web' ? `<button class="btn sm ghost" data-acao="editar_roteiro" data-arg="${r.id}">${esc(t('app.editor.editar'))}</button>` : ''}${!r.cartucho.no_console ? `<button class="btn sm" data-acao="instalar" data-arg="${r.id}" style="flex:1">${esc(t('app.roteiro.instalar'))}</button>` : ''}<button class="btn sm ghost" data-acao="novo" style="flex:1">${esc(t('app.roteiro.novo'))}</button></div>
+    ${E.fonte === 'banco' && r.tipo === 'estudo' || forma === 'web' || !r.cartucho.no_console ? `<div class="linha" style="gap:10px">${E.fonte === 'banco' && r.tipo === 'estudo' ? `<button class="btn sm ghost" data-acao="revisao" data-arg="${r.id}">${esc(t('app.revisao.abrir'))}</button>` : ''}${forma === 'web' ? `<button class="btn sm ghost" data-acao="editar_roteiro" data-arg="${r.id}">${esc(t('app.editor.editar'))}</button>` : ''}${!r.cartucho.no_console ? `<button class="btn sm" data-acao="instalar" data-arg="${r.id}" style="flex:1">${esc(t('app.roteiro.instalar'))}</button>` : ''}</div>` : ''}
+    <div class="novo-roteiro-primario"><button class="btn cheio" data-acao="novo">${esc(t('app.roteiro.novo'))}</button></div>
     ${cartuchosCartao(E, r.id, recebidos) || lixoCartao(r.id)}
   </div>`;
 }
 // Lixeira de roteiros (#518): fica 60 dias e depois é apagada de vez; Restaurar traz o roteiro de volta.
 const lixeiraIcone = (cheia) => `<svg class="lixeira-ico${cheia ? ' cheia' : ''}" width="40" height="40" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1d1b3a" d="M6 1h4v1h3v1H3V2h3z"/><path fill="${cheia ? '#c9c2ff' : '#ece9ff'}" d="M4 4h8l-1 10H5z"/><path fill="#1d1b3a" d="M4 4h1l1 10H5zM11 4h1l-1 10h-1z" opacity=".35"/>${cheia ? '<path fill="#ffd23f" d="M5 3h2v1H5zM8 2h2v2H8z"/><path fill="#e85a3c" d="M9 3h2v1H9z"/>' : ''}<path fill="#1d1b3a" d="M7 6h1v6H7zM9 6h1v6H9z" opacity=".5"/></svg>`;
 // A lixeira fica logo abaixo da estante: vazia quando não há roteiro nela, cheia quando há (como no Windows e no Mac).
-const lixeiraLink = (E) => { const n = D.naLixeira(E).length; return `<div class="lixeira-linha"><button class="lixeira-btn" data-acao="lixeira_ver" aria-label="${esc(n ? t('app.lixeira.abrir', { n: num(n) }) : t('app.lixeira.titulo'))}">${lixeiraIcone(n > 0)}${n ? `<span class="lixeira-n">${num(n)}</span>` : ''}</button></div>`; };
+// Sempre com o rótulo "Lixeira" ao lado do ícone (#934). Sem roteiro vivo, só aparece se houver apagados (ver roteiroTela).
+const lixeiraLink = (E) => { const n = D.naLixeira(E).length; return `<div class="lixeira-linha"><button class="lixeira-btn" data-acao="lixeira_ver" aria-label="${esc(n ? t('app.lixeira.abrir', { n: num(n) }) : t('app.lixeira.titulo'))}"><span class="lixeira-ic">${lixeiraIcone(n > 0)}${n ? `<span class="lixeira-n">${num(n)}</span>` : ''}</span><span class="lixeira-rot">${esc(t('app.lixeira.titulo'))}</span></button></div>`; };
 export function lixeiraConfirmar(E, rotId) {
   const r = D.roteiro(E, rotId); if (!r) return '';
   const atual = r.cartucho.no_console && D.vivos(E).length > 1;
