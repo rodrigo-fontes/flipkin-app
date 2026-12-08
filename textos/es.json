@@ -840,6 +840,13 @@
       "no_estojo": "EN EL ESTUCHE",
       "tirar": "Sacar la consola del estuche"
     },
+    "erro_tela": {
+      "titulo": "No se pudo armar esta pantalla",
+      "texto": "No se perdió nada. Elige adónde ir; si se repite, envía el código de abajo.",
+      "codigo": "Código: {codigo}",
+      "roteiro": "Mis planes",
+      "painel": "Inicio"
+    },
     "geral": {
       "voltar": "‹ Volver",
       "continuar": "Continuar",

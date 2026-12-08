@@ -1,32 +1,32 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=00f0d2c';
-import * as T from './telas.js?v=00f0d2c';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=00f0d2c';
-import { cartuchosLiberados } from './recursos.mjs?v=00f0d2c';
-import { apelidoValido } from './apelido.mjs?v=00f0d2c';
-import { codigoDeFalha, lugarDoErro, marcar as marcarPonto } from './falha_codigo.mjs?v=00f0d2c';
-import { abrirCaixa } from './caixa.mjs?v=00f0d2c';
-import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=00f0d2c';
-import { nivelDoVolume, alturas } from './ondas.mjs?v=00f0d2c';
-import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=00f0d2c';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=00f0d2c';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=00f0d2c';
-import { ESPECIES } from '../../pets/especies.mjs?v=00f0d2c';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=00f0d2c';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=00f0d2c';
-import * as Estojo from './estojo.js?v=00f0d2c';
-import * as C from './conta.js?v=00f0d2c';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=00f0d2c';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=00f0d2c';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=00f0d2c';
-import { telaDaAjuda } from './ajuda.mjs?v=00f0d2c';
-import { retangulosDoQuadro } from './mini.mjs?v=00f0d2c';
-import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=00f0d2c';
-import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=00f0d2c';
-import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=00f0d2c';
-import { passosDaTela } from './guia.mjs?v=00f0d2c';
-import * as AS from './assistente.js?v=00f0d2c';
-import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, transcreverNota, editarNota, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=00f0d2c';
+import * as D from './dados.js?v=d0d377f';
+import * as T from './telas.js?v=d0d377f';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=d0d377f';
+import { cartuchosLiberados } from './recursos.mjs?v=d0d377f';
+import { apelidoValido } from './apelido.mjs?v=d0d377f';
+import { codigoDeFalha, lugarDoErro, marcar as marcarPonto } from './falha_codigo.mjs?v=d0d377f';
+import { abrirCaixa } from './caixa.mjs?v=d0d377f';
+import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=d0d377f';
+import { nivelDoVolume, alturas } from './ondas.mjs?v=d0d377f';
+import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=d0d377f';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=d0d377f';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=d0d377f';
+import { ESPECIES } from '../../pets/especies.mjs?v=d0d377f';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=d0d377f';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=d0d377f';
+import * as Estojo from './estojo.js?v=d0d377f';
+import * as C from './conta.js?v=d0d377f';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=d0d377f';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=d0d377f';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=d0d377f';
+import { telaDaAjuda } from './ajuda.mjs?v=d0d377f';
+import { retangulosDoQuadro } from './mini.mjs?v=d0d377f';
+import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=d0d377f';
+import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=d0d377f';
+import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=d0d377f';
+import { passosDaTela } from './guia.mjs?v=d0d377f';
+import * as AS from './assistente.js?v=d0d377f';
+import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, transcreverNota, editarNota, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=d0d377f';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -112,6 +112,15 @@ LARGA.addEventListener('change', () => { if (V.aba === 'console' && naWeb()) V.a
 // com dados de exemplo por um instante e só depois vinha a tela de entrada (relato do Rodrigo, 06/12).
 let pronto = false;
 let telaChave = null, telaHtml = null;
+// O menu mínimo e o cartão de erro da tela (#931): só texto e botões que já existem (ir), com o código da falha (ponto + tipo do erro, nunca a mensagem).
+const menuMinimo = () => ['painel', 'roteiro'].map((k) => `<button role="tab" data-acao="ir" data-arg="${k}">${esc(t('app.erro_tela.' + k))}</button>`).join('');
+function telaDeErro(e) {
+  const codigo = codigoDeFalha('tela_' + String(V.aba || '').replace(/[^a-z]/g, ''), e);
+  return `<div class="miolo"><section class="cartao" role="alert"><p class="forte">${esc(t('app.erro_tela.titulo'))}</p><p class="fraco">${esc(t('app.erro_tela.texto'))}</p>
+    <p class="fraco">${esc(t('app.erro_tela.codigo', { codigo }))}</p></section>
+    <button class="btn cheio" data-acao="ir" data-arg="roteiro">${esc(t('app.erro_tela.roteiro'))}</button>
+    <button class="btn ghost" data-acao="ir" data-arg="painel">${esc(t('app.erro_tela.painel'))}</button></div>`;
+}
 function desenhar(manterRolagem = false) {
   if (!pronto) return;
   atualizarPilula();
@@ -122,7 +131,8 @@ function desenhar(manterRolagem = false) {
   const web = naWeb(); T.usarForma(web ? 'web' : 'celular'); document.body.classList.toggle('web', web);
   if (web && V.aba === 'console') V.aba = V.abaAntes || 'painel';
   if (!web && V.aba === 'estatisticas') { V.aba = 'mais'; V.sub = 'estatisticas'; }
-  $('#abas').innerHTML = T.abas(E, V.aba, V.sub);
+  // Rede de segurança (#931): o menu é desenhado antes da tela e, se a montagem dele falhar, sobra um menu mínimo; assim o app nunca fica sem saída.
+  try { $('#abas').innerHTML = T.abas(E, V.aba, V.sub); } catch (e) { $('#abas').innerHTML = menuMinimo(); }
   $('#guardarConsole').lastChild.textContent = t('app.estojo.guardar');
   document.body.classList.toggle('aba-console', !web && V.aba === 'console');
   $('#registrar').classList.toggle('oculto', ((V.aba === 'mais' || (V.aba === 'roteiro' && V.sub === 'cartucho')) && !web) || (V.aba === 'roteiro' && V.sub === 'novo' && !web) || (V.aba === 'console' && !E.console.pilhas));
@@ -132,8 +142,10 @@ function desenhar(manterRolagem = false) {
   if (V.cad) esconderConsole();   // entrada/cadastro aberto: sem console nem a dica 'Sem pilhas' por cima
   else if (web && E.console.usar) { mostrarConsole(dicaWeb); dicaWeb = false; } else esconderConsole();
   document.body.classList.toggle('com-console', web && E.console.usar);
-  const html = { painel: () => T.painel(E, recebidosN()), estante: () => T.estante(E, V), roteiro: () => (V.sub === 'novo' ? T.novoRoteiro(E, V.novo) : V.sub === 'cartucho' && T.cartuchoPagina(E, V.rot, textos, V.capa, recebidosN()) ? T.cartuchoPagina(E, V.rot, textos, V.capa, recebidosN()) : T.roteiroTela(E, V.rot, textos, recebidosN())),
-    mapa: () => T.mapa(E), estatisticas: () => T.estatisticas(E), mais: () => T.mais(E, V.sub, { ...V, conta: contaInfo, banco: bancoDoLink() }) }[V.aba]();
+  let html;
+  try { html = { painel: () => T.painel(E, recebidosN()), estante: () => T.estante(E, V), roteiro: () => (V.sub === 'novo' ? T.novoRoteiro(E, V.novo) : V.sub === 'cartucho' && T.cartuchoPagina(E, V.rot, textos, V.capa, recebidosN()) ? T.cartuchoPagina(E, V.rot, textos, V.capa, recebidosN()) : T.roteiroTela(E, V.rot, textos, recebidosN())),
+    mapa: () => T.mapa(E), estatisticas: () => T.estatisticas(E), mais: () => T.mais(E, V.sub, { ...V, conta: contaInfo, banco: bancoDoLink() }) }[V.aba](); }
+  catch (e) { V.rot = null; html = telaDeErro(e); }   // qualquer falha ao montar a tela do meio vira um cartão com saída, e o roteiro atual inválido é esquecido
   // Sem tremida (#770): Perfil e Ajustes recebem várias leituras assíncronas (Telegram, uso, conta, aceites) e cada uma redesenhava a tela inteira,
   // piscando e voltando ao topo. HTML idêntico não troca nada; na mesma tela (fora da Estante, onde filtrar volta ao topo) a rolagem fica onde estava.
   const chaveTela = V.aba + '|' + V.sub, mesmaTela = chaveTela === telaChave && V.aba !== 'estante';

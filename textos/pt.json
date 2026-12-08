@@ -840,6 +840,13 @@
       "no_estojo": "NO ESTOJO",
       "tirar": "Tirar o console do estojo"
     },
+    "erro_tela": {
+      "titulo": "Não deu para montar esta tela",
+      "texto": "Nada foi perdido. Escolha para onde ir; se repetir, mande o código abaixo.",
+      "codigo": "Código: {codigo}",
+      "roteiro": "Meus roteiros",
+      "painel": "Painel"
+    },
     "geral": {
       "voltar": "‹ Voltar",
       "continuar": "Continuar",

@@ -840,6 +840,13 @@
       "no_estojo": "IN THE CASE",
       "tirar": "Take the console out of the case"
     },
+    "erro_tela": {
+      "titulo": "This screen could not be built",
+      "texto": "Nothing was lost. Pick where to go; if it happens again, send the code below.",
+      "codigo": "Code: {codigo}",
+      "roteiro": "My plans",
+      "painel": "Home"
+    },
     "geral": {
       "voltar": "‹ Back",
       "continuar": "Continue",
