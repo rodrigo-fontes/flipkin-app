@@ -1182,7 +1182,7 @@
     "tg": {
       "texto_entrar": "Entra con tu correo para conectar Telegram.",
       "entrar": "Entrar con correo",
-      "texto_conectar": "Conecta Telegram para registrar tu lectura conversando con FlipKin.",
+      "texto_conectar": "Telegram es opcional: todo lo que hace FlipKin también funciona solo en la app. ¿Quieres registrar tu lectura por Telegram? Conéctalo abajo. Si aún no tienes cuenta, el propio Telegram puede pedir una tarifa por SMS para crear una; si prefieres, sáltate esta parte.",
       "conectar": "Conectar con Telegram",
       "aguardando": "Abrimos Telegram. Toca Iniciar y vuelve aquí: esta pantalla se actualiza sola.",
       "conectado": "Telegram conectado ✓",
