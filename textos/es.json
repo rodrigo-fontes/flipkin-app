@@ -569,6 +569,7 @@
     "medida_estranha": "🤔 {paginas} en {minutos} min saldría {velocidade}, algo raro. Revisa los números y mándalo otra vez."
   },
   "erros": {
+    "nao_concluiu": "No pude terminarlo. Toca de nuevo o envíamelo por texto.",
     "interno": "Tropecé de mi lado. Ya anoté el problema. Inténtalo de nuevo en un momento.",
     "nao_entendi": "No lo entendí bien. Envía la página donde te quedaste o /ajuda para ver los comandos.",
     "limite_audio": "Ya usaste los {n} audios de hoy. Mañana hay más; el texto sigue funcionando.",
@@ -2985,7 +2986,10 @@
     "pensando": "💭 Armando la respuesta…",
     "voz": "🎙️ Grabando la voz de la mascota…",
     "ficha": "📖 Buscando la ficha del libro…",
-    "entendendo": "🧠 Entendiendo lo que pediste…"
+    "entendendo": "🧠 Entendiendo lo que pediste…",
+    "anotando": "✍️ Anotando…",
+    "guardando": "📚 Guardando…",
+    "cancelado": "Cancelado, no se guardó nada."
   },
   "automatico": {
     "folga_saldo": " Saldo: {saldo}.",

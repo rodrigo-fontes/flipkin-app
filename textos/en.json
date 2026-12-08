@@ -569,6 +569,7 @@
     "medida_estranha": "🤔 {paginas} in {minutos} min would be {velocidade}, which looks odd. Check the numbers and send it again."
   },
   "erros": {
+    "nao_concluiu": "I couldn't finish that. Tap again or send it to me as text.",
     "interno": "I stumbled on my end. I have noted the problem. Please try again in a moment.",
     "nao_entendi": "I didn't quite get that. Send the page where you stopped, or /ajuda to see the commands.",
     "limite_audio": "You've used today's {n} voice messages. More tomorrow; text still works.",
@@ -2985,7 +2986,10 @@
     "pensando": "💭 Putting the answer together…",
     "voz": "🎙️ Recording your pet's voice…",
     "ficha": "📖 Looking up the book details…",
-    "entendendo": "🧠 Working out what you asked…"
+    "entendendo": "🧠 Working out what you asked…",
+    "anotando": "✍️ Writing it down…",
+    "guardando": "📚 Saving…",
+    "cancelado": "Cancelled, nothing was saved."
   },
   "automatico": {
     "folga_saldo": " Balance: {saldo}.",
