@@ -2248,7 +2248,7 @@
         },
         "o_voz": {
           "t": "Gravar com voz",
-          "d": "Toque em Gravar com voz (o botão azul abaixo do campo), aceite a voz e a IA se ainda não aceitou, e fale até um minuto; as barras mexem com o volume da sua voz e ficam paradas na pausa e também se o seu aparelho está com movimento reduzido. Enquanto grava, o mesmo botão vira Parar, e dá para pausar e cancelar. Um som curto e baixo marca o começo (subindo, antes de o microfone abrir) e o fim (descendo); eles não entram na nota e o interruptor Sons, em Ajustes, os desliga (no iPhone, o botão de silencioso também). O áudio vai ao Google só para virar texto; o FlipKin não guarda o áudio e o Google guarda registros por até 55 dias. Se a escrita do texto falhar, o botão Tentar de novo manda a mesma fala outra vez, sem gravar de novo. Se preferir, é só escrever no campo."
+          "d": "Toque em Gravar com voz (o botão azul na faixa de cima do campo, ao lado de B, I e U), aceite a voz e a IA se ainda não aceitou, e fale até um minuto; as barras mexem com o volume da sua voz e ficam paradas na pausa e também se o seu aparelho está com movimento reduzido. Enquanto grava, o mesmo botão vira Parar, e dá para pausar e cancelar. Um som curto e baixo marca o começo (subindo, antes de o microfone abrir) e o fim (descendo); eles não entram na nota e o interruptor Sons, em Ajustes, os desliga (no iPhone, o botão de silencioso também). O áudio vai ao Google só para virar texto; o FlipKin não guarda o áudio e o Google guarda registros por até 55 dias. Se a escrita do texto falhar, o botão Tentar de novo manda a mesma fala outra vez, sem gravar de novo. Se preferir, é só escrever no campo."
         },
         "o_editor": {
           "t": "Escrever com formatação",

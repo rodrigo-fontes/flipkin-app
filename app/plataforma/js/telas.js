@@ -1,19 +1,19 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=92612ed';
-import * as D from './dados.js?v=92612ed';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=92612ed';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=92612ed';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=92612ed';
-import { animacoesLigadas } from './animacoes.mjs?v=92612ed';
-import { sonsLigados } from './sons.mjs?v=92612ed';
-import { esc } from './ui.js?v=92612ed';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=92612ed';
-import { ESPECIES } from '../../pets/especies.mjs?v=92612ed';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=92612ed';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=92612ed';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=92612ed';
-import { VERSAO_APP } from './versoes.mjs?v=92612ed';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=034c9c4';
+import * as D from './dados.js?v=034c9c4';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=034c9c4';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=034c9c4';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=034c9c4';
+import { animacoesLigadas } from './animacoes.mjs?v=034c9c4';
+import { sonsLigados } from './sons.mjs?v=034c9c4';
+import { esc } from './ui.js?v=034c9c4';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=034c9c4';
+import { ESPECIES } from '../../pets/especies.mjs?v=034c9c4';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=034c9c4';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=034c9c4';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=034c9c4';
+import { VERSAO_APP } from './versoes.mjs?v=034c9c4';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -1140,20 +1140,24 @@ export function citacaoFoto(E, nova, livros) {
 // Uma folha só: o livro, a voz (falar ou "Prefiro escrever"), o editor com as abas Escrever e Ver e o Guardar. A mesma folha
 // abre a nota já guardada para editar (nova.id). O áudio só existe na memória desta folha, até a transcrição dar certo.
 const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+// O botão de gravar (ou Parar) mora na barra do editor, ao lado de B, I e U; vozNota traz só o que aparece abaixo do campo.
+export function vozBotao(nova) {
+  const v = nova.voz, parar = v && (v.estado === 'gravando' || v.estado === 'pausado');
+  return parar
+    ? `<button type="button" class="btn ed-voz parar" data-acao="voz_pronto"><span class="mic parar-ico" aria-hidden="true"></span><span>${esc(t('app.voz.parar'))}</span></button>`
+    : `<button type="button" class="btn ed-voz" data-acao="voz"><span class="mic" aria-hidden="true">${icone('microfone', 'currentColor')}</span><span>${esc(t('app.voz.falar'))}</span></button>`;
+}
 export function vozNota(nova) {
   const v = nova.voz, aviso = `<p class="fraco voz-aviso">${esc(t('app.voz.aviso'))}</p>`;
   const escrever = `<button class="btn ghost sm" data-acao="voz_escrever">${esc(t('app.voz.escrever'))}</button>`;
-  const pilula = (parar) => parar
-    ? `<button type="button" class="btn ed-voz parar" data-acao="voz_pronto"><span class="mic parar-ico" aria-hidden="true"></span><span>${esc(t('app.voz.parar'))}</span></button>`
-    : `<button type="button" class="btn ed-voz" data-acao="voz"><span class="mic" aria-hidden="true">${icone('microfone', 'currentColor')}</span><span>${esc(t('app.voz.falar'))}</span></button>`;
-  if (!v) return pilula(false);
+  if (!v) return '';
   if (v.estado === 'aceite') return `<div class="voz-caixa"><p class="forte">${esc(t('app.voz.aceite_titulo'))}</p><p>${esc(t('app.voz.aceite_texto'))}</p>${aviso}
     <div class="voz-botoes"><button class="btn sm" data-acao="voz_aceitar"${v.ocupado ? ' disabled aria-busy="true"' : ''}>${esc(t('app.voz.aceitar'))}</button>${escrever}</div></div>`;
   if (v.estado === 'preparando') return `<div class="voz-caixa" aria-busy="true"><p class="voz-estado" role="status"><span class="voz-ponto" aria-hidden="true"></span>${esc(t('app.voz.preparando'))}</p>
     <div class="voz-botoes"><button class="btn ghost sm" data-acao="voz_cancelar">${esc(t('app.geral.cancelar'))}</button></div></div>`;
   if (v.estado === 'gravando' || v.estado === 'pausado') {
     const pausado = v.estado === 'pausado';
-    return `${pilula(true)}<div class="voz-caixa ${pausado ? 'pausado' : 'gravando'}"><p class="voz-estado"><span role="status"><span class="voz-ponto" aria-hidden="true"></span>${esc(t(pausado ? 'app.voz.pausado' : 'app.voz.gravando'))}</span> <b id="vozTempo">${mmss(v.segundos || 0)}</b> <span class="fraco">/ ${mmss(v.max || 60)}</span></p><div class="voz-ondas" aria-hidden="true">${'<i></i>'.repeat(5)}</div>${aviso}
+    return `<div class="voz-caixa ${pausado ? 'pausado' : 'gravando'}"><p class="voz-estado"><span role="status"><span class="voz-ponto" aria-hidden="true"></span>${esc(t(pausado ? 'app.voz.pausado' : 'app.voz.gravando'))}</span> <b id="vozTempo">${mmss(v.segundos || 0)}</b> <span class="fraco">/ ${mmss(v.max || 60)}</span></p><div class="voz-ondas" aria-hidden="true">${'<i></i>'.repeat(5)}</div>${aviso}
       <div class="voz-botoes"><button class="btn ghost sm" data-acao="voz_cancelar">${esc(t('app.geral.cancelar'))}</button><button class="btn ghost sm" data-acao="voz_pausar">${esc(t(pausado ? 'app.voz.continuar' : 'app.voz.pausar'))}</button></div></div>`;
   }
   if (v.estado === 'escrevendo') return `<div class="voz-caixa" aria-busy="true"><p class="voz-estado" role="status"><span class="voz-ponto" aria-hidden="true"></span>${esc(t('app.voz.escrevendo'))}</p></div>`;
@@ -1167,7 +1171,7 @@ export function notaEditor(E, nova, livros) {
   const marca = (k, tag) => `<button type="button" class="btn ghost ed-marca" data-acao="ed_fmt" data-arg="${k}" aria-pressed="false" aria-label="${esc(t('app.nova.' + k))}" title="${esc(t('app.nova.' + k))}"><${tag}>${tag.toUpperCase()}</${tag}></button>`;
   return `<h2>${esc(t(nova.id ? 'app.nova.editar' : 'app.nova.nota'))}</h2>
     <label class="campo"><span class="rot">${esc(t('app.nova.livro'))}</span><select class="lcdin" data-campo="nova_livro"${nova.id ? ' disabled' : ''}>${livros.map((l) => `<option value="${l.livro_id}" ${l.livro_id === nova.livro ? 'selected' : ''}>${esc(l.titulo)}</option>`).join('')}</select></label>
-    <div class="campo"><span class="rot" id="nova_rot">${esc(t('app.nova.sua_nota'))}</span><div class="lcdin ed-caixa"><div class="ed-barra" role="toolbar" aria-label="${esc(t('app.nova.formatar'))}">${marca('negrito', 'b')}${marca('italico', 'i')}${marca('sublinhado', 'u')}</div><div class="ed-campo" id="ed_campo" data-campo="nova_texto" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="nova_rot" aria-describedby="nova_aviso" spellcheck="true" autocapitalize="sentences" enterkeyhint="enter" data-vazio="${esc(t('app.nova.escreva'))}">${htmlDoCampo(lerMd(nova.texto || ''))}</div></div></div>
+    <div class="campo"><span class="rot" id="nova_rot">${esc(t('app.nova.sua_nota'))}</span><div class="lcdin ed-caixa"><div class="ed-barra" role="toolbar" aria-label="${esc(t('app.nova.formatar'))}">${marca('negrito', 'b')}${marca('italico', 'i')}${marca('sublinhado', 'u')}${nova.id ? '' : vozBotao(nova)}</div><div class="ed-campo" id="ed_campo" data-campo="nova_texto" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="nova_rot" aria-describedby="nova_aviso" spellcheck="true" autocapitalize="sentences" enterkeyhint="enter" data-vazio="${esc(t('app.nova.escreva'))}">${htmlDoCampo(lerMd(nova.texto || ''))}</div></div></div>
     ${nova.id ? '' : vozNota(nova)}
     <label class="campo"><span class="rot">${esc(t('app.nova.pagina'))}</span><input class="lcdin" data-campo="nova_pagina" type="number" inputmode="numeric" value="${esc(nova.pagina || '')}"${nova.id ? ' disabled' : ''}></label>
     <p class="ed-aviso${longa ? ' erro' : ''}" id="nova_aviso" role="status"${vazio || longa ? '' : ' hidden'}>${vazio || longa ? `<span class="ed-i" aria-hidden="true">${icone('info', '#c9cfa0')}</span><span>${esc(vazio ? t('app.nova.guardar_vazio') : t('app.nova.nota_longa', { n: num(String(nova.texto).trim().length), max: num(TETO_NOTA) }))}</span>` : ''}</p>

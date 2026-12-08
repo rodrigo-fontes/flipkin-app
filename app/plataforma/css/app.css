@@ -999,12 +999,12 @@ blockquote.citacao p{margin:0}
 .ed-campo:empty::before{content:attr(data-vazio);color:#2f3a1f;font-style:italic;font-weight:500;opacity:1;pointer-events:none}   /* 7,6:1 sobre o LCD */
 .ed-campo:focus{outline:0}
 .ed-caixa:focus-within{outline:3px solid #ffd23f;outline-offset:2px}
-.btn.ed-voz{width:100%;min-height:56px;border-radius:999px;background:var(--az);color:var(--noite);box-shadow:4px 4px 0 #1b5f93;font-size:14px;gap:12px}
+.btn.ed-voz{flex:0 1 auto;min-width:44px;min-height:44px;margin:4px 4px 4px auto;padding:0 12px;border-radius:999px;background:var(--az);color:var(--noite);box-shadow:3px 3px 0 #1b5f93;font-size:11px;gap:8px;white-space:nowrap}
 .btn.ed-voz:active{box-shadow:1px 1px 0 #1b5f93}
-.btn.ed-voz.parar{background:var(--coral);color:var(--noite);box-shadow:4px 4px 0 #7a2a18}
+.btn.ed-voz.parar{background:var(--coral);color:var(--noite);box-shadow:3px 3px 0 #7a2a18}
 .btn.ed-voz.parar:active{box-shadow:1px 1px 0 #7a2a18}
 .btn.ed-voz:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
-.ed-voz .mic{display:inline-block;width:28px;height:28px;flex:none}
+.ed-voz .mic{display:inline-block;width:24px;height:24px;flex:none}
 .ed-voz .mic svg{width:100%;height:100%;display:block;shape-rendering:crispEdges}
 .ed-voz .parar-ico{width:20px;height:20px;background:var(--noite);border-radius:3px}
 .ed-aviso{display:flex;align-items:center;gap:10px;margin:0;background:var(--lcd);color:var(--lt);border:2px solid var(--lt);border-radius:12px;padding:10px 12px;font:600 13.5px/1.35 var(--corpo)}

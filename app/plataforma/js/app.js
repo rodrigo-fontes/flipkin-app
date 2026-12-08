@@ -1,30 +1,31 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=92612ed';
-import * as T from './telas.js?v=92612ed';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=92612ed';
-import { cartuchosLiberados } from './recursos.mjs?v=92612ed';
-import { apelidoValido } from './apelido.mjs?v=92612ed';
-import { abrirCaixa } from './caixa.mjs?v=92612ed';
-import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=92612ed';
-import { nivelDoVolume, alturas } from './ondas.mjs?v=92612ed';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=92612ed';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=92612ed';
-import { ESPECIES } from '../../pets/especies.mjs?v=92612ed';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=92612ed';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=92612ed';
-import * as Estojo from './estojo.js?v=92612ed';
-import * as C from './conta.js?v=92612ed';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=92612ed';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=92612ed';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=92612ed';
-import { telaDaAjuda } from './ajuda.mjs?v=92612ed';
-import { retangulosDoQuadro } from './mini.mjs?v=92612ed';
-import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=92612ed';
-import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=92612ed';
-import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=92612ed';
-import { passosDaTela } from './guia.mjs?v=92612ed';
-import * as AS from './assistente.js?v=92612ed';
-import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=92612ed';
+import * as D from './dados.js?v=034c9c4';
+import * as T from './telas.js?v=034c9c4';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=034c9c4';
+import { cartuchosLiberados } from './recursos.mjs?v=034c9c4';
+import { apelidoValido } from './apelido.mjs?v=034c9c4';
+import { abrirCaixa } from './caixa.mjs?v=034c9c4';
+import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=034c9c4';
+import { nivelDoVolume, alturas } from './ondas.mjs?v=034c9c4';
+import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=034c9c4';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=034c9c4';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=034c9c4';
+import { ESPECIES } from '../../pets/especies.mjs?v=034c9c4';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=034c9c4';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=034c9c4';
+import * as Estojo from './estojo.js?v=034c9c4';
+import * as C from './conta.js?v=034c9c4';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=034c9c4';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=034c9c4';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=034c9c4';
+import { telaDaAjuda } from './ajuda.mjs?v=034c9c4';
+import { retangulosDoQuadro } from './mini.mjs?v=034c9c4';
+import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=034c9c4';
+import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=034c9c4';
+import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=034c9c4';
+import { passosDaTela } from './guia.mjs?v=034c9c4';
+import * as AS from './assistente.js?v=034c9c4';
+import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=034c9c4';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -505,8 +506,22 @@ function redesenharNova(focar = false) {
     montarFoto();
     if (V.nova.foto.passo !== passoCfVisto) { passoCfVisto = V.nova.foto.passo; const h = $('#cfTitulo'); if (h) h.focus({ preventScroll: true }); }   // o leitor de tela anuncia o passo novo
   }
+  if (V.nova.voz && V.nova.voz.estado === 'erro') cartaoDeErroVisivel(true); else folhaSemReserva();
   if (focar) { const c = campoNota(); if (c) { c.focus({ preventScroll: true }); const fim = lerDom(c).doc.s.length, s = V.nova.sel || { ini: fim, fim }; posicionar(c, s.ini, s.fim); } }
 }
+// O cartão de erro da voz (Gravar de novo, Prefiro escrever) não pode ficar sob o teclado nem sob a barra do iOS (#917):
+// fecha o teclado, reserva embaixo o espaço que a janela visível perdeu e rola o cartão para dentro da área visível.
+function folhaSemReserva() { const f = $('#folha'); if (f) f.style.paddingBottom = ''; }
+function cartaoDeErroVisivel(fechar) {
+  const f = $('#folha'), cartao = f && f.querySelector('.voz-caixa.erro'); if (!cartao) return folhaSemReserva();
+  if (fechar) { const a = document.activeElement; if (a && f.contains(a) && a !== f && a.blur && (a.isContentEditable || /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))) a.blur(); }
+  const vv = globalThis.visualViewport;
+  const coberta = alturaCoberta(innerHeight, vv);
+  f.style.paddingBottom = coberta ? `calc(26px + ${coberta}px)` : '';
+  const d = rolagemParaVer(cartao.getBoundingClientRect(), vv ? { offsetTop: vv.offsetTop, height: vv.height } : { offsetTop: 0, height: innerHeight });
+  if (d) f.scrollTop += d;
+}
+if (globalThis.visualViewport) { const ajusta = () => { if (V.nova && V.nova.voz && V.nova.voz.estado === 'erro') cartaoDeErroVisivel(false); }; visualViewport.addEventListener('resize', ajusta); visualViewport.addEventListener('scroll', ajusta); }
 // ---------- campo editável da nota (#892) ----------
 // O campo é um contenteditable com b, i e u de verdade. O que se grava é o markdown (**, *, ++): lerDom lê só texto e as três marcas.
 // Colar e soltar entram só como texto puro; Enter vira <br>; desfazer e refazer são os do navegador (execCommand mantém a pilha).
