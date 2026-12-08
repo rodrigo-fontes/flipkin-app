@@ -2,7 +2,7 @@
 // token de uso único no fragmento do endereço (#entrar=…), o app o troca por uma sessão (função `conta`) e a guarda só neste
 // aparelho. O bot e o app se ligam por um botão: o app pede um código curto (função `vinculo`) e abre o Telegram com ele.
 // Tudo aqui é puro: o `fetch` e o armazenamento entram como argumento, para testar sem rede.
-import { BANCOS } from './banco.js?v=21797c5';
+import { BANCOS } from './banco.js?v=fae90c8';
 
 const SESSAO = 'flipkin.sessao', QUAL = 'flipkin.banco', VINCULAR = 'flipkin.vincular';
 const LINGUAS = ['pt', 'en', 'es'];
@@ -166,7 +166,22 @@ export const faltaAceite = (situacao) => {
 export async function codigoTelegram(acesso, buscar = globalThis.fetch, armazem = globalThis.localStorage) {
   const d = await comSessao(acesso, 'vinculo', { acao: 'codigo' }, buscar, armazem);
   if (!d.bot || !/^\w{3,64}$/.test(d.bot)) throw erro('sem_bot', 0);
-  return { codigo: d.codigo, url: `https://t.me/${d.bot}?start=${d.codigo}` };
+  return { codigo: d.codigo, ...enderecosTelegram(d.bot, d.codigo) };
+}
+// Os dois endereços do bot (#1079): app = tg:// (abre o app direto); url = https://t.me (página, serve de plano B e de link real).
+export const enderecosTelegram = (bot, codigo) => ({
+  app: `tg://resolve?domain=${encodeURIComponent(bot)}&start=${encodeURIComponent(codigo)}`,
+  url: `https://t.me/${encodeURIComponent(bot)}?start=${encodeURIComponent(codigo)}`,
+});
+// Tenta o app; se a página continua à vista depois de `espera` ms (sem app, computador), cai no t.me. Devolve quem cancela.
+export function abrirTelegram({ app, url }, { doc = globalThis.document, win = globalThis.window, espera = 1500 } = {}) {
+  let saiu = false, fim = 0;
+  const sinal = () => { saiu = true; };
+  const limpar = () => { clearTimeout(fim); doc.removeEventListener('visibilitychange', sinal); win.removeEventListener('blur', sinal); win.removeEventListener('pagehide', sinal); };
+  doc.addEventListener('visibilitychange', sinal); win.addEventListener('blur', sinal); win.addEventListener('pagehide', sinal);
+  fim = setTimeout(() => { limpar(); if (!saiu && !doc.hidden) win.location.assign(url); }, espera);
+  win.location.href = app;
+  return limpar;
 }
 export const telegramLigado = (acesso, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'vinculo', { acao: 'ligado' }, buscar, armazem).then((d) => d.ligado === true);
 export const entrarComCodigo = (acesso, codigo, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'vinculo', { acao: 'entrar', codigo }, buscar, armazem).then((d) => d.resultado);
