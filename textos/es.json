@@ -101,6 +101,7 @@
   "menu": {
     "texto": "🔘 <b>Menú</b>\nToca un botón de abajo, o escribe a tu manera. Para ver todo lo que hago: /ajuda.",
     "mais": "➕ <b>Más opciones</b>\nToca para usar, sin escribir comandos.",
+    "abrindo": "Abriendo {comando}…",
     "botao": {
       "retro": "📅 Resumen",
       "stats": "📈 Estadísticas",

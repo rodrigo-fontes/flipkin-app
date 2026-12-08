@@ -101,6 +101,7 @@
   "menu": {
     "texto": "🔘 <b>Menu</b>\nTap a button below, or just write your way. To see everything I can do: /ajuda.",
     "mais": "➕ <b>More options</b>\nTap to use, no commands to type.",
+    "abrindo": "Opening {comando}…",
     "botao": {
       "retro": "📅 Recap",
       "stats": "📈 Stats",
