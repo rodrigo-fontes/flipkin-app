@@ -1077,7 +1077,8 @@
       "foto": "Fotografiar una página y marcar el pasaje",
       "vazio": "El mural está vacío. Guarda un pasaje que te marcó.",
       "pagina": "p. {n}",
-      "opcoes": "Opciones de la cita: color y borrar",
+      "opcoes": "Opciones de la cita: color y eliminar",
+      "opcoes_rotulo": "Opciones",
       "opcoes_titulo": "Cita",
       "texto_fixo": "El texto queda como se guardó: es la palabra del autor. Para corregir una lectura equivocada, bórrala y guárdala de nuevo.",
       "cor": "COLOR",
@@ -1089,11 +1090,11 @@
         "rosa": "rosa",
         "azul": "azul"
       },
-      "apagar": "Borrar cita",
-      "apagar_titulo": "¿Borrar esta cita?",
+      "apagar": "Eliminar cita",
+      "apagar_titulo": "¿Eliminar esta cita?",
       "apagar_texto": "No se puede deshacer: la cita sale del mural y de tu cuenta para siempre.",
-      "apagar_espera": "Borrar ({n})",
-      "apagar_sim": "Borrar para siempre",
+      "apagar_espera": "Eliminar ({n})",
+      "apagar_sim": "Eliminar para siempre",
       "apagada": "Cita borrada",
       "sumiu": "Esta cita ya no está en el mural."
     },
@@ -1232,6 +1233,13 @@
       "formatar": "Dar formato a la nota",
       "guardar_vazio": "Escribe o di la nota para poder guardarla.",
       "abrir": "Abrir la nota de {livro} para editar",
+      "excluir": "Eliminar nota",
+      "excluir_titulo": "¿Eliminar esta nota?",
+      "excluir_texto": "No se puede deshacer: la nota se borra de todas las pantallas y de tu cuenta para siempre. Si estaba marcada para compartir, quien ya recibió un cartucho con ella conserva la copia.",
+      "excluir_espera": "Eliminar ({n})",
+      "excluir_sim": "Eliminar para siempre",
+      "excluida": "Nota eliminada",
+      "ja_apagada": "Esta nota ya estaba eliminada.",
       "editada": "Nota actualizada",
       "nota_longa": "La nota tiene {n} caracteres y el máximo es {max}. Acórtala o divídela en dos notas para guardar.",
       "cor_amarelo": "AMARILLO",
@@ -2119,7 +2127,7 @@
         },
         "o_lista": {
           "t": "Tus notas",
-          "d": "Cada nota muestra el libro, la página y lo que escribiste. Toca una nota para abrirla y editarla. El interruptor Se puede compartir deja la nota disponible para ir en un cartucho enviado a un amigo."
+          "d": "Cada nota muestra el libro, la página y lo que escribiste. Toca una nota para abrirla, editarla o eliminarla. El interruptor Se puede compartir deja la nota disponible para ir en un cartucho enviado a un amigo."
         },
         "o_nova": {
           "t": "Nueva nota",
@@ -2238,8 +2246,8 @@
           "d": "Toca ⋯ en una cita para ver el texto y cambiar el color de la cinta (amarillo, verde, rosa o azul). El color también aparece escrito."
         },
         "u_apagar": {
-          "t": "Borrar",
-          "d": "En ⋯, Borrar cita pide confirmación: no se puede deshacer, y el botón solo se enciende después de 5 segundos. La cita sale de tu cuenta para siempre."
+          "t": "Eliminar",
+          "d": "En ⋯, Eliminar cita pide confirmación: no se puede deshacer, y el botón solo se enciende después de 5 segundos. La cita sale de tu cuenta para siempre."
         },
         "u_fixa": {
           "t": "Texto fijo",
@@ -2255,7 +2263,11 @@
         },
         "o_voz": {
           "t": "Grabar con voz",
-          "d": "Toca Grabar con voz (el botón azul en la barra sobre el campo, junto a B, I y U), acepta la voz y la IA si aún no lo hiciste, y habla hasta un minuto; las barras se mueven con el volumen de tu voz y quedan quietas en pausa, y también si tu dispositivo tiene el movimiento reducido. Mientras grabas, el mismo botón pasa a Transcribir (termina la grabación y envía tu voz para convertirla en texto), y puedes pausar y cancelar. Un sonido corto y bajo marca el comienzo (ascendente, antes de que se abra el micrófono) y el final (descendente); no entran en la nota, y el interruptor Sonidos, en Ajustes, los desactiva (en el iPhone, el botón de silencio también). El audio va a Google solo para convertirse en texto; FlipKin no lo guarda y Google guarda registros hasta 55 días. Si falla pasar la voz a texto, Intentar de nuevo envía la misma grabación otra vez, sin grabar de nuevo. Cuando falla, la tarjeta muestra una línea pequeña \"Código: ...\" con el motivo (y, si el error nació en la propia app, el archivo y la línea, como \"app.js:1234\"); si sigue, dile ese código a quien cuida de FlipKin. Si prefieres, solo escribe en el campo."
+          "d": "Toca Grabar con voz (el botón azul en la barra sobre el campo, junto a B, I y U), acepta la voz y la IA si aún no lo hiciste, y habla hasta un minuto; las barras se mueven con el volumen de tu voz y quedan quietas en pausa, y también si tu dispositivo tiene el movimiento reducido. Mientras grabas, el mismo botón pasa a Transcribir (termina la grabación y envía tu voz para convertirla en texto), y puedes pausar y cancelar. Un sonido corto y bajo marca el comienzo (ascendente, antes de que se abra el micrófono) y el final (descendente); no entran en la nota, y el interruptor Sonidos, en Ajustes, los desactiva (en el iPhone, el botón de silencio también). El audio va a Google solo para convertirse en texto; FlipKin no lo guarda y Google guarda registros hasta 55 días. Al tocar Transcribir, el botón se apaga y aparece \"Transcribiendo…\" con una rueda girando (con movimiento reducido, tres puntos quietos). Pasados unos 20 segundos, aparece \"Está tardando\" con el botón Cancelar, que deja de esperar sin perder la grabación: la tarjeta vuelve con Intentar de nuevo. Si falla pasar la voz a texto, Intentar de nuevo envía la misma grabación otra vez, sin grabar de nuevo. Cuando falla, la tarjeta muestra una línea pequeña \"Código: ...\" con el motivo (y, si el error nació en la propia app, el archivo y la línea, como \"app.js:1234\"); si sigue, dile ese código a quien cuida de FlipKin. Si prefieres, solo escribe en el campo."
+        },
+        "o_apagar": {
+          "t": "Eliminar nota",
+          "d": "Abre la nota y toca Eliminar nota, debajo de Guardar. Aparece un aviso: no se puede deshacer, y el botón Eliminar solo se enciende tras 5 segundos. Cancelar vuelve a la nota sin borrar nada. Una vez eliminada, la nota desaparece de todas las pantallas y de tu cuenta para siempre. Quien ya recibió un cartucho con ella conserva la copia."
         },
         "o_editor": {
           "t": "Escribir con formato",
@@ -2313,7 +2325,8 @@
       "continuar": "Continuar",
       "pronto": "Listo",
       "parar": "Transcribir",
-      "escrevendo": "Escribiendo tu nota…",
+      "escrevendo": "Transcribiendo…",
+      "demorando": "Está tardando. Espera o cancela: tu voz sigue guardada.",
       "erro_codigo": "Código: {motivo}",
       "erro_codigo_lugar": "Código: {motivo} · {lugar}",
       "preparando": "Abriendo el micrófono… Si el navegador lo pide, permite el micrófono.",

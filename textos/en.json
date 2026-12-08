@@ -1078,6 +1078,7 @@
       "vazio": "Your wall is empty. Save a passage that stayed with you.",
       "pagina": "p. {n}",
       "opcoes": "Quote options: color and delete",
+      "opcoes_rotulo": "Options",
       "opcoes_titulo": "Quote",
       "texto_fixo": "The text stays as it was saved: these are the author's words. To fix a wrong reading, delete it and save it again.",
       "cor": "COLOR",
@@ -1232,6 +1233,13 @@
       "formatar": "Format the note",
       "guardar_vazio": "Write or speak the note to save it.",
       "abrir": "Open the note on {livro} to edit",
+      "excluir": "Delete note",
+      "excluir_titulo": "Delete this note?",
+      "excluir_texto": "This can't be undone: the note is removed from every screen and from your account for good. If it was marked to share, anyone who already got a cartridge with it keeps their copy.",
+      "excluir_espera": "Delete ({n})",
+      "excluir_sim": "Delete for good",
+      "excluida": "Note deleted",
+      "ja_apagada": "This note was already deleted.",
       "editada": "Note updated",
       "nota_longa": "The note has {n} characters and the maximum is {max}. Shorten it or split it into two notes to save.",
       "cor_amarelo": "YELLOW",
@@ -2119,7 +2127,7 @@
         },
         "o_lista": {
           "t": "Your notes",
-          "d": "Each note shows the book, the page and what you wrote. Tap a note to open and edit it. The Can be shared switch makes the note available to go along in a cartridge sent to a friend."
+          "d": "Each note shows the book, the page and what you wrote. Tap a note to open, edit or delete it. The Can be shared switch makes the note available to go along in a cartridge sent to a friend."
         },
         "o_nova": {
           "t": "New note",
@@ -2255,7 +2263,11 @@
         },
         "o_voz": {
           "t": "Record with voice",
-          "d": "Tap Record with voice (the blue button in the bar above the field, next to B, I and U), accept voice and AI if you have not yet, and speak for up to a minute; the bars move with the volume of your voice and stay still while paused, and also when your device is set to reduced motion. While recording, the same button becomes Transcribe (it ends the recording and sends your speech to be turned into text), and you can pause and cancel. A short, quiet sound marks the start (rising, before the microphone opens) and the end (falling); they do not end up in the note, and the Sounds switch in Settings turns them off (on iPhone, the silent switch does too). The audio goes to Google only to become text; FlipKin does not keep it and Google keeps logs for up to 55 days. If turning the speech into text fails, Try again sends the same recording again, without recording anew. When it fails, the card shows a small \"Code: ...\" line with the reason (and, if the error began inside the app itself, the file and line, such as \"app.js:1234\"); if it keeps happening, tell that code to whoever looks after FlipKin. If you prefer, just type in the field."
+          "d": "Tap Record with voice (the blue button in the bar above the field, next to B, I and U), accept voice and AI if you have not yet, and speak for up to a minute; the bars move with the volume of your voice and stay still while paused, and also when your device is set to reduced motion. While recording, the same button becomes Transcribe (it ends the recording and sends your speech to be turned into text), and you can pause and cancel. A short, quiet sound marks the start (rising, before the microphone opens) and the end (falling); they do not end up in the note, and the Sounds switch in Settings turns them off (on iPhone, the silent switch does too). The audio goes to Google only to become text; FlipKin does not keep it and Google keeps logs for up to 55 days. When you tap Transcribe, the button turns off and \"Transcribing…\" appears with a spinning wheel (with reduced motion, three still dots). After about 20 seconds, \"This is taking a while\" appears with a Cancel button, which stops waiting without losing the recording: the card comes back with Try again. If turning the speech into text fails, Try again sends the same recording again, without recording anew. When it fails, the card shows a small \"Code: ...\" line with the reason (and, if the error began inside the app itself, the file and line, such as \"app.js:1234\"); if it keeps happening, tell that code to whoever looks after FlipKin. If you prefer, just type in the field."
+        },
+        "o_apagar": {
+          "t": "Delete note",
+          "d": "Open the note and tap Delete note, below Save. A warning appears: it can't be undone, and the Delete button only lights up after 5 seconds. Cancel goes back to the note without deleting anything. Once deleted, the note disappears from every screen and from your account for good. Anyone who already got a cartridge with it keeps their copy."
         },
         "o_editor": {
           "t": "Write with formatting",
@@ -2313,7 +2325,8 @@
       "continuar": "Resume",
       "pronto": "Done",
       "parar": "Transcribe",
-      "escrevendo": "Writing your note…",
+      "escrevendo": "Transcribing…",
+      "demorando": "This is taking a while. Wait or cancel: your speech stays saved.",
       "erro_codigo": "Code: {motivo}",
       "erro_codigo_lugar": "Code: {motivo} · {lugar}",
       "preparando": "Opening the microphone… If the browser asks, allow the microphone.",

@@ -3,7 +3,7 @@
 // banco pela função `plataforma` (banco.js converte a resposta de estado_plataforma neste mesmo formato).
 // As funções são puras sobre o objeto de estado (E), para rodar igual no navegador e nos testes do Node.
 
-import * as EXEMPLO from './exemplo.mjs?v=9633f0f';
+import * as EXEMPLO from './exemplo.mjs?v=f1bcdd2';
 
 const copia = (x) => JSON.parse(JSON.stringify(x));
 
@@ -177,11 +177,13 @@ export function posicaoDaCitacao(v) {
   if (/^\d{1,6}$/.test(s) && +s <= 100000) return { pagina: +s, posicao: null };
   return { pagina: null, posicao: s.slice(0, 40) };
 }
+let seqLocal = 0;   // dois itens no mesmo milissegundo não podem repetir o id (apagar um levaria o outro)
+const novoIdLocal = (p) => p + Date.now().toString(36) + (seqLocal++).toString(36);
 export function guardarNota(E, { tipo, livroId, texto, pagina, cor }) {
   const t = String(texto || '').trim(); if (!t) return null;
   if (tipo === 'citacao' && t.length > TETO_CITACAO) return null;
   const a = livroReal(E, livroId), pos = tipo === 'citacao' ? posicaoDaCitacao(pagina) : { pagina: +pagina || null, posicao: null };
-  const item = { id: (tipo === 'citacao' ? 'c' : 'n') + Date.now().toString(36), roteiro_id: a && a.r ? a.r.id : null, livro_id: livroId,
+  const item = { id: novoIdLocal(tipo === 'citacao' ? 'c' : 'n'), roteiro_id: a && a.r ? a.r.id : null, livro_id: livroId,
     pagina: pos.pagina, dia: E.hoje, texto: t, ...(tipo === 'citacao' ? { cor: cor || 'amarelo', posicao: pos.posicao } : {}) };
   (tipo === 'citacao' ? E.citacoes : E.notas).unshift(item); return item;
 }
@@ -192,6 +194,9 @@ export function favoritar(E, id) {
 }
 export function mudarCorCitacao(E, id, cor) {
   const c = E.citacoes.find((x) => x.id === id); if (!c || !CORES_CITACAO.includes(cor)) return false; c.cor = cor; return true;
+}
+export function apagarNota(E, id) {
+  const i = E.notas.findIndex((x) => x.id === id); if (i < 0) return false; E.notas.splice(i, 1); return true;
 }
 export function apagarCitacao(E, id) {
   const i = E.citacoes.findIndex((x) => x.id === id); if (i < 0) return false; E.citacoes.splice(i, 1); return true;

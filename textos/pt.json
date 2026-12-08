@@ -1077,7 +1077,8 @@
       "foto": "Fotografar uma página e marcar o trecho",
       "vazio": "O mural está vazio. Guarde um trecho que te marcou.",
       "pagina": "p. {n}",
-      "opcoes": "Opções da citação: cor e apagar",
+      "opcoes": "Opções da citação: cor e excluir",
+      "opcoes_rotulo": "Opções",
       "opcoes_titulo": "Citação",
       "texto_fixo": "O texto fica como foi guardado: é a palavra do autor. Para corrigir uma leitura errada, apague e guarde de novo.",
       "cor": "COR",
@@ -1089,11 +1090,11 @@
         "rosa": "rosa",
         "azul": "azul"
       },
-      "apagar": "Apagar citação",
-      "apagar_titulo": "Apagar esta citação?",
+      "apagar": "Excluir citação",
+      "apagar_titulo": "Excluir esta citação?",
       "apagar_texto": "Não dá para desfazer: a citação sai do mural e da sua conta de vez.",
-      "apagar_espera": "Apagar ({n})",
-      "apagar_sim": "Apagar de vez",
+      "apagar_espera": "Excluir ({n})",
+      "apagar_sim": "Excluir de vez",
       "apagada": "Citação apagada",
       "sumiu": "Esta citação não está mais no mural."
     },
@@ -1232,6 +1233,13 @@
       "formatar": "Formatar a nota",
       "guardar_vazio": "Escreva ou fale a nota para poder salvar.",
       "abrir": "Abrir a nota de {livro} para editar",
+      "excluir": "Excluir nota",
+      "excluir_titulo": "Excluir esta nota?",
+      "excluir_texto": "Não dá para desfazer: a nota sai de todas as telas e da sua conta de vez. Se ela estava marcada para compartilhar, quem já recebeu um cartucho com ela mantém a cópia.",
+      "excluir_espera": "Excluir ({n})",
+      "excluir_sim": "Excluir de vez",
+      "excluida": "Nota excluída",
+      "ja_apagada": "Esta nota já tinha sido excluída.",
       "editada": "Nota atualizada",
       "nota_longa": "A nota tem {n} caracteres e o máximo é {max}. Encurte ou divida em duas notas para salvar.",
       "cor_amarelo": "AMARELO",
@@ -2119,7 +2127,7 @@
         },
         "o_lista": {
           "t": "Suas notas",
-          "d": "Cada nota mostra o livro, a página e o que você escreveu. Toque na nota para abrir e editar. A chave Pode compartilhar deixa a nota disponível para ir junto num cartucho enviado a um amigo."
+          "d": "Cada nota mostra o livro, a página e o que você escreveu. Toque na nota para abrir, editar ou excluir. A chave Pode compartilhar deixa a nota disponível para ir junto num cartucho enviado a um amigo."
         },
         "o_nova": {
           "t": "Nova nota",
@@ -2238,8 +2246,8 @@
           "d": "Toque em ⋯ numa citação para ver o texto e trocar a cor da fita (amarelo, verde, rosa ou azul). A cor também aparece escrita."
         },
         "u_apagar": {
-          "t": "Apagar",
-          "d": "Em ⋯, Apagar citação pede confirmação: não dá para desfazer, e o botão só acende depois de 5 segundos. A citação sai da sua conta de vez."
+          "t": "Excluir",
+          "d": "Em ⋯, Excluir citação pede confirmação: não dá para desfazer, e o botão só acende depois de 5 segundos. A citação sai da sua conta de vez."
         },
         "u_fixa": {
           "t": "Texto fixo",
@@ -2255,7 +2263,11 @@
         },
         "o_voz": {
           "t": "Gravar com voz",
-          "d": "Toque em Gravar com voz (o botão azul na faixa de cima do campo, ao lado de B, I e U), aceite a voz e a IA se ainda não aceitou, e fale até um minuto; as barras mexem com o volume da sua voz e ficam paradas na pausa e também se o seu aparelho está com movimento reduzido. Enquanto grava, o mesmo botão vira Transcrever (encerra a gravação e manda a fala para virar texto), e dá para pausar e cancelar. Um som curto e baixo marca o começo (subindo, antes de o microfone abrir) e o fim (descendo); eles não entram na nota e o interruptor Sons, em Ajustes, os desliga (no iPhone, o botão de silencioso também). O áudio vai ao Google só para virar texto; o FlipKin não guarda o áudio e o Google guarda registros por até 55 dias. Se a escrita do texto falhar, o botão Tentar de novo manda a mesma fala outra vez, sem gravar de novo. Quando falha, o cartão mostra uma linha pequena \"Código: ...\" com o motivo (e, se o erro nasceu no próprio app, o arquivo e a linha, como \"app.js:1234\"); se continuar, diga esse código a quem cuida do FlipKin. Se preferir, é só escrever no campo."
+          "d": "Toque em Gravar com voz (o botão azul na faixa de cima do campo, ao lado de B, I e U), aceite a voz e a IA se ainda não aceitou, e fale até um minuto; as barras mexem com o volume da sua voz e ficam paradas na pausa e também se o seu aparelho está com movimento reduzido. Enquanto grava, o mesmo botão vira Transcrever (encerra a gravação e manda a fala para virar texto), e dá para pausar e cancelar. Um som curto e baixo marca o começo (subindo, antes de o microfone abrir) e o fim (descendo); eles não entram na nota e o interruptor Sons, em Ajustes, os desliga (no iPhone, o botão de silencioso também). O áudio vai ao Google só para virar texto; o FlipKin não guarda o áudio e o Google guarda registros por até 55 dias. Ao tocar em Transcrever, o botão fica apagado e aparece \"Transcrevendo…\" com uma roda girando (com movimento reduzido, três pontos parados). Se passar de uns 20 segundos, aparece \"Está demorando\" com o botão Cancelar, que para de esperar sem perder a fala: o cartão volta com Tentar de novo. Se a escrita do texto falhar, o botão Tentar de novo manda a mesma fala outra vez, sem gravar de novo. Quando falha, o cartão mostra uma linha pequena \"Código: ...\" com o motivo (e, se o erro nasceu no próprio app, o arquivo e a linha, como \"app.js:1234\"); se continuar, diga esse código a quem cuida do FlipKin. Se preferir, é só escrever no campo."
+        },
+        "o_apagar": {
+          "t": "Excluir nota",
+          "d": "Abra a nota e toque em Excluir nota, embaixo de Salvar. Aparece um aviso: não dá para desfazer, e o botão Excluir só acende depois de 5 segundos. Cancelar volta à nota sem apagar nada. Excluída, a nota some de todas as telas e da sua conta de vez. Quem já recebeu um cartucho com ela mantém a cópia."
         },
         "o_editor": {
           "t": "Escrever com formatação",
@@ -2313,7 +2325,8 @@
       "continuar": "Continuar",
       "pronto": "Pronto",
       "parar": "Transcrever",
-      "escrevendo": "Escrevendo a sua nota…",
+      "escrevendo": "Transcrevendo…",
+      "demorando": "Está demorando. Aguarde ou cancele: a sua fala continua guardada.",
       "erro_codigo": "Código: {motivo}",
       "erro_codigo_lugar": "Código: {motivo} · {lugar}",
       "preparando": "Abrindo o microfone… Se o navegador pedir, libere o microfone.",

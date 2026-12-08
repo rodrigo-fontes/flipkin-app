@@ -971,7 +971,8 @@ blockquote.citacao p{margin:0}
 .papel figcaption>span:first-child{min-width:0;overflow-wrap:anywhere}
 .papel-acoes{display:flex;align-items:center;flex:none}
 .papel .estrela,.papel-mais{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
-.papel-mais{border:0;background:none;padding:0;font-size:20px;line-height:1;color:#6b65a8;cursor:pointer}
+.papel-mais{border:0;background:none;padding:0 8px;font-size:20px;line-height:1;color:#6b65a8;cursor:pointer}
+.papel-mais-rotulo{font:10px var(--pixel);letter-spacing:.06em;white-space:nowrap}
 .papel .estrela:focus-visible,.papel-mais:focus-visible{outline:2px solid #c8195c;outline-offset:-4px;border-radius:8px}
 .cit-previa{transform:none!important;margin:14px 0 10px}
 .cit-cores{flex-wrap:wrap;gap:8px;margin:6px 0 16px}
@@ -1098,3 +1099,10 @@ blockquote.citacao p{margin:0}
 @media (prefers-reduced-motion:reduce){.cf *{transition:none!important;animation:none!important}}
 .cf-nota{font-size:13px}
 .cf-cores{margin:0;gap:6px}.cf-cores .chip.cit-cor{padding:0 10px;font-size:12px}
+
+/* Transcrevendo (#936): roda pixel (quadrados em anel) que gira em passos; com movimento reduzido, três pontos parados */
+.roda{display:inline-block;width:18px;height:18px;flex:none;box-sizing:border-box;border:4px solid rgba(201,194,255,.35);border-top-color:var(--az);border-radius:0;box-shadow:0 0 0 2px rgba(0,0,0,.25);animation:roda-gira .8s steps(8) infinite}
+.btn.ed-voz[disabled] .roda{border-color:rgba(10,10,30,.3);border-top-color:var(--noite)}
+.pontos{display:none;gap:4px;flex:none}.pontos i{display:block;width:6px;height:6px;background:var(--az)}
+@keyframes roda-gira{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.roda{animation:none;border-color:rgba(201,194,255,.35);border-top-color:var(--az)}.voz-caixa .roda{display:none}.voz-caixa .pontos{display:inline-flex}.btn.ed-voz[disabled] .roda{border-style:dotted}}

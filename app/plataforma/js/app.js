@@ -1,32 +1,32 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=9633f0f';
-import * as T from './telas.js?v=9633f0f';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=9633f0f';
-import { cartuchosLiberados } from './recursos.mjs?v=9633f0f';
-import { apelidoValido } from './apelido.mjs?v=9633f0f';
-import { codigoDeFalha, lugarDoErro, marcar as marcarPonto } from './falha_codigo.mjs?v=9633f0f';
-import { abrirCaixa } from './caixa.mjs?v=9633f0f';
-import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=9633f0f';
-import { nivelDoVolume, alturas } from './ondas.mjs?v=9633f0f';
-import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=9633f0f';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=9633f0f';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=9633f0f';
-import { ESPECIES } from '../../pets/especies.mjs?v=9633f0f';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=9633f0f';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=9633f0f';
-import * as Estojo from './estojo.js?v=9633f0f';
-import * as C from './conta.js?v=9633f0f';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=9633f0f';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=9633f0f';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=9633f0f';
-import { telaDaAjuda } from './ajuda.mjs?v=9633f0f';
-import { retangulosDoQuadro } from './mini.mjs?v=9633f0f';
-import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=9633f0f';
-import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=9633f0f';
-import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=9633f0f';
-import { passosDaTela } from './guia.mjs?v=9633f0f';
-import * as AS from './assistente.js?v=9633f0f';
-import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, transcreverNota, editarNota, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=9633f0f';
+import * as D from './dados.js?v=f1bcdd2';
+import * as T from './telas.js?v=f1bcdd2';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=f1bcdd2';
+import { cartuchosLiberados } from './recursos.mjs?v=f1bcdd2';
+import { apelidoValido } from './apelido.mjs?v=f1bcdd2';
+import { codigoDeFalha, lugarDoErro, marcar as marcarPonto } from './falha_codigo.mjs?v=f1bcdd2';
+import { abrirCaixa } from './caixa.mjs?v=f1bcdd2';
+import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=f1bcdd2';
+import { nivelDoVolume, alturas } from './ondas.mjs?v=f1bcdd2';
+import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=f1bcdd2';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=f1bcdd2';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=f1bcdd2';
+import { ESPECIES } from '../../pets/especies.mjs?v=f1bcdd2';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=f1bcdd2';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=f1bcdd2';
+import * as Estojo from './estojo.js?v=f1bcdd2';
+import * as C from './conta.js?v=f1bcdd2';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=f1bcdd2';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=f1bcdd2';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=f1bcdd2';
+import { telaDaAjuda } from './ajuda.mjs?v=f1bcdd2';
+import { retangulosDoQuadro } from './mini.mjs?v=f1bcdd2';
+import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=f1bcdd2';
+import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=f1bcdd2';
+import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=f1bcdd2';
+import { passosDaTela } from './guia.mjs?v=f1bcdd2';
+import * as AS from './assistente.js?v=f1bcdd2';
+import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, transcreverNota, editarNota, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, apagarNotaNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=f1bcdd2';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -657,14 +657,16 @@ async function comecarGravacao() {
     if (s >= MAX_VOZ_S && rec.state !== 'inactive') rec.stop();
   }, 500);
 }
-const ESPERA_MIN_MS = 700, ESPERA_MAX_MS = 60000;   // o "escrevendo" fica visível ao menos 0,7 s (o erro não pisca sem a pessoa ver que tentou) e nunca mais de 60 s
+const ESPERA_AVISO_MS = 20000, ESPERA_MIN_MS = 700, ESPERA_MAX_MS = 60000;   // o "escrevendo" fica visível ao menos 0,7 s (o erro não pisca sem a pessoa ver que tentou) e nunca mais de 60 s
 // Código curto do porquê da falha, para o cartão de erro (nunca texto livre): o do servidor (lista fechada), senão onde quebrou aqui.
 // Sem motivo do banco.js: a conversão do áudio quebrou aqui (e.ponto: audio_ler, audio_decodificar, audio_reamostrar, audio_wav, audio_base64...) ou é erro do próprio app (app_<tipo>); sempre ponto + error.name, nunca "rede".
 const motivoDeFalha = (e, passo) => (e && /^[a-z0-9_]{1,24}$/.test(String(e.motivo || '')) ? e.motivo : e && e.status ? 'http_' + e.status : passo === 'audio_wav' ? codigoDeFalha(e && e.ponto && /^[a-z0-9_]+$/.test(e.ponto) ? e.ponto : 'audio_wav', e) : codigoDeFalha('app', e));
 const dormir = (ms) => new Promise((ok) => setTimeout(ok, ms));
 async function enviarVoz(blob) {
   const n = V.nova; if (!n || (n.voz && n.voz.estado === 'escrevendo')) return;   // toque duplo não manda duas vezes
-  n.voz = { estado: 'escrevendo', blob }; redesenharNova();
+  const envio = { estado: 'escrevendo', blob }; n.voz = envio; redesenharNova();
+  // Depois de ~20 s o estado avisa e oferece Cancelar (#936); o pedido em curso não é repetido nem some a fala.
+  const avisoDemora = setTimeout(() => { if (V.nova === n && n.voz === envio) { envio.demora = true; redesenharNova(); } }, ESPERA_AVISO_MS);
   const t0 = Date.now(); let r, passo = 'audio_wav';
   try {
     r = await Promise.race([
@@ -673,8 +675,9 @@ async function enviarVoz(blob) {
       dormir(ESPERA_MAX_MS).then(() => ({ erro: 'transcricao', motivo: 'tempo_' + passo })),   // sem resposta: volta ao normal com Tentar de novo, nunca fica preso
     ]);
   } catch (e) { const m = motivoDeFalha(e, passo); r = { erro: e && e.codigo === 'sessao' ? 'sessao' : 'transcricao', motivo: m, lugar: /^(app|audio_)/.test(m) ? lugarDoErro(e) : '' }; }   // o lugar (app.js:660) só para falha daqui, nunca para a do servidor
+  clearTimeout(avisoDemora);
   if (!(r && r.texto) && Date.now() - t0 < ESPERA_MIN_MS) await dormir(ESPERA_MIN_MS - (Date.now() - t0));
-  if (V.nova !== n) return;
+  if (V.nova !== n || n.voz !== envio) return;   // cancelada na espera (voz_parar_espera): a resposta tardia é descartada
   if (r && r.texto) {
     const s = n.sel || { ini: String(n.texto || '').length, fim: String(n.texto || '').length }, ins = inserir(n.texto, s.ini, s.fim, r.texto);
     n.texto = ins.texto; n.sel = { ini: ins.ini, fim: ins.fim }; n.voz = null; n.escrever = true;
@@ -1518,6 +1521,29 @@ const ACOES = {
     if (gravando) return; gravando = true;
     try { const r = await apagarCitacaoNoBanco(acesso, { citacao: id }); if (r.erro && r.erro !== 'citacao_nao_encontrada') return aviso(t('app.banco.registro_falhou')); V.cit = null; fecharFolha(); await reler(); aviso(t('app.mural.apagada')); } catch (e) { falhou(e); } finally { gravando = false; }
   },
+  // Excluir nota (#937): mesma espera da citação; apaga de vez (sem desfazer); Cancelar volta ao editor com o texto como estava.
+  nota_apagar_abrir: () => {
+    const n = V.nova; if (!n || !n.id) return; const id = n.id; n.apagar = { desde: Date.now() }; abrirFolha(T.notaApagarFolha(E, n, ESPERA_APAGAR / 1000));
+    const tic = () => {
+      if (!V.nova || V.nova.id !== id || !V.nova.apagar) return;
+      const resta = Math.ceil((ESPERA_APAGAR - (Date.now() - V.nova.apagar.desde)) / 1000), b = $('#folha [data-acao="nota_apagar_ok"]'); if (!b) return;
+      b.disabled = resta > 0; b.textContent = resta > 0 ? t('app.nova.excluir_espera', { n: num(resta) }) : t('app.nova.excluir_sim');
+      if (resta > 0) setTimeout(tic, 250);
+    };
+    setTimeout(tic, 250);
+  },
+  nota_apagar_voltar: () => { const n = V.nova; if (!n) return fecharFolha(); n.apagar = null; redesenharNova(true); },
+  nota_apagar_ok: async () => {
+    const n = V.nova; if (!n || !n.id || !n.apagar || Date.now() - n.apagar.desde < ESPERA_APAGAR) return;
+    const id = n.id;
+    if (!comBanco()) { D.apagarNota(E, id); V.nova = null; salvar(); fecharFolha(); desenhar(); return aviso(t('app.nova.excluida')); }
+    if (gravando) return; gravando = true;
+    try {
+      const r = await apagarNotaNoBanco(acesso, { nota: id });
+      if (r.erro && r.erro !== 'nota_nao_encontrada') return aviso(t('app.banco.registro_falhou'));
+      V.nova = null; fecharFolha(); await fila; await lerDoBanco(); aviso(t(r.erro ? 'app.nova.ja_apagada' : 'app.nova.excluida'));
+    } catch (e) { falhou(e); } finally { gravando = false; }
+  },
   // Nota por voz e editor (#811)
   voz: async () => {
     const n = V.nova; if (!n || gravador || (n.voz && (n.voz.estado === 'preparando' || n.voz.estado === 'escrevendo'))) return;
@@ -1558,6 +1584,8 @@ const ACOES = {
     n.voz.segundos = segundosGravados(g); redesenharNova(); if (n.voz.estado === 'gravando') animarOndas(g);
   },
   voz_pronto: () => { somVoz.preparar(); const g = gravador; if (g && g.rec.state !== 'inactive') g.rec.stop(); },
+  // Cancelar a espera (#936): a fala fica no cartão com Tentar de novo; a resposta do pedido antigo é descartada (n.voz já não é o "envio").
+  voz_parar_espera: () => { const n = V.nova, v = n && n.voz; if (!v || v.estado !== 'escrevendo') return; n.voz = { estado: 'erro', codigo: 'transcricao', blob: v.blob }; redesenharNova(); },
   voz_reenviar: () => { const b = V.nova && V.nova.voz && V.nova.voz.blob; if (b) enviarVoz(b); },
   ed_fmt: (a) => {
     const c = campoNota(), bit = MARCAS[a]; if (!c || !V.nova || !bit) return;
