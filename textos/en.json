@@ -1512,14 +1512,16 @@
         "salvar": "Save my goal"
       },
       "p7": {
-        "t": "Want FlipKin on Telegram?",
-        "texto": "With the bot you log your reading in seconds, without opening the app.",
-        "v1": "Send “read 30 pages” or the page where you stopped.",
-        "v2": "Say a voice note about what you read.",
-        "v3": "Get reminders and the weekly summary.",
+        "t": "Connect Telegram",
+        "tag": "Optional",
+        "texto": "Just tell the bot, like in a chat, and it logs everything. Telegram reminds you on its own.",
+        "ex_rotulo": "Example chat: you write “read 30 pages” and the bot replies “Logged! 30 more pages. Keep it up.”",
+        "ex_voce": "read 30 pages",
+        "ex_bot": "Logged! 30 more pages. Keep it up.",
         "conectar": "Connect to Telegram",
         "esperando": "Waiting for Telegram…",
         "esperando_texto": "Open Telegram and tap Start. I will tell you here when it connects.",
+        "demora": "I haven't seen the connection yet. Open Telegram, tap Start and come back here, or tap Do it later.",
         "ligado": "Telegram connected ✓",
         "opcional": "It is optional: the app does everything on its own. You can connect later in Settings."
       },

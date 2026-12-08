@@ -2,8 +2,8 @@
 // e depois, já com a conta, 5 primeiro roteiro, 6 meta do ano, 7 Telegram e 8 pronto. Cada passo pode ser pulado e o assistente retoma de onde parou.
 // A conta só nasce por e-mail ou Google; o Telegram nunca cria conta: é ligado aqui no passo 7 (ou depois, em Ajustes).
 // O [?] de cada passo acende, um a um, os elementos marcados com data-alvo, com a mesma dica retrô do passeio (tutorial.js).
-import { esc } from './ui.js?v=89635e3';
-import { icone } from './telas.js?v=89635e3';
+import { esc } from './ui.js?v=0c16ab6';
+import { icone, ICONE_TG } from './telas.js?v=0c16ab6';
 
 export const TOTAL = 8;
 const CHAVE = 'flipkin.assistente', DESTINO = 'flipkin.assistente_destino';
@@ -25,9 +25,12 @@ export const terminar = (armazem = globalThis.localStorage) => { guardarPasso(nu
 export const guardarDestino = (d, armazem = globalThis.localStorage) => { try { armazem.setItem(DESTINO, d === 'console' ? 'console' : 'painel'); } catch (e) { /* */ } };
 export const lerDestino = (armazem = globalThis.localStorage) => { try { return armazem.getItem(DESTINO) === 'console' ? 'console' : 'painel'; } catch (e) { return 'painel'; } };
 
+// O passo 7 (Telegram) é pulado quando já está ligado: volta ao 6 se a pessoa vinha do 8, senão vai ao 8. Só vale para um passo pedido de fora (pílula, voltar, avançar).
+export const passoPedido = (n, atual, telegramLigado) => (n === 7 && telegramLigado ? (atual > 7 ? 6 : 8) : n);
+
 // ---- as telas dos passos 5 a 8 ----
 const pontos = (n) => `<div class="passos" role="img" aria-label="${n}/${TOTAL}">${Array.from({ length: TOTAL }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</div>`;
-const palco = (k, cor) => `<div class="as-palco" aria-hidden="true"><span class="as-brilho b1"></span><span class="as-brilho b2"></span><span class="as-brilho b3"></span>${icone(k, cor)}</div>`;
+const palco = (k, cor, svg = null, classe = '') => `<div class="as-palco${classe}" aria-hidden="true"><span class="as-brilho b1"></span><span class="as-brilho b2"></span><span class="as-brilho b3"></span>${svg || icone(k, cor)}</div>`;
 const cabeca = (passo, t) => `<div class="as-topo">${pontos(passo)}<button class="as-ajuda" data-acao="as_ajuda" aria-label="${esc(t('app.assistente.ajuda_rotulo'))}">?</button></div>`;
 const pe = (passo, t, depois = true) => `<div class="as-pe">${depois ? `<button class="btn ghost sm sem-borda" data-acao="as_depois">${esc(t('app.assistente.depois'))}</button>` : ''}${passo > 5 ? `<button class="btn ghost sm sem-borda" data-acao="as_voltar">${esc(t('app.geral.voltar'))}</button>` : ''}</div>`;
 const SUGESTOES = { livros: [6, 12, 24, 52], paginas: [2000, 5000, 10000, 20000] };
@@ -49,11 +52,11 @@ export function htmlPasso(passo, ctx, t, num = String) {
   }
   if (passo === 7) {
     const tg = ctx.tg || {};
-    return `${cabeca(7, t)}${palco('sino', '#2f9be0')}<h1>${esc(t('app.assistente.p7.t'))}</h1><p class="fraco">${esc(t('app.assistente.p7.texto'))}</p>
-    <ul class="as-vantagens"><li>${esc(t('app.assistente.p7.v1'))}</li><li>${esc(t('app.assistente.p7.v2'))}</li><li>${esc(t('app.assistente.p7.v3'))}</li></ul>
-    <div data-alvo="telegram">${tg.ligado ? `<div class="aviso-lcd" role="status">${esc(t('app.assistente.p7.ligado'))}</div><button class="btn cheio" data-acao="as_depois">${esc(t('app.geral.continuar'))}</button>`
-      : `<button class="btn tg cheio" data-acao="as_tg" ${tg.esperando ? 'aria-busy="true"' : ''}>${esc(t(tg.esperando ? 'app.assistente.p7.esperando' : 'app.assistente.p7.conectar'))}</button>${tg.esperando ? `<p class="fraco" role="status">${esc(t('app.assistente.p7.esperando_texto'))}</p>` : ''}`}</div>
-    <p class="fraco">${esc(t('app.assistente.p7.opcional'))}</p>${tg.ligado ? '' : pe(7, t)}`;
+    return `${cabeca(7, t)}${palco('telegram', '#2aabee', ICONE_TG, ' tg')}<h1>${esc(t('app.assistente.p7.t'))} <span class="as-tag">${esc(t('app.assistente.p7.tag'))}</span></h1><p class="fraco">${esc(t('app.assistente.p7.texto'))}</p>
+    ${tg.ligado ? '' : `<div class="as-conversa" role="img" aria-label="${esc(t('app.assistente.p7.ex_rotulo'))}"><p class="bal voce">${esc(t('app.assistente.p7.ex_voce'))}</p><p class="bal bot">${esc(t('app.assistente.p7.ex_bot'))}</p></div>`}
+    <div class="as-tg-bloco" data-alvo="telegram">${tg.ligado ? `<div><span class="st on">${esc(t('app.perfil.telegram_sim'))}</span></div><div class="btn tg cheio as-tg-btn" role="status" aria-label="${esc(t('app.assistente.p7.ligado'))}">${ICONE_TG}Telegram</div><button class="btn cheio" data-acao="as_depois">${esc(t('app.geral.continuar'))}</button>`
+      : `<button class="btn tg cheio as-tg-btn" data-acao="as_tg" ${tg.esperando ? 'aria-busy="true"' : ''}>${ICONE_TG}${esc(t(tg.esperando ? 'app.assistente.p7.esperando' : 'app.assistente.p7.conectar'))}</button>${tg.esperando ? `<p class="fraco" role="status">${esc(t(tg.demora ? 'app.assistente.p7.demora' : 'app.assistente.p7.esperando_texto'))}</p>` : ''}`}</div>
+    ${tg.ligado ? '' : pe(7, t)}`;
   }
   const f = ctx.fez || {}, linha = (ok, k) => `<li class="${ok ? 'ok' : ''}"><span aria-hidden="true">${ok ? '✓' : '·'}</span>${esc(t('app.assistente.p8.' + k + (ok ? '_ok' : '_depois')))}</li>`;
   return `${cabeca(8, t)}<div class="as-festa" aria-hidden="true"><span class="bars"><i></i><i></i><i></i><i></i></span></div><h1>${esc(t('app.assistente.p8.t', { nome: ctx.nome || '' }))}</h1><p class="fraco">${esc(t('app.assistente.p8.texto'))}</p>

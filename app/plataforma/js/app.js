@@ -1,33 +1,33 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=89635e3';
-import * as T from './telas.js?v=89635e3';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=89635e3';
-import { cartuchosLiberados } from './recursos.mjs?v=89635e3';
-import { apelidoValido } from './apelido.mjs?v=89635e3';
-import { codigoDeFalha, lugarDoErro, marcar as marcarPonto } from './falha_codigo.mjs?v=89635e3';
-import { abrirCaixa } from './caixa.mjs?v=89635e3';
-import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=89635e3';
-import { nivelDoVolume, alturas } from './ondas.mjs?v=89635e3';
-import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=89635e3';
-import * as RR from './roteiro_rascunho.mjs?v=89635e3';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=89635e3';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=89635e3';
-import { ESPECIES } from '../../pets/especies.mjs?v=89635e3';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=89635e3';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=89635e3';
-import * as Estojo from './estojo.js?v=89635e3';
-import * as C from './conta.js?v=89635e3';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=89635e3';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=89635e3';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=89635e3';
-import { telaDaAjuda } from './ajuda.mjs?v=89635e3';
-import { retangulosDoQuadro } from './mini.mjs?v=89635e3';
-import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=89635e3';
-import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=89635e3';
-import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=89635e3';
-import { passosDaTela } from './guia.mjs?v=89635e3';
-import * as AS from './assistente.js?v=89635e3';
-import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, transcreverNota, lerFotoIA, editarNota, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, apagarNotaNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=89635e3';
+import * as D from './dados.js?v=0c16ab6';
+import * as T from './telas.js?v=0c16ab6';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=0c16ab6';
+import { cartuchosLiberados } from './recursos.mjs?v=0c16ab6';
+import { apelidoValido } from './apelido.mjs?v=0c16ab6';
+import { codigoDeFalha, lugarDoErro, marcar as marcarPonto } from './falha_codigo.mjs?v=0c16ab6';
+import { abrirCaixa } from './caixa.mjs?v=0c16ab6';
+import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=0c16ab6';
+import { nivelDoVolume, alturas } from './ondas.mjs?v=0c16ab6';
+import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=0c16ab6';
+import * as RR from './roteiro_rascunho.mjs?v=0c16ab6';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=0c16ab6';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=0c16ab6';
+import { ESPECIES } from '../../pets/especies.mjs?v=0c16ab6';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=0c16ab6';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=0c16ab6';
+import * as Estojo from './estojo.js?v=0c16ab6';
+import * as C from './conta.js?v=0c16ab6';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=0c16ab6';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=0c16ab6';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=0c16ab6';
+import { telaDaAjuda } from './ajuda.mjs?v=0c16ab6';
+import { retangulosDoQuadro } from './mini.mjs?v=0c16ab6';
+import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=0c16ab6';
+import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=0c16ab6';
+import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=0c16ab6';
+import { passosDaTela } from './guia.mjs?v=0c16ab6';
+import * as AS from './assistente.js?v=0c16ab6';
+import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, transcreverNota, lerFotoIA, editarNota, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, apagarNotaNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=0c16ab6';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -41,7 +41,7 @@ const comRenovacao = (a) => { if (a && a.sessao) a.renovar = () => C.renovar(a);
 const bancoPedido = C.lerLink().banco || null;
 let acesso = lerChave() || comRenovacao(C.lerSessao());
 if (acesso && bancoPedido && acesso.banco !== bancoPedido) acesso = null;
-const tgEstado = { ligado: null, esperando: false }; let tgTimer = null;
+const tgEstado = { ligado: null, esperando: false, desde: 0 }; let tgTimer = null, demoraTimer = null;
 // Com a chave do banco, as mudanças do console (pilhas, ligar e hibernar, usar, cartucho encaixado) vão para o banco,
 // na ordem certa; o resto ainda fica só neste aparelho (Issue #135). Sem chave, tudo fica no aparelho.
 let noBanco = null, fila = Promise.resolve();
@@ -953,6 +953,8 @@ async function lerTelegram() {
 function esperarTelegram() {
   clearInterval(tgTimer);
   const fim = Date.now() + 10 * 60 * 1000;   // o código do botão vale 10 minutos
+  clearTimeout(demoraTimer);
+  demoraTimer = setTimeout(() => { demoraTimer = null; if (tgEstado.esperando && $('#as') && V.as && V.as.passo === 7) abrirAssistente(); }, 60500);   // espera longa: troca a dica do passo 7
   tgTimer = setInterval(async () => {
     if (Date.now() > fim || !acesso || !acesso.sessao) { clearInterval(tgTimer); tgEstado.esperando = false; desenhar(); return; }
     try {
@@ -1032,13 +1034,18 @@ const exemploEscolhido = () => { try { return sessionStorage.getItem('fk_exemplo
 function abrirAssistente(passo) {
   if (!acesso || !acesso.sessao) return;
   V.as = V.as || { passo: 5, meta: E.meta_ano ? { tipo: E.meta_ano.tipo, valor: E.meta_ano.meta } : { tipo: 'livros', valor: '' } };
-  if (passo) V.as.passo = Math.min(Math.max(passo, 5), AS.TOTAL);
+  if (passo) V.as.passo = Math.min(Math.max(AS.passoPedido(passo, V.as.passo, tgJaLigado()), 5), AS.TOTAL);   // o passo 7 é pulado quando o Telegram já está ligado (uma regra só, aqui)
   let el = $('#as'); if (!el) { el = document.createElement('div'); el.id = 'as'; el.className = 'cad as'; $('#app').append(el); }
-  el.innerHTML = AS.htmlPasso(V.as.passo, { nome: E.pessoa.nome, meta: V.as.meta, pet: AS.lerDestino() === 'console', tg: tgEstado,
+  el.innerHTML = AS.htmlPasso(V.as.passo, { nome: E.pessoa.nome, meta: V.as.meta, pet: AS.lerDestino() === 'console', tg: { ...tgEstado, demora: tgEstado.esperando && tgEstado.desde && Date.now() - tgEstado.desde > 60000 },
     fez: { roteiro: (E.roteiros || []).length > 0, meta: !!E.meta_ano, tg: !!tgEstado.ligado } }, t, num);
   AS.guardarPasso(V.as.passo); atualizarPilula(); el.scrollTop = 0;
 }
-function irPassoAssistente(n) { if (n > AS.TOTAL) return ACOES.as_fim(); abrirAssistente(Math.max(n, 5)); }
+// O passo 7 (Telegram) é pulado para quem já está conectado ou veio pelo link do bot; o total de pontos continua 8.
+const tgJaLigado = () => !!(tgEstado.ligado || (acesso && !acesso.sessao && comBanco()));
+function irPassoAssistente(n) {
+  if (n > AS.TOTAL) return ACOES.as_fim();
+  abrirAssistente(Math.max(n, 5));
+}
 // A pessoa vai montar o roteiro (ou importar): o assistente fecha, guarda o próximo passo e a pílula volta ao assistente quando ela quiser.
 function saidaDoAssistente(proximo) { V.as.passo = proximo; AS.guardarPasso(proximo); const el = $('#as'); if (el) el.remove(); atualizarPilula(); }
 function atualizarPilula() {
@@ -1819,7 +1826,7 @@ const ACOES = {
     const w = window.open('about:blank', '_blank');   // aberta já no toque, para o navegador não bloquear depois da espera
     try {
       const { url } = await C.codigoTelegram(acesso);
-      tgEstado.esperando = true; desenhar(); esperarTelegram();
+      tgEstado.esperando = true; tgEstado.desde = Date.now(); desenhar(); esperarTelegram();
       if (w) { w.opener = null; w.location.href = url; } else location.href = url;
     } catch (e) { if (w) w.close(); aviso(t('app.tg.erro')); }
   },
@@ -2058,7 +2065,7 @@ addEventListener('message', async (e) => {
   if (link.vincularEmail) await confirmarEmailDoLink(link.vincularEmail);
   if (acesso && acesso.sessao && C.lerCartucho() && E.pessoa.cadastrado !== false) await resgatarCartucho();   // link de cartucho de quem já estava entrado
   if (location.hash === '#cadastro' || E.pessoa.cadastrado === false || V.cad || (link.vincular && !acesso) || (!acesso && !exemploEscolhido())) abrirCadastro();
-  else if (AS.lerPasso() && acesso && acesso.sessao) abrirAssistente(AS.lerPasso());   // criou a conta e não terminou o assistente: retoma de onde parou
+  else if (AS.lerPasso() && acesso && acesso.sessao) { await lerTelegram(); abrirAssistente(AS.lerPasso()); }   // criou a conta e não terminou o assistente: retoma de onde parou (o Telegram é lido antes para pular o 7)
   else if (!jaViu()) setTimeout(passeio, 700);   // primeira entrada: o passeio pelo app
 })().finally(() => { if (!pronto) { pronto = true; desenhar(); } });   // se algo falhar no começo, o app aparece em vez de ficar em branco
 

@@ -1512,14 +1512,16 @@
         "salvar": "Guardar mi meta"
       },
       "p7": {
-        "t": "¿Quieres FlipKin en Telegram?",
-        "texto": "Con el bot registras la lectura en segundos, sin abrir la app.",
-        "v1": "Manda “leí 30 páginas” o la página donde paraste.",
-        "v2": "Di un audio contando lo que leíste.",
-        "v3": "Recibe recordatorios y el resumen de la semana.",
+        "t": "Conecta Telegram",
+        "tag": "Opcional",
+        "texto": "Solo cuéntaselo al bot, como en un chat, y él lo anota todo. Telegram te avisa solo.",
+        "ex_rotulo": "Ejemplo de chat: escribes “leí 30 páginas” y el bot responde “¡Anotado! 30 páginas más. Sigue así.”",
+        "ex_voce": "leí 30 páginas",
+        "ex_bot": "¡Anotado! 30 páginas más. Sigue así.",
         "conectar": "Conectar con Telegram",
         "esperando": "Esperando a Telegram…",
         "esperando_texto": "Abre Telegram y toca Iniciar. Te aviso aquí cuando se conecte.",
+        "demora": "Todavía no veo la conexión. Abre Telegram, toca Iniciar y vuelve aquí, o toca Hacerlo después.",
         "ligado": "Telegram conectado ✓",
         "opcional": "Es opcional: la app hace todo sola. Puedes conectarlo después, en Ajustes."
       },

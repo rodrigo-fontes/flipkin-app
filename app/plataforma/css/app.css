@@ -156,6 +156,9 @@ body:has(.abrindo) .registrar,body:has(#cad) .registrar{display:none}   /* sem o
 .as .passos i{transition:background .3s steps(3)}
 .as-palco{position:relative;align-self:center;width:84px;height:84px;margin:6px 0 0;display:grid;place-items:center}
 .as-palco svg{width:64px;height:64px;image-rendering:pixelated;filter:drop-shadow(0 4px 0 rgba(0,0,0,.35))}
+.as-palco.tg{width:116px;height:116px}.as-palco.tg svg{width:104px;height:104px}
+.as-tg-bloco{display:grid;gap:15px;justify-items:stretch;text-align:center}   /* #1059: aviso e botão com 15 px entre eles, nos dois estados */
+.as-tg-btn svg{width:22px;height:22px;flex:none;shape-rendering:crispEdges}
 .as-brilho{position:absolute;width:8px;height:8px;background:#ffd23f;opacity:.0;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
 .as-brilho.b1{left:2px;top:8px}.as-brilho.b2{right:0;top:22px;background:#7bd88f}.as-brilho.b3{left:14px;bottom:2px;background:#8f82ff}
 .as h1{font-size:24px;margin:2px 0}
@@ -167,6 +170,11 @@ body:has(.abrindo) .registrar,body:has(#cad) .registrar{display:none}   /* sem o
 .as-meta{display:grid;gap:10px}
 .as-sugestoes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .as-vantagens{margin:0;padding:0 0 0 18px;display:grid;gap:6px;font-size:14px;color:#e9e6ff}
+.as-tag{display:inline-block;vertical-align:middle;margin-left:6px;padding:4px 8px;border-radius:999px;font:9px var(--pixel);letter-spacing:.08em;background:rgba(255,255,255,.12);color:var(--tx2)}
+.as-conversa{display:grid;gap:8px;background:rgba(255,255,255,.07);border-radius:16px;padding:12px}
+.bal{margin:0;max-width:80%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.35}
+.bal.voce{justify-self:end;background:var(--lilas);color:var(--noite);border-bottom-right-radius:4px}
+.bal.bot{justify-self:start;background:var(--lcd);color:var(--lt);border-bottom-left-radius:4px}
 .as-pe{display:flex;justify-content:space-between;gap:8px}
 .as-festa{align-self:center;margin-top:10px}.as-festa .bars{height:64px}.as-festa .bars i{width:14px}
 .as-lista{list-style:none;margin:0;padding:0;display:grid;gap:8px}
