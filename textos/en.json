@@ -89,7 +89,7 @@
     "pet": "🐾 <b>PET</b>",
     "pet_uso": "▪️ /pet · meters and stage\n▪️ 🎙 voice message starting with its name: it answers out loud\n▪️ <code>/pet desliga</code> · focus mode",
     "jornada": "🧭 <b>JOURNEY</b>",
-    "jornada_uso": "▪️ /status · /estatisticas · /livro\n▪️ /mapa · /conquistas · /desafio · /retrospectiva",
+    "jornada_uso": "▪️ /status · /estatisticas\n▪️ /livro · card with the cover\n▪️ /mapa · /conquistas · /desafio · /retrospectiva",
     "metas": "🎯 <b>GOALS AND REMINDERS</b>",
     "metas_uso": "▪️ <code>/meta 30/06/2028</code> · finish date for the plan\n▪️ <code>/meta tempo 40</code> · minutes a day\n▪️ <code>/meta year 12</code> · books this year\n▪️ /folga · streak rest days\n▪️ <code>/lembrete 20</code> · reminder time · <code>/lembrete desliga</code>",
     "idioma": "🌐 <b>LANGUAGE</b>",
@@ -675,7 +675,8 @@
     "paginas_ia": "📄 About {paginas} (AI estimate)",
     "fonte_ia": "AI (generated summary, may contain errors)",
     "resumo_ia": "🤖 <b>Short summary (AI)</b>\n{resumo}\n<i>AI-generated, may contain errors.</i>",
-    "fonte": "Source: {fonte}"
+    "fonte": "Source: {fonte}",
+    "capa_fonte": "🖼 Cover: {fonte}"
   },
   "app": {
     "email": {
@@ -3059,6 +3060,13 @@
     "capa_outro": "Not this book",
     "capa_cancelar": "Cancel",
     "capa_acabou": "I have no more candidates. To save it, send: <code>/quero book title</code>",
-    "capa_cancelada": "OK, nothing was saved."
+    "capa_buscando": "Looking for another book…",
+    "capa_registrando": "Saving…",
+    "capa_sem_outro": "I couldn't bring another one right now. Try again.",
+    "capa_descartado": "Previous card discarded: see the new one below.",
+    "capa_cancelada": "OK, nothing was saved.",
+    "capa_ja_roteiro": "📌 This one is already no. {num} in your reading plan.",
+    "capa_ja_avulso": "📌 This one is already in your standalone books.",
+    "capa_ja_desejo": "📌 This one is already on your wish list."
   }
 }

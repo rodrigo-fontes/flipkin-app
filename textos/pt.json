@@ -89,7 +89,7 @@
     "pet": "🐾 <b>PET</b>",
     "pet_uso": "▪️ /pet · medidores e fase\n▪️ 🎙 áudio começando com o nome dele: ele responde com a voz\n▪️ <code>/pet desliga</code> · modo foco",
     "jornada": "🧭 <b>JORNADA</b>",
-    "jornada_uso": "▪️ /status · /estatisticas · /livro\n▪️ /mapa · /conquistas · /desafio · /retrospectiva",
+    "jornada_uso": "▪️ /status · /estatisticas\n▪️ /livro · ficha com a capa\n▪️ /mapa · /conquistas · /desafio · /retrospectiva",
     "metas": "🎯 <b>METAS E AVISOS</b>",
     "metas_uso": "▪️ <code>/meta 30/06/2028</code> · data para terminar o roteiro\n▪️ <code>/meta tempo 40</code> · minutos por dia\n▪️ <code>/meta ano 12</code> · livros no ano\n▪️ /folga · dias de folga da sequência\n▪️ <code>/lembrete 20</code> · hora do lembrete · <code>/lembrete desliga</code>",
     "idioma": "🌐 <b>IDIOMA</b>",
@@ -675,7 +675,8 @@
     "paginas_ia": "📄 Cerca de {paginas} (estimado pela IA)",
     "fonte_ia": "IA (resumo gerado, pode conter erros)",
     "resumo_ia": "🤖 <b>Resumo curto (IA)</b>\n{resumo}\n<i>Gerado por IA, pode conter erros.</i>",
-    "fonte": "Fonte: {fonte}"
+    "fonte": "Fonte: {fonte}",
+    "capa_fonte": "🖼 Capa: {fonte}"
   },
   "app": {
     "email": {
@@ -3059,6 +3060,13 @@
     "capa_outro": "Não é esse livro",
     "capa_cancelar": "Cancelar",
     "capa_acabou": "Não achei mais candidatos. Para guardar, mande: <code>/quero título do livro</code>",
-    "capa_cancelada": "Certo, não guardei nada."
+    "capa_buscando": "Buscando outro livro…",
+    "capa_registrando": "Registrando…",
+    "capa_sem_outro": "Não consegui trazer outro agora. Tente de novo.",
+    "capa_descartado": "Cartão anterior descartado: veja o novo abaixo.",
+    "capa_cancelada": "Certo, não guardei nada.",
+    "capa_ja_roteiro": "📌 Esse já é o nº {num} do seu roteiro.",
+    "capa_ja_avulso": "📌 Esse já está nos seus avulsos.",
+    "capa_ja_desejo": "📌 Esse já está na sua lista de desejos."
   }
 }
