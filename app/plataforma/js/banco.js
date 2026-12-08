@@ -2,8 +2,8 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link da /traca),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=1d4b3ba';
-import { codigoDePais } from './paises.mjs?v=1d4b3ba';
+import { PAGINA_FOTO } from './exemplo.mjs?v=494d06f';
+import { codigoDePais } from './paises.mjs?v=494d06f';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -56,12 +56,24 @@ export function esquecerChave(armazem = globalThis.localStorage) { try { armazem
 // O acesso é a chave do app de hoje ({ chave, banco }) ou a sessão de quem entrou por e-mail ({ sessao, banco }, Issue #268).
 // Com sessão, `acesso.renovar` (posto pelo app) troca a sessão vencida por uma nova, uma vez, e o pedido é refeito.
 const cabecalho = (acesso) => (acesso.chave ? { 'x-flipkin-chave': acesso.chave } : { authorization: 'Bearer ' + acesso.sessao.access_token });
+// Por que o fetch não devolveu resposta (#904): lista fechada, para o cartão de erro dizer a causa em vez de só "rede".
+// TypeError = o navegador não entregou a resposta (Safari: "Load failed"; CORS recusado, conexão caída, app em segundo plano).
+export function causaDeRede(e, nav = globalThis.navigator, doc = globalThis.document) {
+  const nome = e && e.name;
+  if (nome === 'AbortError') return 'rede_abort';
+  if (nome === 'TimeoutError') return 'rede_timeout';
+  if (nav && nav.onLine === false) return 'rede_offline';
+  if (doc && doc.visibilityState === 'hidden') return 'rede_fundo';
+  if (nome === 'TypeError') return 'rede_typeerror';
+  return 'rede_outro';
+}
+const falhaDeRede = (e) => Object.assign(new Error('banco'), { codigo: 'rede', motivo: causaDeRede(e) });
 async function pedir(acesso, corpo, buscar, jaRenovou = false, hashAntes = null, saida = null) {
   const r = await buscar(BANCOS[acesso.banco], {
     method: corpo ? 'POST' : 'GET', cache: 'no-store',
     headers: { ...cabecalho(acesso), ...(corpo ? { 'content-type': 'application/json' } : {}), ...(hashAntes ? { 'if-none-match': hashAntes } : {}) },
     ...(corpo ? { body: JSON.stringify(corpo) } : {}),
-  });
+  }).catch((e) => { throw falhaDeRede(e); });
   if (saida) { saida.hash = (r.headers && r.headers.get && r.headers.get('etag')) || null; if (r.status === 304) { saida.igual = true; return null; } }
   const dados = await r.json().catch(() => null);
   if (r.status === 401 && acesso.sessao && acesso.renovar && !jaRenovou) { await acesso.renovar(); return pedir(acesso, corpo, buscar, true, hashAntes, saida); }

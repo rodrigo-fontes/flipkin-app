@@ -1,31 +1,31 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=1d4b3ba';
-import * as T from './telas.js?v=1d4b3ba';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=1d4b3ba';
-import { cartuchosLiberados } from './recursos.mjs?v=1d4b3ba';
-import { apelidoValido } from './apelido.mjs?v=1d4b3ba';
-import { abrirCaixa } from './caixa.mjs?v=1d4b3ba';
-import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=1d4b3ba';
-import { nivelDoVolume, alturas } from './ondas.mjs?v=1d4b3ba';
-import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=1d4b3ba';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=1d4b3ba';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=1d4b3ba';
-import { ESPECIES } from '../../pets/especies.mjs?v=1d4b3ba';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=1d4b3ba';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=1d4b3ba';
-import * as Estojo from './estojo.js?v=1d4b3ba';
-import * as C from './conta.js?v=1d4b3ba';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=1d4b3ba';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=1d4b3ba';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=1d4b3ba';
-import { telaDaAjuda } from './ajuda.mjs?v=1d4b3ba';
-import { retangulosDoQuadro } from './mini.mjs?v=1d4b3ba';
-import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=1d4b3ba';
-import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=1d4b3ba';
-import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=1d4b3ba';
-import { passosDaTela } from './guia.mjs?v=1d4b3ba';
-import * as AS from './assistente.js?v=1d4b3ba';
-import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=1d4b3ba';
+import * as D from './dados.js?v=494d06f';
+import * as T from './telas.js?v=494d06f';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=494d06f';
+import { cartuchosLiberados } from './recursos.mjs?v=494d06f';
+import { apelidoValido } from './apelido.mjs?v=494d06f';
+import { abrirCaixa } from './caixa.mjs?v=494d06f';
+import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=494d06f';
+import { nivelDoVolume, alturas } from './ondas.mjs?v=494d06f';
+import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=494d06f';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=494d06f';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=494d06f';
+import { ESPECIES } from '../../pets/especies.mjs?v=494d06f';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=494d06f';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=494d06f';
+import * as Estojo from './estojo.js?v=494d06f';
+import * as C from './conta.js?v=494d06f';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=494d06f';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=494d06f';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=494d06f';
+import { telaDaAjuda } from './ajuda.mjs?v=494d06f';
+import { retangulosDoQuadro } from './mini.mjs?v=494d06f';
+import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=494d06f';
+import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=494d06f';
+import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=494d06f';
+import { passosDaTela } from './guia.mjs?v=494d06f';
+import * as AS from './assistente.js?v=494d06f';
+import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=494d06f';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -645,7 +645,7 @@ async function comecarGravacao() {
 }
 const ESPERA_MIN_MS = 700, ESPERA_MAX_MS = 60000;   // o "escrevendo" fica visível ao menos 0,7 s (o erro não pisca sem a pessoa ver que tentou) e nunca mais de 60 s
 // Código curto do porquê da falha, para o cartão de erro (nunca texto livre): o do servidor (lista fechada), senão onde quebrou aqui.
-const motivoDeFalha = (e, passo) => (e && /^[a-z0-9_]{1,24}$/.test(String(e.motivo || '')) ? e.motivo : e && e.status ? 'http_' + e.status : passo === 'audio_wav' ? 'audio_wav' : 'rede');
+const motivoDeFalha = (e, passo) => (e && /^[a-z0-9_]{1,24}$/.test(String(e.motivo || '')) ? e.motivo : e && e.status ? 'http_' + e.status : passo === 'audio_wav' ? 'audio_wav' : 'rede_outro');
 const dormir = (ms) => new Promise((ok) => setTimeout(ok, ms));
 async function enviarVoz(blob) {
   const n = V.nova; if (!n || (n.voz && n.voz.estado === 'escrevendo')) return;   // toque duplo não manda duas vezes
