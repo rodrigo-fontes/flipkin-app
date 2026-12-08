@@ -2,7 +2,7 @@
 // por isso o console sempre converteu antes de enviar, e a nota por voz passa a usar o mesmo caminho (esta função é dos dois).
 // WAV PCM 16 bits, mono, 8 kHz (qualidade de telefone: basta para fala): 60 s ≈ 960 KB, base64 ≈ 1,3 MB, dentro do teto do servidor (3 MB).
 // Nada é guardado: o áudio só existe nas variáveis desta chamada.
-import { marcar } from './falha_codigo.mjs?v=f1bcdd2';
+import { marcar } from './falha_codigo.mjs?v=6fa6be7';
 export const TAXA_WAV = 8000;
 export function cortarSilencio(am, taxa) {
   const jan = Math.floor(taxa * .02), nj = Math.floor(am.length / jan); if (nj < 5) return am;

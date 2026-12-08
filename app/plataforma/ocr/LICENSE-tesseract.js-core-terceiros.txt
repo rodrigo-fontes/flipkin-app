@@ -4,8 +4,8 @@ no próprio aparelho a foto de uma citação (Issue #812).
 
 As bibliotecas e versões foram conferidas nos scripts de build (build.sh, build-with-docker.sh e build-scripts/) e nos
 submódulos (third_party/) da tag v7.0.0 do repositório naptha/tesseract.js-core. Cada texto abaixo foi copiado do arquivo
-de licença da própria biblioteca, no commit usado pelo submódulo. Os endereços de e-mail que aparecem em alguns avisos
-foram trocados por "[e-mail omitido]"; o restante do texto está como na fonte.
+de licença da própria biblioteca, no commit usado pelo submódulo, sem nenhuma alteração (inclusive os endereços de
+e-mail dos autores, que fazem parte dos avisos).
 
 This software is based in part on the work of the Independent JPEG Group.
 
@@ -37,7 +37,7 @@ do Tesseract).
 
 Arquivo AUTHORS do Tesseract:
 
-Ray Smith (lead developer) [e-mail omitido]
+Ray Smith (lead developer) <theraysmith@gmail.com>
 Ahmad Abdulkader
 Rika Antonova
 Nicholas Beato
@@ -360,7 +360,7 @@ Copyright notice:
   3. This notice may not be removed or altered from any source distribution.
 
   Jean-loup Gailly        Mark Adler
-  [e-mail omitido]          [e-mail omitido]
+  jloup@gzip.org          madler@alumni.caltech.edu
 
 
 ==============================================================================
@@ -391,6 +391,8 @@ THE SOFTWARE.
 ==============================================================================
 libtiff 4.3.0
 Fonte do texto: third_party/libtiff/COPYRIGHT
+O submódulo aponta para o repositório oficial (gitlab.com/libtiff/libtiff); o texto foi lido num espelho do GitHub e
+conferido em 07/12/2026 contra o COPYRIGHT da tag v4.3.0 no repositório oficial: idêntico.
 ==============================================================================
 
 Copyright (c) 1988-1997 Sam Leffler
@@ -482,6 +484,8 @@ litigation is filed.
 ==============================================================================
 OpenLibm 0.8.0
 Fonte do texto: third_party/openlibm/LICENSE.md
+Incluída por precaução: o build.sh do tesseract.js-core compila a OpenLibm, mas os scripts da Leptonica e do Tesseract
+não mostram se ela entra no núcleo final (o Emscripten traz a própria libm, da musl). O aviso fica para o caso de entrar.
 ==============================================================================
 
 ## OpenLibm
@@ -525,7 +529,7 @@ are under the LGPL.
 
 ## Parts copyrighted by Stephen L. Moshier (ISC License)
 
-> Copyright (c) 2008 Stephen L. Moshier [e-mail omitido]
+> Copyright (c) 2008 Stephen L. Moshier <steve@moshier.net>
 >
 > Permission to use, copy, modify, and distribute this software for any
 > purpose with or without fee is hereby granted, provided that the above
@@ -583,7 +587,7 @@ are under the LGPL.
 
 >   Copyright (C) 1997, 1999 Free Software Foundation, Inc.
 >   This file is part of the GNU C Library.
->   Contributed by Andreas Jaeger [e-mail omitido], 1997.
+>   Contributed by Andreas Jaeger <aj@suse.de>, 1997.
 >
 >   The GNU C Library is free software; you can redistribute it and/or
 >   modify it under the terms of the GNU Lesser General Public
