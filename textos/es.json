@@ -1152,7 +1152,7 @@
       },
       "apagar": "Eliminar cita",
       "apagar_titulo": "¿Eliminar esta cita?",
-      "apagar_texto": "No se puede deshacer: la cita sale del mural y de tu cuenta para siempre.",
+      "apagar_texto": "No se puede deshacer: la cita sale del mural y de tu cuenta para siempre. Si estaba marcada para compartir, quien ya recibió un cartucho con ella conserva la copia.",
       "apagar_espera": "Eliminar ({n})",
       "apagar_sim": "Eliminar para siempre",
       "apagada": "Cita borrada",
@@ -2313,7 +2313,7 @@
         },
         "u_apagar": {
           "t": "Eliminar",
-          "d": "En ⋯, Eliminar cita pide confirmación: no se puede deshacer, y el botón solo se enciende después de 5 segundos. La cita sale de tu cuenta para siempre."
+          "d": "En ⋯, Eliminar cita pide confirmación: no se puede deshacer, y el botón solo se enciende después de 5 segundos. La cita sale de tu cuenta para siempre. Si estaba marcada para compartir, quien ya recibió un cartucho con ella conserva la copia."
         },
         "u_fixa": {
           "t": "Texto fijo",

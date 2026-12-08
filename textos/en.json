@@ -1152,7 +1152,7 @@
       },
       "apagar": "Delete quote",
       "apagar_titulo": "Delete this quote?",
-      "apagar_texto": "This can't be undone: the quote leaves the wall and your account for good.",
+      "apagar_texto": "This can't be undone: the quote leaves the wall and your account for good. If it was marked to share, anyone who already got a cartridge with it keeps their copy.",
       "apagar_espera": "Delete ({n})",
       "apagar_sim": "Delete for good",
       "apagada": "Quote deleted",
@@ -2313,7 +2313,7 @@
         },
         "u_apagar": {
           "t": "Delete",
-          "d": "In ⋯, Delete quote asks for confirmation: it can't be undone, and the button only lights up after 5 seconds. The quote leaves your account for good."
+          "d": "In ⋯, Delete quote asks for confirmation: it can't be undone, and the button only lights up after 5 seconds. The quote leaves your account for good. If it was marked to share, anyone who already got a cartridge with it keeps their copy."
         },
         "u_fixa": {
           "t": "Fixed text",

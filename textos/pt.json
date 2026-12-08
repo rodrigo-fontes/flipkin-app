@@ -1152,7 +1152,7 @@
       },
       "apagar": "Excluir citação",
       "apagar_titulo": "Excluir esta citação?",
-      "apagar_texto": "Não dá para desfazer: a citação sai do mural e da sua conta de vez.",
+      "apagar_texto": "Não dá para desfazer: a citação sai do mural e da sua conta de vez. Se ela estava marcada para compartilhar, quem já recebeu um cartucho com ela mantém a cópia.",
       "apagar_espera": "Excluir ({n})",
       "apagar_sim": "Excluir de vez",
       "apagada": "Citação apagada",
@@ -2313,7 +2313,7 @@
         },
         "u_apagar": {
           "t": "Excluir",
-          "d": "Em ⋯, Excluir citação pede confirmação: não dá para desfazer, e o botão só acende depois de 5 segundos. A citação sai da sua conta de vez."
+          "d": "Em ⋯, Excluir citação pede confirmação: não dá para desfazer, e o botão só acende depois de 5 segundos. A citação sai da sua conta de vez. Se ela estava marcada para compartilhar, quem já recebeu um cartucho com ela mantém a cópia."
         },
         "u_fixa": {
           "t": "Texto fixo",
