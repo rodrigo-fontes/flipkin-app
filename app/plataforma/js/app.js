@@ -1,33 +1,33 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=df99efb';
-import * as T from './telas.js?v=df99efb';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=df99efb';
-import { cartuchosLiberados } from './recursos.mjs?v=df99efb';
-import { apelidoValido } from './apelido.mjs?v=df99efb';
-import { codigoDeFalha, lugarDoErro, marcar as marcarPonto } from './falha_codigo.mjs?v=df99efb';
-import { abrirCaixa } from './caixa.mjs?v=df99efb';
-import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=df99efb';
-import { nivelDoVolume, alturas } from './ondas.mjs?v=df99efb';
-import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=df99efb';
-import * as RR from './roteiro_rascunho.mjs?v=df99efb';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=df99efb';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=df99efb';
-import { ESPECIES } from '../../pets/especies.mjs?v=df99efb';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=df99efb';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=df99efb';
-import * as Estojo from './estojo.js?v=df99efb';
-import * as C from './conta.js?v=df99efb';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=df99efb';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=df99efb';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=df99efb';
-import { telaDaAjuda } from './ajuda.mjs?v=df99efb';
-import { retangulosDoQuadro } from './mini.mjs?v=df99efb';
-import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=df99efb';
-import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=df99efb';
-import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=df99efb';
-import { passosDaTela } from './guia.mjs?v=df99efb';
-import * as AS from './assistente.js?v=df99efb';
-import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, transcreverNota, lerFotoIA, editarNota, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, apagarNotaNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=df99efb';
+import * as D from './dados.js?v=12491de';
+import * as T from './telas.js?v=12491de';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=12491de';
+import { cartuchosLiberados } from './recursos.mjs?v=12491de';
+import { apelidoValido } from './apelido.mjs?v=12491de';
+import { codigoDeFalha, lugarDoErro, marcar as marcarPonto } from './falha_codigo.mjs?v=12491de';
+import { abrirCaixa } from './caixa.mjs?v=12491de';
+import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=12491de';
+import { nivelDoVolume, alturas } from './ondas.mjs?v=12491de';
+import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=12491de';
+import * as RR from './roteiro_rascunho.mjs?v=12491de';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=12491de';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=12491de';
+import { ESPECIES } from '../../pets/especies.mjs?v=12491de';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=12491de';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=12491de';
+import * as Estojo from './estojo.js?v=12491de';
+import * as C from './conta.js?v=12491de';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=12491de';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=12491de';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=12491de';
+import { telaDaAjuda } from './ajuda.mjs?v=12491de';
+import { retangulosDoQuadro } from './mini.mjs?v=12491de';
+import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=12491de';
+import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=12491de';
+import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=12491de';
+import { passosDaTela } from './guia.mjs?v=12491de';
+import * as AS from './assistente.js?v=12491de';
+import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, transcreverNota, lerFotoIA, editarNota, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, apagarNotaNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=12491de';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -1941,9 +1941,11 @@ function abrirAceite() {
     <label class="linha"><input type="checkbox" data-campo="aceite_marca"> <span>${esc(t('app.cad.aceito'))}<a href="https://flipkin.com.br/termos.html?lang=${esc(linguaAtual())}" target="_blank" rel="noopener">${esc(t('app.cad.aceito_termos_link'))}</a>${esc(t('app.cad.aceito_e'))}<a href="https://flipkin.com.br/privacidade.html?lang=${esc(linguaAtual())}" target="_blank" rel="noopener">${esc(t('app.cad.aceito_link'))}</a>.</span></label>
     <button class="btn cheio" data-acao="aceite_ok" disabled>${esc(t('app.aceite.botao'))}</button>
     <button class="btn ghost cheio" data-acao="aceite_sair">${esc(t('app.aceite.sair'))}</button>
+    <div class="aceite-rodape">
     <p class="fraco aceite-apoio" id="aceiteApoio">${esc(t('app.aceite.apoio'))}</p>
     <button class="as-ajuda aceite-ajuda" data-acao="aceite_ajuda" aria-expanded="false" aria-controls="aceiteAjuda" aria-label="${esc(t('app.assistente.ajuda_rotulo'))}">?</button>
-    <p class="fraco aceite-apoio" id="aceiteAjuda" hidden>${esc(t('app.ajuda.tela.aceite.intro'))}</p>`;
+    <p class="fraco aceite-apoio" id="aceiteAjuda" hidden>${esc(t('app.ajuda.tela.aceite.intro'))}</p>
+    </div>`;   // o rodapé é SEMPRE o último filho visível: a centralização vertical da .cad usa :last-child, e um último filho hidden empurrava o aviso para o fim da tela
   for (const x of [...$('#app').children, ...document.body.children]) if (x !== el && x !== $('#app') && !x.inert && x.tagName !== 'SCRIPT') { x.inert = true; x.setAttribute('data-aceite-inert', ''); }
   el.querySelector('#aceiteTitulo').focus();
 }

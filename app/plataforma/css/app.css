@@ -251,7 +251,7 @@ button.cartao{cursor:pointer}
 .cad .ou::before,.cad .ou::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.25)}
 .cad-exemplo{margin-top:10px;background:none;border:0;color:#d8d3f7;font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:4px;padding:14px 8px;min-height:44px;cursor:pointer;align-self:center}
 .cad h1{margin:0;font:24px var(--titulo);color:#fff}.cad h1.grande{font-size:24px;line-height:1.15}
-.cad .aceite-apoio{color:#d8d3f7}.cad .aceite-ajuda{width:44px;height:44px;align-self:center}.cad .aceite-ajuda:active{background:rgba(255,255,255,.2)}   /* aviso de aceite (#1018): alvo de 44px, contraste AA */
+.cad .aceite-rodape{display:flex;flex-direction:column;gap:12px}.cad .aceite-apoio{color:#d8d3f7}.cad .aceite-ajuda{width:44px;height:44px;align-self:center}.cad .aceite-ajuda:active{background:rgba(255,255,255,.2)}   /* aviso de aceite (#1018): alvo de 44px, contraste AA */
 .cad input[type=checkbox]{width:20px;height:20px;accent-color:var(--am)}
 select.lcdin{appearance:none}
 textarea.lcdin{height:auto;padding:10px 12px;resize:vertical}
