@@ -1245,7 +1245,7 @@ function quadroPainel() {
   document.getElementById('recordes').innerHTML = R.map(([a, b]) => `<div class="kpi"><b>${esc_(a)}</b><span>${esc_(b)}</span></div>`).join('');
 }
 
-// ---------- link que já liga o app: ...#api=<endereço com a chave> (vem do /traca link e do botão do Telegram) ----------
+// ---------- link que já liga o app: ...#api=<endereço com a chave> (vem do link do app de hoje e do botão do Telegram) ----------
 
 // Dentro do Telegram (botão "Traça"): ocupa a tela toda.
 addEventListener('load', () => { try { const tw = window.Telegram && Telegram.WebApp; if (tw) { tw.ready(); tw.expand(); } } catch (e) { /* fora do Telegram */ } });

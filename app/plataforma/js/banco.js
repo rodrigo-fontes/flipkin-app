@@ -1,10 +1,10 @@
 // FlipKin · o app lendo do banco (Issue #126). A função `plataforma` do Supabase devolve o estado de todos os roteiros
-// (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link da /traca),
+// (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link do app de hoje),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=6fa6be7';
-import { codigoDePais } from './paises.mjs?v=6fa6be7';
-import { codigoDeFalha } from './falha_codigo.mjs?v=6fa6be7';
+import { PAGINA_FOTO } from './exemplo.mjs?v=06f799f';
+import { codigoDePais } from './paises.mjs?v=06f799f';
+import { codigoDeFalha } from './falha_codigo.mjs?v=06f799f';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -45,7 +45,7 @@ export function lerChave(local = globalThis.location, armazem = globalThis.local
   } catch (e) { /* sem armazenamento: só a chave do link, se houver */ }
   return chave && /^[0-9a-f]{64}$/.test(chave) ? { chave, banco: BANCOS[banco] ? banco : 'teste' } : null;
 }
-// A pessoa cola em Ajustes o link que a /traca manda (ou só a chave). Devolve o acesso, ou null se não houver chave.
+// Lê a chave de um texto colado (o link do app de hoje ou só a chave). Devolve o acesso, ou null se não houver chave.
 export function guardarChave(texto, banco = 'teste', armazem = globalThis.localStorage) {
   const v = String(texto || '').trim(), m = v.match(/^([0-9a-f]{64})$/) || v.match(/[?&#]t=([0-9a-f]{64})\b/) || v.match(/[#&]chave=([0-9a-f]{64})\b/);
   if (!m) return null;
