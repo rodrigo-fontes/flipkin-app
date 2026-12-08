@@ -1131,3 +1131,8 @@ blockquote.citacao p{margin:0}
 .resumo-livro{margin:4px 0 0;display:flex;gap:6px;flex-wrap:wrap}
 .erro-campo{color:#ff9d8a}
 .novo-rodape{padding:12px 16px 14px}
+/* A IA na citação por foto (#812, 2b): o botão diz, em letra menor, que conta no limite do dia */
+.cf-ia-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.2;min-height:44px;text-align:center}
+.cf-ia-btn small{font:400 11px/1.2 var(--corpo);text-transform:none;letter-spacing:0;opacity:.9}
+.cf-ia-nota{color:var(--am)}
+.cf-passo-ia .voz-caixa p{margin:0}

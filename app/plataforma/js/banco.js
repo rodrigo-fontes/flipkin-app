@@ -2,9 +2,9 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link do app de hoje),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=98ceebc';
-import { codigoDePais } from './paises.mjs?v=98ceebc';
-import { codigoDeFalha } from './falha_codigo.mjs?v=98ceebc';
+import { PAGINA_FOTO } from './exemplo.mjs?v=a566e3f';
+import { codigoDePais } from './paises.mjs?v=a566e3f';
+import { codigoDeFalha } from './falha_codigo.mjs?v=a566e3f';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -141,6 +141,12 @@ export const editarNota = gravar('nota_editar');     // { nota, texto } → { ok
 // Nota por voz (#811), só com a sessão: { audio (base64), mime } → { texto } ou { erro: consentimento (faltam) | limite (max) | teto |
 // desligada | vazio | transcricao }. O áudio vai neste pedido e não fica em lugar nenhum: nem aqui, nem no servidor.
 export const transcreverNota = (acesso, valor, buscar = globalThis.fetch) => pedir(acesso, { acao: 'nota_voz_transcrever', valor }, buscar).then((d) => {
+  if (!d.resultado || typeof d.resultado !== 'object') throw Object.assign(new Error('banco'), { codigo: 'rede', status: undefined, motivo: 'sem_resultado' });
+  return d.resultado;
+});
+// Citação por foto com IA (#812, etapa 2b), só com a sessão: { imagem (base64 do RECORTE), mime, rascunho? } → { texto } ou { erro: consentimento |
+// menor | limite (max) | teto | desligada | vazio | longa (max) | leitura }. A imagem vai neste pedido e não fica em lugar nenhum.
+export const lerFotoIA = (acesso, valor, buscar = globalThis.fetch) => pedir(acesso, { acao: 'citacao_foto_ia', valor }, buscar).then((d) => {
   if (!d.resultado || typeof d.resultado !== 'object') throw Object.assign(new Error('banco'), { codigo: 'rede', status: undefined, motivo: 'sem_resultado' });
   return d.resultado;
 });

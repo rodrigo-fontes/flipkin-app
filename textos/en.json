@@ -2334,15 +2334,15 @@
         },
         "u_foto": {
           "t": "Step 1: the photo",
-          "d": "Choose the book and tap Take photo or Choose from gallery. It is read on your device, without AI, and the photo is not kept anywhere. If the page already has a highlighted passage or a Kindle selection, it comes marked. If the reading is poor, a warning appears: tap Take another photo, with the page straight, up close and without glare."
+          "d": "Choose the book and tap Take photo or Choose from gallery. It is read on your device, without AI, and the photo is not kept anywhere. If the page already has a highlighted passage or a Kindle selection, it comes marked. If the reading is poor, a warning appears: tap Take another photo, with the page straight, up close and without glare, or Try with AI (optional). Before anything is sent, a screen tells you: only the crop around the passage goes to Google to be read, FlipKin does not keep the photo, Google keeps logs for up to 55 days and does not train on it, and each send counts toward your limit of 20 AI photos a day. Adults only, with your AI consent. Cancel goes back without sending anything; if the AI cannot read it, the screen says why (daily limit, AI off, no connection…)."
         },
         "u_marcar": {
           "t": "Step 2: mark",
-          "d": "Touch and hold a word and drag: the mark grows word by word; starting on a marked word removes it. With a mouse, the word under the pointer gets lighter before you press. Without dragging: open the Word list and tap the first and the last word (on a keyboard, arrows move and Shift with the arrows grows or shrinks), or use + and − at the start and at the end. If the passage reads poorly, tap Mark another passage or Take another photo. Then tap Check."
+          "d": "Touch and hold a word and drag: the mark grows word by word; starting on a marked word removes it. With a mouse, the word under the pointer gets lighter before you press. Without dragging: open the Word list and tap the first and the last word (on a keyboard, arrows move and Shift with the arrows grows or shrinks), or use + and − at the start and at the end. If the passage reads poorly, tap Mark another passage, Take another photo or Try with AI (the notice screen is the one from step 1). Then tap Check."
         },
         "u_conferir": {
           "t": "Step 3: check",
-          "d": "The box shows the text that was read, and it cannot be edited. Uncertain words are highlighted and the automatic fixes (split word joined, verse numbers removed, […]) are in a summary that opens when tapped. If something came out wrong, tap Redo the marking or take another photo. Choose the highlighter color (you can change it later on the Quote wall). If it is right, add the page, chapter or percentage (optional) and tap Finish quote. The maximum is 1,000 characters: above that, mark less."
+          "d": "The box shows the text that was read, and it cannot be edited. Uncertain words are highlighted and the automatic fixes (split word joined, verse numbers removed, […]) are in a summary that opens when tapped. If something came out wrong, tap Redo the marking or take another photo. Check with AI (optional) sends only the crop around the passage, after the notice, and brings back the text it read in place of the on-device reading: compare it with the book, because the AI makes mistakes too, and use Use the on-device reading to undo. Choose the highlighter color (you can change it later on the Quote wall). If it is right, add the page, chapter or percentage (optional) and tap Finish quote. The maximum is 1,000 characters: above that, mark less."
         },
         "n_progresso": {
           "t": "Progress",
@@ -2472,6 +2472,34 @@
       "ajustes_n": {
         "um": "{n} automatic fix",
         "outros": "{n} automatic fixes"
+      },
+      "t_ia": "Check with AI",
+      "tentar_ia": "Try with AI",
+      "conferir_ia": "Check with AI",
+      "ia_conta": "Counts toward your limit of {max} AI photos a day",
+      "ia_sem_conta": "To use AI, sign in to your account.",
+      "ia_aviso_titulo": "Before sending the photo",
+      "ia_aviso_texto": "I will send the AI only the crop of the photo around the passage, so it can read the text. If the device has already read some text, it may go along (up to 1000 characters) as a hint. FlipKin does not keep the photo or the crop anywhere.",
+      "ia_aviso_google": "The crop goes to Google only to be read. Google keeps logs for up to 55 days to detect abuse and does not use the photo for training.",
+      "ia_conta_texto": "Each send counts toward your limit of {max} AI photos a day, together with the bot's.",
+      "ia_aviso_aceite": "Your consent for AI is missing. By sending, you accept; you can withdraw it any time in Settings.",
+      "ia_enviar": "Send the crop",
+      "ia_aceitar_enviar": "Accept and send",
+      "ia_enviando": "The AI is reading the crop…",
+      "ia_voltar": "Back",
+      "ia_lido": "Text read by the AI. Compare it with the book before finishing: it can make mistakes too.",
+      "ia_voltar_leitura": "Use the on-device reading",
+      "ia_erro": {
+        "desligada": "AI reading is switched off for now. You can go back and carry on without it.",
+        "menor": "AI reading is only for adults. You can go back and carry on without it.",
+        "consentimento": "Your consent for AI is missing. Tap Try again and accept to send.",
+        "limite": "You reached the limit of {max} AI photos today. There are more tomorrow; for today, carry on without AI.",
+        "teto": "The AI rests until the month turns. You can go back and carry on without it.",
+        "vazio": "The AI did not find text in this photo either. Take another photo, with the page straight, close up and well lit.",
+        "longa": "The passage is over {max} characters, the quote maximum. Photograph a smaller piece.",
+        "leitura": "The AI could not read it now. Try again or take another photo. If it failed, the photo was not counted in the limit.",
+        "rede": "No connection right now. The photo is still here: try again.",
+        "sessao": "Your login expired. Sign in again and try once more."
       }
     }
   },

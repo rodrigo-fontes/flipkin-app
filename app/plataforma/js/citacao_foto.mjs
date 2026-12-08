@@ -4,7 +4,7 @@
 // o trecho que a foto já traz marcado (grifo ou seleção do Kindle) e as palavras em dúvida no texto conferido.
 //
 // A FOTO NÃO É GUARDADA: nada aqui escreve em cache, service worker, IndexedDB ou localStorage, nem em log.
-import { aplicarArrasto, intervalo, moverPonta, palavrasEmOrdem, textoDoTrecho, TETO } from './leitura_foto.mjs?v=98ceebc';
+import { aplicarArrasto, intervalo, moverPonta, palavrasEmOrdem, textoDoTrecho, TETO } from './leitura_foto.mjs?v=a566e3f';
 
 // ---------- Passos ----------
 export const PASSOS = Object.freeze(['foto', 'marcar', 'conferir']);
@@ -193,4 +193,28 @@ export function recorteDoTexto(linhas, largura, altura, margem = 0.04) {
   const m = Math.round(Math.max(largura, altura) * margem);
   const x = Math.max(0, x0 - m), y = Math.max(0, y0 - m);
   return { x, y, w: Math.min(largura, x1 + m) - x, h: Math.min(altura, y1 + m) - y };
+}
+
+// ---------- A IA lê só o recorte (#812, etapa 2b) ----------
+// O que vai à IA é o recorte da foto em volta do trecho marcado (com uma linha de margem), nunca a página inteira; sem marcação,
+// o texto lido; sem texto lido, a foto toda. Lado maior limitado, para o recorte ser leve (JPEG de poucas centenas de KB).
+export const IA_LADO_MAX = 1600;
+export const IA_ERROS = Object.freeze(['desligada', 'menor', 'consentimento', 'limite', 'teto', 'vazio', 'longa', 'leitura', 'rede', 'sessao']);
+export function recorteParaIA(linhas, marcadas, largura, altura) {
+  const todas = palavrasEmOrdem(linhas || []).filter((p) => p.caixa);
+  const alvo = todas.filter((p) => marcadas && marcadas.has(p.id));
+  const usar = alvo.length ? alvo : todas;
+  if (!usar.length) return { x: 0, y: 0, w: largura, h: altura, k: Math.min(1, IA_LADO_MAX / Math.max(largura, altura, 1)) };
+  const hs = usar.map((p) => p.caixa.h).sort((a, b) => a - b), m = Math.round(hs[Math.floor(hs.length / 2)] || 20);
+  const x0 = Math.min(...usar.map((p) => p.caixa.x)), y0 = Math.min(...usar.map((p) => p.caixa.y));
+  const x1 = Math.max(...usar.map((p) => p.caixa.x + p.caixa.w)), y1 = Math.max(...usar.map((p) => p.caixa.y + p.caixa.h));
+  const x = Math.max(0, Math.floor(x0 - m)), y = Math.max(0, Math.floor(y0 - m));
+  const w = Math.min(largura, Math.ceil(x1 + m)) - x, h = Math.min(altura, Math.ceil(y1 + m)) - y;
+  return { x, y, w, h, k: Math.min(1, IA_LADO_MAX / Math.max(w, h, 1)) };
+}
+// O erro do servidor (ou da rede) que a tela sabe explicar; qualquer outro vira "leitura".
+export function erroDaIA(r, e) {
+  if (e) return e.codigo === 'sessao' ? 'sessao' : 'rede';
+  const c = r && r.erro;
+  return IA_ERROS.includes(c) ? c : 'leitura';
 }

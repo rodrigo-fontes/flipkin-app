@@ -2334,15 +2334,15 @@
         },
         "u_foto": {
           "t": "Passo 1: a foto",
-          "d": "Escolha o livro e toque em Tirar foto ou Escolher da galeria. A leitura é feita no seu aparelho, sem IA, e a foto não fica guardada em lugar nenhum. Se a página já tiver um trecho grifado ou selecionado no Kindle, ele já vem marcado. Se a leitura ficar ruim, aparece um aviso: toque em Tirar outra foto, com a página reta, de perto e sem reflexo."
+          "d": "Escolha o livro e toque em Tirar foto ou Escolher da galeria. A leitura é feita no seu aparelho, sem IA, e a foto não fica guardada em lugar nenhum. Se a página já tiver um trecho grifado ou selecionado no Kindle, ele já vem marcado. Se a leitura ficar ruim, aparece um aviso: toque em Tirar outra foto, com a página reta, de perto e sem reflexo, ou em Tentar com a IA (opcional). Antes de enviar, uma tela avisa: só o recorte do trecho vai ao Google para ser lido, o FlipKin não guarda a foto, o Google guarda registros por até 55 dias sem treinar com ela, e cada envio conta no limite de 20 fotos por IA do dia. É só para maiores de idade e com o aceite da IA. Cancelar volta sem enviar nada; se a IA não puder ler, a tela diz o motivo (limite do dia, IA desligada, sem conexão…)."
         },
         "u_marcar": {
           "t": "Passo 2: marcar",
-          "d": "Toque e segure numa palavra e arraste: a marcação avança palavra por palavra; começar numa palavra marcada tira. Com o mouse, a palavra sob o cursor fica mais clara antes de apertar. Sem arrastar: abra a Lista de palavras e toque na primeira e na última palavra (no teclado, setas andam e Shift com as setas aumenta ou diminui), ou use + e − no começo e no fim. Se a leitura do trecho ficar ruim, toque em Marcar outro trecho ou Tirar outra foto. Depois, toque em Conferir."
+          "d": "Toque e segure numa palavra e arraste: a marcação avança palavra por palavra; começar numa palavra marcada tira. Com o mouse, a palavra sob o cursor fica mais clara antes de apertar. Sem arrastar: abra a Lista de palavras e toque na primeira e na última palavra (no teclado, setas andam e Shift com as setas aumenta ou diminui), ou use + e − no começo e no fim. Se a leitura do trecho ficar ruim, toque em Marcar outro trecho, Tirar outra foto ou Tentar com a IA (a tela do aviso é a do passo 1). Depois, toque em Conferir."
         },
         "u_conferir": {
           "t": "Passo 3: conferir",
-          "d": "A caixa mostra o texto lido, que não dá para editar. Palavras em dúvida aparecem destacadas e os ajustes automáticos (palavra partida juntada, versículos tirados, […]) ficam num resumo que abre ao tocar. Se algo saiu errado, toque em Refazer a marcação ou tire outra foto. Escolha a cor do marca-texto (dá para trocar depois no mural). Se está certo, informe a página, o capítulo ou a porcentagem (opcional) e toque em Concluir citação. O máximo é 1.000 caracteres: passou disso, diminua a marcação."
+          "d": "A caixa mostra o texto lido, que não dá para editar. Palavras em dúvida aparecem destacadas e os ajustes automáticos (palavra partida juntada, versículos tirados, […]) ficam num resumo que abre ao tocar. Se algo saiu errado, toque em Refazer a marcação ou tire outra foto. Conferir com a IA (opcional) manda só o recorte do trecho, depois do aviso, e traz o texto que ela leu no lugar da leitura do aparelho: compare com o livro, porque a IA também erra, e use Usar a leitura do aparelho para desfazer. Escolha a cor do marca-texto (dá para trocar depois no mural). Se está certo, informe a página, o capítulo ou a porcentagem (opcional) e toque em Concluir citação. O máximo é 1.000 caracteres: passou disso, diminua a marcação."
         },
         "n_progresso": {
           "t": "Progresso",
@@ -2472,6 +2472,34 @@
       "ajustes_n": {
         "um": "{n} ajuste automático",
         "outros": "{n} ajustes automáticos"
+      },
+      "t_ia": "Conferir com a IA",
+      "tentar_ia": "Tentar com a IA",
+      "conferir_ia": "Conferir com a IA",
+      "ia_conta": "Conta no limite de {max} fotos por IA do dia",
+      "ia_sem_conta": "Para usar a IA, entre com a sua conta.",
+      "ia_aviso_titulo": "Antes de enviar a foto",
+      "ia_aviso_texto": "Vou mandar à IA só o recorte da foto em volta do trecho, para ela ler o texto. Se o aparelho já tiver lido algum texto, ele pode ir junto (até 1000 caracteres), como pista. O FlipKin não guarda a foto, nem o recorte, em lugar nenhum.",
+      "ia_aviso_google": "O recorte vai ao Google só para ser lido. O Google guarda registros por até 55 dias para detectar abuso, sem usar a foto para treinar.",
+      "ia_conta_texto": "Cada envio conta no seu limite de {max} fotos por IA por dia, junto com as do bot.",
+      "ia_aviso_aceite": "Falta o seu aceite da IA. Ao enviar, você aceita; dá para retirar quando quiser em Ajustes.",
+      "ia_enviar": "Enviar o recorte",
+      "ia_aceitar_enviar": "Aceitar e enviar",
+      "ia_enviando": "A IA está lendo o recorte…",
+      "ia_voltar": "Voltar",
+      "ia_lido": "Texto lido pela IA. Compare com o livro antes de concluir: ela também pode errar.",
+      "ia_voltar_leitura": "Usar a leitura do aparelho",
+      "ia_erro": {
+        "desligada": "A leitura por IA está desligada por enquanto. Você pode voltar e seguir sem ela.",
+        "menor": "A leitura por IA é só para maiores de idade. Você pode voltar e seguir sem ela.",
+        "consentimento": "Falta o seu aceite da IA. Toque em Tentar de novo e aceite para enviar.",
+        "limite": "Você chegou ao limite de {max} fotos por IA hoje. Amanhã tem mais; por hoje, siga sem a IA.",
+        "teto": "A IA descansa até o mês virar. Você pode voltar e seguir sem ela.",
+        "vazio": "A IA também não achou texto nesta foto. Tire outra foto, com a página reta, de perto e com boa luz.",
+        "longa": "O trecho passa de {max} caracteres, o máximo da citação. Fotografe um pedaço menor.",
+        "leitura": "A IA não conseguiu ler agora. Tente de novo ou tire outra foto. Se não deu certo, a foto não foi contada no limite.",
+        "rede": "Sem conexão agora. A foto continua aqui: tente de novo.",
+        "sessao": "O seu login venceu. Entre de novo e tente outra vez."
       }
     }
   },
