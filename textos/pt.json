@@ -1486,7 +1486,9 @@
     "aceite": {
       "titulo": "Termos de uso e política de privacidade",
       "texto": "Antes de continuar, leia os termos de uso e a política e confirme que está de acordo. É um toque só.",
-      "botao": "Continuar"
+      "botao": "Continuar",
+      "sair": "Sair",
+      "apoio": "Se preferir, saia agora. Você poderá voltar e aceitar depois."
     },
     "assistente": {
       "opcional": "Opcional",
@@ -2018,6 +2020,10 @@
         "ajustes": {
           "t": "Ajustes",
           "intro": "Tudo o que você pode configurar: conta, língua, pet, meta, Telegram e os seus dados."
+        },
+        "aceite": {
+          "t": "Aviso dos termos",
+          "intro": "Para continuar usando o FlipKin, precisamos que você aceite os termos e a política. Não quer agora? Toque em Sair e volte quando quiser."
         }
       },
       "item": {
@@ -2364,6 +2370,10 @@
         "n_rascunho": {
           "t": "Rascunho",
           "d": "O que você preenche fica salvo neste aparelho. Ao voltar, o FlipKin pergunta se você quer continuar de onde parou ou descartar. Sair com rascunho pede confirmação."
+        },
+        "a_aviso": {
+          "t": "Continuar ou sair",
+          "d": "Continuar libera o uso; Sair só encerra a sessão neste aparelho, sem apagar sua conta nem seus dados salvos. Ao voltar, o aviso aparece de novo."
         }
       }
     },

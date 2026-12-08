@@ -1,33 +1,33 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=0ca8c30';
-import * as T from './telas.js?v=0ca8c30';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=0ca8c30';
-import { cartuchosLiberados } from './recursos.mjs?v=0ca8c30';
-import { apelidoValido } from './apelido.mjs?v=0ca8c30';
-import { codigoDeFalha, lugarDoErro, marcar as marcarPonto } from './falha_codigo.mjs?v=0ca8c30';
-import { abrirCaixa } from './caixa.mjs?v=0ca8c30';
-import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=0ca8c30';
-import { nivelDoVolume, alturas } from './ondas.mjs?v=0ca8c30';
-import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=0ca8c30';
-import * as RR from './roteiro_rascunho.mjs?v=0ca8c30';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=0ca8c30';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=0ca8c30';
-import { ESPECIES } from '../../pets/especies.mjs?v=0ca8c30';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=0ca8c30';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=0ca8c30';
-import * as Estojo from './estojo.js?v=0ca8c30';
-import * as C from './conta.js?v=0ca8c30';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=0ca8c30';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=0ca8c30';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=0ca8c30';
-import { telaDaAjuda } from './ajuda.mjs?v=0ca8c30';
-import { retangulosDoQuadro } from './mini.mjs?v=0ca8c30';
-import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=0ca8c30';
-import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=0ca8c30';
-import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=0ca8c30';
-import { passosDaTela } from './guia.mjs?v=0ca8c30';
-import * as AS from './assistente.js?v=0ca8c30';
-import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, transcreverNota, lerFotoIA, editarNota, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, apagarNotaNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=0ca8c30';
+import * as D from './dados.js?v=d3b9286';
+import * as T from './telas.js?v=d3b9286';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=d3b9286';
+import { cartuchosLiberados } from './recursos.mjs?v=d3b9286';
+import { apelidoValido } from './apelido.mjs?v=d3b9286';
+import { codigoDeFalha, lugarDoErro, marcar as marcarPonto } from './falha_codigo.mjs?v=d3b9286';
+import { abrirCaixa } from './caixa.mjs?v=d3b9286';
+import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=d3b9286';
+import { nivelDoVolume, alturas } from './ondas.mjs?v=d3b9286';
+import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=d3b9286';
+import * as RR from './roteiro_rascunho.mjs?v=d3b9286';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=d3b9286';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=d3b9286';
+import { ESPECIES } from '../../pets/especies.mjs?v=d3b9286';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=d3b9286';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=d3b9286';
+import * as Estojo from './estojo.js?v=d3b9286';
+import * as C from './conta.js?v=d3b9286';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=d3b9286';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=d3b9286';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=d3b9286';
+import { telaDaAjuda } from './ajuda.mjs?v=d3b9286';
+import { retangulosDoQuadro } from './mini.mjs?v=d3b9286';
+import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=d3b9286';
+import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=d3b9286';
+import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=d3b9286';
+import { passosDaTela } from './guia.mjs?v=d3b9286';
+import * as AS from './assistente.js?v=d3b9286';
+import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, transcreverNota, lerFotoIA, editarNota, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, apagarNotaNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=d3b9286';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -1827,11 +1827,13 @@ const ACOES = {
     painelLido = false; T.usarPainel(null); aceitesLidos = false; T.usarAceites(null);   // outra conta não herda o painel do dono (#574)
     V.cad = null; abrirCadastro(); if (estava) aviso(t('app.conta.saiu'));
   },
-  desconectar: () => { RR.descartar(localStorage); V.novo = null; contaInfo = null; limparFichas(); esquecerChave(); C.esquecerSessao(); tgEstado.ligado = null; tgEstado.esperando = false; clearInterval(tgTimer); acesso = null; E = D.recomecar(); E.especies = ESPECIES.map((e) => e.id); noBanco = null; alinharConsole(); V.aba = 'painel'; V.sub = null; desenhar(); aviso(t('app.ajustes.desconectado')); },
+  desconectar: () => { fecharAceite(); RR.descartar(localStorage); V.novo = null; contaInfo = null; limparFichas(); esquecerChave(); C.esquecerSessao(); tgEstado.ligado = null; tgEstado.esperando = false; clearInterval(tgTimer); acesso = null; E = D.recomecar(); E.especies = ESPECIES.map((e) => e.id); noBanco = null; alinharConsole(); V.aba = 'painel'; V.sub = null; desenhar(); aviso(t('app.ajustes.desconectado')); },
   recomecar: () => { E = D.recomecar(); E.especies = ESPECIES.map((e) => e.id); V.aba = 'painel'; V.sub = null; desenhar(); aviso(t('app.ajustes.recomecado')); },
   // cadastro
   cad_exemplo: () => { try { sessionStorage.setItem('fk_exemplo', '1'); } catch (e) { /* sem armazenamento: só vale até recarregar */ } V.cad = null; const el = $('#cad'); if (el) el.remove(); if (location.hash === '#cadastro') history.replaceState(null, '', location.pathname); if (!jaViu()) setTimeout(passeio, 500); },
-  aceite_ok: async () => { if (!$('#aceite [data-campo="aceite_marca"]').checked) return aviso(t('app.cad.falta_termos')); try { await C.aceitarPolitica(acesso); } catch (e) { return aviso(t('app.banco.falhou')); } const el = $('#aceite'); if (el) el.remove(); },
+  aceite_ok: async () => { if (!$('#aceite [data-campo="aceite_marca"]').checked) return aviso(t('app.cad.falta_termos')); try { await C.aceitarPolitica(acesso); } catch (e) { return aviso(t('app.banco.falhou')); } fecharAceite(); },
+  aceite_sair: () => { ACOES.sair(); },
+  aceite_ajuda: (a, bt) => { const h = $('#aceiteAjuda'); if (!h) return; h.hidden = !h.hidden; bt.setAttribute('aria-expanded', String(!h.hidden)); },
   cad_modo: (a) => { V.cad.modo = a === 'registrar' ? 'registrar' : 'entrar'; abrirCadastro(); }, cad_passo: (a) => { V.cad.passo = +a; abrirCadastro(); }, cad_email: async () => { const v = ($('[data-campo="cad_email"]').value || '').trim(); if (!/.+@.+\..+/.test(v)) return marcarErro('[data-campo="cad_email"]', t('app.cad.email_errado')); try { await C.pedirLink(v, V.cad.lingua, bancoDoLink()); V.cad.enviado = true; abrirCadastro(); } catch (e) { aviso(t('app.cad.link_erro')); } },
   cad_google: () => { location.assign(C.urlGoogle(bancoDoLink(), location.href)); },
   cad_lingua: async (a) => { V.cad.lingua = a; await carregarTextos(a); abrirCadastro(); }, cad_idade: (a) => { V.cad.idade = a; abrirCadastro(); }, cad_pet: (a) => { V.cad.pet = a === '1'; abrirCadastro(); },
@@ -1907,11 +1909,38 @@ async function conferirAceite() {
   V.aceiteConferido = true;
   try { const r = await C.situacaoAceite(acesso); if (C.faltaAceite(r)) abrirAceite(); } catch (e) { V.aceiteConferido = false; /* sem rede agora: pergunta de novo na próxima leitura */ }
 }
+// Fecha o aviso: tira do DOM, solta o fundo e zera a conferência (quem sai e volta é perguntado de novo, #1018).
+function fecharAceite() {
+  const el = $('#aceite'); if (el) el.remove();
+  document.querySelectorAll('[data-aceite-inert]').forEach((x) => { x.inert = false; x.removeAttribute('data-aceite-inert'); });
+  V.aceiteConferido = false;
+}
 function abrirAceite() {
-  let el = $('#aceite'); if (!el) { el = document.createElement('div'); el.id = 'aceite'; el.className = 'cad'; $('#app').append(el); }
-  el.innerHTML = `<h1>${esc(t('app.aceite.titulo'))}</h1><p class="fraco">${esc(t('app.aceite.texto'))}</p>
+  let el = $('#aceite');
+  if (!el) {
+    el = document.createElement('div'); el.id = 'aceite'; el.className = 'cad'; $('#app').append(el);
+    // aviso modal: o fundo fica inerte, Esc não faz nada e Tab gira só entre os controles do aviso
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); return; }
+      if (e.key !== 'Tab') return;
+      const fs = [...el.querySelectorAll('a[href],button:not([disabled]),input:not([disabled])')];
+      if (!fs.length) return;
+      const i = fs.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); fs[fs.length - 1].focus(); }
+      else if (!e.shiftKey && (i === fs.length - 1)) { e.preventDefault(); fs[0].focus(); }
+      else if (i < 0) { e.preventDefault(); fs[0].focus(); }
+    });
+  }
+  el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'aceiteTitulo'); el.setAttribute('aria-describedby', 'aceiteTexto aceiteApoio');
+  el.innerHTML = `<h1 id="aceiteTitulo" tabindex="-1">${esc(t('app.aceite.titulo'))}</h1><p class="fraco" id="aceiteTexto">${esc(t('app.aceite.texto'))}</p>
     <label class="linha"><input type="checkbox" data-campo="aceite_marca"> <span>${esc(t('app.cad.aceito'))}<a href="https://flipkin.com.br/termos.html?lang=${esc(linguaAtual())}" target="_blank" rel="noopener">${esc(t('app.cad.aceito_termos_link'))}</a>${esc(t('app.cad.aceito_e'))}<a href="https://flipkin.com.br/privacidade.html?lang=${esc(linguaAtual())}" target="_blank" rel="noopener">${esc(t('app.cad.aceito_link'))}</a>.</span></label>
-    <button class="btn cheio" data-acao="aceite_ok" disabled>${esc(t('app.aceite.botao'))}</button>`;
+    <button class="btn cheio" data-acao="aceite_ok" disabled>${esc(t('app.aceite.botao'))}</button>
+    <button class="btn ghost cheio" data-acao="aceite_sair">${esc(t('app.aceite.sair'))}</button>
+    <p class="fraco aceite-apoio" id="aceiteApoio">${esc(t('app.aceite.apoio'))}</p>
+    <button class="as-ajuda aceite-ajuda" data-acao="aceite_ajuda" aria-expanded="false" aria-controls="aceiteAjuda" aria-label="${esc(t('app.assistente.ajuda_rotulo'))}">?</button>
+    <p class="fraco aceite-apoio" id="aceiteAjuda" hidden>${esc(t('app.ajuda.tela.aceite.intro'))}</p>`;
+  for (const x of [...$('#app').children, ...document.body.children]) if (x !== el && x !== $('#app') && !x.inert && x.tagName !== 'SCRIPT') { x.inert = true; x.setAttribute('data-aceite-inert', ''); }
+  el.querySelector('#aceiteTitulo').focus();
 }
 
 async function lerDoBanco(trocarChave = true) {

@@ -1486,7 +1486,9 @@
     "aceite": {
       "titulo": "Terms of use and privacy policy",
       "texto": "Before you continue, read the terms of use and the policy and confirm you agree. It takes one tap.",
-      "botao": "Continue"
+      "botao": "Continue",
+      "sair": "Sign out",
+      "apoio": "If you prefer, sign out now. You can come back and accept later."
     },
     "assistente": {
       "opcional": "Optional",
@@ -2018,6 +2020,10 @@
         "ajustes": {
           "t": "Settings",
           "intro": "Everything you can configure: account, language, pet, goal, Telegram and your data."
+        },
+        "aceite": {
+          "t": "Terms notice",
+          "intro": "To keep using FlipKin, you need to accept the terms and the policy. Not now? Tap Sign out and come back whenever you like."
         }
       },
       "item": {
@@ -2364,6 +2370,10 @@
         "n_rascunho": {
           "t": "Draft",
           "d": "What you fill in stays saved on this device. When you come back, FlipKin asks whether to pick up where you left off or discard it. Leaving with a draft asks for confirmation."
+        },
+        "a_aviso": {
+          "t": "Continue or sign out",
+          "d": "Continue lets you keep using the app; Sign out only ends the session on this device, without deleting your account or your saved data. When you return, the notice shows again."
         }
       }
     },

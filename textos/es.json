@@ -1486,7 +1486,9 @@
     "aceite": {
       "titulo": "Términos de uso y política de privacidad",
       "texto": "Antes de continuar, lee los términos de uso y la política y confirma que estás de acuerdo. Es un solo toque.",
-      "botao": "Continuar"
+      "botao": "Continuar",
+      "sair": "Salir",
+      "apoio": "Si prefieres, sal ahora. Podrás volver y aceptar después."
     },
     "assistente": {
       "opcional": "Opcional",
@@ -2018,6 +2020,10 @@
         "ajustes": {
           "t": "Ajustes",
           "intro": "Todo lo que puedes configurar: cuenta, idioma, mascota, meta, Telegram y tus datos."
+        },
+        "aceite": {
+          "t": "Aviso de los términos",
+          "intro": "Para seguir usando FlipKin, necesitas aceptar los términos y la política. ¿Ahora no? Toca Salir y vuelve cuando quieras."
         }
       },
       "item": {
@@ -2364,6 +2370,10 @@
         "n_rascunho": {
           "t": "Borrador",
           "d": "Lo que rellenas queda guardado en este dispositivo. Al volver, FlipKin pregunta si quieres seguir donde lo dejaste o descartarlo. Salir con un borrador pide confirmación."
+        },
+        "a_aviso": {
+          "t": "Continuar o salir",
+          "d": "Continuar te deja seguir usando la app; Salir solo cierra la sesión en este dispositivo, sin borrar tu cuenta ni tus datos guardados. Al volver, el aviso aparece de nuevo."
         }
       }
     },
