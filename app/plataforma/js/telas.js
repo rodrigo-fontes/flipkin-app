@@ -1,23 +1,24 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=f91026c';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=f91026c';
-import * as D from './dados.js?v=f91026c';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=f91026c';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=f91026c';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=f91026c';
-import { animacoesLigadas } from './animacoes.mjs?v=f91026c';
-import { sonsLigados } from './sons.mjs?v=f91026c';
-import { esc } from './ui.js?v=f91026c';
-import { logoHtml } from '../marca/logo.mjs?v=f91026c';
-import * as R from './roteiro_rascunho.mjs?v=f91026c';
-import { LUGAR_OK } from './falha_codigo.mjs?v=f91026c';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=f91026c';
-import { ESPECIES } from '../../pets/especies.mjs?v=f91026c';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=f91026c';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=f91026c';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=f91026c';
-import { VERSAO_APP } from './versoes.mjs?v=f91026c';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=546cc23';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=546cc23';
+import * as D from './dados.js?v=546cc23';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=546cc23';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=546cc23';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=546cc23';
+import { animacoesLigadas } from './animacoes.mjs?v=546cc23';
+import { sonsLigados } from './sons.mjs?v=546cc23';
+import { esc } from './ui.js?v=546cc23';
+import { logoHtml } from '../marca/logo.mjs?v=546cc23';
+import { esperaTela } from './espera_tela.mjs?v=546cc23';
+import * as R from './roteiro_rascunho.mjs?v=546cc23';
+import { LUGAR_OK } from './falha_codigo.mjs?v=546cc23';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=546cc23';
+import { ESPECIES } from '../../pets/especies.mjs?v=546cc23';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=546cc23';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=546cc23';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=546cc23';
+import { VERSAO_APP } from './versoes.mjs?v=546cc23';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -1127,7 +1128,7 @@ function cartaoTela() {
       <button class="aj-linha" role="switch" aria-checked="${sons}" data-acao="sons_alternar">${ico('chama', '#c9c2ff')}<span class="aj-txt"><b>${esc(t('app.ajustes.sons'))}</b><small>${esc(t('app.ajustes.sons_texto'))}</small><small>${esc(t(sons ? 'app.ajustes.sons_on' : 'app.ajustes.sons_off'))}</small></span><span class="sw" aria-hidden="true"><i></i></span></button></section>`;
 }
 function ajustes(E) {
-  if (ajCarregando) return `<div class="miolo"><section class="cartao aj-carregando" role="status" aria-live="polite">${logoHtml('completa', { lingua: E.pessoa.lingua, lema: '' })}<p class="fraco">${esc(t('app.ajustes.carregando'))}</p></section></div>`;
+  if (ajCarregando) return `<div class="miolo">${esperaTela({ lingua: E.pessoa.lingua, texto: t('app.ajustes.carregando'), busy: true })}</div>`;
   const c = E.console, banco = E.fonte === 'banco', n = E.nivel, nome = E.pessoa.apelido || E.pessoa.nome || '—';
   const petSt = !c.pilhas ? ['none', 'app.ajustes.st_pet_none', 'app.ajustes.pet_sem_pilhas'] : c.ligado ? ['on', 'app.ajustes.st_pet_on', 'app.ajustes.pet_ligado'] : ['off', 'app.ajustes.st_pet_off', 'app.ajustes.pet_hibernando'];
   const pct = n ? (n.ate == null ? 100 : Math.max(0, Math.min(100, Math.round(((n.pontos - n.de) / Math.max(1, n.ate - n.de)) * 100)))) : 0;

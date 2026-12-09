@@ -147,10 +147,14 @@ main#tela{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 .abrindo{display:flex;flex-direction:column;align-items:center;gap:18px;padding-top:24vh}.abrindo .logo{margin:0}
 .livro-anim .fl{transform-origin:12px 8px;transform-box:view-box}
 .marca-logo{display:flex;flex-direction:column;align-items:center;gap:6px}.marca-logo .lema{margin:0;text-align:center;max-width:100%}.marca-icone{display:inline-flex}
-body:has(.abrindo) .registrar,body:has(#cad) .registrar{display:none}   /* sem o "Li hoje" na espera nem na entrada (não há o que registrar ainda) */   /* tela de espera enquanto o app lê o banco */
+body:has(.abrindo:not(.espera-tela)) .registrar,body:has(#cad) .registrar{display:none}   /* sem o "Li hoje" na espera nem na entrada (não há o que registrar ainda) */   /* tela de espera enquanto o app lê o banco */
 @media (prefers-reduced-motion:no-preference){.livro-anim .fl{animation:folhear 1.6s ease-in-out infinite}.abrindo .bars i{animation:abrindo 1s ease-in-out infinite alternate}.abrindo .bars i:nth-child(2){animation-delay:.15s}.abrindo .bars i:nth-child(3){animation-delay:.3s}.abrindo .bars i:nth-child(4){animation-delay:.45s}}
 @media (prefers-reduced-motion:no-preference){.aj-carregando .bars i{animation:abrindo 1s ease-in-out infinite alternate}.aj-carregando .bars i:nth-child(2){animation-delay:.15s}.aj-carregando .bars i:nth-child(3){animation-delay:.3s}.aj-carregando .bars i:nth-child(4){animation-delay:.45s}}
-.aj-carregando{display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:6vh}.aj-carregando .logo{margin:0}
+.aj-carregando{display:flex;flex-direction:column;align-items:center;gap:18px;padding-top:24vh;background:none;border:0;box-shadow:none}.aj-carregando .logo{margin:0}
+.espera-tela{opacity:0;animation:esp-aparece .01s linear .3s forwards}   /* #1235: só aparece se a espera passar de ~300 ms (não pisca) */
+@keyframes esp-aparece{to{opacity:1}}
+@keyframes esp-fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.abrindo,.aj-carregando{animation:esp-fade .2s linear both}.espera-tela{animation:esp-fade .2s linear .3s both}.livro-anim .fl,.aj-carregando .bars i,.abrindo .bars i{animation:none}}
 @keyframes abrindo{from{opacity:.35}to{opacity:1}}
 @keyframes folhear{0%{transform:scaleX(1);opacity:1}45%{transform:scaleX(-1);opacity:1}85%{transform:scaleX(-1);opacity:1}100%{transform:scaleX(-1);opacity:0}}
 .bars i:nth-child(1){background:var(--am)}.bars i:nth-child(2){background:var(--vd)}.bars i:nth-child(3){background:var(--az)}.bars i:nth-child(4){background:var(--coral)}

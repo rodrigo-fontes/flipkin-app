@@ -2,9 +2,9 @@
 // no git deste repositório desde a #254; nasceu do roteiro-de-leitura-bot) carregada dentro do app.
 // Sem pilhas, ele abre de costas, com as 4 pilhas AA na mesa; tocar nelas põe uma de cada vez, a tampa fecha devagar e ele
 // desvira (virarConsole, a animação dele), desligado. O switch OFF/ON dele liga (acorda) e desliga (hiberna) o pet.
-import * as D from './dados.js?v=f91026c';
-import { t } from './textos.js?v=f91026c';
-import { $, esc, espera, dica, tirarDica, som } from './ui.js?v=f91026c';
+import * as D from './dados.js?v=546cc23';
+import { t } from './textos.js?v=546cc23';
+import { $, esc, espera, dica, tirarDica, som } from './ui.js?v=546cc23';
 
 const CSS_PILHAS = `
 .game .costas .tampa{transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity .6s}
@@ -26,8 +26,8 @@ const CSS_PILHAS = `
 .compart .aa.invertida{transform:rotate(180deg)}`;
 const pilhaHTML = () => `<div class="aa" role="button" tabindex="0" aria-label="${esc(t('app.pilhas.pilha'))}"><span class="rot"><b>AA</b><i></i><span>FLIPKIN 1.5V</span></span><span class="base"></span></div>`;
 
-import { logoHtml } from '../marca/logo.mjs?v=f91026c';
-import { situacaoConsole, definirSituacao, aoCarregar } from './console_carga.mjs?v=f91026c';
+import { esperaTela } from './espera_tela.mjs?v=546cc23';
+import { situacaoConsole, definirSituacao, aoCarregar } from './console_carga.mjs?v=546cc23';
 let f = null, cena = null, ctx = null;   // ctx: { E, salvar, mudou, voltar }
 export function iniciarConsole(contexto) {
   ctx = contexto;
@@ -39,7 +39,7 @@ let consoleRecarregando = () => {};
 let linguaEnviada = '', enviarLingua = () => {};
 function criarConsole() {
   if (f || !ctx) return;
-  f = document.createElement('iframe'); f.className = 'console carregando'; f.title = t('app.abas.console'); f.src = new URL('../console/index.html?v=f91026c', import.meta.url);
+  f = document.createElement('iframe'); f.className = 'console carregando'; f.title = t('app.abas.console'); f.src = new URL('../console/index.html?v=546cc23', import.meta.url);
   // #1138: pronto só depois do load e com a página do console rodando; falha (ou demora demais) mostra mensagem.
   const marcar = (sit) => { if (situacaoConsole() === sit) return; definirSituacao(sit); document.body.classList.toggle('console-pronto', sit === 'pronto'); document.body.classList.toggle('console-falhou', sit === 'falhou'); pintarEspera(); if (ctx) ctx.mudou(sit === 'falhou' ? 'falhou' : 'carga'); };
   definirSituacao('carregando'); document.body.classList.remove('console-pronto', 'console-falhou');
@@ -72,7 +72,7 @@ function pintarEspera() {
   const chave = sit === 'falhou' ? 'falhou' : 'carregando';
   if (espera_.dataset.sit !== chave) {
     espera_.dataset.sit = chave;
-    espera_.innerHTML = `<section class="aj-carregando" role="status" aria-live="polite"${chave === 'carregando' ? ' aria-busy="true"' : ''}>${logoHtml('completa', { lingua: (ctx && ctx.E && ctx.E.pessoa && ctx.E.pessoa.lingua) || 'pt', lema: '' })}<p class="fraco">${esc(t('app.console.' + chave))}</p>${chave === 'falhou' ? `<button type="button" class="btn sm" data-acao="console_de_novo">${esc(t('app.console.tentar_de_novo'))}</button>` : ''}</section>`;
+    espera_.innerHTML = esperaTela({ lingua: (ctx && ctx.E && ctx.E.pessoa && ctx.E.pessoa.lingua) || 'pt', texto: t('app.console.' + chave), busy: chave === 'carregando', extra: chave === 'falhou' ? `<button type="button" class="btn sm" data-acao="console_de_novo">${esc(t('app.console.tentar_de_novo'))}</button>` : '' });
   }
   f.setAttribute('aria-busy', 'true');
   const r = f.getBoundingClientRect(), s = espera_.style;
@@ -203,4 +203,4 @@ export function relerEstadoDoConsole() {
   try { if (f && f.contentWindow) f.contentWindow.postMessage({ tipo: 'flipkin-reler-estado' }, location.origin); } catch (e) { /* console ainda não carregou: ele lê o estado na carga */ }
 }
 // O pet pequeno na tira de LCD do Painel usa o mesmo motor da tela de pontos.
-export { quadro, LARGURA } from '../../pets/motor.mjs?v=f91026c';
+export { quadro, LARGURA } from '../../pets/motor.mjs?v=546cc23';
