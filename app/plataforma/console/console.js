@@ -1141,7 +1141,9 @@ async function enviarGravacao() {
   const origem = conexao;
   bFalar.classList.add('enviando'); progresso(true);
   try {
+    const tConv = Date.now();
     const { b64, wav } = await paraWav(new Blob(pedacos, { type: pedacos[0].type }));
+    diag('converteu', { ms: Date.now() - tConv, gravou_ms: dur });
     // Um pedido só: a função conversa devolve o texto e a voz juntos (o banco guarda só o texto).
     const tEnv = Date.now(); diag('enviando', { kb: Math.round(b64.length * .75 / 1024) });
     if (origem !== conexao) return;
