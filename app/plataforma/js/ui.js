@@ -10,16 +10,37 @@ export const folhaAberta = () => $('#folha').classList.contains('on');
 
 // Aviso curto, no mesmo estilo retrô das dicas.
 // #1211: tempo de leitura. Aviso comum fica >= 4 s (mais se o texto for longo); com DESFAZER, >= 7 s.
-export const AVISO_MIN_MS = 4000, AVISO_ACAO_MS = 7000;
-export function tempoAviso(msg, comAcao) { const lido = 2000 + String(msg || '').length * 55; return Math.max(comAcao ? AVISO_ACAO_MS : AVISO_MIN_MS, Math.min(lido, 9000)); }
-export function aviso(msg) { const el = $('#aviso'); el.textContent = msg; el.classList.add('on'); clearTimeout(aviso.h); aviso.h = setTimeout(() => el.classList.remove('on'), tempoAviso(msg, false)); }
+export const AVISO_MIN_MS = 4000, AVISO_ACAO_MS = 8000;
+export function tempoAviso(msg, comAcao) { const lido = 2000 + String(msg || '').length * 55; return comAcao ? AVISO_ACAO_MS : Math.max(AVISO_MIN_MS, Math.min(lido, 9000)); }
+function limparAviso() { clearTimeout(aviso.h); clearInterval(aviso.i); aviso.cancela?.(); aviso.cancela = null; }
+export function aviso(msg) { const el = $('#aviso'); limparAviso(); el.textContent = msg; el.classList.add('on'); aviso.h = setTimeout(() => el.classList.remove('on'), tempoAviso(msg, false)); }
 
-// Aviso com um botão (ex.: DESFAZER): fica mais tempo na tela e chama `fazer` uma vez.
+// Aviso com um botão (ex.: DESFAZER): 8 s fixos, com barra coral que se esgota na base (#1230).
+// Pausa enquanto toca/segura o aviso ou o foco está no botão e retoma com o tempo restante.
+// Com "Reduzir movimento": sem animação, o botão mostra "DESFAZER (n)" (o número fica fora do rótulo lido: aria-label estável).
 export function avisoComAcao(msg, rotulo, fazer) {
-  const el = $('#aviso'); el.textContent = msg + ' ';
-  const b = document.createElement('button'); b.type = 'button'; b.className = 'aviso-acao'; b.textContent = rotulo;
-  b.addEventListener('click', () => { el.classList.remove('on'); clearTimeout(aviso.h); fazer(); });
-  el.append(b); el.classList.add('on'); clearTimeout(aviso.h); aviso.h = setTimeout(() => el.classList.remove('on'), tempoAviso(msg, true));
+  const el = $('#aviso'); limparAviso(); el.textContent = msg + ' ';
+  const total = tempoAviso(msg, true), calmo = !!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'aviso-acao'; b.setAttribute('aria-label', rotulo);
+  const tx = document.createElement('span'); tx.setAttribute('aria-hidden', 'true'); tx.textContent = rotulo; b.append(tx);
+  const barra = document.createElement('span'); barra.className = 'aviso-barra'; barra.setAttribute('aria-hidden', 'true');
+  barra.style.animationDuration = total + 'ms'; if (calmo) barra.hidden = true;
+  let resta = total, segura = false, foco = false;
+  const fechar = () => { limparAviso(); el.classList.remove('on'); };
+  const mostrar = () => { if (calmo) tx.textContent = rotulo + ' (' + Math.max(0, Math.ceil(resta / 1000)) + ')'; };
+  let ate = Date.now() + resta;
+  const tic = () => { resta = Math.max(0, ate - Date.now()); mostrar(); if (resta <= 0) fechar(); };
+  const comecar = () => { ate = Date.now() + resta; barra.style.animationPlayState = 'running'; clearTimeout(aviso.h); aviso.h = setTimeout(fechar, resta); if (calmo) { clearInterval(aviso.i); aviso.i = setInterval(tic, 250); } };
+  const parar = () => { resta = Math.max(0, ate - Date.now()); barra.style.animationPlayState = 'paused'; clearTimeout(aviso.h); clearInterval(aviso.i); };
+  const ver = () => { if (segura || foco) { if (!aviso.pausado) { aviso.pausado = true; parar(); } } else if (aviso.pausado) { aviso.pausado = false; comecar(); } };
+  aviso.pausado = false;
+  const ctl = new AbortController(); aviso.cancela = () => ctl.abort();
+  const on = (e, f) => el.addEventListener(e, f, { signal: ctl.signal });
+  on('pointerdown', () => { segura = true; ver(); });
+  for (const e of ['pointerup', 'pointercancel', 'pointerleave']) on(e, () => { segura = false; ver(); });
+  on('focusin', () => { foco = true; ver(); }); on('focusout', () => { foco = false; ver(); });
+  b.addEventListener('click', () => { fechar(); fazer(); });
+  el.append(b, barra); el.classList.add('on'); mostrar(); comecar();
 }
 
 // DICA RETRÔ: o padrão de toda ajuda do app (decidido em 05/12). Caixa amarela com borda escura, sombra coral e letras de

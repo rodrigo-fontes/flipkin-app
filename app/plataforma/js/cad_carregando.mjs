@@ -2,7 +2,7 @@
 // Duas histórias: com pet (o ovo chegando com o console) e "só leitura" (a estante sendo arrumada, sem pet nem console).
 // Sempre pelo menos 1 s na tela; a partir de 8 s avisa que está demorando (região role=status própria, vazia até lá, para o leitor de tela anunciar); aos 30 s vira erro; com movimento reduzido tudo fica parado (CSS).
 // A falha mostra o erro e "Tentar de novo". Puro (sem DOM), para o teste de node.
-import { esc } from './ui.js?v=1e481eb';
+import { esc } from './ui.js?v=f91026c';
 
 export const MINIMO_MS = 1000, DEMORA_MS = 8000, TETO_MS = 30000;   // passou do teto, vira erro de rede com "Tentar de novo"
 

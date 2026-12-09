@@ -572,6 +572,10 @@ blockquote.citacao p{margin:0}
 .capa .selo{z-index:4}
 /* Estante de cartuchos (#518): selo do roteiro atual, botão do aviso e caixa de marcar */
 .selo-atual{display:inline-block;margin-left:6px;background:#ffd23f;color:#1d1b3a;border-radius:4px;padding:1px 5px;font:400 9px var(--pixel);letter-spacing:.08em;vertical-align:middle}
+#aviso{overflow:hidden}
+#aviso .aviso-barra{position:absolute;left:0;bottom:0;height:4px;width:100%;background:#e85a3c;transform-origin:left;animation:aviso-barra linear forwards}   /* #1230: esgota em 8 s */
+@keyframes aviso-barra{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){#aviso .aviso-barra{display:none;animation:none}}
 #aviso .aviso-acao{margin-left:8px;background:#1d1b3a;color:#ffd23f;border:0;border-radius:4px;padding:3px 8px;font:inherit;letter-spacing:inherit;cursor:pointer}
 .campo.marca{display:flex;align-items:center;gap:8px;margin:10px 0 14px}
 .campo.marca input{width:20px;height:20px;accent-color:#e85a3c}
