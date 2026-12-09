@@ -2120,7 +2120,7 @@
         },
         "r_lixeira": {
           "t": "Lixeira",
-          "d": "O botão Lixeira, com ícone e nome, logo abaixo dos roteiros, abre os roteiros apagados. Eles ficam guardados por 60 dias e dá para restaurar qualquer um; depois somem de vez. Para jogar um roteiro fora, use o botão vermelho Jogar no lixo do cartucho. Dá também para apagar de vez antes, na própria lixeira. O botão só aparece quando há um roteiro ou algo na lixeira."
+          "d": "O botão Lixeira, com ícone e nome, logo abaixo dos roteiros, abre os roteiros apagados. Eles ficam guardados por {dias} dias e dá para restaurar qualquer um; depois somem de vez. Para jogar um roteiro fora, use o botão vermelho Jogar no lixo do cartucho. Dá também para apagar de vez antes, na própria lixeira. O botão só aparece quando há um roteiro ou algo na lixeira."
         },
         "r_enviar": {
           "t": "Enviar este cartucho",

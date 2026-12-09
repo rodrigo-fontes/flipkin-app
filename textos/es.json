@@ -2120,7 +2120,7 @@
         },
         "r_lixeira": {
           "t": "Papelera",
-          "d": "El botón Papelera, con icono y nombre, justo debajo de tus hojas de ruta, abre las hojas de ruta borradas. Se quedan guardadas 60 días y cualquiera se puede restaurar; después desaparecen del todo. Para tirar una hoja de ruta, usa el botón rojo Tirar a la basura del cartucho. También puedes borrarla antes del todo desde la propia papelera. El botón solo aparece cuando hay una hoja de ruta o algo en la papelera."
+          "d": "El botón Papelera, con icono y nombre, justo debajo de tus hojas de ruta, abre las hojas de ruta borradas. Se quedan guardadas {dias} días y cualquiera se puede restaurar; después desaparecen del todo. Para tirar una hoja de ruta, usa el botón rojo Tirar a la basura del cartucho. También puedes borrarla antes del todo desde la propia papelera. El botón solo aparece cuando hay una hoja de ruta o algo en la papelera."
         },
         "r_enviar": {
           "t": "Enviar este cartucho",
