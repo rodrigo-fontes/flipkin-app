@@ -4,7 +4,14 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--noite);color:var(--tx);font:14px/1.45 var(--corpo)}
 .topo{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px clamp(12px,3vw,28px);background:rgba(29,27,58,.94);border-bottom:1px solid var(--linha);backdrop-filter:blur(6px)}
-.marca{display:flex;align-items:baseline;gap:10px}.marca b{font:20px var(--titulo)}.marca span{font:10px var(--pixel);letter-spacing:.14em;color:var(--lc);text-transform:uppercase}
+/* a logo do app (marca/logo.mjs, variante da barra lateral, #1066): nome inclinado -12° e quatro barras */
+.topo-marca{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.topo-marca .marca{display:flex;align-items:center;gap:8px;transform:skewX(-12deg);transform-origin:left center}
+.topo-marca .palavra{margin:0;font:26px/1 var(--titulo);color:#fff;letter-spacing:.01em}
+.topo-marca .bars{display:flex;gap:3px;height:24px;align-self:center}
+.topo-marca .bars i{display:block;width:5px;height:100%}
+.topo-marca .bars i:nth-child(1){background:var(--am)}.topo-marca .bars i:nth-child(2){background:var(--vd)}.topo-marca .bars i:nth-child(3){background:var(--az)}.topo-marca .bars i:nth-child(4){background:var(--coral)}
+.topo-marca .rotulo{font:10px var(--pixel);letter-spacing:.14em;color:var(--lc);text-transform:uppercase}
 .barra-acoes{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 14px;border:0;border-radius:10px;background:var(--am);color:var(--noite);font:10px var(--pixel);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--tx);border:2px solid var(--lc)}
