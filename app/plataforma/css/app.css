@@ -21,7 +21,7 @@ main::-webkit-scrollbar{display:none}
 .topo small{display:block;margin-top:2px;font-size:12.5px;color:var(--lc)}
 .av{width:36px;height:36px;border-radius:10px;background:var(--tinta);display:grid;place-items:center;font:11px var(--pixel);color:var(--lc);border:0}
 .voltar{border:0;background:none;color:var(--lc);font:22px var(--titulo);padding:0 4px 0 0;line-height:1}
-.miolo{padding:4px 16px 150px;display:flex;flex-direction:column;gap:11px}
+.miolo{padding:4px 16px 28px;display:flex;flex-direction:column;gap:8px}
 .cartao{background:rgba(255,255,255,.06);border:1.5px solid rgba(201,194,255,.18);border-radius:16px;padding:13px 14px}
 .rot{margin:0 0 6px;font:10px var(--pixel);letter-spacing:.14em;color:var(--lc)}
 .forte{font-weight:600;font-size:15px}
@@ -230,7 +230,7 @@ p,h1,h2,.dica,.fraco{text-wrap:pretty}
 button.cartao{cursor:pointer}
 .grade3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .grande{font:34px var(--titulo);color:var(--am)}
-.barras{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:96px}
+.barras{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:72px}
 .barras div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}
 .barras span{display:block;width:100%;max-width:22px;border-radius:4px 4px 2px 2px;background:var(--lilas)}
 .barras span.hoje{background:var(--am)}
@@ -332,7 +332,7 @@ textarea.lcdin{height:auto;padding:10px 12px;resize:vertical}
   .par{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .grade2,.grade4{grid-template-columns:repeat(4,1fr);gap:16px}
   .capas{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:22px 16px}
-  .barras{height:140px}
+  .barras{height:104px}
   .miolo.roteiro.com-cartuchos{display:grid;grid-template-columns:168px minmax(0,1fr);align-items:start;column-gap:24px}
   .miolo.roteiro.com-cartuchos>*{grid-column:2}
   .miolo.roteiro.com-cartuchos>.cartuchos{grid-column:1;grid-row:1 / span 30;flex-direction:column;position:sticky;top:0;padding:0 6px 0 0;gap:18px;max-height:calc(100vh - 24px);overflow-y:auto;scrollbar-width:thin}
@@ -455,7 +455,8 @@ button.cartao:hover{border-color:rgba(255,210,63,.6)}
 .tile.com-icone b{margin-top:0;font-size:16px;line-height:1.2}
 .pct-grande{font:22px var(--titulo);color:var(--am)}
 .faltam{margin-top:6px;font:10px var(--pixel);letter-spacing:.08em;color:var(--am)}
-.heroi .anel{flex:none}
+.heroi .anel{flex:none;width:80px;height:80px}
+.heroi{padding:10px 12px}
 .lendo-agora .capa-mini{width:64px;height:90px}
 .lendo-agora .forte{font:18px var(--titulo)}
 .convite-meta{display:flex;align-items:center;gap:12px}
@@ -1146,3 +1147,36 @@ blockquote.citacao p{margin:0}
 .cf-ia-btn small{font:400 11px/1.2 var(--corpo);text-transform:none;letter-spacing:0;opacity:.9}
 .cf-ia-nota{color:var(--am)}
 .cf-passo-ia .voz-caixa p{margin:0}
+
+/* #1033: compacta tamanhos (nada some): tiles, cartões e capa do pet mais baixos */
+.tile{padding:8px 10px}
+.tile.com-icone{padding:7px 9px}
+.cartao{padding:10px 12px}
+.heroi .grande{font-size:26px}
+.lendo-agora .capa-mini{width:46px!important;height:64px!important}
+.miolo>.cartao,.miolo>.heroi{margin:0}
+.barras{height:60px}
+@media (min-width:1100px){.barras{height:84px}}
+.lcdtira{padding:6px 10px;gap:10px}.lcdtira canvas{width:66px;height:48px}.lcdtira span{font-size:12px}
+.cartao .barra.fina{margin-bottom:2px}
+.topo{padding-top:14px;padding-bottom:6px}
+.miolo{padding-bottom:16px;gap:7px}
+.tile.com-icone{padding:5px 8px}
+.cartao{padding:8px 12px}
+/* Roteiro (#1033): cartuchos e caixinhas mais compactos */
+.cartuchos button{flex-basis:84px}.cartuchos button svg{width:84px}
+.cartuchos{padding-bottom:2px}
+.lixeira-linha{margin:-8px 0 0}
+@media (min-width:1100px){
+  .miolo.roteiro.com-cartuchos{grid-template-columns:120px minmax(0,1fr)}
+  .miolo.roteiro.com-cartuchos>.cartuchos{gap:10px}
+  .miolo.roteiro.com-cartuchos>.cartuchos button svg{max-width:120px}
+}
+.caixinha{padding:6px 8px;gap:2px}
+.item{padding:3px 0}
+.secao{margin-bottom:4px}
+.secoes{gap:7px}
+.novo-roteiro-primario{margin-top:4px}
+@media (min-width:1100px){.topo{padding-top:16px;padding-bottom:8px}}
+.item{padding:2px 0}
+@media (min-width:1100px){.miolo.roteiro.com-cartuchos{row-gap:0}.miolo.roteiro.com-cartuchos>*:not(.cartuchos){margin-bottom:7px}}
