@@ -2,7 +2,7 @@
 // token de uso único no fragmento do endereço (#entrar=…), o app o troca por uma sessão (função `conta`) e a guarda só neste
 // aparelho. O bot e o app se ligam por um botão: o app pede um código curto (função `vinculo`) e abre o Telegram com ele.
 // Tudo aqui é puro: o `fetch` e o armazenamento entram como argumento, para testar sem rede.
-import { BANCOS } from './banco.js?v=e3bf0e0';
+import { BANCOS } from './banco.js?v=2e09d23';
 
 const SESSAO = 'flipkin.sessao', QUAL = 'flipkin.banco', VINCULAR = 'flipkin.vincular';
 const LINGUAS = ['pt', 'en', 'es'];
@@ -109,8 +109,17 @@ export async function entrarPeloTelegram({ initData, banco }, buscar = globalThi
   }
 }
 // A sessão dura pouco; renova com o refresh. Atualiza o acesso no lugar e guarda de novo.
+const renovando = new Map(); // renovações em andamento por banco+refresh_token: chamadas juntas esperam a mesma (#1197)
 export async function renovar(acesso, buscar = globalThis.fetch, armazem = globalThis.localStorage) {
-  const d = await chamar(acesso.banco, 'conta', { acao: 'renovar', refresh_token: acesso.sessao.refresh_token }, null, buscar);
+  const chave = acesso.banco + '|' + acesso.sessao.refresh_token;
+  let p = renovando.get(chave);
+  if (!p) {
+    p = chamar(acesso.banco, 'conta', { acao: 'renovar', refresh_token: acesso.sessao.refresh_token }, null, buscar);
+    renovando.set(chave, p);
+    const limpar = () => { if (renovando.get(chave) === p) renovando.delete(chave); };
+    p.then(limpar, limpar);
+  }
+  const d = await p;
   acesso.sessao = d.sessao; guardarSessao(d.sessao, acesso.banco, armazem);
   return acesso;
 }

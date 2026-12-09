@@ -360,6 +360,10 @@ nav.abas button[aria-selected=true]{color:#a83117!important}
 .grava .grava-vaga{display:block;height:44px}  /* lugar do botão Enviar (irmão do painel, posicionado por cima); na #1172 vira Retomar */
 .grava-enviar{position:absolute;z-index:7;display:flex;align-items:center;justify-content:center;gap:6px;min-width:120px;min-height:44px;padding:8px 22px;border:2px solid #10301a;border-radius:999px;background:#3ddc6e;color:#10301a;font:800 15px Nunito,system-ui,sans-serif;cursor:pointer;touch-action:manipulation;box-shadow:0 2px 0 rgba(0,0,0,.35)}
 .grava-enviar[hidden]{display:none}
+/* #1172: pausado = linhas paradas e esmaecidas; o botão da vaga vira Retomar (só texto e ícone mudam) */
+.grava.pausado canvas{opacity:.35}.grava.pausado .rec{animation:none;color:#ffd75e}
+.grava.pausado{cursor:pointer}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .grava-enviar:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .grava.cancelar{background:rgba(120,30,18,.92)}.grava.cancelar small{opacity:1;color:#fff}
 #sFalar.gravando span.mic{background:radial-gradient(circle at 35% 30%,#ff9a85,#ff3b22 70%,#b5200d)!important}
@@ -662,3 +666,6 @@ nav.abas{display:none!important}section.aba:not(#t0){display:none!important}.tri
 .balao.cit,.balao.cit .tit,.balao.cit .pron{font-family:"Crimson Pro",serif!important;font-weight:400!important;text-transform:none;font-size:15px!important;line-height:1.2!important}
 
 .fita-play.sem-audio{opacity:.4;filter:grayscale(1)}
+
+/* #1172: reduzir movimento também no estado normal da gravação (pulso do MIC e REC piscando) */
+@media(prefers-reduced-motion:reduce){#sFalar.gravando span.mic,.grava .rec{animation:none!important}}

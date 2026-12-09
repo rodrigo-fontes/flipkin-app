@@ -2,7 +2,7 @@
 // por isso o console sempre converteu antes de enviar, e a nota por voz passa a usar o mesmo caminho (esta função é dos dois).
 // WAV PCM 16 bits, mono, 8 kHz (qualidade de telefone: basta para fala): 60 s ≈ 960 KB, base64 ≈ 1,3 MB, dentro do teto do servidor (3 MB).
 // Nada é guardado: o áudio só existe nas variáveis desta chamada.
-import { marcar } from './falha_codigo.mjs?v=e3bf0e0';
+import { marcar } from './falha_codigo.mjs?v=2e09d23';
 export const TAXA_WAV = 8000;
 export function cortarSilencio(am, taxa) {
   const jan = Math.floor(taxa * .02), nj = Math.floor(am.length / jan); if (nj < 5) return am;
@@ -80,4 +80,26 @@ export async function blobParaWav(blob, opcoes = {}) {
   try { buf = await passo('audio_decodificar', () => decodificar(ac, dados)); }
   finally { try { const p = ac.close(); if (p && p.catch) p.catch(() => {}); } catch (_) { /* já fechado */ } }
   return amostrasParaWav(await passo('audio_reamostrar', () => buf.getChannelData(0)), buf.sampleRate, buf.duration, opcoes);
+}
+// #1172: gravação com pausas = um blob por trecho. Cada trecho é decodificado sozinho (cada um tem o seu cabeçalho), levado a 8 kHz e
+// os trechos são emendados nas amostras; temVoz/cortarSilencio olham a gravação inteira (a pausa não grava nada, então não há silêncio a cortar entre eles).
+export async function blobsParaWav(blobs, opcoes = {}) {
+  if (!Array.isArray(blobs)) return blobParaWav(blobs, opcoes);
+  const uteis = blobs.filter((b) => b && b.size);
+  if (!uteis.length) throw marcar('audio_vazio', new Error('vazio'));
+  if (uteis.length === 1) return blobParaWav(uteis[0], opcoes);
+  const AC = globalThis.AudioContext || globalThis.webkitAudioContext;
+  if (!AC) throw marcar('audio_semctx', new Error('sem AudioContext'));
+  const ac = await passo('audio_semctx', () => new AC());
+  const partes = [];
+  try {
+    for (const b of uteis) {
+      const dados = await passo('audio_ler', () => b.arrayBuffer());
+      const buf = await passo('audio_decodificar', () => decodificar(ac, dados));
+      partes.push(await passo('audio_reamostrar', () => reduzir(buf.getChannelData(0), buf.sampleRate, buf.duration)));
+    }
+  } finally { try { const p = ac.close(); if (p && p.catch) p.catch(() => {}); } catch (_) { /* já fechado */ } }
+  const total = partes.reduce((n, p) => n + p.length, 0), junto = new Float32Array(total); let o = 0;
+  for (const p of partes) { junto.set(p, o); o += p.length; }
+  return amostrasParaWav(junto, TAXA_WAV, total / TAXA_WAV, opcoes);
 }

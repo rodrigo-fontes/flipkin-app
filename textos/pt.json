@@ -2357,7 +2357,7 @@
         },
         "g_estojo": {
           "t": "Console e estojo",
-          "d": "O pet é opcional. Para esconder o console, guarde-o no estojo; para tê-lo de volta, toque no estojo."
+          "d": "O pet é opcional. Para esconder o console, guarde-o no estojo; para tê-lo de volta, toque no estojo. Falando com o pet no modo toque (toque no MIC e solte), um toque curto fora da caixa de áudio (num ponto sem botão) pausa a gravação e libera o microfone; rolar a tela ou tocar num botão não pausa; toque na caixa ou em Retomar para continuar, toque no MIC para enviar o que já gravou, ou arraste o MIC para o lado para cancelar. Os 30 segundos contam só o que foi gravado."
         },
         "g_ajuda": {
           "t": "Ajuda e passeio",
