@@ -976,9 +976,12 @@
       "instalar_confirmar": "Instalar",
       "instalar_cancelar": "Ahora no",
       "atual": "ACTUAL",
-      "instalado": "{nome} es ahora tu plan actual.",
+      "instalado": "{nome} está en la consola. Es tu plan actual.",
+      "instalando": "Instalando…",
       "desfazer": "DESHACER",
       "desfeito": "Volviste a {nome}.",
+      "falhou": "No pude instalar {nome} en la consola. Nada cambió.",
+      "tentar_de_novo": "REINTENTAR",
       "novo": "Nuevo plan",
       "no_console": "Cartucho en la consola",
       "edicao_especial": "Edición especial",
@@ -2183,7 +2186,7 @@
           "d": "Muestra, por unidad, solo lo que marcaste o grabaste en este plan: fragmentos, notas y notas de voz. Queda solo contigo."
         },
         "r_instalar": {
-          "t": "Instalar en la consola",
+          "t": "Instalar plan",
           "d": "Instalar convierte este en el plan actual. El anterior queda en la estantería con todo lo que leíste. Puedes apagar el aviso en Ajustes."
         },
         "r_novo": {
@@ -2376,7 +2379,7 @@
         },
         "c_acoes": {
           "t": "Seguir leyendo y Ver los libros",
-          "d": "Seguir leyendo abre el registro de lectura del libro en curso. Ver los libros baja hasta la lista. Editar plan, Enviar cartucho y Poner en la consola completan la columna."
+          "d": "Seguir leyendo abre el registro de lectura del libro en curso. Ver los libros baja hasta la lista. Editar plan, Enviar cartucho y Instalar plan completan la columna."
         },
         "c_livros": {
           "t": "Libros del plan",
@@ -2460,7 +2463,7 @@
       "neste": "EN ESTE PLAN",
       "continuar": "SEGUIR LEYENDO",
       "ver_livros": "VER LOS LIBROS",
-      "colocar": "PONER EN LA CONSOLA",
+      "colocar": "INSTALAR PLAN",
       "nota": "Enviar cartucho manda una copia del plan, sin tus lecturas, a otra persona."
     },
     "google": {

@@ -976,9 +976,12 @@
       "instalar_confirmar": "Instalar",
       "instalar_cancelar": "Agora não",
       "atual": "ATUAL",
-      "instalado": "{nome} é o seu roteiro atual.",
+      "instalado": "{nome} está no console. É o seu roteiro atual.",
+      "instalando": "Instalando…",
       "desfazer": "DESFAZER",
       "desfeito": "Voltou para {nome}.",
+      "falhou": "Não consegui instalar {nome} no console. Nada mudou.",
+      "tentar_de_novo": "TENTAR DE NOVO",
       "novo": "Novo roteiro",
       "no_console": "Cartucho no console",
       "edicao_especial": "Edição especial",
@@ -2183,7 +2186,7 @@
           "d": "Mostra, por unidade, só o que você marcou ou gravou neste roteiro: trechos, notas e notas de voz. Fica só com você."
         },
         "r_instalar": {
-          "t": "Instalar no console",
+          "t": "Instalar roteiro",
           "d": "Instalar faz deste o roteiro atual. O anterior fica guardado na estante, com tudo o que você leu. O aviso pode ser desligado em Ajustes."
         },
         "r_novo": {
@@ -2376,7 +2379,7 @@
         },
         "c_acoes": {
           "t": "Continuar lendo e Ver os livros",
-          "d": "Continuar lendo abre o registro de leitura do livro em andamento. Ver os livros desce a página até a lista. Editar roteiro, Enviar cartucho e Colocar no console completam a coluna."
+          "d": "Continuar lendo abre o registro de leitura do livro em andamento. Ver os livros desce a página até a lista. Editar roteiro, Enviar cartucho e Instalar roteiro completam a coluna."
         },
         "c_livros": {
           "t": "Livros do roteiro",
@@ -2460,7 +2463,7 @@
       "neste": "NESTE ROTEIRO",
       "continuar": "CONTINUAR LENDO",
       "ver_livros": "VER OS LIVROS",
-      "colocar": "COLOCAR NO CONSOLE",
+      "colocar": "INSTALAR ROTEIRO",
       "nota": "Enviar cartucho manda uma cópia do roteiro, sem as suas leituras, para outra pessoa."
     },
     "google": {

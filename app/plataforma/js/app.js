@@ -1,37 +1,37 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=bc522bb';
-import * as T from './telas.js?v=bc522bb';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=bc522bb';
-import { emblema, logoHtml } from '../marca/logo.mjs?v=bc522bb';
-import { cartuchosLiberados } from './recursos.mjs?v=bc522bb';
-import { apelidoValido } from './apelido.mjs?v=bc522bb';
-import { linguaDoNavegador, sugestoesApelido, faltaSobreVoce } from './sobre_voce.mjs?v=bc522bb';
-import { codigoDeFalha, lugarDoErro, marcar as marcarPonto } from './falha_codigo.mjs?v=bc522bb';
-import { abrirCaixa } from './caixa.mjs?v=bc522bb';
-import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=bc522bb';
-import { nivelDoVolume, alturas } from './ondas.mjs?v=bc522bb';
-import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=bc522bb';
-import * as RR from './roteiro_rascunho.mjs?v=bc522bb';
-import { rotaDe, lerRota } from './rotas.mjs?v=bc522bb';
-import { $, esc, abrirFolha, fecharFolha as fecharFolhaUi, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=bc522bb';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=bc522bb';
-import { ESPECIES } from '../../pets/especies.mjs?v=bc522bb';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=bc522bb';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=bc522bb';
-import * as Estojo from './estojo.js?v=bc522bb';
-import * as C from './conta.js?v=bc522bb';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=bc522bb';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=bc522bb';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=bc522bb';
-import { telaDaAjuda } from './ajuda.mjs?v=bc522bb';
-import { retangulosDoQuadro } from './mini.mjs?v=bc522bb';
-import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=bc522bb';
-import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=bc522bb';
-import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=bc522bb';
-import { passosDaTela } from './guia.mjs?v=bc522bb';
-import * as AS from './assistente.js?v=bc522bb';
-import * as CC from './cad_carregando.mjs?v=bc522bb';
-import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, transcreverNota, lerFotoIA, editarNota, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, apagarNotaNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=bc522bb';
+import * as D from './dados.js?v=a0f5f5c';
+import * as T from './telas.js?v=a0f5f5c';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=a0f5f5c';
+import { emblema, logoHtml } from '../marca/logo.mjs?v=a0f5f5c';
+import { cartuchosLiberados } from './recursos.mjs?v=a0f5f5c';
+import { apelidoValido } from './apelido.mjs?v=a0f5f5c';
+import { linguaDoNavegador, sugestoesApelido, faltaSobreVoce } from './sobre_voce.mjs?v=a0f5f5c';
+import { codigoDeFalha, lugarDoErro, marcar as marcarPonto } from './falha_codigo.mjs?v=a0f5f5c';
+import { abrirCaixa } from './caixa.mjs?v=a0f5f5c';
+import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=a0f5f5c';
+import { nivelDoVolume, alturas } from './ondas.mjs?v=a0f5f5c';
+import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=a0f5f5c';
+import * as RR from './roteiro_rascunho.mjs?v=a0f5f5c';
+import { rotaDe, lerRota } from './rotas.mjs?v=a0f5f5c';
+import { $, esc, abrirFolha, fecharFolha as fecharFolhaUi, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=a0f5f5c';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, relerEstadoDoConsole, quadro, LARGURA } from './console.js?v=a0f5f5c';
+import { ESPECIES } from '../../pets/especies.mjs?v=a0f5f5c';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=a0f5f5c';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=a0f5f5c';
+import * as Estojo from './estojo.js?v=a0f5f5c';
+import * as C from './conta.js?v=a0f5f5c';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=a0f5f5c';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=a0f5f5c';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=a0f5f5c';
+import { telaDaAjuda } from './ajuda.mjs?v=a0f5f5c';
+import { retangulosDoQuadro } from './mini.mjs?v=a0f5f5c';
+import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=a0f5f5c';
+import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=a0f5f5c';
+import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=a0f5f5c';
+import { passosDaTela } from './guia.mjs?v=a0f5f5c';
+import * as AS from './assistente.js?v=a0f5f5c';
+import * as CC from './cad_carregando.mjs?v=a0f5f5c';
+import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, transcreverNota, lerFotoIA, editarNota, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, apagarNotaNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=a0f5f5c';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -55,7 +55,7 @@ const focarChave = (k) => { const el = $('#cx-' + k); if (el && (!document.activ
 const pararAbrirTelegram = () => { if (tgCancelaAbrir) { tgCancelaAbrir(); tgCancelaAbrir = null; } };
 // Com a chave do banco, as mudanças do console (pilhas, ligar e hibernar, usar, cartucho encaixado) vão para o banco,
 // na ordem certa; o resto ainda fica só neste aparelho (Issue #135). Sem chave, tudo fica no aparelho.
-let noBanco = null, fila = Promise.resolve();
+let noBanco = null, fila = Promise.resolve(), filaFalhou = false;
 const retrato = () => ({ pilhas: E.console.pilhas, ligado: E.console.ligado, usar: E.console.usar,
   encaixado: (E.roteiros.find((r) => r.cartucho.no_console) || {}).id || null });
 function sincronizar() {
@@ -68,7 +68,7 @@ function sincronizar() {
   if (!mudas.length) return;
   noBanco = agora;
   fila = fila.then(async () => { for (const [a, v] of mudas) await mudarConsole(acesso, a, v); })
-    .catch(() => aviso(t('app.banco.console_falhou')));
+    .catch(() => { filaFalhou = true; aviso(t('app.banco.console_falhou')); });
 }
 const salvar = () => { D.salvar(E); sincronizar(); };
 const CHAVE_NAO_AVISAR = 'flipkin.nao_avisar_instalar';
@@ -100,11 +100,48 @@ const nomeDe = (r) => (r && r.nome) || t('app.roteiro.sem_nome');
 // A arte do rótulo do roteiro no cartucho de trás do console (a mesma da estante).
 const rotuloDo = (r) => rotulo(T.dadosCartucho(E, r, textos));
 function sincronizarCartuchoDoConsole() { try { const r = D.noConsole(E); if (r) sincronizarCartucho(rotuloDo(r)); } catch (e) { /* o console segue com o cartucho que tem */ } }
-function instalarRoteiro(id) {
+let instalando = false;
+// Espera (#1202): o botão fica desabilitado com "Instalando…" (região viva fixa) até o desenhar(); um segundo toque não faz nada.
+async function instalarRoteiro(id) {
+  if (instalando) return;
   const antes = D.noConsole(E), novo = D.roteiro(E, id); if (!novo || antes.id === id) return;
-  D.porNoConsole(E, id); V.rot = id; trocarCartucho(rotuloDo(novo)); salvar(); desenhar();   // o console faz a animação da troca
-  avisoComAcao(t('app.roteiro.instalado', { nome: nomeDe(novo) }), t('app.roteiro.desfazer'), () => {
-    D.porNoConsole(E, antes.id); V.rot = antes.id; trocarCartucho(rotuloDo(antes)); salvar(); desenhar(); aviso(t('app.roteiro.desfeito', { nome: nomeDe(antes) }));
+  instalando = true;
+  const bt = document.querySelector(`[data-acao="instalar"][data-arg="${CSS.escape(id)}"]`), st = document.querySelector('[data-inst-status]');
+  if (bt) { bt.disabled = true; bt.setAttribute('aria-busy', 'true'); bt.classList.add('instalando'); const tx = bt.querySelector('.inst-txt'); if (tx) tx.textContent = t('app.roteiro.instalando'); }
+  if (st) st.textContent = t('app.roteiro.instalando');
+  await new Promise((r) => setTimeout(r, 0));   // deixa o estado aparecer antes do desenhar()
+  try { await instalarRoteiroJa(id, antes, novo); devolverFocoAposInstalar(); } finally { instalando = false; }
+}
+// Foco (#1208): o desenhar() troca o botão (que estava desabilitado) e o foco iria para o corpo. Volta à região viva, se tiver texto, ou ao botão que sobrou.
+function devolverFocoAposInstalar() {
+  const st = document.querySelector('[data-inst-status]');
+  if (st && st.textContent.trim()) { st.setAttribute('tabindex', '-1'); st.focus(); return; }
+  const alvo = document.querySelector('.cp-col .btn:not([disabled])') || document.querySelector('#tela .btn:not([disabled])');
+  if (alvo) alvo.focus();
+}
+// Troca o cartucho (local) e espera o `encaixar` ser gravado (fila). Só então o console relê o estado e o pet vira o do cartucho novo (#1209).
+// Sem conta/banco a fila já está vazia: só o rótulo troca. Falhou: volta ao anterior e deixa "Tentar de novo" (sem aviso de sucesso falso).
+async function encaixarEEsperar(de, para) {
+  filaFalhou = false;
+  D.porNoConsole(E, para.id); V.rot = para.id; trocarCartucho(rotuloDo(para)); salvar();
+  await fila;
+  if (!filaFalhou) { relerEstadoDoConsole(); return true; }
+  D.porNoConsole(E, de.id); V.rot = de.id; trocarCartucho(rotuloDo(de));
+  if (E.fonte === 'banco' && await lerDoBanco()) desenhar();   // o banco é quem manda: relê o que ficou de fato
+  return false;
+}
+async function instalarRoteiroJa(id, antes, novo) {
+  if (!(await encaixarEEsperar(antes, novo))) {
+    desenhar(); avisoComAcao(t('app.roteiro.falhou', { nome: nomeDe(novo) }), t('app.roteiro.tentar_de_novo'), () => instalarRoteiro(id)); return;
+  }
+  desenhar();   // o console faz a animação da troca
+  avisoComAcao(t('app.roteiro.instalado', { nome: nomeDe(novo) }), t('app.roteiro.desfazer'), async () => {
+    if (instalando) return; instalando = true;
+    try {
+      const atual = D.noConsole(E), volta = D.roteiro(E, antes.id) || antes;
+      if (await encaixarEEsperar(atual, volta)) { desenhar(); aviso(t('app.roteiro.desfeito', { nome: nomeDe(volta) })); }
+      else { desenhar(); avisoComAcao(t('app.roteiro.falhou', { nome: nomeDe(volta) }), t('app.roteiro.tentar_de_novo'), () => instalarRoteiro(antes.id)); }
+    } finally { instalando = false; }
   });
 }
 
@@ -1606,7 +1643,7 @@ const ACOES = {
   },
   // Instalar (#518): vira o roteiro atual (o cartucho encaixado). Primeira vez, avisa que o atual fica guardado; depois, só DESFAZER.
   instalar: (a) => { if (naoAvisarInstalar()) instalarRoteiro(a); else abrirFolha(T.instalarFolha(E, a)); },
-  instalar_ok: async (a) => { const lembrar = V.instNaoAvisar; V.instNaoAvisar = false; fecharFolha(); instalarRoteiro(a); if (lembrar) { await guardarNaoAvisar(true); desenhar(); } },
+  instalar_ok: async (a) => { const lembrar = V.instNaoAvisar; V.instNaoAvisar = false; fecharFolha(); await instalarRoteiro(a); if (lembrar) { await guardarNaoAvisar(true); desenhar(); } },
   // Ajustes: religar (ou desligar) o aviso do Instalar.
   // Aviso de aceite (#908): abre Ajustes com o interruptor do recurso destacado e o foco nele (ou no cartão, se o interruptor estiver travado).
   aceite_ir: (a) => {

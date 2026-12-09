@@ -1,23 +1,23 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=bc522bb';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=bc522bb';
-import * as D from './dados.js?v=bc522bb';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=bc522bb';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=bc522bb';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=bc522bb';
-import { animacoesLigadas } from './animacoes.mjs?v=bc522bb';
-import { sonsLigados } from './sons.mjs?v=bc522bb';
-import { esc } from './ui.js?v=bc522bb';
-import { logoHtml } from '../marca/logo.mjs?v=bc522bb';
-import * as R from './roteiro_rascunho.mjs?v=bc522bb';
-import { LUGAR_OK } from './falha_codigo.mjs?v=bc522bb';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=bc522bb';
-import { ESPECIES } from '../../pets/especies.mjs?v=bc522bb';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=bc522bb';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=bc522bb';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=bc522bb';
-import { VERSAO_APP } from './versoes.mjs?v=bc522bb';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=a0f5f5c';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=a0f5f5c';
+import * as D from './dados.js?v=a0f5f5c';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=a0f5f5c';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=a0f5f5c';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=a0f5f5c';
+import { animacoesLigadas } from './animacoes.mjs?v=a0f5f5c';
+import { sonsLigados } from './sons.mjs?v=a0f5f5c';
+import { esc } from './ui.js?v=a0f5f5c';
+import { logoHtml } from '../marca/logo.mjs?v=a0f5f5c';
+import * as R from './roteiro_rascunho.mjs?v=a0f5f5c';
+import { LUGAR_OK } from './falha_codigo.mjs?v=a0f5f5c';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=a0f5f5c';
+import { ESPECIES } from '../../pets/especies.mjs?v=a0f5f5c';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=a0f5f5c';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=a0f5f5c';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=a0f5f5c';
+import { VERSAO_APP } from './versoes.mjs?v=a0f5f5c';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -842,7 +842,8 @@ export function cartuchoPagina(E, rotId, textos, opcoes = {}, recebidos = 0) {
     <button class="btn ghost" data-acao="cartucho_livros">${esc(t('app.cartucho_pg.ver_livros'))}</button>
     ${forma === 'web' ? `<button class="btn ghost" data-acao="editar_roteiro" data-arg="${esc(r.id)}">${esc(t('app.editor.editar'))}</button>` : ''}
     ${E.fonte === 'banco' && E.cartuchos ? `<button class="btn ghost" data-acao="cart_enviar_abrir" data-arg="${esc(r.id)}">${ico('subir', 'currentColor')}${esc(t('app.cartucho.enviar'))}</button>` : ''}
-    ${atual ? `<p class="cp-atual">${esc(t('app.roteiro.atual'))}</p>` : `<button class="btn ghost" data-acao="instalar" data-arg="${esc(r.id)}">${esc(t(especial ? 'app.roteiro.voltar_a_este' : 'app.cartucho_pg.colocar'))}</button>`}
+    ${atual ? `<p class="cp-atual">${esc(t('app.roteiro.atual'))}</p>` : `<button class="btn cheio" data-acao="instalar" data-arg="${esc(r.id)}">${ico('baixar', 'currentColor')}<span class="inst-txt">${esc(t(especial ? 'app.roteiro.voltar_a_este' : 'app.cartucho_pg.colocar'))}</span></button>`}
+    <span class="so-leitor" role="status" data-inst-status></span>
     <p class="fraco cp-nota">${esc(t('app.cartucho_pg.nota'))}</p></section>`;
   const secoes = D.secoes(r).map((sc, k) => `<section class="cartao"><div class="linha secao"><span class="romano">${romanos[k] || k + 1}</span><span class="forte">${esc(sc.nome || t('app.roteiro.livros'))}</span><span class="pct">${Math.round((sc.lidas / (sc.total || 1)) * 100)}%</span></div>
       <div class="barra fina"><i style="width:${Math.round((sc.lidas / (sc.total || 1)) * 100)}%"></i></div>

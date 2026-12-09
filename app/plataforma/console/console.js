@@ -1687,6 +1687,11 @@ function abrirAjustes() {
   const a = document.querySelector('.ajustes'); if (a && !a.open) a.open = true;
   ir(largo() ? 1 : 1, false);
 }
+// #1209: o app grava o cartucho novo no banco e manda reler o estado; o pet passa a ser o do cartucho, sem resetar nada.
+addEventListener('message', (e) => {
+  if (e.origin !== location.origin || !e.data || e.data.tipo !== 'flipkin-reler-estado') return;
+  teste = null; if (consulta) consulta.abort(), consulta = null; carregar();
+});
 document.getElementById('bAtu').addEventListener('click', () => { teste = null; carregar(); });
 
 // ---------- animações dos eventos ----------

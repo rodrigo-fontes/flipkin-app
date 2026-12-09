@@ -976,9 +976,12 @@
       "instalar_confirmar": "Install",
       "instalar_cancelar": "Not now",
       "atual": "CURRENT",
-      "instalado": "{nome} is now your current plan.",
+      "instalado": "{nome} is in the console. It is your current plan.",
+      "instalando": "Installing…",
       "desfazer": "UNDO",
       "desfeito": "Back to {nome}.",
+      "falhou": "Could not install {nome} on the console. Nothing changed.",
+      "tentar_de_novo": "TRY AGAIN",
       "novo": "New plan",
       "no_console": "Cartridge inserted",
       "edicao_especial": "Special edition",
@@ -2183,7 +2186,7 @@
           "d": "Shows, per unit, only what you highlighted or recorded in this plan: passages, notes and voice notes. It stays only with you."
         },
         "r_instalar": {
-          "t": "Install on the console",
+          "t": "Install plan",
           "d": "Installing makes this the current plan. The previous one stays on the shelf with everything you read. You can turn the notice off in Settings."
         },
         "r_novo": {
@@ -2376,7 +2379,7 @@
         },
         "c_acoes": {
           "t": "Keep reading and See the books",
-          "d": "Keep reading opens the reading log for the book in progress. See the books scrolls down to the list. Edit plan, Send cartridge and Put on the console complete the column."
+          "d": "Keep reading opens the reading log for the book in progress. See the books scrolls down to the list. Edit plan, Send cartridge and Install plan complete the column."
         },
         "c_livros": {
           "t": "Plan books",
@@ -2460,7 +2463,7 @@
       "neste": "IN THIS PLAN",
       "continuar": "KEEP READING",
       "ver_livros": "SEE THE BOOKS",
-      "colocar": "PUT ON THE CONSOLE",
+      "colocar": "INSTALL PLAN",
       "nota": "Send cartridge sends a copy of the plan, without your readings, to another person."
     },
     "google": {

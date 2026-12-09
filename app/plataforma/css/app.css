@@ -777,6 +777,8 @@ blockquote.citacao p{margin:0}
 .cp-col{display:grid;gap:10px;align-content:start;background:#1b1840;border-radius:14px;padding:18px 16px}
 .cp-col .rot{margin:0 0 2px;color:#9d97d9}
 .cp-col .btn{width:100%;min-height:46px}
+.cp-col .btn.cheio{display:flex;align-items:center;justify-content:center;gap:8px;grid-column:1/-1}.cp-col .btn.cheio svg{width:16px;height:16px;flex:none}
+.cp-col .btn.cheio:disabled{opacity:1;cursor:progress}   /* Instalando…: sem animação, então vale também em Reduzir movimento */
 .cp-atual{margin:0;text-align:center;font:10px var(--pixel);letter-spacing:.14em;color:var(--am);border:2px solid var(--am);border-radius:12px;padding:14px 8px}
 .cp-nota{margin:4px 0 0;padding-top:10px;border-top:1px solid #3b3380;line-height:1.5}
 .cp-col{grid-template-columns:1fr 1fr}
