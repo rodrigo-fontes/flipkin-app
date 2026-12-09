@@ -1,37 +1,37 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=73b3c96';
-import * as T from './telas.js?v=73b3c96';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=73b3c96';
-import { emblema, logoHtml } from '../marca/logo.mjs?v=73b3c96';
-import { cartuchosLiberados } from './recursos.mjs?v=73b3c96';
-import { apelidoValido } from './apelido.mjs?v=73b3c96';
-import { linguaDoNavegador, sugestoesApelido, faltaSobreVoce } from './sobre_voce.mjs?v=73b3c96';
-import { codigoDeFalha, lugarDoErro, marcar as marcarPonto } from './falha_codigo.mjs?v=73b3c96';
-import { abrirCaixa } from './caixa.mjs?v=73b3c96';
-import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=73b3c96';
-import { nivelDoVolume, alturas } from './ondas.mjs?v=73b3c96';
-import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=73b3c96';
-import * as RR from './roteiro_rascunho.mjs?v=73b3c96';
-import { rotaDe, lerRota } from './rotas.mjs?v=73b3c96';
-import { $, esc, abrirFolha, fecharFolha as fecharFolhaUi, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=73b3c96';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, relerEstadoDoConsole, quadro, LARGURA } from './console.js?v=73b3c96';
-import { ESPECIES } from '../../pets/especies.mjs?v=73b3c96';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=73b3c96';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=73b3c96';
-import * as Estojo from './estojo.js?v=73b3c96';
-import * as C from './conta.js?v=73b3c96';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=73b3c96';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=73b3c96';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=73b3c96';
-import { telaDaAjuda } from './ajuda.mjs?v=73b3c96';
-import { retangulosDoQuadro } from './mini.mjs?v=73b3c96';
-import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=73b3c96';
-import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=73b3c96';
-import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=73b3c96';
-import { passosDaTela } from './guia.mjs?v=73b3c96';
-import * as AS from './assistente.js?v=73b3c96';
-import * as CC from './cad_carregando.mjs?v=73b3c96';
-import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, transcreverNota, lerFotoIA, editarNota, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, apagarNotaNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=73b3c96';
+import * as D from './dados.js?v=c44b838';
+import * as T from './telas.js?v=c44b838';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=c44b838';
+import { emblema, logoHtml } from '../marca/logo.mjs?v=c44b838';
+import { cartuchosLiberados } from './recursos.mjs?v=c44b838';
+import { apelidoValido } from './apelido.mjs?v=c44b838';
+import { linguaDoNavegador, sugestoesApelido, faltaSobreVoce } from './sobre_voce.mjs?v=c44b838';
+import { codigoDeFalha, lugarDoErro, marcar as marcarPonto } from './falha_codigo.mjs?v=c44b838';
+import { abrirCaixa } from './caixa.mjs?v=c44b838';
+import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=c44b838';
+import { nivelDoVolume, alturas } from './ondas.mjs?v=c44b838';
+import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=c44b838';
+import * as RR from './roteiro_rascunho.mjs?v=c44b838';
+import { rotaDe, lerRota } from './rotas.mjs?v=c44b838';
+import { $, esc, abrirFolha, fecharFolha as fecharFolhaUi, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=c44b838';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, relerEstadoDoConsole, quadro, LARGURA } from './console.js?v=c44b838';
+import { ESPECIES } from '../../pets/especies.mjs?v=c44b838';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=c44b838';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=c44b838';
+import * as Estojo from './estojo.js?v=c44b838';
+import * as C from './conta.js?v=c44b838';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=c44b838';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=c44b838';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=c44b838';
+import { telaDaAjuda } from './ajuda.mjs?v=c44b838';
+import { retangulosDoQuadro } from './mini.mjs?v=c44b838';
+import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=c44b838';
+import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=c44b838';
+import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=c44b838';
+import { passosDaTela } from './guia.mjs?v=c44b838';
+import * as AS from './assistente.js?v=c44b838';
+import * as CC from './cad_carregando.mjs?v=c44b838';
+import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, transcreverNota, lerFotoIA, editarNota, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, apagarNotaNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=c44b838';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -55,20 +55,26 @@ const focarChave = (k) => { const el = $('#cx-' + k); if (el && (!document.activ
 const pararAbrirTelegram = () => { if (tgCancelaAbrir) { tgCancelaAbrir(); tgCancelaAbrir = null; } };
 // Com a chave do banco, as mudanças do console (pilhas, ligar e hibernar, usar, cartucho encaixado) vão para o banco,
 // na ordem certa; o resto ainda fica só neste aparelho (Issue #135). Sem chave, tudo fica no aparelho.
-let noBanco = null, fila = Promise.resolve(), filaFalhou = false;
+let noBanco = null, pedido = null, fila = Promise.resolve(), filaFalhou = false, falhaDoConsole = null;
+const CAMPO_DA_ACAO = { pilhas: 'pilhas', ligar: 'ligado', usar: 'usar', encaixar: 'encaixado' };
+// Código curto da falha do console (nunca a mensagem): http_<status>, <código do servidor> ou o motivo de rede; lista fechada de caracteres.
+const codigoDaFalhaDoConsole = (e) => { const m = e && /^[a-z0-9_]{1,24}$/.test(String(e.motivo || '')) ? e.motivo : e && e.status ? 'http_' + e.status : e && /^[a-z0-9_]{1,24}$/.test(String(e.codigo || '')) ? e.codigo : codigoDeFalha('console', e); return 'enc_' + m.slice(0, 20); };
 const retrato = () => ({ pilhas: E.console.pilhas, ligado: E.console.ligado, usar: E.console.usar,
   encaixado: (E.roteiros.find((r) => r.cartucho.no_console) || {}).id || null });
 function sincronizar() {
   if (E.fonte !== 'banco' || !acesso || !noBanco) return;
-  const agora = retrato(), antes = noBanco, mudas = [];
+  if (!pedido) pedido = { ...noBanco };
+  const agora = retrato(), antes = pedido, mudas = [];
   if (agora.pilhas !== antes.pilhas) mudas.push(['pilhas', agora.pilhas]);
   if (agora.ligado !== (antes.ligado && agora.pilhas) && agora.pilhas) mudas.push(['ligar', agora.ligado]);
   if (agora.usar !== antes.usar) mudas.push(['usar', agora.usar]);
   if (agora.encaixado !== antes.encaixado) mudas.push(['encaixar', agora.encaixado]);
   if (!mudas.length) return;
-  noBanco = agora;
-  fila = fila.then(async () => { for (const [a, v] of mudas) await mudarConsole(acesso, a, v); })
-    .catch(() => { filaFalhou = true; aviso(t('app.banco.console_falhou')); });
+  pedido = { ...agora };   // último estado pedido ao banco (na hora): a volta ao valor original durante uma requisição em voo também é enviada
+  falhaDoConsole = null;
+  // #1219: noBanco = último gravado; se uma mudança falha, pedido volta para noBanco e a próxima tentativa a reenvia.
+  fila = fila.then(async () => { for (const [a, v] of mudas) { await mudarConsole(acesso, a, v); noBanco = { ...noBanco, [CAMPO_DA_ACAO[a]]: v }; } })
+      .catch((e) => { pedido = { ...noBanco }; filaFalhou = true; falhaDoConsole = codigoDaFalhaDoConsole(e); aviso(t('app.banco.console_falhou') + ' ' + t('app.erro_tela.codigo', { codigo: falhaDoConsole })); });
 }
 const salvar = () => { D.salvar(E); sincronizar(); };
 const CHAVE_NAO_AVISAR = 'flipkin.nao_avisar_instalar';
@@ -130,9 +136,10 @@ async function encaixarEEsperar(de, para) {
   if (E.fonte === 'banco' && await lerDoBanco()) desenhar();   // o banco é quem manda: relê o que ficou de fato
   return false;
 }
+const textoFalhaInstalar = (r) => t('app.roteiro.falhou', { nome: nomeDe(r) }) + (falhaDoConsole ? ' ' + t('app.erro_tela.codigo', { codigo: falhaDoConsole }) : '');
 async function instalarRoteiroJa(id, antes, novo) {
   if (!(await encaixarEEsperar(antes, novo))) {
-    desenhar(); avisoComAcao(t('app.roteiro.falhou', { nome: nomeDe(novo) }), t('app.roteiro.tentar_de_novo'), () => instalarRoteiro(id)); return;
+    desenhar(); avisoComAcao(textoFalhaInstalar(novo), t('app.roteiro.tentar_de_novo'), () => instalarRoteiro(id)); return;
   }
   desenhar();   // o console faz a animação da troca
   avisoComAcao(t('app.roteiro.instalado', { nome: nomeDe(novo) }), t('app.roteiro.desfazer'), async () => {
@@ -140,7 +147,7 @@ async function instalarRoteiroJa(id, antes, novo) {
     try {
       const atual = D.noConsole(E), volta = D.roteiro(E, antes.id) || antes;
       if (await encaixarEEsperar(atual, volta)) { desenhar(); aviso(t('app.roteiro.desfeito', { nome: nomeDe(volta) })); }
-      else { desenhar(); avisoComAcao(t('app.roteiro.falhou', { nome: nomeDe(volta) }), t('app.roteiro.tentar_de_novo'), () => instalarRoteiro(antes.id)); }
+      else { desenhar(); avisoComAcao(textoFalhaInstalar(volta), t('app.roteiro.tentar_de_novo'), () => instalarRoteiro(antes.id)); }
     } finally { instalando = false; }
   });
 }
@@ -2094,7 +2101,7 @@ const ACOES = {
     painelLido = false; T.usarPainel(null); aceitesLidos = false; T.usarAceites(null);   // outra conta não herda o painel do dono (#574)
     V.cad = null; abrirCadastro(); if (estava) aviso(t('app.conta.saiu'));
   },
-  desconectar: () => { fecharAceite(); RR.descartar(localStorage); V.novo = null; contaInfo = null; limparFichas(); esquecerChave(); C.esquecerSessao(); tgEstado.ligado = null; tgEstado.esperando = false; clearInterval(tgTimer); pararAbrirTelegram(); acesso = null; E = D.recomecar(); E.especies = ESPECIES.map((e) => e.id); noBanco = null; alinharConsole(); V.aba = 'painel'; V.sub = null; desenhar(); aviso(t('app.ajustes.desconectado')); },
+  desconectar: () => { fecharAceite(); RR.descartar(localStorage); V.novo = null; contaInfo = null; limparFichas(); esquecerChave(); C.esquecerSessao(); tgEstado.ligado = null; tgEstado.esperando = false; clearInterval(tgTimer); pararAbrirTelegram(); acesso = null; E = D.recomecar(); E.especies = ESPECIES.map((e) => e.id); noBanco = null; pedido = null; alinharConsole(); V.aba = 'painel'; V.sub = null; desenhar(); aviso(t('app.ajustes.desconectado')); },
   recomecar: () => { E = D.recomecar(); E.especies = ESPECIES.map((e) => e.id); V.aba = 'painel'; V.sub = null; desenhar(); aviso(t('app.ajustes.recomecado')); },
   // cadastro
   cad_exemplo: () => { try { sessionStorage.setItem('fk_exemplo', '1'); } catch (e) { /* sem armazenamento: só vale até recarregar */ } V.cad = null; const el = $('#cad'); if (el) el.remove(); if (location.hash === '#cadastro') history.replaceState(null, '', location.pathname); if (!jaViu()) setTimeout(passeio, 500); aplicarRotaGuardada(); },
@@ -2223,7 +2230,7 @@ async function lerDoBanco(trocarChave = true) {
     ]);
     E = estadoNovo;
     if (saidaEstado.hash) sincSinal = saidaEstado.hash;
-    sessaoCaiu = false; E.banco = acesso.banco; E.especies = ESPECIES.map((e) => e.id); noBanco = retrato(); D.salvar(E); E.cartuchos = cartOk;
+    sessaoCaiu = false; E.banco = acesso.banco; E.especies = ESPECIES.map((e) => e.id); noBanco = retrato(); pedido = { ...noBanco }; D.salvar(E); E.cartuchos = cartOk;
     recebidos = cartOk && rec && Array.isArray(rec.pendentes) ? rec.pendentes : [];
     conferirAceite();
     T.usarPetDadosAdiado(petDadosAdiadoAinda()); lerAceites();   // cartão do pet com dados da conta no painel, também para conta recém-criada (#1190)
