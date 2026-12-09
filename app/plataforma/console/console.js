@@ -752,7 +752,7 @@ async function guardarFala(qual, quando, blob) {
 async function obterFala(qual, quando) {
   const g = await lerFalaGuardada(qual, quando);
   if (g) return g;
-  throw new Error(tr('sem áudio guardado'));                          // o banco guarda só o texto: a voz vem na hora da conversa e fica neste aparelho
+  const e = new Error(tr('sem áudio guardado')); e.semAudio = true; throw e;                          // o banco guarda só o texto: a voz vem na hora da conversa e fica neste aparelho
 }
 const preBaixando = {};
 async function preBaixar(qual, quando, bt, ouvida) {
@@ -844,6 +844,7 @@ function player(cfg) {
       a.addEventListener('ended', () => { ico.setAttribute('d', 'M8 5l11 7-11 7z'); document.getElementById(cfg.prog).style.width = '0%'; });
     };
     try {
+      bt.classList.remove('sem-audio'); bt.removeAttribute('aria-disabled');   // cada toque recomeça limpo; só o catch (semAudio) apaga de novo (#1137)
       if (!pronto && (!a || estado.q !== info.quando)) {         // ainda não baixado: baixa e deixa pronto
         bt.classList.add('carregando'); bt.setAttribute('aria-busy', 'true');
         document.getElementById(cfg.txt).textContent = tr('Abrindo o áudio…');
@@ -862,6 +863,7 @@ function player(cfg) {
         atualizarFita();
         return;                                                   // espera o toque para tocar
       }
+      bt.classList.remove('sem-audio'); bt.removeAttribute('aria-disabled');   // achou o áudio: o botão volta ao normal (#1137)
       if (pronto) await montar(pronto);
       [falaAudio, envAudio].forEach((x) => { if (x && x !== a && !x.paused) x.pause(); });   // um de cada vez
       a.currentTime = 0;
@@ -878,6 +880,12 @@ function player(cfg) {
       atualizarFita();
     } catch (e) {
       bt.classList.remove('carregando', 'pronto'); bt.removeAttribute('aria-busy');
+      if (e && e.semAudio) {                                      // áudio só existe no aparelho onde a conversa aconteceu (#1137)
+        bt.classList.add('sem-audio'); bt.setAttribute('aria-disabled', 'true');
+        document.getElementById(cfg.txt).textContent = tr('Esse áudio não está neste aparelho. Converse de novo para ouvir.');
+        return;
+      }
+      bt.classList.remove('sem-audio'); bt.removeAttribute('aria-disabled');
       document.getElementById(cfg.txt).textContent = tr('Não consegui baixar agora (') + (e.message || tr('erro')) + tr('). Toque ▶ para tentar de novo.');
     }
   };
