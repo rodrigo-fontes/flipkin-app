@@ -1195,7 +1195,14 @@
       "erro": "I couldn’t reach Telegram right now. Please try again.",
       "duas_contas": "This Telegram already has readings in another account. To avoid mixing anything up, I didn’t merge them.",
       "codigo_invalido": "That button has expired. Tap Connect to Telegram again.",
-      "via_telegram": "You signed in through the bot’s link, so Telegram is already connected."
+      "via_telegram": "You signed in through the bot’s link, so Telegram is already connected.",
+      "conectando": "Connecting…",
+      "desconectando": "Disconnecting…",
+      "desligar_titulo": "Disconnect Telegram?",
+      "desligar_texto": "The bot will stop talking to you. Your readings stay saved in the app. You can connect again.",
+      "desligar_sim": "Disconnect",
+      "desligar_nao": "Stay connected",
+      "erro_desligar": "I couldn’t reach Telegram right now. It stays connected. Please try again."
     },
     "ajustes": {
       "carregando": "Loading your settings…",
@@ -2329,7 +2336,7 @@
         },
         "j_telegram": {
           "t": "Telegram",
-          "d": "Links your account to the FlipKin Telegram bot, or unlinks it. Telegram is optional: the app works the same without it."
+          "d": "Connects your account to the FlipKin Telegram bot, or disconnects it, with the Connected/Disconnected switch. While waiting for Telegram, the switch reopens the app. Disconnecting asks for confirmation and your readings stay saved. Telegram is optional: the app works the same without it."
         },
         "j_dados": {
           "t": "Your data",
@@ -2377,11 +2384,11 @@
         },
         "f_google": {
           "t": "Sign in with Google",
-          "d": "If the account has an e-mail, Google next to it signs in with the Google account of that same e-mail and merges everything into this account. Without an e-mail, add one first."
+          "d": "If the account has an e-mail, the Google switch connects the Google of that same e-mail to the account. Without an e-mail, add one first."
         },
         "j_google": {
           "t": "Google",
-          "d": "Merges your Google account into this one (it must be the Google account of the same e-mail) so you can sign in with it too. It sits next to Telegram."
+          "d": "The switch connects your Google to this account (it must be the Google of the same e-mail) and warns you before opening Google. Once connected, the switch stays on and locked: the reason is written on the card. For now it cannot be disconnected here."
         },
         "u_opcoes": {
           "t": "Options: color",
@@ -2461,7 +2468,11 @@
       "texto_juntar": "To also sign in with Google, use the Google account for {email}: the accounts merge on their own. With a different e-mail, Google would open a separate account.",
       "texto_vinculado": "You can sign in with Google, on the same account.",
       "texto_sem_email": "To connect Google, first add your e-mail to this account.",
-      "titulo": "GOOGLE"
+      "titulo": "GOOGLE",
+      "nao_desvincula": "Google is connected to this account. For now it cannot be disconnected here.",
+      "juntar_titulo": "Connect Google?",
+      "juntar_texto": "This will open Google to confirm.",
+      "juntar_sim": "Open Google"
     },
     "compartilhar_trecho": {
       "rotulo": "Can be shared",
@@ -2594,6 +2605,12 @@
         "rede": "No connection right now. The photo is still here: try again.",
         "sessao": "Your login expired. Sign in again and try once more."
       }
+    },
+    "conexao": {
+      "sim": "Connected",
+      "nao": "Not connected",
+      "conectando": "Connecting…",
+      "desconectando": "Disconnecting…"
     }
   },
   "avulso": {

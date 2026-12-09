@@ -1195,7 +1195,14 @@
       "erro": "No pude hablar con Telegram ahora. Inténtalo de nuevo.",
       "duas_contas": "Este Telegram ya tiene lecturas en otra cuenta. Para no mezclar nada, no las uní.",
       "codigo_invalido": "Ese botón venció. Toca Conectar con Telegram otra vez.",
-      "via_telegram": "Entraste por el enlace del bot, así que Telegram ya está conectado."
+      "via_telegram": "Entraste por el enlace del bot, así que Telegram ya está conectado.",
+      "conectando": "Conectando…",
+      "desconectando": "Desconectando…",
+      "desligar_titulo": "¿Desconectar Telegram?",
+      "desligar_texto": "El bot dejará de hablar contigo. Tus lecturas siguen guardadas en la app. Puedes conectar de nuevo.",
+      "desligar_sim": "Desconectar",
+      "desligar_nao": "Mantener conectado",
+      "erro_desligar": "No pude hablar con Telegram ahora. Sigue conectado. Inténtalo de nuevo."
     },
     "ajustes": {
       "carregando": "Cargando tus ajustes…",
@@ -2329,7 +2336,7 @@
         },
         "j_telegram": {
           "t": "Telegram",
-          "d": "Vincula tu cuenta al bot de FlipKin en Telegram, o la desvincula. Telegram es opcional: la app funciona igual sin él."
+          "d": "Conecta tu cuenta al bot de FlipKin en Telegram, o la desconecta, con el interruptor Conectado/Desconectado. Mientras espera a Telegram, el interruptor reabre la app. Desconectar pide confirmación y tus lecturas siguen guardadas. Telegram es opcional: la app funciona igual sin él."
         },
         "j_dados": {
           "t": "Tus datos",
@@ -2377,11 +2384,11 @@
         },
         "f_google": {
           "t": "Entrar con Google",
-          "d": "Si la cuenta tiene e-mail, Google a su lado entra con el Google del mismo e-mail y lo une todo en la misma cuenta. Sin e-mail, añádelo primero."
+          "d": "Si la cuenta tiene e-mail, el interruptor de Google conecta el Google del mismo e-mail a la cuenta. Sin e-mail, añádelo primero."
         },
         "j_google": {
           "t": "Google",
-          "d": "Une tu Google a esta cuenta (debe ser el Google del mismo e-mail) para entrar también con él. Está junto a Telegram."
+          "d": "El interruptor conecta tu Google a esta cuenta (debe ser el Google del mismo e-mail) y avisa antes de abrir Google. Una vez conectado, el interruptor queda activado y bloqueado: el motivo aparece escrito en la tarjeta. Por ahora no se puede desconectar desde aquí."
         },
         "u_opcoes": {
           "t": "Opciones: color",
@@ -2461,7 +2468,11 @@
       "texto_juntar": "Para entrar también con Google, usa el Google del e-mail {email}: las cuentas se unen solas. Con otro e-mail, Google abriría otra cuenta.",
       "texto_vinculado": "Puedes entrar con Google, en la misma cuenta.",
       "texto_sem_email": "Para conectar Google, primero añade tu e-mail a la cuenta.",
-      "titulo": "GOOGLE"
+      "titulo": "GOOGLE",
+      "nao_desvincula": "Google está conectado a esta cuenta. Por ahora no se puede desconectar desde aquí.",
+      "juntar_titulo": "¿Conectar Google?",
+      "juntar_texto": "Se abrirá Google para confirmar.",
+      "juntar_sim": "Abrir Google"
     },
     "compartilhar_trecho": {
       "rotulo": "Se puede compartir",
@@ -2594,6 +2605,12 @@
         "rede": "Sin conexión ahora. La foto sigue aquí: inténtalo de nuevo.",
         "sessao": "Tu sesión venció. Entra de nuevo e inténtalo otra vez."
       }
+    },
+    "conexao": {
+      "sim": "Conectado",
+      "nao": "No conectado",
+      "conectando": "Conectando…",
+      "desconectando": "Desconectando…"
     }
   },
   "avulso": {

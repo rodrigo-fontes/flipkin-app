@@ -1,37 +1,37 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=6c8b928';
-import * as T from './telas.js?v=6c8b928';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=6c8b928';
-import { emblema, logoHtml } from '../marca/logo.mjs?v=6c8b928';
-import { cartuchosLiberados } from './recursos.mjs?v=6c8b928';
-import { apelidoValido } from './apelido.mjs?v=6c8b928';
-import { linguaDoNavegador, sugestoesApelido, faltaSobreVoce } from './sobre_voce.mjs?v=6c8b928';
-import { codigoDeFalha, lugarDoErro, marcar as marcarPonto } from './falha_codigo.mjs?v=6c8b928';
-import { abrirCaixa } from './caixa.mjs?v=6c8b928';
-import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=6c8b928';
-import { nivelDoVolume, alturas } from './ondas.mjs?v=6c8b928';
-import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=6c8b928';
-import * as RR from './roteiro_rascunho.mjs?v=6c8b928';
-import { rotaDe, lerRota } from './rotas.mjs?v=6c8b928';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=6c8b928';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=6c8b928';
-import { ESPECIES } from '../../pets/especies.mjs?v=6c8b928';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=6c8b928';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=6c8b928';
-import * as Estojo from './estojo.js?v=6c8b928';
-import * as C from './conta.js?v=6c8b928';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=6c8b928';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=6c8b928';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=6c8b928';
-import { telaDaAjuda } from './ajuda.mjs?v=6c8b928';
-import { retangulosDoQuadro } from './mini.mjs?v=6c8b928';
-import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=6c8b928';
-import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=6c8b928';
-import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=6c8b928';
-import { passosDaTela } from './guia.mjs?v=6c8b928';
-import * as AS from './assistente.js?v=6c8b928';
-import * as CC from './cad_carregando.mjs?v=6c8b928';
-import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, transcreverNota, lerFotoIA, editarNota, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, apagarNotaNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=6c8b928';
+import * as D from './dados.js?v=bc522bb';
+import * as T from './telas.js?v=bc522bb';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=bc522bb';
+import { emblema, logoHtml } from '../marca/logo.mjs?v=bc522bb';
+import { cartuchosLiberados } from './recursos.mjs?v=bc522bb';
+import { apelidoValido } from './apelido.mjs?v=bc522bb';
+import { linguaDoNavegador, sugestoesApelido, faltaSobreVoce } from './sobre_voce.mjs?v=bc522bb';
+import { codigoDeFalha, lugarDoErro, marcar as marcarPonto } from './falha_codigo.mjs?v=bc522bb';
+import { abrirCaixa } from './caixa.mjs?v=bc522bb';
+import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=bc522bb';
+import { nivelDoVolume, alturas } from './ondas.mjs?v=bc522bb';
+import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=bc522bb';
+import * as RR from './roteiro_rascunho.mjs?v=bc522bb';
+import { rotaDe, lerRota } from './rotas.mjs?v=bc522bb';
+import { $, esc, abrirFolha, fecharFolha as fecharFolhaUi, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=bc522bb';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=bc522bb';
+import { ESPECIES } from '../../pets/especies.mjs?v=bc522bb';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=bc522bb';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=bc522bb';
+import * as Estojo from './estojo.js?v=bc522bb';
+import * as C from './conta.js?v=bc522bb';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=bc522bb';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=bc522bb';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=bc522bb';
+import { telaDaAjuda } from './ajuda.mjs?v=bc522bb';
+import { retangulosDoQuadro } from './mini.mjs?v=bc522bb';
+import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=bc522bb';
+import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=bc522bb';
+import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=bc522bb';
+import { passosDaTela } from './guia.mjs?v=bc522bb';
+import * as AS from './assistente.js?v=bc522bb';
+import * as CC from './cad_carregando.mjs?v=bc522bb';
+import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, transcreverNota, lerFotoIA, editarNota, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, apagarNotaNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=bc522bb';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -46,7 +46,12 @@ const bancoPedido = C.lerLink().banco || null;
 let acesso = lerChave() || comRenovacao(C.lerSessao());
 if (acesso && bancoPedido && acesso.banco !== bancoPedido) acesso = null;
 const tgEstado = { ligado: null, esperando: false, desde: 0 }; let tgTimer = null, demoraTimer = null;
-let tgPedindo = false, tgCancelaAbrir = null;   // tgPedindo: o código está sendo pedido (toque duplo não gera outro); tgCancelaAbrir: cancela o plano B (t.me) (#1079)
+let tgPedindo = false, tgDesligando = false, ggConectando = false, tgCancelaAbrir = null;   // tgPedindo: o código está sendo pedido (toque duplo não gera outro); tgCancelaAbrir: cancela o plano B (t.me) (#1079)
+// Depois de redesenhar, devolve o foco ao switch (o desenhar troca o DOM) quando o foco foi parar no corpo.
+let focoVolta = null;   // id do switch que abriu a folha de confirmação: o foco volta a ele ao fechar
+// Todo fechamento de folha desarma focoVolta; só Escape, véu e botão (fecharFolha(true)) devolvem o foco ao switch (#1183).
+const fecharFolha = (voltar) => { const id = focoVolta; focoVolta = null; fecharFolhaUi(); if (voltar && id) { const el = $('#' + id); if (el) el.focus(); } };
+const focarChave = (k) => { const el = $('#cx-' + k); if (el && (!document.activeElement || document.activeElement === document.body || !document.body.contains(document.activeElement) || document.activeElement.id === 'cx-' + k)) el.focus(); };
 const pararAbrirTelegram = () => { if (tgCancelaAbrir) { tgCancelaAbrir(); tgCancelaAbrir = null; } };
 // Com a chave do banco, as mudanças do console (pilhas, ligar e hibernar, usar, cartucho encaixado) vão para o banco,
 // na ordem certa; o resto ainda fica só neste aparelho (Issue #135). Sem chave, tudo fica no aparelho.
@@ -133,9 +138,9 @@ function desenhar(manterRolagem = false) {
   atualizarPilula();
   const rolagem = manterRolagem ? $('#tela').scrollTop : 0;   // mexer na ordem não pode levar a pessoa de volta ao topo
   sincronizarCartuchoDoConsole();   // o cartucho de trás do console é sempre o instalado
-  T.usarGoogle({ logado: !!(acesso && acesso.sessao), vinculado: contaInfo ? contaInfo.google === true : null, email: contaInfo ? contaInfo.email : null });
+  T.usarGoogle({ logado: !!(acesso && acesso.sessao), vinculado: contaInfo ? contaInfo.google === true : null, email: contaInfo ? contaInfo.email : null, conectando: ggConectando });
   T.usarAssistente(!!(AS.lerPasso() && AS.cancelado()));
-  T.usarTelegram({ logado: !!(acesso && acesso.sessao), ligado: tgEstado.ligado, esperando: tgEstado.esperando, viaTelegram: !!(acesso && !acesso.sessao && comBanco()) });
+  T.usarTelegram({ logado: !!(acesso && acesso.sessao), ligado: tgEstado.ligado, esperando: tgEstado.esperando, viaTelegram: !!(acesso && !acesso.sessao && comBanco()), conectando: tgPedindo, desligando: tgDesligando });
   const web = naWeb(); T.usarForma(web ? 'web' : 'celular'); document.body.classList.toggle('web', web);
   if (web && V.aba === 'console') V.aba = V.abaAntes || 'painel';
   if (!web && V.aba === 'estatisticas') { V.aba = 'mais'; V.sub = 'estatisticas'; }
@@ -1288,7 +1293,7 @@ const ACOES = {
       const l = lugar(); if (l) l.innerHTML = T.fichaExtra(f);
       tirarEsperaPais();
     }).catch(() => { const l = lugar(); if (l) l.innerHTML = ''; tirarEsperaPais(); });
-  }, fechar: () => { filaAceiteConsole = []; fecharFolha(); },
+  }, fechar: () => { filaAceiteConsole = []; fecharFolha(true); },
   status: (a) => { const [id, s] = a.split(':'); if (comBanco()) return mudarStatusBanco(id, s); D.mudarStatus(E, id, s); salvar(); fecharFolha(); desenhar(); aviso(t('app.estante.atualizada')); },
   // Ordem do roteiro (#598): a tela muda NA HORA (otimista) e o banco é avisado em seguida, uma troca de cada vez e na ordem dos toques.
   // Se o banco recusar ou falhar, a tela volta ao que o banco tem. A rolagem não se mexe.
@@ -2012,21 +2017,28 @@ const ACOES = {
   as_fim: () => { const destino = AS.lerDestino(); AS.terminar(); V.as = null; const el = $('#as'); if (el) el.remove(); atualizarPilula(); ir(destino); aplicarRotaGuardada(); if (!jaViu()) setTimeout(passeio, 500); },
   tg_entrar: () => { fecharFolha(); abrirCadastro(); },
   // Juntar o Google à conta (#693): é um login normal com o Google; com o MESMO e-mail da conta o Auth junta sozinho.
-  google_juntar: () => { location.assign(C.urlGoogle(bancoDoLink(), location.href)); },
+  google_juntar_abrir: () => { focoVolta = 'cx-gg'; abrirFolha(T.googleJuntarFolha()); const f = $('#folha [data-foco]'); if (f) f.focus(); },
+  // "Conectando…" aparece antes de sair para o Google; sem sair (voltar), o switch destrava.
+  google_juntar: () => { fecharFolha(); ggConectando = true; desenhar(); focarChave('gg'); aviso(t('app.conexao.conectando')); setTimeout(() => { location.assign(C.urlGoogle(bancoDoLink(), location.href)); setTimeout(() => { ggConectando = false; desenhar(); }, 4000); }, 60); },
   tg_conectar: async () => {
     if (!acesso || !acesso.sessao) return abrirCadastro();
     if (tgPedindo) return;   // toque duplo: já há um código sendo pedido (#1079)
-    tgPedindo = true;
+    tgPedindo = true; desenhar(); focarChave('tg');
     try {
       const { app, url } = await C.codigoTelegram(acesso);
       tgEstado.esperando = true; tgEstado.desde = Date.now(); desenhar(); esperarTelegram();
       pararAbrirTelegram();   // um clique novo troca a tentativa anterior
       tgCancelaAbrir = C.abrirTelegram({ app, url });   // tenta o app (tg://); sem app, em ~1,5 s cai no t.me (#1079)
     } catch (e) { aviso(t('app.tg.erro')); }
-    finally { tgPedindo = false; }
+    finally { tgPedindo = false; desenhar(); focarChave('tg'); }
   },
+  // Desligar o Telegram (#1183): primeiro a confirmação (foco em "Manter conectado"); só o botão "Desconectar" chama o servidor.
+  tg_desligar_abrir: () => { focoVolta = 'cx-tg'; abrirFolha(T.tgDesligarFolha()); const f = $('#folha [data-foco]'); if (f) f.focus(); },
   tg_desligar: async () => {
-    try { await C.desligarTelegram(acesso); tgEstado.ligado = false; tgEstado.esperando = false; clearInterval(tgTimer); desenhar(); aviso(t('app.tg.desconectado')); } catch (e) { aviso(t('app.tg.erro')); }
+    if (tgDesligando) return;
+    fecharFolha(); tgDesligando = true; desenhar();
+    try { await C.desligarTelegram(acesso); tgEstado.ligado = false; tgEstado.esperando = false; clearInterval(tgTimer); tgDesligando = false; desenhar(); focarChave('tg'); aviso(t('app.tg.desconectado')); }
+    catch (e) { tgDesligando = false; desenhar(); focarChave('tg'); aviso(t('app.tg.erro_desligar')); }   // erro: volta ao ligado
   },
   // Exportar (LGPD): baixa um arquivo com todos os dados da pessoa, direto do banco; nada passa por outro lugar.
   exportar: async () => {
@@ -2113,10 +2125,10 @@ document.addEventListener('input', (ev) => {
   else if (c === 'aceite_marca') { const b = $('#aceite [data-acao="aceite_ok"]'); if (b) b.disabled = !v; }
   if (c && c.startsWith('novo_') && c !== 'novo_busca') guardarRascunho();   // o rascunho acompanha o que a pessoa digita (#938)
 });
-$('#veu').addEventListener('click', () => { filaAceiteConsole = []; fecharFolha(); });
+$('#veu').addEventListener('click', () => ACOES.fechar());
 $('#registrar').addEventListener('click', () => abrirRegistro());
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') { filaAceiteConsole = []; fecharFolha(); }
+  if (e.key === 'Escape') ACOES.fechar();
   if (e.key === 'Enter' && e.target.matches('tr[data-acao]')) e.target.click();   // linhas da tabela da estante
 });
 

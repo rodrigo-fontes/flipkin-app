@@ -1,23 +1,23 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=6c8b928';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=6c8b928';
-import * as D from './dados.js?v=6c8b928';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=6c8b928';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=6c8b928';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=6c8b928';
-import { animacoesLigadas } from './animacoes.mjs?v=6c8b928';
-import { sonsLigados } from './sons.mjs?v=6c8b928';
-import { esc } from './ui.js?v=6c8b928';
-import { logoHtml } from '../marca/logo.mjs?v=6c8b928';
-import * as R from './roteiro_rascunho.mjs?v=6c8b928';
-import { LUGAR_OK } from './falha_codigo.mjs?v=6c8b928';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=6c8b928';
-import { ESPECIES } from '../../pets/especies.mjs?v=6c8b928';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=6c8b928';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=6c8b928';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=6c8b928';
-import { VERSAO_APP } from './versoes.mjs?v=6c8b928';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=bc522bb';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=bc522bb';
+import * as D from './dados.js?v=bc522bb';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=bc522bb';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=bc522bb';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=bc522bb';
+import { animacoesLigadas } from './animacoes.mjs?v=bc522bb';
+import { sonsLigados } from './sons.mjs?v=bc522bb';
+import { esc } from './ui.js?v=bc522bb';
+import { logoHtml } from '../marca/logo.mjs?v=bc522bb';
+import * as R from './roteiro_rascunho.mjs?v=bc522bb';
+import { LUGAR_OK } from './falha_codigo.mjs?v=bc522bb';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=bc522bb';
+import { ESPECIES } from '../../pets/especies.mjs?v=bc522bb';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=bc522bb';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=bc522bb';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=bc522bb';
+import { VERSAO_APP } from './versoes.mjs?v=bc522bb';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -89,21 +89,38 @@ export function aceiteFolha(recurso, ligar, fazendo = false) {
 // O Google vinculado (#693): { logado, vinculado (true | false | null = ainda não sei) } — só quem entrou por conta pode vincular.
 // A marca do Google, a mesma da tela de entrada: o "G" de quatro cores num selo redondo branco (como o Telegram tem o seu aviãozinho).
 const ICONE_GOOGLE = '<span class="g-selo"><svg class="g-logo" viewBox="0 0 48 48" width="22" height="22" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.3.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg></span>';
-let gg = { logado: false, vinculado: null, email: null };
-export function usarGoogle(e) { gg = { logado: !!e.logado, vinculado: e.vinculado ?? null, email: e.email || null }; }
+let gg = { logado: false, vinculado: null, email: null, conectando: false };
+export function usarGoogle(e) { gg = { logado: !!e.logado, vinculado: e.vinculado ?? null, email: e.email || null, conectando: !!e.conectando }; }
 // Cartão do Google, ao lado do Telegram: "vinculado" ou o botão para vincular. Some para quem não entrou por conta ou enquanto não sei.
 export function cartaoGoogle() {
   if (!gg.logado || gg.vinculado === null) return '';
-  const chip = `<span class="st ${gg.vinculado ? 'on' : 'off'}">${esc(t(gg.vinculado ? 'app.perfil.google_sim' : 'app.perfil.google_nao'))}</span>`;
-  // Só o Google do MESMO e-mail da conta se junta a ela (o Auth junta sozinho, com os dois e-mails confirmados). Sem e-mail na conta, primeiro o e-mail.
+  // Mesmo switch do Telegram (#1183). Só o Google do MESMO e-mail da conta se junta a ela. Desconectar não existe (sem API): ligado fica travado (aria-disabled, continua no foco) e o motivo aparece escrito no cartão.
+  const motivo = gg.vinculado ? t('app.google.nao_desvincula') : '';
+  const semEmail = !gg.vinculado && !gg.email;
+  const estado = chaveEstado('gg', gg.vinculado === true ? 'on' : 'off', gg.vinculado ? { travado: true, desc: 'cx-gg-d' } : gg.conectando ? { ocupado: t('app.conexao.conectando') } : gg.email ? { acao: 'data-acao="google_juntar_abrir"' } : { travado: true, desc: 'cx-gg-d' });
   const corpo = gg.vinculado
-    ? `<p class="fraco">${esc(t('app.google.texto_vinculado'))}</p>`
+    ? `<p class="fraco">${esc(t('app.google.texto_vinculado'))}</p><p class="fraco" id="cx-gg-d">${esc(motivo)}</p>`
     : gg.email
-      ? `<p class="fraco">${esc(t('app.google.texto_juntar', { email: gg.email }))}</p><button class="btn ghost" data-acao="google_juntar" aria-label="${esc(t('app.google.entrar'))}" title="${esc(t('app.google.entrar'))}">${ICONE_GOOGLE}Google</button>`
-      : `<p class="fraco">${esc(t('app.google.texto_sem_email'))}</p><button class="btn ghost" data-acao="email_abrir">${esc(t('app.email.adicionar'))}</button>`;
-  return `<section class="cartao aj-cx" id="cartaoGoogle"><div class="aj-cab"><span class="ico gg-ico">${ICONE_GOOGLE}</span><p class="rot">${esc(t('app.google.titulo'))}</p>${chip}</div>${corpo}</section>`;
+      ? `<p class="fraco">${esc(t('app.google.texto_juntar', { email: gg.email }))}</p>`
+      : `<p class="fraco" id="cx-gg-d">${esc(t('app.google.texto_sem_email'))}</p><button class="btn ghost" data-acao="email_abrir">${esc(t('app.email.adicionar'))}</button>`;
+  return `<section class="cartao aj-cx" id="cartaoGoogle"><div class="aj-cab"><span class="ico gg-ico">${ICONE_GOOGLE}</span><p class="rot" id="cx-gg-n">${esc(t('app.google.titulo'))}</p>${estado}</div>${corpo}</section>`;
 }
-export function usarTelegram(e) { tg = { logado: !!e.logado, ligado: e.ligado ?? null, esperando: !!e.esperando, viaTelegram: !!e.viaTelegram }; }
+// Interruptor Conectado/Desconectado dos cartões de conexão (#1183): botão role=switch, rótulo = nome do serviço, estado também em texto.
+// Anúncio: só o #aviso global (fora do trecho redesenhado) fala; o switch não tem região viva própria. "travado" = aria-disabled (fica no foco); "bloqueia" = disabled de verdade (só no pedido em andamento).
+function chaveEstado(k, est, { acao = '', travado = false, ocupado = '', bloqueia = false, desc = '' } = {}) {
+  const on = est === 'on', texto = ocupado || t(on ? 'app.conexao.sim' : 'app.conexao.nao');
+  return `<button type="button" class="comp-chave cx-chave" role="switch" id="cx-${k}" aria-checked="${on}" aria-labelledby="cx-${k}-n cx-${k}-e"${desc ? ` aria-describedby="${desc}"` : ''}${ocupado ? ' aria-busy="true"' : ''}${travado ? ' aria-disabled="true"' : ''}${bloqueia ? ' disabled' : ''}${acao ? ' ' + acao : ''}><i aria-hidden="true"></i><span id="cx-${k}-e">${esc(texto)}</span></button>`;
+}
+// Confirmações (#1183): desligar o Telegram (foco em "Manter conectado") e abrir o Google para juntar.
+export function tgDesligarFolha() {
+  return `<h2>${esc(t('app.tg.desligar_titulo'))}</h2><p class="fraco">${esc(t('app.tg.desligar_texto'))}</p>
+    <div class="linha" style="gap:10px"><button class="btn sm" data-acao="fechar" data-foco style="flex:1">${esc(t('app.tg.desligar_nao'))}</button><button class="btn ghost sm" data-acao="tg_desligar" style="flex:1">${esc(t('app.tg.desligar_sim'))}</button></div>`;
+}
+export function googleJuntarFolha() {
+  return `<h2>${esc(t('app.google.juntar_titulo'))}</h2><p class="fraco">${esc(t('app.google.juntar_texto'))}</p>
+    <div class="linha" style="gap:10px"><button class="btn ghost sm" data-acao="fechar" data-foco style="flex:1">${esc(t('app.geral.cancelar'))}</button><button class="btn sm" data-acao="google_juntar" style="flex:1">${esc(t('app.google.juntar_sim'))}</button></div>`;
+}
+export function usarTelegram(e) { tg = { logado: !!e.logado, ligado: e.ligado ?? null, esperando: !!e.esperando, viaTelegram: !!e.viaTelegram, conectando: !!e.conectando, desligando: !!e.desligando }; }
 // Ícone do Telegram (círculo azul com o aviãozinho branco) redesenhado em pixels (16 x 16), nas cores da marca.
 export const ICONE_TG ='<svg viewBox="0 0 16 16" width="24" height="24" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="0" width="1" height="1" fill="#2aabee"/><rect x="7" y="0" width="1" height="1" fill="#2aabee"/><rect x="8" y="0" width="1" height="1" fill="#2aabee"/><rect x="9" y="0" width="1" height="1" fill="#2aabee"/><rect x="4" y="1" width="1" height="1" fill="#2aabee"/><rect x="5" y="1" width="1" height="1" fill="#2aabee"/><rect x="6" y="1" width="1" height="1" fill="#2aabee"/><rect x="7" y="1" width="1" height="1" fill="#2aabee"/><rect x="8" y="1" width="1" height="1" fill="#2aabee"/><rect x="9" y="1" width="1" height="1" fill="#2aabee"/><rect x="10" y="1" width="1" height="1" fill="#2aabee"/><rect x="11" y="1" width="1" height="1" fill="#2aabee"/><rect x="2" y="2" width="1" height="1" fill="#2aabee"/><rect x="3" y="2" width="1" height="1" fill="#2aabee"/><rect x="4" y="2" width="1" height="1" fill="#2aabee"/><rect x="5" y="2" width="1" height="1" fill="#2aabee"/><rect x="6" y="2" width="1" height="1" fill="#2aabee"/><rect x="7" y="2" width="1" height="1" fill="#2aabee"/><rect x="8" y="2" width="1" height="1" fill="#2aabee"/><rect x="9" y="2" width="1" height="1" fill="#2aabee"/><rect x="10" y="2" width="1" height="1" fill="#2aabee"/><rect x="11" y="2" width="1" height="1" fill="#2aabee"/><rect x="12" y="2" width="1" height="1" fill="#2aabee"/><rect x="13" y="2" width="1" height="1" fill="#2aabee"/><rect x="2" y="3" width="1" height="1" fill="#2aabee"/><rect x="3" y="3" width="1" height="1" fill="#2aabee"/><rect x="4" y="3" width="1" height="1" fill="#2aabee"/><rect x="5" y="3" width="1" height="1" fill="#2aabee"/><rect x="6" y="3" width="1" height="1" fill="#2aabee"/><rect x="7" y="3" width="1" height="1" fill="#2aabee"/><rect x="8" y="3" width="1" height="1" fill="#2aabee"/><rect x="9" y="3" width="1" height="1" fill="#2aabee"/><rect x="10" y="3" width="1" height="1" fill="#2aabee"/><rect x="11" y="3" width="1" height="1" fill="#fff"/><rect x="12" y="3" width="1" height="1" fill="#fff"/><rect x="13" y="3" width="1" height="1" fill="#2aabee"/><rect x="1" y="4" width="1" height="1" fill="#2aabee"/><rect x="2" y="4" width="1" height="1" fill="#2aabee"/><rect x="3" y="4" width="1" height="1" fill="#2aabee"/><rect x="4" y="4" width="1" height="1" fill="#2aabee"/><rect x="5" y="4" width="1" height="1" fill="#2aabee"/><rect x="6" y="4" width="1" height="1" fill="#2aabee"/><rect x="7" y="4" width="1" height="1" fill="#2aabee"/><rect x="8" y="4" width="1" height="1" fill="#2aabee"/><rect x="9" y="4" width="1" height="1" fill="#fff"/><rect x="10" y="4" width="1" height="1" fill="#fff"/><rect x="11" y="4" width="1" height="1" fill="#fff"/><rect x="12" y="4" width="1" height="1" fill="#fff"/><rect x="13" y="4" width="1" height="1" fill="#2aabee"/><rect x="14" y="4" width="1" height="1" fill="#2aabee"/><rect x="1" y="5" width="1" height="1" fill="#2aabee"/><rect x="2" y="5" width="1" height="1" fill="#2aabee"/><rect x="3" y="5" width="1" height="1" fill="#2aabee"/><rect x="4" y="5" width="1" height="1" fill="#2aabee"/><rect x="5" y="5" width="1" height="1" fill="#2aabee"/><rect x="6" y="5" width="1" height="1" fill="#2aabee"/><rect x="7" y="5" width="1" height="1" fill="#fff"/><rect x="8" y="5" width="1" height="1" fill="#fff"/><rect x="9" y="5" width="1" height="1" fill="#fff"/><rect x="10" y="5" width="1" height="1" fill="#fff"/><rect x="11" y="5" width="1" height="1" fill="#fff"/><rect x="12" y="5" width="1" height="1" fill="#fff"/><rect x="13" y="5" width="1" height="1" fill="#2aabee"/><rect x="14" y="5" width="1" height="1" fill="#2aabee"/><rect x="0" y="6" width="1" height="1" fill="#2aabee"/><rect x="1" y="6" width="1" height="1" fill="#2aabee"/><rect x="2" y="6" width="1" height="1" fill="#2aabee"/><rect x="3" y="6" width="1" height="1" fill="#2aabee"/><rect x="4" y="6" width="1" height="1" fill="#2aabee"/><rect x="5" y="6" width="1" height="1" fill="#fff"/><rect x="6" y="6" width="1" height="1" fill="#fff"/><rect x="7" y="6" width="1" height="1" fill="#fff"/><rect x="8" y="6" width="1" height="1" fill="#fff"/><rect x="9" y="6" width="1" height="1" fill="#fff"/><rect x="10" y="6" width="1" height="1" fill="#fff"/><rect x="11" y="6" width="1" height="1" fill="#fff"/><rect x="12" y="6" width="1" height="1" fill="#2aabee"/><rect x="13" y="6" width="1" height="1" fill="#2aabee"/><rect x="14" y="6" width="1" height="1" fill="#2aabee"/><rect x="15" y="6" width="1" height="1" fill="#2aabee"/><rect x="0" y="7" width="1" height="1" fill="#2aabee"/><rect x="1" y="7" width="1" height="1" fill="#2aabee"/><rect x="2" y="7" width="1" height="1" fill="#2aabee"/><rect x="3" y="7" width="1" height="1" fill="#fff"/><rect x="4" y="7" width="1" height="1" fill="#fff"/><rect x="5" y="7" width="1" height="1" fill="#fff"/><rect x="6" y="7" width="1" height="1" fill="#fff"/><rect x="7" y="7" width="1" height="1" fill="#fff"/><rect x="8" y="7" width="1" height="1" fill="#fff"/><rect x="9" y="7" width="1" height="1" fill="#fff"/><rect x="10" y="7" width="1" height="1" fill="#fff"/><rect x="11" y="7" width="1" height="1" fill="#2aabee"/><rect x="12" y="7" width="1" height="1" fill="#2aabee"/><rect x="13" y="7" width="1" height="1" fill="#2aabee"/><rect x="14" y="7" width="1" height="1" fill="#2aabee"/><rect x="15" y="7" width="1" height="1" fill="#2aabee"/><rect x="0" y="8" width="1" height="1" fill="#2aabee"/><rect x="1" y="8" width="1" height="1" fill="#2aabee"/><rect x="2" y="8" width="1" height="1" fill="#2aabee"/><rect x="3" y="8" width="1" height="1" fill="#2aabee"/><rect x="4" y="8" width="1" height="1" fill="#2aabee"/><rect x="5" y="8" width="1" height="1" fill="#c8daea"/><rect x="6" y="8" width="1" height="1" fill="#c8daea"/><rect x="7" y="8" width="1" height="1" fill="#fff"/><rect x="8" y="8" width="1" height="1" fill="#fff"/><rect x="9" y="8" width="1" height="1" fill="#fff"/><rect x="10" y="8" width="1" height="1" fill="#fff"/><rect x="11" y="8" width="1" height="1" fill="#2aabee"/><rect x="12" y="8" width="1" height="1" fill="#2aabee"/><rect x="13" y="8" width="1" height="1" fill="#2aabee"/><rect x="14" y="8" width="1" height="1" fill="#2aabee"/><rect x="15" y="8" width="1" height="1" fill="#2aabee"/><rect x="0" y="9" width="1" height="1" fill="#2aabee"/><rect x="1" y="9" width="1" height="1" fill="#2aabee"/><rect x="2" y="9" width="1" height="1" fill="#2aabee"/><rect x="3" y="9" width="1" height="1" fill="#2aabee"/><rect x="4" y="9" width="1" height="1" fill="#2aabee"/><rect x="5" y="9" width="1" height="1" fill="#2aabee"/><rect x="6" y="9" width="1" height="1" fill="#c8daea"/><rect x="7" y="9" width="1" height="1" fill="#c8daea"/><rect x="8" y="9" width="1" height="1" fill="#fff"/><rect x="9" y="9" width="1" height="1" fill="#fff"/><rect x="10" y="9" width="1" height="1" fill="#fff"/><rect x="11" y="9" width="1" height="1" fill="#2aabee"/><rect x="12" y="9" width="1" height="1" fill="#2aabee"/><rect x="13" y="9" width="1" height="1" fill="#2aabee"/><rect x="14" y="9" width="1" height="1" fill="#2aabee"/><rect x="15" y="9" width="1" height="1" fill="#2aabee"/><rect x="1" y="10" width="1" height="1" fill="#2aabee"/><rect x="2" y="10" width="1" height="1" fill="#2aabee"/><rect x="3" y="10" width="1" height="1" fill="#2aabee"/><rect x="4" y="10" width="1" height="1" fill="#2aabee"/><rect x="5" y="10" width="1" height="1" fill="#2aabee"/><rect x="6" y="10" width="1" height="1" fill="#2aabee"/><rect x="7" y="10" width="1" height="1" fill="#c8daea"/><rect x="8" y="10" width="1" height="1" fill="#fff"/><rect x="9" y="10" width="1" height="1" fill="#fff"/><rect x="10" y="10" width="1" height="1" fill="#2aabee"/><rect x="11" y="10" width="1" height="1" fill="#2aabee"/><rect x="12" y="10" width="1" height="1" fill="#2aabee"/><rect x="13" y="10" width="1" height="1" fill="#2aabee"/><rect x="14" y="10" width="1" height="1" fill="#2aabee"/><rect x="1" y="11" width="1" height="1" fill="#2aabee"/><rect x="2" y="11" width="1" height="1" fill="#2aabee"/><rect x="3" y="11" width="1" height="1" fill="#2aabee"/><rect x="4" y="11" width="1" height="1" fill="#2aabee"/><rect x="5" y="11" width="1" height="1" fill="#2aabee"/><rect x="6" y="11" width="1" height="1" fill="#2aabee"/><rect x="7" y="11" width="1" height="1" fill="#2aabee"/><rect x="8" y="11" width="1" height="1" fill="#fff"/><rect x="9" y="11" width="1" height="1" fill="#fff"/><rect x="10" y="11" width="1" height="1" fill="#2aabee"/><rect x="11" y="11" width="1" height="1" fill="#2aabee"/><rect x="12" y="11" width="1" height="1" fill="#2aabee"/><rect x="13" y="11" width="1" height="1" fill="#2aabee"/><rect x="14" y="11" width="1" height="1" fill="#2aabee"/><rect x="2" y="12" width="1" height="1" fill="#2aabee"/><rect x="3" y="12" width="1" height="1" fill="#2aabee"/><rect x="4" y="12" width="1" height="1" fill="#2aabee"/><rect x="5" y="12" width="1" height="1" fill="#2aabee"/><rect x="6" y="12" width="1" height="1" fill="#2aabee"/><rect x="7" y="12" width="1" height="1" fill="#2aabee"/><rect x="8" y="12" width="1" height="1" fill="#2aabee"/><rect x="9" y="12" width="1" height="1" fill="#2aabee"/><rect x="10" y="12" width="1" height="1" fill="#2aabee"/><rect x="11" y="12" width="1" height="1" fill="#2aabee"/><rect x="12" y="12" width="1" height="1" fill="#2aabee"/><rect x="13" y="12" width="1" height="1" fill="#2aabee"/><rect x="2" y="13" width="1" height="1" fill="#2aabee"/><rect x="3" y="13" width="1" height="1" fill="#2aabee"/><rect x="4" y="13" width="1" height="1" fill="#2aabee"/><rect x="5" y="13" width="1" height="1" fill="#2aabee"/><rect x="6" y="13" width="1" height="1" fill="#2aabee"/><rect x="7" y="13" width="1" height="1" fill="#2aabee"/><rect x="8" y="13" width="1" height="1" fill="#2aabee"/><rect x="9" y="13" width="1" height="1" fill="#2aabee"/><rect x="10" y="13" width="1" height="1" fill="#2aabee"/><rect x="11" y="13" width="1" height="1" fill="#2aabee"/><rect x="12" y="13" width="1" height="1" fill="#2aabee"/><rect x="13" y="13" width="1" height="1" fill="#2aabee"/><rect x="4" y="14" width="1" height="1" fill="#2aabee"/><rect x="5" y="14" width="1" height="1" fill="#2aabee"/><rect x="6" y="14" width="1" height="1" fill="#2aabee"/><rect x="7" y="14" width="1" height="1" fill="#2aabee"/><rect x="8" y="14" width="1" height="1" fill="#2aabee"/><rect x="9" y="14" width="1" height="1" fill="#2aabee"/><rect x="10" y="14" width="1" height="1" fill="#2aabee"/><rect x="11" y="14" width="1" height="1" fill="#2aabee"/><rect x="6" y="15" width="1" height="1" fill="#2aabee"/><rect x="7" y="15" width="1" height="1" fill="#2aabee"/><rect x="8" y="15" width="1" height="1" fill="#2aabee"/><rect x="9" y="15" width="1" height="1" fill="#2aabee"/></svg>';
 // Sem conta no app: convida a entrar. Com conta: um botão para conectar (o app abre o Telegram) ou, se já está, "conectado ✓".
@@ -113,11 +130,14 @@ export function cartaoTelegram() {
   const corpo = !tg.logado
     ? `<p class="fraco">${esc(t('app.tg.texto_entrar'))}</p><button class="btn cheio" data-acao="tg_entrar">${esc(t('app.tg.entrar'))}</button>`
     : tg.ligado === true
-      ? `<p class="fraco">${esc(t('app.tg.conectado'))}</p><button class="btn tg" data-acao="tg_desligar" aria-label="${esc(t('app.tg.desconectar'))}" title="${esc(t('app.tg.desconectar'))}">${ICONE_TG}Telegram</button>`
-      : `<p class="fraco">${esc(t('app.tg.texto_conectar'))}</p>${tg.esperando ? `<div class="aviso-lcd" role="status">${esc(t('app.tg.aguardando'))}</div>` : ''}<button class="btn ghost" data-acao="tg_conectar" aria-label="${esc(t('app.tg.conectar'))}" title="${esc(t('app.tg.conectar'))}">${ICONE_TG}Telegram</button>`;
-  const estado = tg.logado ? (tg.ligado === true ? 'on' : 'off') : 'off';
-  const chip = tg.logado ? `<span class="st ${estado}">${esc(t(tg.ligado === true ? 'app.perfil.telegram_sim' : 'app.perfil.telegram_nao'))}</span>` : '';
-  return `<section class="cartao aj-cx" id="cartaoTelegram"><div class="aj-cab"><span class="ico tg-ico">${ICONE_TG}</span><p class="rot">${esc(t('app.ajustes.telegram'))}</p>${chip}</div>${corpo}</section>`;
+      ? `<p class="fraco">${esc(t('app.tg.conectado'))}</p>`
+      : `<p class="fraco">${esc(t('app.tg.texto_conectar'))}</p>${tg.esperando ? `<div class="aviso-lcd" role="status">${esc(t('app.tg.aguardando'))}</div>` : ''}`;
+  // Mesmo switch do Google (#1183): ligar gera o código e abre o app; desligar pede confirmação antes.
+  // Só o pedido do código e o desligar em andamento travam o switch (disabled); esperando o Telegram, ele segue ativo e reabre o app.
+  const chip = tg.logado ? (tg.ligado === true
+    ? chaveEstado('tg', 'on', { acao: 'data-acao="tg_desligar_abrir"', ocupado: tg.desligando ? t('app.conexao.desconectando') : '', bloqueia: tg.desligando })
+    : chaveEstado('tg', 'off', { acao: 'data-acao="tg_conectar"', ocupado: tg.esperando || tg.conectando ? t('app.conexao.conectando') : '', bloqueia: tg.conectando })) : '';
+  return `<section class="cartao aj-cx" id="cartaoTelegram"><div class="aj-cab"><span class="ico tg-ico">${ICONE_TG}</span><p class="rot" id="cx-tg-n">${esc(t('app.ajustes.telegram'))}</p>${chip}</div>${corpo}</section>`;
 }
 // Espera: as quatro barras coloridas do logotipo, apagadas, acendendo uma por vez como se progredisse (CSS .espera-fk).
 const BARRAS_FK = '<i></i><i></i><i></i><i></i>';
@@ -641,7 +661,7 @@ export function interruptorCompartilhar(E, x, tipo) {
 export function compartilharAvisoFolha(E, tipo, id) {
   return `<h2>${esc(t('app.compartilhar_trecho.aviso_titulo'))}</h2><p>${esc(t('app.compartilhar_trecho.aviso_texto', { max: num(TRECHO_MAX) }))}</p>
     <p class="fraco" role="note">${esc(t('app.compartilhar_trecho.fixo'))}</p>
-    <div class="linha" style="gap:10px"><button class="btn ghost sm" data-acao="fechar" style="flex:1">${esc(t('app.geral.cancelar'))}</button><button class="btn sm" data-acao="trecho_comp_ok" data-arg="${esc(tipo + ':' + id)}" style="flex:1">${esc(t('app.compartilhar_trecho.aviso_ok'))}</button></div>`;
+    <div class="linha" style="gap:10px"><button class="btn ghost sm" data-acao="fechar" data-foco style="flex:1">${esc(t('app.geral.cancelar'))}</button><button class="btn sm" data-acao="trecho_comp_ok" data-arg="${esc(tipo + ':' + id)}" style="flex:1">${esc(t('app.compartilhar_trecho.aviso_ok'))}</button></div>`;
 }
 // Cartão no fim da tela do roteiro (só com o banco): enviar este cartucho, abrir os Recebidos e ver o código de amigo.
 const botaoLixo = (rotId) => `<button class="btn sm perigo" data-acao="lixeira_abrir" data-arg="${esc(rotId)}">${ico('lixeira', 'currentColor')}${esc(t('app.lixeira.jogar'))}</button>`;
@@ -1073,7 +1093,7 @@ export function citacaoFolha(E, cit) {
 // Confirmação de apagar: não dá para desfazer; o botão só acende depois da espera (app.js conta os segundos).
 export function citacaoApagarFolha(E, cit, segundos) {
   return `<h2>${esc(t('app.mural.apagar_titulo'))}</h2><p class="fraco" role="alert">${esc(t('app.mural.apagar_texto'))}</p>
-    <div class="linha" style="gap:10px"><button class="btn ghost sm" data-acao="fechar" style="flex:1">${esc(t('app.geral.cancelar'))}</button><button class="btn sm perigo" data-acao="cit_apagar_ok" style="flex:1" disabled>${esc(t('app.mural.apagar_espera', { n: num(segundos) }))}</button></div>`;
+    <div class="linha" style="gap:10px"><button class="btn ghost sm" data-acao="fechar" data-foco style="flex:1">${esc(t('app.geral.cancelar'))}</button><button class="btn sm perigo" data-acao="cit_apagar_ok" style="flex:1" disabled>${esc(t('app.mural.apagar_espera', { n: num(segundos) }))}</button></div>`;
 }
 const naoAvisarInstalarE = (E) => E.fonte === 'banco' ? ((E.pessoa && E.pessoa.avisos_dispensados) || []).includes('instalar_roteiro') : (() => { try { return localStorage.getItem('flipkin.nao_avisar_instalar') === '1'; } catch (e) { return false; } })();
 // Painel de uso do dono (#574): só aparece quando o servidor devolveu os números (só para o e-mail do dono).
@@ -1315,7 +1335,7 @@ export function notaApagarFolha(E, nova, segundos) {
 }
 export function confirmarTirar() {
   return `<h2>${esc(t('app.pilhas.tirar_titulo'))}</h2><p class="fraco">${esc(t('app.pilhas.tirar_texto'))}</p>
-    <div class="linha" style="gap:10px"><button class="btn ghost sm" data-acao="fechar" style="flex:1">${esc(t('app.geral.cancelar'))}</button><button class="btn sm" data-acao="tirar_sim" style="flex:1">${esc(t('app.ajustes.tirar_pilhas'))}</button></div>`;
+    <div class="linha" style="gap:10px"><button class="btn ghost sm" data-acao="fechar" data-foco style="flex:1">${esc(t('app.geral.cancelar'))}</button><button class="btn sm" data-acao="tirar_sim" style="flex:1">${esc(t('app.ajustes.tirar_pilhas'))}</button></div>`;
 }
 
 // ---------- ESTATÍSTICAS (só web) ----------

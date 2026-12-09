@@ -1240,3 +1240,14 @@ blockquote.citacao p{margin:0}
 #cartaoPetDados .pd-ver{display:inline-flex;align-items:center;min-height:44px;margin-right:14px;padding:0;border:0;background:none;color:var(--am);font:inherit;font-size:13px;text-decoration:underline}
 #cartaoPetDados .btn{min-height:44px;margin-top:8px}
 #cartaoPetDados .btn.ghost{color:#fff;border-color:rgba(255,255,255,.85)}   /* branco sobre o cartão escuro: contraste AA */
+
+/* Interruptor Conectado/Desconectado dos cartões Telegram e Google (#1183) */
+.aj-cab .cx-chave{margin-left:auto;min-width:44px;font:12px var(--pixel);letter-spacing:.04em;color:#e2deff}
+.cx-chave[aria-checked="true"] span{color:#7be0a4}
+.cx-chave[aria-busy="true"] i{animation:cx-pisca 1s infinite}
+@keyframes cx-pisca{50%{opacity:.5}}
+@media (prefers-reduced-motion:reduce){.cx-chave[aria-busy="true"] i{animation:none}}
+/* #1183 (parecer ux): alvos de 44px, contraste AA medido sobre o cartão (#7be0a4 e #e2deff ~10:1 em #1c1a38; trilho desligado 3:1) e travado visível */
+.cx-chave{min-height:44px}.cx-chave i{background:#7a79a0}.cx-chave[aria-checked="true"] i{background:#2e9e6b}
+.cx-chave[aria-disabled="true"]{opacity:1;cursor:not-allowed}.cx-chave[aria-disabled="true"] i{opacity:.7}
+#folha .btn.sm{min-height:44px}
