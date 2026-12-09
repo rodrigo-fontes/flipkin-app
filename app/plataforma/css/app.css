@@ -94,9 +94,14 @@ nav.abas button[aria-selected=true]{color:var(--am)}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
 .seg button{border:0;border-radius:10px;padding:10px 4px;background:rgba(255,255,255,.08);color:#e2deff;font:10px var(--pixel);letter-spacing:.06em}
 .seg button[aria-pressed=true]{background:var(--am);color:var(--noite)}
-#aviso{position:absolute;left:50%;bottom:calc(136px + env(safe-area-inset-bottom,0px));text-align:center;max-width:86%;transform:translate(-50%,20px);opacity:0;background:#ffd23f;color:#1d1b3a;border:2px solid #1d1b3a;border-radius:6px;box-shadow:4px 4px 0 #e85a3c;font:400 11px/1.5 var(--pixel);letter-spacing:.06em;padding:9px 12px;transition:.25s;z-index:30;}
+/* #1236: aviso em retângulo largo, com estado (ok verde ✓, neutro noite/lilás i, erro vinho !), sem coral nem o amarelo dos botões */
+#aviso{--av-fundo:#1d1b3a;--av-texto:#f1efff;--av-cor:#c9c2ff;--av-btn:#1d1b3a;position:absolute;left:12px;right:12px;margin:0 auto;bottom:calc(136px + env(safe-area-inset-bottom,0px));max-width:560px;box-sizing:border-box;display:flex;align-items:center;gap:10px;text-align:left;transform:translateY(20px);opacity:0;background:var(--av-fundo);color:var(--av-texto);border:2px solid var(--av-cor);border-radius:8px;box-shadow:none;font:400 11px/1.5 var(--pixel);letter-spacing:.06em;padding:8px 8px 10px 12px;transition:.25s;z-index:30;}
+#aviso[data-estado="ok"]{--av-fundo:#0f3d2a;--av-texto:#e9fff3;--av-cor:#6fe3a1;--av-btn:#0f3d2a}
+#aviso[data-estado="erro"]{--av-fundo:#4a1022;--av-texto:#ffe9ee;--av-cor:#ff8fa3;--av-btn:#4a1022}
 #aviso:not(.on){pointer-events:none}
-#aviso.on{opacity:1;transform:translate(-50%,0)}
+#aviso.on{opacity:1;transform:translateY(0)}
+#aviso .aviso-ico{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:2px solid var(--av-cor);color:var(--av-cor);font:700 13px/1 var(--corpo,sans-serif);letter-spacing:0}
+#aviso .aviso-txt{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
 /* #1211/#1201: com folha aberta o aviso vai para o topo e não cobre o texto da folha; a tela ganha respiro embaixo para o Registrar não tapar o fim do conteúdo */
 .folha.on~#aviso{bottom:auto;top:calc(8px + env(safe-area-inset-top,0px))}
 .erro-folha{margin:0;padding:9px 12px;border:2px solid #ffd23f;border-radius:6px;background:rgba(255,210,63,.16);color:#fff;font:13px/1.45 var(--corpo,inherit)}
@@ -577,10 +582,10 @@ blockquote.citacao p{margin:0}
 /* Estante de cartuchos (#518): selo do roteiro atual, botão do aviso e caixa de marcar */
 .selo-atual{display:inline-block;margin-left:6px;background:#ffd23f;color:#1d1b3a;border-radius:4px;padding:1px 5px;font:400 9px var(--pixel);letter-spacing:.08em;vertical-align:middle}
 #aviso{overflow:hidden}
-#aviso .aviso-barra{position:absolute;left:0;bottom:0;height:4px;width:100%;background:#e85a3c;transform-origin:left;animation:aviso-barra linear forwards}   /* #1230: esgota em 8 s */
+#aviso .aviso-barra{position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--av-cor);transform-origin:left;animation:aviso-barra linear forwards}   /* #1230: esgota em 8 s, na cor do estado */
 @keyframes aviso-barra{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 @media (prefers-reduced-motion:reduce){#aviso .aviso-barra{display:none;animation:none}}
-#aviso .aviso-acao{margin-left:8px;background:#1d1b3a;color:#ffd23f;border:0;border-radius:4px;padding:3px 8px;font:inherit;letter-spacing:inherit;cursor:pointer}
+#aviso .aviso-acao{flex:none;margin-left:auto;min-width:44px;min-height:44px;background:var(--av-cor);color:var(--av-btn);border:0;border-radius:6px;padding:0 12px;font:inherit;letter-spacing:inherit;cursor:pointer}
 .campo.marca{display:flex;align-items:center;gap:8px;margin:10px 0 14px}
 .campo.marca input{width:20px;height:20px;accent-color:#e85a3c}
 

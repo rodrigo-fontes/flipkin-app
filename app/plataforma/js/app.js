@@ -1,38 +1,38 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=546cc23';
-import * as T from './telas.js?v=546cc23';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=546cc23';
-import { logoHtml } from '../marca/logo.mjs?v=546cc23';
-import { esperaTela } from './espera_tela.mjs?v=546cc23';
-import { cartuchosLiberados } from './recursos.mjs?v=546cc23';
-import { apelidoValido } from './apelido.mjs?v=546cc23';
-import { linguaDoNavegador, sugestoesApelido, faltaSobreVoce } from './sobre_voce.mjs?v=546cc23';
-import { codigoDeFalha, lugarDoErro, marcar as marcarPonto } from './falha_codigo.mjs?v=546cc23';
-import { abrirCaixa } from './caixa.mjs?v=546cc23';
-import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=546cc23';
-import { nivelDoVolume, alturas } from './ondas.mjs?v=546cc23';
-import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=546cc23';
-import * as RR from './roteiro_rascunho.mjs?v=546cc23';
-import { rotaDe, lerRota } from './rotas.mjs?v=546cc23';
-import { $, esc, abrirFolha, fecharFolha as fecharFolhaUi, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=546cc23';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, relerEstadoDoConsole, quadro, LARGURA } from './console.js?v=546cc23';
-import { ESPECIES } from '../../pets/especies.mjs?v=546cc23';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=546cc23';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=546cc23';
-import * as Estojo from './estojo.js?v=546cc23';
-import * as C from './conta.js?v=546cc23';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=546cc23';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=546cc23';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=546cc23';
-import { telaDaAjuda } from './ajuda.mjs?v=546cc23';
-import { retangulosDoQuadro } from './mini.mjs?v=546cc23';
-import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=546cc23';
-import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=546cc23';
-import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=546cc23';
-import { passosDaTela } from './guia.mjs?v=546cc23';
-import * as AS from './assistente.js?v=546cc23';
-import * as CC from './cad_carregando.mjs?v=546cc23';
-import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, transcreverNota, lerFotoIA, editarNota, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, apagarNotaNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=546cc23';
+import * as D from './dados.js?v=9ff7041';
+import * as T from './telas.js?v=9ff7041';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=9ff7041';
+import { logoHtml } from '../marca/logo.mjs?v=9ff7041';
+import { esperaTela } from './espera_tela.mjs?v=9ff7041';
+import { cartuchosLiberados } from './recursos.mjs?v=9ff7041';
+import { apelidoValido } from './apelido.mjs?v=9ff7041';
+import { linguaDoNavegador, sugestoesApelido, faltaSobreVoce } from './sobre_voce.mjs?v=9ff7041';
+import { codigoDeFalha, lugarDoErro, marcar as marcarPonto } from './falha_codigo.mjs?v=9ff7041';
+import { abrirCaixa } from './caixa.mjs?v=9ff7041';
+import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=9ff7041';
+import { nivelDoVolume, alturas } from './ondas.mjs?v=9ff7041';
+import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=9ff7041';
+import * as RR from './roteiro_rascunho.mjs?v=9ff7041';
+import { rotaDe, lerRota } from './rotas.mjs?v=9ff7041';
+import { $, esc, abrirFolha, fecharFolha as fecharFolhaUi, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=9ff7041';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, relerEstadoDoConsole, quadro, LARGURA } from './console.js?v=9ff7041';
+import { ESPECIES } from '../../pets/especies.mjs?v=9ff7041';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=9ff7041';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=9ff7041';
+import * as Estojo from './estojo.js?v=9ff7041';
+import * as C from './conta.js?v=9ff7041';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=9ff7041';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=9ff7041';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=9ff7041';
+import { telaDaAjuda } from './ajuda.mjs?v=9ff7041';
+import { retangulosDoQuadro } from './mini.mjs?v=9ff7041';
+import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=9ff7041';
+import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=9ff7041';
+import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=9ff7041';
+import { passosDaTela } from './guia.mjs?v=9ff7041';
+import * as AS from './assistente.js?v=9ff7041';
+import * as CC from './cad_carregando.mjs?v=9ff7041';
+import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, transcreverNota, lerFotoIA, editarNota, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, apagarNotaNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=9ff7041';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -74,7 +74,7 @@ function sincronizar() {
   falhaDoConsole = null;
   // #1219: noBanco = último gravado; se uma mudança falha, pedido volta para noBanco e a próxima tentativa a reenvia.
   fila = fila.then(async () => { for (const [a, v] of mudas) { await mudarConsole(acesso, a, v); noBanco = { ...noBanco, [CAMPO_DA_ACAO[a]]: v }; } })
-      .catch((e) => { pedido = { ...noBanco }; filaFalhou = true; falhaDoConsole = codigoDaFalhaDoConsole(e); aviso(t('app.banco.console_falhou') + ' ' + t('app.erro_tela.codigo', { codigo: falhaDoConsole })); });
+      .catch((e) => { pedido = { ...noBanco }; filaFalhou = true; falhaDoConsole = codigoDaFalhaDoConsole(e); aviso(t('app.banco.console_falhou') + ' ' + t('app.erro_tela.codigo', { codigo: falhaDoConsole }), 'erro'); });
 }
 const salvar = () => { D.salvar(E); sincronizar(); };
 const CHAVE_NAO_AVISAR = 'flipkin.nao_avisar_instalar';
@@ -86,7 +86,7 @@ const naoAvisarInstalar = () => {
 async function guardarNaoAvisar(dispensar) {
   if (E.fonte === 'banco' && comBanco()) {
     const x = await (dispensar ? avisoDispensar : avisoReligar)(acesso, { aviso: 'instalar_roteiro' });
-    if (x.erro) { aviso(t('app.aviso.falhou')); return false; }
+    if (x.erro) { aviso(t('app.aviso.falhou'), 'erro'); return false; }
     const l = new Set((E.pessoa && E.pessoa.avisos_dispensados) || []); if (dispensar) l.add('instalar_roteiro'); else l.delete('instalar_roteiro');
     E.pessoa.avisos_dispensados = [...l]; return true;
   }
@@ -97,7 +97,7 @@ async function gravarCompartilhavel(tipo, id, valor) {
   if (gravando) return; gravando = true;
   try {
     const r = await marcarCompartilhavel(acesso, { tipo, id, valor });
-    if (r.erro) return aviso(t(r.erro === 'trecho_longo' ? 'app.compartilhar_trecho.nao_longo' : r.erro === 'trecho_sem_obra' ? 'app.compartilhar_trecho.nao_sem_livro' : 'app.banco.registro_falhou', { max: num(T.TRECHO_MAX) }));
+    if (r.erro) return aviso(t(r.erro === 'trecho_longo' ? 'app.compartilhar_trecho.nao_longo' : r.erro === 'trecho_sem_obra' ? 'app.compartilhar_trecho.nao_sem_livro' : 'app.banco.registro_falhou', { max: num(T.TRECHO_MAX) }), 'erro');
     await reler(); if (V.cit && tipo === 'citacao') abrirFolha(T.citacaoFolha(E, V.cit));
     aviso(t(valor ? 'app.compartilhar_trecho.marcou' : 'app.compartilhar_trecho.desmarcou'));
   } catch (e) { falhou(e); } finally { gravando = false; }
@@ -139,17 +139,17 @@ async function encaixarEEsperar(de, para) {
 const textoFalhaInstalar = (r) => t('app.roteiro.falhou', { nome: nomeDe(r) }) + (falhaDoConsole ? ' ' + t('app.erro_tela.codigo', { codigo: falhaDoConsole }) : '');
 async function instalarRoteiroJa(id, antes, novo) {
   if (!(await encaixarEEsperar(antes, novo))) {
-    desenhar(); avisoComAcao(textoFalhaInstalar(novo), t('app.roteiro.tentar_de_novo'), () => instalarRoteiro(id)); return;
+    desenhar(); avisoComAcao(textoFalhaInstalar(novo), t('app.roteiro.tentar_de_novo'), () => instalarRoteiro(id), 'erro'); return;
   }
   desenhar();   // o console faz a animação da troca
   avisoComAcao(t('app.roteiro.instalado', { nome: nomeDe(novo) }), t('app.roteiro.desfazer'), async () => {
     if (instalando) return; instalando = true;
     try {
       const atual = D.noConsole(E), volta = D.roteiro(E, antes.id) || antes;
-      if (await encaixarEEsperar(atual, volta)) { desenhar(); aviso(t('app.roteiro.desfeito', { nome: nomeDe(volta) })); }
-      else { desenhar(); avisoComAcao(textoFalhaInstalar(volta), t('app.roteiro.tentar_de_novo'), () => instalarRoteiro(antes.id)); }
+      if (await encaixarEEsperar(atual, volta)) { desenhar(); aviso(t('app.roteiro.desfeito', { nome: nomeDe(volta) }), 'ok'); }
+      else { desenhar(); avisoComAcao(textoFalhaInstalar(volta), t('app.roteiro.tentar_de_novo'), () => instalarRoteiro(antes.id), 'erro'); }
     } finally { instalando = false; }
-  });
+  }, 'ok');
 }
 
 async function trocarLingua(l) {
@@ -272,9 +272,9 @@ async function buscarOpcoesDeCapa() {
 }
 async function gravarCapa(url, sem) {
   const c = V.capaOpc; if (!c) return;
-  try { await escolherCapaNoBanco(acesso, c.id, url, sem); } catch { aviso(t('app.livro.capa_falha')); return; }
+  try { await escolherCapaNoBanco(acesso, c.id, url, sem); } catch { aviso(t('app.livro.capa_falha'), 'erro'); return; }
   limparFichas(c.id);   // a ficha guardada diz qual capa é a da pessoa: com a capa nova ela precisa ser lida de novo
-  V.capaOpc = null; fecharFolha(); await reler(true); ACOES.livro(c.id); aviso(t('app.livro.capa_ok'));
+  V.capaOpc = null; fecharFolha(); await reler(true); ACOES.livro(c.id); aviso(t('app.livro.capa_ok'), 'ok');
 }
 // Capas da estante (#628): livros sem capa (ou com a imagem que não carregou) são completados pelo servidor, poucos por vez e em segundo plano.
 // Cada livro é tentado uma vez a cada 3 dias neste aparelho; livro que nenhuma fonte tem fica com a capa gerada.
@@ -367,7 +367,7 @@ function avisoSalvo(livroId, n, marco) {
   const texto = D.petLigado(E) && r ? t('app.registro.salvo_pet', { paginas: pag, pet: T.especie(r.cartucho.especie).nome[linguaAtual()] }) : t('app.registro.salvo', { paginas: pag });
   // a meta do ano cruzou 50%, 75% ou 100% neste registro (#383): o banco manda o marco, o app só comemora
   const m = marco && [50, 75, 100].includes(Number(marco.marco)) ? t('app.registro.meta_ano_' + marco.marco) : '';
-  aviso(m ? texto + ' ' + m : texto);
+  aviso(m ? texto + ' ' + m : texto, 'ok');
 }
 const comBanco = () => E.fonte === 'banco' && !!acesso;
 let filaMover = Promise.resolve(), pendentesMover = 0;
@@ -441,7 +441,7 @@ let gravando = false, salto = null, contaInfo = null, apelidoTimer = null;
 // Confere o nome de exibição enquanto a pessoa digita: a regra na hora, e "em uso" no banco depois de uma pausa.
 // Erro de campo: contorno vermelho e dica embaixo do próprio campo (aria-invalid + role=alert); some assim que a pessoa mexe nele.
 function marcarErro(seletor, msg, foco = true) {
-  const el = $(seletor), lab = el && el.closest('.campo'); if (!el || !lab) return aviso(msg);
+  const el = $(seletor), lab = el && el.closest('.campo'); if (!el || !lab) return aviso(msg, 'erro');
   lab.classList.add('erro'); el.setAttribute('aria-invalid', 'true');
   let h = lab.querySelector('.hint-erro, small[id$="_msg"]');
   if (!h) { h = document.createElement('small'); h.className = 'hint-erro'; lab.appendChild(h); }
@@ -472,10 +472,10 @@ async function salvarRegistroBanco(livroId, pagina) {
   if (gravando) return; gravando = true;
   try {
     const r = await registrarLeitura(acesso, { livro: livroId, pagina, confirmado: !!(salto && salto.livro === livroId && salto.pagina === pagina) });
-    if (r.erro === 'pagina_menor') return aviso(t('app.registro.menor'));
-    if (r.erro === 'pagina_maior_que_livro') return aviso(t('app.banco.pagina_maior', { total: r.total }));
-    if (r.erro === 'salto_suspeito') { salto = { livro: livroId, pagina }; return aviso(t('app.banco.salto', { paginas: r.paginas })); }
-    if (r.erro) return aviso(t('app.banco.registro_falhou'));
+    if (r.erro === 'pagina_menor') return aviso(t('app.registro.menor'), 'erro');
+    if (r.erro === 'pagina_maior_que_livro') return aviso(t('app.banco.pagina_maior', { total: r.total }), 'erro');
+    if (r.erro === 'salto_suspeito') { salto = { livro: livroId, pagina }; return aviso(t('app.banco.salto', { paginas: r.paginas }), 'erro'); }
+    if (r.erro) return aviso(t('app.banco.registro_falhou'), 'erro');
     salto = null; V.reg = null; fecharFolha(); await fila;
     if (await lerDoBanco()) desenhar();
     avisoSalvo(livroId, r.sessao, r.meta_ano_marco);
@@ -485,21 +485,21 @@ function salvarRegistro() {
   const livroId = V.reg.livro, pagina = +$('#pagReg').value;
   if (comBanco()) return salvarRegistroBanco(livroId, pagina);
   const res = D.registrar(E, { livroId, pagina });
-  if (res.erro === 'igual') return aviso(t('app.registro.nada_novo'));
-  if (res.erro === 'menor') return aviso(t('app.registro.menor'));
+  if (res.erro === 'igual') return aviso(t('app.registro.nada_novo'), 'erro');
+  if (res.erro === 'menor') return aviso(t('app.registro.menor'), 'erro');
   if (res.erro) return;
   salvar(); V.reg = null; fecharFolha(); desenhar(); avisoSalvo(livroId, res.n);
 }
 // Status do livro no banco: lido → terminar, abandonado → abandonar, lendo → comecar (abre o ciclo ou retoma o pausado); "a ler" ainda não volta pelo banco.
 const ACAO_STATUS = { lido: 'terminar', abandonado: 'abandonar', lendo: 'comecar' };
 async function mudarStatusBanco(id, status) {
-  if (!ACAO_STATUS[status]) return aviso(t('app.banco.status_nao'));
+  if (!ACAO_STATUS[status]) return aviso(t('app.banco.status_nao'), 'erro');
   try {
     const r = await mudarLivro(acesso, id, ACAO_STATUS[status]);
-    if (r.erro) return aviso(t(r.erro === 'nada_pausado' || r.erro === 'nao_esta_lendo' ? 'app.banco.status_nao' : 'app.banco.registro_falhou'));
+    if (r.erro) return aviso(t(r.erro === 'nada_pausado' || r.erro === 'nao_esta_lendo' ? 'app.banco.status_nao' : 'app.banco.registro_falhou'), 'erro');
     fecharFolha(); await fila;
     if (await lerDoBanco()) desenhar();
-    aviso(t('app.estante.atualizada'));
+    aviso(t('app.estante.atualizada'), 'ok');
   } catch (e) { falhou(e); }
 }
 
@@ -510,7 +510,7 @@ async function recusarEntrega(id, bloquear) {
     const r = await recusarCartucho(acesso, { entrega: id, bloquear });
     await lerRecebidos(); desenhar();
     if (recebidos.length) abrirFolha(T.recebidosFolha(recebidos)); else fecharFolha();
-    aviso(t(r.erro ? 'app.cartucho.nao_achou' : bloquear ? 'app.cartucho.bloqueado' : 'app.cartucho.recusado'));
+    aviso(t(r.erro ? 'app.cartucho.nao_achou' : bloquear ? 'app.cartucho.bloqueado' : 'app.cartucho.recusado'), 'erro');
   } catch (e) { falhou(e); } finally { gravando = false; }
 }
 // Grava a unidade e o intervalo só dos livros que mudaram em relação ao estado (#473). Devolve { ok } ou o primeiro { erro }.
@@ -549,7 +549,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) sinc
 window.addEventListener('online', () => sincAuto(true));
 window.addEventListener('focus', () => sincAuto());
 setInterval(() => sincAuto(true), SINCRONIA_CICLO);
-const falhou = (e) => aviso(t(e && e.codigo === 'chave' ? 'app.ajustes.chave_recusada' : e && e.codigo === 'somente_leitura' ? 'app.banco.somente_leitura' : 'app.banco.registro_falhou'));
+const falhou = (e) => aviso(t(e && e.codigo === 'chave' ? 'app.ajustes.chave_recusada' : e && e.codigo === 'somente_leitura' ? 'app.banco.somente_leitura' : 'app.banco.registro_falhou'), 'erro');
 
 // ---------- roteiro novo ----------
 // Rascunho (#938): guardado neste aparelho a cada mudança; o roteiro só nasce em "Criar roteiro".
@@ -572,33 +572,33 @@ async function adicionarLivro(d) {
   gravando = true;
   try {
     const r = await criarLivro(acesso, { titulo: d.titulo.trim(), autor: String(d.autor || '').trim() || null, paginas, isbn13: d.isbn13 || null });
-    if (r.erro && r.erro !== 'ja_existe') return aviso(t('app.novo.item_invalido'));
+    if (r.erro && r.erro !== 'ja_existe') return aviso(t('app.novo.item_invalido'), 'erro');
     await reler();
     if (r.livro) { const l = D.livro(E, r.livro); if (l) RR.adicionarLivro(n, { id: r.livro, titulo: l.titulo, autor: l.autor, paginas: l.paginas, pais: l.pais }, n.alvo); }
     // País do autor pela ficha por IA (#801): o livro novo passa pela mesma ficha (o servidor confere o aceite de IA e só preenche obra sem país).
     if (r.livro) { const l0 = D.livro(E, r.livro); if (l0 && !l0.pais_autor) fichaDoLivro(acesso, r.livro, linguaAtual()).then((f) => { const l = D.livro(E, r.livro); if (f && f.pais_autor_ia && l && !l.pais_autor) { l.pais_autor = f.pais_autor_ia; l.pais = f.pais_autor_ia; l.pais_autor_fonte = 'ia'; const x = V.novo && V.novo.livros.find((y) => y.id === r.livro); if (x) x.pais = f.pais_autor_ia; } }).catch(() => {}); }
-    n.achar = null; n.busca = ''; aviso(t(r.erro === 'ja_existe' ? 'app.novo.add_ja_existe' : 'app.novo.add_feito')); redesNovo();
+    n.achar = null; n.busca = ''; aviso(t(r.erro === 'ja_existe' ? 'app.novo.add_ja_existe' : 'app.novo.add_feito'), r.erro === 'ja_existe' ? 'neutro' : 'ok'); redesNovo();
   } catch (e) { falhou(e); } finally { gravando = false; }
 }
 async function criarRoteiro() {
   let r;
   if (comBanco()) {
     if (gravando) return;
-    if (V.novo.tipo === 'estudo' && !V.novo.materia.trim()) return aviso(t('app.editor.sem_materia'));
+    if (V.novo.tipo === 'estudo' && !V.novo.materia.trim()) return aviso(t('app.editor.sem_materia'), 'erro');
     gravando = true;
     try {
       const res = await criarRoteiroNoBanco(acesso, { nome: V.novo.nome.trim() || null, prazo: V.novo.prazo || null, livros: V.novo.livros.map((l) => l.id) });
-      if (res.erro) return aviso(t(res.erro === 'prazo_passado' ? 'app.banco.prazo_passado' : 'app.banco.registro_falhou'));
+      if (res.erro) return aviso(t(res.erro === 'prazo_passado' ? 'app.banco.prazo_passado' : 'app.banco.registro_falhou'), 'erro');
       V.novo.criado = true; RR.descartar(localStorage);   // o roteiro existe: o rascunho não vale mais
-      for (const g of RR.secoesParaGravar(V.novo)) { const u = await mudarUnidadeLivro(acesso, g); if (u.erro) { aviso(t('app.banco.registro_falhou')); break; } }   // as seções do passo 2
+      for (const g of RR.secoesParaGravar(V.novo)) { const u = await mudarUnidadeLivro(acesso, g); if (u.erro) { aviso(t('app.banco.registro_falhou'), 'erro'); break; } }   // as seções do passo 2
       if (V.novo.tipo === 'estudo') {   // #471: o tipo vai logo depois de criar (a matéria é obrigatória no estudo)
         const ti = await mudarTipoRoteiro(acesso, { roteiro: res.roteiro, tipo: 'estudo', materia: V.novo.materia.trim(), curso: V.novo.curso.trim() || null, semestre: V.novo.semestre.trim() || null });
-        if (ti.erro) aviso(t('app.banco.registro_falhou'));
+        if (ti.erro) aviso(t('app.banco.registro_falhou'), 'erro');
       }
-      await fila; if (!(await lerDoBanco())) return; r = D.roteiro(E, res.roteiro); if (!r) return aviso(t('app.banco.registro_falhou'));
+      await fila; if (!(await lerDoBanco())) return; r = D.roteiro(E, res.roteiro); if (!r) return aviso(t('app.banco.registro_falhou'), 'erro');
     } catch (e) { return falhou(e); } finally { gravando = false; }
   } else { r = D.criarRoteiro(E, V.novo); salvar(); V.novo.criado = true; RR.descartar(localStorage); }
-  if (!E.console.pilhas) { V.novo = null; V.rot = r.id; asRoteiroSalvo(); ir('roteiro'); return aviso(t('app.novo.criado')); }
+  if (!E.console.pilhas) { V.novo = null; V.rot = r.id; asRoteiroSalvo(); ir('roteiro'); return aviso(t('app.novo.criado'), 'ok'); }
   const caixa = $('#sorteio'), btn = $('#criarBtn'); btn.disabled = true;
   for (let k = 0; k < 15; k++) {                                   // o sorteio do pet: cartuchos passando, e o lacrado fica
     caixa.innerHTML = cartucho({ ...T.dadosCartucho(E, r, textos), especie: ESPECIES[k % ESPECIES.length], semente: r.cartucho.semente + k });
@@ -606,7 +606,7 @@ async function criarRoteiro() {
   }
   caixa.innerHTML = cartucho(T.dadosCartucho(E, r, textos));
   btn.outerHTML = `<button class="btn cheio" data-acao="ver_novo" data-arg="${r.id}">${esc(t('app.novo.ver'))}</button>`;
-  aviso(t('app.novo.lacrado', { n: String(r.cartucho.numero).padStart(3, '0') }));
+  aviso(t('app.novo.lacrado', { n: String(r.cartucho.numero).padStart(3, '0') }), 'ok');
 }
 
 // ---------- notas e citações ----------
@@ -876,7 +876,7 @@ function fimDoGesto(cf) {
   cf.erro = cf.marcadas.size && CF.resumo(cf).qualidade.erro ? 'ruim' : null;
 }
 async function abrirCitacaoFoto(n) {
-  try { await motorCf(); } catch (e) { return aviso(t('app.cfoto.erro_leitor')); }
+  try { await motorCf(); } catch (e) { return aviso(t('app.cfoto.erro_leitor'), 'erro'); }
   if (V.nova !== n) return;
   n.foto = CF.novoEstado(n.livro); passoCfVisto = null;
   redesenharNova();
@@ -998,7 +998,7 @@ new MutationObserver(() => {
 // (nem aqui, nem no servidor). O texto da IA nunca vai para o registro de erros. Sem login (só o app de exemplo) não há IA.
 async function iaAbrir() {
   const n = V.nova, cf = n && n.foto; if (!cf || !fotoCf || (cf.ia && cf.ia.estado === 'enviando')) return;
-  if (!comBanco() || !acesso.sessao) return aviso(t('app.cfoto.ia_sem_conta'));
+  if (!comBanco() || !acesso.sessao) return aviso(t('app.cfoto.ia_sem_conta'), 'erro');
   const ia = { estado: 'aviso' }; cf.ia = ia; redesenharNova();
   try {
     const r = await consentimentosDoBanco(acesso);
@@ -1048,15 +1048,15 @@ async function concluirCitacao() {
     gravando = true;
     try {
       const res = await anotar(acesso, { livro: n.livro, tipo: 'citacao', texto: r.texto, pagina: pos.pagina, cor: n.cor || 'amarelo', origem: 'foto_app', ...(pos.posicao ? { posicao: pos.posicao } : {}) });
-      if (res.erro === 'citacao_longa') return aviso(t('app.nova.longa', { max: num(D.TETO_CITACAO) }));
-      if (res.erro) return aviso(t('app.banco.registro_falhou'));
-      V.nova = null; fecharFolha(); await fila; await lerDoBanco(); ir('mais', 'mural'); aviso(t('app.nova.guardada'));
+      if (res.erro === 'citacao_longa') return aviso(t('app.nova.longa', { max: num(D.TETO_CITACAO) }), 'erro');
+      if (res.erro) return aviso(t('app.banco.registro_falhou'), 'erro');
+      V.nova = null; fecharFolha(); await fila; await lerDoBanco(); ir('mais', 'mural'); aviso(t('app.nova.guardada'), 'ok');
     } catch (e) { falhou(e); } finally { gravando = false; }
     return;
   }
   const item = D.guardarNota(E, { tipo: 'citacao', livroId: n.livro, texto: r.texto, pagina: n.pagina, cor: n.cor || 'amarelo' });
-  if (!item) return aviso(t('app.banco.registro_falhou'));
-  item.origem = 'foto_app'; V.nova = null; salvar(); fecharFolha(); ir('mais', 'mural'); aviso(t('app.nova.guardada'));
+  if (!item) return aviso(t('app.banco.registro_falhou'), 'erro');
+  item.origem = 'foto_app'; V.nova = null; salvar(); fecharFolha(); ir('mais', 'mural'); aviso(t('app.nova.guardada'), 'ok');
 }
 document.addEventListener('change', (ev) => {
   if (ev.target.dataset && ev.target.dataset.campo === 'cf_arquivo') { const arq = ev.target.files && ev.target.files[0]; ev.target.value = ''; if (arq) lerFotoCf(arq); }
@@ -1097,11 +1097,11 @@ function esperarTelegram() {
   tgTimer = setInterval(async () => {
     if (Date.now() > fim || !acesso || !acesso.sessao) { clearInterval(tgTimer); tgEstado.esperando = false; if (!V.ajCarregando) desenhar(); return; }
     try {
-      if (await C.telegramLigado(acesso)) { clearInterval(tgTimer); tgEstado.ligado = true; tgEstado.esperando = false; if (!V.ajCarregando) desenhar(); if ($('#as')) abrirAssistente(); aviso(t('app.tg.ligou_agora')); }
+      if (await C.telegramLigado(acesso)) { clearInterval(tgTimer); tgEstado.ligado = true; tgEstado.esperando = false; if (!V.ajCarregando) desenhar(); if ($('#as')) abrirAssistente(); aviso(t('app.tg.ligou_agora'), 'ok'); }
     } catch (e) { /* tenta de novo no próximo ciclo */ }
   }, 3000);
 }
-document.addEventListener('visibilitychange', () => { if (!document.hidden && tgEstado.esperando) lerTelegram().then(() => { if (tgEstado.ligado) { tgEstado.esperando = false; clearInterval(tgTimer); if (!V.ajCarregando) desenhar(); if ($('#as')) abrirAssistente(); aviso(t('app.tg.ligou_agora')); } }); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && tgEstado.esperando) lerTelegram().then(() => { if (tgEstado.ligado) { tgEstado.esperando = false; clearInterval(tgTimer); if (!V.ajCarregando) desenhar(); if ($('#as')) abrirAssistente(); aviso(t('app.tg.ligou_agora'), 'ok'); } }); });
 // O código do botão do bot (?vincular=) espera a pessoa entrar; com a conta pronta, liga este chat a ela.
 // Convite do beta (#1048): com sessão, liga esta conta ao convite guardado (qualquer e-mail). Falha de rede deixa o código para a próxima abertura; nunca mostra nada.
 async function ligarConvite() {
@@ -1115,9 +1115,9 @@ async function resgatarVincular() {
   C.esquecerVincular();
   try {
     const r = await C.entrarComCodigo(acesso, c);
-    if (r && r.ok) { tgEstado.ligado = true; aviso(t('app.tg.ligou_agora')); }
-    else aviso(t(r && r.erro === 'duas_contas' ? 'app.tg.duas_contas' : 'app.tg.codigo_invalido'));
-  } catch (e) { aviso(t('app.tg.erro')); }
+    if (r && r.ok) { tgEstado.ligado = true; aviso(t('app.tg.ligou_agora'), 'ok'); }
+    else aviso(t(r && r.erro === 'duas_contas' ? 'app.tg.duas_contas' : 'app.tg.codigo_invalido'), 'erro');
+  } catch (e) { aviso(t('app.tg.erro'), 'erro'); }
 }
 // Link de cartucho: espera a pessoa entrar (guardado na aba); aí vira uma entrega nos Recebidos e a caixa já abre.
 async function resgatarCartucho() {
@@ -1126,9 +1126,9 @@ async function resgatarCartucho() {
   C.esquecerCartucho();
   try {
     const r = await abrirLinkCartucho(acesso, { segredo: seg });
-    if (r.erro) return aviso(t('app.cartucho.erro.' + (r.erro === 'caixa_cheia' ? 'caixa_cheia' : 'link_invalido')));
-    await lerRecebidos(); desenhar(); aviso(t('app.cartucho.link_aberto')); await ACOES.cart_abrir(r.entrega);
-  } catch (e) { aviso(t('app.cartucho.erro.link_falhou')); }
+    if (r.erro) return aviso(t('app.cartucho.erro.' + (r.erro === 'caixa_cheia' ? 'caixa_cheia' : 'link_invalido')), 'erro');
+    await lerRecebidos(); desenhar(); aviso(t('app.cartucho.link_aberto'), 'ok'); await ACOES.cart_abrir(r.entrega);
+  } catch (e) { aviso(t('app.cartucho.erro.link_falhou'), 'erro'); }
 }
 const bancoDoLink = () => (acesso && acesso.banco) || bancoPedido || C.bancoSalvo();
 const cadastroNovo = (lingua) => ({ passo: 2, nome: '', lingua: lingua || linguaAtual(), idade: null, pet: null, termos: false });
@@ -1137,23 +1137,23 @@ async function entrarPeloGoogle(g) {
   try {
     const r = await C.entrarComSessao(g);
     acesso = comRenovacao(r.acesso);
-    if (r.pessoa) { contaInfo = null; await lerDoBanco(); await resgatarVincular(); await ligarConvite(); aviso(t('app.cad.entrou')); }
+    if (r.pessoa) { contaInfo = null; await lerDoBanco(); await resgatarVincular(); await ligarConvite(); aviso(t('app.cad.entrou'), 'ok'); }
     else V.cad = cadastroNovo(r.pessoa && r.pessoa.lingua);
-  } catch (e) { aviso(t(e.codigo === 'rede' ? 'app.banco.falhou' : 'app.cad.google_falhou')); }
+  } catch (e) { aviso(t(e.codigo === 'rede' ? 'app.banco.falhou' : 'app.cad.google_falhou'), 'erro'); }
 }
 // Link de confirmação do e-mail novo (#626): só vale para a mesma pessoa, já logada neste aparelho.
 async function confirmarEmailDoLink(token) {
-  if (!acesso || !(acesso.sessao || acesso.chave)) return aviso(t('app.email.abra_logado'));
-  try { await C.confirmarEmail(acesso, token); lerConta(); aviso(t('app.email.confirmado')); }
-  catch (e) { aviso(t(e.codigo === 'em_uso' ? 'app.email.em_uso' : e.codigo === 'rede' ? 'app.banco.falhou' : 'app.email.link_velho')); }
+  if (!acesso || !(acesso.sessao || acesso.chave)) return aviso(t('app.email.abra_logado'), 'erro');
+  try { await C.confirmarEmail(acesso, token); lerConta(); aviso(t('app.email.confirmado'), 'ok'); }
+  catch (e) { aviso(t(e.codigo === 'em_uso' ? 'app.email.em_uso' : e.codigo === 'rede' ? 'app.banco.falhou' : 'app.email.link_velho'), 'erro'); }
 }
 async function entrarPeloLink(l) {
   try {
     const r = await C.verificarLink(l);
     acesso = comRenovacao(r.acesso);
-    if (r.pessoa) { await lerDoBanco(); await resgatarVincular(); await ligarConvite(); await resgatarCartucho(); aviso(t('app.cad.entrou')); }
+    if (r.pessoa) { await lerDoBanco(); await resgatarVincular(); await ligarConvite(); await resgatarCartucho(); aviso(t('app.cad.entrou'), 'ok'); }
     else V.cad = cadastroNovo(l.lingua || (r.pessoa && r.pessoa.lingua));
-  } catch (e) { aviso(t(e.codigo === 'rede' ? 'app.banco.falhou' : 'app.cad.link_velho')); }
+  } catch (e) { aviso(t(e.codigo === 'rede' ? 'app.banco.falhou' : 'app.cad.link_velho'), 'erro'); }
 }
 
 // Aberto pelo botão do bot, dentro do Telegram: a conta ligada a este chat entra sozinha. Sem conta ligada, segue o fluxo normal.
@@ -1163,7 +1163,7 @@ async function entrarPeloTelegram(link) {
     if (!r) return;
     acesso = comRenovacao(r.acesso);
     if (r.pessoa) { tgEstado.ligado = true; await lerDoBanco(); }
-  } catch (e) { aviso(t('app.banco.falhou')); }
+  } catch (e) { aviso(t('app.banco.falhou'), 'erro'); }
 }
 
 // ---------- cadastro ----------
@@ -1225,7 +1225,7 @@ function cadMostrar(html) { const el = $('#cad'); if (!el) return; el.innerHTML 
 function cadFalhou(erro) { clearTimeout(cadTimer); if (!V.cad) return; V.cad.criando = false; cadMostrar(CC.htmlErro(erro, t)); }
 async function finalizarCadastro() {
   const c = V.cad; if (!c || c.criando) return;
-  if (!c.termos) return aviso(t('app.cad.falta_termos'));
+  if (!c.termos) return aviso(t('app.cad.falta_termos'), 'erro');
   if (!(acesso && acesso.sessao) && !c.feitos) { E.pessoa.nome = c.nome.trim(); E.pessoa.lingua = c.lingua; E.pessoa.cadastrado = true; salvar(); return concluirCadastro(false); }
   c.criando = true; c.feitos = c.feitos || {};
   const inicio = Date.now();
@@ -1237,7 +1237,7 @@ async function finalizarCadastro() {
     if (!viva()) return;
     if (!c.feitos.apelido) {
       c.feitos.apelido = true;
-      if (c.apelido && apelidoValido(c.apelido)) { try { const a = await trocarApelido(acesso, { apelido: c.apelido }); if (a && a.erro) aviso(t('app.perfil.apelido_em_uso')); } catch (e) { /* o nome de exibição se escolhe depois, em Meu perfil */ } }
+      if (c.apelido && apelidoValido(c.apelido)) { try { const a = await trocarApelido(acesso, { apelido: c.apelido }); if (a && a.erro) aviso(t('app.perfil.apelido_em_uso'), 'erro'); } catch (e) { /* o nome de exibição se escolhe depois, em Meu perfil */ } }
     }
     if (!c.feitos.banco) { if (!(await lerDoBanco())) throw new Error(acesso && acesso.sessao ? 'rede' : 'sessao'); c.feitos.banco = true; }
     if (!viva()) return;
@@ -1338,7 +1338,7 @@ const ACOES = {
       tirarEsperaPais();
     }).catch(() => { const l = lugar(); if (l) l.innerHTML = ''; tirarEsperaPais(); });
   }, fechar: () => { filaAceiteConsole = []; fecharFolha(true); },
-  status: (a) => { const [id, s] = a.split(':'); if (comBanco()) return mudarStatusBanco(id, s); D.mudarStatus(E, id, s); salvar(); fecharFolha(); desenhar(); aviso(t('app.estante.atualizada')); },
+  status: (a) => { const [id, s] = a.split(':'); if (comBanco()) return mudarStatusBanco(id, s); D.mudarStatus(E, id, s); salvar(); fecharFolha(); desenhar(); aviso(t('app.estante.atualizada'), 'ok'); },
   // Ordem do roteiro (#598): a tela muda NA HORA (otimista) e o banco é avisado em seguida, uma troca de cada vez e na ordem dos toques.
   // Se o banco recusar ou falhar, a tela volta ao que o banco tem. A rolagem não se mexe.
   mover: (a) => {
@@ -1351,7 +1351,7 @@ const ACOES = {
     pendentesMover++;
     filaMover = filaMover.then(async () => {
       let sync = false;
-      try { const r = await moverLivro(acesso, { livro, delta: +d }); if (r.erro) { sync = true; if (r.erro !== 'nao_pode_mover') aviso(t('app.banco.registro_falhou')); } } catch (e) { sync = true; falhou(e); }
+      try { const r = await moverLivro(acesso, { livro, delta: +d }); if (r.erro) { sync = true; if (r.erro !== 'nao_pode_mover') aviso(t('app.banco.registro_falhou'), 'erro'); } } catch (e) { sync = true; falhou(e); }
       pendentesMover--;
       if (sync || !pendentesMover) await reler(true);   // sem erro, relê só quando a fila esvazia (para não desfazer toques que ainda estão a caminho)
     });
@@ -1362,23 +1362,23 @@ const ACOES = {
   ed_marcar: (a) => { const i = V.ed.incluir.indexOf(a); if (i < 0) V.ed.incluir.push(a); else V.ed.incluir.splice(i, 1); },
   ed_tirar: async (a) => {
     if (!comBanco() || gravando) return; gravando = true;
-    try { const r = await tirarDoRoteiro(acesso, { livro: a }); if (r.erro) aviso(t('app.editor.recusado')); else { await reler(); abrirFolha(T.editarRoteiro(E, V.ed)); } } catch (e) { falhou(e); } finally { gravando = false; }
+    try { const r = await tirarDoRoteiro(acesso, { livro: a }); if (r.erro) aviso(t('app.editor.recusado'), 'erro'); else { await reler(); abrirFolha(T.editarRoteiro(E, V.ed)); } } catch (e) { falhou(e); } finally { gravando = false; }
   },
   ed_salvar: async () => {
     // Antes de gravar: intervalo só vale com os dois lados, inteiros e na ordem (#473).
-    if (V.ed && V.ed.tipo === 'estudo' && comBanco() && Object.values(V.ed.unidades || {}).some((u) => (!!u.de !== !!u.ate) || (u.de && +u.ate < +u.de) || (u.de && +u.de < 1))) return aviso(t('app.editor.intervalo_invalido'));
+    if (V.ed && V.ed.tipo === 'estudo' && comBanco() && Object.values(V.ed.unidades || {}).some((u) => (!!u.de !== !!u.ate) || (u.de && +u.ate < +u.de) || (u.de && +u.de < 1))) return aviso(t('app.editor.intervalo_invalido'), 'erro');
     const ed = V.ed; if (!ed || gravando) return;
     if (!ed.nome.trim()) return marcarErro('[data-campo="ed_nome"]', t('app.editor.sem_nome'));
-    if (!comBanco()) { const r = D.editarRoteiro(E, ed.id, ed); if (r.erro) return aviso(t(r.erro === 'prazo_passado' ? 'app.banco.prazo_passado' : 'app.editor.sem_nome')); salvar(); fecharFolha(); desenhar(); return aviso(t('app.editor.salvo')); }
-    if (comBanco() && ed.tipo === 'estudo' && !ed.materia.trim()) return aviso(t('app.editor.sem_materia'));
+    if (!comBanco()) { const r = D.editarRoteiro(E, ed.id, ed); if (r.erro) return aviso(t(r.erro === 'prazo_passado' ? 'app.banco.prazo_passado' : 'app.editor.sem_nome'), 'erro'); salvar(); fecharFolha(); desenhar(); return aviso(t('app.editor.salvo'), 'ok'); }
+    if (comBanco() && ed.tipo === 'estudo' && !ed.materia.trim()) return aviso(t('app.editor.sem_materia'), 'erro');
     gravando = true;
     try {
       let r = await editarRoteiroNoBanco(acesso, { roteiro: ed.id, nome: ed.nome.trim(), prazo: ed.prazo || null });
       if (!r.erro) r = await mudarTipoRoteiro(acesso, { roteiro: ed.id, tipo: ed.tipo, materia: ed.materia.trim() || null, curso: ed.curso.trim() || null, semestre: ed.semestre.trim() || null });
       if (!r.erro && ed.tipo === 'estudo') r = await gravarUnidades(ed);
       if (!r.erro && ed.incluir.length) r = await incluirNoRoteiro(acesso, { roteiro: ed.id, livros: ed.incluir });
-      if (r.erro) { aviso(t(r.erro === 'prazo_passado' ? 'app.banco.prazo_passado' : 'app.editor.recusado')); if (r.erro !== 'prazo_passado') await reler(); return; }
-      await reler(); fecharFolha(); aviso(t('app.editor.salvo'));
+      if (r.erro) { aviso(t(r.erro === 'prazo_passado' ? 'app.banco.prazo_passado' : 'app.editor.recusado'), 'erro'); if (r.erro !== 'prazo_passado') await reler(); return; }
+      await reler(); fecharFolha(); aviso(t('app.editor.salvo'), 'ok');
     } catch (e) { falhou(e); } finally { gravando = false; }
   },
   // Perfil (só web)
@@ -1396,8 +1396,8 @@ const ACOES = {
     gravando = true;
     try {
       const r = await enviarCartucho(acesso, { codigo: c.codigo.trim(), roteiro: c.rot, modo: c.modo, ...T.trechosParaEnvio(c) });
-      if (r.erro) return aviso(t('app.cartucho.erro.' + (['codigo_invalido', 'ja_enviado', 'roteiro_nao_concluido', 'muitos_envios', 'caixa_cheia', 'roteiro_nao_encontrado', 'trecho_longo', 'trecho_nao_encontrado', 'trechos'].includes(r.erro) ? r.erro : 'geral')));
-      fecharFolha(); aviso(t('app.cartucho.enviado'));
+      if (r.erro) return aviso(t('app.cartucho.erro.' + (['codigo_invalido', 'ja_enviado', 'roteiro_nao_concluido', 'muitos_envios', 'caixa_cheia', 'roteiro_nao_encontrado', 'trecho_longo', 'trecho_nao_encontrado', 'trechos'].includes(r.erro) ? r.erro : 'geral')), 'erro');
+      fecharFolha(); aviso(t('app.cartucho.enviado'), 'ok');
     } catch (e) { falhou(e); } finally { gravando = false; }
   },
   // Envio por link: gera o segredo (só aparece agora), monta o endereço com ?r2=1 e deixa copiar ou compartilhar.
@@ -1406,13 +1406,13 @@ const ACOES = {
     gravando = true;
     try {
       const r = await criarLinkCartucho(acesso, { roteiro: c.rot, modo: c.modo, ...T.trechosParaEnvio(c) });
-      if (r.erro) return aviso(t('app.cartucho.erro.' + (['muitos_links', 'roteiro_nao_concluido', 'roteiro_nao_encontrado', 'trecho_longo', 'trecho_nao_encontrado', 'trechos'].includes(r.erro) ? r.erro : 'geral')));
+      if (r.erro) return aviso(t('app.cartucho.erro.' + (['muitos_links', 'roteiro_nao_concluido', 'roteiro_nao_encontrado', 'trecho_longo', 'trecho_nao_encontrado', 'trechos'].includes(r.erro) ? r.erro : 'geral')), 'erro');
       const url = `${location.origin}${location.pathname}?r2=1#cartucho=${r.segredo}`;
       abrirFolha(T.linkFolha(url, r.expira_em));
     } catch (e) { falhou(e); } finally { gravando = false; }
   },
   cart_link_copiar: async (a) => {
-    try { await navigator.clipboard.writeText(a); aviso(t('app.cartucho.link_copiado')); } catch (e) { const i = $('[data-campo="cart_url"]'); if (i) { i.focus(); i.select(); } }
+    try { await navigator.clipboard.writeText(a); aviso(t('app.cartucho.link_copiado'), 'ok'); } catch (e) { const i = $('[data-campo="cart_url"]'); if (i) { i.focus(); i.select(); } }
   },
   cart_link_enviar: async (a) => {
     try { if (navigator.share) await navigator.share({ title: 'FlipKin', url: a }); else await ACOES.cart_link_copiar(a); } catch (e) { /* a pessoa fechou a folha de compartilhar */ }
@@ -1424,7 +1424,7 @@ const ACOES = {
   cart_link_cancelar: async (a) => {
     if (!comBanco() || gravando) return; gravando = true;
     try {
-      const r = await cancelarLinkCartucho(acesso, { link: a }); if (r.erro) aviso(t('app.cartucho.erro.geral')); else aviso(t('app.cartucho.link_cancelado'));
+      const r = await cancelarLinkCartucho(acesso, { link: a }); if (r.erro) aviso(t('app.cartucho.erro.geral'), 'erro'); else aviso(t('app.cartucho.link_cancelado'));
       abrirFolha(T.linksFolha(((await linksCartucho(acesso)) || {}).links || []));
     } catch (e) { falhou(e); } finally { gravando = false; }
   },
@@ -1433,12 +1433,12 @@ const ACOES = {
   receber_ok: async () => {
     if (!comBanco() || gravando || !V.rc) return;
     const m = String(V.rc.texto || '').toLowerCase().match(/[0-9a-f]{64}/);
-    if (!m) return aviso(t('app.cartucho.erro.link_invalido'));
+    if (!m) return aviso(t('app.cartucho.erro.link_invalido'), 'erro');
     gravando = true;
     try {
       const r = await abrirLinkCartucho(acesso, { segredo: m[0] });
-      if (r.erro) return aviso(t('app.cartucho.erro.' + (r.erro === 'caixa_cheia' ? 'caixa_cheia' : 'link_invalido')));
-      fecharFolha(); V.rc = null; await lerRecebidos(); desenhar(); aviso(t('app.cartucho.link_aberto')); await ACOES.cart_abrir(r.entrega);
+      if (r.erro) return aviso(t('app.cartucho.erro.' + (r.erro === 'caixa_cheia' ? 'caixa_cheia' : 'link_invalido')), 'erro');
+      fecharFolha(); V.rc = null; await lerRecebidos(); desenhar(); aviso(t('app.cartucho.link_aberto'), 'ok'); await ACOES.cart_abrir(r.entrega);
     } catch (e) { falhou(e); } finally { gravando = false; }
   },
   cart_codigo: async () => {
@@ -1453,7 +1453,7 @@ const ACOES = {
     if (!comBanco() || gravando) return; gravando = true;
     try {
       const r = await verCartucho(acesso, { entrega: a });
-      if (r.erro) { aviso(t('app.cartucho.nao_achou')); await lerRecebidos(); abrirFolha(T.recebidosFolha(recebidos)); return; }
+      if (r.erro) { aviso(t('app.cartucho.nao_achou'), 'erro'); await lerRecebidos(); abrirFolha(T.recebidosFolha(recebidos)); return; }
       V.caixa = { id: a, de_nome: r.de_nome, pacote: r.pacote, som: V.caixa ? V.caixa.som : true, cancelar: null };
       abrirFolha(T.caixaFolha(E, V.caixa, textos, false));
     } catch (e) { falhou(e); } finally { gravando = false; }
@@ -1464,15 +1464,15 @@ const ACOES = {
     const raiz = $('#folha'), reduz = !!(globalThis.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
     const botao = $('#cxAbrir'); if (botao) botao.disabled = true;
     c.cancelar = abrirCaixa(raiz, { estado: c.pacote.estado_arte === 'em_andamento' ? 'andamento' : c.pacote.estado_arte, som: c.som !== false, reduz, aoTerminar: () => {
-      if (!V.caixa || V.caixa !== c || !$('#cxPalco')) return; abrirFolha(T.caixaFolha(E, c, textos, true)); aviso(t('app.cartucho.caixa_aberta')); } });
+      if (!V.caixa || V.caixa !== c || !$('#cxPalco')) return; abrirFolha(T.caixaFolha(E, c, textos, true)); aviso(t('app.cartucho.caixa_aberta'), 'ok'); } });
   },
   cart_aceitar: async (a) => {
     if (!comBanco() || gravando) return; gravando = true;
     try {
       const r = await aceitarCartucho(acesso, { entrega: a });
-      if (r.erro) { aviso(t(r.erro === 'todos_ja_em_roteiro' ? 'app.cartucho.todos_em_roteiro' : 'app.cartucho.nao_achou')); await lerRecebidos(); abrirFolha(T.recebidosFolha(recebidos)); return; }
+      if (r.erro) { aviso(t(r.erro === 'todos_ja_em_roteiro' ? 'app.cartucho.todos_em_roteiro' : 'app.cartucho.nao_achou'), r.erro === 'todos_ja_em_roteiro' ? 'neutro' : 'erro'); await lerRecebidos(); abrirFolha(T.recebidosFolha(recebidos)); return; }
       await reler(); await lerRecebidos(); fecharFolha();
-      aviso(t('app.cartucho.guardado') + (r.ficaram_de_fora ? ' ' + t('app.cartucho.fora', { n: r.ficaram_de_fora }) : ''));
+      aviso(t('app.cartucho.guardado') + (r.ficaram_de_fora ? ' ' + t('app.cartucho.fora', { n: r.ficaram_de_fora }) : ''), 'ok');
     } catch (e) { falhou(e); } finally { gravando = false; }
   },
   cart_recusar: (a) => recusarEntrega(a, false),
@@ -1488,7 +1488,7 @@ const ACOES = {
     if (!/^[^\s@]{1,64}@[^\s@]{1,255}\.[^\s@]{2,}$/.test(email)) return marcarErro('[data-campo="em_email"]', t('app.email.invalido'));
     em.fazendo = true; abrirFolha(T.emailFolha(em));
     try { await C.pedirEmail(acesso, email, linguaAtual()); em.enviado = true; em.email = email; em.fazendo = false; abrirFolha(T.emailFolha(em)); }
-    catch (e) { em.fazendo = false; abrirFolha(T.emailFolha(em)); aviso(e.codigo === 'ja_tem' && e.dados && e.dados.email ? t('app.email.ja_tem_com', { email: e.dados.email }) : t(e.codigo === 'ja_tem' ? 'app.email.ja_tem' : 'app.email.falhou')); }
+    catch (e) { em.fazendo = false; abrirFolha(T.emailFolha(em)); aviso(e.codigo === 'ja_tem' && e.dados && e.dados.email ? t('app.email.ja_tem_com', { email: e.dados.email }) : t(e.codigo === 'ja_tem' ? 'app.email.ja_tem' : 'app.email.falhou'), 'erro'); }
   },
   apagar_abrir: () => { if (!comBanco()) return; V.ap = { palavra: '', fazendo: false }; abrirFolha(T.apagarFolha(E, V.ap)); },
   apagar_confirmar: async () => {
@@ -1497,8 +1497,8 @@ const ACOES = {
     ap.fazendo = true; abrirFolha(T.apagarFolha(E, ap));
     try {
       await C.apagarConta(acesso);
-      fecharFolha(); ACOES.sair(); V.ap = null; aviso(t('app.apagar.feito'));   // volta à tela de entrada, como em Sair (#824)
-    } catch (e) { ap.fazendo = false; abrirFolha(T.apagarFolha(E, ap)); aviso(t('app.apagar.falhou')); }
+      fecharFolha(); ACOES.sair(); V.ap = null; aviso(t('app.apagar.feito'), 'ok');   // volta à tela de entrada, como em Sair (#824)
+    } catch (e) { ap.fazendo = false; abrirFolha(T.apagarFolha(E, ap)); aviso(t('app.apagar.falhou'), 'erro'); }
   },
   // Imagem do progresso (#364): desenhada aqui no aparelho; nada vai ao servidor.
   compartilhar: async () => {
@@ -1507,31 +1507,31 @@ const ACOES = {
       const r = D.noConsole(E), d = dadosDaImagem(E, r); if (!d) return;
       const buf = quadro(T.especie(r.cartucho.especie), E.console.pilhas ? r.estado_app.pet.nFase || 0 : 0, 'parado', 0);
       const res = await compartilharPng(await gerarPng(d, { buf, largura: LARGURA, altura: ALTURA_PET }));
-      if (res === 'baixou') aviso(t('app.compartilhar.baixou'));
-    } catch (e) { aviso(t('app.compartilhar.falhou')); } finally { gravando = false; }
+      if (res === 'baixou') aviso(t('app.compartilhar.baixou'), 'ok');
+    } catch (e) { aviso(t('app.compartilhar.falhou'), 'erro'); } finally { gravando = false; }
   },
   // Meta do ano (#363)
   meta_ano_abrir: () => { const m = E.meta_ano; V.ma = { tipo: m ? m.tipo : 'livros', valor: m ? m.meta : '' }; abrirFolha(T.metaAnoFolha(V.ma, !!m)); },
   ma_tipo: (a) => { V.ma.tipo = a; abrirFolha(T.metaAnoFolha(V.ma, !!E.meta_ano)); },
   ma_salvar: async () => {
     const valor = Math.floor(Number(V.ma.valor)); if (gravando || !comBanco()) return; if (!(valor >= 1)) return marcarErro('[data-campo="ma_valor"]', t('app.meta_ano.valor_errado')); gravando = true;
-    try { const r = await mudarMetaAno(acesso, { tipo: V.ma.tipo, valor }); if (r && r.erro) aviso(t('app.meta_ano.recusou')); else { fecharFolha(); await reler(); aviso(t('app.meta_ano.salvou')); } }
+    try { const r = await mudarMetaAno(acesso, { tipo: V.ma.tipo, valor }); if (r && r.erro) aviso(t('app.meta_ano.recusou'), 'erro'); else { fecharFolha(); await reler(); aviso(t('app.meta_ano.salvou'), 'ok'); } }
     catch (e) { falhou(e); } finally { gravando = false; }
   },
   ma_apagar: async () => {
     if (gravando || !comBanco()) return; gravando = true;
-    try { const r = await mudarMetaAno(acesso, { tipo: null, valor: null }); if (r && r.erro) aviso(t('app.meta_ano.recusou')); else { fecharFolha(); await reler(); aviso(t('app.meta_ano.apagou')); } }
+    try { const r = await mudarMetaAno(acesso, { tipo: null, valor: null }); if (r && r.erro) aviso(t('app.meta_ano.recusou'), 'erro'); else { fecharFolha(); await reler(); aviso(t('app.meta_ano.apagou'), 'ok'); } }
     catch (e) { falhou(e); } finally { gravando = false; }
   },
   // Lista de Desejos (#365): adicionar pelo título e tirar pela ficha do livro.
   desejo_add: async () => {
     const titulo = String(V.desejo || '').trim(); if (!titulo || gravando || !comBanco()) return; gravando = true;
-    try { const r = await mudarDesejo(acesso, { acao: 'adicionar', titulo }); if (r && r.erro) aviso(t('app.desejos.recusou')); else { V.desejo = ''; await reler(); aviso(t('app.desejos.adicionou')); } }
+    try { const r = await mudarDesejo(acesso, { acao: 'adicionar', titulo }); if (r && r.erro) aviso(t('app.desejos.recusou'), 'erro'); else { V.desejo = ''; await reler(); aviso(t('app.desejos.adicionou'), 'ok'); } }
     catch (e) { falhou(e); } finally { gravando = false; }
   },
   desejo_tirar: async (a) => {
     if (gravando || !comBanco()) return; gravando = true;
-    try { const r = await mudarDesejo(acesso, { acao: 'tirar', livro: a }); if (r && r.erro) aviso(t('app.desejos.recusou')); else { fecharFolha(); await reler(); aviso(t('app.desejos.tirou')); } }
+    try { const r = await mudarDesejo(acesso, { acao: 'tirar', livro: a }); if (r && r.erro) aviso(t('app.desejos.recusou'), 'erro'); else { fecharFolha(); await reler(); aviso(t('app.desejos.tirou')); } }
     catch (e) { falhou(e); } finally { gravando = false; }
   },
   // Menu da conta (#525): selo do nível + nome de exibição no canto de cada tela.
@@ -1553,12 +1553,12 @@ const ACOES = {
     const rol = $('#tela').scrollTop, antes = p.meta_minutos_dia ?? null;
     const v = { nome: p.nome || '', lingua: p.lingua, fuso: p.fuso || 'America/Sao_Paulo', meta: m, lembrete: D.horaDoLembrete(p) ?? null };
     const redesenhar = () => { desenhar(); $('#tela').scrollTop = rol; };
-    if (!comBanco()) { if (D.editarPerfil(E, v).erro) return; salvar(); redesenhar(); return aviso(t('app.ajustes.meta_salva')); }
+    if (!comBanco()) { if (D.editarPerfil(E, v).erro) return; salvar(); redesenhar(); return aviso(t('app.ajustes.meta_salva'), 'ok'); }
     p.meta_minutos_dia = m; redesenhar(); gravando = true;
     try {
       const r = await editarPerfilNoBanco(acesso, v);
-      if (r.erro) { p.meta_minutos_dia = antes; redesenhar(); return aviso(t('app.perfil.recusado')); }
-      aviso(t('app.ajustes.meta_salva'));
+      if (r.erro) { p.meta_minutos_dia = antes; redesenhar(); return aviso(t('app.perfil.recusado'), 'erro'); }
+      aviso(t('app.ajustes.meta_salva'), 'ok');
     } catch (e) { p.meta_minutos_dia = antes; redesenhar(); falhou(e); } finally { gravando = false; }
   },
   pf_salvar: async () => {
@@ -1569,15 +1569,15 @@ const ACOES = {
     if (novoApelido && !apelidoValido(pf.apelido)) { pfMostrarAba(0); return marcarErro('[data-campo="pf_apelido"]', t('app.perfil.apelido_invalido')); }
     if (v.meta != null && (!Number.isInteger(v.meta) || v.meta < 1 || v.meta > 1440)) { pfMostrarAba(2); return marcarErro('[data-campo="pf_meta"]', t('app.perfil.meta_invalida')); }
     const mudouLingua = v.lingua !== E.pessoa.lingua;
-    if (!comBanco()) { D.editarPerfil(E, v); salvar(); if (mudouLingua) await trocarLingua(v.lingua); fecharFolha(); desenhar(); return aviso(t('app.perfil.salvo')); }
+    if (!comBanco()) { D.editarPerfil(E, v); salvar(); if (mudouLingua) await trocarLingua(v.lingua); fecharFolha(); desenhar(); return aviso(t('app.perfil.salvo'), 'ok'); }
     gravando = true;
     try {
       if (novoApelido) { const a = await trocarApelido(acesso, { apelido: pf.apelido }); if (a.erro) { pfMostrarAba(0); return marcarErro('[data-campo="pf_apelido"]', t(a.erro === 'apelido_em_uso' ? 'app.perfil.apelido_em_uso' : 'app.perfil.apelido_invalido')); } }
       const r = await editarPerfilNoBanco(acesso, v);
-      if (r.erro) return aviso(t('app.perfil.recusado'));
+      if (r.erro) return aviso(t('app.perfil.recusado'), 'erro');
       const cad = await editarCadastroNoBanco(acesso, { nascimento: pf.nascimento || '', pais: (pf.pais || '').trim(), cidade: (pf.cidade || '').trim() });
-      if (cad.erro) { if (cad.erro === 'nascimento') { pfMostrarAba(0); return marcarErro('[data-campo="pf_nascimento"]', t('app.perfil.nascimento_invalido')); } return aviso(t('app.perfil.recusado')); }
-      await reler(); if (mudouLingua) await trocarLingua(v.lingua); fecharFolha(); desenhar(); aviso(t('app.perfil.salvo'));
+      if (cad.erro) { if (cad.erro === 'nascimento') { pfMostrarAba(0); return marcarErro('[data-campo="pf_nascimento"]', t('app.perfil.nascimento_invalido')); } return aviso(t('app.perfil.recusado'), 'erro'); }
+      await reler(); if (mudouLingua) await trocarLingua(v.lingua); fecharFolha(); desenhar(); aviso(t('app.perfil.salvo'), 'ok');
     } catch (e) { falhou(e); } finally { gravando = false; }
   },
   // Importar livros de uma planilha (só web, com os dados conectados)
@@ -1593,7 +1593,7 @@ const ACOES = {
         id = r.importacao; lidos += r.lidos; quero += r.quero; imp.feito += lote.length; abrirFolha(T.importar(E, imp));
       }
       await reler();
-      if (imp.msg) { imp.fazendo = false; imp.pre = null; abrirFolha(T.importar(E, imp)); } else { fecharFolha(); asRoteiroSalvo(); aviso(t('app.importar.feito', { lidos: num(lidos), quero: num(quero) })); }
+      if (imp.msg) { imp.fazendo = false; imp.pre = null; abrirFolha(T.importar(E, imp)); } else { fecharFolha(); asRoteiroSalvo(); aviso(t('app.importar.feito', { lidos: num(lidos), quero: num(quero) }), 'ok'); }
     } catch (e) { imp.fazendo = false; falhou(e); } finally { gravando = false; imp.fazendo = false; }
   },
   // Capinha (#587): virar a capa, escolher a posição, criar, trocar ou tirar o encarte.
@@ -1608,11 +1608,11 @@ const ACOES = {
     const estilo = a === 'nenhum' ? null : a;
     try {
       gravando = true;
-      if (comBanco()) { const x = await trocarEncarte(acesso, { roteiro: rotId, estilo }); if (x.erro) { aviso(t('app.capinha.erro') + ' (' + x.erro + ')'); return; } r.cartucho.encarte = x.encarte || null; }
-      else { const x = D.definirEncarte(E, rotId, estilo); if (x.erro) { aviso(t('app.capinha.erro')); return; } salvar(); }
+      if (comBanco()) { const x = await trocarEncarte(acesso, { roteiro: rotId, estilo }); if (x.erro) { aviso(t('app.capinha.erro') + ' (' + x.erro + ')', 'erro'); return; } r.cartucho.encarte = x.encarte || null; }
+      else { const x = D.definirEncarte(E, rotId, estilo); if (x.erro) { aviso(t('app.capinha.erro'), 'erro'); return; } salvar(); }
       V.capa = { pose: estilo ? 'frente' : 'aberta', escolhendo: false, dica: dicaPendente(localStorage) };
       if (V.rot === rotId) { redesenharCartucho(); }
-      aviso(t(estilo ? 'app.capinha.salvo' : 'app.capinha.tirado'));
+      aviso(t(estilo ? 'app.capinha.salvo' : 'app.capinha.tirado'), estilo ? 'ok' : 'neutro');
     } catch (e) { falhou(e); } finally { gravando = false; }
   },
   // Lixeira de roteiros (#518): colocar (com DESFAZER), ver, restaurar e apagar de vez (digitando a palavra).
@@ -1621,10 +1621,10 @@ const ACOES = {
     if (gravando) return; const r = D.roteiro(E, a); if (!r) return;
     try {
       gravando = true;
-      if (comBanco()) { const x = await roteiroParaLixeira(acesso, { roteiro: a }); if (x.erro) { aviso(t('app.lixeira.falhou_colocar', { nome: nomeDe(r) })); return; } await reler(); }
+      if (comBanco()) { const x = await roteiroParaLixeira(acesso, { roteiro: a }); if (x.erro) { aviso(t('app.lixeira.falhou_colocar', { nome: nomeDe(r) }), 'erro'); return; } await reler(); }
       else { D.colocarNaLixeira(E, a); salvar(); }
       V.rot = null; if (naPaginaDoCartucho()) V.sub = null; fecharFolha(); desenhar(); som('lixeira');
-      avisoComAcao(t('app.lixeira.colocado', { nome: nomeDe(r) }), t('app.lixeira.desfazer'), () => ACOES.lixeira_restaurar(a, null, true));
+      avisoComAcao(t('app.lixeira.colocado', { nome: nomeDe(r) }), t('app.lixeira.desfazer'), () => ACOES.lixeira_restaurar(a, null, true), 'neutro');
     } catch (e) { falhou(e); } finally { gravando = false; }
   },
   lixeira_ver: () => abrirFolha(T.lixeiraFolha(E)),
@@ -1632,9 +1632,9 @@ const ACOES = {
     if (gravando) return; const r = D.roteiro(E, a); if (!r) return;
     try {
       gravando = true;
-      if (comBanco()) { const x = await roteiroRestaurar(acesso, { roteiro: a }); if (x.erro) { aviso(t('app.lixeira.falhou_restaurar', { nome: nomeDe(r) })); return; } await reler(); }
+      if (comBanco()) { const x = await roteiroRestaurar(acesso, { roteiro: a }); if (x.erro) { aviso(t('app.lixeira.falhou_restaurar', { nome: nomeDe(r) }), 'erro'); return; } await reler(); }
       else { D.restaurarDaLixeira(E, a); salvar(); }
-      if (!calado) fecharFolha(); desenhar(); aviso(t('app.lixeira.restaurado', { nome: nomeDe(r) }));
+      if (!calado) fecharFolha(); desenhar(); aviso(t('app.lixeira.restaurado', { nome: nomeDe(r) }), 'ok');
     } catch (e) { falhou(e); } finally { gravando = false; }
   },
   lixeira_apagar_abrir: (a) => { V.lx = { id: a, palavra: '', fazendo: false }; abrirFolha(T.lixeiraApagarFolha(E, V.lx)); },
@@ -1643,9 +1643,9 @@ const ACOES = {
     if (ap.palavra.trim().toLocaleUpperCase(linguaAtual()) !== t('app.lixeira.palavra').toLocaleUpperCase(linguaAtual())) return marcarErro('[data-campo="lx_palavra"]', t('app.lixeira.palavra_errada'));
     try {
       gravando = true; ap.fazendo = true;
-      if (comBanco()) { const x = await roteiroApagar(acesso, { roteiro: ap.id }); if (x.erro) { ap.fazendo = false; aviso(t('app.lixeira.falhou_apagar')); return; } await reler(); }
+      if (comBanco()) { const x = await roteiroApagar(acesso, { roteiro: ap.id }); if (x.erro) { ap.fazendo = false; aviso(t('app.lixeira.falhou_apagar'), 'erro'); return; } await reler(); }
       else { D.apagarDeVez(E, ap.id); salvar(); }
-      V.lx = null; desenhar(); abrirFolha(T.lixeiraFolha(E)); aviso(t('app.lixeira.apagado'));
+      V.lx = null; desenhar(); abrirFolha(T.lixeiraFolha(E)); aviso(t('app.lixeira.apagado'), 'ok');
     } catch (e) { ap.fazendo = false; falhou(e); } finally { gravando = false; }
   },
   // Instalar (#518): vira o roteiro atual (o cartucho encaixado). Primeira vez, avisa que o atual fica guardado; depois, só DESFAZER.
@@ -1667,7 +1667,7 @@ const ACOES = {
       const r = await mudarConsentimento(acesso, rec, acao);
       if (!r || r.erro) { filaAceiteConsole = []; abrirFolha(T.aceiteFolha(rec, acao === 'aceitar', false, t(r && r.erro === 'menor' ? 'app.recursos.menor' : 'app.recursos.erro_mudar_tentar'))); return; }
       fecharFolha();
-      aviso(t(acao === 'aceitar' ? 'app.recursos.ligou' : 'app.recursos.desligou', { recurso: t('app.recursos.' + rec + '_t') }));
+      aviso(t(acao === 'aceitar' ? 'app.recursos.ligou' : 'app.recursos.desligou', { recurso: t('app.recursos.' + rec + '_t') }), acao === 'aceitar' ? 'ok' : 'neutro');
     } catch (e) { filaAceiteConsole = []; abrirFolha(T.aceiteFolha(rec, acao === 'aceitar', false, t('app.recursos.erro_mudar_tentar'))); return; }
     await lerAceites(true);
     if (acao === 'aceitar' && filaAceiteConsole.length) {
@@ -1681,9 +1681,9 @@ const ACOES = {
     const bt = $('#petDadosLigar'); if (bt) { if (bt.disabled) return; bt.disabled = true; bt.textContent = t('app.recursos.ligando'); }
     try {
       const r = await mudarConsentimento(acesso, 'pet_dados', 'aceitar');
-      if (!r || r.erro) { aviso(t(r && r.erro === 'menor' ? 'app.recursos.menor' : 'app.recursos.erro_mudar')); if (bt) { bt.disabled = false; bt.textContent = t('app.recursos.ativar'); } return; }
-      aviso(t('app.recursos.ligou', { recurso: t('app.recursos.pet_dados_t') }));
-    } catch { aviso(t('app.recursos.erro_mudar')); if (bt) { bt.disabled = false; bt.textContent = t('app.recursos.ativar'); } return; }
+      if (!r || r.erro) { aviso(t(r && r.erro === 'menor' ? 'app.recursos.menor' : 'app.recursos.erro_mudar'), 'erro'); if (bt) { bt.disabled = false; bt.textContent = t('app.recursos.ativar'); } return; }
+      aviso(t('app.recursos.ligou', { recurso: t('app.recursos.pet_dados_t') }), 'ok');
+    } catch { aviso(t('app.recursos.erro_mudar'), 'erro'); if (bt) { bt.disabled = false; bt.textContent = t('app.recursos.ativar'); } return; }
     await lerAceites(true);
     focarTituloPainel();   // o cartão sumiu: o foco vai ao título do painel
   },
@@ -1743,7 +1743,7 @@ const ACOES = {
         } else if (D.mudarStatus(E, id, status)) feitos++; else pulados++;
       }
       if (!comBanco()) salvar(); else { await fila; await lerDoBanco(); }
-      V.sel = []; desenhar(); aviso(t('app.estante.lote_feito', { n: feitos, p: pulados }));
+      V.sel = []; desenhar(); aviso(t('app.estante.lote_feito', { n: feitos, p: pulados }), 'ok');
     } catch (e) { if (comBanco()) { await lerDoBanco(); desenhar(); } falhou(e); } finally { gravando = false; }
   },
   ordenar: (a) => { V.dir = V.ordem === a ? -V.dir : 1; V.ordem = a; desenhar(); },
@@ -1758,7 +1758,7 @@ const ACOES = {
   // roteiro novo
   revisao: async (a) => {
     if (!comBanco() || gravando) return; gravando = true;
-    try { const m = await lerRevisao(acesso, { roteiro: a }); if (m.erro) return aviso(t('app.revisao.falhou')); abrirFolha(T.muralRevisao(E, m)); } catch (e) { falhou(e); } finally { gravando = false; }
+    try { const m = await lerRevisao(acesso, { roteiro: a }); if (m.erro) return aviso(t('app.revisao.falhou'), 'erro'); abrirFolha(T.muralRevisao(E, m)); } catch (e) { falhou(e); } finally { gravando = false; }
   },
   novo_tipo: (a) => { V.novo.tipo = a === 'estudo' ? 'estudo' : 'leitura'; if (V.novo.tipo === 'estudo' && !V.novo.item) V.novo.item = { forma: 'apostila', titulo: '', autor: '', paginas: '' }; desenhar(); },
   nv_buscar: async () => {
@@ -1786,7 +1786,7 @@ const ACOES = {
     gravando = true;
     try {
       const r = await criarItem(acesso, { forma: it.forma, titulo: it.titulo.trim(), autor: it.autor.trim() || null, paginas });
-      if (r.erro && r.erro !== 'ja_existe') return aviso(t('app.novo.item_invalido'));
+      if (r.erro && r.erro !== 'ja_existe') return aviso(t('app.novo.item_invalido'), 'erro');
       await reler();
       if (r.livro) { const l = D.livro(E, r.livro); if (l) RR.adicionarLivro(n, { id: r.livro, titulo: l.titulo, autor: l.autor, paginas: l.paginas, pais: l.pais }, n.alvo); }
     // País do autor pela ficha por IA (#801): o livro novo passa pela mesma ficha (o servidor confere o aceite de IA e só preenche obra sem país).
@@ -1828,13 +1828,13 @@ const ACOES = {
   fav: async (a) => {
     if (!comBanco()) { const on = D.favoritar(E, a); salvar(); desenhar(); return aviso(t(on ? 'app.mural.virou_favorita' : 'app.mural.deixou_favorita')); }
     if (gravando) return; gravando = true;
-    try { const r = await favoritar(acesso, { citacao: a }); if (r.erro) return aviso(t('app.banco.registro_falhou')); await reler(); aviso(t(r.favorita ? 'app.mural.virou_favorita' : 'app.mural.deixou_favorita')); } catch (e) { falhou(e); } finally { gravando = false; }
+    try { const r = await favoritar(acesso, { citacao: a }); if (r.erro) return aviso(t('app.banco.registro_falhou'), 'erro'); await reler(); aviso(t(r.favorita ? 'app.mural.virou_favorita' : 'app.mural.deixou_favorita')); } catch (e) { falhou(e); } finally { gravando = false; }
   },
   // Interruptor de compartilhar nota/citação (#831). A primeira marcação mostra o aviso (dispensável, guardado na conta); o servidor é a barreira.
   trecho_comp: (a) => {
     const [tipo, id] = a.split(':'), x = (tipo === 'nota' ? E.notas : E.citacoes).find((y) => y.id === id); if (!x || !comBanco()) return;
     if (x.compartilhavel === true) return gravarCompartilhavel(tipo, id, false);
-    if (T.motivoNaoCompartilha(x)) return aviso(t('app.compartilhar_trecho.nao_' + T.motivoNaoCompartilha(x), { max: num(T.TRECHO_MAX) }));
+    if (T.motivoNaoCompartilha(x)) return aviso(t('app.compartilhar_trecho.nao_' + T.motivoNaoCompartilha(x), { max: num(T.TRECHO_MAX) }), 'erro');
     if (((E.pessoa && E.pessoa.avisos_dispensados) || []).includes('compartilhar_trecho')) return gravarCompartilhavel(tipo, id, true);
     abrirFolha(T.compartilharAvisoFolha(E, tipo, id));
   },
@@ -1847,9 +1847,9 @@ const ACOES = {
   cit_opcoes: (a) => { V.cit = { id: a }; abrirFolha(T.citacaoFolha(E, V.cit)); },
   cit_cor: async (a) => {
     const c = V.cit && E.citacoes.find((x) => x.id === V.cit.id); if (!c || c.cor === a) return;
-    if (!comBanco()) { D.mudarCorCitacao(E, c.id, a); salvar(); desenhar(); abrirFolha(T.citacaoFolha(E, V.cit)); return aviso(t('app.mural.cor_mudou', { cor: t('app.mural.cor_nome.' + a) })); }
+    if (!comBanco()) { D.mudarCorCitacao(E, c.id, a); salvar(); desenhar(); abrirFolha(T.citacaoFolha(E, V.cit)); return aviso(t('app.mural.cor_mudou', { cor: t('app.mural.cor_nome.' + a) }), 'ok'); }
     if (gravando) return; gravando = true;
-    try { const r = await corCitacao(acesso, { citacao: c.id, cor: a }); if (r.erro) return aviso(t('app.banco.registro_falhou')); await reler(); if (V.cit) abrirFolha(T.citacaoFolha(E, V.cit)); aviso(t('app.mural.cor_mudou', { cor: t('app.mural.cor_nome.' + a) })); } catch (e) { falhou(e); } finally { gravando = false; }
+    try { const r = await corCitacao(acesso, { citacao: c.id, cor: a }); if (r.erro) return aviso(t('app.banco.registro_falhou'), 'erro'); await reler(); if (V.cit) abrirFolha(T.citacaoFolha(E, V.cit)); aviso(t('app.mural.cor_mudou', { cor: t('app.mural.cor_nome.' + a) }), 'ok'); } catch (e) { falhou(e); } finally { gravando = false; }
   },
   // Confirmação com espera: o botão de apagar só acende depois de ESPERA_APAGAR (o aviso fica pelo menos esse tempo na tela).
   cit_apagar_abrir: () => {
@@ -1865,11 +1865,11 @@ const ACOES = {
   cit_apagar_ok: async () => {
     if (!V.cit || !V.cit.apagar || Date.now() - V.cit.apagar.desde < ESPERA_APAGAR) return;
     const id = V.cit.id;
-    if (!comBanco()) { D.apagarCitacao(E, id); V.cit = null; salvar(); fecharFolha(); desenhar(); return aviso(t('app.mural.apagada')); }
+    if (!comBanco()) { D.apagarCitacao(E, id); V.cit = null; salvar(); fecharFolha(); desenhar(); return aviso(t('app.mural.apagada'), 'ok'); }
     if (gravando) return; gravando = true;
     // Na hora, como a nota (#1036): sai do estado e da tela; se o servidor falhar, volta e avisa.
     const reg = D.retirarCitacao(E, id); V.cit = null; fecharFolha(); desenhar();
-    try { const r = await apagarCitacaoNoBanco(acesso, { citacao: id }); if (r.erro && r.erro !== 'citacao_nao_encontrada') { D.devolverCitacao(E, reg); desenhar(); return aviso(t('app.banco.registro_falhou')); } await reler(); aviso(t('app.mural.apagada')); } catch (e) { D.devolverCitacao(E, reg); desenhar(); falhou(e); } finally { gravando = false; }
+    try { const r = await apagarCitacaoNoBanco(acesso, { citacao: id }); if (r.erro && r.erro !== 'citacao_nao_encontrada') { D.devolverCitacao(E, reg); desenhar(); return aviso(t('app.banco.registro_falhou'), 'erro'); } await reler(); aviso(t('app.mural.apagada'), 'ok'); } catch (e) { D.devolverCitacao(E, reg); desenhar(); falhou(e); } finally { gravando = false; }
   },
   // Excluir nota (#937): mesma espera da citação; apaga de vez (sem desfazer); Cancelar volta ao editor com o texto como estava.
   nota_apagar_abrir: () => {
@@ -1886,22 +1886,22 @@ const ACOES = {
   nota_apagar_ok: async () => {
     const n = V.nova; if (!n || !n.id || !n.apagar || Date.now() - n.apagar.desde < ESPERA_APAGAR) return;
     const id = n.id;
-    if (!comBanco()) { D.apagarNota(E, id); V.nova = null; salvar(); fecharFolha(); desenhar(); return aviso(t('app.nova.excluida')); }
+    if (!comBanco()) { D.apagarNota(E, id); V.nova = null; salvar(); fecharFolha(); desenhar(); return aviso(t('app.nova.excluida'), 'ok'); }
     if (gravando) return; gravando = true;
     // Na hora: a nota sai do estado e da tela (todas as telas leem E.notas); se o servidor falhar, ela volta e há aviso (#1036).
     const reg = D.retirarNota(E, id); V.nova = null; fecharFolha(); desenhar();
-    const voltar = (msg) => { D.devolverNota(E, reg); desenhar(); aviso(msg); };
+    const voltar = (msg) => { D.devolverNota(E, reg); desenhar(); aviso(msg, 'erro'); };
     try {
       const r = await apagarNotaNoBanco(acesso, { nota: id });
       if (r.erro && r.erro !== 'nota_nao_encontrada') return voltar(t('app.banco.registro_falhou'));
-      await fila; if (await lerDoBanco()) desenhar(); aviso(t(r.erro ? 'app.nova.ja_apagada' : 'app.nova.excluida'));
+      await fila; if (await lerDoBanco()) desenhar(); aviso(t(r.erro ? 'app.nova.ja_apagada' : 'app.nova.excluida'), r.erro ? 'neutro' : 'ok');
     } catch (e) { D.devolverNota(E, reg); desenhar(); falhou(e); } finally { gravando = false; }
   },
   // Nota por voz e editor (#811)
   voz: async () => {
     const n = V.nova; if (!n || gravador || (n.voz && (n.voz.estado === 'preparando' || n.voz.estado === 'escrevendo'))) return;
     lembrarSelecao();
-    if (!comBanco() || !acesso.sessao) return aviso(t('app.voz.sem_conta'));
+    if (!comBanco() || !acesso.sessao) return aviso(t('app.voz.sem_conta'), 'erro');
     somVoz.preparar(); abrirContextoVoz();
     const espera = { estado: 'preparando' }; n.voz = espera; redesenharNova();   // o clique responde na hora, mesmo antes do aceite e do microfone
     const parou = () => V.nova !== n || n.voz !== espera;   // a pessoa cancelou enquanto esperava
@@ -1956,7 +1956,7 @@ const ACOES = {
         const s = selecaoDe(c) || V.nova.sel, atual = lerDom(c).doc;
         if (s && s.fim > s.ini) { const d = marcar(atual, s.ini, s.fim, bit); c.innerHTML = htmlDoCampo(d); posicionar(c, s.ini, s.fim); ok = true; }
       } catch (e) { ok = false; }
-      if (!ok) aviso(t('app.nova.fmt_falhou'));
+      if (!ok) aviso(t('app.nova.fmt_falhou'), 'erro');
     }
     sincronizarNota(c); guardarFaixa();
   },
@@ -2003,13 +2003,13 @@ const ACOES = {
         try {
           const r = await editarNota(acesso, { nota: n.id, texto: n.texto });
           if (r.erro === 'nota_longa') return marcarErro('[data-campo="nova_texto"]', t('app.nova.nota_longa', { n: num(String(n.texto).trim().length), max: num(TETO_NOTA) }));
-          if (r.erro) return aviso(t(r.erro === 'texto_vazio' ? 'app.nova.guardar_vazio' : 'app.banco.registro_falhou'));
-          V.nova = null; fecharFolha(); await fila; if (await lerDoBanco()) desenhar(); aviso(t('app.nova.editada'));
+          if (r.erro) return aviso(t(r.erro === 'texto_vazio' ? 'app.nova.guardar_vazio' : 'app.banco.registro_falhou'), 'erro');
+          V.nova = null; fecharFolha(); await fila; if (await lerDoBanco()) desenhar(); aviso(t('app.nova.editada'), 'ok');
         } catch (e) { falhou(e); } finally { gravando = false; }
         return;
       }
       const x = E.notas.find((k) => k.id === n.id); if (x) x.texto = String(n.texto).trim();
-      V.nova = null; salvar(); fecharFolha(); desenhar(); return aviso(t('app.nova.editada'));
+      V.nova = null; salvar(); fecharFolha(); desenhar(); return aviso(t('app.nova.editada'), 'ok');
     }
     if (comBanco()) {
       if (!String(n.texto || '').trim()) return marcarErro('[data-campo="nova_texto"]', t('app.nova.vazio'));
@@ -2021,14 +2021,14 @@ const ACOES = {
         const r = await anotar(acesso, { livro: n.livro, tipo: n.tipo, texto: n.texto, pagina: pos.pagina, ...(n.tipo === 'citacao' ? { cor: n.cor, ...(pos.posicao ? { posicao: pos.posicao } : {}) } : {}) });
         if (r.erro === 'nota_longa') return marcarErro('[data-campo="nova_texto"]', t('app.nova.nota_longa', { n: num(String(n.texto).trim().length), max: num(TETO_NOTA) }));
         if (r.erro === 'citacao_longa') return marcarErro('[data-campo="nova_texto"]', t('app.nova.longa', { max: num(D.TETO_CITACAO) }));
-        if (r.erro) return aviso(t(r.erro === 'texto_vazio' ? 'app.nova.vazio' : 'app.banco.registro_falhou'));
-        fecharFolha(); await fila; await lerDoBanco(); ir('mais', n.tipo === 'citacao' ? 'mural' : 'notas'); aviso(t('app.nova.guardada'));
+        if (r.erro) return aviso(t(r.erro === 'texto_vazio' ? 'app.nova.vazio' : 'app.banco.registro_falhou'), 'erro');
+        fecharFolha(); await fila; await lerDoBanco(); ir('mais', n.tipo === 'citacao' ? 'mural' : 'notas'); aviso(t('app.nova.guardada'), 'ok');
       } catch (e) { falhou(e); } finally { gravando = false; }
       return;
     }
     if (n.tipo === 'citacao' && String(n.texto || '').trim().length > D.TETO_CITACAO) return marcarErro('[data-campo="nova_texto"]', t('app.nova.longa', { max: num(D.TETO_CITACAO) }));
     if (n.tipo === 'nota' && String(n.texto || '').trim().length > TETO_NOTA) return marcarErro('[data-campo="nova_texto"]', t('app.nova.nota_longa', { n: num(String(n.texto).trim().length), max: num(TETO_NOTA) }));
-    const item = D.guardarNota(E, { tipo: n.tipo, livroId: n.livro, texto: n.texto, pagina: n.pagina, cor: n.cor }); if (!item) return marcarErro('[data-campo="nova_texto"]', t('app.nova.vazio')); salvar(); fecharFolha(); ir('mais', n.tipo === 'citacao' ? 'mural' : 'notas'); aviso(t('app.nova.guardada'));
+    const item = D.guardarNota(E, { tipo: n.tipo, livroId: n.livro, texto: n.texto, pagina: n.pagina, cor: n.cor }); if (!item) return marcarErro('[data-campo="nova_texto"]', t('app.nova.vazio')); salvar(); fecharFolha(); ir('mais', n.tipo === 'citacao' ? 'mural' : 'notas'); aviso(t('app.nova.guardada'), 'ok');
   },
   // ajustes
   // Troca de língua nos Ajustes: vale na hora (sem Salvar), fica na mesma tela e no mesmo ponto da rolagem; com o banco, grava em segundo plano.
@@ -2040,8 +2040,8 @@ const ACOES = {
     const p = E.pessoa;
     try {
       const r = await editarPerfilNoBanco(acesso, { nome: p.nome || '', lingua: a, fuso: p.fuso || 'America/Sao_Paulo', meta: p.meta_minutos_dia || null, lembrete: D.horaDoLembrete(p) ?? null });
-      if (r.erro) aviso(t('app.perfil.recusado'));
-    } catch (e) { aviso(t('app.tg.erro')); }
+      if (r.erro) aviso(t('app.perfil.recusado'), 'erro');
+    } catch (e) { aviso(t('app.tg.erro'), 'erro'); }
   }, tirar: () => abrirFolha(T.confirmarTirar()),
   tirar_sim: async () => { fecharFolha(); D.usarConsole(E, true); if (!naWeb()) { V.abaAntes = 'mais'; V.aba = 'console'; $('#abas').innerHTML = T.abas(E, V.aba, V.sub); $('#tela').style.display = 'none'; $('#registrar').classList.add('oculto'); } else desenhar(); await tirarPilhas(); },
   // Assistente do primeiro login (#690): passos 5 a 8, depois da conta criada.
@@ -2049,12 +2049,12 @@ const ACOES = {
   as_depois: () => irPassoAssistente(V.as.passo + 1), as_voltar: () => irPassoAssistente(V.as.passo - 1), as_retomar: () => { V.asMontando = false; soltarDestaque(false); abrirAssistente(AS.lerPasso() || (V.as && V.as.passo) || 5); },
   as_cancelar: () => { AS.cancelar(); V.asMontando = false; T.usarAssistente(true); desenhar(true); soltarDestaque(true); atualizarPilula(); aviso(t('app.assistente.cancelado_aviso')); },
   assistente_continuar: () => { AS.retomar(); T.usarAssistente(false); abrirAssistente(AS.lerPasso() || 5); },
-  assistente_concluir: () => { AS.terminar(); V.as = null; atualizarPilula(); desenhar(true); aviso(t('app.ajustes.assistente.concluido')); },
+  assistente_concluir: () => { AS.terminar(); V.as = null; atualizarPilula(); desenhar(true); aviso(t('app.ajustes.assistente.concluido'), 'ok'); },
   as_roteiro: () => { saidaDoAssistente(6); ACOES.novo(); }, as_importar: () => { saidaDoAssistente(6); ACOES.importar_abrir(); },
   as_meta_tipo: (a) => { V.as.meta = { tipo: a === 'paginas' ? 'paginas' : 'livros', valor: '' }; abrirAssistente(); }, as_meta_valor: (a) => { V.as.meta.valor = Number(a); abrirAssistente(); },
   as_meta_ok: async () => {
     const valor = Math.floor(Number(V.as.meta.valor)); if (gravando || !comBanco()) return; if (!(valor >= 1)) return marcarErro('[data-campo="as_meta"]', t('app.meta_ano.valor_errado')); gravando = true;
-    try { const r = await mudarMetaAno(acesso, { tipo: V.as.meta.tipo, valor }); if (r && r.erro) aviso(t('app.meta_ano.recusou')); else { await reler(); aviso(t('app.meta_ano.salvou')); gravando = false; irPassoAssistente(7); } }
+    try { const r = await mudarMetaAno(acesso, { tipo: V.as.meta.tipo, valor }); if (r && r.erro) aviso(t('app.meta_ano.recusou'), 'erro'); else { await reler(); aviso(t('app.meta_ano.salvou'), 'ok'); gravando = false; irPassoAssistente(7); } }
     catch (e) { falhou(e); } finally { gravando = false; }
   },
   as_tg: async () => { await ACOES.tg_conectar(); abrirAssistente(); },
@@ -2073,7 +2073,7 @@ const ACOES = {
       tgEstado.esperando = true; tgEstado.desde = Date.now(); desenhar(); esperarTelegram();
       pararAbrirTelegram();   // um clique novo troca a tentativa anterior
       tgCancelaAbrir = C.abrirTelegram({ app, url });   // tenta o app (tg://); sem app, em ~1,5 s cai no t.me (#1079)
-    } catch (e) { aviso(t('app.tg.erro')); }
+    } catch (e) { aviso(t('app.tg.erro'), 'erro'); }
     finally { tgPedindo = false; desenhar(); focarChave('tg'); }
   },
   // Desligar o Telegram (#1183): primeiro a confirmação (foco em "Manter conectado"); só o botão "Desconectar" chama o servidor.
@@ -2082,7 +2082,7 @@ const ACOES = {
     if (tgDesligando) return;
     fecharFolha(); tgDesligando = true; desenhar();
     try { await C.desligarTelegram(acesso); tgEstado.ligado = false; tgEstado.esperando = false; clearInterval(tgTimer); tgDesligando = false; desenhar(); focarChave('tg'); aviso(t('app.tg.desconectado')); }
-    catch (e) { tgDesligando = false; desenhar(); focarChave('tg'); aviso(t('app.tg.erro_desligar')); }   // erro: volta ao ligado
+    catch (e) { tgDesligando = false; desenhar(); focarChave('tg'); aviso(t('app.tg.erro_desligar'), 'erro'); }   // erro: volta ao ligado
   },
   // Exportar (LGPD): baixa um arquivo com todos os dados da pessoa, direto do banco; nada passa por outro lugar.
   exportar: async () => {
@@ -2091,7 +2091,7 @@ const ACOES = {
       const dados = await exportarDados(acesso);
       const a = document.createElement('a'), url = URL.createObjectURL(new Blob([JSON.stringify(dados, null, 2)], { type: 'application/json' }));
       a.href = url; a.download = `flipkin-meus-dados-${E.hoje}.json`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000);
-      aviso(t('app.ajustes.exportado'));
+      aviso(t('app.ajustes.exportado'), 'ok');
     } catch (e) { falhou(e); } finally { gravando = false; }
   },
   // Sair (ou, no exemplo, entrar): esquece a conta deste aparelho e mostra a tela de entrada.
@@ -2105,10 +2105,10 @@ const ACOES = {
   recomecar: () => { E = D.recomecar(); E.especies = ESPECIES.map((e) => e.id); V.aba = 'painel'; V.sub = null; desenhar(); aviso(t('app.ajustes.recomecado')); },
   // cadastro
   cad_exemplo: () => { try { sessionStorage.setItem('fk_exemplo', '1'); } catch (e) { /* sem armazenamento: só vale até recarregar */ } V.cad = null; const el = $('#cad'); if (el) el.remove(); if (location.hash === '#cadastro') history.replaceState(null, '', location.pathname); if (!jaViu()) setTimeout(passeio, 500); aplicarRotaGuardada(); },
-  aceite_ok: async () => { if (!$('#aceite [data-campo="aceite_marca"]').checked) return aviso(t('app.cad.falta_termos')); try { await C.aceitarPolitica(acesso); } catch (e) { return aviso(t('app.banco.falhou')); } fecharAceite(); },
+  aceite_ok: async () => { if (!$('#aceite [data-campo="aceite_marca"]').checked) return aviso(t('app.cad.falta_termos'), 'erro'); try { await C.aceitarPolitica(acesso); } catch (e) { return aviso(t('app.banco.falhou'), 'erro'); } fecharAceite(); },
   aceite_sair: () => { ACOES.sair(); },
   aceite_ajuda: (a, bt) => { const h = $('#aceiteAjuda'); if (!h) return; h.hidden = !h.hidden; bt.setAttribute('aria-expanded', String(!h.hidden)); },
-  cad_modo: (a) => { V.cad.modo = a === 'registrar' ? 'registrar' : 'entrar'; abrirCadastro(); }, cad_passo: async (a) => { if (+a === 3 && V.cad.passo === 2 && !(await validarSobreVoce())) return; V.cad.passo = +a; abrirCadastro(); }, cad_sugestao: (a) => { V.cad.apelido = a; V.cad.ap = { v: a, estado: 'livre', sug: [] }; clearTimeout(apelidoTimer); abrirCadastro(); const i = $('[data-campo="cad_apelido"]'); if (i) i.focus({ preventScroll: true }); }, cad_email: async () => { const v = ($('[data-campo="cad_email"]').value || '').trim(); if (!/.+@.+\..+/.test(v)) return marcarErro('[data-campo="cad_email"]', t('app.cad.email_errado')); try { await C.pedirLink(v, V.cad.lingua, bancoDoLink()); V.cad.enviado = true; abrirCadastro(); } catch (e) { aviso(t('app.cad.link_erro')); } },
+  cad_modo: (a) => { V.cad.modo = a === 'registrar' ? 'registrar' : 'entrar'; abrirCadastro(); }, cad_passo: async (a) => { if (+a === 3 && V.cad.passo === 2 && !(await validarSobreVoce())) return; V.cad.passo = +a; abrirCadastro(); }, cad_sugestao: (a) => { V.cad.apelido = a; V.cad.ap = { v: a, estado: 'livre', sug: [] }; clearTimeout(apelidoTimer); abrirCadastro(); const i = $('[data-campo="cad_apelido"]'); if (i) i.focus({ preventScroll: true }); }, cad_email: async () => { const v = ($('[data-campo="cad_email"]').value || '').trim(); if (!/.+@.+\..+/.test(v)) return marcarErro('[data-campo="cad_email"]', t('app.cad.email_errado')); try { await C.pedirLink(v, V.cad.lingua, bancoDoLink()); V.cad.enviado = true; abrirCadastro(); } catch (e) { aviso(t('app.cad.link_erro'), 'erro'); } },
   cad_google: () => { location.assign(C.urlGoogle(bancoDoLink(), location.href)); },
   cad_lingua: async (a) => { V.cad.lingua = a; await carregarTextos(a); abrirCadastro(); }, cad_idade: (a) => { V.cad.idade = a; abrirCadastro(); }, cad_pet: (a) => { V.cad.pet = a === '1'; abrirCadastro(); },
   cad_fim: finalizarCadastro, cad_recarregar: () => location.reload(),
@@ -2247,7 +2247,7 @@ async function lerDoBanco(trocarChave = true) {
       if (acesso) return lerDoBanco(false);
       return false;
     }
-    aviso(t(e.codigo === 'chave' ? 'app.ajustes.chave_recusada' : 'app.banco.falhou')); return false;
+    aviso(t(e.codigo === 'chave' ? 'app.ajustes.chave_recusada' : 'app.banco.falhou'), 'erro'); return false;
   }
 }
 
@@ -2279,7 +2279,7 @@ addEventListener('message', async (e) => {
     if (!pedidos.length) return;
     await lerAceites(true);
     if (!T.aceiteLido()) return;
-    if (T.aceiteMenor()) { aviso(t('app.recursos.menor')); return; }
+    if (T.aceiteMenor()) { aviso(t('app.recursos.menor'), 'erro'); return; }
     const faltam = pedidos.filter((k) => !T.aceiteEstado(k).ativo);
     if (!faltam.length) return;
     filaAceiteConsole = faltam.slice(1);
@@ -2314,7 +2314,7 @@ addEventListener('message', async (e) => {
   else if (link.telegram && !acesso) await entrarPeloTelegram(link);
   else if (acesso) { await lerDoBanco(); await resgatarVincular(); await ligarConvite(); }
   await trocarLingua(E.pessoa.lingua || linguaDoNavegador(navigator.languages, navigator.language));
-  if (erroLogin) aviso(t('app.cad.google_falhou'));
+  if (erroLogin) aviso(t('app.cad.google_falhou'), 'erro');
   { // alça do console (web): recolhe e expande a sobreposição; o estado fica só neste navegador
     const alca = $('#alcaConsole'); let recolhido = false;
     try { recolhido = localStorage.getItem('flipkin.console_recolhido') === '1'; } catch (e) { /* sem armazenamento */ }
@@ -2322,7 +2322,7 @@ addEventListener('message', async (e) => {
     alca.addEventListener('click', () => { recolhido = !recolhido; try { localStorage.setItem('flipkin.console_recolhido', recolhido ? '1' : '0'); } catch (e) { /* sem armazenamento */ } aplicar(); });
     aplicar();
   }
-  iniciarConsole({ get E() { return E; }, salvar, mudou: (o) => { desenhar(); if (o === 'ligou') aviso(t('app.pilhas.ligado')); if (o === 'hibernou') aviso(t('app.pilhas.hibernando')); if (o === 'tirou') aviso(t('app.pilhas.tirou')); if (o === 'falhou') aviso(t('app.console.falhou')); } });
+  iniciarConsole({ get E() { return E; }, salvar, mudou: (o) => { desenhar(); if (o === 'ligou') aviso(t('app.pilhas.ligado'), 'ok'); if (o === 'hibernou') aviso(t('app.pilhas.hibernando')); if (o === 'tirou') aviso(t('app.pilhas.tirou')); if (o === 'falhou') aviso(t('app.console.falhou'), 'erro'); } });
   pronto = true; desenhar();   // de novo, agora com o console carregado (na web ele fica à direita)
   if (link.vincularEmail) await confirmarEmailDoLink(link.vincularEmail);
   if (acesso && acesso.sessao && C.lerCartucho() && E.pessoa.cadastrado !== false) await resgatarCartucho();   // link de cartucho de quem já estava entrado

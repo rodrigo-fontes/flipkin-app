@@ -13,13 +13,22 @@ export const folhaAberta = () => $('#folha').classList.contains('on');
 export const AVISO_MIN_MS = 4000, AVISO_ACAO_MS = 8000;
 export function tempoAviso(msg, comAcao) { const lido = 2000 + String(msg || '').length * 55; return comAcao ? AVISO_ACAO_MS : Math.max(AVISO_MIN_MS, Math.min(lido, 9000)); }
 function limparAviso() { clearTimeout(aviso.h); clearInterval(aviso.i); aviso.cancela?.(); aviso.cancela = null; }
-export function aviso(msg) { const el = $('#aviso'); limparAviso(); el.textContent = msg; el.classList.add('on'); aviso.h = setTimeout(() => el.classList.remove('on'), tempoAviso(msg, false)); }
+export const ESTADOS_AVISO = { ok: '✓', neutro: 'i', erro: '!' };
+// #1236: o aviso tem estado ('ok' verde ✓, 'neutro' noite/lilás i, 'erro' vinho !), sempre com ícone (aria-hidden) além da cor.
+function montarAviso(el, msg, estado) {
+  const e = ESTADOS_AVISO[estado] ? estado : 'neutro';
+  el.dataset.estado = e;
+  const ico = document.createElement('span'); ico.className = 'aviso-ico'; ico.setAttribute('aria-hidden', 'true'); ico.textContent = ESTADOS_AVISO[e];
+  const tx = document.createElement('span'); tx.className = 'aviso-txt'; tx.textContent = msg;
+  el.replaceChildren(ico, tx);
+}
+export function aviso(msg, estado = 'neutro') { const el = $('#aviso'); limparAviso(); montarAviso(el, msg, estado); el.classList.add('on'); aviso.h = setTimeout(() => el.classList.remove('on'), tempoAviso(msg, false)); }
 
-// Aviso com um botão (ex.: DESFAZER): 8 s fixos, com barra coral que se esgota na base (#1230).
+// Aviso com um botão (ex.: DESFAZER): 8 s fixos, com barra (na cor do estado) que se esgota na base (#1230).
 // Pausa enquanto toca/segura o aviso ou o foco está no botão e retoma com o tempo restante.
 // Com "Reduzir movimento": sem animação, o botão mostra "DESFAZER (n)" (o número fica fora do rótulo lido: aria-label estável).
-export function avisoComAcao(msg, rotulo, fazer) {
-  const el = $('#aviso'); limparAviso(); el.textContent = msg + ' ';
+export function avisoComAcao(msg, rotulo, fazer, estado = 'neutro') {
+  const el = $('#aviso'); limparAviso(); montarAviso(el, msg, estado);
   const total = tempoAviso(msg, true), calmo = !!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const b = document.createElement('button'); b.type = 'button'; b.className = 'aviso-acao'; b.setAttribute('aria-label', rotulo);
   const tx = document.createElement('span'); tx.setAttribute('aria-hidden', 'true'); tx.textContent = rotulo; b.append(tx);
