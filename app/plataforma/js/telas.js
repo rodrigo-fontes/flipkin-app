@@ -1,22 +1,22 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=c6cbf0c';
-import * as D from './dados.js?v=c6cbf0c';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=c6cbf0c';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=c6cbf0c';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=c6cbf0c';
-import { animacoesLigadas } from './animacoes.mjs?v=c6cbf0c';
-import { sonsLigados } from './sons.mjs?v=c6cbf0c';
-import { esc } from './ui.js?v=c6cbf0c';
-import { logoHtml } from '../marca/logo.mjs?v=c6cbf0c';
-import * as R from './roteiro_rascunho.mjs?v=c6cbf0c';
-import { LUGAR_OK } from './falha_codigo.mjs?v=c6cbf0c';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=c6cbf0c';
-import { ESPECIES } from '../../pets/especies.mjs?v=c6cbf0c';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=c6cbf0c';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=c6cbf0c';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=c6cbf0c';
-import { VERSAO_APP } from './versoes.mjs?v=c6cbf0c';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=8d9c265';
+import * as D from './dados.js?v=8d9c265';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=8d9c265';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=8d9c265';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=8d9c265';
+import { animacoesLigadas } from './animacoes.mjs?v=8d9c265';
+import { sonsLigados } from './sons.mjs?v=8d9c265';
+import { esc } from './ui.js?v=8d9c265';
+import { logoHtml } from '../marca/logo.mjs?v=8d9c265';
+import * as R from './roteiro_rascunho.mjs?v=8d9c265';
+import { LUGAR_OK } from './falha_codigo.mjs?v=8d9c265';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=8d9c265';
+import { ESPECIES } from '../../pets/especies.mjs?v=8d9c265';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=8d9c265';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=8d9c265';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=8d9c265';
+import { VERSAO_APP } from './versoes.mjs?v=8d9c265';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -92,7 +92,7 @@ export function cartaoTelegram() {
 // Espera: as quatro barras coloridas do logotipo, apagadas, acendendo uma por vez como se progredisse (CSS .espera-fk).
 const BARRAS_FK = '<i></i><i></i><i></i><i></i>';
 export const esperaFk = (texto = '') => `<div class="espera" role="status"><span class="espera-fk" aria-hidden="true">${BARRAS_FK}</span>${texto ? `<span class="fraco">${esc(texto)}</span>` : ''}</div>`;
-const SITE = 'https://rodrigo-fontes.github.io/flipkin-app/';
+const SITE = 'https://flipkin.app/';
 // O que é só da web aparece no celular como este aviso, nunca como tela quebrada.
 export const soWeb = (E, titulo) => topo(E, titulo, '', 'mais') + `<div class="miolo"><section class="cartao soweb"><p class="rot">${esc(t('app.so_web.rot'))}</p>
   <p class="forte">${esc(t('app.so_web.titulo'))}</p><p class="fraco">${esc(t('app.so_web.texto'))}</p><p class="link-web">${esc(SITE.replace('https://', ''))}</p></section></div>`;
