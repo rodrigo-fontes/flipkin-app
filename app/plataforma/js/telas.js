@@ -1,22 +1,22 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=800bb81';
-import * as D from './dados.js?v=800bb81';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=800bb81';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=800bb81';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=800bb81';
-import { animacoesLigadas } from './animacoes.mjs?v=800bb81';
-import { sonsLigados } from './sons.mjs?v=800bb81';
-import { esc } from './ui.js?v=800bb81';
-import { logoHtml } from '../marca/logo.mjs?v=800bb81';
-import * as R from './roteiro_rascunho.mjs?v=800bb81';
-import { LUGAR_OK } from './falha_codigo.mjs?v=800bb81';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=800bb81';
-import { ESPECIES } from '../../pets/especies.mjs?v=800bb81';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=800bb81';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=800bb81';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=800bb81';
-import { VERSAO_APP } from './versoes.mjs?v=800bb81';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=7f6606a';
+import * as D from './dados.js?v=7f6606a';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=7f6606a';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=7f6606a';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=7f6606a';
+import { animacoesLigadas } from './animacoes.mjs?v=7f6606a';
+import { sonsLigados } from './sons.mjs?v=7f6606a';
+import { esc } from './ui.js?v=7f6606a';
+import { logoHtml } from '../marca/logo.mjs?v=7f6606a';
+import * as R from './roteiro_rascunho.mjs?v=7f6606a';
+import { LUGAR_OK } from './falha_codigo.mjs?v=7f6606a';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=7f6606a';
+import { ESPECIES } from '../../pets/especies.mjs?v=7f6606a';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=7f6606a';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=7f6606a';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=7f6606a';
+import { VERSAO_APP } from './versoes.mjs?v=7f6606a';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -24,6 +24,9 @@ export function usarForma(f) { forma = f; }
 // O estado do Telegram vem do app (a sessão e a função vinculo): { logado, ligado (true | false | null = ainda não sei), esperando }.
 let tg = { logado: false, ligado: null, esperando: false };
 let painelDono = null;
+// Primeira abertura dos Ajustes na sessão (#1118): enquanto as leituras não voltam, mostra um carregando em vez de redesenhar quatro vezes.
+let ajCarregando = false;
+export function usarAjCarregando(v) { ajCarregando = !!v; }
 export function usarPainel(p) { painelDono = p && typeof p === 'object' ? p : null; }
 // O app sabe que a conta é do administrador só depois que o servidor devolveu o painel de uso (#574); sem isso, nada de admin aparece.
 // Aceites dos recursos opcionais (#689): null = ainda lendo; false = não consegui ler; objeto = { recursos: { ia|voz|memoria: { ativo, dado_em, precisa_renovar } }, menor }.
@@ -1070,6 +1073,7 @@ function cartaoTela() {
       <button class="aj-linha" role="switch" aria-checked="${sons}" data-acao="sons_alternar">${ico('chama', '#c9c2ff')}<span class="aj-txt"><b>${esc(t('app.ajustes.sons'))}</b><small>${esc(t('app.ajustes.sons_texto'))}</small><small>${esc(t(sons ? 'app.ajustes.sons_on' : 'app.ajustes.sons_off'))}</small></span><span class="sw" aria-hidden="true"><i></i></span></button></section>`;
 }
 function ajustes(E) {
+  if (ajCarregando) return `<div class="miolo"><section class="cartao aj-carregando" role="status" aria-live="polite">${logoHtml('completa', { lingua: E.pessoa.lingua, lema: '' })}<p class="fraco">${esc(t('app.ajustes.carregando'))}</p></section></div>`;
   const c = E.console, banco = E.fonte === 'banco', n = E.nivel, nome = E.pessoa.apelido || E.pessoa.nome || '—';
   const petSt = !c.pilhas ? ['none', 'app.ajustes.st_pet_none', 'app.ajustes.pet_sem_pilhas'] : c.ligado ? ['on', 'app.ajustes.st_pet_on', 'app.ajustes.pet_ligado'] : ['off', 'app.ajustes.st_pet_off', 'app.ajustes.pet_hibernando'];
   const pct = n ? (n.ate == null ? 100 : Math.max(0, Math.min(100, Math.round(((n.pontos - n.de) / Math.max(1, n.ate - n.de)) * 100)))) : 0;

@@ -1195,6 +1195,7 @@
       "via_telegram": "Você entrou pelo link do bot, então o Telegram já está conectado."
     },
     "ajustes": {
+      "carregando": "Carregando seus ajustes…",
       "titulo": "Ajustes",
       "sub": "Pet, língua, Telegram e seus dados",
       "pet": "PET",

@@ -1195,6 +1195,7 @@
       "via_telegram": "You signed in through the bot’s link, so Telegram is already connected."
     },
     "ajustes": {
+      "carregando": "Loading your settings…",
       "titulo": "Settings",
       "sub": "Pet, language, Telegram and your data",
       "pet": "PET",

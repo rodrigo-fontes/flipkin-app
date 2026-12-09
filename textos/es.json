@@ -1195,6 +1195,7 @@
       "via_telegram": "Entraste por el enlace del bot, así que Telegram ya está conectado."
     },
     "ajustes": {
+      "carregando": "Cargando tus ajustes…",
       "titulo": "Ajustes",
       "sub": "Mascota, idioma, Telegram y tus datos",
       "pet": "MASCOTA",
