@@ -1357,7 +1357,7 @@ async function enviarGravacao(reenvio) {                         // reenvio: { b
       try { if (window.parent && window.parent !== window) window.parent.postMessage({ tipo: 'flipkin-consentimento', faltam: Array.isArray(j.faltam) ? j.faltam : ['voz', 'ia'] }, location.origin); } catch (x) { /* sem app pai */ }
       const e = new Error(j.mensagem || tr('Aceite a voz e a IA nas configurações do app para conversar.')); e.frase = true; throw e;
     }
-    if (!j.b64) { const e = new Error(j.erro || 'sem resposta'); e.frase = true; throw e; }                                 // a frase já vem pronta do servidor
+    if (!j.b64) { const e = new Error((j.erro || 'sem resposta') + (/^[\w]{1,40}$/.test(j.codigo || '') ? ' [' + j.codigo + ']' : '')); e.frase = true; throw e; }                                 // a frase já vem pronta do servidor
     envBlob = wav; // só agora vira o “Último enviado”
     if (envAudio) { envAudio.pause(); URL.revokeObjectURL(envAudio.src); }
     envAudio = null; envQuando = '';
