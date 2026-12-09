@@ -1,34 +1,34 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=7f6606a';
-import * as T from './telas.js?v=7f6606a';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=7f6606a';
-import { emblema, logoHtml } from '../marca/logo.mjs?v=7f6606a';
-import { cartuchosLiberados } from './recursos.mjs?v=7f6606a';
-import { apelidoValido } from './apelido.mjs?v=7f6606a';
-import { codigoDeFalha, lugarDoErro, marcar as marcarPonto } from './falha_codigo.mjs?v=7f6606a';
-import { abrirCaixa } from './caixa.mjs?v=7f6606a';
-import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=7f6606a';
-import { nivelDoVolume, alturas } from './ondas.mjs?v=7f6606a';
-import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=7f6606a';
-import * as RR from './roteiro_rascunho.mjs?v=7f6606a';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=7f6606a';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=7f6606a';
-import { ESPECIES } from '../../pets/especies.mjs?v=7f6606a';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=7f6606a';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=7f6606a';
-import * as Estojo from './estojo.js?v=7f6606a';
-import * as C from './conta.js?v=7f6606a';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=7f6606a';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=7f6606a';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=7f6606a';
-import { telaDaAjuda } from './ajuda.mjs?v=7f6606a';
-import { retangulosDoQuadro } from './mini.mjs?v=7f6606a';
-import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=7f6606a';
-import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=7f6606a';
-import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=7f6606a';
-import { passosDaTela } from './guia.mjs?v=7f6606a';
-import * as AS from './assistente.js?v=7f6606a';
-import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, transcreverNota, lerFotoIA, editarNota, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, apagarNotaNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=7f6606a';
+import * as D from './dados.js?v=c6cbf0c';
+import * as T from './telas.js?v=c6cbf0c';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=c6cbf0c';
+import { emblema, logoHtml } from '../marca/logo.mjs?v=c6cbf0c';
+import { cartuchosLiberados } from './recursos.mjs?v=c6cbf0c';
+import { apelidoValido } from './apelido.mjs?v=c6cbf0c';
+import { codigoDeFalha, lugarDoErro, marcar as marcarPonto } from './falha_codigo.mjs?v=c6cbf0c';
+import { abrirCaixa } from './caixa.mjs?v=c6cbf0c';
+import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=c6cbf0c';
+import { nivelDoVolume, alturas } from './ondas.mjs?v=c6cbf0c';
+import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=c6cbf0c';
+import * as RR from './roteiro_rascunho.mjs?v=c6cbf0c';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=c6cbf0c';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=c6cbf0c';
+import { ESPECIES } from '../../pets/especies.mjs?v=c6cbf0c';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=c6cbf0c';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=c6cbf0c';
+import * as Estojo from './estojo.js?v=c6cbf0c';
+import * as C from './conta.js?v=c6cbf0c';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=c6cbf0c';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=c6cbf0c';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=c6cbf0c';
+import { telaDaAjuda } from './ajuda.mjs?v=c6cbf0c';
+import { retangulosDoQuadro } from './mini.mjs?v=c6cbf0c';
+import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=c6cbf0c';
+import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=c6cbf0c';
+import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=c6cbf0c';
+import { passosDaTela } from './guia.mjs?v=c6cbf0c';
+import * as AS from './assistente.js?v=c6cbf0c';
+import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, transcreverNota, lerFotoIA, editarNota, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, apagarNotaNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=c6cbf0c';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -704,15 +704,15 @@ const motivoDeFalha = (e, passo) => (e && /^[a-z0-9_]{1,24}$/.test(String(e.moti
 const dormir = (ms) => new Promise((ok) => setTimeout(ok, ms));
 async function enviarVoz(blob) {
   const n = V.nova; if (!n || (n.voz && n.voz.estado === 'escrevendo')) return;   // toque duplo não manda duas vezes
-  const envio = { estado: 'escrevendo', blob }; n.voz = envio; redesenharNova();
+  const ctl = typeof AbortController === 'function' ? new AbortController() : null, envio = { estado: 'escrevendo', blob, abortar: () => { try { ctl && ctl.abort(); } catch (e) { /* já abortado */ } } }; n.voz = envio; redesenharNova();
   // Depois de ~20 s o estado avisa e oferece Cancelar (#936); o pedido em curso não é repetido nem some a fala.
   const avisoDemora = setTimeout(() => { if (V.nova === n && n.voz === envio) { envio.demora = true; redesenharNova(); } }, ESPERA_AVISO_MS);
   const t0 = Date.now(); let r, passo = 'audio_wav';
   try {
     r = await Promise.race([
       // O Gemini aceita WAV, não o webm/mp4 do MediaRecorder: a nota vai como o console manda (WAV 8 kHz mono, #891). Sem fala o servidor devolve "vazio".
-      import('./audio_wav.mjs').catch((e) => { throw marcarPonto('audio_modulo', e); }).then((m) => m.blobParaWav(blob, { exigirVoz: false })).then((w) => { passo = 'rede'; return transcreverNota(acesso, { audio: w.b64, mime: 'audio/wav' }); }),
-      dormir(ESPERA_MAX_MS).then(() => ({ erro: 'transcricao', motivo: 'tempo_' + passo })),   // sem resposta: volta ao normal com Tentar de novo, nunca fica preso
+      import('./audio_wav.mjs').catch((e) => { throw marcarPonto('audio_modulo', e); }).then((m) => m.blobParaWav(blob, { exigirVoz: false })).then((w) => { passo = 'rede'; return transcreverNota(acesso, { audio: w.b64, mime: 'audio/wav' }, undefined, ctl && ctl.signal); }),
+      dormir(ESPERA_MAX_MS).then(() => { envio.abortar(); return { erro: 'transcricao', motivo: 'tempo_' + passo }; }),   // sem resposta: volta ao normal com Tentar de novo, nunca fica preso
     ]);
   } catch (e) { const m = motivoDeFalha(e, passo); r = { erro: e && e.codigo === 'sessao' ? 'sessao' : 'transcricao', motivo: m, lugar: /^(app|audio_)/.test(m) ? lugarDoErro(e) : '' }; }   // o lugar (app.js:660) só para falha daqui, nunca para a do servidor
   clearTimeout(avisoDemora);
@@ -1721,7 +1721,7 @@ const ACOES = {
   },
   voz_pronto: () => { somVoz.preparar(); const g = gravador; if (g && g.rec.state !== 'inactive') g.rec.stop(); },
   // Cancelar a espera (#936): a fala fica no cartão com Tentar de novo; a resposta do pedido antigo é descartada (n.voz já não é o "envio").
-  voz_parar_espera: () => { const n = V.nova, v = n && n.voz; if (!v || v.estado !== 'escrevendo') return; n.voz = { estado: 'erro', codigo: 'transcricao', blob: v.blob }; redesenharNova(); },
+  voz_parar_espera: () => { const n = V.nova, v = n && n.voz; if (!v || v.estado !== 'escrevendo') return; if (v.abortar) v.abortar(); n.voz = { estado: 'erro', codigo: 'transcricao', blob: v.blob }; redesenharNova(); },
   voz_reenviar: () => { const b = V.nova && V.nova.voz && V.nova.voz.blob; if (b) enviarVoz(b); },
   ed_fmt: (a) => {
     const c = campoNota(), bit = MARCAS[a]; if (!c || !V.nova || !bit) return;

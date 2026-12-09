@@ -2,9 +2,9 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link do app de hoje),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=7f6606a';
-import { codigoDePais } from './paises.mjs?v=7f6606a';
-import { codigoDeFalha } from './falha_codigo.mjs?v=7f6606a';
+import { PAGINA_FOTO } from './exemplo.mjs?v=c6cbf0c';
+import { codigoDePais } from './paises.mjs?v=c6cbf0c';
+import { codigoDeFalha } from './falha_codigo.mjs?v=c6cbf0c';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -73,13 +73,14 @@ export function causaDeRede(e, nav = globalThis.navigator, doc = globalThis.docu
 const falhaDeRede = (e) => Object.assign(new Error('banco'), { codigo: 'rede', motivo: causaDeRede(e) });
 // Mantém o erro da renovação como veio (o codigo e o status que os outros caminhos já leem) e só põe o motivo.
 const falhaDeRenovar = (e) => { const x = e && typeof e === 'object' ? e : new Error('renovar'), st = Number(x.status); try { x.motivo = st ? ('renovar_http_' + st).slice(0, 24) : codigoDeFalha('renovar', x); } catch (_) { /* congelado */ } return x; };
-async function pedir(acesso, corpo, buscar, jaRenovou = false, hashAntes = null, saida = null) {
+async function pedir(acesso, corpo, buscar, jaRenovou = false, hashAntes = null, saida = null, sinal = null) {
   let init;
   try {
     init = {
       method: corpo ? 'POST' : 'GET', cache: 'no-store',
       headers: { ...cabecalho(acesso), ...(corpo ? { 'content-type': 'application/json' } : {}), ...(hashAntes ? { 'if-none-match': hashAntes } : {}) },
       ...(corpo ? { body: JSON.stringify(corpo) } : {}),
+      ...(sinal ? { signal: sinal } : {}),
     };
   } catch (e) { throw Object.assign(new Error('banco'), { codigo: 'rede', motivo: codigoDeFalha('corpo', e) }); }
   const r = await (async () => buscar(BANCOS[acesso.banco], init))().catch((e) => { throw falhaDeRede(e); });
@@ -87,7 +88,7 @@ async function pedir(acesso, corpo, buscar, jaRenovou = false, hashAntes = null,
   const dados = await r.json().catch(() => null);
   if (r.status === 401 && acesso.sessao && acesso.renovar && !jaRenovou) {
     try { await acesso.renovar(); } catch (e) { throw falhaDeRenovar(e); }
-    return pedir(acesso, corpo, buscar, true, hashAntes, saida);
+    return pedir(acesso, corpo, buscar, true, hashAntes, saida, sinal);
   }
   if (!r.ok || !dados || dados.erro) throw Object.assign(new Error('banco'), { codigo: (dados && dados.erro) || 'rede', status: r.status, motivo: dados && typeof dados.motivo === 'string' ? dados.motivo : undefined });
   return dados;
@@ -142,7 +143,8 @@ export const anotar = gravar('nota');                // { livro, tipo: 'nota' | 
 export const editarNota = gravar('nota_editar');     // { nota, texto } → { ok } ou { erro: texto_vazio | nota_nao_encontrada } (#811)
 // Nota por voz (#811), só com a sessão: { audio (base64), mime } → { texto } ou { erro: consentimento (faltam) | limite (max) | teto |
 // desligada | vazio | transcricao }. O áudio vai neste pedido e não fica em lugar nenhum: nem aqui, nem no servidor.
-export const transcreverNota = (acesso, valor, buscar = globalThis.fetch) => pedir(acesso, { acao: 'nota_voz_transcrever', valor }, buscar).then((d) => {
+// `sinal` (AbortSignal, #949): ao cancelar, o pedido é abortado de verdade e o servidor devolve a reserva do dia.
+export const transcreverNota = (acesso, valor, buscar = globalThis.fetch, sinal = null) => pedir(acesso, { acao: 'nota_voz_transcrever', valor }, buscar, false, null, null, sinal).then((d) => {
   if (!d.resultado || typeof d.resultado !== 'object') throw Object.assign(new Error('banco'), { codigo: 'rede', status: undefined, motivo: 'sem_resultado' });
   return d.resultado;
 });
