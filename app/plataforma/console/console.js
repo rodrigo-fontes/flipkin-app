@@ -1063,18 +1063,22 @@ function desenharOnda() {
 // Sons de início e fim da gravação, como no WhatsApp. No iPhone, com o microfone aberto o som sai baixinho (ou nem sai):
 // por isso o "bip" de início toca ANTES de abrir o microfone, e o de fim DEPOIS de fechá-lo, ainda dentro do toque.
 let pedindoGravar = false;
+const MS_SOM_INICIO = 190;                                         // o bipe 'grava' dura ~145 ms (somGravador)
 async function comecarGravar() {
   if (gravador || pedindoGravar || bFalar.classList.contains('enviando')) return;
   pedindoGravar = true;
   const t0 = Date.now(); diag('aperta FALAR', { sessao: navigator.audioSession ? navigator.audioSession.type : '-' });
-  // O bip toca na hora (o microfone ainda está fechado, então ele sai alto) e o microfone abre AO MESMO TEMPO, sem esperar:
-  // o painel mostra "Abrindo…" até a gravação começar de verdade e então "Fale agora" (o começo, com o resto do bip, é cortado).
+  // O bip toca na hora, com a sessão em automático e o contexto ligado no toque; o microfone só abre quando ele acaba (#1145).
   sessaoAudio('auto'); somGravador('grava');
   bFalar.classList.add('gravando');
   balao.classList.remove('on'); posBalao();
   ondaHist = []; gravaEl.classList.remove('cancelar'); gravaEl.classList.add('abrindo'); gravaEl.hidden = false; posGrava();
   gravaTempo.textContent = tr('abrindo…'); document.getElementById('gravaDica').textContent = tr('Abrindo o microfone…');
   try {
+    // #1145: no iPhone, trocar a sessão para "play-and-record" no mesmo instante corta o bipe (ele sairia mudo ou pela metade).
+    // Por isso a sessão e o microfone só vêm DEPOIS de o som de início acabar (assim ele também não entra na gravação).
+    await new Promise((r) => setTimeout(r, MS_SOM_INICIO));
+    if (!pedindoGravar) return;                                   // cancelou durante o bipe (pointercancel): nada a abrir; um toque rápido NÃO cancela, vira 'toque de novo para enviar' (modoToque)
     sessaoAudio('play-and-record');
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     if (!pedindoGravar) { stream.getTracks().forEach((t) => t.stop()); sessaoAudio('auto'); return; }   // cancelado enquanto abria
@@ -1118,7 +1122,7 @@ async function paraWav(blob) {
   const { blobParaWav } = await import('../js/audio_wav.mjs');
   return blobParaWav(blob, { diag, exigirVoz: true });
 }
-async function jsonComPrazo(url, opcoes, ms = 45000) {
+async function jsonComPrazo(url, opcoes, ms = 65000) {   // ouvir (até 25 s) + voz (15 s e, se demorar, o sucessor, até 25 s) cabem aqui (#1137)
   const ctrl = opcoes.signal ? null : new AbortController();
   const limite = ctrl && setTimeout(() => ctrl.abort(), ms);
   try {

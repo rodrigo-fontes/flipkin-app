@@ -1867,6 +1867,10 @@
       "saiu": "Você saiu. Entre de novo quando quiser."
     },
     "recursos": {
+      "pedir_ia": "Pedir à IA",
+      "pedir_ia_aria": "Pedir à IA completar a ficha. Abre Ajustes.",
+      "ligue_aqui": "LIGUE AQUI",
+      "ligue_aviso": "Ajustes aberto. Ligue o interruptor Perguntas com IA, destacado na tela.",
       "titulo": "Recursos opcionais",
       "intro": "Cada recurso começa desligado e só liga com o seu aceite. Você desliga quando quiser, sem dar motivo.",
       "ia_t": "Perguntas com IA",
@@ -2090,7 +2094,7 @@
         },
         "e_pais": {
           "t": "País do autor",
-          "d": "A ficha só mostra a bandeira e o nome do país do autor (ex.: 🇧🇷 Brasil), igual para todos; ninguém escolhe o país ali. Se você aceitou os recursos de IA, o FlipKin tenta descobrir o país sozinho (só título e autor vão a ela); sem esse aceite, o livro fica sem país. Um país errado é decidido pela Administração, e a mudança vale para todos que têm o livro. Só livro com país aparece no Mapa. Quando o país veio da IA, aparece \"(estimado pela IA)\" ao lado dele; a marca some quando o país vem da planilha ou foi decidido pelo administrador."
+          "d": "A ficha só mostra a bandeira e o nome do país do autor (ex.: 🇧🇷 Brasil), igual para todos; ninguém escolhe o país ali. Se você aceitou os recursos de IA, o FlipKin tenta descobrir o país sozinho (só título e autor vão a ela); sem esse aceite, o livro fica sem país. Um país errado é decidido pela Administração, e a mudança vale para todos que têm o livro. Só livro com país aparece no Mapa. Quando o país veio da IA, aparece \"(estimado pela IA)\" ao lado dele; a marca some quando o país vem da planilha ou foi decidido pelo administrador. Sem esse aceite, a ficha mostra o botão \"Pedir à IA\" ao lado do aviso; um toque abre Ajustes, com o interruptor da IA destacado (\"LIGUE AQUI\") e em foco. O destaque some quando você liga o interruptor ou sai de Ajustes."
         },
         "e_lote": {
           "t": "Mudar vários de uma vez",

@@ -1867,6 +1867,10 @@
       "saiu": "Saliste. Entra de nuevo cuando quieras."
     },
     "recursos": {
+      "pedir_ia": "Pedir a la IA",
+      "pedir_ia_aria": "Pedir a la IA completar la ficha. Abre Ajustes.",
+      "ligue_aqui": "ACTIVA AQUÍ",
+      "ligue_aviso": "Ajustes abierto. Activa el interruptor Preguntas con IA, resaltado en pantalla.",
       "titulo": "Funciones opcionales",
       "intro": "Cada función empieza apagada y solo se activa con tu consentimiento. La apagas cuando quieras, sin dar motivo.",
       "ia_t": "Preguntas con IA",
@@ -2090,7 +2094,7 @@
         },
         "e_pais": {
           "t": "País del autor",
-          "d": "La ficha solo muestra la bandera y el nombre del país del autor (ej.: 🇧🇷 Brasil), igual para todos; nadie elige el país allí. Si aceptaste los recursos de IA, FlipKin intenta descubrir el país solo (solo se envían título y autor); sin ese consentimiento, el libro queda sin país. Un país equivocado lo decide la Administración, y el cambio vale para todos los que tienen el libro. Solo los libros con país aparecen en el Mapa. Cuando el país vino de la IA, aparece \"(estimado por la IA)\" a su lado; la marca desaparece cuando el país viene de la planilla o lo decidió el administrador."
+          "d": "La ficha solo muestra la bandera y el nombre del país del autor (ej.: 🇧🇷 Brasil), igual para todos; nadie elige el país allí. Si aceptaste los recursos de IA, FlipKin intenta descubrir el país solo (solo se envían título y autor); sin ese consentimiento, el libro queda sin país. Un país equivocado lo decide la Administración, y el cambio vale para todos los que tienen el libro. Solo los libros con país aparecen en el Mapa. Cuando el país vino de la IA, aparece \"(estimado por la IA)\" a su lado; la marca desaparece cuando el país viene de la planilla o lo decidió el administrador. Sin esa aceptación, la ficha muestra el botón \"Pedir a la IA\" junto al aviso; un toque abre Ajustes con el interruptor de la IA resaltado (\"ACTIVA AQUÍ\") y enfocado. El resaltado desaparece al activar el interruptor o al salir de Ajustes."
         },
         "e_lote": {
           "t": "Cambiar varios a la vez",

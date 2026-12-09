@@ -1,35 +1,35 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=1ce6a88';
-import * as T from './telas.js?v=1ce6a88';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=1ce6a88';
-import { emblema, logoHtml } from '../marca/logo.mjs?v=1ce6a88';
-import { cartuchosLiberados } from './recursos.mjs?v=1ce6a88';
-import { apelidoValido } from './apelido.mjs?v=1ce6a88';
-import { codigoDeFalha, lugarDoErro, marcar as marcarPonto } from './falha_codigo.mjs?v=1ce6a88';
-import { abrirCaixa } from './caixa.mjs?v=1ce6a88';
-import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=1ce6a88';
-import { nivelDoVolume, alturas } from './ondas.mjs?v=1ce6a88';
-import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=1ce6a88';
-import * as RR from './roteiro_rascunho.mjs?v=1ce6a88';
-import { rotaDe, lerRota } from './rotas.mjs?v=1ce6a88';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=1ce6a88';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=1ce6a88';
-import { ESPECIES } from '../../pets/especies.mjs?v=1ce6a88';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=1ce6a88';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=1ce6a88';
-import * as Estojo from './estojo.js?v=1ce6a88';
-import * as C from './conta.js?v=1ce6a88';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=1ce6a88';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=1ce6a88';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=1ce6a88';
-import { telaDaAjuda } from './ajuda.mjs?v=1ce6a88';
-import { retangulosDoQuadro } from './mini.mjs?v=1ce6a88';
-import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=1ce6a88';
-import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=1ce6a88';
-import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=1ce6a88';
-import { passosDaTela } from './guia.mjs?v=1ce6a88';
-import * as AS from './assistente.js?v=1ce6a88';
-import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, transcreverNota, lerFotoIA, editarNota, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, apagarNotaNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=1ce6a88';
+import * as D from './dados.js?v=2575d15';
+import * as T from './telas.js?v=2575d15';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=2575d15';
+import { emblema, logoHtml } from '../marca/logo.mjs?v=2575d15';
+import { cartuchosLiberados } from './recursos.mjs?v=2575d15';
+import { apelidoValido } from './apelido.mjs?v=2575d15';
+import { codigoDeFalha, lugarDoErro, marcar as marcarPonto } from './falha_codigo.mjs?v=2575d15';
+import { abrirCaixa } from './caixa.mjs?v=2575d15';
+import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=2575d15';
+import { nivelDoVolume, alturas } from './ondas.mjs?v=2575d15';
+import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=2575d15';
+import * as RR from './roteiro_rascunho.mjs?v=2575d15';
+import { rotaDe, lerRota } from './rotas.mjs?v=2575d15';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=2575d15';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=2575d15';
+import { ESPECIES } from '../../pets/especies.mjs?v=2575d15';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=2575d15';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=2575d15';
+import * as Estojo from './estojo.js?v=2575d15';
+import * as C from './conta.js?v=2575d15';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=2575d15';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=2575d15';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=2575d15';
+import { telaDaAjuda } from './ajuda.mjs?v=2575d15';
+import { retangulosDoQuadro } from './mini.mjs?v=2575d15';
+import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=2575d15';
+import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=2575d15';
+import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=2575d15';
+import { passosDaTela } from './guia.mjs?v=2575d15';
+import * as AS from './assistente.js?v=2575d15';
+import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, transcreverNota, lerFotoIA, editarNota, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, apagarNotaNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=2575d15';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -155,7 +155,7 @@ function desenhar(manterRolagem = false) {
   // piscando e voltando ao topo. HTML idêntico não troca nada; na mesma tela (fora da Estante, onde filtrar volta ao topo) a rolagem fica onde estava.
   const chaveTela = V.aba + '|' + V.sub, mesmaTela = chaveTela === telaChave && V.aba !== 'estante';
   if (chaveTela === telaChave && html === telaHtml) pintarMini();
-  else { const topo = $('#tela').scrollTop; $('#tela').innerHTML = html; $('#tela').scrollTop = manterRolagem ? rolagem : mesmaTela ? topo : 0; pintarMini(); }
+  else { const topo = $('#tela').scrollTop, ativo = document.activeElement, idFoco = ativo && ativo.id && $('#tela').contains(ativo) ? ativo.id : ''; $('#tela').innerHTML = html; $('#tela').scrollTop = manterRolagem ? rolagem : mesmaTela ? topo : 0; pintarMini(); const volta = idFoco && document.getElementById(idFoco); if (volta && document.activeElement !== volta) volta.focus({ preventScroll: true }); }   // as leituras assíncronas redesenham: o foco (ex.: o interruptor destacado) volta ao mesmo id (#908)
   telaChave = chaveTela; telaHtml = html;
   ajustarCapinhas();
   const cDica = document.querySelector('.capinha[data-dica]');   // a dica de abrir (#803) pulsa algumas vezes e não volta
@@ -191,6 +191,7 @@ function ir(aba, sub = null, forcar = false, semRota = false) {
   const saindoDoNovo = V.novo && V.aba === 'roteiro' && V.sub === 'novo' && !(aba === 'roteiro' && sub === 'novo');
   if (saindoDoNovo && !forcar && !V.novo.criado && RR.comConteudo(V.novo)) { V.saida = { aba, sub }; abrirFolha(T.novoSairFolha()); return; }   // com rascunho, pede confirmação (#938)
   if (saindoDoNovo) V.novo = null;
+  if (sub !== 'ajustes') T.usarDestaqueAceite(null);   // o destaque do recurso vale só para a ida direta a Ajustes (#908)
   pararAbrirTelegram();   // sair da tela cancela o plano B (t.me) de um código ainda não usado (#1079)
   fecharFolha();
   if (aba === 'estante' && V.aba !== 'estante') limparFichas();   // a ficha guardada vale enquanto a estante fica aberta; reabrir a estante consulta de novo (#750)
@@ -1477,7 +1478,13 @@ const ACOES = {
   instalar: (a) => { if (naoAvisarInstalar()) instalarRoteiro(a); else abrirFolha(T.instalarFolha(E, a)); },
   instalar_ok: async (a) => { const lembrar = V.instNaoAvisar; V.instNaoAvisar = false; fecharFolha(); instalarRoteiro(a); if (lembrar) { await guardarNaoAvisar(true); desenhar(); } },
   // Ajustes: religar (ou desligar) o aviso do Instalar.
-  aceite_abrir: (a) => { if (!comBanco() || !T.RECURSOS_OPCIONAIS.includes(a) || !T.aceiteLido()) return; const r = T.aceiteEstado(a); abrirFolha(T.aceiteFolha(a, !r.ativo)); },
+  // Aviso de aceite (#908): abre Ajustes com o interruptor do recurso destacado e o foco nele (ou no cartão, se o interruptor estiver travado).
+  aceite_ir: (a) => {
+    if (!T.RECURSOS_OPCIONAIS.includes(a)) return;
+    T.usarDestaqueAceite(a); ir('mais', 'ajustes', true);
+    setTimeout(() => { const el = $('#aceite_' + a) || $('#cartaoRecursos'); if (!el) return; if (el.id === 'cartaoRecursos') el.tabIndex = -1; el.focus(); el.scrollIntoView({ block: 'center' }); }, 0);
+  },
+  aceite_abrir: (a) => { T.usarDestaqueAceite(null); if (!comBanco() || !T.RECURSOS_OPCIONAIS.includes(a) || !T.aceiteLido()) return; const r = T.aceiteEstado(a); abrirFolha(T.aceiteFolha(a, !r.ativo)); },
   aceite_confirmar: async (a) => {
     const [rec, acao] = String(a).split(':');
     if (!comBanco() || !T.RECURSOS_OPCIONAIS.includes(rec) || (acao !== 'aceitar' && acao !== 'retirar')) return;

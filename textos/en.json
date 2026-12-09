@@ -1867,6 +1867,10 @@
       "saiu": "You signed out. Sign in again whenever you like."
     },
     "recursos": {
+      "pedir_ia": "Ask the AI",
+      "pedir_ia_aria": "Ask the AI to complete the record. Opens Settings.",
+      "ligue_aqui": "TURN ON HERE",
+      "ligue_aviso": "Settings opened. Turn on the AI questions switch, highlighted on screen.",
       "titulo": "Optional features",
       "intro": "Each feature starts off and only turns on with your consent. You can turn it off any time, no reason needed.",
       "ia_t": "AI questions",
@@ -2090,7 +2094,7 @@
         },
         "e_pais": {
           "t": "Author’s country",
-          "d": "The sheet only shows the flag and name of the author’s country (e.g. 🇧🇷 Brazil), the same for everyone; nobody picks the country there. If you accepted the AI features, FlipKin tries to find the country by itself (only title and author are sent); without that consent, the book stays without a country. A wrong country is decided by the Administration, and the change applies to everyone who has the book. Only books with a country show on the Map. When the country came from AI, \"(estimated by AI)\" shows next to it; the mark goes away when the country comes from the spreadsheet or was decided by the administrator."
+          "d": "The sheet only shows the flag and name of the author’s country (e.g. 🇧🇷 Brazil), the same for everyone; nobody picks the country there. If you accepted the AI features, FlipKin tries to find the country by itself (only title and author are sent); without that consent, the book stays without a country. A wrong country is decided by the Administration, and the change applies to everyone who has the book. Only books with a country show on the Map. When the country came from AI, \"(estimated by AI)\" shows next to it; the mark goes away when the country comes from the spreadsheet or was decided by the administrator. Without that consent, the sheet shows an \"Ask the AI\" button next to the notice; one tap opens Settings with the AI switch highlighted (\"TURN ON HERE\") and focused. The highlight goes away when you turn the switch on or leave Settings."
         },
         "e_lote": {
           "t": "Change several at once",

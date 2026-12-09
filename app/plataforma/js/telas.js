@@ -1,23 +1,23 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=1ce6a88';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=1ce6a88';
-import * as D from './dados.js?v=1ce6a88';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=1ce6a88';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=1ce6a88';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=1ce6a88';
-import { animacoesLigadas } from './animacoes.mjs?v=1ce6a88';
-import { sonsLigados } from './sons.mjs?v=1ce6a88';
-import { esc } from './ui.js?v=1ce6a88';
-import { logoHtml } from '../marca/logo.mjs?v=1ce6a88';
-import * as R from './roteiro_rascunho.mjs?v=1ce6a88';
-import { LUGAR_OK } from './falha_codigo.mjs?v=1ce6a88';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=1ce6a88';
-import { ESPECIES } from '../../pets/especies.mjs?v=1ce6a88';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=1ce6a88';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=1ce6a88';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=1ce6a88';
-import { VERSAO_APP } from './versoes.mjs?v=1ce6a88';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=2575d15';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=2575d15';
+import * as D from './dados.js?v=2575d15';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=2575d15';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=2575d15';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=2575d15';
+import { animacoesLigadas } from './animacoes.mjs?v=2575d15';
+import { sonsLigados } from './sons.mjs?v=2575d15';
+import { esc } from './ui.js?v=2575d15';
+import { logoHtml } from '../marca/logo.mjs?v=2575d15';
+import * as R from './roteiro_rascunho.mjs?v=2575d15';
+import { LUGAR_OK } from './falha_codigo.mjs?v=2575d15';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=2575d15';
+import { ESPECIES } from '../../pets/especies.mjs?v=2575d15';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=2575d15';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=2575d15';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=2575d15';
+import { VERSAO_APP } from './versoes.mjs?v=2575d15';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -37,6 +37,16 @@ export const RECURSOS_OPCIONAIS = ['ia', 'voz', 'memoria'];
 export const aceiteLido = () => !!(aceites && aceites.recursos);
 export const aceiteEstado = (k) => (aceites && aceites.recursos && aceites.recursos[k]) || {};
 export const aceiteMenor = () => !!(aceites && aceites.menor);
+// Convite único de "falta o aceite" (#908): botão inline "Pedir à IA" que leva a Ajustes, com o interruptor do recurso destacado.
+// Fica mudo enquanto não se sabe o estado do aceite, quando já está ativo e para menor (que não pode aceitar).
+let destaqueAceite = null;
+export function usarDestaqueAceite(k) { destaqueAceite = k || null; }
+const SETA_PIXEL = '<svg viewBox="0 0 10 10" aria-hidden="true"><path fill="currentColor" d="M0 4h6V2h1v1h1v1h1v2H8v1H7v1H6V6H0z"/></svg>';
+const conviteIA = () => { const b = avisoAceite('ia'); return b ? `<div class="convite-linha">${b}</div>` : ''; };
+export function avisoAceite(k) {
+  if (!aceiteLido() || aceiteMenor() || aceiteEstado(k).ativo === true) return '';
+  return `<button type="button" class="convite-ia" data-acao="aceite_ir" data-arg="${esc(k)}" aria-label="${esc(t('app.recursos.pedir_ia_aria'))}">${esc(t('app.recursos.pedir_ia'))}<span class="seta">${SETA_PIXEL}</span></button>`;
+}
 const ICONE_RECURSO = { ia: 'chama', voz: 'sino', memoria: 'console' };
 function cartaoRecursos() {
   const corpo = aceites === false ? `<p class="fraco">${esc(t('app.recursos.erro_ler'))}</p>`
@@ -44,9 +54,9 @@ function cartaoRecursos() {
     : RECURSOS_OPCIONAIS.map((k) => {
       const r = aceites.recursos[k] || {}, ativo = r.ativo === true, trava = aceites.menor === true && !ativo;
       const estado = ativo ? t('app.recursos.ligado_desde', { data: dataCurta(r.dado_em) }) : r.precisa_renovar ? t('app.recursos.renovar') : t('app.recursos.desligado');
-      return `<button class="aj-linha" role="switch" aria-checked="${ativo}" data-acao="aceite_abrir" data-arg="${k}"${trava ? ' disabled' : ''}>${ico(ICONE_RECURSO[k], '#c9c2ff')}<span class="aj-txt"><b>${esc(t('app.recursos.' + k + '_t'))}</b><small>${esc(t('app.recursos.' + k + '_d'))}</small><small>${esc(estado)}</small></span><span class="sw" aria-hidden="true"><i></i></span></button>`;
+      return `<button class="aj-linha${destaqueAceite === k ? ' aj-destaque' : ''}" id="aceite_${k}" role="switch" aria-checked="${ativo}" data-acao="aceite_abrir" data-arg="${k}"${destaqueAceite === k ? ` data-ligue="${esc(t('app.recursos.ligue_aqui'))}"` : ''}${trava ? ' disabled' : ''}>${ico(ICONE_RECURSO[k], '#c9c2ff')}<span class="aj-txt"><b>${esc(t('app.recursos.' + k + '_t'))}</b><small>${esc(t('app.recursos.' + k + '_d'))}</small><small>${esc(estado)}</small></span><span class="sw" aria-hidden="true"><i></i></span></button>`;
     }).join('') + (aceites.menor ? `<p class="fraco">${esc(t('app.recursos.menor'))}</p>` : '');
-  return `<section class="cartao aj-lista" id="cartaoRecursos"><p class="rot">${esc(t('app.recursos.titulo'))}</p><p class="fraco">${esc(t('app.recursos.intro'))}</p>${corpo}<p class="fraco">${esc(t('app.recursos.rodape_telegram'))}</p></section>`;
+  return `<section class="cartao aj-lista" id="cartaoRecursos">${destaqueAceite ? `<p class="so-leitor" aria-live="polite">${esc(t('app.recursos.ligue_aviso'))}</p>` : ''}<p class="rot">${esc(t('app.recursos.titulo'))}</p><p class="fraco">${esc(t('app.recursos.intro'))}</p>${corpo}<p class="fraco">${esc(t('app.recursos.rodape_telegram'))}</p></section>`;
 }
 // Folha de ligar ou desligar um recurso: ligar mostra o que sai do app e pede o aceite; desligar diz o que será apagado e pede confirmação.
 export function aceiteFolha(recurso, ligar, fazendo = false) {
@@ -512,7 +522,7 @@ export function fichaExtra(f) {
   if (!f || f.erro) return '';
   const credCapa = f.capa && /^https:\/\//.test(String(f.capa_link || '')) ? `<p class="fraco">${esc(t('app.livro.capa_fonte', { fonte: '\u0000' })).replace('\u0000', `<a href="${esc(f.capa_link)}" target="_blank" rel="noopener noreferrer">${esc(t(f.capa_fonte === 'openlibrary' ? 'app.livro.fonte_openlibrary' : 'app.livro.fonte_google'))}</a>`)}</p>` : '';
   const ano = (f.ano ? `<p class="fraco">${esc(t(f.ano_ia ? 'app.livro.ano_ia' : 'app.livro.ano', { ano: f.ano }))}</p>` : '') + (f.paginas ? `<p class="fraco">${esc(t('app.livro.paginas_ia', { n: num(f.paginas) }))}</p>` : '');
-  if (!f.sinopse) return ano + `<p class="fraco">${esc(t('app.livro.sinopse_vazia'))}</p>` + credCapa;
+  if (!f.sinopse) return ano + `<p class="fraco">${esc(t('app.livro.sinopse_vazia'))} ${avisoAceite('ia')}</p>` + credCapa;
   const nome = esc(t('app.livro.fonte_' + (f.fonte === 'google' ? 'google' : f.fonte === 'ia' ? 'ia' : 'openlibrary')));
   const fonte = /^https:\/\//.test(String(f.link || '')) ? `<a href="${esc(f.link)}" target="_blank" rel="noopener noreferrer">${nome}</a>` : nome;
   return ano + `<p class="rot" style="margin-top:8px">${esc(t('app.livro.sinopse_titulo'))}</p>${sinopseCaixa(f.sinopse)}
@@ -534,7 +544,7 @@ function paisAutorCampo(E, l) {
   // Sem país (#905): texto neutro, sem campo. Com o aceite de IA ligado, a IA já está buscando: "Buscando o país…" até ela responder ou falhar
   // (o app.js tira o bloco data-pais-espera). Sem aceite, só o texto neutro.
   const espera = aceiteEstado('ia').ativo === true ? `<div data-pais-espera aria-live="polite">${esperaFk(t('app.livro.pais_carregando'))}</div>` : '';
-  return `<section class="cartao"><p class="rot">${esc(t('app.livro.pais_titulo'))}</p><p class="fraco">${esc(t('app.livro.pais_sem'))}</p>${espera}</section>`;
+  return `<section class="cartao"><p class="rot">${esc(t('app.livro.pais_titulo'))}</p><p class="fraco">${esc(t('app.livro.pais_sem'))}</p>${espera}</section>` + conviteIA();
 }
 // Autor e páginas no alto da ficha (#890): só o que existe. Sem autor não sobra o ponto; sem páginas (0 ou ausente, como no desejo só com título)
 // não aparece "0 páginas" (a estimativa da IA, quando vem, entra abaixo, com o rótulo de estimativa).
