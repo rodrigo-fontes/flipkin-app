@@ -1,13 +1,13 @@
 // FlipKin · painel do administrador (#652). Página só do dono: o servidor confere o e-mail (ação `admin`); aqui só desenha.
 // Usa a mesma sessão do app (entrar no app primeiro). Atualiza sozinho: ping a cada 10 s, o painel a cada 60 s.
-import * as C from './conta.js?v=176485d';
-import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=176485d';
-import { carregarTextos, t } from './textos.js?v=176485d';
-import { secaoConvites, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=176485d';
-import { dataCurta } from './convites_vis.mjs?v=176485d';
-import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=176485d';
-import { CODIGOS_PAIS } from './paises.mjs?v=176485d';
-import { logoHtml } from '../marca/logo.mjs?v=176485d';
+import * as C from './conta.js?v=25a10aa';
+import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=25a10aa';
+import { carregarTextos, t } from './textos.js?v=25a10aa';
+import { secaoConvites, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=25a10aa';
+import { dataCurta } from './convites_vis.mjs?v=25a10aa';
+import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=25a10aa';
+import { CODIGOS_PAIS } from './paises.mjs?v=25a10aa';
+import { logoHtml } from '../marca/logo.mjs?v=25a10aa';
 
 const $ = (s) => document.querySelector(s);
 $('#marca-logo').innerHTML = logoHtml('sem_lema', { lado: true });   // a mesma logo do app (#1066): nome inclinado e quatro barras
