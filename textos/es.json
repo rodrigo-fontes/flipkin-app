@@ -27,8 +27,8 @@
     "retomar": "Volver a un libro pausado o abandonado",
     "abandonei": "Dejar el libro (sale de las cuentas)",
     "desfazer": "Deshacer la última acción",
-    "avulso": "Libro fuera de tu ruta (ej.: /avulso Sapiens 50)",
-    "avulsos": "Listar las lecturas fuera de tu ruta",
+    "avulso": "Libro fuera de tu plan (ej.: /avulso Sapiens 50)",
+    "avulsos": "Listar las lecturas fuera de tu plan",
     "jali": "Libro leído en el pasado (solo historial)",
     "quero": "Lista de deseos (ej.: /quero Meditaciones)",
     "nota": "Guardar una nota sobre el libro actual",
@@ -82,8 +82,8 @@
     "registrar_estados": "▪️ /terminei · fin del libro\n▪️ /pausei · /retomar · /abandonei\n▪️ /desfazer · deshace la última acción",
     "cronometro": "⏱ <b>CRONÓMETRO</b>",
     "cronometro_uso": "▪️ /comecar · lo inicia\n▪️ <code>/parar 150</code> · para y mide\n▪️ /cronometro (o /velocidad) · velocidad y cuánto falta",
-    "fora": "📕 <b>FUERA DE LA RUTA</b>",
-    "fora_uso": "▪️ <code>/avulso Sapiens 50</code> · libro fuera de tu ruta\n▪️ <code>/jali Ensayos</code> · leído en el pasado\n▪️ <code>/quero Meditaciones</code> · lista de deseos",
+    "fora": "📕 <b>FUERA DEL PLAN</b>",
+    "fora_uso": "▪️ <code>/avulso Sapiens 50</code> · libro fuera de tu plan\n▪️ <code>/jali Ensayos</code> · leído en el pasado\n▪️ <code>/quero Meditaciones</code> · lista de deseos",
     "notas": "📝 <b>NOTAS Y CITAS</b>",
     "notas_uso": "▪️ <code>/nota texto</code> · /notas\n▪️ <code>/citacao texto</code> · /citacoes\n▪️ <code>/avaliar 92</code> · tu nota para el libro\n▪️ <code>/pergunta texto</code> (o /temas) · pregunta a tus notas\n▪️ 📸 foto de un fragmento → cita",
     "pet": "🐾 <b>MASCOTA</b>",
@@ -91,7 +91,7 @@
     "jornada": "🧭 <b>RECORRIDO</b>",
     "jornada_uso": "▪️ /status · /estatisticas\n▪️ /livro · ficha con la portada\n▪️ /mapa · /conquistas · /desafio · /retrospectiva",
     "metas": "🎯 <b>METAS Y AVISOS</b>",
-    "metas_uso": "▪️ <code>/meta 30/06/2028</code> · fecha para terminar la ruta\n▪️ <code>/meta tempo 40</code> · minutos al día\n▪️ <code>/meta año 12</code> · libros en el año\n▪️ /folga · días de descanso de la racha\n▪️ <code>/lembrete 20</code> · hora del recordatorio · <code>/lembrete desliga</code>\n▪️ El recordatorio trae racha, descanso y (jue) meta de tiempo",
+    "metas_uso": "▪️ <code>/meta 30/06/2028</code> · fecha para terminar el plan\n▪️ <code>/meta tempo 40</code> · minutos al día\n▪️ <code>/meta año 12</code> · libros en el año\n▪️ /folga · días de descanso de la racha\n▪️ <code>/lembrete 20</code> · hora del recordatorio · <code>/lembrete desliga</code>\n▪️ El recordatorio trae racha, descanso y (jue) meta de tiempo",
     "idioma": "🌐 <b>IDIOMA</b>",
     "idioma_uso": "▪️ <code>/lingua en</code> · English\n▪️ <code>/lingua pt</code> · português\n▪️ <code>/lingua es</code> · español",
     "menu": "🔘 /menu · muestra los botones de abajo",
@@ -198,7 +198,7 @@
     "livro_nao_encontrado": "No encontré \"{consulta}\" en tus libros. Si es un libro nuevo, usa <code>/avulso</code>.",
     "varios_lendo": "Estás leyendo más de un libro: {lista}. Dime cuál, por ejemplo: <code>/li 120 {exemplo}</code>",
     "varios_encontrados": "Encontré más de uno: {lista}. Dime cuál por el título completo.",
-    "nenhum_livro": "Todavía no tienes libros. Arma una ruta en la plataforma o envía <code>/avulso Título</code>.",
+    "nenhum_livro": "Todavía no tienes libros. Arma un plan en la plataforma o envía <code>/avulso Título</code>.",
     "data_futura": "Esa fecha todavía no llegó. Envía la página de hoy o de un día que ya pasó.",
     "data_invalida": "No entendí la fecha. Ejemplo: <code>120 28/11</code>",
     "desfeito_leitura": "la página {pagina} de <b>{titulo}</b>",
@@ -618,13 +618,13 @@
     },
     "feito_para_ler": "Hecho para leer",
     "encarte": {
-      "genero": "Lista de lectura",
+      "genero": "Plan de lectura",
       "livros": {
         "um": "{n} libro",
         "outros": "{n} libros"
       },
       "verso": "Reverso · lista",
-      "o_roteiro": "La lista",
+      "o_roteiro": "El plan",
       "concluido": "Hecho",
       "livros_rot": "Libros",
       "de_paginas": "de {n} pág.",
@@ -640,7 +640,7 @@
   },
   "status": {
     "titulo": "📊 <b>Estado</b>",
-    "roteiro": "📚 <b>Ruta:</b> {pct} · {lidas}",
+    "roteiro": "📚 <b>Plan:</b> {pct} · {lidas}",
     "lidas": {
       "um": "{n} página leída",
       "outros": "{n} páginas leídas"
@@ -659,7 +659,7 @@
     "sequencia_folgas": "🔥 Racha: {dias} · 🛟 {folgas}",
     "semana": "📅 <b>Últimos 7 días:</b> {paginas}",
     "dias_semana": "L M M J V S D",
-    "sem_livros": "📚 Tu ruta todavía no tiene libros. Arma una en la plataforma o envía <code>/avulso Título</code>."
+    "sem_livros": "📚 Tu plan todavía no tiene libros. Arma uno en la plataforma o envía <code>/avulso Título</code>."
   },
   "ficha": {
     "titulo": "📖 <b>{titulo}</b>",
@@ -722,7 +722,7 @@
       "console": "CONSOLA",
       "painel": "PANEL",
       "estante": "ESTANTERÍA",
-      "roteiro": "RUTA",
+      "roteiro": "PLAN",
       "mapa": "MAPA",
       "mais": "MÁS",
       "usando": "EN USO",
@@ -752,7 +752,7 @@
       "col_paginas": "PÁGINAS",
       "col_progresso": "PROGRESO",
       "col_pais": "PAÍS",
-      "col_roteiro": "RUTA",
+      "col_roteiro": "PLAN",
       "titulo": "Estantería",
       "sub": "{n} libros · {lidos} leídos",
       "buscar": "Buscar en la estantería",
@@ -803,12 +803,12 @@
       "proximo": "SIGUIENTE ▶",
       "comecar": "¡EMPEZAR!",
       "painel_t": "TU PANEL",
-      "painel": "Cuánto de la ruta ya leíste, cuándo terminas y el ritmo de la semana.",
+      "painel": "Cuánto del plan ya leíste, cuándo terminas y el ritmo de la semana.",
       "registrar_t": "CUÉNTANOS QUÉ LEÍSTE",
       "registrar": "Desde cualquier pantalla: di en qué página paraste. Tarda cinco segundos.",
       "estante_t": "ESTANTERÍA",
       "estante": "Todos tus libros: leídos, leyendo, por leer, pausados y deseos.",
-      "roteiro_t": "RUTAS",
+      "roteiro_t": "PLANES",
       "roteiro": "Una lista de libros con plazo. FlipKin calcula el ritmo para llegar.",
       "mapa_t": "MAPA",
       "mapa": "Cada libro leído sella el país del autor en tu pasaporte.",
@@ -862,8 +862,8 @@
     },
     "painel": {
       "titulo": "Panel",
-      "roteiro": "RUTA",
-      "pct_roteiro": "{pct}% de la ruta leída",
+      "roteiro": "PLAN",
+      "pct_roteiro": "{pct}% del plan leído",
       "livros_de": "{lidos} de {total} libros",
       "paginas_de": "{lidas} de {total} páginas",
       "termina_em": "Terminas el {data}",
@@ -881,13 +881,13 @@
       "convite_titulo": "¿Una mascota para leer contigo?",
       "convite_texto": "Opcional. Crece con tus lecturas. Toca para ver la consola.",
       "abrir_console": "Abrir la consola",
-      "sem_roteiro": "Ninguna ruta todavía",
-      "sem_roteiro_texto": "Arma la primera: elige los libros y un plazo."
+      "sem_roteiro": "Ningún plan todavía",
+      "sem_roteiro_texto": "Arma el primero: elige los libros y un plazo."
     },
     "livro": {
       "autor_paginas": "{autor} · {n} páginas",
-      "no_roteiro": "En la ruta {nome}",
-      "avulso": "Fuera de ruta",
+      "no_roteiro": "En el plan {nome}",
+      "avulso": "Fuera del plan",
       "registrar": "Registrar lectura",
       "notas": {
         "um": "{n} nota o cita",
@@ -955,9 +955,9 @@
       "falhou": "No pude. Inténtalo de nuevo."
     },
     "roteiro": {
-      "titulo": "Ruta",
+      "titulo": "Plan",
       "sub": "{nome} · {n} libros",
-      "sem_nome": "Ruta sin nombre",
+      "sem_nome": "Plan sin nombre",
       "estudo_tag": "ESTUDIO",
       "intervalo": "págs. {de}–{ate} · {lidas}/{total}",
       "prova": "EXAMEN",
@@ -979,20 +979,20 @@
       "instalado": "{nome} es ahora tu plan actual.",
       "desfazer": "DESHACER",
       "desfeito": "Volviste a {nome}.",
-      "novo": "Nueva ruta",
+      "novo": "Nuevo plan",
       "no_console": "Cartucho en la consola",
       "edicao_especial": "Edición especial",
-      "voltar_a_este": "Volver a este roteiro"
+      "voltar_a_este": "Volver a este plan"
     },
     "novo": {
-      "titulo": "Nueva ruta",
+      "titulo": "Nuevo plan",
       "passo": "Paso {n} de {total} · {nome}",
       "passo_nome": "nombre y plazo",
       "passo_livros": "libros",
       "passo_confira": "revisa",
-      "nome": "NOMBRE DE LA RUTA",
+      "nome": "NOMBRE DEL PLAN",
       "nome_exemplo": "Ej.: Vuelta al mundo",
-      "tipo": "QUÉ ES ESTA RUTA",
+      "tipo": "QUÉ ES ESTE PLAN",
       "prazo_prova": "FECHA DEL EXAMEN",
       "tipo_leitura": "Lectura",
       "tipo_estudo": "Estudio (materia y examen)",
@@ -1036,12 +1036,12 @@
       "resumo_linha": "{n} libros · {paginas} páginas · hasta el {data} · unas {ritmo} págs./día",
       "resumo_sem_prazo": "{n} libros · {paginas} páginas · sin plazo",
       "ovo_titulo": "UN HUEVO NUEVO",
-      "ovo_texto": "Cada ruta viene en un cartucho sellado, con una mascota sorteada dentro.",
-      "criar": "Crear ruta",
+      "ovo_texto": "Cada plan viene en un cartucho sellado, con una mascota sorteada dentro.",
+      "criar": "Crear plan",
       "criar_cartucho": "Crear y sellar el cartucho",
-      "criado": "Ruta creada",
+      "criado": "Plan creado",
       "lacrado": "¡Cartucho N.º {n} sellado!",
-      "ver": "Ver la ruta",
+      "ver": "Ver el plan",
       "trilha_nome": "Nombre",
       "trilha_livros": "Libros",
       "trilha_revisar": "Revisar",
@@ -1107,14 +1107,14 @@
       "sub": "Los países de todo lo que has leído (historial, con los libros del pasado)",
       "paises": "PAÍSES",
       "passaporte": "PASAPORTE",
-      "no_roteiro": "EN LA RUTA",
+      "no_roteiro": "EN EL PLAN",
       "mundo_alt": "Mapamundi de puntos: {lidos} de {total} países con lectura",
       "sem_pais": {
         "um": "{n} libro leído aún sin país del autor: no aparece en el mapa.",
         "outros": "{n} libros leídos aún sin país del autor: no aparecen en el mapa."
       },
       "leg_lido": "LEÍDO",
-      "leg_roteiro": "EN LA RUTA",
+      "leg_roteiro": "EN EL PLAN",
       "leg_outro": "AÚN NO",
       "leg_casa": "TÚ",
       "abrir_pais": "{pais}: ver los libros",
@@ -1136,8 +1136,8 @@
       },
       "todas": "TODAS",
       "favoritas": "FAVORITAS",
-      "favorita": "Favorita de la ruta",
-      "virou_favorita": "Favorita de la ruta",
+      "favorita": "Favorita del plan",
+      "virou_favorita": "Favorita del plan",
       "deixou_favorita": "Quitada de favoritas",
       "foto": "Fotografiar una página y marcar el pasaje",
       "vazio": "El mural está vacío. Guarda un pasaje que te marcó.",
@@ -1248,7 +1248,14 @@
       "sons_texto": "Sonidos de la app, como el de la carcasa al abrir y cerrar. Desactívalos si prefieres silencio. La consola tiene su propio botón.",
       "sons_on": "Activados",
       "sons_off": "Desactivados",
-      "fonte_banco_adm": "Datos de tu cuenta ({banco})."
+      "fonte_banco_adm": "Datos de tu cuenta ({banco}).",
+      "assistente": {
+        "t": "Asistente del primer acceso",
+        "d": "Cerraste el asistente antes del final. Si quieres, continúa donde lo dejaste (plan de lectura, meta y Telegram) o márcalo como terminado.",
+        "continuar": "Continuar el asistente",
+        "concluir": "Marcar como terminado",
+        "concluido": "Asistente marcado como terminado."
+      }
     },
     "registro": {
       "botao": "LEÍ HOY",
@@ -1343,7 +1350,7 @@
       "quem": "Telegram, si usas el bot. Google (Gemini), solo si usas voz, foto o una pregunta a la IA. Resend, para los correos de entrada.",
       "prazo_t": "Cuánto tiempo los guarda cada uno",
       "p_supabase": "Supabase: mientras exista tu cuenta.",
-      "p_lixeira": "Papelera de roteiros: un roteiro enviado a la papelera se guarda por 60 días y luego se borra para siempre (antes, si lo borras tú).",
+      "p_lixeira": "Papelera de planes: un plan enviado a la papelera se guarda por 60 días y luego se borra para siempre (antes, si lo borras tú).",
       "p_gemini": "Google Gemini: hasta 55 días, solo para detectar abusos y cumplir la ley, sin usarlos para entrenar modelos.",
       "p_telegram": "Telegram: hasta que borres los mensajes o la cuenta, según la política del propio Telegram.",
       "p_resend": "Resend: 30 días de historial de los correos.",
@@ -1411,17 +1418,17 @@
       "campo_codigo": "CÓDIGO DE AMIGO DE QUIEN RECIBE",
       "modo_vazio": "Vacío: solo los libros, el orden y el plazo",
       "modo_atual": "Con mi estado actual",
-      "modo_completo": "Completo (solo rutas terminadas)",
+      "modo_completo": "Completo (solo planes terminados)",
       "enviar_botao": "Enviar",
       "enviado": "Cartucho en camino.",
       "sem_codigo": "Escribe el código de amigo de quien va a recibirlo.",
       "erro": {
         "codigo_invalido": "No encontré a nadie con ese código.",
         "ja_enviado": "Ya enviaste este cartucho a esa persona y todavía no lo abrió.",
-        "roteiro_nao_concluido": "Solo una ruta terminada puede ir completa.",
+        "roteiro_nao_concluido": "Solo un plan terminado puede ir completo.",
         "muitos_envios": "Demasiados envíos hoy. Inténtalo de nuevo mañana.",
         "caixa_cheia": "Tu caja de Recibidos está llena.",
-        "roteiro_nao_encontrado": "No encontré esa ruta.",
+        "roteiro_nao_encontrado": "No encontré ese plan.",
         "geral": "No se pudo crear el enlace ahora.",
         "muitos_links": "Ya tienes 10 enlaces activos. Cancela alguno.",
         "link_invalido": "Este enlace ya no vale (venció, se canceló o ya lo usaron 5 personas).",
@@ -1439,10 +1446,10 @@
       "recusar": "Rechazar",
       "bloquear": "Rechazar y bloquear",
       "guardado": "Cartucho guardado en tu estantería.",
-      "fora": "{n} libros ya estaban en otra ruta tuya y quedaron fuera.",
+      "fora": "{n} libros ya estaban en otro plan tuyo y quedaron fuera.",
       "recusado": "Cartucho rechazado.",
       "bloqueado": "Rechazado. Esa persona ya no puede enviarte cartuchos.",
-      "todos_em_roteiro": "Todos los libros ya están en tus rutas.",
+      "todos_em_roteiro": "Todos los libros ya están en tus planes.",
       "nao_achou": "Esa entrega ya no está aquí.",
       "abrir": "Abrir",
       "caixa_titulo": "Llegó una caja para ti",
@@ -1500,8 +1507,8 @@
       "depois": "Hacerlo después",
       "pilula": "Asistente · paso {n} de {total}",
       "p5": {
-        "t": "Hora de tu primera lista de lectura",
-        "texto": "Una lista de lectura es un conjunto de libros con fecha límite. Cada una se vuelve un cartucho coleccionable, con una mascota que crece con tu lectura.",
+        "t": "Hora de tu primer plan de lectura",
+        "texto": "Un plan de lectura es un conjunto de libros con fecha límite. Cada uno se vuelve un cartucho coleccionable, con una mascota que crece con tu lectura.",
         "montar_t": "Armar mi lista",
         "montar_s": "Nombre, fecha y libros, en tres toques",
         "importar_t": "Traer mis libros",
@@ -1533,8 +1540,8 @@
         "t": "¡Todo listo, {nome}!",
         "texto": "Tu FlipKin está armado. Ahora solo falta leer.",
         "conta_ok": "Cuenta creada",
-        "roteiro_ok": "Primera lista armada",
-        "roteiro_depois": "Primera lista: para después",
+        "roteiro_ok": "Primer plan armado",
+        "roteiro_depois": "Primer plan: para después",
         "meta_ok": "Meta del año definida",
         "meta_depois": "Meta del año: para después",
         "tg_ok": "Telegram conectado",
@@ -1588,8 +1595,8 @@
           "d": "Resume qué guarda FlipKin y para qué. Lee la política (el enlace abre en otra pestaña), marca la casilla y toca Empezar."
         },
         "roteiro": {
-          "t": "Armar la primera lista",
-          "d": "Abre el paso a paso de la lista. Al terminar, la píldora amarilla te trae de vuelta al asistente."
+          "t": "Armar el primer plan",
+          "d": "Abre el paso a paso del plan. Al terminar, la píldora amarilla te trae de vuelta al asistente."
         },
         "importar": {
           "t": "Traer mis libros",
@@ -1607,12 +1614,21 @@
           "t": "Lo que armaste",
           "d": "Un resumen de lo que quedó listo y de lo que quedó para después. Todo sigue disponible en el menú en cualquier momento."
         }
+      },
+      "espera_aviso": "El asistente esperará (paso {n} de {total}). Para volver, toca el botón Asistente en la parte de abajo de la pantalla.",
+      "cancelado_aviso": "Asistente cerrado. En Ajustes puedes continuar donde lo dejaste o marcarlo como terminado.",
+      "destaque": {
+        "t": "El asistente te está esperando",
+        "d": "Faltan unos pasos para terminar de preparar tu cuenta (paso {n} de {total}). Cancelar cierra el asistente; puedes retomarlo en Ajustes.",
+        "escolha": "Elige Continuar o Cancelar.",
+        "continuar": "Continuar",
+        "cancelar": "Cancelar"
       }
     },
     "cad": {
       "lema": "SISTEMA PORTÁTIL DE LECTURA",
       "chamada": "La app que te hace leer más.",
-      "sub": "Estantería, rutas, metas, mapamundi y mural de citas. ¿Quieres más? Enciende la mascota.",
+      "sub": "Estantería, planes, metas, mapamundi y mural de citas. ¿Quieres más? Enciende la mascota.",
       "email": "CORREO ELECTRÓNICO",
       "receber_link": "Enviar enlace a mi correo",
       "google": "Continuar con Google",
@@ -1652,7 +1668,7 @@
       "apelido_usar": "Usar el nombre {nome}",
       "apelido_sera_conferido": "Se comprobará al crear la cuenta.",
       "apelido_sem_conferir": "No pude comprobar este nombre ahora. Prueba Continuar otra vez o borra el campo para elegir después.",
-      "comecar": "Empezar",
+      "comecar": "Crear mi cuenta",
       "ou": "o",
       "email_ajuda": "Recibes un enlace por correo. Tócalo para entrar; si es la primera vez, la cuenta se crea al instante.",
       "entrar_titulo": "Entrar a FlipKin",
@@ -1660,7 +1676,20 @@
       "google_criar": "Crear cuenta con Google",
       "criar_conta": "Crear cuenta",
       "ja_tenho": "Ya tengo cuenta · Entrar",
-      "receber_link_criar": "Enviar enlace para crear mi cuenta"
+      "receber_link_criar": "Enviar enlace para crear mi cuenta",
+      "carregando": {
+        "rotulo": "Creando tu cuenta",
+        "pet_t": "Tu consola está en camino",
+        "pet_d": "La consola está siendo adquirida y puesta a tu disposición. El huevo ya la tiene en la mira, sin apenas parpadear.",
+        "leitura_t": "Ordenando tu estantería",
+        "leitura_d": "La estantería se está ordenando, libro por libro, para que empieces con todo en su lugar.",
+        "demora": "Está tardando más de lo normal. Quédate por aquí: seguimos trabajando en ello.",
+        "erro_t": "No se pudo crear la cuenta ahora",
+        "erro_d": "No se perdió nada. Revisa la conexión e inténtalo de nuevo.",
+        "erro_sessao": "Tu sesión terminó antes de acabar. Recarga la página y vuelve a entrar.",
+        "tentar": "Intentar de nuevo",
+        "recarregar": "Recargar la página"
+      }
     },
     "banco": {
       "falhou": "No pude leer tu cuenta ahora. Mostrando los últimos datos de este dispositivo.",
@@ -1673,18 +1702,18 @@
       "somente_leitura": "Por ahora la app solo lee producción. Guardar aquí valdrá después del cambio de bot, porque el bot actual aún rehace estos datos cada mañana."
     },
     "editor": {
-      "editar": "Editar ruta",
-      "titulo": "Editar ruta",
+      "editar": "Editar plan",
+      "titulo": "Editar plan",
       "incluir": "Añadir libros sueltos",
       "sem_avulsos": "No tienes libros sueltos para añadir.",
       "tirar": "Quitar libros que aún no empezaste",
       "tirar_botao": "Quitar",
       "nada_a_tirar": "Ningún libro disponible para quitar.",
       "salvar": "Guardar",
-      "salvo": "Ruta actualizada",
-      "sem_nome": "Ponle nombre a la ruta",
+      "salvo": "Plan actualizado",
+      "sem_nome": "Ponle nombre al plan",
       "sem_materia": "Escribe la materia del estudio",
-      "recusado": "No se pudo cambiar la ruta",
+      "recusado": "No se pudo cambiar el plan",
       "unidades": "Unidades y páginas",
       "unidades_texto": "Para cada libro, nombra la unidad (capítulo, tema) y, si quieres, el rango de páginas que pide el plan de estudio.",
       "unidade": "Unidad",
@@ -1754,7 +1783,7 @@
         "outros": "{n} líneas inválidas se ignoraron"
       },
       "truncado": "El archivo es largo: importaré los primeros {n} libros; repite con el resto después.",
-      "desfazer": "Los libros entran como sueltos, sin ruta.",
+      "desfazer": "Los libros entran como sueltos, sin plan.",
       "confirmar": {
         "um": "Importar {n} libro",
         "outros": "Importar {n} libros"
@@ -1851,7 +1880,7 @@
     "apagar": {
       "botao": "Borrar mi cuenta",
       "titulo": "Borrar mi cuenta",
-      "aviso": "Esto borra tu cuenta y todo lo tuyo: rutas, lecturas, notas, citas, mascota y el vínculo con Telegram. No se puede deshacer.",
+      "aviso": "Esto borra tu cuenta y todo lo tuyo: planes, lecturas, notas, citas, mascota y el vínculo con Telegram. No se puede deshacer.",
       "exporte": "Si quieres guardar una copia, usa Exportar mis datos, en Ajustes, antes de borrar.",
       "palavra": "BORRAR",
       "instrucao": "Para confirmar, escribe {palavra}",
@@ -1894,6 +1923,8 @@
       "voz_d": "Hablas con la mascota y ella responde hablando. Tu audio y su respuesta van a Google (Gemini).",
       "memoria_t": "Memoria de la mascota",
       "memoria_d": "La mascota guarda un resumen de las conversaciones para recordarlas después.",
+      "pet_dados_t": "Una mascota que conoce tus lecturas",
+      "pet_dados_d": "La mascota responde según tus libros, metas y logros. Estos datos van a Google (Gemini).",
       "ligado": "Activada",
       "desligado": "Apagada",
       "ligado_desde": "Activada desde {data}",
@@ -1907,20 +1938,29 @@
       "ia_texto": "Para completar la ficha de los libros y responder, se envían a Google (Gemini): el título y el autor de los libros, el texto de tus preguntas y frases sueltas (como “paré en la 150 de Stoner”), tus notas y citas, y las fotos de página o de pasaje que envíes. No guardamos la pregunta, la respuesta ni la foto.",
       "voz_texto": "Para escuchar y responder, tu audio y la respuesta de la mascota se envían a Google (Gemini). Solo guardamos el texto de la conversación, hasta 90 días; el audio no se guarda.",
       "memoria_texto": "La mascota guarda un resumen de las conversaciones para recordarlas después. El resumen queda en tu cuenta y solo tú lo ves.",
+      "pet_dados_l1": "Va a Google (Gemini): tus libros, metas y logros.",
+      "pet_dados_l2": "Solo para mayores de 18 años.",
+      "pet_dados_l3": "Lo desactivas cuando quieras en Ajustes.",
+      "pet_dados_adiado": "Bien, preguntamos más tarde.",
+      "ver_enviado": "Ver qué se envía",
+      "ligando": "Activando…",
+      "pet_dados_texto": "Para que la mascota responda sobre ti, se envían a Google (Gemini), que puede procesar fuera de Brasil: tu nombre visible, tus libros, plan de lectura, progreso, metas, lista de deseos, logros, y algunas notas y citas del libro de la conversación (cada una cortada a 280 caracteres). Nunca enviamos tu correo, datos de amigos ni contraseñas. Solo para mayores de 18 años. Puedes desactivarlo cuando quieras en Ajustes.",
       "rodape_telegram": "Si usas Telegram, él guarda sus propias copias de tus mensajes: apagar aquí no las borra allá.",
       "aceito": "Acepto y activar",
       "agora_nao": "Ahora no",
+      "ativar": "Activar",
       "desligar": "Apagar",
       "manter": "Mantener activada",
       "apaga_ia": "Apagar no borra nada tuyo: no se guarda ninguna pregunta, respuesta ni foto. Las fichas vuelven a usar solo Google Books y Open Library.",
       "apaga_voz": "Apagar borra las frases de la conversación con la mascota y las notas de voz guardadas. Tu cuenta y tus lecturas se quedan.",
       "apaga_memoria": "Apagar borra la memoria de la mascota. Tu cuenta y tus lecturas se quedan.",
+      "apaga_pet_dados": "Al desactivar, la mascota deja de recibir tus libros, metas y notas y vuelve a responder sin conocer tus lecturas. No se borra nada tuyo. Puedes activarlo de nuevo cuando quieras.",
       "ligou": "Activada: {recurso}.",
       "desligou": "Apagada: {recurso}."
     },
     "aviso": {
       "titulo": "Avisos",
-      "instalar_texto": "Al instalar un roteiro, la app avisa que pasa a ser el actual.",
+      "instalar_texto": "Al instalar un plan, la app avisa que pasa a ser el actual.",
       "instalar_ligar": "Volver a avisar",
       "instalar_desligar": "No avisar más",
       "falhou": "No pude guardar esa elección ahora."
@@ -1991,22 +2031,22 @@
       "tela": {
         "painel": {
           "t": "Panel",
-          "intro": "Aquí ves de un vistazo cómo va tu lectura de hoy y de tu hoja de ruta actual."
+          "intro": "Aquí ves de un vistazo cómo va tu lectura de hoy y de tu plan actual."
         },
         "estante": {
           "t": "Estantería",
           "intro": "Todos tus libros en un solo lugar: los que leíste, estás leyendo, quieres leer o pausaste."
         },
         "roteiro": {
-          "t": "Hoja de ruta",
-          "intro": "Una hoja de ruta es una lista de libros con plazo. FlipKin calcula el ritmo para que llegues."
+          "t": "Plan",
+          "intro": "Un plan es una lista de libros con plazo. FlipKin calcula el ritmo para que llegues."
         },
         "roteiro_cartucho": {
           "t": "Cartucho",
-          "intro": "La página del cartucho: la carcasa grande a la izquierda y las acciones de la hoja de ruta a la derecha (en el móvil, una debajo de la otra)."
+          "intro": "La página del cartucho: la carcasa grande a la izquierda y las acciones del plan a la derecha (en el móvil, una debajo de la otra)."
         },
         "roteiro_novo": {
-          "t": "Nueva hoja de ruta",
+          "t": "Nuevo plan",
           "intro": "Armar un plan lleva tres pasos: nombre, libros (con secciones, si quieres) y revisión. No se crea nada antes del último."
         },
         "mapa": {
@@ -2052,8 +2092,8 @@
       },
       "item": {
         "p_roteiro": {
-          "t": "Tu hoja de ruta",
-          "d": "Muestra cuánto de la hoja de ruta ya leíste, cuántos libros y páginas faltan y cuándo terminas a tu ritmo. Toca el libro actual para abrir su ficha."
+          "t": "Tu plan",
+          "d": "Muestra cuánto del plan ya leíste, cuántos libros y páginas faltan y cuándo terminas a tu ritmo. Toca el libro actual para abrir su ficha."
         },
         "p_ritmo": {
           "t": "Racha, hoy y ritmo",
@@ -2068,8 +2108,8 @@
           "d": "Genera una imagen de tu progreso para enviar a quien quieras. Nada se publica solo."
         },
         "p_sem_roteiro": {
-          "t": "Aún sin hoja de ruta",
-          "d": "Cuando aún no tienes hoja de ruta, el panel te invita a crear una o a recibir un cartucho que te envió un amigo."
+          "t": "Aún sin plan",
+          "d": "Cuando aún no tienes plan, el panel te invita a crear uno o a recibir un cartucho que te envió un amigo."
         },
         "p_caixa": {
           "t": "Llegó una caja",
@@ -2078,6 +2118,10 @@
         "p_pet": {
           "t": "La mascota es opcional",
           "d": "Sin la consola, la app funciona igual. Si quieres la mascota, abre la consola desde la invitación del panel o desde los Ajustes."
+        },
+        "p_pet_dados": {
+          "t": "Una mascota que conoce tus lecturas",
+          "d": "Aparece en el panel mientras no respondas. Activar enciende la función con un toque y registra la fecha del consentimiento; Ahora no vuelve a preguntar tras 5 días la primera vez y 30 días después (solo en este dispositivo). Ver qué se envía abre el texto completo. Los menores de 18 años no la ven. Para desactivarla después, usa Ajustes."
         },
         "e_busca": {
           "t": "Buscar",
@@ -2089,11 +2133,11 @@
         },
         "e_desejo": {
           "t": "Lista de deseos",
-          "d": "Escribe el título de un libro que quieres leer y toca Añadir. Queda en la estantería como deseo, sin entrar en la hoja de ruta."
+          "d": "Escribe el título de un libro que quieres leer y toca Añadir. Queda en la estantería como deseo, sin entrar en el plan."
         },
         "e_ficha": {
           "t": "Ficha del libro",
-          "d": "Toca un libro para abrir su ficha: sinopsis, año, páginas y su hoja de ruta. Autor y páginas solo aparecen cuando se conocen; en un deseo con solo el título, las páginas las estima la IA y se marcan como estimación. Allí cambias la situación (leyendo, por leer, leído, parado), registras una lectura o quitas el libro de los deseos."
+          "d": "Toca un libro para abrir su ficha: sinopsis, año, páginas y su plan. Autor y páginas solo aparecen cuando se conocen; en un deseo con solo el título, las páginas las estima la IA y se marcan como estimación. Allí cambias la situación (leyendo, por leer, leído, parado), registras una lectura o quitas el libro de los deseos."
         },
         "e_sinopse": {
           "t": "Sinopsis contraída",
@@ -2116,36 +2160,36 @@
           "d": "En la tabla (ordenador), marca las casillas y usa MARCAR COMO para cambiar la situación de todos los libros marcados. Limpiar deshace la selección."
         },
         "r_resumo": {
-          "t": "Resumen de la hoja de ruta",
-          "d": "Muestra la hoja de ruta actual, cuándo termina, cuántas páginas por día necesitas leer y lo que ya se leyó. Si tienes otras hojas de ruta, toca sus nombres (o el cartucho, con la consola encendida) para ver una por una; el cartucho abre su página."
+          "t": "Resumen del plan",
+          "d": "Muestra el plan actual, cuándo termina, cuántas páginas por día necesitas leer y lo que ya se leyó. Si tienes otros planes, toca sus nombres (o el cartucho, con la consola encendida) para ver uno por uno; el cartucho abre su página."
         },
         "r_livros": {
-          "t": "Libros de la hoja de ruta",
+          "t": "Libros del plan",
           "d": "La lista en orden de lectura, con las páginas de cada unidad y cuándo terminaste. Toca un libro para abrir su ficha y usa las flechas para subirlo o bajarlo."
         },
         "r_editar": {
-          "t": "Editar hoja de ruta",
+          "t": "Editar plan",
           "d": "Cambia el nombre, nombra las unidades (capítulo, tema) con su rango de páginas, incluye libros sueltos y quita los que aún no empezaste. Toca Guardar para aplicar."
         },
         "r_revisao": {
           "t": "Revisión",
-          "d": "Muestra, por unidad, solo lo que marcaste o grabaste en esta hoja de ruta: fragmentos, notas y notas de voz. Queda solo contigo."
+          "d": "Muestra, por unidad, solo lo que marcaste o grabaste en este plan: fragmentos, notas y notas de voz. Queda solo contigo."
         },
         "r_instalar": {
           "t": "Instalar en la consola",
-          "d": "Instalar convierte esta en la hoja de ruta actual. La anterior queda en la estantería con todo lo que leíste. Puedes apagar el aviso en Ajustes."
+          "d": "Instalar convierte este en el plan actual. El anterior queda en la estantería con todo lo que leíste. Puedes apagar el aviso en Ajustes."
         },
         "r_novo": {
-          "t": "Nueva hoja de ruta",
-          "d": "Empieza a armar otra hoja de ruta, con un cartucho sellado y una mascota sorteada dentro."
+          "t": "Nuevo plan",
+          "d": "Empieza a armar otro plan, con un cartucho sellado y una mascota sorteada dentro."
         },
         "r_lixeira": {
           "t": "Papelera",
-          "d": "El botón Papelera, con icono y nombre, justo debajo de tus hojas de ruta, abre las hojas de ruta borradas. Se quedan guardadas {dias} días y cualquiera se puede restaurar; después desaparecen del todo. Para tirar una hoja de ruta, usa el botón rojo Tirar a la basura del cartucho. También puedes borrarla antes del todo desde la propia papelera. El botón solo aparece cuando hay una hoja de ruta o algo en la papelera."
+          "d": "El botón Papelera, con icono y nombre, justo debajo de tus planes, abre los planes borrados. Se quedan guardadas {dias} días y cualquiera se puede restaurar; después desaparecen del todo. Para tirar un plan, usa el botón rojo Tirar a la basura del cartucho. También puedes borrarla antes del todo desde la propia papelera. El botón solo aparece cuando hay un plan o algo en la papelera."
         },
         "r_enviar": {
           "t": "Enviar este cartucho",
-          "d": "Envía la hoja de ruta a un amigo, vacía, en el punto actual o completa. En Notas y citas eliges, una por una, lo que va incluido (solo texto corto, con libro y autor, nunca fotos); solo aparecen los fragmentos que marcaste como \"Se puede compartir\" en Notas y en el Mural. Generas un enlace que puedes copiar o compartir, y ves los enlaces activos para cancelar cualquiera."
+          "d": "Envía el plan a un amigo, vacío, en el punto actual o completo. En Notas y citas eliges, una por una, lo que va incluido (solo texto corto, con libro y autor, nunca fotos); solo aparecen los fragmentos que marcaste como \"Se puede compartir\" en Notas y en el Mural. Generas un enlace que puedes copiar o compartir, y ves los enlaces activos para cancelar cualquiera."
         },
         "r_receber": {
           "t": "Recibir cartuchos",
@@ -2153,7 +2197,7 @@
         },
         "n_nome": {
           "t": "Paso 1 · Nombre",
-          "d": "Dale un nombre a la hoja de ruta, como Vuelta al mundo. Es lo que verás en el panel y el menú."
+          "d": "Dale un nombre al plan, como Vuelta al mundo. Es lo que verás en el panel y el menú."
         },
         "n_escolher": {
           "t": "Paso 2 · Libros",
@@ -2217,7 +2261,7 @@
         },
         "u_fav": {
           "t": "Favorita",
-          "d": "Toca la estrella (★ marcada, ☆ no) para marcar o desmarcar la favorita del itinerario."
+          "d": "Toca la estrella (★ marcada, ☆ no) para marcar o desmarcar la favorita del plan de lectura."
         },
         "u_nova": {
           "t": "Nueva cita",
@@ -2249,7 +2293,7 @@
         },
         "f_nivel": {
           "t": "Nivel y puntos",
-          "d": "Libros terminados, días de lectura, hojas de ruta, notas y logros suman puntos. La tarjeta muestra cuántos faltan para el siguiente nivel."
+          "d": "Libros terminados, días de lectura, planes, notas y logros suman puntos. La tarjeta muestra cuántos faltan para el siguiente nivel."
         },
         "f_jornada": {
           "t": "Tu viaje",
@@ -2273,7 +2317,7 @@
         },
         "j_recursos": {
           "t": "Funciones opcionales",
-          "d": "Cada interruptor activa o apaga una función: preguntas con IA, conversación por voz y memoria de la mascota. Al tocar se abre un texto que dice qué sale de la app y a dónde va; solo se activa después de tu consentimiento. Apagar vale al instante y borra lo que la función había guardado."
+          "d": "Cada interruptor activa o apaga una función: preguntas con IA, conversación por voz, memoria de la mascota y mascota que conoce tus lecturas. Al tocar se abre un texto que dice qué sale de la app y a dónde va; solo se activa después de tu consentimiento. Apagar vale al instante y, donde la función guardaba algo, lo borra."
         },
         "j_animacoes": {
           "t": "Animaciones",
@@ -2293,7 +2337,7 @@
         },
         "j_avisos": {
           "t": "Avisos",
-          "d": "Activa o desactiva el aviso que da la app antes de instalar una hoja de ruta como la actual."
+          "d": "Activa o desactiva el aviso que da la app antes de instalar un plan como el actual."
         },
         "j_instalar": {
           "t": "Instalar la app",
@@ -2305,7 +2349,7 @@
         },
         "g_menu": {
           "t": "Menú",
-          "d": "La barra con Panel, Estantería, Hoja de ruta y Mapa lleva a cada parte de la app. En el móvil, Más guarda Mural, Notas, Logros y Ajustes; en el ordenador están en el menú lateral."
+          "d": "La barra con Panel, Estantería, Plan y Mapa lleva a cada parte de la app. En el móvil, Más guarda Mural, Notas, Logros y Ajustes; en el ordenador están en el menú lateral."
         },
         "g_conta": {
           "t": "Tu cuenta",
@@ -2325,10 +2369,10 @@
         },
         "c_acoes": {
           "t": "Seguir leyendo y Ver los libros",
-          "d": "Seguir leyendo abre el registro de lectura del libro en curso. Ver los libros baja hasta la lista. Editar hoja de ruta, Enviar cartucho y Poner en la consola completan la columna."
+          "d": "Seguir leyendo abre el registro de lectura del libro en curso. Ver los libros baja hasta la lista. Editar plan, Enviar cartucho y Poner en la consola completan la columna."
         },
         "c_livros": {
-          "t": "Libros de la hoja de ruta",
+          "t": "Libros del plan",
           "d": "Debajo de la carcasa están las secciones con los libros, lo ya leído y la fecha prevista de término. Toca un libro para abrir su ficha."
         },
         "f_google": {
@@ -2398,15 +2442,19 @@
         "a_aviso": {
           "t": "Continuar o salir",
           "d": "Continuar te deja seguir usando la app; Salir solo cierra la sesión en este dispositivo, sin borrar tu cuenta ni tus datos guardados. Al volver, el aviso aparece de nuevo."
+        },
+        "j_assistente": {
+          "t": "Asistente del primer acceso",
+          "d": "Aparece solo si cancelaste el asistente de bienvenida sin terminar. Continuar vuelve al paso donde paraste; Marcar como terminado quita esta tarjeta (plan de lectura, meta y Telegram siguen disponibles aquí en Ajustes)."
         }
       }
     },
     "cartucho_pg": {
-      "neste": "EN ESTA HOJA DE RUTA",
+      "neste": "EN ESTE PLAN",
       "continuar": "SEGUIR LEYENDO",
       "ver_livros": "VER LOS LIBROS",
       "colocar": "PONER EN LA CONSOLA",
-      "nota": "Enviar cartucho manda una copia de la hoja de ruta, sin tus lecturas, a otra persona."
+      "nota": "Enviar cartucho manda una copia del plan, sin tus lecturas, a otra persona."
     },
     "google": {
       "entrar": "Entrar con Google",
@@ -2444,6 +2492,7 @@
       "erro_codigo": "Código: {motivo}",
       "erro_codigo_lugar": "Código: {motivo} · {lugar}",
       "sintonizando": "Sintonizando la radio…",
+      "enviar_gravacao": "Enviar",
       "preparando": "Abriendo el micrófono… Si el navegador lo pide, permite el micrófono.",
       "tentar": "Intentar de nuevo",
       "sem_conta": "Para decir la nota, entra con tu cuenta.",
@@ -2658,8 +2707,8 @@
   "conquistas": {
     "titulo": "🏆 <b>CUADRO DE LOGROS</b> · {ganhas} de {total}",
     "regra": "<i>Cuenta solo lo que leas de ahora en adelante; lo leído antes no vale para los logros.</i>",
-    "gerais": "<b>Generales</b> · valen para cualquier itinerario",
-    "jornada": "<b>Del viaje</b> · de este itinerario",
+    "gerais": "<b>Generales</b> · valen para cualquier plan de lectura",
+    "jornada": "<b>Del viaje</b> · de este plan de lectura",
     "secreta": "logro secreto",
     "dica": "<i>Para ver cómo ganar uno: /conquista nombre</i>",
     "nao_achei": "No encontré ese logro. Mira el cuadro con /conquistas.",
@@ -2831,11 +2880,11 @@
       },
       "secao": {
         "nome": "Sección cerrada",
-        "desc": "Completar una sección del itinerario"
+        "desc": "Completar una sección del plan de lectura"
       },
       "explorador": {
         "nome": "Explorador",
-        "desc": "Leer un libro fuera del itinerario"
+        "desc": "Leer un libro fuera del plan de lectura"
       },
       "paises5": {
         "nome": "Pasaporte sellado",
@@ -2847,7 +2896,7 @@
       },
       "continentes": {
         "nome": "Cuatro rincones",
-        "desc": "Leer todos los continentes del itinerario"
+        "desc": "Leer todos los continentes del plan de lectura"
       },
       "seculos5": {
         "nome": "Viajero del tiempo",
@@ -2915,7 +2964,7 @@
     "devorado": "• {titulo} · {refeicoes}",
     "devorado_nota": " · ⭐ {nota}",
     "devorados_mais": "…y {n} más",
-    "cardapio": "<b>El menú del itinerario</b>",
+    "cardapio": "<b>El menú del plan de lectura</b>",
     "secao": "{ordem}. {secao}\n<code>{icones}</code> {lidos}/{total}",
     "legenda": "<i>● plato limpio · ◐ en el plato · ○ en el menú · × dejado en el plato</i>"
   },
@@ -3041,7 +3090,7 @@
     "aniv_morte": "🕯 Hace {anos} años moría {autor}.{contexto}",
     "ctx_lendo": " ¡Y estás leyendo <b>{titulo}</b>!",
     "ctx_lido": " Ya leíste <b>{titulo}</b>.",
-    "ctx_roteiro": " Está en tu itinerario: <b>{titulo}</b> (n.º {num}).",
+    "ctx_roteiro": " Está en tu plan de lectura: <b>{titulo}</b> (n.º {num}).",
     "ctx_tenho": " Tienes <b>{titulo}</b> en tu estantería.",
     "lembranca_nota": "🕰 <b>{quando}</b>, leyendo <i>{livro}</i>, anotaste:\n\n<i>{texto}</i>",
     "lembranca_cit": "🕰 <b>{quando}</b>, leyendo <i>{livro}</i>, destacaste:\n\n<i>“{texto}”</i>",

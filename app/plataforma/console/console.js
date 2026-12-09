@@ -1037,13 +1037,21 @@ function somGravador(tipo) {
 }
 // Painel de gravação na tela: tempo e ondas do som ao vivo.
 const gravaEl = document.getElementById('grava'), gravaOnda = document.getElementById('gravaOnda'), gravaTempo = document.getElementById('gravaTempo');
+const gravaEnviar = document.getElementById('gravaEnviar');
 let analisador = null, ondaHist = [], ondaRaf = 0, gravaX0 = 0, vaiCancelar = false;
 function posGrava() {
   if (gravaEl.hidden) return;
   const st = document.getElementById('stage').getBoundingClientRect(), c = cv.getBoundingClientRect();
   gravaEl.style.left = (c.left - st.left + c.width * .08) + 'px'; gravaEl.style.width = (c.width * .84) + 'px';
   gravaEl.style.top = (c.top - st.top + c.height * .1) + 'px';
+  posEnviar();
 }
+function posEnviar() {                                          // #1181: o botão é irmão do painel (fora do aria-live); fica por cima da vaga reservada
+  const vaga = gravaEl.querySelector('.grava-vaga'); if (gravaEl.hidden || !vaga) return;
+  const st = document.getElementById('stage').getBoundingClientRect(), v = vaga.getBoundingClientRect();
+  gravaEnviar.style.left = (v.left - st.left + v.width / 2) + 'px'; gravaEnviar.style.top = (v.top - st.top) + 'px'; gravaEnviar.style.translate = '-50% 0';
+}
+const DICA_ARRASTE = 'Arraste para o lado para cancelar';       // com o botão Enviar visível (a #1172 terá a variante 'Pausado · arraste para o lado para cancelar')
 function desenharOnda() {
   const g = gravaOnda.getContext('2d'), W = gravaOnda.width, H = gravaOnda.height;
   if (analisador) {
@@ -1093,15 +1101,15 @@ async function comecarGravar() {
       ctxAudio();
       analisador = audio.createAnalyser(); analisador.fftSize = 512; audio.createMediaStreamSource(stream).connect(analisador);
     } catch (e) { analisador = null; }
-    gravador.start(); inicioGrav = Date.now(); conversando = true; bFalar.classList.remove('sintonizando'); bFalar.classList.add('gravando'); diag('gravando', { abrir_ms: inicioGrav - t0, tipo: gravador.mimeType || '' });
+    gravador.start(); inicioGrav = Date.now(); conversando = true; bFalar.classList.remove('sintonizando'); bFalar.classList.add('gravando'); gravaEnviar.hidden = false; posEnviar(); diag('gravando', { abrir_ms: inicioGrav - t0, tipo: gravador.mimeType || '' });
     gravaEl.classList.remove('abrindo');
-    document.getElementById('gravaDica').textContent = modoToque ? tr('Fale agora · toque de novo para enviar') : tr('Fale agora · solte para enviar · arraste para o lado para cancelar');
+    document.getElementById('gravaDica').textContent = modoToque ? tr('Fale agora · toque de novo ou em Enviar') : tr(DICA_ARRASTE);
     try { if (navigator.vibrate) navigator.vibrate(15); } catch (e) { /* sem vibração */ }
     cancelAnimationFrame(ondaRaf); desenharOnda();
     limiteGrav = setTimeout(pararGravar, 30000);                  // no máximo 30 segundos
   } catch (e) {
     try { if (stream) stream.getTracks().forEach((t) => t.stop()); } catch (e2) { /* já fechado */ }   // #1171
-    pedindoGravar = false; sessaoAudio('auto'); gravador = null; bFalar.classList.remove('gravando', 'sintonizando'); diag('erro microfone', { nome: (e && e.name) || '', msg: String((e && e.message) || '').slice(0, 100) }); gravaEl.hidden = true; gravaEl.classList.remove('abrindo');
+    pedindoGravar = false; sessaoAudio('auto'); gravador = null; gravaEnviar.hidden = true; bFalar.classList.remove('gravando', 'sintonizando'); diag('erro microfone', { nome: (e && e.name) || '', msg: String((e && e.message) || '').slice(0, 100) }); gravaEl.hidden = true; gravaEl.classList.remove('abrindo');
     aviso(e && e.name === 'NotAllowedError' ? tr('O microfone está bloqueado para o app. Libere em Ajustes › Apps › Safari › Microfone e abra o app de novo.')
       : tr('Não consegui ligar o microfone agora (') + ((e && e.name) || tr('erro')) + tr('). Feche e abra o app.'), 12);
   }
@@ -1109,10 +1117,10 @@ async function comecarGravar() {
 function pararGravar(cancelar) {
   clearTimeout(limiteGrav);
   if (!gravador) {                                                // soltou durante o bip de início
-    if (pedindoGravar) { pedindoGravar = false; bFalar.classList.remove('gravando', 'sintonizando'); gravaEl.hidden = true; gravaEl.classList.remove('abrindo'); }
+    if (pedindoGravar) { pedindoGravar = false; gravaEnviar.hidden = true; bFalar.classList.remove('gravando', 'sintonizando'); gravaEl.hidden = true; gravaEl.classList.remove('abrindo'); }
     return;
   }
-  bFalar.classList.remove('gravando'); diag('solta', { gravou_ms: Date.now() - inicioGrav, cancelar: !!cancelar });
+  bFalar.classList.remove('gravando'); gravaEnviar.hidden = true; diag('solta', { gravou_ms: Date.now() - inicioGrav, cancelar: !!cancelar });
   cancelAnimationFrame(ondaRaf); gravaEl.hidden = true; analisador = null;
   if (cancelar) { gravador.cancelado = true; conversando = false; aviso(tr('Cancelado'), 4); }
   try { gravador.stop(); } catch (e) { /* já parado */ }
@@ -1129,7 +1137,7 @@ function cancelarPorSaida() {
   modoToque = false;                                              // não deixa a flag presa para a próxima gravação (gravando ou abrindo)
   if (gravador) {
     gravador.cancelado = true; conversando = false; clearTimeout(limiteGrav); cancelAnimationFrame(ondaRaf);
-    bFalar.classList.remove('gravando'); gravaEl.hidden = true; analisador = null;
+    bFalar.classList.remove('gravando'); gravaEnviar.hidden = true; gravaEl.hidden = true; analisador = null;
     try { gravador.stop(); } catch (e) { /* já parado */ }
     try { gravador.fluxo.getTracks().forEach((t) => t.stop()); } catch (e) { /* já fechado */ }
     sessaoAudio('auto');
@@ -1221,15 +1229,20 @@ bFalar.addEventListener('pointermove', (e) => {                  // arrastar par
   if (!gravador || modoToque) return;
   vaiCancelar = Math.abs(e.clientX - gravaX0) > 70;
   gravaEl.classList.toggle('cancelar', vaiCancelar);
-  document.getElementById('gravaDica').textContent = vaiCancelar ? tr('Solte para cancelar') : tr('Solte para enviar · arraste para o lado para cancelar');
+  document.getElementById('gravaDica').textContent = vaiCancelar ? tr('Solte para cancelar') : tr(DICA_ARRASTE);
 });
 bFalar.addEventListener('pointerup', () => {
+  if (enviarTocado && gravador) { modoToque = true; return; }       // dedo largou o MIC enquanto tocava em Enviar: o clique do Enviar envia
   if (!gravador) { if (pedindoGravar) modoToque = true; return; }   // toque rápido (durante o bip): vira "toque de novo para enviar"
   if (vaiCancelar) { vaiCancelar = false; pararGravar(true); return; }
-  if (Date.now() - inicioGrav < 400) { modoToque = true; document.getElementById('gravaDica').textContent = tr('Toque de novo para enviar'); return; }
+  if (Date.now() - inicioGrav < 400) { modoToque = true; document.getElementById('gravaDica').textContent = tr('Toque de novo ou em Enviar'); return; }
   pararGravar();
 });
-bFalar.addEventListener('pointercancel', () => pararGravar(true));
+// Tocar em Enviar com o dedo ainda no MIC: o navegador pode mandar pointerup/pointercancel do MIC; isso não pode cancelar nem soltar antes do clique.
+let enviarTocado = false;
+gravaEnviar.addEventListener('pointerdown', (e) => { enviarTocado = true; e.stopPropagation(); setTimeout(() => { enviarTocado = false; }, 1500); });
+gravaEnviar.addEventListener('click', () => { enviarTocado = false; if (!gravador) return; modoToque = false; vaiCancelar = false; pararGravar(); });   // #1181: mesma ação de soltar/tocar de novo
+bFalar.addEventListener('pointercancel', () => { if (enviarTocado && gravador) { modoToque = true; return; } pararGravar(true); });
 bFalar.addEventListener('contextmenu', (e) => e.preventDefault());
 
 function extrasCard() {

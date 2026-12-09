@@ -1206,3 +1206,37 @@ blockquote.citacao p{margin:0}
 #cadApelidoSug .seg{grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr))}
 #cadApelidoSug .seg button{overflow-wrap:anywhere;font-size:12px}
 .cad .campo.erro>small,.cad .hint-erro,.cad .campo.erro .rot{color:#ffc2b8}   /* AA (4,6:1) também sobre o roxo claro do fim do degradê; #ff9d8f dava 3,5:1 */
+/* #1157: carregamento ao criar a conta (o ovo chega com o console; ou a estante sendo arrumada), erro com "tentar de novo" */
+.cc{display:flex;flex-direction:column;gap:12px;align-items:stretch;text-align:center}
+.cc .btn{min-height:44px}
+.cc-palco{align-self:center;display:flex;align-items:flex-end;gap:10px;height:96px;margin-bottom:6px}
+.cc-ovo,.cc-console,.cc-estante{image-rendering:pixelated;filter:drop-shadow(0 4px 0 rgba(0,0,0,.35))}
+.cc-demora{color:var(--am)}.cc-demora:empty{display:none}   /* AA: amarelo sobre o degradê roxo dá 4,9:1 no pior ponto; .fraco (tx2) dá 5,5:1 */
+.cc h1:focus,.cc-erro h1:focus{outline:0}
+.cc{min-width:0;overflow-wrap:anywhere}
+@media (prefers-reduced-motion:no-preference){
+  .cc-ovo{animation:cc-balanca 1.4s steps(6) infinite;transform-origin:50% 100%}
+  .cc-console{animation:cc-chega 2.4s steps(8) infinite}
+  .cc-l{animation:cc-livro 1.8s steps(4) infinite}.cc-l.l2{animation-delay:.2s}.cc-l.l3{animation-delay:.4s}.cc-l.l4{animation-delay:.6s}.cc-l.l5{animation-delay:.8s}.cc-l.l6{animation-delay:1s}.cc-l.l7{animation-delay:1.2s}
+}
+@keyframes cc-balanca{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+@keyframes cc-chega{0%{transform:translateX(60px);opacity:0}60%,100%{transform:translateX(0);opacity:1}}
+@keyframes cc-livro{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+/* #1157: o assistente pendente em destaque: fundo escurecido que não fecha ao toque; Continuar e Cancelar */
+.as-destaque{position:absolute;inset:0;z-index:40;display:grid;place-items:center;overflow:auto;padding:20px;background:rgba(10,8,28,.82)}
+.as-dlg{width:min(100%,360px);display:grid;gap:14px;background:var(--noite);border:2px solid var(--am);border-radius:18px;padding:20px;text-align:center;color:var(--tx)}
+.as-dlg h2{margin:0;font-size:18px}.as-dlg p{margin:0;font-size:14px;color:var(--tx2)}
+.as-dlg :focus-visible{outline:3px solid var(--am);outline-offset:3px}.as-dlg h2:focus{outline:0}
+.as-pill-dlg{position:static;transform:none;animation:none;justify-content:center;min-height:48px;max-width:none;font-size:13px}
+.as-dlg .btn{min-height:48px}
+.as-dlg .as-escolha{color:var(--am);font-size:14px;min-height:0}.as-dlg .as-escolha:empty{display:none}   /* AA: amarelo sobre --noite 11:1 */
+.as-pill{min-height:44px}
+@media (prefers-reduced-motion:no-preference){.as-dlg.sacode{animation:cc-sacode .3s steps(4)}.as-pill-dlg{animation:none}}
+@keyframes cc-sacode{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* Cartão do pet com dados da conta (#1190): três linhas curtas com ícone, links de 44px, botões empilhados com espaço */
+#cartaoPetDados .pd-lista{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:5px;font-size:12.5px;color:var(--tx2)}
+#cartaoPetDados .pd-lista li{display:flex;align-items:center;gap:8px}#cartaoPetDados .pd-lista svg{width:18px;height:18px;flex:none}
+#cartaoPetDados .pd-ver{display:inline-flex;align-items:center;min-height:44px;margin-right:14px;padding:0;border:0;background:none;color:var(--am);font:inherit;font-size:13px;text-decoration:underline}
+#cartaoPetDados .btn{min-height:44px;margin-top:8px}
+#cartaoPetDados .btn.ghost{color:#fff;border-color:rgba(255,255,255,.85)}   /* branco sobre o cartão escuro: contraste AA */

@@ -2,11 +2,11 @@
 // e depois, já com a conta, 5 primeiro roteiro, 6 meta do ano, 7 Telegram e 8 pronto. Cada passo pode ser pulado e o assistente retoma de onde parou.
 // A conta só nasce por e-mail ou Google; o Telegram nunca cria conta: é ligado aqui no passo 7 (ou depois, em Ajustes).
 // O [?] de cada passo acende, um a um, os elementos marcados com data-alvo, com a mesma dica retrô do passeio (tutorial.js).
-import { esc } from './ui.js?v=3efa73e';
-import { icone, ICONE_TG } from './telas.js?v=3efa73e';
+import { esc } from './ui.js?v=e3bf0e0';
+import { icone, ICONE_TG } from './telas.js?v=e3bf0e0';
 
 export const TOTAL = 8;
-const CHAVE = 'flipkin.assistente', DESTINO = 'flipkin.assistente_destino';
+const CHAVE = 'flipkin.assistente', DESTINO = 'flipkin.assistente_destino', CANCELADO = 'flipkin.assistente_cancelado';
 
 // Quais elementos (data-alvo) cada passo explica, na ordem em que acendem. Os textos: app.assistente.ajuda.<alvo>.t e .d
 export const ALVOS_DO_PASSO = {
@@ -21,7 +21,11 @@ export function lerPasso(armazem = globalThis.localStorage) {
 export function guardarPasso(n, armazem = globalThis.localStorage) {
   try { if (n >= 5 && n <= TOTAL) armazem.setItem(CHAVE, String(n)); else armazem.removeItem(CHAVE); } catch (e) { /* sem armazenamento: o assistente só vale até recarregar */ }
 }
-export const terminar = (armazem = globalThis.localStorage) => { guardarPasso(null, armazem); try { armazem.removeItem(DESTINO); } catch (e) { /* */ } };
+export const terminar = (armazem = globalThis.localStorage) => { guardarPasso(null, armazem); try { armazem.removeItem(DESTINO); armazem.removeItem(CANCELADO); } catch (e) { /* */ } };
+// Cancelar (#1157) encerra o assistente sem concluir: o passo fica guardado, a pílula e o destaque somem, e em Ajustes a pessoa continua ou marca como concluído.
+export const cancelar = (armazem = globalThis.localStorage) => { try { armazem.setItem(CANCELADO, '1'); } catch (e) { /* */ } };
+export const retomar = (armazem = globalThis.localStorage) => { try { armazem.removeItem(CANCELADO); } catch (e) { /* */ } };
+export const cancelado = (armazem = globalThis.localStorage) => { try { return !!lerPasso(armazem) && armazem.getItem(CANCELADO) === '1'; } catch (e) { return false; } };
 export const guardarDestino = (d, armazem = globalThis.localStorage) => { try { armazem.setItem(DESTINO, d === 'console' ? 'console' : 'painel'); } catch (e) { /* */ } };
 export const lerDestino = (armazem = globalThis.localStorage) => { try { return armazem.getItem(DESTINO) === 'console' ? 'console' : 'painel'; } catch (e) { return 'painel'; } };
 
@@ -65,6 +69,13 @@ export function htmlPasso(passo, ctx, t, num = String) {
 }
 
 export const pilula = (passo, t) => `<button id="asPill" class="as-pill" data-acao="as_retomar"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>${esc(t('app.assistente.pilula', { n: passo, total: TOTAL }))}<b aria-hidden="true">›</b></button>`;
+
+// O destaque do assistente pendente (#1157): fundo escurecido que não fecha ao toque, com Continuar (volta ao passo) e Cancelar.
+export const destaque = (passo, t) => `<div id="asDestaque" class="as-destaque"><div class="as-dlg" role="alertdialog" aria-modal="true" aria-labelledby="asDlgT" aria-describedby="asDlgD">
+  <h2 id="asDlgT" tabindex="-1">${esc(t('app.assistente.destaque.t'))}</h2><p id="asDlgD">${esc(t('app.assistente.destaque.d', { n: passo, total: TOTAL }))}</p>
+  <button class="as-pill as-pill-dlg" data-acao="as_retomar"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>${esc(t('app.assistente.destaque.continuar'))}<b aria-hidden="true">›</b></button>
+  <button class="btn ghost cheio" data-acao="as_cancelar">${esc(t('app.assistente.destaque.cancelar'))}</button>
+  <p id="asDlgEscolha" class="as-escolha" role="status" aria-live="polite"></p></div></div>`;   // vazia até a pessoa tocar fora ou apertar Esc (texto injetado: o leitor de tela anuncia)
 
 // ---- o guia [?] do passo (formato do tutorial.js) ----
 const visivel = (el) => { if (!el) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; };

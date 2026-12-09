@@ -2,9 +2,9 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link do app de hoje),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=3efa73e';
-import { codigoDePais } from './paises.mjs?v=3efa73e';
-import { codigoDeFalha } from './falha_codigo.mjs?v=3efa73e';
+import { PAGINA_FOTO } from './exemplo.mjs?v=e3bf0e0';
+import { codigoDePais } from './paises.mjs?v=e3bf0e0';
+import { codigoDeFalha } from './falha_codigo.mjs?v=e3bf0e0';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -93,7 +93,7 @@ async function pedir(acesso, corpo, buscar, jaRenovou = false, hashAntes = null,
   if (!r.ok || !dados || dados.erro) throw Object.assign(new Error('banco'), { codigo: (dados && dados.erro) || 'rede', status: r.status, motivo: dados && typeof dados.motivo === 'string' ? dados.motivo : undefined });
   return dados;
 }
-export const buscarEstado = (acesso, buscar = globalThis.fetch) => pedir(acesso, null, buscar).then(doBanco);
+export const buscarEstado = (acesso, buscar = globalThis.fetch, saida = null) => pedir(acesso, null, buscar, false, null, saida).then(doBanco);
 // Sincronia (#848): manda o hash da vez anterior; { igual: true, hash } se nada mudou (304, sem corpo), senão { igual: false, hash }.
 export async function estadoMudou(acesso, hashAntes, buscar = globalThis.fetch) {
   const saida = {}; await pedir(acesso, null, buscar, false, hashAntes, saida);

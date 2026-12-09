@@ -181,7 +181,7 @@
     "unidade_ja_lida": "You are already past the end of <b>{unidade}</b>.",
     "sem_unidades": "This study path has no units with a page range yet. Set them in the app, under Edit study path.",
     "nao_e_estudo": "The active path is not a study path. Use /li with the page, for example: <code>/li 120</code>",
-    "sem_roteiro": "You have no active path.",
+    "sem_roteiro": "You have no active plan.",
     "salvo": "✅ <b>{titulo}</b> · page {pagina} of {total} ({progresso})",
     "sessao": "📖 {paginas} today",
     "salvo_outro_dia": "✅ Logged on {data}: <b>{titulo}</b>, page {pagina}.",
@@ -618,13 +618,13 @@
     },
     "feito_para_ler": "Made for reading",
     "encarte": {
-      "genero": "Reading list",
+      "genero": "Reading plan",
       "livros": {
         "um": "{n} book",
         "outros": "{n} books"
       },
       "verso": "Back · list",
-      "o_roteiro": "The reading list",
+      "o_roteiro": "The reading plan",
       "concluido": "Done",
       "livros_rot": "Books",
       "de_paginas": "of {n} pp.",
@@ -982,7 +982,7 @@
       "novo": "New plan",
       "no_console": "Cartridge inserted",
       "edicao_especial": "Special edition",
-      "voltar_a_este": "Go back to this roteiro"
+      "voltar_a_este": "Go back to this plan"
     },
     "novo": {
       "titulo": "New plan",
@@ -1114,7 +1114,7 @@
         "outros": "{n} read books still have no author country, so they are not on the map."
       },
       "leg_lido": "READ",
-      "leg_roteiro": "IN A ROUTE",
+      "leg_roteiro": "IN THE PLAN",
       "leg_outro": "NOT YET",
       "leg_casa": "YOU",
       "abrir_pais": "{pais}: see the books",
@@ -1248,7 +1248,14 @@
       "sons_texto": "App sounds, like the case opening and closing. Turn off if you prefer silence. The console has its own button.",
       "sons_on": "On",
       "sons_off": "Off",
-      "fonte_banco_adm": "Your account data ({banco})."
+      "fonte_banco_adm": "Your account data ({banco}).",
+      "assistente": {
+        "t": "First-time assistant",
+        "d": "You closed the assistant before the end. If you want, continue where you left off (reading plan, goal and Telegram) or mark it as done.",
+        "continuar": "Continue the assistant",
+        "concluir": "Mark as done",
+        "concluido": "Assistant marked as done."
+      }
     },
     "registro": {
       "botao": "READ TODAY",
@@ -1343,7 +1350,7 @@
       "quem": "Telegram, if you use the bot. Google (Gemini), only if you use voice, photo or ask the AI a question. Resend, for the sign-in emails.",
       "prazo_t": "How long each one keeps it",
       "p_supabase": "Supabase: while your account exists.",
-      "p_lixeira": "Roteiro trash: a roteiro you put in the trash is kept for 60 days and then permanently deleted (sooner, if you delete it yourself).",
+      "p_lixeira": "Plan trash: a plan you put in the trash is kept for 60 days and then permanently deleted (sooner, if you delete it yourself).",
       "p_gemini": "Google Gemini: up to 55 days, only to detect abuse and meet legal duties, and not used to train models.",
       "p_telegram": "Telegram: until you delete the messages or the account, under Telegram’s own policy.",
       "p_resend": "Resend: 30 days of email history.",
@@ -1500,9 +1507,9 @@
       "depois": "Do it later",
       "pilula": "Assistant · step {n} of {total}",
       "p5": {
-        "t": "Time for your first reading list",
-        "texto": "A reading list is a set of books with a deadline. Each one becomes a collectible cartridge, with a little pet that grows as you read.",
-        "montar_t": "Build my reading list",
+        "t": "Time for your first reading plan",
+        "texto": "A reading plan is a set of books with a deadline. Each one becomes a collectible cartridge, with a little pet that grows as you read.",
+        "montar_t": "Build my reading plan",
         "montar_s": "Name, deadline and books, in three taps",
         "importar_t": "Bring my books",
         "importar_s": "From Goodreads or a spreadsheet"
@@ -1533,8 +1540,8 @@
         "t": "All set, {nome}!",
         "texto": "Your FlipKin is ready. Now all that is left is reading.",
         "conta_ok": "Account created",
-        "roteiro_ok": "First reading list built",
-        "roteiro_depois": "First reading list: later",
+        "roteiro_ok": "First reading plan built",
+        "roteiro_depois": "First reading plan: later",
         "meta_ok": "Yearly goal set",
         "meta_depois": "Yearly goal: later",
         "tg_ok": "Telegram connected",
@@ -1588,7 +1595,7 @@
           "d": "A summary of what FlipKin keeps and why. Read the policy (the link opens in another tab), tick the box and tap Start."
         },
         "roteiro": {
-          "t": "Build your first reading list",
+          "t": "Build your first reading plan",
           "d": "Opens the step-by-step builder. When you finish, the yellow pill brings you back to the assistant."
         },
         "importar": {
@@ -1607,6 +1614,15 @@
           "t": "What you set up",
           "d": "A summary of what is ready and what was left for later. All of it stays available in the menu any time."
         }
+      },
+      "espera_aviso": "The assistant will wait (step {n} of {total}). To go back, tap the Assistant button at the bottom of the screen.",
+      "cancelado_aviso": "Assistant closed. In Settings you can continue where you left off or mark it as done.",
+      "destaque": {
+        "t": "The assistant is waiting for you",
+        "d": "A few steps are left to finish setting up your account (step {n} of {total}). Cancel closes the assistant; you can resume it in Settings.",
+        "escolha": "Choose Continue or Cancel.",
+        "continuar": "Continue",
+        "cancelar": "Cancel"
       }
     },
     "cad": {
@@ -1652,7 +1668,7 @@
       "apelido_usar": "Use the name {nome}",
       "apelido_sera_conferido": "It will be checked when the account is created.",
       "apelido_sem_conferir": "I could not check this name right now. Try Continue again or clear the field to choose later.",
-      "comecar": "Start",
+      "comecar": "Create my account",
       "ou": "or",
       "email_ajuda": "You get a link by email. Tap it to sign in; if it is your first time, your account is created right away.",
       "entrar_titulo": "Sign in to FlipKin",
@@ -1660,7 +1676,20 @@
       "google_criar": "Create account with Google",
       "criar_conta": "Create account",
       "ja_tenho": "I already have an account · Sign in",
-      "receber_link_criar": "Email me a link to create my account"
+      "receber_link_criar": "Email me a link to create my account",
+      "carregando": {
+        "rotulo": "Creating your account",
+        "pet_t": "Your console is on its way",
+        "pet_d": "The console is being acquired and made available. The egg has its eye on it, barely blinking.",
+        "leitura_t": "Tidying your bookshelf",
+        "leitura_d": "The shelf is being tidied, book by book, so you start with everything in place.",
+        "demora": "This is taking longer than usual. Stay here: we are still working on it.",
+        "erro_t": "We could not create the account right now",
+        "erro_d": "Nothing was lost. Check your connection and try again.",
+        "erro_sessao": "Your session ended before we finished. Reload the page and sign in again.",
+        "tentar": "Try again",
+        "recarregar": "Reload the page"
+      }
     },
     "banco": {
       "falhou": "Could not reach your account. Showing the last data on this device.",
@@ -1673,18 +1702,18 @@
       "somente_leitura": "For now the app only reads production. Saving here will work after the bot switch, because the current bot still rebuilds this data every morning."
     },
     "editor": {
-      "editar": "Edit roadmap",
-      "titulo": "Edit roadmap",
+      "editar": "Edit plan",
+      "titulo": "Edit plan",
       "incluir": "Add standalone books",
       "sem_avulsos": "You have no standalone books to add.",
       "tirar": "Remove books you haven't started",
       "tirar_botao": "Remove",
       "nada_a_tirar": "No book available to remove.",
       "salvar": "Save",
-      "salvo": "Roadmap updated",
-      "sem_nome": "Give the roadmap a name",
+      "salvo": "Plan updated",
+      "sem_nome": "Give the plan a name",
       "sem_materia": "Write the subject of the study path",
-      "recusado": "The roadmap couldn't be changed",
+      "recusado": "The plan couldn't be changed",
       "unidades": "Units and pages",
       "unidades_texto": "For each book, name the unit (chapter, topic) and, if you like, the page range the study path asks for.",
       "unidade": "Unit",
@@ -1754,7 +1783,7 @@
         "outros": "{n} invalid lines were ignored"
       },
       "truncado": "The file is long: I'll import the first {n} books; repeat with the rest later.",
-      "desfazer": "Books are added as standalone, with no roadmap.",
+      "desfazer": "Books are added as standalone, with no plan.",
       "confirmar": {
         "um": "Import {n} book",
         "outros": "Import {n} books"
@@ -1894,6 +1923,8 @@
       "voz_d": "You talk to the pet and it talks back. Your audio and its reply go to Google (Gemini).",
       "memoria_t": "Pet memory",
       "memoria_d": "The pet keeps a summary of your chats to remember them later.",
+      "pet_dados_t": "A pet that knows your reading",
+      "pet_dados_d": "The pet answers using your books, goals and achievements. This data goes to Google (Gemini).",
       "ligado": "On",
       "desligado": "Off",
       "ligado_desde": "On since {data}",
@@ -1907,20 +1938,29 @@
       "ia_texto": "To fill in book sheets and answer, these are sent to Google (Gemini): the title and author of books, the text of your questions and loose sentences (like “I stopped at page 150 of Stoner”), your notes and quotes, and the page or passage photos you send. We do not keep the question, the answer or the photo.",
       "voz_texto": "To listen and answer, your audio and the pet’s reply are sent to Google (Gemini). We only keep the text of the conversation, for up to 90 days; the audio is not kept.",
       "memoria_texto": "The pet keeps a summary of your chats to remember them later. The summary stays in your account and only you see it.",
+      "pet_dados_l1": "Goes to Google (Gemini): your books, goals and achievements.",
+      "pet_dados_l2": "Only for people aged 18 or over.",
+      "pet_dados_l3": "Turn it off any time in Settings.",
+      "pet_dados_adiado": "OK, we will ask again later.",
+      "ver_enviado": "See what is sent",
+      "ligando": "Turning on…",
+      "pet_dados_texto": "So the pet can answer about you, the following is sent to Google (Gemini), which may process it outside Brazil: your display name, your books, reading plan, progress, goals, wish list, achievements, and some notes and quotes from the book in the conversation (each cut to 280 characters). We never send your email, friends' data or passwords. Only for people aged 18 or over. You can turn it off any time in Settings.",
       "rodape_telegram": "If you use Telegram, it keeps its own copies of your messages: turning this off here does not delete them there.",
       "aceito": "I agree, turn on",
       "agora_nao": "Not now",
+      "ativar": "Turn on",
       "desligar": "Turn off",
       "manter": "Keep on",
       "apaga_ia": "Turning it off deletes nothing of yours: no question, answer or photo is kept. Book sheets go back to using only Google Books and Open Library.",
       "apaga_voz": "Turning it off deletes the pet chat lines and the voice notes that were kept. Your account and readings stay.",
       "apaga_memoria": "Turning it off deletes the pet’s memory. Your account and readings stay.",
+      "apaga_pet_dados": "Turning it off stops the pet from receiving your books, goals and notes, and it goes back to answering without knowing your reading. Nothing of yours is deleted. You can turn it on again any time.",
       "ligou": "On: {recurso}.",
       "desligou": "Off: {recurso}."
     },
     "aviso": {
       "titulo": "Notices",
-      "instalar_texto": "When you install a roteiro, the app warns you that it becomes the current one.",
+      "instalar_texto": "When you install a plan, the app warns you that it becomes the current one.",
       "instalar_ligar": "Warn me again",
       "instalar_desligar": "Stop warning me",
       "falhou": "Couldn't save that choice right now."
@@ -1945,7 +1985,7 @@
       "fechar_aria": "Close the case",
       "dica_frente": "Drag to rotate. Tap the cover to flip it and see the back; hover (or tap) the middle of the right edge to open.",
       "dica_verso": "Back: the books and your progress. Tap to go back to the front.",
-      "dica_aberta": "Open: the reading list card on the inner insert and the cartridge in its slot. The same spot on the right edge closes it.",
+      "dica_aberta": "Open: the reading plan card on the inner insert and the cartridge in its slot. The same spot on the right edge closes it.",
       "ficha": "Cartridge card",
       "sem_encarte": "No insert",
       "com_encarte": "Insert ✓",
@@ -1991,22 +2031,22 @@
       "tela": {
         "painel": {
           "t": "Dashboard",
-          "intro": "Here you see at a glance how your reading is going today and in your current roadmap."
+          "intro": "Here you see at a glance how your reading is going today and in your current plan."
         },
         "estante": {
           "t": "Bookshelf",
           "intro": "All your books in one place: the ones you read, are reading, want to read or paused."
         },
         "roteiro": {
-          "t": "Roadmap",
-          "intro": "A roadmap is a list of books with a deadline. FlipKin works out the pace so you get there."
+          "t": "Plan",
+          "intro": "A plan is a list of books with a deadline. FlipKin works out the pace so you get there."
         },
         "roteiro_cartucho": {
           "t": "Cartridge",
-          "intro": "The cartridge page: the big case on the left and the roadmap actions on the right (on the phone, one under the other)."
+          "intro": "The cartridge page: the big case on the left and the plan actions on the right (on the phone, one under the other)."
         },
         "roteiro_novo": {
-          "t": "New roadmap",
+          "t": "New plan",
           "intro": "Building a plan takes three steps: name, books (with sections, if you want) and review. Nothing is created before the last one."
         },
         "mapa": {
@@ -2052,8 +2092,8 @@
       },
       "item": {
         "p_roteiro": {
-          "t": "Your roadmap",
-          "d": "Shows how much of the roadmap you have read, how many books and pages are left and when you finish at your pace. Tap the current book to open its sheet."
+          "t": "Your plan",
+          "d": "Shows how much of the plan you have read, how many books and pages are left and when you finish at your pace. Tap the current book to open its sheet."
         },
         "p_ritmo": {
           "t": "Streak, today and pace",
@@ -2068,8 +2108,8 @@
           "d": "Makes an image of your progress to send to anyone you like. Nothing is published on its own."
         },
         "p_sem_roteiro": {
-          "t": "No roadmap yet",
-          "d": "When you have no roadmap yet, the dashboard invites you to create one or to receive a cartridge a friend sent."
+          "t": "No plan yet",
+          "d": "When you have no plan yet, the dashboard invites you to create one or to receive a cartridge a friend sent."
         },
         "p_caixa": {
           "t": "A box is waiting",
@@ -2078,6 +2118,10 @@
         "p_pet": {
           "t": "The pet is optional",
           "d": "Without the console the app works just the same. If you want the pet, open the console from the dashboard invitation or from Settings."
+        },
+        "p_pet_dados": {
+          "t": "A pet that knows your reading",
+          "d": "Shows on the dashboard until you answer. Turn on enables the feature with one tap and records the date of your consent; Not now asks again after 5 days the first time and 30 days after that (this device only). See what is sent opens the full text. People under 18 never see it. To turn it off later, use Settings."
         },
         "e_busca": {
           "t": "Search",
@@ -2089,11 +2133,11 @@
         },
         "e_desejo": {
           "t": "Wishlist",
-          "d": "Write the title of a book you want to read and tap Add. It stays on the shelf as a wish, without joining the roadmap."
+          "d": "Write the title of a book you want to read and tap Add. It stays on the shelf as a wish, without joining the plan."
         },
         "e_ficha": {
           "t": "Book sheet",
-          "d": "Tap a book to open its sheet: synopsis, year, pages and its roadmap. Author and pages show only when known; for a wish added by title alone, the page count comes from the AI and is marked as an estimate. There you change the status (reading, to read, read, abandoned), log a reading or remove the book from the wishlist."
+          "d": "Tap a book to open its sheet: synopsis, year, pages and its plan. Author and pages show only when known; for a wish added by title alone, the page count comes from the AI and is marked as an estimate. There you change the status (reading, to read, read, abandoned), log a reading or remove the book from the wishlist."
         },
         "e_sinopse": {
           "t": "Collapsed synopsis",
@@ -2116,36 +2160,36 @@
           "d": "In the table (computer), tick the boxes and use MARK AS to change the status of every ticked book. Clear undoes the selection."
         },
         "r_resumo": {
-          "t": "Roadmap summary",
-          "d": "Shows the current roadmap, when it ends, how many pages a day you need to read and what is already read. If you have other roadmaps, tap their names (or the cartridge, with the console on) to see one at a time; the cartridge opens its page."
+          "t": "Plan summary",
+          "d": "Shows the current plan, when it ends, how many pages a day you need to read and what is already read. If you have other plans, tap their names (or the cartridge, with the console on) to see one at a time; the cartridge opens its page."
         },
         "r_livros": {
-          "t": "Roadmap books",
+          "t": "Plan books",
           "d": "The list in reading order, with each unit’s pages and when you finished. Tap a book to open its sheet and use the arrows to move it up or down."
         },
         "r_editar": {
-          "t": "Edit roadmap",
+          "t": "Edit plan",
           "d": "Change the name, name the units (chapter, topic) with their page range, add loose books and remove those you have not started. Tap Save to apply."
         },
         "r_revisao": {
           "t": "Review",
-          "d": "Shows, per unit, only what you highlighted or recorded in this roadmap: passages, notes and voice notes. It stays only with you."
+          "d": "Shows, per unit, only what you highlighted or recorded in this plan: passages, notes and voice notes. It stays only with you."
         },
         "r_instalar": {
           "t": "Install on the console",
-          "d": "Installing makes this the current roadmap. The previous one stays on the shelf with everything you read. You can turn the notice off in Settings."
+          "d": "Installing makes this the current plan. The previous one stays on the shelf with everything you read. You can turn the notice off in Settings."
         },
         "r_novo": {
-          "t": "New roadmap",
-          "d": "Starts building another roadmap, with a sealed cartridge and a random pet inside."
+          "t": "New plan",
+          "d": "Starts building another plan, with a sealed cartridge and a random pet inside."
         },
         "r_lixeira": {
           "t": "Trash",
-          "d": "The Trash button, with an icon and a label, sits just below your roadmaps and opens the deleted ones. They stay saved for {dias} days and any of them can be restored; after that they are gone for good. To throw a roadmap away, use the red Throw away button on the cartridge. You can also delete one for good earlier, from the trash itself. The button only shows when there is a roadmap or something in the trash."
+          "d": "The Trash button, with an icon and a label, sits just below your plans and opens the deleted ones. They stay saved for {dias} days and any of them can be restored; after that they are gone for good. To throw a plan away, use the red Throw away button on the cartridge. You can also delete one for good earlier, from the trash itself. The button only shows when there is a plan or something in the trash."
         },
         "r_enviar": {
           "t": "Send this cartridge",
-          "d": "Sends the roadmap to a friend, empty, as it stands or complete. In Notes and quotes you pick, one by one, what goes along (short text only, with book and author, never photos); only excerpts you marked as \"Can be shared\" in Notes and on the Wall appear. You make a link you can copy or share, and you see the active links to cancel any of them."
+          "d": "Sends the plan to a friend, empty, as it stands or complete. In Notes and quotes you pick, one by one, what goes along (short text only, with book and author, never photos); only excerpts you marked as \"Can be shared\" in Notes and on the Wall appear. You make a link you can copy or share, and you see the active links to cancel any of them."
         },
         "r_receber": {
           "t": "Receive cartridges",
@@ -2153,7 +2197,7 @@
         },
         "n_nome": {
           "t": "Step 1 · Name",
-          "d": "Give the roadmap a name, like Around the world. It is what you will see on the dashboard and menu."
+          "d": "Give the plan a name, like Around the world. It is what you will see on the dashboard and menu."
         },
         "n_escolher": {
           "t": "Step 2 · Books",
@@ -2249,7 +2293,7 @@
         },
         "f_nivel": {
           "t": "Level and points",
-          "d": "Finished books, reading days, roadmaps, notes and achievements add points. The card shows how many are left for the next level."
+          "d": "Finished books, reading days, plans, notes and achievements add points. The card shows how many are left for the next level."
         },
         "f_jornada": {
           "t": "Your journey",
@@ -2273,7 +2317,7 @@
         },
         "j_recursos": {
           "t": "Optional features",
-          "d": "Each switch turns a feature on or off: AI questions, voice chat and pet memory. Tapping opens a text saying what leaves the app and where it goes; it only turns on after you agree. Turning off takes effect at once and deletes what the feature had kept."
+          "d": "Each switch turns a feature on or off: AI questions, voice chat, pet memory and a pet that knows your reading. Tapping opens a text saying what leaves the app and to whom; it only turns on after your consent. Turning off takes effect at once and, where the feature had saved something, deletes it."
         },
         "j_animacoes": {
           "t": "Animations",
@@ -2293,7 +2337,7 @@
         },
         "j_avisos": {
           "t": "Notices",
-          "d": "Turns on or off the notice the app shows before installing a roadmap as the current one."
+          "d": "Turns on or off the notice the app shows before installing a plan as the current one."
         },
         "j_instalar": {
           "t": "Install the app",
@@ -2305,7 +2349,7 @@
         },
         "g_menu": {
           "t": "Menu",
-          "d": "The bar with Dashboard, Bookshelf, Roadmap and Map takes you to each part of the app. On the phone, More holds Wall, Notes, Achievements and Settings; on the computer they are in the side menu."
+          "d": "The bar with Dashboard, Bookshelf, Plan and Map takes you to each part of the app. On the phone, More holds Wall, Notes, Achievements and Settings; on the computer they are in the side menu."
         },
         "g_conta": {
           "t": "Your account",
@@ -2325,10 +2369,10 @@
         },
         "c_acoes": {
           "t": "Keep reading and See the books",
-          "d": "Keep reading opens the reading log for the book in progress. See the books scrolls down to the list. Edit roadmap, Send cartridge and Put on the console complete the column."
+          "d": "Keep reading opens the reading log for the book in progress. See the books scrolls down to the list. Edit plan, Send cartridge and Put on the console complete the column."
         },
         "c_livros": {
-          "t": "Roadmap books",
+          "t": "Plan books",
           "d": "Below the case are the sections with the books, what is already read and the expected end date. Tap a book to open its sheet."
         },
         "f_google": {
@@ -2398,15 +2442,19 @@
         "a_aviso": {
           "t": "Continue or sign out",
           "d": "Continue lets you keep using the app; Sign out only ends the session on this device, without deleting your account or your saved data. When you return, the notice shows again."
+        },
+        "j_assistente": {
+          "t": "First-time assistant",
+          "d": "Shows only if you cancelled the welcome assistant before finishing. Continue goes back to the step where you stopped; Mark as done removes this card (reading plan, goal and Telegram are still available here in Settings)."
         }
       }
     },
     "cartucho_pg": {
-      "neste": "IN THIS ROADMAP",
+      "neste": "IN THIS PLAN",
       "continuar": "KEEP READING",
       "ver_livros": "SEE THE BOOKS",
       "colocar": "PUT ON THE CONSOLE",
-      "nota": "Send cartridge sends a copy of the roadmap, without your readings, to another person."
+      "nota": "Send cartridge sends a copy of the plan, without your readings, to another person."
     },
     "google": {
       "entrar": "Sign in with Google",
@@ -2444,6 +2492,7 @@
       "erro_codigo": "Code: {motivo}",
       "erro_codigo_lugar": "Code: {motivo} · {lugar}",
       "sintonizando": "Tuning the radio…",
+      "enviar_gravacao": "Send",
       "preparando": "Opening the microphone… If the browser asks, allow the microphone.",
       "tentar": "Try again",
       "sem_conta": "To speak the note, sign in to your account.",
@@ -2658,8 +2707,8 @@
   "conquistas": {
     "titulo": "🏆 <b>ACHIEVEMENT BOARD</b> · {ganhas} of {total}",
     "regra": "<i>Only what you read from now on counts; earlier reading doesn't earn achievements.</i>",
-    "gerais": "<b>General</b> · valid for any reading list",
-    "jornada": "<b>Journey</b> · this reading list",
+    "gerais": "<b>General</b> · valid for any reading plan",
+    "jornada": "<b>Journey</b> · this reading plan",
     "secreta": "secret achievement",
     "dica": "<i>To see how to earn one: /conquista name</i>",
     "nao_achei": "I couldn't find that achievement. See the board with /conquistas.",
@@ -2831,11 +2880,11 @@
       },
       "secao": {
         "nome": "Section closed",
-        "desc": "Complete a section of the reading list"
+        "desc": "Complete a section of the reading plan"
       },
       "explorador": {
         "nome": "Explorer",
-        "desc": "Read a book outside the reading list"
+        "desc": "Read a book outside the reading plan"
       },
       "paises5": {
         "nome": "Stamped passport",
@@ -2847,7 +2896,7 @@
       },
       "continentes": {
         "nome": "Four corners",
-        "desc": "Read every continent in the reading list"
+        "desc": "Read every continent in the reading plan"
       },
       "seculos5": {
         "nome": "Time traveler",
@@ -2915,7 +2964,7 @@
     "devorado": "• {titulo} · {refeicoes}",
     "devorado_nota": " · ⭐ {nota}",
     "devorados_mais": "…and {n} more",
-    "cardapio": "<b>The reading list menu</b>",
+    "cardapio": "<b>The reading plan menu</b>",
     "secao": "{ordem}. {secao}\n<code>{icones}</code> {lidos}/{total}",
     "legenda": "<i>● clean plate · ◐ on the plate · ○ on the menu · × left on the plate</i>"
   },
@@ -3041,7 +3090,7 @@
     "aniv_morte": "🕯 {anos} years ago today {autor} died.{contexto}",
     "ctx_lendo": " And you are reading <b>{titulo}</b>!",
     "ctx_lido": " You have already read <b>{titulo}</b>.",
-    "ctx_roteiro": " It is on your reading list: <b>{titulo}</b> (no. {num}).",
+    "ctx_roteiro": " It is on your reading plan: <b>{titulo}</b> (no. {num}).",
     "ctx_tenho": " You have <b>{titulo}</b> on your shelf.",
     "lembranca_nota": "🕰 <b>{quando}</b>, reading <i>{livro}</i>, you wrote:\n\n<i>{texto}</i>",
     "lembranca_cit": "🕰 <b>{quando}</b>, reading <i>{livro}</i>, you highlighted:\n\n<i>“{texto}”</i>",

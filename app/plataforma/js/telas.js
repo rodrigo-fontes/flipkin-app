@@ -1,28 +1,30 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=3efa73e';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=3efa73e';
-import * as D from './dados.js?v=3efa73e';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=3efa73e';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=3efa73e';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=3efa73e';
-import { animacoesLigadas } from './animacoes.mjs?v=3efa73e';
-import { sonsLigados } from './sons.mjs?v=3efa73e';
-import { esc } from './ui.js?v=3efa73e';
-import { logoHtml } from '../marca/logo.mjs?v=3efa73e';
-import * as R from './roteiro_rascunho.mjs?v=3efa73e';
-import { LUGAR_OK } from './falha_codigo.mjs?v=3efa73e';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=3efa73e';
-import { ESPECIES } from '../../pets/especies.mjs?v=3efa73e';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=3efa73e';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=3efa73e';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=3efa73e';
-import { VERSAO_APP } from './versoes.mjs?v=3efa73e';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=e3bf0e0';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=e3bf0e0';
+import * as D from './dados.js?v=e3bf0e0';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=e3bf0e0';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=e3bf0e0';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=e3bf0e0';
+import { animacoesLigadas } from './animacoes.mjs?v=e3bf0e0';
+import { sonsLigados } from './sons.mjs?v=e3bf0e0';
+import { esc } from './ui.js?v=e3bf0e0';
+import { logoHtml } from '../marca/logo.mjs?v=e3bf0e0';
+import * as R from './roteiro_rascunho.mjs?v=e3bf0e0';
+import { LUGAR_OK } from './falha_codigo.mjs?v=e3bf0e0';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=e3bf0e0';
+import { ESPECIES } from '../../pets/especies.mjs?v=e3bf0e0';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=e3bf0e0';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=e3bf0e0';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=e3bf0e0';
+import { VERSAO_APP } from './versoes.mjs?v=e3bf0e0';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
 export function usarForma(f) { forma = f; }
 // O estado do Telegram vem do app (a sessão e a função vinculo): { logado, ligado (true | false | null = ainda não sei), esperando }.
+let asPendente = false;   // #1157: assistente do primeiro acesso cancelado sem concluir
+export function usarAssistente(v) { asPendente = !!v; }
 let tg = { logado: false, ligado: null, esperando: false };
 let painelDono = null;
 // Primeira abertura dos Ajustes na sessão (#1118): enquanto as leituras não voltam, mostra um carregando em vez de redesenhar quatro vezes.
@@ -33,7 +35,7 @@ export function usarPainel(p) { painelDono = p && typeof p === 'object' ? p : nu
 // Aceites dos recursos opcionais (#689): null = ainda lendo; false = não consegui ler; objeto = { recursos: { ia|voz|memoria: { ativo, dado_em, precisa_renovar } }, menor }.
 let aceites = null;
 export function usarAceites(a) { aceites = a === false ? false : a && typeof a === 'object' && a.recursos ? a : null; }
-export const RECURSOS_OPCIONAIS = ['ia', 'voz', 'memoria'];
+export const RECURSOS_OPCIONAIS = ['ia', 'voz', 'memoria', 'pet_dados'];
 export const aceiteLido = () => !!(aceites && aceites.recursos);
 export const aceiteEstado = (k) => (aceites && aceites.recursos && aceites.recursos[k]) || {};
 export const aceiteMenor = () => !!(aceites && aceites.menor);
@@ -47,7 +49,24 @@ export function avisoAceite(k) {
   if (!aceiteLido() || aceiteMenor() || aceiteEstado(k).ativo === true) return '';
   return `<button type="button" class="convite-ia" data-acao="aceite_ir" data-arg="${esc(k)}" aria-label="${esc(t('app.recursos.pedir_ia_aria'))}">${esc(t('app.recursos.pedir_ia'))}<span class="seta">${SETA_PIXEL}</span></button>`;
 }
-const ICONE_RECURSO = { ia: 'chama', voz: 'sino', memoria: 'console' };
+// Cartão do aceite do pet com dados da conta (#1190): aparece no painel para adulto que ainda não respondeu (nem ligou nem desligou),
+// com "Ativar" (um toque, aceite afirmativo registrado com a data) e "Agora não" (pergunta de novo só depois de alguns dias).
+let petDadosAdiado = false;
+export function usarPetDadosAdiado(v) { petDadosAdiado = !!v; }
+export function cartaoPetDados() {
+  // Só desenha depois de ler os aceites (aceiteLido), para o cartão não aparecer e sumir com salto de layout.
+  if (!aceiteLido() || aceiteMenor() || petDadosAdiado) return '';
+  const r = aceiteEstado('pet_dados');
+  if (r.ativo === true || r.dado_em || r.retirado_em) return '';
+  const linha = (i, k) => `<li>${icone(i, '#c9c2ff')}<span>${esc(t('app.recursos.pet_dados_' + k))}</span></li>`;
+  return `<section class="cartao" id="cartaoPetDados" aria-labelledby="petDadosT"><p class="rot" id="petDadosT">${esc(t('app.recursos.pet_dados_t'))}</p><p class="fraco">${esc(t('app.recursos.pet_dados_d'))}</p>
+    <ul class="pd-lista">${linha('globo', 'l1')}${linha('pessoa', 'l2')}${linha('ajustes', 'l3')}</ul>
+    <button type="button" class="pd-ver" data-acao="aceite_abrir" data-arg="pet_dados">${esc(t('app.recursos.ver_enviado'))}</button>
+    <button type="button" class="pd-ver" data-acao="aceite_ir" data-arg="pet_dados">${esc(t('app.abas.ajustes'))}</button>
+    <button class="btn cheio" id="petDadosLigar" data-acao="pet_dados_ativar">${esc(t('app.recursos.ativar'))}</button>
+    <button class="btn ghost cheio" data-acao="pet_dados_depois">${esc(t('app.recursos.agora_nao'))}</button></section>`;
+}
+const ICONE_RECURSO = { ia: 'chama', voz: 'sino', memoria: 'console', pet_dados: 'console' };
 function cartaoRecursos() {
   const corpo = aceites === false ? `<p class="fraco">${esc(t('app.recursos.erro_ler'))}</p>`
     : !aceites ? `<p class="fraco">${esc(t('app.recursos.carregando'))}</p>`
@@ -438,7 +457,7 @@ export function painel(E, recebidos = 0) {
   const pct = Math.round((p.pct || 0) * 100), av = D.avulsosNoPresente(E), sem = (p.semana || [0, 0, 0, 0, 0, 0, 0]).map((v, i) => v + av.semana[i]), hojePag = (p.hojePaginas || 0) + av.hoje, max = Math.max(1, ...sem), dias = diasDaSemana(E.hoje);
   const pet = D.petLigado(E), esp = especie(r.cartucho.especie);
   const faltaPag = Math.max(0, (p.paginasRoteiro || 0) - (p.lidas || 0)), faltaLiv = Math.max(0, (p.livrosTotal || 0) - (p.livrosLidos || 0));
-  return topo(E, t('app.painel.titulo'), nomeRoteiro(r)) + `<div class="miolo painel"><div class="par">
+  return topo(E, t('app.painel.titulo'), nomeRoteiro(r)) + `<div class="miolo painel">${cartaoPetDados()}<div class="par">
     <section class="cartao heroi linha" style="gap:16px"><svg class="anel" width="112" height="112" viewBox="0 0 92 92" role="img" aria-label="${esc(t('app.painel.pct_roteiro', { pct }))}"><circle cx="46" cy="46" r="38" stroke="rgba(255,255,255,0.12)" stroke-width="11" fill="none"/><circle cx="46" cy="46" r="38" stroke="#ffd23f" stroke-width="11" fill="none" stroke-dasharray="${(2.388 * pct).toFixed(1)} 999" transform="rotate(-90 46 46)"/><text x="46" y="53" text-anchor="middle" font-family="Russo One" font-size="21" fill="#fff">${pct}%</text></svg>
       <div><p class="rot">${esc(t('app.painel.roteiro'))}</p><p class="forte">${esc(t('app.painel.livros_de', { lidos: num(p.livrosLidos), total: num(p.livrosTotal) }))}</p>
       <p class="fraco">${esc(t('app.painel.paginas_de', { lidas: num(p.lidas), total: num(p.paginasRoteiro) }))}</p>
@@ -1090,6 +1109,8 @@ function ajustes(E) {
   const c = E.console, banco = E.fonte === 'banco', n = E.nivel, nome = E.pessoa.apelido || E.pessoa.nome || '—';
   const petSt = !c.pilhas ? ['none', 'app.ajustes.st_pet_none', 'app.ajustes.pet_sem_pilhas'] : c.ligado ? ['on', 'app.ajustes.st_pet_on', 'app.ajustes.pet_ligado'] : ['off', 'app.ajustes.st_pet_off', 'app.ajustes.pet_hibernando'];
   const pct = n ? (n.ate == null ? 100 : Math.max(0, Math.min(100, Math.round(((n.pontos - n.de) / Math.max(1, n.ate - n.de)) * 100)))) : 0;
+  const assistente = asPendente ? `<section class="cartao aj-cx" id="cartaoAssistente"><div class="aj-cab"><p class="rot">${esc(t('app.ajustes.assistente.t'))}</p></div><p class="fraco">${esc(t('app.ajustes.assistente.d'))}</p>
+      <div class="aj-botoes"><button class="btn sm" data-acao="assistente_continuar">${esc(t('app.ajustes.assistente.continuar'))}</button><button class="btn ghost sm" data-acao="assistente_concluir">${esc(t('app.ajustes.assistente.concluir'))}</button></div></section>` : '';
   const heroi = `<section class="cartao aj-heroi">${seloNivel(n ? n.nivel : 1, 76)}<div class="aj-quem"><h2>${esc(nome)}</h2>
       <p class="fraco">${esc(banco ? (n ? t('app.nivel.valor', { n: n.nivel }) + ' · ' + t('app.nivel.faixa.' + faixaDoNivel(n.nivel)[1]) : '') : t('app.conta.exemplo'))}</p>
       ${n && banco ? `<div class="barra-nivel" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${esc(t('app.nivel.titulo'))}"><i style="width:${pct}%"></i></div><p class="fraco">${esc(n.ate == null ? t('app.nivel.maximo') : t('app.nivel.falta', { falta: n.ate - n.pontos, prox: n.nivel + 1 }))}</p>` : ''}
@@ -1115,6 +1136,7 @@ function ajustes(E) {
       <details class="aj-instalar"><summary>${ico('baixar', '#c9c2ff')}<span class="aj-txt"><b>${esc(t('app.instalar.titulo'))}</b></span>${chevron}</summary><p class="fraco">${esc(t('app.instalar.texto'))}</p></details></section>`;
   return topo(E, t('app.ajustes.titulo'), nome, 'mais') + `<div class="miolo aj">
     ${heroi}
+    ${assistente}
     <div class="aj-grade">
       <section class="cartao aj-cx"><div class="aj-cab"><span class="ico">${icone('globo', '#c9c2ff')}</span><p class="rot">${esc(t('app.ajustes.lingua'))}</p></div>${escolhaLingua(E.pessoa.lingua, 'lingua')}</section>
       ${meta}

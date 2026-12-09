@@ -1248,7 +1248,14 @@
       "sons_texto": "Sons do app, como o da capinha ao abrir e fechar. Desligue se preferir silêncio. O console tem o botão dele.",
       "sons_on": "Ligados",
       "sons_off": "Desligados",
-      "fonte_banco_adm": "Dados da sua conta ({banco})."
+      "fonte_banco_adm": "Dados da sua conta ({banco}).",
+      "assistente": {
+        "t": "Assistente do primeiro acesso",
+        "d": "Você encerrou o assistente antes do fim. Se quiser, continue de onde parou (roteiro, meta e Telegram) ou marque como concluído.",
+        "continuar": "Continuar o assistente",
+        "concluir": "Marcar como concluído",
+        "concluido": "Assistente marcado como concluído."
+      }
     },
     "registro": {
       "botao": "LI HOJE",
@@ -1607,6 +1614,15 @@
           "t": "O que você montou",
           "d": "Um resumo do que ficou pronto e do que ficou para depois. Tudo isso continua disponível no menu, a qualquer hora."
         }
+      },
+      "espera_aviso": "O assistente vai esperar (passo {n} de {total}). Para voltar, toque no botão Assistente, na parte de baixo da tela.",
+      "cancelado_aviso": "Assistente encerrado. Em Ajustes você pode continuar de onde parou ou marcar como concluído.",
+      "destaque": {
+        "t": "O assistente está esperando você",
+        "d": "Faltam alguns passos para terminar de preparar a sua conta (passo {n} de {total}). Cancelar encerra o assistente; você o retoma em Ajustes.",
+        "escolha": "Escolha Continuar ou Cancelar.",
+        "continuar": "Continuar",
+        "cancelar": "Cancelar"
       }
     },
     "cad": {
@@ -1652,7 +1668,7 @@
       "apelido_usar": "Usar o nome {nome}",
       "apelido_sera_conferido": "Será conferido ao criar a conta.",
       "apelido_sem_conferir": "Não consegui conferir esse nome agora. Tente Continuar de novo ou apague o campo para escolher depois.",
-      "comecar": "Começar",
+      "comecar": "Criar minha conta",
       "ou": "ou",
       "email_ajuda": "Você recebe um link por e-mail. Toque nele para entrar; se for a primeira vez, a conta é criada na hora.",
       "entrar_titulo": "Entrar no FlipKin",
@@ -1660,7 +1676,20 @@
       "google_criar": "Criar conta com o Google",
       "criar_conta": "Criar conta",
       "ja_tenho": "Já tenho conta · Entrar",
-      "receber_link_criar": "Enviar link para criar minha conta"
+      "receber_link_criar": "Enviar link para criar minha conta",
+      "carregando": {
+        "rotulo": "Criando sua conta",
+        "pet_t": "Seu console está a caminho",
+        "pet_d": "O console está sendo adquirido e disponibilizado. O ovo já está de olho nele, quase sem piscar.",
+        "leitura_t": "Arrumando a sua estante",
+        "leitura_d": "A estante está sendo arrumada, livro por livro, para você começar com tudo no lugar.",
+        "demora": "Está demorando mais que o normal. Fique por aqui: ainda estamos trabalhando nisso.",
+        "erro_t": "Não deu para criar a conta agora",
+        "erro_d": "Nada foi perdido. Confira a conexão e tente de novo.",
+        "erro_sessao": "A sua sessão acabou antes do fim. Recarregue a página e entre de novo.",
+        "tentar": "Tentar de novo",
+        "recarregar": "Recarregar a página"
+      }
     },
     "banco": {
       "falhou": "Não consegui ler a sua conta agora. Mostrando os últimos dados deste aparelho.",
@@ -1894,6 +1923,8 @@
       "voz_d": "Você fala com o pet e ele responde falando. O áudio e a resposta vão ao Google (Gemini).",
       "memoria_t": "Memória do pet",
       "memoria_d": "O pet guarda um resumo das conversas para lembrar delas depois.",
+      "pet_dados_t": "Pet que conhece suas leituras",
+      "pet_dados_d": "O pet responde com base nos seus livros, metas e conquistas. Esses dados vão ao Google (Gemini).",
       "ligado": "Ligado",
       "desligado": "Desligado",
       "ligado_desde": "Ligado desde {data}",
@@ -1907,14 +1938,23 @@
       "ia_texto": "Para completar a ficha dos livros e responder, são enviados ao Google (Gemini): o título e o autor dos livros, o texto das suas perguntas e frases soltas (como “parei na 150 do Stoner”), as suas notas e citações, e as fotos de página ou de trecho que você mandar. Não guardamos a pergunta, a resposta nem a foto.",
       "voz_texto": "Para ouvir e responder, o seu áudio e a resposta do pet são enviados ao Google (Gemini). Guardamos só o texto da conversa, por até 90 dias; o áudio não fica conosco.",
       "memoria_texto": "O pet guarda um resumo das conversas para lembrar delas depois. O resumo fica na sua conta e só você o vê.",
+      "pet_dados_l1": "Vai ao Google (Gemini): seus livros, metas e conquistas.",
+      "pet_dados_l2": "Só para maiores de 18 anos.",
+      "pet_dados_l3": "Você desliga quando quiser em Ajustes.",
+      "pet_dados_adiado": "Tudo bem, perguntamos mais tarde.",
+      "ver_enviado": "Ver o que é enviado",
+      "ligando": "Ligando…",
+      "pet_dados_texto": "Para o pet responder sobre você, são enviados ao Google (Gemini), que pode processar fora do Brasil: seu nome de exibição, seus livros, roteiro, progresso, metas, lista de desejos, conquistas, e algumas notas e citações do livro da conversa (cada uma cortada em 280 caracteres). Nunca enviamos e-mail, dados de amigos nem senhas. Só para maiores de 18 anos. Você desliga quando quiser em Ajustes.",
       "rodape_telegram": "Se você usa o Telegram, ele guarda as próprias cópias das suas mensagens: desligar aqui não apaga lá.",
       "aceito": "Aceito e ligar",
       "agora_nao": "Agora não",
+      "ativar": "Ligar",
       "desligar": "Desligar",
       "manter": "Manter ligado",
       "apaga_ia": "Desligar não apaga nada seu: nenhuma pergunta, resposta ou foto é guardada. As fichas voltam a usar só Google Books e Open Library.",
       "apaga_voz": "Desligar apaga as falas da conversa com o pet e as notas de voz guardadas. Sua conta e suas leituras ficam.",
       "apaga_memoria": "Desligar apaga a memória do pet. Sua conta e suas leituras ficam.",
+      "apaga_pet_dados": "Ao desligar, o pet deixa de receber seus livros, metas e notas e volta a responder sem conhecer suas leituras. Nada seu é apagado. Você pode ligar de novo quando quiser.",
       "ligou": "Ligado: {recurso}.",
       "desligou": "Desligado: {recurso}."
     },
@@ -2078,6 +2118,10 @@
         "p_pet": {
           "t": "O pet é opcional",
           "d": "Sem o console, o app funciona igual. Se quiser o bichinho, abra o console pelo convite do painel ou pelos Ajustes."
+        },
+        "p_pet_dados": {
+          "t": "Pet que conhece suas leituras",
+          "d": "Aparece no painel enquanto você não respondeu. Ligar liga o recurso com um toque e registra a data do aceite; Agora não pergunta de novo depois de 5 dias na primeira vez e de 30 dias nas seguintes (vale só neste aparelho). Ver o que é enviado abre o texto completo. Menores de 18 anos não veem. Para desligar depois, use Ajustes."
         },
         "e_busca": {
           "t": "Buscar",
@@ -2273,7 +2317,7 @@
         },
         "j_recursos": {
           "t": "Recursos opcionais",
-          "d": "Cada interruptor liga ou desliga um recurso: perguntas com IA, conversa por voz e memória do pet. Tocar abre um texto que diz o que sai do app e para quem; só liga depois do seu aceite. Desligar vale na hora e apaga o que o recurso tinha guardado."
+          "d": "Cada interruptor liga ou desliga um recurso: perguntas com IA, conversa por voz, memória do pet e pet que conhece suas leituras. Tocar abre um texto que diz o que sai do app e para quem; só liga depois do seu aceite. Desligar vale na hora e, onde o recurso guardava algo, apaga o que tinha guardado."
         },
         "j_animacoes": {
           "t": "Animações",
@@ -2398,6 +2442,10 @@
         "a_aviso": {
           "t": "Continuar ou sair",
           "d": "Continuar libera o uso; Sair só encerra a sessão neste aparelho, sem apagar sua conta nem seus dados salvos. Ao voltar, o aviso aparece de novo."
+        },
+        "j_assistente": {
+          "t": "Assistente do primeiro acesso",
+          "d": "Aparece só se você cancelou o assistente de boas-vindas sem terminar. Continuar volta ao passo em que parou; Marcar como concluído some com este cartão (roteiro, meta e Telegram continuam disponíveis aqui nos Ajustes)."
         }
       }
     },
@@ -2444,6 +2492,7 @@
       "erro_codigo": "Código: {motivo}",
       "erro_codigo_lugar": "Código: {motivo} · {lugar}",
       "sintonizando": "Sintonizando o rádio…",
+      "enviar_gravacao": "Enviar",
       "preparando": "Abrindo o microfone… Se o navegador pedir, libere o microfone.",
       "tentar": "Tentar de novo",
       "sem_conta": "Para falar a nota, entre com a sua conta.",
