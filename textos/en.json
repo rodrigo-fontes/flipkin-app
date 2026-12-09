@@ -2429,6 +2429,7 @@
       "demorando": "This is taking a while. Wait or cancel: your speech stays saved.",
       "erro_codigo": "Code: {motivo}",
       "erro_codigo_lugar": "Code: {motivo} · {lugar}",
+      "sintonizando": "Tuning the radio…",
       "preparando": "Opening the microphone… If the browser asks, allow the microphone.",
       "tentar": "Try again",
       "sem_conta": "To speak the note, sign in to your account.",

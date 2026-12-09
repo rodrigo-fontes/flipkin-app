@@ -2429,6 +2429,7 @@
       "demorando": "Está demorando. Aguarde ou cancele: a sua fala continua guardada.",
       "erro_codigo": "Código: {motivo}",
       "erro_codigo_lugar": "Código: {motivo} · {lugar}",
+      "sintonizando": "Sintonizando o rádio…",
       "preparando": "Abrindo o microfone… Se o navegador pedir, libere o microfone.",
       "tentar": "Tentar de novo",
       "sem_conta": "Para falar a nota, entre com a sua conta.",

@@ -689,19 +689,21 @@ const FASE_FALA = { ovo: 'Ovo', larvinha: 'Larvinha', lagarta: 'Lagarta leitora'
 const VOZ_FASE = { 'bebê': 'ovo', 'criança': 'larvinha', 'adolescente': 'lagarta', 'jovem adulta': 'casulo', 'adulta': 'mariposa', 'adulta sábia': 'sabia', 'idosa': 'campea' };
 const faseDaFala = (f) => tr(FASE_FALA[f.fase] || FASE_FALA[VOZ_FASE[f.estagio]] || (s && s.faseNome) || 'Traça');
 const quandoTxt = (q) => { const d = new Date(q); return d.toLocaleDateString(loc(), { day: '2-digit', month: '2-digit' }) + ' ' + d.toLocaleTimeString(loc(), { hour: '2-digit', minute: '2-digit' }); };
+// #1153: a mesma fala pode chegar com o instante escrito de outro jeito (Z, +00:00, milissegundos): compara o instante, não o texto.
+const mesmaFala = (a, b) => !!a && !!b && (a === b || (Date.parse(a) === Date.parse(b) && !Number.isNaN(Date.parse(a))));
 function atualizarFita() {
   document.getElementById('sFalar').hidden = !(temAcesso() && navigator.mediaDevices && window.MediaRecorder);
   const f = dados && dados.ultimaFala, pg = dados && dados.ultimaPergunta, el = document.getElementById('fita');
-  const mostrar = !!(f && f.quando && temAcesso()) && guarda.ler('fitaFechada') !== f.quando;   // "esconder" vale até chegar outra fala
+  const mostrar = !!(f && f.quando && temAcesso()) && !mesmaFala(guarda.ler('fitaFechada'), f.quando);   // "esconder" vale até chegar outra fala
   const reabrir = document.getElementById('fReabrir'); reabrir.hidden = !(f && f.quando && temAcesso()) || mostrar;   // escondida: um botão discreto traz de volta
   if (el.hidden === mostrar) { el.hidden = !mostrar; requestAnimationFrame(() => { try { caber(); } catch (e) { /* ainda montando */ } }); }
   if (!mostrar) return;
-  const ouvida = guarda.ler('falaVista') === f.quando || (falaAudio && falaQuando === f.quando && !falaAudio.paused);   // a fala só aparece depois de ouvida (surpresa)
+  const ouvida = mesmaFala(guarda.ler('falaVista'), f.quando) || (falaAudio && mesmaFala(falaQuando, f.quando) && !falaAudio.paused);   // a fala só aparece depois de ouvida (surpresa)
   document.getElementById('fInfo').textContent = faseDaFala(f) + ' · ' + quandoTxt(f.quando) + ' · ' + (ouvida ? '“' + (f.texto || '') + '”' : tr('nova! toque ▶ para ouvir'));
-  document.getElementById('fNova').hidden = guarda.ler('falaVista') === f.quando;
+  document.getElementById('fNova').hidden = mesmaFala(guarda.ler('falaVista'), f.quando);
   const temEnv = !!((pg && pg.quando) || envBlob), eL = document.getElementById('eLinha');
   if (eL.hidden === temEnv) { eL.hidden = !temEnv; requestAnimationFrame(() => { try { caber(); } catch (e) { /* ainda montando */ } }); }
-  preBaixar('1', f.quando, 'fPlay', guarda.ler('falaVista') === f.quando);
+  preBaixar('1', f.quando, 'fPlay', mesmaFala(guarda.ler('falaVista'), f.quando));
   if (pg && pg.quando && !envBlob) preBaixar('enviado', pg.quando, 'ePlay', true);
   if (temEnv) document.getElementById('eInfo').textContent = tr('você · ') + quandoTxt((pg && pg.quando) || f.quando) + ' · “' + ((pg && pg.texto) || f.pergunta || '') + '”';
 }
@@ -1070,10 +1072,10 @@ async function comecarGravar() {
   const t0 = Date.now(); diag('aperta FALAR', { sessao: navigator.audioSession ? navigator.audioSession.type : '-' });
   // O bip toca na hora, com a sessão em automático e o contexto ligado no toque; o microfone só abre quando ele acaba (#1145).
   sessaoAudio('auto'); somGravador('grava');
-  bFalar.classList.add('gravando');
+  bFalar.classList.add('sintonizando');                           // #1159: ainda NÃO está gravando; 'gravando' só quando o microfone captar de verdade
   balao.classList.remove('on'); posBalao();
   ondaHist = []; gravaEl.classList.remove('cancelar'); gravaEl.classList.add('abrindo'); gravaEl.hidden = false; posGrava();
-  gravaTempo.textContent = tr('abrindo…'); document.getElementById('gravaDica').textContent = tr('Abrindo o microfone…');
+  gravaTempo.textContent = ''; document.getElementById('gravaDica').textContent = tr('Sintonizando o rádio…');
   try {
     // #1145: no iPhone, trocar a sessão para "play-and-record" no mesmo instante corta o bipe (ele sairia mudo ou pela metade).
     // Por isso a sessão e o microfone só vêm DEPOIS de o som de início acabar (assim ele também não entra na gravação).
@@ -1090,14 +1092,14 @@ async function comecarGravar() {
       ctxAudio();
       analisador = audio.createAnalyser(); analisador.fftSize = 512; audio.createMediaStreamSource(stream).connect(analisador);
     } catch (e) { analisador = null; }
-    gravador.start(); inicioGrav = Date.now(); conversando = true; diag('gravando', { abrir_ms: inicioGrav - t0, tipo: gravador.mimeType || '' });
+    gravador.start(); inicioGrav = Date.now(); conversando = true; bFalar.classList.remove('sintonizando'); bFalar.classList.add('gravando'); diag('gravando', { abrir_ms: inicioGrav - t0, tipo: gravador.mimeType || '' });
     gravaEl.classList.remove('abrindo');
     document.getElementById('gravaDica').textContent = modoToque ? tr('Fale agora · toque de novo para enviar') : tr('Fale agora · solte para enviar · arraste para o lado para cancelar');
     try { if (navigator.vibrate) navigator.vibrate(15); } catch (e) { /* sem vibração */ }
     cancelAnimationFrame(ondaRaf); desenharOnda();
     limiteGrav = setTimeout(pararGravar, 30000);                  // no máximo 30 segundos
   } catch (e) {
-    pedindoGravar = false; sessaoAudio('auto'); gravador = null; bFalar.classList.remove('gravando'); diag('erro microfone', { nome: (e && e.name) || '', msg: String((e && e.message) || '').slice(0, 100) }); gravaEl.hidden = true; gravaEl.classList.remove('abrindo');
+    pedindoGravar = false; sessaoAudio('auto'); gravador = null; bFalar.classList.remove('gravando', 'sintonizando'); diag('erro microfone', { nome: (e && e.name) || '', msg: String((e && e.message) || '').slice(0, 100) }); gravaEl.hidden = true; gravaEl.classList.remove('abrindo');
     aviso(e && e.name === 'NotAllowedError' ? tr('O microfone está bloqueado para o app. Libere em Ajustes › Apps › Safari › Microfone e abra o app de novo.')
       : tr('Não consegui ligar o microfone agora (') + ((e && e.name) || tr('erro')) + tr('). Feche e abra o app.'), 12);
   }
@@ -1105,7 +1107,7 @@ async function comecarGravar() {
 function pararGravar(cancelar) {
   clearTimeout(limiteGrav);
   if (!gravador) {                                                // soltou durante o bip de início
-    if (pedindoGravar) { pedindoGravar = false; bFalar.classList.remove('gravando'); gravaEl.hidden = true; gravaEl.classList.remove('abrindo'); }
+    if (pedindoGravar) { pedindoGravar = false; bFalar.classList.remove('gravando', 'sintonizando'); gravaEl.hidden = true; gravaEl.classList.remove('abrindo'); }
     return;
   }
   bFalar.classList.remove('gravando'); diag('solta', { gravou_ms: Date.now() - inicioGrav, cancelar: !!cancelar });
