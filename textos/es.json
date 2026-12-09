@@ -722,7 +722,7 @@
       "console": "CONSOLA",
       "painel": "PANEL",
       "estante": "ESTANTERÍA",
-      "roteiro": "PLAN",
+      "roteiro": "REPISA",
       "mapa": "MAPA",
       "mais": "MÁS",
       "usando": "EN USO",
@@ -808,8 +808,8 @@
       "registrar": "Desde cualquier pantalla: di en qué página paraste. Tarda cinco segundos.",
       "estante_t": "ESTANTERÍA",
       "estante": "Todos tus libros: leídos, leyendo, por leer, pausados y deseos.",
-      "roteiro_t": "PLANES",
-      "roteiro": "Una lista de libros con plazo. FlipKin calcula el ritmo para llegar.",
+      "roteiro_t": "REPISA",
+      "roteiro": "Aquí están tus cartuchos. Cada uno trae un plan: una lista de libros con plazo. FlipKin calcula el ritmo para llegar.",
       "mapa_t": "MAPA",
       "mapa": "Cada libro leído sella el país del autor en tu pasaporte.",
       "numeros_t": "NÚMEROS",
@@ -850,7 +850,7 @@
       "titulo": "No se pudo armar esta pantalla",
       "texto": "No se perdió nada. Elige adónde ir; si se repite, envía el código de abajo.",
       "codigo": "Código: {codigo}",
-      "roteiro": "Mis planes",
+      "roteiro": "Mi repisa",
       "painel": "Inicio"
     },
     "geral": {
@@ -934,27 +934,27 @@
       "cancelar": "Cancelar",
       "fechar": "Cerrar",
       "confirmar_titulo": "¿Mover a la papelera?",
-      "confirmar_texto": "El plan sale de la estantería, con {livros} sin leer. Queda en la papelera {dias} días y se puede restaurar. Lo que ya leíste sigue contando.",
-      "atual_aviso": "Este es tu plan actual. Instala otro plan antes de mover este a la papelera.",
-      "colocado": "{nome} está en la papelera.",
+      "confirmar_texto": "El cartucho sale de la repisa, con {livros} sin leer. Queda en la papelera {dias} días y se puede restaurar. Lo que ya leíste sigue contando.",
+      "atual_aviso": "Este cartucho está en la consola. Instala otro cartucho antes de moverlo a la papelera.",
+      "colocado": "¡Listo! Cartucho {nome} en la papelera. Si lo restauras, vuelve a la repisa.",
       "desfazer": "DESHACER",
       "abrir": "Papelera ({n})",
       "titulo": "Papelera",
-      "explica": "Los planes quedan aquí {dias} días y luego se borran para siempre. Los libros y lo que leíste quedan en tu estantería.",
+      "explica": "Los cartuchos quedan aquí {dias} días y luego se borran para siempre. Los libros y lo que leíste quedan en tu estantería.",
       "restam": "{n} días restantes",
       "vazia": "La papelera está vacía.",
       "restaurar": "Restaurar",
       "apagar_de_vez": "Borrar para siempre",
-      "restaurado": "{nome} volvió a la estantería.",
+      "restaurado": "¡Listo! Cartucho {nome} de vuelta en la repisa.",
       "apagar_titulo": "¿Borrar para siempre?",
-      "apagar_texto": "El plan y su cartucho se borrarán y no se puede volver atrás. Los libros y lo que leíste quedan en tu estantería, como sueltos.",
+      "apagar_texto": "El cartucho y su plan se borrarán y no se puede volver atrás. Los libros y lo que leíste quedan en tu estantería, como sueltos.",
       "apagar_instrucao": "Para confirmar, escribe {palavra}.",
       "palavra": "BORRAR",
       "palavra_errada": "Escribe la palabra exactamente para confirmar.",
-      "apagado": "Plan borrado.",
-      "falhou_colocar": "No pude mover {nome} a la papelera ahora. No se perdió nada; inténtalo de nuevo.",
-      "falhou_restaurar": "No pude restaurar {nome} ahora. No se perdió nada; inténtalo de nuevo.",
-      "falhou_apagar": "No pude borrar el plan ahora. No se borró nada; inténtalo de nuevo."
+      "apagado": "Cartucho borrado.",
+      "falhou_colocar": "No pude mover el cartucho {nome} a la papelera ahora. No se perdió nada; inténtalo de nuevo.",
+      "falhou_restaurar": "No pude restaurar el cartucho {nome} ahora. No se perdió nada; inténtalo de nuevo.",
+      "falhou_apagar": "No pude borrar el cartucho ahora. No se borró nada; inténtalo de nuevo."
     },
     "roteiro": {
       "titulo": "Plan",
@@ -972,22 +972,22 @@
       "subir": "Subir",
       "descer": "Bajar",
       "instalar": "Instalar",
-      "instalar_titulo": "Instalar este plan",
-      "instalar_texto": "Este pasa a ser tu plan actual. {atual} queda guardado en la estantería, con todo lo que leíste.",
+      "instalar_titulo": "Instalar este cartucho",
+      "instalar_texto": "Este cartucho entra en la consola y su plan pasa a ser el actual. {atual} vuelve a la repisa, con todo lo que leíste.",
       "instalar_nao_avisar": "No avisar de nuevo",
       "instalar_confirmar": "Instalar",
       "instalar_cancelar": "Ahora no",
       "atual": "ACTUAL",
-      "instalado": "{nome} está en la consola. Es tu plan actual.",
+      "instalado": "¡Listo! Cartucho {nome} instalado: ahora corre en la consola. El anterior volvió a la repisa.",
       "instalando": "Instalando…",
       "desfazer": "DESHACER",
-      "desfeito": "Volviste a {nome}.",
-      "falhou": "No pude instalar {nome} en la consola. Nada cambió.",
+      "desfeito": "¡Deshecho! Cartucho {nome} de vuelta en la consola. El otro volvió a la repisa.",
+      "falhou": "No pude instalar el cartucho {nome} en la consola. Nada cambió.",
       "tentar_de_novo": "REINTENTAR",
       "novo": "Nuevo plan",
       "no_console": "Cartucho en la consola",
       "edicao_especial": "Edición especial",
-      "voltar_a_este": "Volver a este plan"
+      "voltar_a_este": "Volver a este cartucho"
     },
     "novo": {
       "titulo": "Nuevo plan",
@@ -1362,7 +1362,7 @@
       "quem": "Telegram, si usas el bot. Google (Gemini), solo si usas voz, foto o una pregunta a la IA. Resend, para los correos de entrada.",
       "prazo_t": "Cuánto tiempo los guarda cada uno",
       "p_supabase": "Supabase: mientras exista tu cuenta.",
-      "p_lixeira": "Papelera de planes: un plan enviado a la papelera se guarda por 60 días y luego se borra para siempre (antes, si lo borras tú).",
+      "p_lixeira": "Papelera de cartuchos: un cartucho enviado a la papelera se guarda por 60 días y luego se borra para siempre (antes, si lo borras tú).",
       "p_gemini": "Google Gemini: hasta 55 días, solo para detectar abusos y cumplir la ley, sin usarlos para entrenar modelos.",
       "p_telegram": "Telegram: hasta que borres los mensajes o la cuenta, según la política del propio Telegram.",
       "p_resend": "Resend: 30 días de historial de los correos.",
@@ -1455,10 +1455,10 @@
       "de": "de: {nome}",
       "anonimo": "Alguien",
       "livros_n": "{n} libros",
-      "guardar": "Guardar en la estantería",
+      "guardar": "Guardar en la repisa",
       "recusar": "Rechazar",
       "bloquear": "Rechazar y bloquear",
-      "guardado": "Cartucho guardado en tu estantería.",
+      "guardado": "¡Listo! Cartucho guardado en tu repisa.",
       "fora": "{n} libros ya estaban en otro plan tuyo y quedaron fuera.",
       "recusado": "Cartucho rechazado.",
       "bloqueado": "Rechazado. Esa persona ya no puede enviarte cartuchos.",
@@ -1974,7 +1974,7 @@
     },
     "aviso": {
       "titulo": "Avisos",
-      "instalar_texto": "Al instalar un plan, la app avisa que pasa a ser el actual.",
+      "instalar_texto": "Al instalar un cartucho, la app avisa que su plan pasa a ser el actual.",
       "instalar_ligar": "Volver a avisar",
       "instalar_desligar": "No avisar más",
       "falhou": "No pude guardar esa elección ahora."
@@ -2052,8 +2052,8 @@
           "intro": "Todos tus libros en un solo lugar: los que leíste, estás leyendo, quieres leer o pausaste."
         },
         "roteiro": {
-          "t": "Plan",
-          "intro": "Un plan es una lista de libros con plazo. FlipKin calcula el ritmo para que llegues."
+          "t": "Repisa",
+          "intro": "La repisa guarda tus cartuchos. Cada cartucho trae un plan: una lista de libros con plazo. FlipKin calcula el ritmo para que llegues."
         },
         "roteiro_cartucho": {
           "t": "Cartucho",
@@ -2190,8 +2190,8 @@
           "d": "Muestra, por unidad, solo lo que marcaste o grabaste en este plan: fragmentos, notas y notas de voz. Queda solo contigo."
         },
         "r_instalar": {
-          "t": "Instalar plan",
-          "d": "Instalar convierte este en el plan actual. El anterior queda en la estantería con todo lo que leíste. Puedes apagar el aviso en Ajustes."
+          "t": "Instalar cartucho",
+          "d": "Instalar pone este cartucho en la consola y su plan pasa a ser el actual. El anterior vuelve a la repisa, con todo lo que leíste. Puedes apagar el aviso en Ajustes."
         },
         "r_novo": {
           "t": "Nuevo plan",
@@ -2199,7 +2199,7 @@
         },
         "r_lixeira": {
           "t": "Papelera",
-          "d": "El botón Papelera, con icono y nombre, justo debajo de tus planes, abre los planes borrados. Se quedan guardadas {dias} días y cualquiera se puede restaurar; después desaparecen del todo. Para tirar un plan, usa el botón rojo Tirar a la basura del cartucho. También puedes borrarla antes del todo desde la propia papelera. El botón solo aparece cuando hay un plan o algo en la papelera."
+          "d": "El botón Papelera, con icono y nombre, justo debajo de tus cartuchos, abre los cartuchos borrados. Se quedan guardados {dias} días y cualquiera se puede restaurar (vuelve a la repisa); después desaparecen del todo. Para tirar un cartucho, usa el botón rojo Tirar a la basura del cartucho. También puedes borrarlo antes del todo desde la propia papelera. El botón solo aparece cuando hay un cartucho o algo en la papelera."
         },
         "r_enviar": {
           "t": "Enviar este cartucho",
@@ -2207,7 +2207,7 @@
         },
         "r_receber": {
           "t": "Recibir cartuchos",
-          "d": "En Recibidos están las cajas que enviaron los amigos: guárdala en la estantería, recházala, o recházala y bloquea a quien la envió. Mi código de amigo es lo que das para recibir. El sonido se puede activar o apagar en la caja."
+          "d": "En Recibidos están las cajas que enviaron los amigos: guárdala en la repisa, recházala, o recházala y bloquea a quien la envió. Mi código de amigo es lo que das para recibir. El sonido se puede activar o apagar en la caja."
         },
         "n_nome": {
           "t": "Paso 1 · Nombre",
@@ -2351,7 +2351,7 @@
         },
         "j_avisos": {
           "t": "Avisos",
-          "d": "Activa o desactiva el aviso que da la app antes de instalar un plan como el actual."
+          "d": "Activa o desactiva el aviso que da la app antes de instalar un cartucho en la consola."
         },
         "j_instalar": {
           "t": "Instalar la app",
@@ -2363,7 +2363,7 @@
         },
         "g_menu": {
           "t": "Menú",
-          "d": "La barra con Panel, Estantería, Plan y Mapa lleva a cada parte de la app. En el móvil, Más guarda Mural, Notas, Logros y Ajustes; en el ordenador están en el menú lateral."
+          "d": "La barra con Panel, Estantería, Repisa y Mapa lleva a cada parte de la app. En el móvil, Más guarda Mural, Notas, Logros y Ajustes; en el ordenador están en el menú lateral."
         },
         "g_conta": {
           "t": "Tu cuenta",
@@ -2383,7 +2383,7 @@
         },
         "c_acoes": {
           "t": "Seguir leyendo y Ver los libros",
-          "d": "Seguir leyendo abre el registro de lectura del libro en curso. Ver los libros baja hasta la lista. Editar plan, Enviar cartucho y Instalar plan completan la columna."
+          "d": "Seguir leyendo abre el registro de lectura del libro en curso. Ver los libros baja hasta la lista. Editar plan, Enviar cartucho e Instalar cartucho completan la columna."
         },
         "c_livros": {
           "t": "Libros del plan",
@@ -2467,7 +2467,7 @@
       "neste": "EN ESTE PLAN",
       "continuar": "SEGUIR LEYENDO",
       "ver_livros": "VER LOS LIBROS",
-      "colocar": "INSTALAR PLAN",
+      "colocar": "INSTALAR CARTUCHO",
       "nota": "Enviar cartucho manda una copia del plan, sin tus lecturas, a otra persona."
     },
     "google": {

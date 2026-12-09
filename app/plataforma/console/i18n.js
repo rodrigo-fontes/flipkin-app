@@ -176,6 +176,9 @@
       // Microfone, conversa e players
       '✓ Enviando…': '✓ Sending…',
       'Ouvindo e pensando…': 'Listening and thinking…',
+      'Pensando…': 'Thinking…',
+      'Falando…': 'Speaking…',
+      'ainda trabalhando…': 'still working…',
       'Obrigada! Agora é só segurar MIC 🎙': 'Thank you! Now just hold MIC 🎙',
       'Sem microfone eu não te ouço. Dá para liberar depois nos Ajustes do aparelho.': "Without a microphone I can't hear you. You can allow it later in the device Settings.",
       'abrindo…': 'opening…',
@@ -574,6 +577,9 @@
       // Microfone, conversa e players
       '✓ Enviando…': '✓ Enviando…',
       'Ouvindo e pensando…': 'Escuchando y pensando…',
+      'Pensando…': 'Pensando…',
+      'Falando…': 'Hablando…',
+      'ainda trabalhando…': 'todavía trabajando…',
       'Obrigada! Agora é só segurar MIC 🎙': '¡Gracias! Ahora solo mantén MIC 🎙',
       'Sem microfone eu não te ouço. Dá para liberar depois nos Ajustes do aparelho.': 'Sin micrófono no te oigo. Puedes permitirlo luego en los Ajustes del dispositivo.',
       'abrindo…': 'abriendo…',

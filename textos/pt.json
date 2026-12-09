@@ -722,7 +722,7 @@
       "console": "CONSOLE",
       "painel": "PAINEL",
       "estante": "ESTANTE",
-      "roteiro": "ROTEIRO",
+      "roteiro": "PRATELEIRA",
       "mapa": "MAPA",
       "mais": "MAIS",
       "usando": "USANDO",
@@ -808,8 +808,8 @@
       "registrar": "De qualquer tela: diga em que página parou. Leva cinco segundos.",
       "estante_t": "ESTANTE",
       "estante": "Todos os seus livros: lidos, lendo, a ler, parados e desejos.",
-      "roteiro_t": "ROTEIROS",
-      "roteiro": "Uma lista de livros com prazo. O FlipKin calcula o ritmo para você chegar lá.",
+      "roteiro_t": "PRATELEIRA",
+      "roteiro": "Aqui ficam os seus cartuchos. Cada um traz um roteiro: uma lista de livros com prazo. O FlipKin calcula o ritmo para você chegar lá.",
       "mapa_t": "MAPA",
       "mapa": "Cada livro lido carimba o país do autor no seu passaporte.",
       "numeros_t": "NÚMEROS",
@@ -850,7 +850,7 @@
       "titulo": "Não deu para montar esta tela",
       "texto": "Nada foi perdido. Escolha para onde ir; se repetir, mande o código abaixo.",
       "codigo": "Código: {codigo}",
-      "roteiro": "Meus roteiros",
+      "roteiro": "Minha prateleira",
       "painel": "Painel"
     },
     "geral": {
@@ -934,27 +934,27 @@
       "cancelar": "Cancelar",
       "fechar": "Fechar",
       "confirmar_titulo": "Colocar na lixeira?",
-      "confirmar_texto": "O roteiro sai da estante, com {livros} ainda não lidos. Fica na lixeira por {dias} dias e dá para restaurar. O que você já leu continua contando.",
-      "atual_aviso": "Este é o seu roteiro atual. Instale outro roteiro antes de colocar este na lixeira.",
-      "colocado": "{nome} está na lixeira.",
+      "confirmar_texto": "O cartucho sai da prateleira, com {livros} ainda não lidos. Fica na lixeira por {dias} dias e dá para restaurar. O que você já leu continua contando.",
+      "atual_aviso": "Este cartucho está no console. Instale outro cartucho antes de colocar este na lixeira.",
+      "colocado": "Pronto! Cartucho {nome} na lixeira. Se restaurar, ele volta para a prateleira.",
       "desfazer": "DESFAZER",
       "abrir": "Lixeira ({n})",
       "titulo": "Lixeira",
-      "explica": "Os roteiros ficam aqui por {dias} dias e depois são apagados de vez. Os livros e o que você leu ficam na sua estante.",
+      "explica": "Os cartuchos ficam aqui por {dias} dias e depois são apagados de vez. Os livros e o que você leu ficam na sua estante.",
       "restam": "{n} dias restantes",
       "vazia": "A lixeira está vazia.",
       "restaurar": "Restaurar",
       "apagar_de_vez": "Apagar de vez",
-      "restaurado": "{nome} voltou para a estante.",
+      "restaurado": "Pronto! Cartucho {nome} de volta na prateleira.",
       "apagar_titulo": "Apagar de vez?",
-      "apagar_texto": "O roteiro e o cartucho dele serão apagados e não dá para voltar. Os livros e o que você leu ficam na estante, como avulsos.",
+      "apagar_texto": "O cartucho e o roteiro dele serão apagados e não dá para voltar. Os livros e o que você leu ficam na estante, como avulsos.",
       "apagar_instrucao": "Para confirmar, digite {palavra}.",
       "palavra": "APAGAR",
       "palavra_errada": "Digite a palavra exatamente para confirmar.",
-      "apagado": "Roteiro apagado.",
-      "falhou_colocar": "Não consegui colocar {nome} na lixeira agora. Nada foi perdido; tente de novo.",
-      "falhou_restaurar": "Não consegui restaurar {nome} agora. Nada foi perdido; tente de novo.",
-      "falhou_apagar": "Não consegui apagar o roteiro agora. Nada foi apagado; tente de novo."
+      "apagado": "Cartucho apagado.",
+      "falhou_colocar": "Não consegui colocar o cartucho {nome} na lixeira agora. Nada foi perdido; tente de novo.",
+      "falhou_restaurar": "Não consegui restaurar o cartucho {nome} agora. Nada foi perdido; tente de novo.",
+      "falhou_apagar": "Não consegui apagar o cartucho agora. Nada foi apagado; tente de novo."
     },
     "roteiro": {
       "titulo": "Roteiro",
@@ -972,22 +972,22 @@
       "subir": "Subir",
       "descer": "Descer",
       "instalar": "Instalar",
-      "instalar_titulo": "Instalar este roteiro",
-      "instalar_texto": "Este vira o seu roteiro atual. {atual} fica guardado na estante, com tudo o que você leu.",
+      "instalar_titulo": "Instalar este cartucho",
+      "instalar_texto": "Este cartucho vai para o console e o roteiro dele vira o atual. {atual} volta para a prateleira, com tudo o que você leu.",
       "instalar_nao_avisar": "Não avisar de novo",
       "instalar_confirmar": "Instalar",
       "instalar_cancelar": "Agora não",
       "atual": "ATUAL",
-      "instalado": "{nome} está no console. É o seu roteiro atual.",
+      "instalado": "Pronto! Cartucho {nome} instalado: agora ele roda no console. O anterior voltou para a prateleira.",
       "instalando": "Instalando…",
       "desfazer": "DESFAZER",
-      "desfeito": "Voltou para {nome}.",
-      "falhou": "Não consegui instalar {nome} no console. Nada mudou.",
+      "desfeito": "Desfeito! Cartucho {nome} de volta no console. O outro voltou para a prateleira.",
+      "falhou": "Não consegui instalar o cartucho {nome} no console. Nada mudou.",
       "tentar_de_novo": "TENTAR DE NOVO",
       "novo": "Novo roteiro",
       "no_console": "Cartucho no console",
       "edicao_especial": "Edição especial",
-      "voltar_a_este": "Voltar a este roteiro"
+      "voltar_a_este": "Voltar a este cartucho"
     },
     "novo": {
       "titulo": "Novo roteiro",
@@ -1362,7 +1362,7 @@
       "quem": "O Telegram, se você usa o bot. O Google (Gemini), só se você usar voz, foto ou uma pergunta à IA. O Resend, para os e-mails de entrada.",
       "prazo_t": "Por quanto tempo cada um guarda",
       "p_supabase": "Supabase: enquanto a sua conta existir.",
-      "p_lixeira": "Lixeira de roteiros: um roteiro colocado na lixeira fica guardado por 60 dias e depois é apagado de vez (ou antes, se você apagar).",
+      "p_lixeira": "Lixeira de cartuchos: um cartucho colocado na lixeira fica guardado por 60 dias e depois é apagado de vez (ou antes, se você apagar).",
       "p_gemini": "Google Gemini: até 55 dias, só para detectar abuso e cumprir a lei, sem usar para treinar modelos.",
       "p_telegram": "Telegram: até você apagar as mensagens ou a conta, pela política do próprio Telegram.",
       "p_resend": "Resend: 30 dias de histórico dos e-mails.",
@@ -1455,10 +1455,10 @@
       "de": "de: {nome}",
       "anonimo": "Alguém",
       "livros_n": "{n} livros",
-      "guardar": "Guardar na estante",
+      "guardar": "Guardar na prateleira",
       "recusar": "Recusar",
       "bloquear": "Recusar e bloquear",
-      "guardado": "Cartucho guardado na sua estante.",
+      "guardado": "Pronto! Cartucho guardado na sua prateleira.",
       "fora": "{n} livros já estavam em outro roteiro seu e ficaram de fora.",
       "recusado": "Cartucho recusado.",
       "bloqueado": "Recusado. Essa pessoa não consegue mais te enviar cartuchos.",
@@ -1974,7 +1974,7 @@
     },
     "aviso": {
       "titulo": "Avisos",
-      "instalar_texto": "Ao instalar um roteiro, o app avisa que ele passa a ser o atual.",
+      "instalar_texto": "Ao instalar um cartucho, o app avisa que o roteiro dele passa a ser o atual.",
       "instalar_ligar": "Voltar a avisar",
       "instalar_desligar": "Não avisar mais",
       "falhou": "Não consegui guardar essa escolha agora."
@@ -2052,8 +2052,8 @@
           "intro": "Todos os seus livros num só lugar: os que você leu, está lendo, quer ler e os que pausou."
         },
         "roteiro": {
-          "t": "Roteiro",
-          "intro": "Um roteiro é uma lista de livros com prazo. O FlipKin calcula o ritmo para você chegar lá."
+          "t": "Prateleira",
+          "intro": "A prateleira guarda os seus cartuchos. Cada cartucho traz um roteiro: uma lista de livros com prazo. O FlipKin calcula o ritmo para você chegar lá."
         },
         "roteiro_cartucho": {
           "t": "Cartucho",
@@ -2190,8 +2190,8 @@
           "d": "Mostra, por unidade, só o que você marcou ou gravou neste roteiro: trechos, notas e notas de voz. Fica só com você."
         },
         "r_instalar": {
-          "t": "Instalar roteiro",
-          "d": "Instalar faz deste o roteiro atual. O anterior fica guardado na estante, com tudo o que você leu. O aviso pode ser desligado em Ajustes."
+          "t": "Instalar cartucho",
+          "d": "Instalar põe este cartucho no console e o roteiro dele vira o atual. O anterior volta para a prateleira, com tudo o que você leu. O aviso pode ser desligado em Ajustes."
         },
         "r_novo": {
           "t": "Novo roteiro",
@@ -2199,7 +2199,7 @@
         },
         "r_lixeira": {
           "t": "Lixeira",
-          "d": "O botão Lixeira, com ícone e nome, logo abaixo dos roteiros, abre os roteiros apagados. Eles ficam guardados por {dias} dias e dá para restaurar qualquer um; depois somem de vez. Para jogar um roteiro fora, use o botão vermelho Jogar no lixo do cartucho. Dá também para apagar de vez antes, na própria lixeira. O botão só aparece quando há um roteiro ou algo na lixeira."
+          "d": "O botão Lixeira, com ícone e nome, logo abaixo dos cartuchos, abre os cartuchos apagados. Eles ficam guardados por {dias} dias e dá para restaurar qualquer um (ele volta para a prateleira); depois somem de vez. Para jogar um cartucho fora, use o botão vermelho Jogar no lixo do cartucho. Dá também para apagar de vez antes, na própria lixeira. O botão só aparece quando há um cartucho ou algo na lixeira."
         },
         "r_enviar": {
           "t": "Enviar este cartucho",
@@ -2207,7 +2207,7 @@
         },
         "r_receber": {
           "t": "Receber cartuchos",
-          "d": "Em Recebidos ficam as caixas que amigos mandaram: guarde na estante, recuse, ou recuse e bloqueie quem enviou. Meu código de amigo é o que você passa para receber. O som pode ser ligado ou desligado na caixa."
+          "d": "Em Recebidos ficam as caixas que amigos mandaram: guarde na prateleira, recuse, ou recuse e bloqueie quem enviou. Meu código de amigo é o que você passa para receber. O som pode ser ligado ou desligado na caixa."
         },
         "n_nome": {
           "t": "Passo 1 · Nome",
@@ -2351,7 +2351,7 @@
         },
         "j_avisos": {
           "t": "Avisos",
-          "d": "Liga ou desliga o aviso que o app dá antes de instalar um roteiro como o atual."
+          "d": "Liga ou desliga o aviso que o app dá antes de instalar um cartucho no console."
         },
         "j_instalar": {
           "t": "Instalar o app",
@@ -2363,7 +2363,7 @@
         },
         "g_menu": {
           "t": "Menu",
-          "d": "A barra com Painel, Estante, Roteiro e Mapa leva a cada parte do app. No celular, Mais guarda Mural, Notas, Conquistas e Ajustes; no computador eles ficam no menu lateral."
+          "d": "A barra com Painel, Estante, Prateleira e Mapa leva a cada parte do app. No celular, Mais guarda Mural, Notas, Conquistas e Ajustes; no computador eles ficam no menu lateral."
         },
         "g_conta": {
           "t": "Sua conta",
@@ -2383,7 +2383,7 @@
         },
         "c_acoes": {
           "t": "Continuar lendo e Ver os livros",
-          "d": "Continuar lendo abre o registro de leitura do livro em andamento. Ver os livros desce a página até a lista. Editar roteiro, Enviar cartucho e Instalar roteiro completam a coluna."
+          "d": "Continuar lendo abre o registro de leitura do livro em andamento. Ver os livros desce a página até a lista. Editar roteiro, Enviar cartucho e Instalar cartucho completam a coluna."
         },
         "c_livros": {
           "t": "Livros do roteiro",
@@ -2467,7 +2467,7 @@
       "neste": "NESTE ROTEIRO",
       "continuar": "CONTINUAR LENDO",
       "ver_livros": "VER OS LIVROS",
-      "colocar": "INSTALAR ROTEIRO",
+      "colocar": "INSTALAR CARTUCHO",
       "nota": "Enviar cartucho manda uma cópia do roteiro, sem as suas leituras, para outra pessoa."
     },
     "google": {
