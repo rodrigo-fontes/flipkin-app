@@ -832,6 +832,8 @@
     "console": {
       "recolher": "Collapse the console",
       "expandir": "Expand the console",
+      "carregando": "Loading the console…",
+      "falhou": "The console did not load. Reload the page.",
       "estado_ligado": "Console on",
       "estado_desligado": "Console off",
       "estado_sem_pilhas": "Console without batteries",

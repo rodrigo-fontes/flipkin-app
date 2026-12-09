@@ -1,22 +1,23 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=31afcde';
-import * as D from './dados.js?v=31afcde';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=31afcde';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=31afcde';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=31afcde';
-import { animacoesLigadas } from './animacoes.mjs?v=31afcde';
-import { sonsLigados } from './sons.mjs?v=31afcde';
-import { esc } from './ui.js?v=31afcde';
-import { logoHtml } from '../marca/logo.mjs?v=31afcde';
-import * as R from './roteiro_rascunho.mjs?v=31afcde';
-import { LUGAR_OK } from './falha_codigo.mjs?v=31afcde';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=31afcde';
-import { ESPECIES } from '../../pets/especies.mjs?v=31afcde';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=31afcde';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=31afcde';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=31afcde';
-import { VERSAO_APP } from './versoes.mjs?v=31afcde';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=1ce6a88';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=1ce6a88';
+import * as D from './dados.js?v=1ce6a88';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=1ce6a88';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=1ce6a88';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=1ce6a88';
+import { animacoesLigadas } from './animacoes.mjs?v=1ce6a88';
+import { sonsLigados } from './sons.mjs?v=1ce6a88';
+import { esc } from './ui.js?v=1ce6a88';
+import { logoHtml } from '../marca/logo.mjs?v=1ce6a88';
+import * as R from './roteiro_rascunho.mjs?v=1ce6a88';
+import { LUGAR_OK } from './falha_codigo.mjs?v=1ce6a88';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=1ce6a88';
+import { ESPECIES } from '../../pets/especies.mjs?v=1ce6a88';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=1ce6a88';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=1ce6a88';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=1ce6a88';
+import { VERSAO_APP } from './versoes.mjs?v=1ce6a88';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -383,7 +384,7 @@ export function retrospectiva(E, anoEscolhido) {
 }
 // Estado do console, sempre à vista (pedido do Rodrigo, 06/12): no estojo, sem pilhas, desligado ou ligado.
 const estadoConsole = (E) => (!E.console.usar ? 'guardado' : !E.console.pilhas ? 'sem_pilhas' : E.console.ligado ? 'ligado' : 'desligado');
-const consoleChip = (E) => { const e = estadoConsole(E); const nome = t('app.console.estado_' + e); return `<div class="cons-estado" data-estado="${e}" role="status" title="${esc(nome)}"><i aria-hidden="true"></i><span>${esc(nome)}</span></div>`; };
+const consoleChip = (E) => { const e = estadoConsole(E); const sit = situacaoConsole(); const nome = t(chaveChip(e, sit)); return `<div class="cons-estado" data-estado="${estadoChip(e, sit)}" role="status" title="${esc(nome)}"><i aria-hidden="true"></i><span>${esc(nome)}</span></div>`; };
 export function abas(E, aba, sub) {
   const sel = (k) => (MAIS.includes(k) ? aba === 'mais' && sub === k : aba === k);
   if (forma === 'web') {

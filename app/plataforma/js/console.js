@@ -2,9 +2,9 @@
 // no git deste repositório desde a #254; nasceu do roteiro-de-leitura-bot) carregada dentro do app.
 // Sem pilhas, ele abre de costas, com as 4 pilhas AA na mesa; tocar nelas põe uma de cada vez, a tampa fecha devagar e ele
 // desvira (virarConsole, a animação dele), desligado. O switch OFF/ON dele liga (acorda) e desliga (hiberna) o pet.
-import * as D from './dados.js?v=31afcde';
-import { t } from './textos.js?v=31afcde';
-import { $, esc, espera, dica, tirarDica, som } from './ui.js?v=31afcde';
+import * as D from './dados.js?v=1ce6a88';
+import { t } from './textos.js?v=1ce6a88';
+import { $, esc, espera, dica, tirarDica, som } from './ui.js?v=1ce6a88';
 
 const CSS_PILHAS = `
 .game .costas .tampa{transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity .6s}
@@ -26,6 +26,7 @@ const CSS_PILHAS = `
 .compart .aa.invertida{transform:rotate(180deg)}`;
 const pilhaHTML = () => `<div class="aa" role="button" tabindex="0" aria-label="${esc(t('app.pilhas.pilha'))}"><span class="rot"><b>AA</b><i></i><span>FLIPKIN 1.5V</span></span><span class="base"></span></div>`;
 
+import { situacaoConsole, definirSituacao, aoCarregar } from './console_carga.mjs?v=1ce6a88';
 let f = null, cena = null, ctx = null;   // ctx: { E, salvar, mudou, voltar }
 export function iniciarConsole(contexto) {
   ctx = contexto;
@@ -33,11 +34,18 @@ export function iniciarConsole(contexto) {
   setInterval(() => { if (!f) return; lerSwitch(); enviarLingua(); }, 600);
   // #849: a página do console (console.js 207 KB + console.css 71 KB + i18n) só é baixada quando a aba vai ser vista, não na abertura do app.
 }
+let consoleRecarregando = () => {};
 let linguaEnviada = '', enviarLingua = () => {};
 function criarConsole() {
   if (f || !ctx) return;
-  f = document.createElement('iframe'); f.className = 'console carregando'; f.title = t('app.abas.console'); f.src = new URL('../console/index.html?v=31afcde', import.meta.url);
-  f.addEventListener('load', () => f.classList.remove('carregando'), { once: true });
+  f = document.createElement('iframe'); f.className = 'console carregando'; f.title = t('app.abas.console'); f.src = new URL('../console/index.html?v=1ce6a88', import.meta.url);
+  // #1138: pronto só depois do load e com a página do console rodando; falha (ou demora demais) mostra mensagem.
+  const marcar = (sit) => { if (situacaoConsole() === sit) return; definirSituacao(sit); document.body.classList.toggle('console-pronto', sit === 'pronto'); document.body.classList.toggle('console-falhou', sit === 'falhou'); if (ctx) ctx.mudou(sit === 'falhou' ? 'falhou' : 'carga'); };
+  definirSituacao('carregando'); document.body.classList.remove('console-pronto', 'console-falhou');
+  let limite = setTimeout(() => marcar('falhou'), 20000);
+  f.addEventListener('load', () => { clearTimeout(limite); f.classList.remove('carregando'); marcar(aoCarregar(f.contentWindow)); });
+  f.addEventListener('error', () => { clearTimeout(limite); marcar('falhou'); });
+  consoleRecarregando = () => { clearTimeout(limite); marcar('carregando'); limite = setTimeout(() => marcar('falhou'), 20000); };
   // O console fala a língua da pessoa: manda ao carregar e sempre que ela mudar (postMessage, sem ?lang= na URL).
   enviarLingua = () => { const l = ctx && ctx.E && ctx.E.pessoa && ctx.E.pessoa.lingua; if (!l || !f.contentWindow) return; if (l === linguaEnviada && !enviarLingua.forcar) return; enviarLingua.forcar = false; linguaEnviada = l; try { f.contentWindow.postMessage({ tipo: 'flipkin-lingua', lingua: l }, location.origin); } catch (e) { /* ainda carregando */ } };
   f.addEventListener('load', () => { enviarLingua.forcar = true; enviarLingua(); });
@@ -48,6 +56,7 @@ function criarConsole() {
 export function alinharConsole() {
   if (!f || !ctx) return;
   porSwitch(ctx.E.console.pilhas && ctx.E.console.ligado);
+  consoleRecarregando();
   try { f.contentWindow.location.reload(); } catch (e) { /* ainda carregando */ }
 }
 const carregado = () => (f.contentWindow && f.contentWindow.virarConsole ? Promise.resolve() : new Promise((r) => f.addEventListener('load', r, { once: true })));
@@ -170,4 +179,4 @@ export async function trocarCartucho(svg) {
   } catch (e) { /* sem animação: o rótulo novo entra do mesmo jeito */ } finally { trocando = false; pintarCartucho(rotuloAtual); }
 }
 // O pet pequeno na tira de LCD do Painel usa o mesmo motor da tela de pontos.
-export { quadro, LARGURA } from '../../pets/motor.mjs?v=31afcde';
+export { quadro, LARGURA } from '../../pets/motor.mjs?v=1ce6a88';

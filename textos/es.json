@@ -832,6 +832,8 @@
     "console": {
       "recolher": "Recoger la consola",
       "expandir": "Expandir la consola",
+      "carregando": "Cargando la consola…",
+      "falhou": "La consola no cargó. Recarga la página.",
       "estado_ligado": "Consola encendida",
       "estado_desligado": "Consola apagada",
       "estado_sem_pilhas": "Consola sin pilas",
