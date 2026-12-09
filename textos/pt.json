@@ -952,7 +952,9 @@
       "palavra": "APAGAR",
       "palavra_errada": "Digite a palavra exatamente para confirmar.",
       "apagado": "Roteiro apagado.",
-      "falhou": "Não consegui. Tente de novo."
+      "falhou_colocar": "Não consegui colocar {nome} na lixeira agora. Nada foi perdido; tente de novo.",
+      "falhou_restaurar": "Não consegui restaurar {nome} agora. Nada foi perdido; tente de novo.",
+      "falhou_apagar": "Não consegui apagar o roteiro agora. Nada foi apagado; tente de novo."
     },
     "roteiro": {
       "titulo": "Roteiro",
@@ -1439,12 +1441,13 @@
         "muitos_envios": "Muitos envios hoje. Tente de novo amanhã.",
         "caixa_cheia": "Sua caixa de Recebidos está cheia.",
         "roteiro_nao_encontrado": "Não achei esse roteiro.",
-        "geral": "Não deu para gerar o link agora.",
+        "geral": "Não consegui enviar o cartucho ou gerar o link agora. Nada foi enviado nem perdido; tente de novo.",
         "muitos_links": "Você já tem 10 links ativos. Cancele algum.",
         "link_invalido": "Este link não vale mais (venceu, foi cancelado ou já foi usado por 5 pessoas).",
         "trecho_longo": "Um trecho passa do limite de caracteres.",
         "trecho_nao_encontrado": "Não achei uma das notas ou citações escolhidas.",
-        "trechos": "Escolha no máximo 30 notas e citações, sem repetir."
+        "trechos": "Escolha no máximo 30 notas e citações, sem repetir.",
+        "link_falhou": "Não consegui abrir este link agora. Nada foi perdido; tente de novo em instantes."
       },
       "recebidos": "Recebidos",
       "recebidos_n": "Cartuchos esperando por você: {n}",
@@ -1966,7 +1969,8 @@
       "apaga_memoria": "Desligar apaga a memória do pet. Sua conta e suas leituras ficam.",
       "apaga_pet_dados": "Ao desligar, o pet deixa de receber seus livros, metas e notas e volta a responder sem conhecer suas leituras. Nada seu é apagado. Você pode ligar de novo quando quiser.",
       "ligou": "Ligado: {recurso}.",
-      "desligou": "Desligado: {recurso}."
+      "desligou": "Desligado: {recurso}.",
+      "erro_mudar_tentar": "Não consegui mudar agora. Nada foi alterado. Toque de novo no botão para tentar outra vez."
     },
     "aviso": {
       "titulo": "Avisos",

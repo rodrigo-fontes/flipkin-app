@@ -1,23 +1,23 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=a0f5f5c';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=a0f5f5c';
-import * as D from './dados.js?v=a0f5f5c';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=a0f5f5c';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=a0f5f5c';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=a0f5f5c';
-import { animacoesLigadas } from './animacoes.mjs?v=a0f5f5c';
-import { sonsLigados } from './sons.mjs?v=a0f5f5c';
-import { esc } from './ui.js?v=a0f5f5c';
-import { logoHtml } from '../marca/logo.mjs?v=a0f5f5c';
-import * as R from './roteiro_rascunho.mjs?v=a0f5f5c';
-import { LUGAR_OK } from './falha_codigo.mjs?v=a0f5f5c';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=a0f5f5c';
-import { ESPECIES } from '../../pets/especies.mjs?v=a0f5f5c';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=a0f5f5c';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=a0f5f5c';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=a0f5f5c';
-import { VERSAO_APP } from './versoes.mjs?v=a0f5f5c';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=b503a7d';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=b503a7d';
+import * as D from './dados.js?v=b503a7d';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=b503a7d';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=b503a7d';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=b503a7d';
+import { animacoesLigadas } from './animacoes.mjs?v=b503a7d';
+import { sonsLigados } from './sons.mjs?v=b503a7d';
+import { esc } from './ui.js?v=b503a7d';
+import { logoHtml } from '../marca/logo.mjs?v=b503a7d';
+import * as R from './roteiro_rascunho.mjs?v=b503a7d';
+import { LUGAR_OK } from './falha_codigo.mjs?v=b503a7d';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=b503a7d';
+import { ESPECIES } from '../../pets/especies.mjs?v=b503a7d';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=b503a7d';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=b503a7d';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=b503a7d';
+import { VERSAO_APP } from './versoes.mjs?v=b503a7d';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -78,11 +78,12 @@ function cartaoRecursos() {
   return `<section class="cartao aj-lista" id="cartaoRecursos">${destaqueAceite ? `<p class="so-leitor" aria-live="polite">${esc(t('app.recursos.ligue_aviso'))}</p>` : ''}<p class="rot">${esc(t('app.recursos.titulo'))}</p><p class="fraco">${esc(t('app.recursos.intro'))}</p>${corpo}<p class="fraco">${esc(t('app.recursos.rodape_telegram'))}</p></section>`;
 }
 // Folha de ligar ou desligar um recurso: ligar mostra o que sai do app e pede o aceite; desligar diz o que será apagado e pede confirmação.
-export function aceiteFolha(recurso, ligar, fazendo = false) {
+export function aceiteFolha(recurso, ligar, fazendo = false, erro = '') {
   const nome = t('app.recursos.' + recurso + '_t');
   return `<h2>${esc(t(ligar ? 'app.recursos.ligar_titulo' : 'app.recursos.desligar_titulo', { recurso: nome }))}</h2>
     <p class="fraco">${esc(t(ligar ? 'app.recursos.' + recurso + '_texto' : 'app.recursos.apaga_' + recurso))}</p>
     ${ligar ? `<p class="fraco">${esc(t('app.recursos.rodape_telegram'))}</p>` : ''}
+    ${erro ? `<p class="erro-folha" role="alert">${esc(erro)}</p>` : ''}
     <button class="btn cheio" data-acao="aceite_confirmar" data-arg="${recurso}:${ligar ? 'aceitar' : 'retirar'}" ${fazendo ? 'disabled' : ''}>${esc(t(ligar ? 'app.recursos.aceito' : 'app.recursos.desligar'))}</button>
     <button class="btn ghost cheio" data-acao="fechar">${esc(t(ligar ? 'app.recursos.agora_nao' : 'app.recursos.manter'))}</button>`;
 }

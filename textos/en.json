@@ -952,7 +952,9 @@
       "palavra": "DELETE",
       "palavra_errada": "Type the word exactly to confirm.",
       "apagado": "Plan deleted.",
-      "falhou": "Couldn't do it. Try again."
+      "falhou_colocar": "Couldn't move {nome} to the trash right now. Nothing was lost; try again.",
+      "falhou_restaurar": "Couldn't restore {nome} right now. Nothing was lost; try again.",
+      "falhou_apagar": "Couldn't delete the plan right now. Nothing was deleted; try again."
     },
     "roteiro": {
       "titulo": "Plan",
@@ -1439,12 +1441,13 @@
         "muitos_envios": "Too many sends today. Try again tomorrow.",
         "caixa_cheia": "Your Received box is full.",
         "roteiro_nao_encontrado": "I couldn't find that plan.",
-        "geral": "Could not create the link right now.",
+        "geral": "Couldn't send the cartridge or create the link right now. Nothing was sent or lost; try again.",
         "muitos_links": "You already have 10 active links. Cancel one.",
         "link_invalido": "This link is no longer valid (expired, cancelled, or already used by 5 people).",
         "trecho_longo": "An excerpt is over the character limit.",
         "trecho_nao_encontrado": "I could not find one of the chosen notes or quotes.",
-        "trechos": "Choose at most 30 notes and quotes, no repeats."
+        "trechos": "Choose at most 30 notes and quotes, no repeats.",
+        "link_falhou": "Couldn't open this link right now. Nothing was lost; try again in a moment."
       },
       "recebidos": "Received",
       "recebidos_n": "Cartridges waiting for you: {n}",
@@ -1966,7 +1969,8 @@
       "apaga_memoria": "Turning it off deletes the pet’s memory. Your account and readings stay.",
       "apaga_pet_dados": "Turning it off stops the pet from receiving your books, goals and notes, and it goes back to answering without knowing your reading. Nothing of yours is deleted. You can turn it on again any time.",
       "ligou": "On: {recurso}.",
-      "desligou": "Off: {recurso}."
+      "desligou": "Off: {recurso}.",
+      "erro_mudar_tentar": "Couldn't change that right now. Nothing was changed. Tap the button again to try once more."
     },
     "aviso": {
       "titulo": "Notices",

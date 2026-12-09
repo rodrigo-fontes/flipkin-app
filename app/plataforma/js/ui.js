@@ -9,14 +9,17 @@ export function fecharFolha() { $('#folha').classList.remove('on'); $('#veu').cl
 export const folhaAberta = () => $('#folha').classList.contains('on');
 
 // Aviso curto, no mesmo estilo retrô das dicas.
-export function aviso(msg) { const el = $('#aviso'); el.textContent = msg; el.classList.add('on'); clearTimeout(aviso.h); aviso.h = setTimeout(() => el.classList.remove('on'), 2800); }
+// #1211: tempo de leitura. Aviso comum fica >= 4 s (mais se o texto for longo); com DESFAZER, >= 7 s.
+export const AVISO_MIN_MS = 4000, AVISO_ACAO_MS = 7000;
+export function tempoAviso(msg, comAcao) { const lido = 2000 + String(msg || '').length * 55; return Math.max(comAcao ? AVISO_ACAO_MS : AVISO_MIN_MS, Math.min(lido, 9000)); }
+export function aviso(msg) { const el = $('#aviso'); el.textContent = msg; el.classList.add('on'); clearTimeout(aviso.h); aviso.h = setTimeout(() => el.classList.remove('on'), tempoAviso(msg, false)); }
 
 // Aviso com um botão (ex.: DESFAZER): fica mais tempo na tela e chama `fazer` uma vez.
 export function avisoComAcao(msg, rotulo, fazer) {
   const el = $('#aviso'); el.textContent = msg + ' ';
   const b = document.createElement('button'); b.type = 'button'; b.className = 'aviso-acao'; b.textContent = rotulo;
   b.addEventListener('click', () => { el.classList.remove('on'); clearTimeout(aviso.h); fazer(); });
-  el.append(b); el.classList.add('on'); clearTimeout(aviso.h); aviso.h = setTimeout(() => el.classList.remove('on'), 7000);
+  el.append(b); el.classList.add('on'); clearTimeout(aviso.h); aviso.h = setTimeout(() => el.classList.remove('on'), tempoAviso(msg, true));
 }
 
 // DICA RETRÔ: o padrão de toda ajuda do app (decidido em 05/12). Caixa amarela com borda escura, sombra coral e letras de

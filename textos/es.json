@@ -952,7 +952,9 @@
       "palavra": "BORRAR",
       "palavra_errada": "Escribe la palabra exactamente para confirmar.",
       "apagado": "Plan borrado.",
-      "falhou": "No pude. Inténtalo de nuevo."
+      "falhou_colocar": "No pude mover {nome} a la papelera ahora. No se perdió nada; inténtalo de nuevo.",
+      "falhou_restaurar": "No pude restaurar {nome} ahora. No se perdió nada; inténtalo de nuevo.",
+      "falhou_apagar": "No pude borrar el plan ahora. No se borró nada; inténtalo de nuevo."
     },
     "roteiro": {
       "titulo": "Plan",
@@ -1439,12 +1441,13 @@
         "muitos_envios": "Demasiados envíos hoy. Inténtalo de nuevo mañana.",
         "caixa_cheia": "Tu caja de Recibidos está llena.",
         "roteiro_nao_encontrado": "No encontré ese plan.",
-        "geral": "No se pudo crear el enlace ahora.",
+        "geral": "No pude enviar el cartucho ni crear el enlace ahora. No se envió ni se perdió nada; inténtalo de nuevo.",
         "muitos_links": "Ya tienes 10 enlaces activos. Cancela alguno.",
         "link_invalido": "Este enlace ya no vale (venció, se canceló o ya lo usaron 5 personas).",
         "trecho_longo": "Un fragmento pasa del límite de caracteres.",
         "trecho_nao_encontrado": "No encontré una de las notas o citas elegidas.",
-        "trechos": "Elige como máximo 30 notas y citas, sin repetir."
+        "trechos": "Elige como máximo 30 notas y citas, sin repetir.",
+        "link_falhou": "No pude abrir este enlace ahora. No se perdió nada; inténtalo de nuevo en un momento."
       },
       "recebidos": "Recibidos",
       "recebidos_n": "Cartuchos esperándote: {n}",
@@ -1966,7 +1969,8 @@
       "apaga_memoria": "Apagar borra la memoria de la mascota. Tu cuenta y tus lecturas se quedan.",
       "apaga_pet_dados": "Al desactivar, la mascota deja de recibir tus libros, metas y notas y vuelve a responder sin conocer tus lecturas. No se borra nada tuyo. Puedes activarlo de nuevo cuando quieras.",
       "ligou": "Activada: {recurso}.",
-      "desligou": "Apagada: {recurso}."
+      "desligou": "Apagada: {recurso}.",
+      "erro_mudar_tentar": "No pude cambiarlo ahora. No se cambió nada. Toca de nuevo el botón para intentarlo otra vez."
     },
     "aviso": {
       "titulo": "Avisos",
