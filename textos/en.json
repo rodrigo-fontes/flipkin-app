@@ -1545,7 +1545,15 @@
       "ajuda": {
         "apelido": {
           "t": "Display name",
-          "d": "How others see you. 3 to 20 letters without accents, numbers, _ or -. Optional: you can pick it later in My profile."
+          "d": "How others see you. 3 to 20 letters without accents, numbers, _ or -. If the name is taken, the field turns red and free suggestions appear below; clearing the name also lets you go on. It is optional: you can choose later in My profile."
+        },
+        "sugestoes": {
+          "t": "Name suggestions",
+          "d": "If the name is taken, up to 3 free suggestions appear. Tap one to use it: it is accepted right away, with no new check."
+        },
+        "continuar": {
+          "t": "Continue",
+          "d": "Continue is always tappable. If something is missing, that field turns red and gets focus; the app checks the display name before moving on."
         },
         "entrar_google": {
           "t": "Sign in with Google",
@@ -1565,7 +1573,7 @@
         },
         "lingua": {
           "t": "App language",
-          "d": "Portuguese, English or Spanish. It changes everything, including the bot. You can switch any time."
+          "d": "Already filled in with your device language (if it is one of these). Portuguese, English or Spanish. It changes everything, including the bot. You can switch any time."
         },
         "idade": {
           "t": "Your age",
@@ -1618,7 +1626,7 @@
       "entrou": "Done, you’re in!",
       "email_errado": "Check your email address",
       "sobre": "About you",
-      "nome": "WHAT SHOULD WE CALL YOU",
+      "nome": "What should we call you?",
       "idade": "AGE",
       "adulto": "18 OR OVER",
       "menor": "UNDER 18",
@@ -1638,6 +1646,12 @@
       "aceito_e": " and the ",
       "aceito_link": "privacy policy",
       "falta_termos": "Please accept the terms of use and the privacy policy",
+      "falta_nome": "Write what you would like to be called.",
+      "falta_idade": "Choose one of the age options.",
+      "apelido_sugestoes": "Free suggestions, tap to use:",
+      "apelido_usar": "Use the name {nome}",
+      "apelido_sera_conferido": "It will be checked when the account is created.",
+      "apelido_sem_conferir": "I could not check this name right now. Try Continue again or clear the field to choose later.",
       "comecar": "Start",
       "ou": "or",
       "email_ajuda": "You get a link by email. Tap it to sign in; if it is your first time, your account is created right away.",

@@ -1,35 +1,36 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=f46fda1';
-import * as T from './telas.js?v=f46fda1';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=f46fda1';
-import { emblema, logoHtml } from '../marca/logo.mjs?v=f46fda1';
-import { cartuchosLiberados } from './recursos.mjs?v=f46fda1';
-import { apelidoValido } from './apelido.mjs?v=f46fda1';
-import { codigoDeFalha, lugarDoErro, marcar as marcarPonto } from './falha_codigo.mjs?v=f46fda1';
-import { abrirCaixa } from './caixa.mjs?v=f46fda1';
-import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=f46fda1';
-import { nivelDoVolume, alturas } from './ondas.mjs?v=f46fda1';
-import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=f46fda1';
-import * as RR from './roteiro_rascunho.mjs?v=f46fda1';
-import { rotaDe, lerRota } from './rotas.mjs?v=f46fda1';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=f46fda1';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=f46fda1';
-import { ESPECIES } from '../../pets/especies.mjs?v=f46fda1';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=f46fda1';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=f46fda1';
-import * as Estojo from './estojo.js?v=f46fda1';
-import * as C from './conta.js?v=f46fda1';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=f46fda1';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=f46fda1';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=f46fda1';
-import { telaDaAjuda } from './ajuda.mjs?v=f46fda1';
-import { retangulosDoQuadro } from './mini.mjs?v=f46fda1';
-import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=f46fda1';
-import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=f46fda1';
-import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=f46fda1';
-import { passosDaTela } from './guia.mjs?v=f46fda1';
-import * as AS from './assistente.js?v=f46fda1';
-import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, transcreverNota, lerFotoIA, editarNota, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, apagarNotaNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=f46fda1';
+import * as D from './dados.js?v=3efa73e';
+import * as T from './telas.js?v=3efa73e';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=3efa73e';
+import { emblema, logoHtml } from '../marca/logo.mjs?v=3efa73e';
+import { cartuchosLiberados } from './recursos.mjs?v=3efa73e';
+import { apelidoValido } from './apelido.mjs?v=3efa73e';
+import { linguaDoNavegador, sugestoesApelido, faltaSobreVoce } from './sobre_voce.mjs?v=3efa73e';
+import { codigoDeFalha, lugarDoErro, marcar as marcarPonto } from './falha_codigo.mjs?v=3efa73e';
+import { abrirCaixa } from './caixa.mjs?v=3efa73e';
+import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=3efa73e';
+import { nivelDoVolume, alturas } from './ondas.mjs?v=3efa73e';
+import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=3efa73e';
+import * as RR from './roteiro_rascunho.mjs?v=3efa73e';
+import { rotaDe, lerRota } from './rotas.mjs?v=3efa73e';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=3efa73e';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=3efa73e';
+import { ESPECIES } from '../../pets/especies.mjs?v=3efa73e';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=3efa73e';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=3efa73e';
+import * as Estojo from './estojo.js?v=3efa73e';
+import * as C from './conta.js?v=3efa73e';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=3efa73e';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=3efa73e';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=3efa73e';
+import { telaDaAjuda } from './ajuda.mjs?v=3efa73e';
+import { retangulosDoQuadro } from './mini.mjs?v=3efa73e';
+import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=3efa73e';
+import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=3efa73e';
+import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=3efa73e';
+import { passosDaTela } from './guia.mjs?v=3efa73e';
+import * as AS from './assistente.js?v=3efa73e';
+import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, transcreverNota, lerFotoIA, editarNota, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, apagarNotaNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=3efa73e';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -311,19 +312,59 @@ function avisoSalvo(livroId, n, marco) {
 const comBanco = () => E.fonte === 'banco' && !!acesso;
 let filaMover = Promise.resolve(), pendentesMover = 0;
 let sessaoCaiu = false;   // a sessão guardada foi recusada: a entrada explica (#436)
-// Nome de exibição no cadastro (opcional): a regra na hora e "em uso" depois de uma pausa; quem não preenche entra sem.
+// Nome de exibição no cadastro (opcional, #1155): a regra na hora e "em uso" depois de uma pausa; em uso impede avançar e traz sugestões livres logo abaixo do campo.
+// c.ap = { v, estado: 'livre' | 'em_uso' | 'rede', sug: [...] } guarda o resultado do nome conferido; vale só enquanto c.apelido === v.
+function pintarApelidoCad() {
+  const msg = $('#cadApelidoMsg'), sug = $('#cadApelidoSug'), c = V.cad; if (!msg || !c) return;
+  const v = c.apelido || '', ap = c.ap && c.ap.v === v ? c.ap : null, lab = msg.closest('.campo'), inp = $('[data-campo="cad_apelido"]');
+  const ruim = !!v && (!apelidoValido(v) || (ap && (ap.estado === 'em_uso' || ap.estado === 'rede')));
+  if (lab) lab.classList.toggle('erro', !!ruim);
+  if (inp) { if (ruim) inp.setAttribute('aria-invalid', 'true'); else inp.removeAttribute('aria-invalid'); }
+  msg.textContent = (ruim ? '⚠ ' : '') + t(!v ? 'app.perfil.apelido_dica' : !apelidoValido(v) ? 'app.perfil.apelido_invalido' : !ap ? 'app.perfil.apelido_conferindo' : ap.estado === 'livre' ? 'app.perfil.apelido_livre' : ap.estado === 'sem_conta' ? 'app.cad.apelido_sera_conferido' : ap.estado === 'rede' ? 'app.cad.apelido_sem_conferir' : 'app.perfil.apelido_em_uso');
+  if (sug) sug.innerHTML = ap && ap.estado === 'em_uso' && ap.sug && ap.sug.length ? `<p class="fraco">${esc(t('app.cad.apelido_sugestoes'))}</p><div class="seg">${ap.sug.map((n) => `<button type="button" data-acao="cad_sugestao" data-arg="${esc(n)}" aria-label="${esc(t('app.cad.apelido_usar', { nome: n }))}">${esc(n)}</button>`).join('')}</div>` : '';
+}
+async function consultarApelidoCad(v) {
+  const c = V.cad; if (!c) return;
+  if (!(acesso && acesso.sessao)) { c.ap = { v, estado: 'sem_conta', sug: [] }; pintarApelidoCad(); return; }   // sem conta ainda não há como conferir: fica "não conferido" (dica neutra, não bloqueia); quem confere é a criação da conta
+  try {
+    const r = await apelidoLivre(acesso, { apelido: v }); if (!V.cad || V.cad.apelido !== v) return;
+    if (r && r.livre) c.ap = { v, estado: 'livre', sug: [] };
+    else {
+      const cand = sugestoesApelido(v), res = await Promise.all(cand.map((n) => apelidoLivre(acesso, { apelido: n }).then((x) => !!(x && x.livre), () => false)));
+      if (!V.cad || V.cad.apelido !== v) return;
+      c.ap = { v, estado: 'em_uso', sug: cand.filter((_, i) => res[i]).slice(0, 3) };
+    }
+  } catch (e) { if (!V.cad || V.cad.apelido !== v) return; c.ap = { v, estado: 'rede', sug: [] }; }
+  pintarApelidoCad();
+}
 function conferirApelidoCad() {
-  const msg = $('#cadApelidoMsg'), c = V.cad; if (!msg || !c) return;
+  const c = V.cad; if (!c) return;
   clearTimeout(apelidoTimer);
-  const v = c.apelido || '', b = $('#cad [data-arg="3"]');
-  if (b) b.disabled = !(c.idade === 'adulto' && c.nome.trim() && (!v || apelidoValido(v)));
-  const labC = msg.closest('.campo'), vermC = (on) => { if (labC) labC.classList.toggle('erro', on); };
-  if (!v) { vermC(false); msg.textContent = t('app.perfil.apelido_dica'); return; }
-  if (!apelidoValido(v)) { vermC(true); msg.textContent = t('app.perfil.apelido_invalido'); return; }
-  vermC(false); msg.textContent = t('app.perfil.apelido_conferindo');
-  apelidoTimer = setTimeout(async () => {
-    try { const r = await apelidoLivre(acesso, { apelido: v }); if (!V.cad || V.cad.apelido !== v) return; vermC(!(r && r.livre)); msg.textContent = t(r && r.livre ? 'app.perfil.apelido_livre' : 'app.perfil.apelido_em_uso'); } catch (e) { msg.textContent = t('app.perfil.apelido_dica'); }
-  }, 450);
+  const v = c.apelido || '';
+  pintarApelidoCad();
+  if (!v || !apelidoValido(v) || (c.ap && c.ap.v === v && c.ap.estado !== 'rede')) return;
+  apelidoTimer = setTimeout(() => consultarApelidoCad(v), 450);
+}
+// Continuar do passo "Sobre você": destaca em vermelho o que falta (nome, idade, nome de exibição inválido ou em uso). Devolve true se pode avançar.
+async function validarSobreVoce() {
+  const c = V.cad, v = c.apelido || '';
+  if (v && apelidoValido(v) && !(c.ap && c.ap.v === v && c.ap.estado !== 'rede')) {
+    clearTimeout(apelidoTimer);
+    const bt = $('#cad [data-acao="cad_passo"][data-arg="3"]'), msg0 = $('#cadApelidoMsg');
+    if (bt) { bt.setAttribute('aria-busy', 'true'); bt.disabled = true; }
+    if (msg0) msg0.textContent = t('app.perfil.apelido_conferindo');
+    try { await consultarApelidoCad(v); } finally { const b2 = $('#cad [data-acao="cad_passo"][data-arg="3"]'); if (b2) { b2.removeAttribute('aria-busy'); b2.disabled = false; } }
+    if (!V.cad || V.cad !== c) return false;
+  }
+  c.tentou = true;   // a partir daqui os erros destacados sobrevivem ao redesenho do passo (troca de língua ou de idade)
+  const ap = c.ap && c.ap.v === v ? c.ap : null, falta = faltaSobreVoce(c, ap && ap.estado);
+  const rede = !!v && apelidoValido(v) && ap && ap.estado === 'rede';
+  if (!falta.length && !rede) return true;
+  let foco = true;
+  if (falta.includes('nome')) { marcarErro('[data-campo="cad_nome"]', t('app.cad.falta_nome'), foco); foco = false; }
+  if (falta.includes('apelido') || rede) { pintarApelidoCad(); const i = $('[data-campo="cad_apelido"]'); if (i) { if (foco) i.focus({ preventScroll: true }); } foco = false; }
+  if (falta.includes('idade')) { const d = $('#cad [data-alvo="idade"]'); if (d) { d.classList.add('erro'); let h = d.querySelector('.hint-erro'); if (!h) { h = document.createElement('small'); h.className = 'hint-erro'; h.id = 'cadIdadeErro'; d.appendChild(h); } h.setAttribute('role', 'alert'); h.textContent = t('app.cad.falta_idade'); if (foco) { const b = d.querySelector('button'); if (b) b.focus({ preventScroll: true }); } } }
+  return false;
 }
 function pfMostrarAba(i) {
   const pf = V.pf, f = $('#folha'); if (!pf || !f) return;
@@ -1092,7 +1133,7 @@ function atualizarPilula() {
   if (quer) $('#app').insertAdjacentHTML('beforeend', AS.pilula(p, t));
 }
 function abrirCadastro() {
-  V.cad = V.cad || { passo: 1, modo: 'entrar', nome: '', apelido: '', lingua: linguaAtual(), idade: null, pet: null, termos: false };
+  V.cad = V.cad || { passo: 1, modo: 'entrar', nome: '', apelido: '', lingua: linguaAtual(), ap: null, idade: null, pet: null, termos: false };
   let el = $('#cad'); if (!el) { el = document.createElement('div'); el.id = 'cad'; el.className = 'cad'; $('#app').append(el); }
   const c = V.cad, passos = `<div class="as-topo"><div class="passos" role="img" aria-label="${c.passo}/${AS.TOTAL}">${Array.from({ length: AS.TOTAL }, (_, i) => `<i class="${i < c.passo ? 'on' : ''}"></i>`).join('')}</div><button class="as-ajuda" data-acao="as_ajuda" aria-label="${esc(t('app.assistente.ajuda_rotulo'))}">?</button></div>`;
   const h1 = (k) => `<h1>${esc(t(k))}</h1>`;
@@ -1108,11 +1149,12 @@ function abrirCadastro() {
       <button class="cad-exemplo" data-acao="cad_exemplo">${esc(t('app.cad.ver_exemplo'))}</button>`,
     2: `${passos}${h1('app.cad.sobre')}
       <label class="campo" data-alvo="nome"><span class="rot">${esc(t('app.cad.nome'))}</span><input class="lcdin" data-campo="cad_nome" value="${esc(c.nome)}"></label>
-      <label class="campo" data-alvo="apelido"><span class="rot">${esc(t('app.perfil.apelido'))} · ${esc(t('app.assistente.opcional'))}</span><input class="lcdin" data-campo="cad_apelido" value="${esc(c.apelido)}" maxlength="20" autocapitalize="off" autocomplete="off" spellcheck="false"><small class="fraco" id="cadApelidoMsg" role="status">${esc(t('app.perfil.apelido_dica'))}</small></label>
+      <div class="campo" data-alvo="apelido"><label for="cadApelido" class="rot">${esc(t('app.perfil.apelido'))} · ${esc(t('app.assistente.opcional'))}</label><input class="lcdin" id="cadApelido" data-campo="cad_apelido" value="${esc(c.apelido)}" maxlength="20" autocapitalize="off" autocomplete="off" spellcheck="false" aria-describedby="cadApelidoMsg"><small class="fraco" id="cadApelidoMsg" role="status">${esc(t('app.perfil.apelido_dica'))}</small></div>
+      <div id="cadApelidoSug" class="campo-sug" data-alvo="sugestoes" aria-live="polite"></div>
       <div class="campo" data-alvo="lingua"><span class="rot">${esc(t('app.ajustes.lingua'))}</span><div class="seg">${[['pt', 'PORTUGUÊS'], ['en', 'ENGLISH'], ['es', 'ESPAÑOL']].map(([k, n]) => `<button aria-pressed="${c.lingua === k}" data-acao="cad_lingua" data-arg="${k}">${n}</button>`).join('')}</div></div>
-      <div class="campo" data-alvo="idade"><span class="rot">${esc(t('app.cad.idade'))}</span><div class="seg"><button aria-pressed="${c.idade === 'adulto'}" data-acao="cad_idade" data-arg="adulto">${esc(t('app.cad.adulto'))}</button><button aria-pressed="${c.idade === 'menor'}" data-acao="cad_idade" data-arg="menor">${esc(t('app.cad.menor'))}</button></div></div>
+      <div class="campo" data-alvo="idade" role="group" aria-labelledby="cadIdadeRot" aria-describedby="cadIdadeErro"><span class="rot" id="cadIdadeRot">${esc(t('app.cad.idade'))}</span><div class="seg"><button aria-pressed="${c.idade === 'adulto'}" data-acao="cad_idade" data-arg="adulto">${esc(t('app.cad.adulto'))}</button><button aria-pressed="${c.idade === 'menor'}" data-acao="cad_idade" data-arg="menor">${esc(t('app.cad.menor'))}</button></div></div>
       ${c.idade === 'menor' ? `<div class="aviso-lcd">${esc(t('app.cad.menor_texto'))}</div>` : ''}
-      <button class="btn cheio" data-acao="cad_passo" data-arg="3" ${c.idade === 'adulto' && c.nome.trim() && (!c.apelido || apelidoValido(c.apelido)) ? '' : 'disabled'}>${esc(t('app.geral.continuar'))}</button>`,
+      <button class="btn cheio" data-alvo="continuar" data-acao="cad_passo" data-arg="3">${esc(t('app.geral.continuar'))}</button>`,
     3: `${passos}${h1('app.cad.quer_pet')}<p class="fraco">${esc(t('app.cad.quer_pet_texto'))}</p>
       <div class="escolha" data-alvo="pet"><button aria-pressed="${c.pet === true}" data-acao="cad_pet" data-arg="1"><canvas class="mini-lcd" width="88" height="64"></canvas><b>${esc(t('app.cad.quero_pet'))}</b><small>${esc(t('app.cad.quero_pet_sub'))}</small></button>
       <button aria-pressed="${c.pet === false}" data-acao="cad_pet" data-arg="0"><b>${esc(t('app.cad.so_leitura'))}</b><small>${esc(t('app.cad.so_leitura_sub'))}</small></button></div>
@@ -1122,6 +1164,12 @@ function abrirCadastro() {
       <button class="btn cheio" data-acao="cad_fim">${esc(t('app.cad.comecar'))}</button>`,
   })[c.passo] + (c.passo > 1 ? `<button class="btn ghost sm sem-borda" data-acao="cad_passo" data-arg="${c.passo - 1}">${esc(t('app.geral.voltar'))}</button>` : '');
   pintarMini();
+  if (c.passo === 2 && c.tentou) {   // reanuncia o que já estava destacado (o redesenho apagou as marcas)
+    const fl = faltaSobreVoce(c, c.ap && c.ap.v === (c.apelido || '') ? c.ap.estado : undefined);
+    if (fl.includes('nome')) marcarErro('[data-campo="cad_nome"]', t('app.cad.falta_nome'), false);
+    if (fl.includes('idade')) { const d = $('#cad [data-alvo="idade"]'); if (d) { d.classList.add('erro'); const h = document.createElement('small'); h.className = 'hint-erro'; h.id = 'cadIdadeErro'; h.setAttribute('role', 'alert'); h.textContent = t('app.cad.falta_idade'); d.appendChild(h); } }
+  }
+  if (c.passo === 2 && c.apelido) conferirApelidoCad();   // redesenho com o campo já preenchido (troca de língua, de idade, voltar)
 }
 
 // Página do cartucho (#587, #634): V.capa guarda a posição (frente | verso | aberta) e se a pessoa está escolhendo a arte do encarte.
@@ -1904,7 +1952,7 @@ const ACOES = {
   aceite_ok: async () => { if (!$('#aceite [data-campo="aceite_marca"]').checked) return aviso(t('app.cad.falta_termos')); try { await C.aceitarPolitica(acesso); } catch (e) { return aviso(t('app.banco.falhou')); } fecharAceite(); },
   aceite_sair: () => { ACOES.sair(); },
   aceite_ajuda: (a, bt) => { const h = $('#aceiteAjuda'); if (!h) return; h.hidden = !h.hidden; bt.setAttribute('aria-expanded', String(!h.hidden)); },
-  cad_modo: (a) => { V.cad.modo = a === 'registrar' ? 'registrar' : 'entrar'; abrirCadastro(); }, cad_passo: (a) => { V.cad.passo = +a; abrirCadastro(); }, cad_email: async () => { const v = ($('[data-campo="cad_email"]').value || '').trim(); if (!/.+@.+\..+/.test(v)) return marcarErro('[data-campo="cad_email"]', t('app.cad.email_errado')); try { await C.pedirLink(v, V.cad.lingua, bancoDoLink()); V.cad.enviado = true; abrirCadastro(); } catch (e) { aviso(t('app.cad.link_erro')); } },
+  cad_modo: (a) => { V.cad.modo = a === 'registrar' ? 'registrar' : 'entrar'; abrirCadastro(); }, cad_passo: async (a) => { if (+a === 3 && V.cad.passo === 2 && !(await validarSobreVoce())) return; V.cad.passo = +a; abrirCadastro(); }, cad_sugestao: (a) => { V.cad.apelido = a; V.cad.ap = { v: a, estado: 'livre', sug: [] }; clearTimeout(apelidoTimer); abrirCadastro(); const i = $('[data-campo="cad_apelido"]'); if (i) i.focus({ preventScroll: true }); }, cad_email: async () => { const v = ($('[data-campo="cad_email"]').value || '').trim(); if (!/.+@.+\..+/.test(v)) return marcarErro('[data-campo="cad_email"]', t('app.cad.email_errado')); try { await C.pedirLink(v, V.cad.lingua, bancoDoLink()); V.cad.enviado = true; abrirCadastro(); } catch (e) { aviso(t('app.cad.link_erro')); } },
   cad_google: () => { location.assign(C.urlGoogle(bancoDoLink(), location.href)); },
   cad_lingua: async (a) => { V.cad.lingua = a; await carregarTextos(a); abrirCadastro(); }, cad_idade: (a) => { V.cad.idade = a; abrirCadastro(); }, cad_pet: (a) => { V.cad.pet = a === '1'; abrirCadastro(); },
   cad_fim: async () => { if (!V.cad.termos) return aviso(t('app.cad.falta_termos')); if (acesso && acesso.sessao) { try { await C.criarPessoa(acesso, { nome: V.cad.nome.trim(), lingua: V.cad.lingua, maior: V.cad.idade === 'adulto' }); if (V.cad.apelido && apelidoValido(V.cad.apelido)) { try { const a = await trocarApelido(acesso, { apelido: V.cad.apelido }); if (a && a.erro) aviso(t('app.perfil.apelido_em_uso')); } catch (e) { /* o nome de exibição se escolhe depois, em Meu perfil */ } } } catch (e) { return aviso(t('app.banco.falhou')); } if (!(await lerDoBanco())) return; await resgatarVincular(); await ligarConvite(); await resgatarCartucho(); } else { E.pessoa.nome = V.cad.nome.trim(); E.pessoa.lingua = V.cad.lingua; E.pessoa.cadastrado = true; salvar(); } const destino = V.cad.pet ? 'console' : 'painel', comConta = !!(acesso && acesso.sessao); V.cad = null; $('#cad').remove(); if (location.hash === '#cadastro') history.replaceState(null, '', location.pathname); if (comConta) { AS.guardarDestino(destino); AS.guardarPasso(5); V.as = null; } trocarLingua(E.pessoa.lingua).then(() => { ir(destino); aplicarRotaGuardada(); if (comConta) abrirAssistente(5); else if (!jaViu()) setTimeout(passeio, 500); }); },
@@ -1958,7 +2006,7 @@ document.addEventListener('input', (ev) => {
   else if (c.startsWith('ed_u:')) { const [, id, k] = c.split(':'); if (V.ed && V.ed.unidades && V.ed.unidades[id] && ['unidade', 'de', 'ate'].includes(k)) V.ed.unidades[id][k] = k === 'unidade' ? v : String(v).replace(/\D/g, ''); }
   else if (c === 'pagina') { V.reg.pagina = +v; atualizarResumo(); }
   else if (c === 'nova_livro') V.nova.livro = v; else if (c === 'nova_texto') { V.nova.texto = v; contarCitacao(); avisoNotaVazia(); } else if (c === 'nova_pagina') V.nova.pagina = v;
-  else if (c === 'cad_nome') { V.cad.nome = v; const b = $('#cad [data-arg="3"]'); if (b) b.disabled = !(V.cad.idade === 'adulto' && v.trim() && (!V.cad.apelido || apelidoValido(V.cad.apelido))); }
+  else if (c === 'cad_nome') V.cad.nome = v;
   else if (c === 'cad_apelido') { V.cad.apelido = v.trim(); conferirApelidoCad(); }
   else if (c === 'cad_termos') V.cad.termos = v;
   else if (c === 'aceite_marca') { const b = $('#aceite [data-acao="aceite_ok"]'); if (b) b.disabled = !v; }
@@ -2091,7 +2139,7 @@ addEventListener('message', async (e) => {
   if (link.entrar || link.vincular || link.telegram || link.google || link.cartucho || link.vincularEmail) C.limparEndereco();
   aplicarAnimacoes(document, animacoesLigadas(localStorage, !!(globalThis.matchMedia && globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches)));
   definirSons(sonsLigados(localStorage));
-  await carregarTextos((navigator.language || 'pt').slice(0, 2));   // os avisos de erro do banco precisam do catálogo já carregado (antes saíam como APP.AJUSTES.…)
+  await carregarTextos(linguaDoNavegador(navigator.languages, navigator.language));   // os avisos de erro do banco precisam do catálogo já carregado (antes saíam como APP.AJUSTES.…)
   // Com login guardado (ou link de entrada), ler o banco leva alguns segundos: até lá a tela não pode ficar vazia (relato do Rodrigo, 06/12).
   telaChave = null; telaHtml = null;   // a tela de abertura apagou o conteúdo: o próximo desenho é completo
   $('#tela').innerHTML = '<div class="abrindo" role="status" aria-label="FlipKin">' + LIVRO_ABRINDO + logoHtml('completa', { lingua: linguaAtual(), lema: t('app.cad.lema') }) + '</div>';
@@ -2099,7 +2147,7 @@ addEventListener('message', async (e) => {
   else if (link.google) await entrarPeloGoogle({ sessao: link.google.sessao, banco: link.banco || C.bancoSalvo() });
   else if (link.telegram && !acesso) await entrarPeloTelegram(link);
   else if (acesso) { await lerDoBanco(); await resgatarVincular(); await ligarConvite(); }
-  await trocarLingua(E.pessoa.lingua || (navigator.language || 'pt').slice(0, 2));
+  await trocarLingua(E.pessoa.lingua || linguaDoNavegador(navigator.languages, navigator.language));
   if (erroLogin) aviso(t('app.cad.google_falhou'));
   { // alça do console (web): recolhe e expande a sobreposição; o estado fica só neste navegador
     const alca = $('#alcaConsole'); let recolhido = false;

@@ -1200,3 +1200,9 @@ blockquote.citacao p{margin:0}
 .aj-linha.aj-destaque:focus-visible{outline:3px solid var(--am);outline-offset:2px}
 @media (prefers-reduced-motion:no-preference){.aj-linha.aj-destaque{animation:pulsoc 1.2s ease-in-out 2}@keyframes pulsoc{50%{box-shadow:0 0 0 8px rgba(232,90,60,.05)}}}
 .aj-linha:focus-visible,#cartaoRecursos:focus-visible{outline:2px solid #ffd23f;outline-offset:2px}
+
+/* cadastro, passo Sobre você (#1155): alvos de toque de 44px; as sugestões quebram em linhas em telas de 300px */
+.cad .seg button,#cadApelidoSug .seg button{min-height:44px}
+#cadApelidoSug .seg{grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr))}
+#cadApelidoSug .seg button{overflow-wrap:anywhere;font-size:12px}
+.cad .campo.erro>small,.cad .hint-erro,.cad .campo.erro .rot{color:#ffc2b8}   /* AA (4,6:1) também sobre o roxo claro do fim do degradê; #ff9d8f dava 3,5:1 */

@@ -1545,7 +1545,15 @@
       "ajuda": {
         "apelido": {
           "t": "Nombre visible",
-          "d": "Cómo te ven los demás. De 3 a 20 letras sin tilde, números, _ o -. Es opcional: puedes elegirlo después en Mi perfil."
+          "d": "Cómo te ven los demás. 3 a 20 letras sin acento, números, _ o -. Si el nombre ya está en uso, el campo se pone rojo y aparecen sugerencias libres debajo; borrar el nombre también te deja seguir. Es opcional: puedes elegirlo después en Mi perfil."
+        },
+        "sugestoes": {
+          "t": "Sugerencias de nombre",
+          "d": "Si el nombre está en uso, aparecen hasta 3 sugerencias libres. Toca una para usarla: ya vale, sin comprobar otra vez."
+        },
+        "continuar": {
+          "t": "Continuar",
+          "d": "Continuar siempre se puede tocar. Si falta algo, el campo se pone rojo y recibe el foco; la app comprueba el nombre antes de avanzar."
         },
         "entrar_google": {
           "t": "Entrar con Google",
@@ -1565,7 +1573,7 @@
         },
         "lingua": {
           "t": "Idioma de la app",
-          "d": "Portugués, inglés o español. Cambia todo, incluido el bot. Puedes cambiarlo cuando quieras."
+          "d": "Ya viene con el idioma de tu dispositivo (si es uno de estos). Portugués, inglés o español. Cambia todo, incluido el bot. Puedes cambiarlo cuando quieras."
         },
         "idade": {
           "t": "Tu edad",
@@ -1618,7 +1626,7 @@
       "entrou": "¡Listo, ya entraste!",
       "email_errado": "Revisa el correo",
       "sobre": "Sobre ti",
-      "nome": "CÓMO QUIERES QUE TE LLAMEMOS",
+      "nome": "¿Cómo podemos llamarte?",
       "idade": "EDAD",
       "adulto": "18 O MÁS",
       "menor": "MENOS DE 18",
@@ -1638,6 +1646,12 @@
       "aceito_e": " y la ",
       "aceito_link": "política de privacidad",
       "falta_termos": "Falta aceptar los términos de uso y la política de privacidad",
+      "falta_nome": "Escribe cómo quieres que te llamen.",
+      "falta_idade": "Elige una de las opciones de edad.",
+      "apelido_sugestoes": "Sugerencias libres, toca para usar:",
+      "apelido_usar": "Usar el nombre {nome}",
+      "apelido_sera_conferido": "Se comprobará al crear la cuenta.",
+      "apelido_sem_conferir": "No pude comprobar este nombre ahora. Prueba Continuar otra vez o borra el campo para elegir después.",
       "comecar": "Empezar",
       "ou": "o",
       "email_ajuda": "Recibes un enlace por correo. Tócalo para entrar; si es la primera vez, la cuenta se crea al instante.",

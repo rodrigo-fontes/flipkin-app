@@ -1545,7 +1545,15 @@
       "ajuda": {
         "apelido": {
           "t": "Nome de exibição",
-          "d": "Como os outros te veem. 3 a 20 letras sem acento, números, _ ou -. É opcional: dá para escolher depois em Meu perfil."
+          "d": "Como os outros te veem. 3 a 20 letras sem acento, números, _ ou -. Se o nome já estiver em uso, o campo fica vermelho e aparecem sugestões livres abaixo; apagar o nome também libera. É opcional: dá para escolher depois em Meu perfil."
+        },
+        "sugestoes": {
+          "t": "Sugestões de nome",
+          "d": "Se o nome estiver em uso, aparecem até 3 sugestões livres. Toque numa para usar: ela já vale, sem conferir de novo."
+        },
+        "continuar": {
+          "t": "Continuar",
+          "d": "Continuar: está sempre ativo. Se faltar algo, o campo fica vermelho e o foco vai para ele; o app confere o nome de exibição antes de avançar."
         },
         "entrar_google": {
           "t": "Entrar com o Google",
@@ -1560,12 +1568,12 @@
           "d": "Escreva o seu e-mail e toque em Enviar link. O link chega na hora; ao tocar nele a conta é criada, sem senha."
         },
         "nome": {
-          "t": "Como te chamar",
+          "t": "Como podemos te chamar",
           "d": "É o nome que aparece no app e que o bichinho usa para falar com você. Dá para mudar depois em Meu perfil."
         },
         "lingua": {
           "t": "Língua do app",
-          "d": "Português, inglês ou espanhol. Troca tudo, inclusive o bot. Você pode mudar quando quiser."
+          "d": "Já vem preenchida com a língua do seu aparelho (se for uma destas). Português, inglês ou espanhol. Troca tudo, inclusive o bot. Você pode mudar quando quiser."
         },
         "idade": {
           "t": "Sua idade",
@@ -1618,7 +1626,7 @@
       "entrou": "Pronto, você entrou!",
       "email_errado": "Confira o e-mail",
       "sobre": "Sobre você",
-      "nome": "COMO QUER SER CHAMADO",
+      "nome": "Como podemos te chamar?",
       "idade": "IDADE",
       "adulto": "18 OU MAIS",
       "menor": "MENOS DE 18",
@@ -1638,6 +1646,12 @@
       "aceito_e": " e a ",
       "aceito_link": "política de privacidade",
       "falta_termos": "Falta aceitar os termos de uso e a política de privacidade",
+      "falta_nome": "Escreva como quer ser chamado.",
+      "falta_idade": "Escolha uma das opções de idade.",
+      "apelido_sugestoes": "Sugestões livres, toque para usar:",
+      "apelido_usar": "Usar o nome {nome}",
+      "apelido_sera_conferido": "Será conferido ao criar a conta.",
+      "apelido_sem_conferir": "Não consegui conferir esse nome agora. Tente Continuar de novo ou apague o campo para escolher depois.",
       "comecar": "Começar",
       "ou": "ou",
       "email_ajuda": "Você recebe um link por e-mail. Toque nele para entrar; se for a primeira vez, a conta é criada na hora.",

@@ -1076,13 +1076,14 @@ async function comecarGravar() {
   balao.classList.remove('on'); posBalao();
   ondaHist = []; gravaEl.classList.remove('cancelar'); gravaEl.classList.add('abrindo'); gravaEl.hidden = false; posGrava();
   gravaTempo.textContent = ''; document.getElementById('gravaDica').textContent = tr('Sintonizando o rádio…');
+  let stream = null;                                              // #1171: fora do try, para o catch fechar o microfone se algo falhar depois de abrir
   try {
     // #1145: no iPhone, trocar a sessão para "play-and-record" no mesmo instante corta o bipe (ele sairia mudo ou pela metade).
     // Por isso a sessão e o microfone só vêm DEPOIS de o som de início acabar (assim ele também não entra na gravação).
     await new Promise((r) => setTimeout(r, MS_SOM_INICIO));
     if (!pedindoGravar) return;                                   // cancelou durante o bipe (pointercancel): nada a abrir; um toque rápido NÃO cancela, vira 'toque de novo para enviar' (modoToque)
     sessaoAudio('play-and-record');
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     if (!pedindoGravar) { stream.getTracks().forEach((t) => t.stop()); sessaoAudio('auto'); return; }   // cancelado enquanto abria
     pedindoGravar = false;
     pedacos = []; gravador = new MediaRecorder(stream); gravador.fluxo = stream; vaiCancelar = false;
@@ -1099,6 +1100,7 @@ async function comecarGravar() {
     cancelAnimationFrame(ondaRaf); desenharOnda();
     limiteGrav = setTimeout(pararGravar, 30000);                  // no máximo 30 segundos
   } catch (e) {
+    try { if (stream) stream.getTracks().forEach((t) => t.stop()); } catch (e2) { /* já fechado */ }   // #1171
     pedindoGravar = false; sessaoAudio('auto'); gravador = null; bFalar.classList.remove('gravando', 'sintonizando'); diag('erro microfone', { nome: (e && e.name) || '', msg: String((e && e.message) || '').slice(0, 100) }); gravaEl.hidden = true; gravaEl.classList.remove('abrindo');
     aviso(e && e.name === 'NotAllowedError' ? tr('O microfone está bloqueado para o app. Libere em Ajustes › Apps › Safari › Microfone e abra o app de novo.')
       : tr('Não consegui ligar o microfone agora (') + ((e && e.name) || tr('erro')) + tr('). Feche e abra o app.'), 12);
@@ -1119,6 +1121,25 @@ function pararGravar(cancelar) {
   try { ctxNovo(); } catch (e) { /* sem som */ }                  // contexto novo, criado no toque: a resposta pode tocar sozinha no alto-falante
   somGravador(cancelar ? 'cancela' : 'envia');                     // com o microfone fechado, o som sai no alto-falante
 }
+// #1171: app foi para segundo plano ou a página vai encerrar: fecha o microfone e cancela, nunca deixa aberto.
+let avisoSaiuGravando = false;
+function cancelarPorSaida() {
+  if (!gravador && !pedindoGravar) return;
+  avisoSaiuGravando = true;
+  modoToque = false;                                              // não deixa a flag presa para a próxima gravação (gravando ou abrindo)
+  if (gravador) {
+    gravador.cancelado = true; conversando = false; clearTimeout(limiteGrav); cancelAnimationFrame(ondaRaf);
+    bFalar.classList.remove('gravando'); gravaEl.hidden = true; analisador = null;
+    try { gravador.stop(); } catch (e) { /* já parado */ }
+    try { gravador.fluxo.getTracks().forEach((t) => t.stop()); } catch (e) { /* já fechado */ }
+    sessaoAudio('auto');
+  } else pararGravar(true);                                       // ainda abrindo: o getUserMedia pendente fecha as faixas ao chegar
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) cancelarPorSaida();
+  else if (avisoSaiuGravando) { avisoSaiuGravando = false; aviso(tr('Gravação cancelada porque o app saiu da tela'), 6); }
+});
+window.addEventListener('pagehide', cancelarPorSaida);
 // A conversão para WAV 8 kHz mono (corte de silêncio, detecção de fala) é o módulo compartilhado js/audio_wav.mjs, o mesmo da nota por voz do app (#891).
 async function paraWav(blob) {
   const { blobParaWav } = await import('../js/audio_wav.mjs');
