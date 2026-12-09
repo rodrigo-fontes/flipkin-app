@@ -1,12 +1,12 @@
 // FlipKin · painel do administrador (#652). Página só do dono: o servidor confere o e-mail (ação `admin`); aqui só desenha.
 // Usa a mesma sessão do app (entrar no app primeiro). Atualiza sozinho: ping a cada 10 s, o painel a cada 60 s.
-import * as C from './conta.js?v=249672d';
-import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=249672d';
-import { carregarTextos, t } from './textos.js?v=249672d';
-import { secaoConvites, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=249672d';
-import { dataCurta } from './convites_vis.mjs?v=249672d';
-import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=249672d';
-import { CODIGOS_PAIS } from './paises.mjs?v=249672d';
+import * as C from './conta.js?v=2d0c3a7';
+import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=2d0c3a7';
+import { carregarTextos, t } from './textos.js?v=2d0c3a7';
+import { secaoConvites, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=2d0c3a7';
+import { dataCurta } from './convites_vis.mjs?v=2d0c3a7';
+import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=2d0c3a7';
+import { CODIGOS_PAIS } from './paises.mjs?v=2d0c3a7';
 
 const $ = (s) => document.querySelector(s);
 const acesso = lerChave() || C.lerSessao();   // a mesma entrada do app: a chave do Telegram ou a sessão de e-mail
