@@ -412,7 +412,7 @@ function passo() {                                     // relógio fixo: 2 quadr
     else if (--resta <= 0) { acao = 'anda'; resta = 6 + (Math.random() * 10 | 0); if (Math.random() < .4) d = -d; }
   }
   if (tela2 === null) quadro(); else desenharTela();
-  pintar(); marcarIcones(); posBalao(); posEnvio(); posGrava();
+  pintar(); marcarIcones(); posBalao(); posEnvio(); posGrava(); posTentar();
 }
 // Balão de quadrinhos: fica em cima da tela e o rabicho aponta para a boca da Traça.
 // Como numa HQ: o balão fica no alto, deslocado para o lado onde há espaço, e o rabicho aponta
@@ -936,6 +936,10 @@ const bFalar = document.getElementById('sFalar');
 let gravador = null, pedacos = [], inicioGrav = 0, modoToque = false, limiteGrav = null;
 // #1172: pausa (toque fora da caixa de áudio, só no modo toque). O trecho gravado é fechado e o microfone solto; retomar abre outro trecho.
 let pausado = false, retomando = false, trechos = [], gravadoAntes = 0, pausaLonga = null, pausaAviso = null;
+// #1200: marcas de tempo (performance.now) de cada etapa, gravadas no diagnóstico como 'tempos'; envioPendente guarda o áudio para tentar de novo.
+let marcas = {}, emVoo = false, envioPendente = null;
+const agoraMs = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+const MS_START_MAX = 2500;                                        // rede de segurança: se o evento 'start' do gravador nunca vier, a tela não fica presa
 const MS_LIMITE_GRAV = 30000, MS_PAUSA_MAX = 45000, MS_PAUSA_AVISO = 30000, MS_TOQUE_INICIAL = 400;                // o limite conta só o tempo gravado; pausa longa vira cancelamento
 const msGravados = () => gravadoAntes + (gravador && !pausado ? Date.now() - inicioGrav : 0);
 // Barra de progresso em cima da Traça (o servidor responde de uma vez: o avanço é estimado e completa na chegada).
@@ -1041,7 +1045,7 @@ function somGravador(tipo) {
 }
 // Painel de gravação na tela: tempo e ondas do som ao vivo.
 const gravaEl = document.getElementById('grava'), gravaOnda = document.getElementById('gravaOnda'), gravaTempo = document.getElementById('gravaTempo');
-const gravaEnviar = document.getElementById('gravaEnviar');
+const gravaEnviar = document.getElementById('gravaEnviar'), envioTentar = document.getElementById('envioTentar');
 let analisador = null, ondaHist = [], ondaRaf = 0, gravaX0 = 0, vaiCancelar = false;
 function posGrava() {
   if (gravaEl.hidden) return;
@@ -1082,10 +1086,27 @@ function desenharOnda() {
 let pedindoGravar = false;
 const MS_SOM_INICIO = 190;                                         // o bipe 'grava' dura ~145 ms (somGravador)
 function descartarAudio() { trechos = []; pedacos = []; clearTimeout(pausaLonga); clearTimeout(pausaAviso); }   // #1172: cancelar, sair ou enviar nunca deixa áudio nem timer de pausa para trás
+function entrarEnviando() {                                       // #1200: a tela muda NA HORA (antes de o gravador fechar, converter ou subir o áudio)
+  bFalar.classList.add('enviando'); bFalar.setAttribute('aria-busy', 'true'); gravaEnviar.hidden = true; envioTentar.hidden = true;
+  progresso(true); anunciar(tr('Enviando…'));
+}
+const MS_ONSTOP_MAX = 5000;                                       // #1200: se o gravador não fechar (onstop) depois de Enviando…, a tela não fica presa
+function prazoOnstop(g) {
+  g.prazoStop = setTimeout(() => {
+    if (g.onstopVisto || g.cancelado || emVoo || gravador !== g) return;
+    g.expirou = true; const dur = msGravados();
+    const blobs = trechos.concat(pedacos.length ? [new Blob(pedacos, { type: pedacos[0].type })] : []); trechos = []; pedacos = [];
+    gravador = null; pausado = false; conversando = false; sairEnvio(); progresso(false); diag('onstop não veio', { gravou_ms: dur });
+    if (blobs.length) guardarEnvio(blobs, dur, conexao); else aviso(tr('Segure o botão enquanto fala 🙂'), 6);
+  }, MS_ONSTOP_MAX);
+}
+function sairEnvio() { bFalar.classList.remove('enviando'); bFalar.setAttribute('aria-busy', 'false'); }
 function armarGravador(g, stream) {                              // #1172: o mesmo gravador serve ao primeiro trecho e aos trechos depois de uma pausa
   gravador = g; g.fluxo = stream; g.parou = new Promise((r) => { g.fim = r; });
   g.ondataavailable = (e) => { if (!g.cancelado && e.data && e.data.size) pedacos.push(e.data); };
   g.onstop = () => {
+    clearTimeout(g.prazoStop); if (g.expirou) { stream.getTracks().forEach((t) => t.stop()); sessaoAudio('auto'); g.fim(); return; }
+    g.onstopVisto = true; marcas.onstop = agoraMs();
     stream.getTracks().forEach((t) => t.stop()); sessaoAudio('auto'); g.fim();
     if (g.cancelado) { if (gravador === g) gravador = null; descartarAudio(); return; }   // cancelado: nada de áudio em memória
     if (g.pausando) { if (pedacos.length) trechos.push(new Blob(pedacos, { type: pedacos[0].type })); pedacos = []; return; }   // pausa: guarda o trecho e espera
@@ -1095,6 +1116,7 @@ function armarGravador(g, stream) {                              // #1172: o mes
 async function comecarGravar() {
   if (gravador || pedindoGravar || bFalar.classList.contains('enviando')) return;
   pedindoGravar = true;
+  marcas = { aperta: agoraMs() }; envioPendente = null; envioTentar.hidden = true;
   const t0 = Date.now(); diag('aperta FALAR', { sessao: navigator.audioSession ? navigator.audioSession.type : '-' });
   // O bip toca na hora, com a sessão em automático e o contexto ligado no toque; o microfone só abre quando ele acaba (#1145).
   sessaoAudio('auto'); somGravador('grava');
@@ -1109,15 +1131,24 @@ async function comecarGravar() {
     await new Promise((r) => setTimeout(r, MS_SOM_INICIO));
     if (!pedindoGravar) return;                                   // cancelou durante o bipe (pointercancel): nada a abrir; um toque rápido NÃO cancela, vira 'toque de novo para enviar' (modoToque)
     sessaoAudio('play-and-record');
+    marcas.gum_ini = agoraMs();
     stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    marcas.gum_fim = agoraMs();
     if (!pedindoGravar) { stream.getTracks().forEach((t) => t.stop()); sessaoAudio('auto'); return; }   // cancelado enquanto abria
     pedindoGravar = false;
     pedacos = []; trechos = []; gravadoAntes = 0; pausado = false; retomando = false; vaiCancelar = false; armarGravador(new MediaRecorder(stream), stream);
     try {
       ctxAudio();
+      if (audio.state === 'suspended' && audio.resume) audio.resume();   // #1200: contexto parado deixa a onda muda por alguns segundos
       analisador = audio.createAnalyser(); analisador.fftSize = 512; audio.createMediaStreamSource(stream).connect(analisador);
     } catch (e) { analisador = null; }
-    gravador.start(); inicioGrav = Date.now(); conversando = true; bFalar.classList.remove('sintonizando'); bFalar.classList.add('gravando'); gravaEnviar.hidden = false; posEnviar(); diag('gravando', { abrir_ms: inicioGrav - t0, tipo: gravador.mimeType || '' });
+    // #1200: o painel com a onda e o botão Enviar só aparecem quando o gravador de fato começou (evento 'start' do MediaRecorder), nem antes nem depois.
+    const g0 = gravador, iniciou = new Promise((r) => { g0.onstart = () => r(true); });
+    inicioGrav = Date.now(); g0.start(); marcas.start_pedido = agoraMs();
+    const veio = await Promise.race([iniciou, new Promise((r) => setTimeout(() => r(false), MS_START_MAX))]);
+    if (gravador !== g0 || g0.soltou || g0.cancelado) return;     // soltou ou cancelou antes de o gravador começar: o pararGravar já cuidou da tela
+    if (!veio) { g0.cancelado = true; try { g0.stop(); } catch (x) { /* não começou */ } const e = new Error('sem start'); e.semStart = true; throw e; }   // #1200: 2,5 s sem 'start': avisa em vez de mostrar "gravando"
+    marcas.start_evento = agoraMs(); inicioGrav = Date.now(); conversando = true; bFalar.classList.remove('sintonizando'); bFalar.classList.add('gravando'); gravaEnviar.hidden = false; posEnviar(); diag('gravando', { abrir_ms: inicioGrav - t0, tipo: gravador.mimeType || '', evento: veio });
     gravaEl.classList.remove('abrindo');
     document.getElementById('gravaDica').textContent = modoToque ? tr('Fale agora · toque de novo ou em Enviar') : tr(DICA_ARRASTE);
     try { if (navigator.vibrate) navigator.vibrate(15); } catch (e) { /* sem vibração */ }
@@ -1126,7 +1157,7 @@ async function comecarGravar() {
   } catch (e) {
     try { if (stream) stream.getTracks().forEach((t) => t.stop()); } catch (e2) { /* já fechado */ }   // #1171
     pedindoGravar = false; sessaoAudio('auto'); gravador = null; gravaEnviar.hidden = true; bFalar.classList.remove('gravando', 'sintonizando'); diag('erro microfone', { nome: (e && e.name) || '', msg: String((e && e.message) || '').slice(0, 100) }); gravaEl.hidden = true; gravaEl.classList.remove('abrindo');
-    aviso(e && e.name === 'NotAllowedError' ? tr('O microfone está bloqueado para o app. Libere em Ajustes › Apps › Safari › Microfone e abra o app de novo.')
+    aviso(e && e.semStart ? tr('Não consegui abrir o microfone. Feche e abra o app.') : e && e.name === 'NotAllowedError' ? tr('O microfone está bloqueado para o app. Libere em Ajustes › Apps › Safari › Microfone e abra o app de novo.')
       : tr('Não consegui ligar o microfone agora ({erro}). Feche e abra o app.').replace('{erro}', (e && e.name) || tr('erro')), 12);
   }
 }
@@ -1137,6 +1168,8 @@ function pararGravar(cancelar) {
     return;
   }
   if (gravador.enviando && !cancelar) return;                     // já enviando (pausa/retoma/toques rápidos): não envia duas vezes
+  gravador.soltou = true; marcas.soltou = agoraMs();
+  const vaiEnviar = !cancelar && msGravados() >= 600; if (vaiEnviar) { entrarEnviando(); if (!pausado) prazoOnstop(gravador); }   // #1200: "Enviando…" já ao soltar/tocar Enviar
   bFalar.classList.remove('gravando'); gravaEnviar.hidden = true; diag('solta', { gravou_ms: msGravados(), cancelar: !!cancelar, pausado: pausado });
   cancelAnimationFrame(ondaRaf); gravaEl.hidden = true; analisador = null; limparPausa();
   if (cancelar) { gravador.cancelado = true; descartarAudio(); conversando = false; aviso(tr('Cancelado'), 4); }
@@ -1251,8 +1284,11 @@ function cancelarPorSaida() {
   } else pararGravar(true);                                       // ainda abrindo: o getUserMedia pendente fecha as faixas ao chegar
 }
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) cancelarPorSaida();
-  else if (avisoSaiuGravando) { avisoSaiuGravando = false; aviso(tr('Gravação cancelada porque o app saiu da tela'), 6); }
+  if (document.hidden) { cancelarPorSaida(); esconderTentar(); }   // o botão some ao sair da tela e volta (se o áudio guardado ainda vale) ao voltar
+  else if (envioPendente && envioPendente.origem === conexao && !emVoo) { envioTentar.hidden = false; posTentar(); }
+  else if (envioPendente) esconderTentar(true);                   // trocou de conexão: o áudio guardado era de outro pet
+  if (document.hidden) return;
+  if (avisoSaiuGravando) { avisoSaiuGravando = false; aviso(tr('Gravação cancelada porque o app saiu da tela'), 6); }
 });
 window.addEventListener('pagehide', cancelarPorSaida);
 // A conversão para WAV 8 kHz mono (corte de silêncio, detecção de fala) é o módulo compartilhado js/audio_wav.mjs, o mesmo da nota por voz do app (#891).
@@ -1260,6 +1296,23 @@ async function paraWav(blobs) {                                  // #1172: um bl
   const { blobsParaWav } = await import('../js/audio_wav.mjs');
   return blobsParaWav(blobs, { diag, exigirVoz: true });
 }
+function temposDiag() {                                           // #1200: onde o tempo vai (ms entre marcas; só as que existem)
+  const m = marcas, d = (a, b) => (m[a] != null && m[b] != null ? Math.round(m[b] - m[a]) : undefined);
+  diag('tempos', { bip_ate_mic: d('aperta', 'gum_ini'), getusermedia: d('gum_ini', 'gum_fim'), gravador_start: d('start_pedido', 'start_evento'), aperta_ate_gravando: d('aperta', 'start_evento'),
+    soltar_ate_onstop: d('soltou', 'onstop'), soltar_ate_wav: d('soltou', 'wav_ini'), conversao_wav: d('wav_ini', 'wav_fim'), upload_e_servidor: d('up_ini', 'resposta'), soltar_ate_resposta: d('soltou', 'resposta') });
+}
+const FRASE_GUARDADO = 'Não consegui enviar. Veja a conexão e toque em Tentar de novo: seu áudio está guardado.';   // #1200: uma frase só, no balão e na região viva
+function posTentar() {                                            // acompanha resize/rotação (chamado junto com posGrava); só com o botão à vista
+  if (envioTentar.hidden) return;
+  const st = document.getElementById('stage').getBoundingClientRect(), c = cv.getBoundingClientRect();
+  envioTentar.style.left = (c.left - st.left + c.width / 2) + 'px'; envioTentar.style.top = (c.top - st.top + c.height * .03) + 'px'; envioTentar.style.translate = '-50% 0';
+}
+function esconderTentar(descartar) { envioTentar.hidden = true; if (descartar) envioPendente = null; }
+function mostrarTentar() {                                        // botão "Tentar de novo", logo abaixo do painel de envio (que já sumiu)
+  envioTentar.hidden = false; posTentar();
+  aviso(tr(FRASE_GUARDADO), 12); anunciar(tr(FRASE_GUARDADO));
+}
+function guardarEnvio(blobs, dur, origem) { envioPendente = { blobs: blobs, dur: dur, origem: origem }; mostrarTentar(); }
 async function jsonComPrazo(url, opcoes, ms = 65000) {   // ouvir (até 25 s) + voz (15 s e, se demorar, o sucessor, até 25 s) cabem aqui (#1137)
   const ctrl = opcoes.signal ? null : new AbortController();
   const limite = ctrl && setTimeout(() => ctrl.abort(), ms);
@@ -1272,24 +1325,32 @@ async function jsonComPrazo(url, opcoes, ms = 65000) {   // ouvir (até 25 s) + 
     throw e;
   } finally { if (ctrl) clearTimeout(limite); }
 }
-async function enviarGravacao() {
-  const dur = msGravados(); gravador = null; pausado = false; clearTimeout(pausaLonga); clearTimeout(pausaAviso);
-  const blobs = trechos.concat(pedacos.length ? [new Blob(pedacos, { type: pedacos[0].type })] : []); trechos = []; pedacos = [];
-  if (dur < 600 || !blobs.length) { conversando = false; aviso(tr('Segure o botão enquanto fala 🙂'), 6); return; }
-  if (!ligacao()) { conversando = false; return; }
+async function enviarGravacao(reenvio) {                         // reenvio: { blobs, dur } guardados depois de um erro (#1200)
+  if (emVoo) return;                                              // #1200: sem duplo envio
+  const dur = reenvio ? reenvio.dur : msGravados();
+  let blobs;
+  if (reenvio) blobs = reenvio.blobs;
+  else { gravador = null; pausado = false; clearTimeout(pausaLonga); clearTimeout(pausaAviso); blobs = trechos.concat(pedacos.length ? [new Blob(pedacos, { type: pedacos[0].type })] : []); trechos = []; pedacos = []; }
+  if (dur < 600 || !blobs.length) { sairEnvio(); progresso(false); conversando = false; aviso(tr('Segure o botão enquanto fala 🙂'), 6); return; }
+  if (!ligacao()) {                                               // sem pet ligado: o áudio não se perde; o botão fica e há aviso
+    sairEnvio(); progresso(false); conversando = false; guardarEnvio(blobs, dur, conexao);
+    aviso(tr('Sem conexão com o pet agora. Seu áudio está guardado: toque em Tentar de novo.'), 10); return;
+  }
   const origem = conexao;
-  bFalar.classList.add('enviando'); progresso(true);
+  emVoo = true; envioPendente = null; entrarEnviando();
   try {
-    const tConv = Date.now();
+    const tConv = Date.now(); marcas.wav_ini = agoraMs();
     const { b64, wav } = await paraWav(blobs);
+    marcas.wav_fim = agoraMs();
     diag('converteu', { ms: Date.now() - tConv, gravou_ms: dur });
     // Um pedido só: a função conversa devolve o texto e a voz juntos (o banco guarda só o texto).
-    const tEnv = Date.now(); diag('enviando', { kb: Math.round(b64.length * .75 / 1024) });
+    const tEnv = Date.now(); marcas.up_ini = agoraMs(); diag('enviando', { kb: Math.round(b64.length * .75 / 1024) });
     if (origem !== conexao) return;
     const chamarConversa = () => { const l = ligacao(); return jsonComPrazo(l.base + 'conversa', { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, cabecalho(l)), body: JSON.stringify({ lingua: window.linguaConsole ? window.linguaConsole() : 'pt', audio: b64, mime: 'audio/wav' }) }, 60000); };
     let j = await chamarConversa();
     if (j.sessao && await pedirRenovacao()) j = await chamarConversa();   // login vencido: o app renova e tenta uma vez mais
     if (origem !== conexao) return;
+    marcas.resposta = agoraMs();
     diag('resposta', { ms: Date.now() - tEnv, ok: !!j.b64, vazio: !!j.vazio, erro: j.erro || '' });
     if (j.vazio) { const e = new Error('não ouvi nada'); e.vazio = true; throw e; }   // ela não ouviu fala: cancela
     if (j.erro === 'consentimento') {   // falta aceitar voz e/ou IA: o app abre o aceite; aqui só o aviso, nunca a palavra crua
@@ -1320,11 +1381,14 @@ async function enviarGravacao() {
     progresso(false); conversando = false;
     if (e && e.vazio) { somGravador('cancela'); aviso(tr('Não ouvi nada 🙉 Segure MIC e fale pertinho do celular.'), 8); diag('cancelado: sem fala'); }   // nem envia, nem responde
     else if (e && e.frase) { aviso(e.message, 12); diag('conversa recusada', { msg: String(e.message || '').slice(0, 120) }); }
-    else { aviso(tr('Não consegui falar com ela agora: ') + (e.message || 'erro'), 10); diag('erro conversa', { msg: String(e.message || '').slice(0, 120) }); }
+    else {
+      diag('erro conversa', { msg: String(e.message || '').slice(0, 120) });
+      guardarEnvio(blobs, dur, origem);                           // #1200: o áudio fica guardado; uma frase só diz o que fazer (sem e.message cru)
+    }
   }
   finally {
     if (origem !== conexao) { progresso(false); conversando = false; }
-    bFalar.classList.remove('enviando');
+    sairEnvio(); emVoo = false; temposDiag();
   }
 }
 let gestoPausa = false;
@@ -1353,6 +1417,7 @@ bFalar.addEventListener('pointerup', () => {
 // Tocar em Enviar com o dedo ainda no MIC: o navegador pode mandar pointerup/pointercancel do MIC; isso não pode cancelar nem soltar antes do clique.
 let enviarTocado = false;
 gravaEnviar.addEventListener('pointerdown', (e) => { enviarTocado = true; e.stopPropagation(); setTimeout(() => { enviarTocado = false; }, 1500); });
+envioTentar.addEventListener('click', () => { if (!envioPendente || emVoo) return; if (envioPendente.origem !== conexao) { esconderTentar(true); return; } enviarGravacao(envioPendente); });   // o áudio só sai do envioPendente quando o envio realmente começa   // #1200
 gravaEnviar.addEventListener('click', () => { enviarTocado = false; if (!gravador) return; if (pausado) { retomarGravar(); return; } modoToque = false; vaiCancelar = false; pararGravar(); });   // #1181: mesma ação de soltar/tocar de novo
 bFalar.addEventListener('pointercancel', () => { gestoPausa = false; if (enviarTocado && gravador) { modoToque = true; return; } pararGravar(true); });
 bFalar.addEventListener('contextmenu', (e) => e.preventDefault());
