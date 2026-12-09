@@ -1,40 +1,41 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=696b7a1';
-import * as T from './telas.js?v=696b7a1';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=696b7a1';
-import { cartuchosLiberados } from './recursos.mjs?v=696b7a1';
-import { apelidoValido } from './apelido.mjs?v=696b7a1';
-import { codigoDeFalha, lugarDoErro, marcar as marcarPonto } from './falha_codigo.mjs?v=696b7a1';
-import { abrirCaixa } from './caixa.mjs?v=696b7a1';
-import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=696b7a1';
-import { nivelDoVolume, alturas } from './ondas.mjs?v=696b7a1';
-import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=696b7a1';
-import * as RR from './roteiro_rascunho.mjs?v=696b7a1';
-import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=696b7a1';
-import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=696b7a1';
-import { ESPECIES } from '../../pets/especies.mjs?v=696b7a1';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=696b7a1';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=696b7a1';
-import * as Estojo from './estojo.js?v=696b7a1';
-import * as C from './conta.js?v=696b7a1';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=696b7a1';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=696b7a1';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=696b7a1';
-import { telaDaAjuda } from './ajuda.mjs?v=696b7a1';
-import { retangulosDoQuadro } from './mini.mjs?v=696b7a1';
-import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=696b7a1';
-import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=696b7a1';
-import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=696b7a1';
-import { passosDaTela } from './guia.mjs?v=696b7a1';
-import * as AS from './assistente.js?v=696b7a1';
-import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, transcreverNota, lerFotoIA, editarNota, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, apagarNotaNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=696b7a1';
+import * as D from './dados.js?v=800bb81';
+import * as T from './telas.js?v=800bb81';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=800bb81';
+import { emblema, logoHtml } from '../marca/logo.mjs?v=800bb81';
+import { cartuchosLiberados } from './recursos.mjs?v=800bb81';
+import { apelidoValido } from './apelido.mjs?v=800bb81';
+import { codigoDeFalha, lugarDoErro, marcar as marcarPonto } from './falha_codigo.mjs?v=800bb81';
+import { abrirCaixa } from './caixa.mjs?v=800bb81';
+import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=800bb81';
+import { nivelDoVolume, alturas } from './ondas.mjs?v=800bb81';
+import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=800bb81';
+import * as RR from './roteiro_rascunho.mjs?v=800bb81';
+import { $, esc, abrirFolha, fecharFolha, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=800bb81';
+import { iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, quadro, LARGURA } from './console.js?v=800bb81';
+import { ESPECIES } from '../../pets/especies.mjs?v=800bb81';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=800bb81';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=800bb81';
+import * as Estojo from './estojo.js?v=800bb81';
+import * as C from './conta.js?v=800bb81';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=800bb81';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=800bb81';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=800bb81';
+import { telaDaAjuda } from './ajuda.mjs?v=800bb81';
+import { retangulosDoQuadro } from './mini.mjs?v=800bb81';
+import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=800bb81';
+import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=800bb81';
+import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=800bb81';
+import { passosDaTela } from './guia.mjs?v=800bb81';
+import * as AS from './assistente.js?v=800bb81';
+import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, transcreverNota, lerFotoIA, editarNota, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, apagarNotaNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=800bb81';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
 let textos = { lingua: 'pt', catalogo: {} };
 // Duas formas de ter conta: a chave do app de hoje (só quem já tem) ou a sessão de quem entrou por e-mail (Issue #268).
 // Livro que folheia na tela de espera (SVG pixelado; só se mexe para quem não pediu menos movimento, ver .livro-anim no CSS).
-const LIVRO_ABRINDO = '<svg class="livro-anim" viewBox="0 0 64 40" width="128" height="80" aria-hidden="true" style="shape-rendering:crispEdges"><rect x="1" y="5" width="62" height="32" fill="#2a2270"/><rect x="4" y="7" width="27" height="28" fill="#e9e6ff"/><rect x="33" y="7" width="27" height="28" fill="#c9c2ff"/><rect x="31" y="5" width="2" height="32" fill="#14122e"/>' + [0, 1, 2].map((i) => `<g class="fl" style="animation-delay:${i * 0.45}s"><rect x="33" y="7" width="27" height="28" fill="#fff"/><rect x="36" y="12" width="18" height="2" fill="#8f82ff"/><rect x="36" y="17" width="21" height="2" fill="#c9c2ff"/><rect x="36" y="22" width="15" height="2" fill="#c9c2ff"/></g>`).join('') + '</svg>';
+const LIVRO_ABRINDO = emblema({ largura: 144, animado: true });   // o emblema oficial (marca/logo.mjs), com a página da direita folheando
 const comRenovacao = (a) => { if (a && a.sessao) a.renovar = () => C.renovar(a); return a; };
 // ?b=producao (ou ?b=teste) no endereço pede aquele banco: o acesso guardado de OUTRO banco não vale nele, então esta visita começa
 // pela tela de entrada daquele banco (o que está guardado no aparelho não é apagado) (#562).
@@ -1062,7 +1063,7 @@ function abrirCadastro() {
   const c = V.cad, passos = `<div class="as-topo"><div class="passos" role="img" aria-label="${c.passo}/${AS.TOTAL}">${Array.from({ length: AS.TOTAL }, (_, i) => `<i class="${i < c.passo ? 'on' : ''}"></i>`).join('')}</div><button class="as-ajuda" data-acao="as_ajuda" aria-label="${esc(t('app.assistente.ajuda_rotulo'))}">?</button></div>`;
   const h1 = (k) => `<h1>${esc(t(k))}</h1>`;
   el.innerHTML = ({
-    1: `<button class="as-ajuda as-ajuda-solta" data-acao="as_ajuda" aria-label="${esc(t('app.assistente.ajuda_rotulo'))}">?</button><div class="logo"><p class="word">FlipKin</p><span class="bars"><i></i><i></i><i></i><i></i></span></div><p class="lema">${esc(t('app.cad.lema'))}</p>
+    1: `<button class="as-ajuda as-ajuda-solta" data-acao="as_ajuda" aria-label="${esc(t('app.assistente.ajuda_rotulo'))}">?</button>${logoHtml('completa', { lingua: linguaAtual(), lema: t('app.cad.lema') })}
       <h1 class="grande">${esc(t(c.modo === 'registrar' ? 'app.cad.chamada' : 'app.cad.entrar_titulo'))}</h1><p class="fraco">${esc(t(c.modo === 'registrar' ? 'app.cad.sub' : 'app.cad.entrar_sub'))}</p>
       ${sessaoCaiu && !c.enviado ? `<div class="aviso-lcd" role="status">${esc(t('app.cad.sessao_caiu'))}</div>` : ''}
       ${c.enviado ? `<div class="aviso-lcd" role="status">${esc(t('app.cad.link_enviado'))}</div>` : `<button class="btn cheio" data-alvo="entrar_google" data-acao="cad_google"><span class="g-selo"><svg class="g-logo" viewBox="0 0 48 48" width="22" height="22" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.3.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg></span>${esc(t(c.modo === 'registrar' ? 'app.cad.google_criar' : 'app.cad.google'))}</button><button class="btn cheio ghost" data-alvo="entrar_modo" data-acao="cad_modo" data-arg="${c.modo === 'registrar' ? 'entrar' : 'registrar'}">${esc(t(c.modo === 'registrar' ? 'app.cad.ja_tenho' : 'app.cad.criar_conta'))}</button>
@@ -2052,7 +2053,7 @@ addEventListener('message', async (e) => {
   await carregarTextos((navigator.language || 'pt').slice(0, 2));   // os avisos de erro do banco precisam do catálogo já carregado (antes saíam como APP.AJUSTES.…)
   // Com login guardado (ou link de entrada), ler o banco leva alguns segundos: até lá a tela não pode ficar vazia (relato do Rodrigo, 06/12).
   telaChave = null; telaHtml = null;   // a tela de abertura apagou o conteúdo: o próximo desenho é completo
-  $('#tela').innerHTML = '<div class="abrindo" role="status" aria-label="FlipKin">' + LIVRO_ABRINDO + '<div class="logo"><p class="word">FlipKin</p><span class="bars"><i></i><i></i><i></i><i></i></span></div></div>';
+  $('#tela').innerHTML = '<div class="abrindo" role="status" aria-label="FlipKin">' + LIVRO_ABRINDO + logoHtml('completa', { lingua: linguaAtual(), lema: t('app.cad.lema') }) + '</div>';
   if (link.entrar) await entrarPeloLink(link.entrar);
   else if (link.google) await entrarPeloGoogle({ sessao: link.google.sessao, banco: link.banco || C.bancoSalvo() });
   else if (link.telegram && !acesso) await entrarPeloTelegram(link);

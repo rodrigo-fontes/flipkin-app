@@ -1,21 +1,22 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=696b7a1';
-import * as D from './dados.js?v=696b7a1';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=696b7a1';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=696b7a1';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=696b7a1';
-import { animacoesLigadas } from './animacoes.mjs?v=696b7a1';
-import { sonsLigados } from './sons.mjs?v=696b7a1';
-import { esc } from './ui.js?v=696b7a1';
-import * as R from './roteiro_rascunho.mjs?v=696b7a1';
-import { LUGAR_OK } from './falha_codigo.mjs?v=696b7a1';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=696b7a1';
-import { ESPECIES } from '../../pets/especies.mjs?v=696b7a1';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=696b7a1';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=696b7a1';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=696b7a1';
-import { VERSAO_APP } from './versoes.mjs?v=696b7a1';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=800bb81';
+import * as D from './dados.js?v=800bb81';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=800bb81';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=800bb81';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=800bb81';
+import { animacoesLigadas } from './animacoes.mjs?v=800bb81';
+import { sonsLigados } from './sons.mjs?v=800bb81';
+import { esc } from './ui.js?v=800bb81';
+import { logoHtml } from '../marca/logo.mjs?v=800bb81';
+import * as R from './roteiro_rascunho.mjs?v=800bb81';
+import { LUGAR_OK } from './falha_codigo.mjs?v=800bb81';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=800bb81';
+import { ESPECIES } from '../../pets/especies.mjs?v=800bb81';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=800bb81';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=800bb81';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=800bb81';
+import { VERSAO_APP } from './versoes.mjs?v=800bb81';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -383,7 +384,7 @@ const consoleChip = (E) => { const e = estadoConsole(E); const nome = t('app.con
 export function abas(E, aba, sub) {
   const sel = (k) => (MAIS.includes(k) ? aba === 'mais' && sub === k : aba === k);
   if (forma === 'web') {
-    return `<div class="marca"><p class="palavra">FlipKin</p><span class="bars"><i></i><i></i><i></i><i></i></span></div>`
+    return logoHtml('sem_lema', { lado: true })
       + ['painel', 'estante', 'roteiro', 'mapa', 'estatisticas'].map((k) => itemMenu(k, sel(k))).join('') + '<hr>'
       + ['mural', 'notas', 'conquistas', 'retrospectiva'].map((k) => itemMenu(k, sel(k))).join('')
       + `<div class="nav-fim">${consoleChip(E)}${contaChip(E)}${E.console.usar ? '' : botaoEstojo()}</div>`;
