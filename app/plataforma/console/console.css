@@ -686,3 +686,4 @@ nav.abas{display:none!important}section.aba:not(#t0){display:none!important}.tri
 @keyframes pto{0%,80%,100%{opacity:.25}40%{opacity:1}}
 .envio-t #envioTxt{color:#f2c94c}
 @media(prefers-reduced-motion:reduce){#sFalar.tocou span.mic,#gravaEnviar.tocou{animation:none}.envio .pts{display:none}.envio .pts i{animation:none}}
+.ajustes[hidden]{display:none}

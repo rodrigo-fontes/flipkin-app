@@ -1267,7 +1267,12 @@
         "continuar": "Continue the assistant",
         "concluir": "Mark as done",
         "concluido": "Assistant marked as done."
-      }
+      },
+      "diag": "Copy diagnostics",
+      "diag_texto": "Copies the app’s technical log (sound, microphone and voice timings) so you can paste it in the chat. It carries no address or password.",
+      "diag_copiado": "Copied ✓ · paste in the chat",
+      "diag_manual": "Select and copy the text below",
+      "diag_caixa": "Diagnostics text"
     },
     "registro": {
       "botao": "READ TODAY",
@@ -2460,6 +2465,10 @@
         "j_assistente": {
           "t": "First-time assistant",
           "d": "Shows only if you cancelled the welcome assistant before finishing. Continue goes back to the step where you stopped; Mark as done removes this card (reading plan, goal and Telegram are still available here in Settings)."
+        },
+        "j_diag": {
+          "t": "Copy diagnostics",
+          "d": "Copies the app’s diagnostics to the clipboard, to paste in the chat when something goes wrong: sound, microphone and voice timings, with no address or password. If the device won’t allow copying, the text shows in a box for you to select and copy by hand."
         }
       }
     },

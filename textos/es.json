@@ -1267,7 +1267,12 @@
         "continuar": "Continuar el asistente",
         "concluir": "Marcar como terminado",
         "concluido": "Asistente marcado como terminado."
-      }
+      },
+      "diag": "Copiar diagnóstico",
+      "diag_texto": "Copia el registro técnico de la app (sonido, micrófono y tiempos de la voz) para pegarlo en el chat. No lleva dirección ni contraseña.",
+      "diag_copiado": "Copiado ✓ · pégalo en el chat",
+      "diag_manual": "Selecciona y copia el texto de abajo",
+      "diag_caixa": "Texto del diagnóstico"
     },
     "registro": {
       "botao": "LEÍ HOY",
@@ -2460,6 +2465,10 @@
         "j_assistente": {
           "t": "Asistente del primer acceso",
           "d": "Aparece solo si cancelaste el asistente de bienvenida sin terminar. Continuar vuelve al paso donde paraste; Marcar como terminado quita esta tarjeta (plan de lectura, meta y Telegram siguen disponibles aquí en Ajustes)."
+        },
+        "j_diag": {
+          "t": "Copiar diagnóstico",
+          "d": "Copia el diagnóstico de la app al portapapeles, para pegarlo en el chat cuando algo falle: sonido, micrófono y tiempos de la voz, sin dirección ni contraseña. Si el dispositivo no deja copiar, el texto aparece en un cuadro para seleccionarlo y copiarlo a mano."
         }
       }
     },

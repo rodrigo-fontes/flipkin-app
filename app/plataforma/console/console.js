@@ -1718,6 +1718,12 @@ function abrirAjustes() {
   ir(largo() ? 1 : 1, false);
 }
 // #1209: o app grava o cartucho novo no banco e manda reler o estado; o pet passa a ser o do cartucho, sem resetar nada.
+// #1240: o bloco Ajustes só aparece com o sinal 'flipkin-admin' (administrador confirmado pelo servidor, via app); sem sinal, escondido.
+addEventListener('message', (e) => {
+  if (e.origin !== location.origin || !e.data || e.data.tipo !== 'flipkin-admin') return;
+  const a = document.getElementById('ajustesAdmin'); a.hidden = e.data.admin !== true;
+  if (a.hidden && a.open) a.open = false;
+});
 addEventListener('message', (e) => {
   if (e.origin !== location.origin || !e.data || e.data.tipo !== 'flipkin-reler-estado') return;
   teste = null; if (consulta) consulta.abort(), consulta = null; carregar();

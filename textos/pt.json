@@ -1267,7 +1267,12 @@
         "continuar": "Continuar o assistente",
         "concluir": "Marcar como concluído",
         "concluido": "Assistente marcado como concluído."
-      }
+      },
+      "diag": "Copiar diagnóstico",
+      "diag_texto": "Copia o registro técnico do app (som, microfone e tempos da voz) para você colar no chat. Não leva endereço nem senha.",
+      "diag_copiado": "Copiado ✓ · cole no chat",
+      "diag_manual": "Selecione e copie o texto abaixo",
+      "diag_caixa": "Texto do diagnóstico"
     },
     "registro": {
       "botao": "LI HOJE",
@@ -2460,6 +2465,10 @@
         "j_assistente": {
           "t": "Assistente do primeiro acesso",
           "d": "Aparece só se você cancelou o assistente de boas-vindas sem terminar. Continuar volta ao passo em que parou; Marcar como concluído some com este cartão (roteiro, meta e Telegram continuam disponíveis aqui nos Ajustes)."
+        },
+        "j_diag": {
+          "t": "Copiar diagnóstico",
+          "d": "Copia o diagnóstico do app para a área de transferência, para colar no chat quando algo der errado: som, microfone e tempos da voz, sem endereço nem senha. Se o aparelho não deixar copiar, o texto aparece numa caixa para você selecionar e copiar à mão."
         }
       }
     },

@@ -1,24 +1,24 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=9ff7041';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=9ff7041';
-import * as D from './dados.js?v=9ff7041';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=9ff7041';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=9ff7041';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=9ff7041';
-import { animacoesLigadas } from './animacoes.mjs?v=9ff7041';
-import { sonsLigados } from './sons.mjs?v=9ff7041';
-import { esc } from './ui.js?v=9ff7041';
-import { logoHtml } from '../marca/logo.mjs?v=9ff7041';
-import { esperaTela } from './espera_tela.mjs?v=9ff7041';
-import * as R from './roteiro_rascunho.mjs?v=9ff7041';
-import { LUGAR_OK } from './falha_codigo.mjs?v=9ff7041';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=9ff7041';
-import { ESPECIES } from '../../pets/especies.mjs?v=9ff7041';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=9ff7041';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=9ff7041';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=9ff7041';
-import { VERSAO_APP } from './versoes.mjs?v=9ff7041';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=1061785';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=1061785';
+import * as D from './dados.js?v=1061785';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=1061785';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=1061785';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=1061785';
+import { animacoesLigadas } from './animacoes.mjs?v=1061785';
+import { sonsLigados } from './sons.mjs?v=1061785';
+import { esc } from './ui.js?v=1061785';
+import { logoHtml } from '../marca/logo.mjs?v=1061785';
+import { esperaTela } from './espera_tela.mjs?v=1061785';
+import * as R from './roteiro_rascunho.mjs?v=1061785';
+import { LUGAR_OK } from './falha_codigo.mjs?v=1061785';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=1061785';
+import { ESPECIES } from '../../pets/especies.mjs?v=1061785';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=1061785';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=1061785';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=1061785';
+import { VERSAO_APP } from './versoes.mjs?v=1061785';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -31,6 +31,7 @@ let painelDono = null;
 // Primeira abertura dos Ajustes na sessão (#1118): enquanto as leituras não voltam, mostra um carregando em vez de redesenhar quatro vezes.
 let ajCarregando = false;
 export function usarAjCarregando(v) { ajCarregando = !!v; }
+export const ehAdmin = () => painelDono !== null;   // #1240: o servidor só devolve o painel ao administrador
 export function usarPainel(p) { painelDono = p && typeof p === 'object' ? p : null; }
 // O app sabe que a conta é do administrador só depois que o servidor devolveu o painel de uso (#574); sem isso, nada de admin aparece.
 // Aceites dos recursos opcionais (#689): null = ainda lendo; false = não consegui ler; objeto = { recursos: { ia|voz|memoria: { ativo, dado_em, precisa_renovar } }, menor }.
@@ -1155,6 +1156,8 @@ function ajustes(E) {
       <a class="aj-linha" href="mailto:compliance@flipkin.com.br">${ico('cadeado', '#c9c2ff')}<span class="aj-txt"><b>${esc(t('app.ajustes.compliance'))}</b><small>${esc(t('app.ajustes.compliance_texto'))}</small></span>${chevron}</a>
       ${linhaAcao('cadeado', t('app.privacidade.titulo'), t('app.privacidade.botao'), 'privacidade')}${linhaAcao('info', t('app.licencas.titulo'), t('app.licencas.botao'), 'licencas')}
       <button class="aj-linha" role="switch" aria-checked="${!avisoInstalar}" data-acao="aviso_instalar_alternar">${ico('sino', '#c9c2ff')}<span class="aj-txt"><b>${esc(t('app.aviso.titulo'))}</b><small>${esc(t('app.aviso.instalar_texto'))}</small></span><span class="sw" aria-hidden="true"><i></i></span></button>
+      ${painelDono ? `<button class="aj-linha" id="bDiagApp" data-acao="diag_copiar">${ico('info', '#c9c2ff')}<span class="aj-txt"><b>${esc(t('app.ajustes.diag'))}</b><small>${esc(t('app.ajustes.diag_texto'))}</small></span>${chevron}</button>
+      <textarea id="diagTxtApp" class="aj-diag" readonly hidden rows="6" aria-label="${esc(t('app.ajustes.diag_caixa'))}"></textarea>` : ''}
       ${linhaInfo('mais', t('app.ajustes.versao'), 'v' + VERSAO_APP, 'versaoDoApp')}
       <details class="aj-instalar"><summary>${ico('baixar', '#c9c2ff')}<span class="aj-txt"><b>${esc(t('app.instalar.titulo'))}</b></span>${chevron}</summary><p class="fraco">${esc(t('app.instalar.texto'))}</p></details></section>`;
   return topo(E, t('app.ajustes.titulo'), nome, 'mais') + `<div class="miolo aj">
