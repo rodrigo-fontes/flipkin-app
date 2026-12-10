@@ -1159,8 +1159,9 @@ blockquote.citacao p{margin:0}
 @keyframes roda-gira{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.roda{animation:none;border-color:rgba(201,194,255,.35);border-top-color:var(--az)}.voz-caixa .roda{display:none}.voz-caixa .pontos{display:inline-flex}.btn.ed-voz[disabled] .roda{border-style:dotted}}
 
-/* Roteiro novo (#938): faixa de rascunho e progresso, grupos de seção, setas 30x30 e links de toque. */
-.novo-faixa{display:grid;gap:10px;padding:0 16px 8px}
+/* Roteiro novo (#938): faixa de rascunho e progresso, grupos de seção, setas e links de toque. */
+/* #1324: respiro entre os elementos do Wizard (os seletores .item/.miolo vêm depois e empatariam; por isso .item.novo-item). Alvos de toque >= 44 px. */
+.novo-faixa{display:grid;gap:12px;padding:0 16px 16px}
 .rascunho-aviso{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1.5px solid rgba(232,90,60,.7);border-radius:12px;background:rgba(232,90,60,.1);font-size:14px;line-height:1.3}
 .rascunho-aviso .tag{flex:none;background:#c4381c;color:#fff;border-radius:6px;padding:4px 7px;font:9px var(--pixel);letter-spacing:.06em}
 .trilha{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
@@ -1169,16 +1170,18 @@ blockquote.citacao p{margin:0}
 .trilha li.feito i,.trilha li.atual i{background:var(--am)}
 .trilha li.feito,.trilha li.atual{color:var(--tx)}
 .trilha li.atual span{color:var(--am)}
-.grupo{display:grid;gap:4px}
+.grupo{display:grid;gap:8px}
 .grupo-topo{gap:8px}
 .grupo-topo .rot:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
-.grupo-pe{gap:12px;flex-wrap:wrap;align-items:center;margin-top:6px}
-.novo-item{align-items:flex-start;border-top:1px solid rgba(201,194,255,.14);padding:9px 0}
+.grupo-pe{gap:12px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.item.novo-item{align-items:flex-start;border-top:1px solid rgba(201,194,255,.14);padding:12px 0;gap:12px}
 .novo-item .lombada{align-self:stretch;min-height:26px}
 .novo-tit{flex:1;min-width:0;overflow-wrap:anywhere}
-.novo-links{display:flex;gap:14px;flex-wrap:wrap}
+.novo-links{display:flex;gap:14px;row-gap:10px;flex-wrap:wrap}
 .lk{border:0;background:none;color:var(--lc);font:10px var(--pixel);letter-spacing:.04em;text-decoration:underline;padding:0;min-height:28px;display:inline-flex;align-items:center;text-transform:uppercase}
-.mv{flex:none;width:30px;height:30px;border:0;border-radius:8px;background:rgba(255,255,255,.14);color:var(--lc);font-size:13px;padding:0;margin-top:2px}
+.novo-links .lk,.grupo-pe .lk,.grupo-pe .btn.sm{min-height:44px}   /* "+ Adicionar livro" também com alvo de 44 px (o .btn.sm tem 38 px) */
+.mv{flex:none;width:44px;height:44px;border:0;border-radius:8px;background:rgba(255,255,255,.14);color:var(--lc);font-size:13px;padding:0;margin:0}
+.mv+.mv{margin-left:8px}
 .mv:disabled{opacity:.3}
 .resumo-livro{margin:4px 0 0;display:flex;gap:6px;flex-wrap:wrap}
 .erro-campo{color:#ff9d8a}
