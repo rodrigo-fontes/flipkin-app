@@ -1,25 +1,25 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=1db241b';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=1db241b';
-import * as D from './dados.js?v=1db241b';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=1db241b';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=1db241b';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=1db241b';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=1db241b';
-import { animacoesLigadas } from './animacoes.mjs?v=1db241b';
-import { sonsLigados } from './sons.mjs?v=1db241b';
-import { esc } from './ui.js?v=1db241b';
-import { logoHtml } from '../marca/logo.mjs?v=1db241b';
-import { esperaTela } from './espera_tela.mjs?v=1db241b';
-import * as R from './roteiro_rascunho.mjs?v=1db241b';
-import { LUGAR_OK } from './falha_codigo.mjs?v=1db241b';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=1db241b';
-import { ESPECIES } from '../../pets/especies.mjs?v=1db241b';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=1db241b';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=1db241b';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=1db241b';
-import { VERSAO_APP } from './versoes.mjs?v=1db241b';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=d9c0342';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=d9c0342';
+import * as D from './dados.js?v=d9c0342';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=d9c0342';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=d9c0342';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=d9c0342';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=d9c0342';
+import { animacoesLigadas } from './animacoes.mjs?v=d9c0342';
+import { sonsLigados } from './sons.mjs?v=d9c0342';
+import { esc } from './ui.js?v=d9c0342';
+import { logoHtml } from '../marca/logo.mjs?v=d9c0342';
+import { esperaTela } from './espera_tela.mjs?v=d9c0342';
+import * as R from './roteiro_rascunho.mjs?v=d9c0342';
+import { LUGAR_OK } from './falha_codigo.mjs?v=d9c0342';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=d9c0342';
+import { ESPECIES } from '../../pets/especies.mjs?v=d9c0342';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=d9c0342';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=d9c0342';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=d9c0342';
+import { VERSAO_APP } from './versoes.mjs?v=d9c0342';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -394,7 +394,9 @@ export function perfilFolha(E, pf) {
 export function importar(E, imp) {
   const m = imp.msg, pre = imp.pre;
   return `<h2>${esc(t('app.importar.titulo'))}</h2><p class="fraco">${esc(t('app.importar.explica'))}</p>
-    <label class="campo"><span class="rot">${esc(t('app.importar.arquivo'))}</span><input class="lcdin" id="arquivoImportar" type="file" accept=".csv,text/csv,text/plain" ${imp.fazendo ? 'disabled' : ''}></label>
+    <div class="campo"><span class="rot">${esc(t('app.importar.arquivo'))}</span>
+      <label class="btn arquivo-escolha${imp.fazendo ? ' desl' : ''}"><input id="arquivoImportar" type="file" accept=".csv,text/csv,text/plain" aria-describedby="arquivoNome"${imp.fazendo ? ' disabled' : ''}>${esc(t('app.importar.escolher'))}</label>
+      <span class="fraco arquivo-nome" id="arquivoNome" aria-live="polite">${esc(imp.nome || t('app.importar.nenhum'))}</span></div>
     ${m ? `<p class="forte">${esc(t('app.importar.' + m))}</p>` : ''}
     ${pre ? `<section class="cartao"><p class="rot">${esc(imp.nome)}</p>
       <p class="forte">${esc(t('app.importar.entram', { n: num(pre.novos.length) }, pre.novos.length))}</p>

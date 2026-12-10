@@ -1782,6 +1782,8 @@
       "titulo": "Importar livros",
       "explica": "Escolha o arquivo CSV exportado do Goodreads, ou uma planilha com as colunas título, autor, páginas, status (lido ou quero) e data. O arquivo é lido no seu navegador; antes de gravar, você vê o que vai entrar.",
       "arquivo": "Arquivo CSV",
+      "escolher": "Escolher arquivo",
+      "nenhum": "Nenhum arquivo escolhido",
       "vazia": "Não encontrei livros nesse arquivo.",
       "sem_titulo": "Não achei a coluna de título. Confira a primeira linha do arquivo.",
       "grande": "O arquivo é grande demais (máximo 2 MB).",
@@ -2364,7 +2366,7 @@
         },
         "j_dados": {
           "t": "Seus dados",
-          "d": "Exportar baixa um arquivo com tudo o que o FlipKin guarda de você (no computador). Importar traz livros de uma planilha. Ver seus dados mostra o que fica guardado e deixa apagar a conta. Licenças lista as fontes e bibliotecas usadas."
+          "d": "Exportar baixa um arquivo com tudo o que o FlipKin guarda de você (no computador). Importar traz livros de uma planilha: você escolhe o arquivo, vê a prévia e confirma. Ver seus dados mostra o que fica guardado e deixa apagar a conta. Licenças lista as fontes e bibliotecas usadas."
         },
         "j_avisos": {
           "t": "Avisos",

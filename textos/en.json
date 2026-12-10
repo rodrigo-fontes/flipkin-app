@@ -1782,6 +1782,8 @@
       "titulo": "Import books",
       "explica": "Choose the CSV exported from Goodreads, or a spreadsheet with the columns title, author, pages, status (read or want) and date. The file is read in your browser; before saving, you see what will be added.",
       "arquivo": "CSV file",
+      "escolher": "Choose file",
+      "nenhum": "No file chosen",
       "vazia": "I found no books in that file.",
       "sem_titulo": "I couldn't find the title column. Check the first line of the file.",
       "grande": "The file is too large (2 MB maximum).",
@@ -2364,7 +2366,7 @@
         },
         "j_dados": {
           "t": "Your data",
-          "d": "Export downloads a file with everything FlipKin keeps about you (on the computer). Import brings books from a spreadsheet. See your data shows what is kept and lets you delete your account. Licenses lists the fonts and libraries used."
+          "d": "Export downloads a file with everything FlipKin keeps about you (on the computer). Import brings books from a spreadsheet: you choose the file, see the preview and confirm. See your data shows what is kept and lets you delete your account. Licenses lists the fonts and libraries used."
         },
         "j_avisos": {
           "t": "Notices",

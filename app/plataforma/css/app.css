@@ -1111,6 +1111,12 @@ blockquote.citacao p{margin:0}
 .cf-arquivo input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
 .cf-arquivo:focus-within{outline:3px solid var(--am);outline-offset:2px}
 .cf-arquivo.desl{opacity:.5;pointer-events:none}
+/* Importar livros (#1258): o botão do app abre o seletor; o input fica transparente por cima (teclado e foco continuam nele). */
+.arquivo-escolha{position:relative;min-height:44px;width:100%;box-sizing:border-box;cursor:pointer}
+.arquivo-escolha input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.arquivo-escolha:focus-within{outline:3px solid var(--am);outline-offset:2px}
+.arquivo-escolha.desl{opacity:.5;pointer-events:none}
+.arquivo-nome{overflow-wrap:anywhere;font-size:13px;line-height:1.4}
 .cf-lendo{display:flex;align-items:center;gap:8px;color:var(--tx2)}
 .cf-dica{font-size:13px}
 .cf-meio > .cf-palco{flex:1 1 auto;min-height:150px}
