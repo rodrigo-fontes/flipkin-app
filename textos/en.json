@@ -3333,6 +3333,21 @@
     "reenviado": "Invitation resent to {email}.",
     "cancelado_ok": "Invitation canceled.",
     "ja_criou": "This person already created an account; there is nothing left to do with this invitation.",
-    "ja_cancelado": "This invitation was already canceled."
+    "ja_cancelado": "This invitation was already canceled.",
+    "aguardando_confirmacao": "Awaiting confirmation",
+    "ajuda_abrir": "Help on invitation confirmation",
+    "confirmacao_dica": "When someone signs in with another email (e.g. Google), access waits for your confirmation here.",
+    "usou_email": "Signed in as: {email}",
+    "confirmar": "Confirm",
+    "recusar": "Reject",
+    "confirmado": "Confirmed",
+    "recusado": "Rejected",
+    "aria_confirmar": "Confirm access for {email}",
+    "aria_recusar": "Reject access for {email}",
+    "confirmado_ok": "Access confirmed for {email}.",
+    "recusado_ok": "Access rejected for {email}.",
+    "erro_estado": "This invite is no longer awaiting confirmation",
+    "erro_sem_conta": "The person hasn't created an account yet",
+    "erro_convite": "Invite not found"
   }
 }

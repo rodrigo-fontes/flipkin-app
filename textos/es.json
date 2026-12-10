@@ -3333,6 +3333,21 @@
     "reenviado": "Invitación reenviada a {email}.",
     "cancelado_ok": "Invitación cancelada.",
     "ja_criou": "Esta persona ya creó su cuenta; no queda nada por hacer con esta invitación.",
-    "ja_cancelado": "Esta invitación ya fue cancelada."
+    "ja_cancelado": "Esta invitación ya fue cancelada.",
+    "aguardando_confirmacao": "Esperando confirmación",
+    "ajuda_abrir": "Ayuda sobre confirmación de invitaciones",
+    "confirmacao_dica": "Cuando alguien entra con otro correo (ej.: Google), el acceso espera tu confirmación aquí.",
+    "usou_email": "Entró con: {email}",
+    "confirmar": "Confirmar",
+    "recusar": "Rechazar",
+    "confirmado": "Confirmado",
+    "recusado": "Rechazado",
+    "aria_confirmar": "Confirmar acceso para {email}",
+    "aria_recusar": "Rechazar acceso para {email}",
+    "confirmado_ok": "Acceso confirmado para {email}.",
+    "recusado_ok": "Acceso rechazado para {email}.",
+    "erro_estado": "Esta invitación ya no está esperando confirmación",
+    "erro_sem_conta": "La persona aún no ha creado la cuenta",
+    "erro_convite": "Invitación no encontrada"
   }
 }

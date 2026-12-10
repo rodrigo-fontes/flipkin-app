@@ -3333,6 +3333,21 @@
     "reenviado": "Convite reenviado para {email}.",
     "cancelado_ok": "Convite cancelado.",
     "ja_criou": "Esta pessoa já criou a conta; não há mais o que fazer neste convite.",
-    "ja_cancelado": "Este convite já foi cancelado."
+    "ja_cancelado": "Este convite já foi cancelado.",
+    "aguardando_confirmacao": "Aguardando confirmação",
+    "ajuda_abrir": "Ajuda sobre confirmação de convites",
+    "confirmacao_dica": "Quando alguém entra com outro e-mail (ex.: Google), o acesso fica aguardando sua confirmação aqui.",
+    "usou_email": "Entrou com: {email}",
+    "confirmar": "Confirmar",
+    "recusar": "Recusar",
+    "confirmado": "Confirmado",
+    "recusado": "Recusado",
+    "aria_confirmar": "Confirmar acesso para {email}",
+    "aria_recusar": "Recusar acesso para {email}",
+    "confirmado_ok": "Acesso confirmado para {email}.",
+    "recusado_ok": "Acesso recusado para {email}.",
+    "erro_estado": "Este convite não está mais aguardando confirmação",
+    "erro_sem_conta": "A pessoa ainda não criou a conta",
+    "erro_convite": "Convite não encontrado"
   }
 }

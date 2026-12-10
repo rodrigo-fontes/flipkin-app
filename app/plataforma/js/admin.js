@@ -1,14 +1,14 @@
 // FlipKin · painel do administrador (#652). Página só do dono: o servidor confere o e-mail (ação `admin`); aqui só desenha.
 // Usa a mesma sessão do app (entrar no app primeiro). Atualiza sozinho: ping a cada 10 s, o painel a cada 60 s.
-import * as C from './conta.js?v=6ec369c';
-import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=6ec369c';
-import { carregarTextos, t } from './textos.js?v=6ec369c';
-import { secaoConvites, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=6ec369c';
-import { dataCurta } from './convites_vis.mjs?v=6ec369c';
-import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=6ec369c';
-import { CODIGOS_PAIS } from './paises.mjs?v=6ec369c';
-import { logoHtml } from '../marca/logo.mjs?v=6ec369c';
-import { secaoMarcaAdmin, baixarSvg, baixarPngDeSvg, copiarTexto, copiarHtmlRico, gerarPostCitacaoSvg, gerarPostNovidadeSvg, gerarPostStorySvg, gerarCartaoFrenteSvg, gerarCartaoVersoSvg, gerarAssinaturaHtml } from './admin_presskit.mjs?v=6ec369c';
+import * as C from './conta.js?v=1310adb';
+import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=1310adb';
+import { carregarTextos, t } from './textos.js?v=1310adb';
+import { secaoConvites, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=1310adb';
+import { dataCurta } from './convites_vis.mjs?v=1310adb';
+import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=1310adb';
+import { CODIGOS_PAIS } from './paises.mjs?v=1310adb';
+import { logoHtml } from '../marca/logo.mjs?v=1310adb';
+import { secaoMarcaAdmin, baixarSvg, baixarPngDeSvg, copiarTexto, copiarHtmlRico, gerarPostCitacaoSvg, gerarPostNovidadeSvg, gerarPostStorySvg, gerarCartaoFrenteSvg, gerarCartaoVersoSvg, gerarAssinaturaHtml } from './admin_presskit.mjs?v=1310adb';
 
 const $ = (s) => document.querySelector(s);
 $('#marca-logo').innerHTML = logoHtml('sem_lema', { lado: true });   // a mesma logo do app (#1066): nome inclinado e quatro barras
@@ -17,7 +17,7 @@ if (acesso && acesso.sessao) acesso.renovar = () => C.renovar(acesso);
 const estado = { painel: null, pings: [], servidorMs: [], redeMs: [], authMs: [], pessoas: null, busca: '', pag: 0, erro: null,
   pais: { busca: '', obras: null, escolha: {}, aviso: '', carregando: false } };   // país do autor (#816)
 const POR_PAGINA = 25;
-const cv = { itens: [], total: 0, carregando: true, erro: false, semPermissao: false, email: '', nome: '', enviando: false, confirmar: false, msg: null, dialogo: null };   // convites (#1048)
+const cv = { itens: [], total: 0, carregando: true, erro: false, semPermissao: false, email: '', nome: '', enviando: false, confirmar: false, msg: null, dialogo: null, agindoId: null, ajuda: false };   // convites (#1048)
 const estadoMarca = {
   sub: 'manual',
   modelo: 'citacao',
@@ -144,6 +144,9 @@ function desenharConvites() {
   $('#cv-limpar').onclick = () => { cv.email = ''; cv.nome = ''; cv.msg = null; cv.confirmar = false; desenharConvites(); $('#cv-email').focus(); };
   if ($('#cv-atualizar')) $('#cv-atualizar').onclick = () => carregarConvites(false);
   if ($('#cv-mais')) $('#cv-mais').onclick = () => carregarConvites(true);
+  if ($('#cv-ajuda-btn')) $('#cv-ajuda-btn').onclick = () => { cv.ajuda = !cv.ajuda; desenharConvites(); };
+  for (const b of raiz.querySelectorAll('button[data-confirmar]')) b.onclick = () => confirmarOuRecusarConvite(b.dataset.confirmar, true);
+  for (const b of raiz.querySelectorAll('button[data-recusar]')) b.onclick = () => confirmarOuRecusarConvite(b.dataset.recusar, false);
   for (const b of raiz.querySelectorAll('button[data-reenviar]')) b.onclick = () => { const c = cv.itens.find((x) => x.id === b.dataset.reenviar); if (c) { cv.dialogo = { tipo: 'reenviar', id: c.id, email: c.email, enviado_em: c.enviado_em, volta: b.dataset.reenviar }; desenharConvites(); } };
   for (const b of raiz.querySelectorAll('button[data-cancelar]')) b.onclick = () => { const c = cv.itens.find((x) => x.id === b.dataset.cancelar); if (c) { cv.dialogo = { tipo: 'cancelar', id: c.id, email: c.email, volta: b.dataset.cancelar }; desenharConvites(); } };
   if (cv.dialogo) {
@@ -176,7 +179,17 @@ async function enviarConvite(confirmar) {
   cv.enviando = false; desenharConvites();
   if (cv.confirmar) { const b = $('#cv-enviar'); if (b) b.focus(); }
 }
-async function recarregarConvites() { const n = Math.max(POR_PAGINA_CONVITES, cv.itens.length); try { const r = await convitesAdmin(acesso, { secao: 'listar', limite: n, desloc: 0 }); cv.itens = r.itens || []; cv.total = r.total || 0; } catch (e) { /* a lista fica como estava */ } }
+async function recarregarConvites(propagarErro = false) {
+  const n = Math.max(POR_PAGINA_CONVITES, cv.itens.length);
+  try {
+    const r = await convitesAdmin(acesso, { secao: 'listar', limite: n, desloc: 0 });
+    cv.itens = r.itens || []; cv.total = r.total || 0;
+  } catch (e) {
+    if (e && e.codigo === 'acao') { cv.semPermissao = true; naoDono(); }
+    if (propagarErro) throw e;
+    /* a lista fica como estava */
+  }
+}
 async function agirConvite(d) {
   cv.dialogo = null; cv.msg = null;
   try {
@@ -185,6 +198,46 @@ async function agirConvite(d) {
     else cv.msg = { erro: true, texto: t(r.erro === 'ja_criou' ? 'convites_admin.ja_criou' : r.erro === 'cancelado' ? 'convites_admin.ja_cancelado' : 'convites_admin.falha') };
   } catch (e) { if (e && e.codigo === 'acao') { cv.semPermissao = true; return naoDono(); } cv.msg = { erro: true, texto: t('convites_admin.falha') }; }
   await recarregarConvites(); desenharConvites();
+}
+async function confirmarOuRecusarConvite(id, aceitar) {
+  if (cv.agindoId) return;
+  cv.agindoId = id; cv.msg = null; desenharConvites();
+  try {
+    const r = await convitesAdmin(acesso, { secao: 'confirmar', id, aceitar });
+    const c = cv.itens.find((x) => x.id === id);
+    const emailAlvo = (c && (c.email_usado || c.conta_email || c.email)) || '';
+    if (r && r.ok) {
+      cv.msg = { texto: t(aceitar ? 'convites_admin.confirmado_ok' : 'convites_admin.recusado_ok', { email: emailAlvo }) };
+      if (c) {
+        c.confirmacao = r.confirmacao || (aceitar ? 'confirmada' : 'recusada');
+        if (aceitar) c.criou_conta = true;
+      }
+    } else {
+      const err = (r && r.erro) || 'falha';
+      const chave = err === 'estado' ? 'convites_admin.erro_estado' : err === 'sem_conta' ? 'convites_admin.erro_sem_conta' : err === 'convite' ? 'convites_admin.erro_convite' : 'convites_admin.falha';
+      cv.msg = { erro: true, texto: t(chave) };
+    }
+  } catch (e) {
+    if (e && e.codigo === 'acao') { cv.semPermissao = true; return naoDono(); }
+    cv.msg = { erro: true, texto: t('convites_admin.falha') };
+  }
+  cv.agindoId = null;
+  await recarregarConvites(); desenharConvites();
+}
+let timerConvites = null;
+function agendarAtualizacaoConvites(atraso = 25000) {
+  clearTimeout(timerConvites);
+  if (parou || document.hidden) return;
+  timerConvites = setTimeout(async () => {
+    if (parou || document.hidden) return;
+    try {
+      await recarregarConvites(true);
+      desenharConvites();
+      agendarAtualizacaoConvites(25000);
+    } catch {
+      agendarAtualizacaoConvites(45000);
+    }
+  }, atraso);
 }
 function desenharSaude() { const e = $('#saude'); if (e) e.innerHTML = saude(); }
 function baixar() {
@@ -221,7 +274,7 @@ async function carregarPessoas() {
   desenhar();
 }
 let parou = false;
-function naoDono() { parou = true; const rz = $('#convites-raiz'); if (rz) rz.innerHTML = ''; const mr = $('#marca-raiz'); if (mr) mr.innerHTML = ''; clearInterval(ping.t); clearInterval(carregarPainel.t); bloqueio('Acesso restrito', 'Esta página é só do administrador. A conta com que você entrou no app precisa ter o e-mail do administrador, confirmado. Entre com esse e-mail e abra a página de novo.'); }
+function naoDono() { parou = true; clearTimeout(timerConvites); const rz = $('#convites-raiz'); if (rz) rz.innerHTML = ''; const mr = $('#marca-raiz'); if (mr) mr.innerHTML = ''; clearInterval(ping.t); clearInterval(carregarPainel.t); bloqueio('Acesso restrito', 'Esta página é só do administrador. A conta com que você entrou no app precisa ter o e-mail do administrador, confirmado. Entre com esse e-mail e abra a página de novo.'); }
 
 function obterSvgAtual() {
   const mod = estadoMarca.modelo;
@@ -436,4 +489,11 @@ function trocarAba(aba) {
   await Promise.all([ping(), carregarPainel(), carregarPessoas(), carregarConvites(false)]);
   if (parou) return;
   ping.t = setInterval(ping, 10000); carregarPainel.t = setInterval(() => { carregarPainel(); }, 60000);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { clearTimeout(timerConvites); return; }
+    if (!parou) {
+      recarregarConvites(true).then(() => { desenharConvites(); agendarAtualizacaoConvites(25000); }).catch(() => { agendarAtualizacaoConvites(45000); });
+    }
+  });
+  agendarAtualizacaoConvites(25000);
 })();

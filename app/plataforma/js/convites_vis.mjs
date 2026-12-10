@@ -1,6 +1,6 @@
 // FlipKin · tela de Convites do painel do dono (#1048): só as peças puras (HTML e datas), com t() injetado para testar sem a página.
 // O servidor manda as datas em UTC ("2026-12-08T17:02:00Z"); aqui saem em dd/mm hh:mm no horário de São Paulo.
-import { esc } from './admin_vis.mjs?v=6ec369c';
+import { esc } from './admin_vis.mjs?v=1310adb';
 
 export const POR_PAGINA_CONVITES = 10;
 export const EMAIL_OK = (s) => typeof s === 'string' && s.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(s.trim());
@@ -15,19 +15,46 @@ const ic = (nome) => ({ ok: '✓', espera: '○', x: '×' })[nome];
 // Estado de um convite, sempre com ícone + texto (nunca só cor).
 export function estadoConvite(c, t) {
   const abriu = c.abriu_em ? { cls: 'ok', ico: ic('ok'), txt: t('convites_admin.abriu_em', { data: dataCurta(c.abriu_em) }) } : { cls: 'espera', ico: ic('espera'), txt: t('convites_admin.nao_abriu') };
+  const aguardando = c.confirmacao === 'aguardando';
+  const recusada = c.confirmacao === 'recusada';
+  const confirmada = c.confirmacao === 'confirmada';
   const outra = c.criou_conta && c.conta_email && String(c.conta_email).toLowerCase() !== String(c.email).toLowerCase();
-  const conta = c.criou_conta ? { cls: 'ok', ico: ic('ok'), txt: t('convites_admin.criou_conta'), outra: outra ? t('convites_admin.conta_outra', { email: c.conta_email }) : '' } : { cls: 'espera', ico: ic('espera'), txt: t('convites_admin.nao_criou'), outra: '' };
+  const emailUsado = c.email_usado || (outra ? c.conta_email : '');
+  let conta;
+  if (aguardando) {
+    conta = {
+      cls: 'espera',
+      ico: ic('espera'),
+      txt: t('convites_admin.aguardando_confirmacao'),
+      outra: emailUsado ? t('convites_admin.usou_email', { email: emailUsado }) : '',
+    };
+  } else if (recusada) {
+    conta = { cls: 'espera', ico: ic('x'), txt: t('convites_admin.recusado'), outra: '' };
+  } else {
+    conta = (c.criou_conta || confirmada)
+      ? { cls: 'ok', ico: ic('ok'), txt: t(confirmada ? 'convites_admin.confirmado' : 'convites_admin.criou_conta'), outra: outra ? t('convites_admin.conta_outra', { email: c.conta_email }) : '' }
+      : { cls: 'espera', ico: ic('espera'), txt: t('convites_admin.nao_criou'), outra: '' };
+  }
   const acesso = c.ultimo_acesso ? { cls: 'ok', ico: ic('ok'), txt: dataCurta(c.ultimo_acesso) } : { cls: 'espera', ico: ic('espera'), txt: t('convites_admin.nunca_entrou') };
-  return { abriu, conta, acesso };
+  return { abriu, conta, acesso, aguardando, recusada, confirmada };
 }
 const marca = (e) => `<span class="estado-c ${e.cls}"><i aria-hidden="true">${e.ico}</i> ${esc(e.txt)}</span>`;
 
-function linhaConvite(c, t) {
+function linhaConvite(c, t, agindoId) {
   const e = estadoConvite(c, t), canc = !!c.cancelado_em, em = esc(c.email);
-  const acoes = canc || c.criou_conta ? '' : `<button type="button" class="btn ghost peq" data-reenviar="${esc(c.id)}" aria-label="${esc(t('convites_admin.aria_reenviar', { email: c.email }))}">${esc(t('convites_admin.reenviar'))}</button>
-    <button type="button" class="btn ghost peq" data-cancelar="${esc(c.id)}" aria-label="${esc(t('convites_admin.aria_cancelar', { email: c.email }))}">${esc(t('convites_admin.cancelar'))}</button>`;
+  const agindo = agindoId === c.id;
+  let acoes = '';
+  if (e.aguardando) {
+    const alvo = c.email_usado || c.conta_email || c.email;
+    acoes = `<button type="button" class="btn peq" id="cv-conf-${esc(c.id)}" data-confirmar="${esc(c.id)}" ${agindo ? 'disabled' : ''} aria-label="${esc(t('convites_admin.aria_confirmar', { email: alvo }))}">${agindo ? '…' : esc(t('convites_admin.confirmar'))}</button>
+    <button type="button" class="btn ghost peq" id="cv-rec-${esc(c.id)}" data-recusar="${esc(c.id)}" ${agindo ? 'disabled' : ''} aria-label="${esc(t('convites_admin.aria_recusar', { email: alvo }))}">${agindo ? '…' : esc(t('convites_admin.recusar'))}</button>`;
+  } else if (!canc && !c.criou_conta && !e.recusada && !e.confirmada) {
+    acoes = `<button type="button" class="btn ghost peq" id="cv-re-${esc(c.id)}" data-reenviar="${esc(c.id)}" aria-label="${esc(t('convites_admin.aria_reenviar', { email: c.email }))}">${esc(t('convites_admin.reenviar'))}</button>
+    <button type="button" class="btn ghost peq" id="cv-can-${esc(c.id)}" data-cancelar="${esc(c.id)}" aria-label="${esc(t('convites_admin.aria_cancelar', { email: c.email }))}">${esc(t('convites_admin.cancelar'))}</button>`;
+  }
   const q = (rot, v) => `<div class="cv-c" data-rot="${esc(rot)}">${v}</div>`;
-  return `<li class="cv${canc ? ' cancelado' : ''}"><div class="cv-c cv-quem"><b>${em}</b>${c.nome ? `<br><span class="fraco">${esc(c.nome)}</span>` : ''}${canc ? `<br><span class="estado-c espera"><i aria-hidden="true">${ic('x')}</i> ${esc(t('convites_admin.cancelado'))}</span>` : ''}</div>
+  const cls = ['cv', canc ? 'cancelado' : '', e.aguardando ? 'aguardando' : ''].filter(Boolean).join(' ');
+  return `<li class="${cls}"><div class="cv-c cv-quem"><b>${em}</b>${c.nome ? `<br><span class="fraco">${esc(c.nome)}</span>` : ''}${canc ? `<br><span class="estado-c espera"><i aria-hidden="true">${ic('x')}</i> ${esc(t('convites_admin.cancelado'))}</span>` : ''}</div>
     ${q(t('convites_admin.col_enviado'), esc(dataCurta(c.enviado_em)))}${q(t('convites_admin.col_abriu'), marca(e.abriu))}
     ${q(t('convites_admin.col_conta'), marca(e.conta) + (e.conta.outra ? ` <span class="chip">${esc(e.conta.outra)}</span>` : ''))}${q(t('convites_admin.col_acesso'), marca(e.acesso))}
     <div class="cv-c cv-acoes">${acoes}</div></li>`;
@@ -39,7 +66,7 @@ export function listaConvites(est, t) {
   if (est.carregando && !est.itens.length) return `<p class="aviso" role="status">${esc(t('convites_admin.carregando'))}</p>`;
   if (est.erro) return `<div class="aviso erro" role="alert"><p>${esc(t('convites_admin.erro'))}</p><button type="button" class="btn" id="cv-atualizar">${esc(t('convites_admin.atualizar'))}</button></div>`;
   if (!est.itens.length) return `<div class="aviso"><p><b>${esc(t('convites_admin.vazio_t'))}</b></p><p class="fraco">${esc(t('convites_admin.vazio_d'))}</p></div>`;
-  return `<div class="cv-cab" aria-hidden="true">${cab}</div><ul class="cv-lista">${est.itens.map((c) => linhaConvite(c, t)).join('')}</ul>${est.itens.length < est.total ? `<div class="pag"><button type="button" class="btn ghost" id="cv-mais">${esc(t('convites_admin.ver_mais'))}</button></div>` : ''}`;
+  return `<div class="cv-cab" aria-hidden="true">${cab}</div><ul class="cv-lista">${est.itens.map((c) => linhaConvite(c, t, est.agindoId)).join('')}</ul>${est.itens.length < est.total ? `<div class="pag"><button type="button" class="btn ghost" id="cv-mais">${esc(t('convites_admin.ver_mais'))}</button></div>` : ''}`;
 }
 
 export function dialogoConvite(d, t) {
@@ -59,5 +86,5 @@ export function secaoConvites(est, t) {
     <label>${esc(t('convites_admin.nome'))}<input type="text" id="cv-nome" autocomplete="off" maxlength="60" value="${esc(est.nome)}" aria-describedby="cv-dica"><span id="cv-dica" class="fraco">${esc(t('convites_admin.nome_dica'))}</span></label>
     <div class="cv-botoes"><button type="submit" class="btn" id="cv-enviar" ${est.enviando ? 'disabled' : ''}>${esc(t(est.enviando ? 'convites_admin.enviando' : 'convites_admin.enviar'))}</button><button type="button" class="btn ghost" id="cv-limpar">${esc(t('convites_admin.limpar'))}</button></div>
     <div id="cv-msg" aria-live="polite">${msg}</div></form></div>
-  <div class="cartao" style="margin-top:12px"><h3>${esc(t('convites_admin.lista_titulo'))}</h3>${listaConvites(est, t)}</div>${dialogoConvite(est.dialogo, t)}</section>`;
+  <div class="cartao" style="margin-top:12px"><div class="cv-lista-topo"><h3>${esc(t('convites_admin.lista_titulo'))}</h3><button type="button" class="cv-ajuda-btn" id="cv-ajuda-btn" aria-expanded="${est.ajuda ? 'true' : 'false'}" aria-controls="cv-ajuda-txt" aria-label="${esc(t('convites_admin.ajuda_abrir'))}" title="${esc(t('convites_admin.ajuda_abrir'))}">?</button></div><p id="cv-ajuda-txt" class="cv-ajuda-txt"${est.ajuda ? '' : ' hidden'}>${esc(t('convites_admin.confirmacao_dica'))}</p>${listaConvites(est, t)}</div>${dialogoConvite(est.dialogo, t)}</section>`;
 }
