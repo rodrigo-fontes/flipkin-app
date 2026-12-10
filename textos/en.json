@@ -834,6 +834,8 @@
       "expandir": "Expand the console",
       "carregando": "Loading the console…",
       "falhou": "The console did not load. Reload the page.",
+      "demorando": "This cartridge needs a little blow. I am still trying; just wait a moment.",
+      "recarregar": "Reload the console",
       "tentar_de_novo": "Try again",
       "estado_ligado": "Console on",
       "estado_desligado": "Console off",
@@ -983,8 +985,11 @@
       "instalando": "Installing…",
       "desfazer": "UNDO",
       "desfeito": "Undone! Cartridge {nome} is back in the console. The other one went back to the rack.",
-      "falhou": "Could not install cartridge {nome} on the console. Nothing changed.",
+      "falhou": "Cartridge {nome} did not fit. The previous one stays in the console; just try again.",
       "tentar_de_novo": "TRY AGAIN",
+      "instalando_lento": "Installing cartridge {nome}… still in progress.",
+      "tentar_instalar": "Try installing again",
+      "agora_sim": "There we go! Cartridge {nome} is in the console.",
       "novo": "New plan",
       "no_console": "Cartridge inserted",
       "edicao_especial": "Special edition",
@@ -2203,7 +2208,7 @@
         },
         "r_instalar": {
           "t": "Install cartridge",
-          "d": "Installing puts this cartridge in the console and its plan becomes the current one. The previous cartridge goes back to the rack, with everything you read. You can turn the notice off in Settings."
+          "d": "Installing puts this cartridge in the console and its plan becomes the current one. The previous cartridge goes back to the rack, with everything you read. You can turn the notice off in Settings. If it does not fit, the previous one stays in the console and the \"Try installing again\" button really retries."
         },
         "r_novo": {
           "t": "New plan",

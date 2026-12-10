@@ -687,3 +687,10 @@ nav.abas{display:none!important}section.aba:not(#t0){display:none!important}.tri
 .envio-t #envioTxt{color:#f2c94c}
 @media(prefers-reduced-motion:reduce){#sFalar.tocou span.mic,#gravaEnviar.tocou{animation:none}.envio .pts{display:none}.envio .pts i{animation:none}}
 .ajustes[hidden]{display:none}
+
+/* #1248: aviso de leitura do estado. Roxo na espera, vermelho na falha; o botão só existe na falha. */
+.avisoCarga{position:fixed;left:8px;right:8px;bottom:8px;z-index:50;display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:center;padding:10px 12px;border-radius:10px;font:600 14px/1.3 system-ui,sans-serif;color:#fff;background:#5b3f9e;text-align:center}
+.avisoCarga[hidden]{display:none}
+.avisoCarga[data-modo=falha]{background:#a1262b}
+.avisoCarga button{font:inherit;color:#fff;background:transparent;border:2px solid #fff;border-radius:8px;padding:6px 12px;cursor:pointer;min-height:44px}
+.avisoCarga button:focus-visible{outline:3px solid #fff;outline-offset:2px}

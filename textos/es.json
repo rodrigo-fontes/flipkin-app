@@ -834,6 +834,8 @@
       "expandir": "Expandir la consola",
       "carregando": "Cargando la consola…",
       "falhou": "La consola no cargó. Recarga la página.",
+      "demorando": "Este cartucho pide un soplido. Sigo intentándolo; solo espera un momento.",
+      "recarregar": "Recargar la consola",
       "tentar_de_novo": "Intentar de nuevo",
       "estado_ligado": "Consola encendida",
       "estado_desligado": "Consola apagada",
@@ -983,8 +985,11 @@
       "instalando": "Instalando…",
       "desfazer": "DESHACER",
       "desfeito": "¡Deshecho! Cartucho {nome} de vuelta en la consola. El otro volvió a la repisa.",
-      "falhou": "No pude instalar el cartucho {nome} en la consola. Nada cambió.",
+      "falhou": "El cartucho {nome} no encajó. El anterior sigue en la consola; solo vuelve a intentarlo.",
       "tentar_de_novo": "REINTENTAR",
+      "instalando_lento": "Instalando el cartucho {nome}… sigue en curso.",
+      "tentar_instalar": "Intentar instalar de nuevo",
+      "agora_sim": "¡Ahora sí! Cartucho {nome} en la consola.",
       "novo": "Nuevo plan",
       "no_console": "Cartucho en la consola",
       "edicao_especial": "Edición especial",
@@ -2203,7 +2208,7 @@
         },
         "r_instalar": {
           "t": "Instalar cartucho",
-          "d": "Instalar pone este cartucho en la consola y su plan pasa a ser el actual. El anterior vuelve a la repisa, con todo lo que leíste. Puedes apagar el aviso en Ajustes."
+          "d": "Instalar pone este cartucho en la consola y su plan pasa a ser el actual. El anterior vuelve a la repisa, con todo lo que leíste. Puedes apagar el aviso en Ajustes. Si no encaja, el anterior sigue en la consola y el botón \"Intentar instalar de nuevo\" reintenta de verdad."
         },
         "r_novo": {
           "t": "Nuevo plan",

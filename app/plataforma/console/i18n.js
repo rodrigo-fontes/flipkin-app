@@ -245,6 +245,10 @@
       'TENTANDO DE NOVO': 'TRYING AGAIN',
       'CONECTANDO': 'CONNECTING',
       'BANCO DEMORANDO…': 'DATABASE SLOW…',
+      'Carregando o console…': 'Loading the console…',
+      'Esse cartucho está pedindo um sopro. Ainda estou tentando; é só esperar um pouco.': 'This cartridge needs a little blow. I am still trying; just wait a moment.',
+      'Sem conexão. Confira a internet e tente de novo.': 'No connection. Check your internet and try again.',
+      'Não consegui falar com a sua conta agora. Nada se perdeu. Tente de novo.': 'I could not reach your account right now. Nothing was lost. Try again.',
 
       // Ficha, extras, mapa, painel
       'feliz': 'happy',
@@ -647,6 +651,10 @@
       'TENTANDO DE NOVO': 'REINTENTANDO',
       'CONECTANDO': 'CONECTANDO',
       'BANCO DEMORANDO…': 'BASE DE DATOS LENTA…',
+      'Carregando o console…': 'Cargando la consola…',
+      'Esse cartucho está pedindo um sopro. Ainda estou tentando; é só esperar um pouco.': 'Este cartucho pide un soplido. Sigo intentándolo; solo espera un momento.',
+      'Sem conexão. Confira a internet e tente de novo.': 'Sin conexión. Revisa internet e inténtalo de nuevo.',
+      'Não consegui falar com a sua conta agora. Nada se perdeu. Tente de novo.': 'No pude hablar con tu cuenta ahora. No se perdió nada. Inténtalo de nuevo.',
 
       // Ficha, extras, mapa, painel
       'feliz': 'feliz',

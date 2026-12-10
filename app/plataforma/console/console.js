@@ -1801,6 +1801,19 @@ function mostrarVersao() {
 }
 mostrarVersao();
 function chaveBanco(api) { const m = String(api || '').match(/[?&]t=([0-9a-f]{64})(?:[&#]|$)/); return m ? m[1] : null; }
+// #1248: aviso visível do console durante a leitura do estado. 'curta' = só o ícone; 'longa' = após 5 s; 'falha' = mensagem + botão que repete.
+const ESPERA_LONGA = 5000;
+let inicioCarga = 0, avisoLongo = null;
+function avisoCarga(modo, causa) {
+  const el = typeof document !== 'undefined' && document.getElementById('avisoCarga'); if (!el) return;
+  const txt = document.getElementById('avisoCargaTxt'), bt = document.getElementById('avisoCargaBtn');
+  el.hidden = !modo; el.dataset.modo = modo || '';
+  bt.hidden = modo !== 'falha';
+  if (modo === 'curta') txt.textContent = tr('Carregando o console…');
+  else if (modo === 'longa') txt.textContent = tr('Esse cartucho está pedindo um sopro. Ainda estou tentando; é só esperar um pouco.');
+  else if (modo === 'falha') txt.textContent = causa === 'rede' ? tr('Sem conexão. Confira a internet e tente de novo.') : tr('Não consegui falar com a sua conta agora. Nada se perdeu. Tente de novo.');
+  if (modo === 'falha') { bt.textContent = tr('Tentar de novo'); bt.focus({ preventScroll: true }); }
+}
 async function carregar(tentativa = 0, renovada = false) {
   if (consulta) return;
   clearTimeout(retentativa);
@@ -1811,6 +1824,9 @@ async function carregar(tentativa = 0, renovada = false) {
   if (!lig) { fonte(() => (copia ? tr('Últimos dados salvos neste aparelho') + salvoEm() : tr(FOTO_TXT) + tr('. Entre no app para ver os seus dados.')), false); return; }
   fonte(() => tr(tentativa ? 'Tentando de novo…' : 'Buscando seus dados…') + salvoEm(), false);
   sinc('on', tentativa ? tr('TENTANDO DE NOVO') : (copia ? tr('SINCRONIZANDO') : tr('CONECTANDO')), !copia);
+  if (!tentativa) inicioCarga = Date.now();
+  avisoCarga(Date.now() - inicioCarga >= ESPERA_LONGA ? 'longa' : 'curta');   // #1248: espera curta só troca o ícone; passou de 5 s, o aviso aparece sozinho
+  if (!tentativa) { clearTimeout(avisoLongo); avisoLongo = setTimeout(() => { if (consulta || retentativa) avisoCarga('longa'); }, ESPERA_LONGA); }
   const ctrl = new AbortController();
   consulta = ctrl;
   const limite = setTimeout(() => ctrl.abort(), 12000);
@@ -1820,7 +1836,7 @@ async function carregar(tentativa = 0, renovada = false) {
     const d = await jsonComPrazo(lig.base + 'estado', { cache: 'no-store', headers: cabecalho(lig), signal: ctrl.signal });
     if (consulta !== ctrl) return;
     if (!estadoValido(d)) throw new Error('resposta inválida do banco');
-    bancoRespondeu = true; mostrarVersao();
+    bancoRespondeu = true; mostrarVersao(); clearTimeout(avisoLongo); avisoCarga(null);
     diag('estado pelo banco', { ms: Date.now() - t0 });
     aplicar(d, 'api');
     guarda.por('ultimo', d);
@@ -1832,16 +1848,18 @@ async function carregar(tentativa = 0, renovada = false) {
     if (consulta !== ctrl) return;
     if (/HTTP 401/.test(e.message || '')) {                         // o banco não reconhece quem pede: tentar de novo igual não adianta
       if (lig.sessao && !renovada) reabrir = true;                  // login vencido: o app renova e tenta uma vez mais
-      else { sinc('erro'); fonte(() => tr('Entre no app de novo.') + salvoEm(), false); return; }
+      else { sinc('erro'); clearTimeout(avisoLongo); avisoCarga(null); fonte(() => tr('Entre no app de novo.') + salvoEm(), false); return; }
     } else {
       mostrarCopia();
       if (tentativa < RETENTATIVAS.length) {
         fonte(() => tr('O banco está demorando… tentando de novo') + salvoEm(), false);
         sinc('on', tr('BANCO DEMORANDO…'), !copia);
+        if (Date.now() - inicioCarga >= ESPERA_LONGA) avisoCarga('longa');
         retentativa = setTimeout(() => carregar(tentativa + 1), RETENTATIVAS[tentativa]);
       } else {
         fonte(() => tr('Sem conexão com o banco') + salvoEm() + tr('. Toque em Atualizar agora, nos Ajustes.'), false);
-        sinc('erro');
+        sinc('erro'); clearTimeout(avisoLongo);
+        avisoCarga('falha', /HTTP \d|resposta inválida/.test(e.message || '') ? 'servidor' : 'rede');   // #1248: o botão repete a leitura de verdade
       }
     }
   } finally {
@@ -1875,6 +1893,8 @@ addEventListener('message', (e) => {
   teste = null; if (consulta) consulta.abort(), consulta = null; carregar();
 });
 document.getElementById('bAtu').addEventListener('click', () => { teste = null; carregar(); });
+// #1248: "Tentar de novo" do aviso repete a leitura do começo (cancela a espera anterior; sem consulta duplicada).
+document.getElementById('avisoCargaBtn').addEventListener('click', () => { teste = null; clearTimeout(retentativa); if (consulta) { consulta.abort(); consulta = null; } carregar(); });
 
 // ---------- animações dos eventos ----------
 function evoluir() {                                   // mudança de fase: pisca, reaparece nova e comemora

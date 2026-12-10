@@ -2,9 +2,9 @@
 // no git deste repositório desde a #254; nasceu do roteiro-de-leitura-bot) carregada dentro do app.
 // Sem pilhas, ele abre de costas, com as 4 pilhas AA na mesa; tocar nelas põe uma de cada vez, a tampa fecha devagar e ele
 // desvira (virarConsole, a animação dele), desligado. O switch OFF/ON dele liga (acorda) e desliga (hiberna) o pet.
-import * as D from './dados.js?v=41fd2a4';
-import { t } from './textos.js?v=41fd2a4';
-import { $, esc, espera, dica, tirarDica, som } from './ui.js?v=41fd2a4';
+import * as D from './dados.js?v=a661b30';
+import { t } from './textos.js?v=a661b30';
+import { $, esc, espera, dica, tirarDica, som } from './ui.js?v=a661b30';
 
 const CSS_PILHAS = `
 .game .costas .tampa{transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity .6s}
@@ -26,8 +26,8 @@ const CSS_PILHAS = `
 .compart .aa.invertida{transform:rotate(180deg)}`;
 const pilhaHTML = () => `<div class="aa" role="button" tabindex="0" aria-label="${esc(t('app.pilhas.pilha'))}"><span class="rot"><b>AA</b><i></i><span>FLIPKIN 1.5V</span></span><span class="base"></span></div>`;
 
-import { esperaTela } from './espera_tela.mjs?v=41fd2a4';
-import { situacaoConsole, definirSituacao, aoCarregar } from './console_carga.mjs?v=41fd2a4';
+import { esperaTela } from './espera_tela.mjs?v=a661b30';
+import { situacaoConsole, definirSituacao, aoCarregar } from './console_carga.mjs?v=a661b30';
 let f = null, cena = null, ctx = null;   // ctx: { E, salvar, mudou, voltar }
 export function iniciarConsole(contexto) {
   ctx = contexto;
@@ -39,7 +39,7 @@ let consoleRecarregando = () => {};
 let linguaEnviada = '', enviarLingua = () => {};
 function criarConsole() {
   if (f || !ctx) return;
-  f = document.createElement('iframe'); f.className = 'console carregando'; f.title = t('app.abas.console'); f.src = new URL('../console/index.html?v=41fd2a4', import.meta.url);
+  f = document.createElement('iframe'); f.className = 'console carregando'; f.title = t('app.abas.console'); f.src = new URL('../console/index.html?v=a661b30', import.meta.url);
   // #1138: pronto só depois do load e com a página do console rodando; falha (ou demora demais) mostra mensagem.
   const marcar = (sit) => { if (situacaoConsole() === sit) return; definirSituacao(sit); document.body.classList.toggle('console-pronto', sit === 'pronto'); document.body.classList.toggle('console-falhou', sit === 'falhou'); pintarEspera(); if (ctx) ctx.mudou(sit === 'falhou' ? 'falhou' : 'carga'); };
   definirSituacao('carregando'); document.body.classList.remove('console-pronto', 'console-falhou');
@@ -72,21 +72,24 @@ export function usarAdmin(v) { const n = v === true; if (n !== ehAdmin) { ehAdmi
 export function esconderConsole() { if (f) { f.classList.add('fora'); pintarEspera(); } }
 // #1149: enquanto o console não está pronto, o "carregando" padrão do app (o dos Ajustes) ocupa o lugar exato do iframe (sem salto de layout);
 // se falhar, mensagem + "Tentar de novo", que recarrega só o iframe.
-let espera_ = null;
+let espera_ = null, inicioEspera = 0, esperaLonga = false, timerLonga = null;
 function pintarEspera() {
   const sit = situacaoConsole(), ver = !!f && !f.classList.contains('fora') && sit !== 'pronto' && !document.body.classList.contains('console-recolhido');
-  if (!ver) { if (espera_) { espera_.remove(); espera_ = null; } if (f) f.removeAttribute('aria-busy'); return; }
+  if (!ver) { clearTimeout(timerLonga); inicioEspera = 0; esperaLonga = false; if (espera_) { espera_.remove(); espera_ = null; } if (f) f.removeAttribute('aria-busy'); return; }
   if (!espera_) { espera_ = document.createElement('div'); espera_.className = 'console-espera'; espera_.addEventListener('click', (e) => { if (e.target.closest('[data-acao="console_de_novo"]')) tentarDeNovo(); }); document.body.append(espera_); }
-  const chave = sit === 'falhou' ? 'falhou' : 'carregando';
+  // #1248: espera curta mostra só "Carregando o console…"; passou de 5 s, "demorando" aparece sozinho (roxo); falha em vermelho.
+  if (sit === 'carregando') { if (!inicioEspera) inicioEspera = Date.now(); if (!esperaLonga) { clearTimeout(timerLonga); timerLonga = setTimeout(() => { esperaLonga = true; pintarEspera(); }, Math.max(0, 5000 - (Date.now() - inicioEspera))); } }
+  else { clearTimeout(timerLonga); inicioEspera = 0; esperaLonga = false; }
+  const chave = sit === 'falhou' ? 'falhou' : esperaLonga ? 'demorando' : 'carregando';
   if (espera_.dataset.sit !== chave) {
     espera_.dataset.sit = chave;
-    espera_.innerHTML = esperaTela({ lingua: (ctx && ctx.E && ctx.E.pessoa && ctx.E.pessoa.lingua) || 'pt', texto: t('app.console.' + chave), busy: chave === 'carregando', extra: chave === 'falhou' ? `<button type="button" class="btn sm" data-acao="console_de_novo">${esc(t('app.console.tentar_de_novo'))}</button>` : '' });
+    espera_.innerHTML = esperaTela({ lingua: (ctx && ctx.E && ctx.E.pessoa && ctx.E.pessoa.lingua) || 'pt', texto: t('app.console.' + chave), busy: chave !== 'falhou', extra: chave === 'falhou' ? `<button type="button" class="btn sm" data-acao="console_de_novo">${esc(t('app.console.recarregar'))}</button>` : '' });
   }
   f.setAttribute('aria-busy', 'true');
   const r = f.getBoundingClientRect(), s = espera_.style;
   s.left = r.left + 'px'; s.top = r.top + 'px'; s.width = r.width + 'px'; s.height = r.height + 'px';
 }
-function tentarDeNovo() { if (!f) return; f.classList.add('carregando'); consoleRecarregando(); f.src = f.src; pintarEspera(); }
+function tentarDeNovo() { if (!f) return; inicioEspera = 0; esperaLonga = false; f.classList.add('carregando'); consoleRecarregando(); f.src = f.src; pintarEspera(); }
 window.addEventListener('resize', () => pintarEspera());
 
 // O switch OFF/ON do console grava em traca.ligada; o app acompanha (no banco, Issue #126).
@@ -211,4 +214,4 @@ export function relerEstadoDoConsole() {
   try { if (f && f.contentWindow) f.contentWindow.postMessage({ tipo: 'flipkin-reler-estado' }, location.origin); } catch (e) { /* console ainda não carregou: ele lê o estado na carga */ }
 }
 // O pet pequeno na tira de LCD do Painel usa o mesmo motor da tela de pontos.
-export { quadro, LARGURA } from '../../pets/motor.mjs?v=41fd2a4';
+export { quadro, LARGURA } from '../../pets/motor.mjs?v=a661b30';

@@ -834,6 +834,8 @@
       "expandir": "Expandir o console",
       "carregando": "Carregando o console…",
       "falhou": "O console não carregou. Recarregue a página.",
+      "demorando": "Esse cartucho está pedindo um sopro. Ainda estou tentando; é só esperar um pouco.",
+      "recarregar": "Recarregar o console",
       "tentar_de_novo": "Tentar de novo",
       "estado_ligado": "Console ligado",
       "estado_desligado": "Console desligado",
@@ -983,8 +985,11 @@
       "instalando": "Instalando…",
       "desfazer": "DESFAZER",
       "desfeito": "Desfeito! Cartucho {nome} de volta no console. O outro voltou para a prateleira.",
-      "falhou": "Não consegui instalar o cartucho {nome} no console. Nada mudou.",
+      "falhou": "O cartucho {nome} não encaixou. O anterior segue no console; é só tentar de novo.",
       "tentar_de_novo": "TENTAR DE NOVO",
+      "instalando_lento": "Instalando o cartucho {nome}… ainda em andamento.",
+      "tentar_instalar": "Tentar instalar de novo",
+      "agora_sim": "Agora sim! Cartucho {nome} no console.",
       "novo": "Novo roteiro",
       "no_console": "Cartucho no console",
       "edicao_especial": "Edição especial",
@@ -2203,7 +2208,7 @@
         },
         "r_instalar": {
           "t": "Instalar cartucho",
-          "d": "Instalar põe este cartucho no console e o roteiro dele vira o atual. O anterior volta para a prateleira, com tudo o que você leu. O aviso pode ser desligado em Ajustes."
+          "d": "Instalar põe este cartucho no console e o roteiro dele vira o atual. O anterior volta para a prateleira, com tudo o que você leu. O aviso pode ser desligado em Ajustes. Se não encaixar, o anterior segue no console e o botão \"Tentar instalar de novo\" repete de verdade."
         },
         "r_novo": {
           "t": "Novo roteiro",
