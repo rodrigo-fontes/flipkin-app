@@ -1,5 +1,5 @@
 // FlipKin · cadastro, passo "Sobre você" (#1155): regras puras, sem tela.
-import { apelidoValido } from './apelido.mjs?v=6eddb71';
+import { apelidoValido } from './apelido.mjs?v=df2519b';
 
 // Língua inicial: a primeira de navigator.languages que for pt, en ou es; se nenhuma for, pt. A pessoa pode trocar.
 export function linguaDoNavegador(langs, unica, padrao = 'pt') {
@@ -31,3 +31,20 @@ export function faltaSobreVoce(c, estadoApelido) {
   if (v && (!apelidoValido(v) || estadoApelido === 'em_uso')) falta.push('apelido');
   return falta;
 }
+
+// Conferência do nome de exibição no cadastro (#1253). consultar(nome) é a chamada ao banco ({ valido, livre }); falha técnica (rede, servidor,
+// sessão ainda sem conta) não é "em uso": vira 'rede' ou 'sem_conta', que não ficam vermelhos nem travam o Continuar (o banco confere de novo ao salvar).
+// Só "em uso" pede outro nome, com até 3 sugestões que o banco disse estarem livres. Devolve { v, estado, sug }.
+export async function conferirApelidoNoBanco(v, consultar, sugerir = sugestoesApelido) {
+  let r;
+  try { r = await consultar(v); } catch (e) { return { v, estado: e && e.codigo === 'sem_conta' ? 'sem_conta' : 'rede', sug: [] }; }
+  if (r && r.livre === true) return { v, estado: 'livre', sug: [] };
+  if (!r || r.livre !== false) return { v, estado: 'rede', sug: [] };   // resposta sem o "livre": não dá para afirmar que está em uso
+  const cand = sugerir(v);
+  const res = await Promise.all(cand.map((n) => Promise.resolve().then(() => consultar(n)).then((x) => !!(x && x.livre === true), () => false)));
+  return { v, estado: 'em_uso', sug: cand.filter((_, i) => res[i]).slice(0, 3) };
+}
+// Estados que ainda não disseram nada sobre o nome: o Continuar confere de novo antes de avançar.
+export const apelidoSemResposta = (estado) => estado === 'rede' || estado === 'sem_conta';
+// Vermelho só para o que a pessoa precisa mudar: nome fora da regra ou em uso.
+export const apelidoVermelho = (v, estado) => !!v && (!apelidoValido(v) || estado === 'em_uso');

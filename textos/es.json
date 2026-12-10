@@ -1571,7 +1571,7 @@
       "ajuda": {
         "apelido": {
           "t": "Nombre visible",
-          "d": "Cómo te ven los demás. 3 a 20 letras sin acento, números, _ o -. Si el nombre ya está en uso, el campo se pone rojo y aparecen sugerencias libres debajo; borrar el nombre también te deja seguir. Es opcional: puedes elegirlo después en Mi perfil."
+          "d": "Cómo te ven los demás. 3 a 20 letras sin acento, números, _ o -. Si el nombre ya está en uso, el campo se pone rojo y aparecen sugerencias libres debajo; borrar el nombre también te deja seguir. Si no se puede comprobar en el momento, puedes seguir: el nombre se comprueba de nuevo al crear la cuenta. Es opcional: puedes elegirlo después en Mi perfil."
         },
         "sugestoes": {
           "t": "Sugerencias de nombre",
@@ -1579,7 +1579,7 @@
         },
         "continuar": {
           "t": "Continuar",
-          "d": "Continuar siempre se puede tocar. Si falta algo, el campo se pone rojo y recibe el foco; la app comprueba el nombre antes de avanzar."
+          "d": "Continuar siempre se puede tocar. Si falta algo, el campo se pone rojo y recibe el foco; la app comprueba el nombre antes de avanzar y, si no puede, sigue igual."
         },
         "entrar_google": {
           "t": "Entrar con Google",
@@ -1686,7 +1686,8 @@
       "apelido_sugestoes": "Sugerencias libres, toca para usar:",
       "apelido_usar": "Usar el nombre {nome}",
       "apelido_sera_conferido": "Se comprobará al crear la cuenta.",
-      "apelido_sem_conferir": "No pude comprobar este nombre ahora. Prueba Continuar otra vez o borra el campo para elegir después.",
+      "apelido_sem_conferir": "No se pudo comprobar ahora. Se comprueba de nuevo al crear la cuenta.",
+      "apelido_em_uso_depois": "El nombre {nome} ya está en uso. Elige otro en Mi perfil.",
       "comecar": "Crear mi cuenta",
       "ou": "o",
       "email_ajuda": "Recibes un enlace por correo. Tócalo para entrar; si es la primera vez, la cuenta se crea al instante.",

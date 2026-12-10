@@ -1571,7 +1571,7 @@
       "ajuda": {
         "apelido": {
           "t": "Display name",
-          "d": "How others see you. 3 to 20 letters without accents, numbers, _ or -. If the name is taken, the field turns red and free suggestions appear below; clearing the name also lets you go on. It is optional: you can choose later in My profile."
+          "d": "How others see you. 3 to 20 letters without accents, numbers, _ or -. If the name is taken, the field turns red and free suggestions appear below; clearing the name also lets you go on. If it cannot be checked right away, you can still go on: the name is checked again when the account is created. It is optional: you can choose later in My profile."
         },
         "sugestoes": {
           "t": "Name suggestions",
@@ -1579,7 +1579,7 @@
         },
         "continuar": {
           "t": "Continue",
-          "d": "Continue is always tappable. If something is missing, that field turns red and gets focus; the app checks the display name before moving on."
+          "d": "Continue is always tappable. If something is missing, that field turns red and gets focus; the app checks the display name before moving on and, if it cannot, goes on anyway."
         },
         "entrar_google": {
           "t": "Sign in with Google",
@@ -1686,7 +1686,8 @@
       "apelido_sugestoes": "Free suggestions, tap to use:",
       "apelido_usar": "Use the name {nome}",
       "apelido_sera_conferido": "It will be checked when the account is created.",
-      "apelido_sem_conferir": "I could not check this name right now. Try Continue again or clear the field to choose later.",
+      "apelido_sem_conferir": "Could not check it now. It is checked again when the account is created.",
+      "apelido_em_uso_depois": "The name {nome} is already taken. Pick another in My profile.",
       "comecar": "Create my account",
       "ou": "or",
       "email_ajuda": "You get a link by email. Tap it to sign in; if it is your first time, your account is created right away.",

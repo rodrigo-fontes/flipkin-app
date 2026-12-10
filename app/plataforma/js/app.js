@@ -1,39 +1,39 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=6eddb71';
-import * as T from './telas.js?v=6eddb71';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=6eddb71';
-import { logoHtml } from '../marca/logo.mjs?v=6eddb71';
-import { esperaTela } from './espera_tela.mjs?v=6eddb71';
-import { cartuchosLiberados } from './recursos.mjs?v=6eddb71';
-import { apelidoValido } from './apelido.mjs?v=6eddb71';
-import { linguaDoNavegador, sugestoesApelido, faltaSobreVoce } from './sobre_voce.mjs?v=6eddb71';
-import { codigoDeFalha, lugarDoErro, marcar as marcarPonto } from './falha_codigo.mjs?v=6eddb71';
-import { abrirCaixa } from './caixa.mjs?v=6eddb71';
-import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=6eddb71';
-import { nivelDoVolume, alturas } from './ondas.mjs?v=6eddb71';
-import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=6eddb71';
-import * as RR from './roteiro_rascunho.mjs?v=6eddb71';
-import { rotaDe, lerRota } from './rotas.mjs?v=6eddb71';
-import { $, esc, abrirFolha, fecharFolha as fecharFolhaUi, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=6eddb71';
-import { usarAdmin as usarAdminConsole, iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, relerEstadoDoConsole, quadro, LARGURA } from './console.js?v=6eddb71';
-import { ESPECIES } from '../../pets/especies.mjs?v=6eddb71';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=6eddb71';
-import { iniciarTutorial, jaViu } from './tutorial.js?v=6eddb71';
-import * as Estojo from './estojo.js?v=6eddb71';
-import * as C from './conta.js?v=6eddb71';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=6eddb71';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=6eddb71';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=6eddb71';
-import { telaDaAjuda } from './ajuda.mjs?v=6eddb71';
-import { retangulosDoQuadro } from './mini.mjs?v=6eddb71';
-import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=6eddb71';
-import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=6eddb71';
-import { textoDiagnostico, copiarTexto } from './diagnostico.mjs?v=6eddb71';
-import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=6eddb71';
-import { passosDaTela } from './guia.mjs?v=6eddb71';
-import * as AS from './assistente.js?v=6eddb71';
-import * as CC from './cad_carregando.mjs?v=6eddb71';
-import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, transcreverNota, lerFotoIA, editarNota, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, apagarNotaNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=6eddb71';
+import * as D from './dados.js?v=df2519b';
+import * as T from './telas.js?v=df2519b';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=df2519b';
+import { logoHtml } from '../marca/logo.mjs?v=df2519b';
+import { esperaTela } from './espera_tela.mjs?v=df2519b';
+import { cartuchosLiberados } from './recursos.mjs?v=df2519b';
+import { apelidoValido } from './apelido.mjs?v=df2519b';
+import { linguaDoNavegador, faltaSobreVoce, conferirApelidoNoBanco, apelidoSemResposta, apelidoVermelho } from './sobre_voce.mjs?v=df2519b';
+import { codigoDeFalha, lugarDoErro, marcar as marcarPonto } from './falha_codigo.mjs?v=df2519b';
+import { abrirCaixa } from './caixa.mjs?v=df2519b';
+import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=df2519b';
+import { nivelDoVolume, alturas } from './ondas.mjs?v=df2519b';
+import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=df2519b';
+import * as RR from './roteiro_rascunho.mjs?v=df2519b';
+import { rotaDe, lerRota } from './rotas.mjs?v=df2519b';
+import { $, esc, abrirFolha, fecharFolha as fecharFolhaUi, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=df2519b';
+import { usarAdmin as usarAdminConsole, iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, relerEstadoDoConsole, quadro, LARGURA } from './console.js?v=df2519b';
+import { ESPECIES } from '../../pets/especies.mjs?v=df2519b';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=df2519b';
+import { iniciarTutorial, jaViu } from './tutorial.js?v=df2519b';
+import * as Estojo from './estojo.js?v=df2519b';
+import * as C from './conta.js?v=df2519b';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=df2519b';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=df2519b';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=df2519b';
+import { telaDaAjuda } from './ajuda.mjs?v=df2519b';
+import { retangulosDoQuadro } from './mini.mjs?v=df2519b';
+import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=df2519b';
+import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=df2519b';
+import { textoDiagnostico, copiarTexto } from './diagnostico.mjs?v=df2519b';
+import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=df2519b';
+import { passosDaTela } from './guia.mjs?v=df2519b';
+import * as AS from './assistente.js?v=df2519b';
+import * as CC from './cad_carregando.mjs?v=df2519b';
+import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, transcreverNota, lerFotoIA, editarNota, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, apagarNotaNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=df2519b';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -374,11 +374,11 @@ const comBanco = () => E.fonte === 'banco' && !!acesso;
 let filaMover = Promise.resolve(), pendentesMover = 0;
 let sessaoCaiu = false;   // a sessão guardada foi recusada: a entrada explica (#436)
 // Nome de exibição no cadastro (opcional, #1155): a regra na hora e "em uso" depois de uma pausa; em uso impede avançar e traz sugestões livres logo abaixo do campo.
-// c.ap = { v, estado: 'livre' | 'em_uso' | 'rede', sug: [...] } guarda o resultado do nome conferido; vale só enquanto c.apelido === v.
+// c.ap = { v, estado: 'livre' | 'em_uso' | 'rede' | 'sem_conta', sug: [...] } guarda o resultado do nome conferido; vale só enquanto c.apelido === v.
 function pintarApelidoCad() {
   const msg = $('#cadApelidoMsg'), sug = $('#cadApelidoSug'), c = V.cad; if (!msg || !c) return;
   const v = c.apelido || '', ap = c.ap && c.ap.v === v ? c.ap : null, lab = msg.closest('.campo'), inp = $('[data-campo="cad_apelido"]');
-  const ruim = !!v && (!apelidoValido(v) || (ap && (ap.estado === 'em_uso' || ap.estado === 'rede')));
+  const ruim = apelidoVermelho(v, ap && ap.estado);   // falha técnica (rede, sem_conta) fica neutra: o nome é conferido de novo ao salvar (#1253)
   if (lab) lab.classList.toggle('erro', !!ruim);
   if (inp) { if (ruim) inp.setAttribute('aria-invalid', 'true'); else inp.removeAttribute('aria-invalid'); }
   msg.textContent = (ruim ? '⚠ ' : '') + t(!v ? 'app.perfil.apelido_dica' : !apelidoValido(v) ? 'app.perfil.apelido_invalido' : !ap ? 'app.perfil.apelido_conferindo' : ap.estado === 'livre' ? 'app.perfil.apelido_livre' : ap.estado === 'sem_conta' ? 'app.cad.apelido_sera_conferido' : ap.estado === 'rede' ? 'app.cad.apelido_sem_conferir' : 'app.perfil.apelido_em_uso');
@@ -387,29 +387,23 @@ function pintarApelidoCad() {
 async function consultarApelidoCad(v) {
   const c = V.cad; if (!c) return;
   if (!(acesso && acesso.sessao)) { c.ap = { v, estado: 'sem_conta', sug: [] }; pintarApelidoCad(); return; }   // sem conta ainda não há como conferir: fica "não conferido" (dica neutra, não bloqueia); quem confere é a criação da conta
-  try {
-    const r = await apelidoLivre(acesso, { apelido: v }); if (!V.cad || V.cad.apelido !== v) return;
-    if (r && r.livre) c.ap = { v, estado: 'livre', sug: [] };
-    else {
-      const cand = sugestoesApelido(v), res = await Promise.all(cand.map((n) => apelidoLivre(acesso, { apelido: n }).then((x) => !!(x && x.livre), () => false)));
-      if (!V.cad || V.cad.apelido !== v) return;
-      c.ap = { v, estado: 'em_uso', sug: cand.filter((_, i) => res[i]).slice(0, 3) };
-    }
-  } catch (e) { if (!V.cad || V.cad.apelido !== v) return; c.ap = { v, estado: 'rede', sug: [] }; }
-  pintarApelidoCad();
+  const ap = await conferirApelidoNoBanco(v, (n) => apelidoLivre(acesso, { apelido: n }));
+  if (!V.cad || V.cad !== c || c.apelido !== v) return;
+  c.ap = ap; pintarApelidoCad();
 }
 function conferirApelidoCad() {
   const c = V.cad; if (!c) return;
   clearTimeout(apelidoTimer);
   const v = c.apelido || '';
   pintarApelidoCad();
-  if (!v || !apelidoValido(v) || (c.ap && c.ap.v === v && c.ap.estado !== 'rede')) return;
+  if (!v || !apelidoValido(v) || (c.ap && c.ap.v === v && !apelidoSemResposta(c.ap.estado))) return;
   apelidoTimer = setTimeout(() => consultarApelidoCad(v), 450);
 }
 // Continuar do passo "Sobre você": destaca em vermelho o que falta (nome, idade, nome de exibição inválido ou em uso). Devolve true se pode avançar.
+// Nome que não pôde ser conferido (rede, servidor) não segura: segue com a dica neutra e a criação da conta confere de novo.
 async function validarSobreVoce() {
   const c = V.cad, v = c.apelido || '';
-  if (v && apelidoValido(v) && !(c.ap && c.ap.v === v && c.ap.estado !== 'rede')) {
+  if (v && apelidoValido(v) && !(c.ap && c.ap.v === v && !apelidoSemResposta(c.ap.estado))) {   // sem resposta ainda (ou falha técnica): confere de novo de verdade
     clearTimeout(apelidoTimer);
     const bt = $('#cad [data-acao="cad_passo"][data-arg="3"]'), msg0 = $('#cadApelidoMsg');
     if (bt) { bt.setAttribute('aria-busy', 'true'); bt.disabled = true; }
@@ -419,11 +413,10 @@ async function validarSobreVoce() {
   }
   c.tentou = true;   // a partir daqui os erros destacados sobrevivem ao redesenho do passo (troca de língua ou de idade)
   const ap = c.ap && c.ap.v === v ? c.ap : null, falta = faltaSobreVoce(c, ap && ap.estado);
-  const rede = !!v && apelidoValido(v) && ap && ap.estado === 'rede';
-  if (!falta.length && !rede) return true;
+  if (!falta.length) return true;   // falha técnica na conferência não trava: o campo é opcional e o banco confere ao salvar (#1253)
   let foco = true;
   if (falta.includes('nome')) { marcarErro('[data-campo="cad_nome"]', t('app.cad.falta_nome'), foco); foco = false; }
-  if (falta.includes('apelido') || rede) { pintarApelidoCad(); const i = $('[data-campo="cad_apelido"]'); if (i) { if (foco) i.focus({ preventScroll: true }); } foco = false; }
+  if (falta.includes('apelido')) { pintarApelidoCad(); const i = $('[data-campo="cad_apelido"]'); if (i) { if (foco) i.focus({ preventScroll: true }); } foco = false; }
   if (falta.includes('idade')) { const d = $('#cad [data-alvo="idade"]'); if (d) { d.classList.add('erro'); let h = d.querySelector('.hint-erro'); if (!h) { h = document.createElement('small'); h.className = 'hint-erro'; h.id = 'cadIdadeErro'; d.appendChild(h); } h.setAttribute('role', 'alert'); h.textContent = t('app.cad.falta_idade'); if (foco) { const b = d.querySelector('button'); if (b) b.focus({ preventScroll: true }); } } }
   return false;
 }
@@ -1238,7 +1231,7 @@ async function finalizarCadastro() {
     if (!viva()) return;
     if (!c.feitos.apelido) {
       c.feitos.apelido = true;
-      if (c.apelido && apelidoValido(c.apelido)) { try { const a = await trocarApelido(acesso, { apelido: c.apelido }); if (a && a.erro) aviso(t('app.perfil.apelido_em_uso'), 'erro'); } catch (e) { /* o nome de exibição se escolhe depois, em Meu perfil */ } }
+      if (c.apelido && apelidoValido(c.apelido)) { try { const a = await trocarApelido(acesso, { apelido: c.apelido }); if (a && a.erro === 'apelido_em_uso') aviso(t('app.cad.apelido_em_uso_depois', { nome: c.apelido }), 'erro'); } catch (e) { /* o nome de exibição se escolhe depois, em Meu perfil */ } }
     }
     if (!c.feitos.banco) { if (!(await lerDoBanco())) throw new Error(acesso && acesso.sessao ? 'rede' : 'sessao'); c.feitos.banco = true; }
     if (!viva()) return;
