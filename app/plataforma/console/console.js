@@ -837,6 +837,7 @@ function postarFluxo(url, cabecalhos, corpo, msInicio, msPausa, aoSubir, aoEvent
         const fim = i < 0 ? t.length : i, l = t.slice(lido, fim).trim(); lido = fim + 1;
         if (!l) continue;
         let ev; try { ev = JSON.parse(l); } catch (e) { continue; }
+        if (ev && ev.tipo === 'vivo') continue;   // "ainda vivo" do servidor (#1270): o onprogress já rearmou a pausa; não é evento da voz nem o último
         ultimo = ev; try { aoEvento(ev); } catch (e) { diag('erro no evento da voz', { tipo: String(ev && ev.tipo || '').slice(0, 10) }); }
       }
     };
@@ -866,29 +867,42 @@ function wavDePcm16(pcm, taxa) {                                  // PCM 16 bits
 // espera de 1,2 s pelo contexto dos #1145/#1200), com um analisador só para a boca. Ao fim vira um TocadorWA comum com a
 // fala inteira, para o ▶ tocar de novo. semLegenda: o texto já está todo no balão desde o evento 'texto'.
 class TocadorFluxo extends TocadorWA {
-  constructor() { super(); this.vivo = true; this.pecas = []; this.taxa = 24000; this.prox = 0; this.fontes = []; this.semLegenda = true; this.comecou = false; this.parado = false; this.bloqueado = false; this.liberando = null; this._fim = new Promise((r) => { this._aoFim = r; }); }
+  constructor() { super(); this.vivo = true; this.pecas = []; this.taxa = 24000; this.prox = 0; this.fontes = []; this.semLegenda = true; this.comecou = false; this.parado = false; this.bloqueado = false; this.liberando = null; this.fila = []; this.fimChegou = false; this.atrasados = 0; this._fim = new Promise((r) => { this._aoFim = r; }); }
+  // Folga (#1270): junta ~250 ms de áudio antes de começar a tocar (pedaço que chega mais devagar que a fala deixaria buracos);
+  // `atrasados` conta os pedaços que chegaram depois de o anterior já ter acabado (currentTime passou do ponto agendado).
   async empurrar(b64, taxa) {
     const u8 = pcmDeB64(b64), n = u8.length >> 1; this.pecas.push(u8); this.taxa = taxa || this.taxa; this.duration += n / this.taxa;
+    this.fila.push(u8);
+    if (!this.comecou && !this.fimChegou && this.duration < .25) return;
+    await this._soltar();
+  }
+  async _soltar() {
     if (this.parado || this.bloqueado) return;
     const c = audio || ctxAudio();
     if (c.state !== 'running') {
       if (!this.liberando) this.liberando = Promise.race([c.resume().then(() => { if (c.state !== 'running') throw 0; }), new Promise((_, nao) => setTimeout(nao, 1200))]).catch(() => { this.bloqueado = true; diag('play bloqueado', { estado: c.state }); });
       await this.liberando; if (this.bloqueado || this.parado) return;
     }
-    const buf = c.createBuffer(1, n, this.taxa), d = buf.getChannelData(0);
-    for (let i = 0; i < n; i++) d[i] = (((u8[2 * i] & 255) | (u8[2 * i + 1] << 8)) << 16 >> 16) / 32768;
-    if (!this.an) { try { this.an = c.createAnalyser(); this.an.fftSize = 256; this.an.connect(c.destination); } catch (e) { this.an = null; } }
-    const f = c.createBufferSource(); f.buffer = buf; f.connect(this.an || c.destination);
-    const t = Math.max(c.currentTime + .08, this.prox);
-    if (!this.comecou) { this.comecou = true; this.inicio = t; this.paused = false; clearInterval(this._t); this._t = setInterval(() => this._emit('timeupdate'), 200); diag('tocando', { fluxo: 1 }); this._emit('play'); }
-    f.onended = () => { this.fontes = this.fontes.filter((x) => x !== f); this._acabou(); };
-    f.start(t); this.prox = t + buf.duration; this.fontes.push(f);
+    while (this.fila.length) {
+      const u8 = this.fila.shift(), n = u8.length >> 1;
+      const buf = c.createBuffer(1, n, this.taxa), d = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = (((u8[2 * i] & 255) | (u8[2 * i + 1] << 8)) << 16 >> 16) / 32768;
+      if (!this.an) { try { this.an = c.createAnalyser(); this.an.fftSize = 256; this.an.connect(c.destination); } catch (e) { this.an = null; } }
+      const f = c.createBufferSource(); f.buffer = buf; f.connect(this.an || c.destination);
+      if (this.comecou && c.currentTime > this.prox) this.atrasados++;
+      const t = Math.max(c.currentTime + .08, this.prox);
+      if (!this.comecou) { this.comecou = true; this.inicio = t; this.paused = false; clearInterval(this._t); this._t = setInterval(() => this._emit('timeupdate'), 200); diag('tocando', { fluxo: 1 }); this._emit('play'); }
+      f.onended = () => { this.fontes = this.fontes.filter((x) => x !== f); this._acabou(); };
+      f.start(t); this.prox = t + buf.duration; this.fontes.push(f);
+    }
   }
   _acabou() { if (this.vivo || this.fontes.length || this.paused || !this.comecou || this.fonte) return; this.paused = true; this.pos = 0; clearInterval(this._t); this._emit('ended'); this._emit('pause'); }
   finalizar() {                                                   // fim do fluxo (ou erro no meio): junta o que chegou
     const total = this.pecas.reduce((t, p) => t + (p.length & ~1), 0), pcm = new Uint8Array(total);
     let o = 0; for (const p of this.pecas) { pcm.set(p.subarray(0, p.length & ~1), o); o += p.length & ~1; }
     if (total) { try { const c = audio || ctxAudio(), n = total >> 1, b = c.createBuffer(1, n, this.taxa), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (((pcm[2 * i] & 255) | (pcm[2 * i + 1] << 8)) << 16 >> 16) / 32768; this.buf = b; this.duration = b.duration; } catch (e) { /* sem contexto: fica só o WAV */ } }
+    this.fimChegou = true; if (this.fila.length && !this.parado) this._soltar().catch(() => {});   // fala curta (< 250 ms): toca o que chegou
+    if (this.comecou) diag('fluxo atrasados', { pedacos_atrasados: this.atrasados });
     this.vivo = false; this._aoFim(); this._acabou();
     return total ? wavDePcm16(pcm, this.taxa) : null;
   }
