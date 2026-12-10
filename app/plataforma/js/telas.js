@@ -1,24 +1,25 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=3b2d614';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=3b2d614';
-import * as D from './dados.js?v=3b2d614';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=3b2d614';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=3b2d614';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=3b2d614';
-import { animacoesLigadas } from './animacoes.mjs?v=3b2d614';
-import { sonsLigados } from './sons.mjs?v=3b2d614';
-import { esc } from './ui.js?v=3b2d614';
-import { logoHtml } from '../marca/logo.mjs?v=3b2d614';
-import { esperaTela } from './espera_tela.mjs?v=3b2d614';
-import * as R from './roteiro_rascunho.mjs?v=3b2d614';
-import { LUGAR_OK } from './falha_codigo.mjs?v=3b2d614';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=3b2d614';
-import { ESPECIES } from '../../pets/especies.mjs?v=3b2d614';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=3b2d614';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=3b2d614';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=3b2d614';
-import { VERSAO_APP } from './versoes.mjs?v=3b2d614';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=2671969';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=2671969';
+import * as D from './dados.js?v=2671969';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=2671969';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=2671969';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=2671969';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=2671969';
+import { animacoesLigadas } from './animacoes.mjs?v=2671969';
+import { sonsLigados } from './sons.mjs?v=2671969';
+import { esc } from './ui.js?v=2671969';
+import { logoHtml } from '../marca/logo.mjs?v=2671969';
+import { esperaTela } from './espera_tela.mjs?v=2671969';
+import * as R from './roteiro_rascunho.mjs?v=2671969';
+import { LUGAR_OK } from './falha_codigo.mjs?v=2671969';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=2671969';
+import { ESPECIES } from '../../pets/especies.mjs?v=2671969';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=2671969';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=2671969';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=2671969';
+import { VERSAO_APP } from './versoes.mjs?v=2671969';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -1184,16 +1185,18 @@ export function registro(E, reg) {
   return `<h2>${esc(t('app.registro.titulo'))}</h2>
     <div class="chips">${opcoes.map((x) => `<button class="chip" aria-pressed="${x.livro_id === reg.livro}" data-acao="reglivro" data-arg="${x.livro_id}">${esc(x.titulo.toUpperCase())}</button>`).join('')}<button class="chip" data-acao="ir" data-arg="estante">${esc(t('app.registro.outro'))}</button></div>
     <p class="fraco">${esc(t('app.registro.estava', { pagina: num(l.pagina_atual || 0), total: num(l.paginas) }))}</p>
-    <div class="pagina"><button class="redondo" data-acao="pag" data-arg="-1" aria-label="${esc(t('app.registro.menos'))}">−</button><input data-campo="pagina" id="pagReg" type="number" inputmode="numeric" min="0" max="${l.paginas}" value="${reg.pagina}" aria-label="${esc(t('app.registro.pagina'))}"><button class="redondo" data-acao="pag" data-arg="1" aria-label="${esc(t('app.registro.mais'))}">+</button></div>
-    <div class="chips centro">${[5, 10, 20, 50].map((n) => `<button class="chip" data-acao="maispag" data-arg="${n}">+${n}</button>`).join('')}<button class="chip" data-acao="fimlivro">${esc(t('app.registro.fim'))}</button></div>
+    ${l.paginas > 0 ? `<div class="reg-campos"><label class="reg-c"><span>${esc(t('app.registro.pagina'))}</span><input data-campo="pagina" id="pagReg" type="number" inputmode="numeric" min="0" max="${l.paginas}" value="${reg.pagina}"></label><span class="reg-igual" aria-hidden="true">=</span><label class="reg-c"><span>${esc(t('app.registro.porcentagem'))}</span><input data-campo="pct" id="pctReg" type="number" inputmode="decimal" min="0" max="100" value="${pctDePagina(reg.pagina, l.paginas) ?? ''}"></label></div>
+    <p class="fraco centro" id="pctAviso" role="alert"></p>`
+      : `<p class="fraco">${esc(t('app.registro.sem_total'))}</p><div class="reg-campos"><label class="reg-c"><span>${esc(t('app.registro.pagina'))}</span><input data-campo="pagina" id="pagReg" type="number" inputmode="numeric" min="0" value="${reg.pagina}"></label></div><p class="fraco centro" id="pctAviso" role="alert"></p>`}
+    <div class="chips centro reg-atalhos"><button class="redondo" data-acao="pag" data-arg="-1" aria-label="${esc(t('app.registro.menos'))}">−</button><button class="redondo" data-acao="pag" data-arg="1" aria-label="${esc(t('app.registro.mais'))}">+</button>${[5, 10, 20, 50].map((n) => `<button class="chip" data-acao="maispag" data-arg="${n}">+${n}</button>`).join('')}${l.paginas > 0 ? `<button class="chip" data-acao="fimlivro">${esc(t('app.registro.fim'))}</button>` : ''}</div>
     <div class="seg">${['hoje', 'ontem', 'outro'].map((k) => `<button aria-pressed="${reg.dia === k}" data-acao="dia" data-arg="${k}">${esc(t('app.registro.dia_' + k))}</button>`).join('')}</div>
-    <p class="fraco centro" id="regResumo"></p>
+    <p class="fraco centro" id="regResumo" aria-live="polite"></p>
     <div class="linha" style="gap:10px"><button class="btn ghost sm" data-acao="crono" style="flex:1">${esc(t(reg.crono ? 'app.registro.parar' : 'app.registro.cronometro'))}</button><button class="btn" data-acao="salvar" style="flex:1.4">${esc(t('app.geral.salvar'))}</button></div>`;
 }
 export function resumoRegistro(E, reg, pagina) {
   const l = D.livro(E, reg.livro); if (!l) return '';
-  const n = pagina - (l.pagina_atual || 0);
-  if (n > 0) return t('app.registro.resumo', { paginas: t('unidades.paginas', { n: num(n) }, n), pct: Math.round((pagina / l.paginas) * 100) }) + (pagina >= l.paginas ? ' · ' + t('app.registro.termina') : '');
+  const n = pagina - (l.pagina_atual || 0), tem = temTotal(l.paginas);
+  if (n > 0) return tem ? t('app.registro.resumo', { paginas: t('unidades.paginas', { n: num(n) }, n), pct: pctDePagina(pagina, l.paginas) }) + (pagina >= l.paginas ? ' · ' + t('app.registro.termina') : '') : t('unidades.paginas', { n: num(n) }, n);
   return t(n === 0 ? 'app.registro.igual' : 'app.registro.menor');
 }
 

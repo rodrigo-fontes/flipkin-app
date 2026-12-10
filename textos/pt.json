@@ -1282,6 +1282,11 @@
       "outro": "OUTRO…",
       "estava": "Você estava na página {pagina} de {total}. Em que página parou?",
       "pagina": "Página",
+      "porcentagem": "Porcentagem",
+      "pct_invalido": "Porcentagem fora do limite. Digite de 0 a 100.",
+      "pag_invalida": "Página fora do limite. Digite de 0 até {total}.",
+      "pag_invalida_sem_total": "Digite uma página a partir de 0.",
+      "sem_total": "Esse livro não tem o total de páginas. Em que página você parou?",
       "menos": "Uma página a menos",
       "mais": "Uma página a mais",
       "fim": "FIM DO LIVRO",
@@ -2366,7 +2371,7 @@
         },
         "g_registrar": {
           "t": "Registrar leitura",
-          "d": "O botão amarelo REGISTRAR, de qualquer tela: escolha o livro, diga a página em que parou (ou some +5, +10, +20, +50, ou FIM DO LIVRO), marque hoje, ontem ou outro dia, e salve. O cronômetro mede o tempo da leitura."
+          "d": "Escolha o livro, depois digite a página ou a porcentagem: um campo acompanha o outro (35% de um livro de 100 páginas é a página 35). Só vale de 0 a 100%, e nunca abaixo da página em que você já estava. Os botões − e + e +5, +10, +20, +50 contam em páginas, e FIM DO LIVRO vai à última. Livro sem total de páginas só aceita a página. Marque hoje, ontem ou outro dia, e salve. O cronômetro mede o tempo da leitura."
         },
         "g_menu": {
           "t": "Menu",

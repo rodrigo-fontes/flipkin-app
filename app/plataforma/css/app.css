@@ -90,6 +90,10 @@ nav.abas button[aria-selected=true]{color:var(--am)}
 .folha h2{margin:0;font:20px var(--titulo);color:#fff}
 .pagina{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
 .pagina input{height:64px;text-align:center;font:26px 'Press Start 2P',monospace;border-radius:12px;border:3px solid var(--lt);background:var(--lcd);color:var(--lt);width:100%}
+.reg-campos{display:flex;align-items:flex-end;justify-content:center;gap:8px}.reg-c{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0;font:10px var(--pixel);color:#e2deff}
+.reg-c input{height:52px;min-width:44px;text-align:center;font:20px 'Press Start 2P',monospace;border-radius:12px;border:3px solid var(--lt);background:var(--lcd);color:var(--lt);width:100%;box-sizing:border-box}.reg-c input[aria-invalid]{border-color:#ff6b6b}
+.reg-c input:focus-visible{outline:3px solid var(--am);outline-offset:2px}   /* foco de teclado nos campos Página e % (#1256), como nos demais campos */
+.reg-igual{font:20px var(--pixel);color:#e2deff;padding-bottom:14px}#folha .reg-atalhos .chip{min-height:44px;min-width:44px}#pctAviso{min-height:1.2em;margin:4px 0}
 .redondo{width:50px;height:50px;border-radius:14px;border:0;background:rgba(255,255,255,.1);color:#fff;font:24px var(--titulo)}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
 .seg button{border:0;border-radius:10px;padding:10px 4px;background:rgba(255,255,255,.08);color:#e2deff;font:10px var(--pixel);letter-spacing:.06em}

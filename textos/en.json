@@ -1282,6 +1282,11 @@
       "outro": "OTHER…",
       "estava": "You were on page {pagina} of {total}. Where did you stop?",
       "pagina": "Page",
+      "porcentagem": "Percentage",
+      "pct_invalido": "Percentage out of range. Enter 0 to 100.",
+      "pag_invalida": "Page out of range. Enter 0 to {total}.",
+      "pag_invalida_sem_total": "Enter a page from 0 up.",
+      "sem_total": "This book has no page total. What page did you stop on?",
       "menos": "One page less",
       "mais": "One page more",
       "fim": "END OF BOOK",
@@ -2366,7 +2371,7 @@
         },
         "g_registrar": {
           "t": "Log reading",
-          "d": "The yellow LOG button, from any screen: pick the book, say the page you stopped on (or add +5, +10, +20, +50, or END OF BOOK), mark today, yesterday or another day, and save. The timer measures your reading time."
+          "d": "Pick the book, then type the page or the percentage: one field follows the other (35% of a 100-page book is page 35). Only 0 to 100% works, and never below the page you were already on. The − and + buttons and +5, +10, +20, +50 count in pages, and END OF BOOK jumps to the last one. A book with no page total only takes the page. Mark today, yesterday or another day, and save. The timer measures your reading time."
         },
         "g_menu": {
           "t": "Menu",
