@@ -214,21 +214,22 @@ const nivel = () => {
 };
 
 // ---------- balões de fala ----------
-let falaAte = 0, proxFala = 20, boca = null;
+let falaAte = 0, proxFala = 20, boca = null, respostaAte = 0;   // #1276: enquanto a legenda da resposta está aberta, frase de estado/citação não a troca
+const respostaAberta = () => tick < respostaAte && balao.classList.contains('legenda');
 const esc_ = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const balao = document.getElementById('balao');
 // Dentro de uma função do aparelho (Refeições, Medidor, Jogo...) o balão não fica nem aparece (#671): a tela é da função.
-function calaBalao() { balao.classList.remove('on'); falaAte = 0; posBalao(); }
+function calaBalao() { balao.classList.remove('on'); falaAte = 0; respostaAte = 0; posBalao(); }
 function fala(chave) {
-  if (ocupadaFalando() || tela2 !== null) return;
+  if (ocupadaFalando() || respostaAberta() || tela2 !== null) return;
   const lg = lingua(), f = FRASES[lg][CHAVE[chave]]; if (!f) return;
   const [orig, pron] = f, trad = tr(TRAD[CHAVE[chave]]), ui = window.linguaConsole ? window.linguaConsole() : 'pt';
-  balao.classList.remove('cit');
+  balao.classList.remove('cit', 'legenda');
   balao.innerHTML = '<b lang="' + esc_(lg) + '">' + esc_(orig) + '</b>' + (pron ? ' <span class="pron">' + esc_(pron) + '</span>' : '') + (lg === ui ? '' : ' · ' + esc_(trad));
   balao.classList.add('on'); falaAte = tick + 12; bip(2600, 30, 2); requestAnimationFrame(posBalao);
 }
 function citacao() {
-  if (ocupadaFalando() || tela2 !== null) return;
+  if (ocupadaFalando() || respostaAberta() || tela2 !== null) return;
   if (!s.cit) return fala(saudacao());
   balao.classList.add('cit');
   balao.innerHTML = '<span class="tit">' + esc_(tr('Uma citação sua')) + '</span>“' + esc_(s.cit.texto.length > 160 ? s.cit.texto.slice(0, 157) + '…' : s.cit.texto) + '” <span class="pron">— ' + esc_(s.cit.livro) + '</span>';
@@ -996,13 +997,13 @@ const tocarFala = player({ qual: '1', bt: 'fPlay', ico: 'fIco', prog: 'fProg', t
     atualizarFita();
     if (a.semLegenda && a.vivo) { falaAte = tick + Math.ceil((a.duration || 4) * 2) + 30; falandoCom(a); return; }   // fluxo (#1266): o balão já está aberto com o texto todo
     // Legenda de desenho animado: o balão já nasce do tamanho da frase inteira, e as palavras aparecem conforme ela fala.
-    mostrarLegenda(f.texto, a.duration);
+    aposBarra(() => mostrarLegenda(f.texto, a.duration));          // #1275: nunca antes da barra cheia
     falandoCom(a);
   },
   depois: (f) => { guarda.por('falaVista', f.quando); document.getElementById('fNova').hidden = true; } });
 function mostrarLegenda(texto, dur, todo) {
   balao.innerHTML = String(texto || '').split(/\s+/).filter(Boolean).map((w) => '<span class="pl' + (todo ? ' v' : '') + '">' + esc_(w) + '</span>').join(' ');
-  balao.classList.add('on', 'legenda'); falaAte = tick + Math.ceil((dur || 4) * 2) + (todo ? 30 : 4); requestAnimationFrame(posBalao);
+  balao.classList.add('on', 'legenda'); falaAte = tick + Math.ceil((dur || 4) * 2) + (todo ? 30 : 4); respostaAte = falaAte; requestAnimationFrame(posBalao);
 }
 // Enquanto a voz toca: a boca mexe com o volume e a legenda avança (10 quadros por segundo).
 function legenda(a, tudo) {
@@ -1019,11 +1020,13 @@ function falandoCom(a) {
     const nv = a.nivel ? a.nivel() : (Math.random() < .55 ? .1 : 0);   // <audio> de reserva: sem volume, mexe aleatório
     bocaAberta = nv > .07 ? 2 : nv > .025 ? 1 : 0;
     if (a.semLegenda) falaAte = Math.max(falaAte, tick + 6); else legenda(a);
+    if (balao.classList.contains('legenda')) respostaAte = Math.max(respostaAte, falaAte);
     if (tela2 === null && !document.hidden) { quadro(); pintar(); }   // com a aba escondida não desenha (#846)
   }, 100);
 }
 function pararFalando() {
   clearInterval(falaLoop); falaLoop = 0; bocaAberta = 0; legenda(null, true);
+  if (balao.classList.contains('legenda') && balao.classList.contains('on')) { falaAte = Math.max(falaAte, tick + 12); respostaAte = falaAte; }   // #1276: o fim da voz segura a resposta para ler (6 s), não a troca
   if (tela2 === null) { try { quadro(); pintar(); } catch (e) { /* ainda montando */ } }
 }
 const tocarEnviado = player({ qual: 'enviado', bt: 'ePlay', ico: 'eIco', prog: 'eProg', txt: 'eInfo',
@@ -1054,24 +1057,51 @@ function posEnvio() {
   envio.style.top = (c.top - st.top + c.height * .03) + 'px';     // no alto e compacta: a Traça pensando ("…") fica à vista
 }
 let etapaTimer = 0, etapaAtual = '';
-function etapaEnvio(chave, primeira) {                            // #1221: o mesmo texto vai ao quadro de espera e à região viva; passou de 4 s na mesma etapa: "ainda trabalhando…"
-  clearTimeout(etapaTimer); etapaAtual = chave;
-  const t = tr(chave); envioTxt.textContent = t; if (!primeira) anunciar(t);
-  etapaTimer = setTimeout(() => { if (etapaAtual !== chave || envio.hidden) return; const m = t.replace(/…$/, '') + ' · ' + tr('ainda trabalhando…'); envioTxt.textContent = m; anunciar(m); }, MS_ETAPA_LENTA);
+// #1275: faixa clean = ícone pixel + uma palavra. A tela mostra "Pensando" e, passados 4 s, "Pensando · ainda…"; a região viva
+// recebe a frase inteira ("Pensando… ainda trabalhando…"). O #envio é aria-hidden: o texto nunca é lido duas vezes.
+const ICO_ETAPA = {   // 8x8, shape-rendering crispEdges (mesmo estilo dos ícones pixel do console)
+  'Enviando…': 'M4 1h1v1h1v1h1v1H6v4H3V4H1V3h1V2h1z',
+  'Pensando…': 'M2 1h4v1h1v2H7v1H6v2H5v1H3V6H2V5H1V2h1zM3 3v1h1V3z',
+  'Falando…': 'M1 3h2l2-2h1v6H5L3 5H1zM7 2h1v4H7z' };
+const palavra = (chave) => tr(chave).replace(/…$/, '');
+function pintaEtapa(chave, lenta) {
+  const ico = document.getElementById('envioIco');
+  if (ico) ico.innerHTML = '<svg viewBox="0 0 8 8" width="14" height="14" aria-hidden="true" focusable="false" style="shape-rendering:crispEdges"><path fill="currentColor" fill-rule="evenodd" d="' + (ICO_ETAPA[chave] || '') + '"/></svg>';
+  envioTxt.textContent = lenta ? palavra(chave) + ' · ' + tr('ainda…') : palavra(chave);
 }
-const MS_ETAPA_LENTA = 4000;
+function etapaEnvio(chave, primeira) {                            // #1221: etapas só por evento real; passou de 4 s na mesma etapa: "· ainda…" na tela e "ainda trabalhando…" no leitor
+  clearTimeout(etapaTimer); etapaAtual = chave;
+  pintaEtapa(chave, false); if (!primeira) anunciar(tr(chave));
+  if (chave === 'Falando…') return;                                // "Falando" é sem reticências: a voz já vem
+  etapaTimer = setTimeout(() => { if (etapaAtual !== chave || envio.hidden) return; pintaEtapa(chave, true); anunciar(palavra(chave) + ' · ' + tr('ainda trabalhando…')); }, MS_ETAPA_LENTA);
+}
+const MS_ETAPA_LENTA = 4000, MS_BARRA_CHEIA = 260;
+// #1275: o balão só abre depois que a barra de envio chegou a 100% (evento real: o áudio chegou ao servidor). O que vier antes fica guardado aqui.
+let barraCheia = false, filaBalao = [], barraTimer = 0;
+const soltarFila = () => { const q = filaBalao; filaBalao = []; q.forEach((fn) => { try { fn(); } catch (e) { /* só o balão */ } }); };
+const semMovimento = () => { try { return matchMedia('(prefers-reduced-motion:reduce)').matches; } catch (e) { return false; } };
+function aposBarra(fn) { if (envio.hidden || barraCheia) fn(); else filaBalao.push(fn); }
+function completarBarra() {                                       // evento 'chegou' (ou o texto, que prova a chegada): 100%, transição curta, e só então o balão
+  if (barraCheia || envio.hidden) { return; }
+  clearInterval(envioRelogio); clearTimeout(barraTimer);
+  const fim = () => { barraCheia = true; if (emVoo && etapaAtual === 'Enviando…') etapaEnvio('Pensando…'); soltarFila(); };
+  if (semMovimento()) { envioBarra.style.transition = 'none'; envioBarra.style.width = '100%'; fim(); return; }
+  envioBarra.style.transition = ''; envioBarra.style.width = '100%'; barraTimer = setTimeout(fim, MS_BARRA_CHEIA);
+}
 function progresso(liga) {
   if (!liga) { clearTimeout(etapaTimer); etapaAtual = ''; }
   clearInterval(envioRelogio);
   pensando = !!liga; document.getElementById('led').classList.toggle('pensa', !!liga);   // "…" na tela e o LED piscando
-  if (!liga) { envio.hidden = true; envioBarra.style.width = '0'; return; }
-  envio.hidden = false; balao.classList.remove('on'); posBalao(); posEnvio();
+  if (!liga) { clearTimeout(barraTimer); envio.hidden = true; envioBarra.style.width = '0'; barraCheia = false; soltarFila(); return; }
+  clearTimeout(barraTimer); soltarFila(); barraCheia = false; filaBalao = [];
+  envio.hidden = false; envioBarra.style.transition = ''; balao.classList.remove('on'); posBalao(); posEnvio();
   etapaEnvio('Enviando…', true);                                   // #1221: etapas só por evento real (soltar, áudio no servidor, voz tocando); nunca por temporizador
   const t0 = Date.now(), passo = () => { envioBarra.style.width = (92 * (1 - Math.exp(-(Date.now() - t0) / 6000))).toFixed(1) + '%'; };   // vai devagar até perto do fim
+  if (semMovimento()) { envioBarra.style.transition = 'none'; envioBarra.style.width = '40%'; return; }   // Reduzir movimento: sem passo animado; a barra só vai a 100% no evento real
   passo(); envioRelogio = setInterval(() => { if (!document.hidden) passo(); }, 300);   // a barra só anda com a aba à vista (#846)
 }
 let conversando = false;
-const aviso = (t, ticks) => { balao.innerHTML = esc_(t); balao.classList.add('on'); falaAte = tick + (ticks || 6); requestAnimationFrame(posBalao); };
+const aviso = (t, ticks) => { balao.innerHTML = esc_(t); balao.classList.remove('legenda'); respostaAte = 0; balao.classList.add('on'); falaAte = tick + (ticks || 6); requestAnimationFrame(posBalao); };
 // Clique discreto de tecla de plástico (respeita a chave SOM) + animação de apertar, em todos os controles do console.
 // O bipe do aparelho depois do clique da tecla (como num tamagotchi de verdade). Marcado no relógio do
 // próprio áudio, no mesmo toque: no iPhone um som disparado por setTimeout fora do toque pode não sair.
@@ -1477,7 +1507,7 @@ async function enviarGravacao(reenvio) {                         // reenvio: { b
     // Um pedido só: a função conversa devolve o texto e a voz juntos (o banco guarda só o texto).
     const tEnv = Date.now(); marcas.up_ini = agoraMs(); diag('enviando', { kb: Math.round(b64.length * .75 / 1024) });
     if (origem !== conexao) return;
-    const chegou = () => { marcas.up_fim = agoraMs(); if (emVoo && etapaAtual === 'Enviando…') etapaEnvio('Pensando…'); };   // #1221: o áudio chegou ao servidor (evento real do envio)
+    const chegou = () => { marcas.up_fim = agoraMs(); if (emVoo) completarBarra(); };   // #1221: o áudio chegou ao servidor (evento real do envio)
     // #1266: só pede fluxo se o aparelho lê resposta aos poucos; senão, o JSON único de sempre.
     const emFluxo = typeof postarFluxo === 'function' && typeof ReadableStream === 'function' && typeof XMLHttpRequest === 'function';
     const fx = { texto: null, tocador: null, wav: null, quando: '' };
@@ -1496,8 +1526,9 @@ async function enviarGravacao(reenvio) {                         // reenvio: { b
         a.addEventListener('play', () => { progresso(false); const ico = document.getElementById('fIco'); ico && ico.setAttribute('d', 'M7 5h4v14H7zM13 5h4v14h-4z'); falandoCom(a); });
         a.addEventListener('pause', () => { const ico = document.getElementById('fIco'); ico && ico.setAttribute('d', 'M8 5l11 7-11 7z'); });
         a.addEventListener('ended', () => { conversando = false; proxFala = 30; });
-        atualizarFita(); mostrarLegenda(ev.texto, 4, true); anunciar(ev.texto);
-        etapaEnvio('Falando…');
+        atualizarFita(); completarBarra();                          // #1275: o texto prova que o áudio chegou; o balão espera a barra cheia (texto guardado até lá)
+        aposBarra(() => { if (origem !== conexao) return; mostrarLegenda(ev.texto, 4, true); anunciar(ev.texto); etapaEnvio('Falando…', true); });   // true: a legenda acabou de ser anunciada, 'Falando' não vai colada ao leitor
+
       } else if (ev.tipo === 'audio' && fx.tocador && typeof ev.pcm === 'string') {
         if (marcas.primeiro_audio == null) { marcas.primeiro_audio = agoraMs(); diag('primeiro pedaço de voz', { ms: Date.now() - tEnv }); }
         fx.tocador.empurrar(ev.pcm, Number(ev.taxa) || 0);
@@ -1555,7 +1586,7 @@ async function enviarGravacao(reenvio) {                         // reenvio: { b
     if (falaAudio && falaAudio.pause) falaAudio.pause();
     falaAudio = null; falaQuando = '';
     atualizarFita();
-    etapaEnvio('Falando…');                                         // #1221: a resposta chegou; some quando o áudio começa a tocar (tocarFala volta)
+    completarBarra(); aposBarra(() => etapaEnvio('Falando…'));       // #1221/#1275: a resposta chegou; some quando o áudio começa a tocar (tocarFala volta)
     const resp = new Blob([u8], { type: 'audio/wav' });
     guardarFala('1', quando, resp); preBaixando['1'] = quando;
     try { await tocarFala(resp); } finally { progresso(false); }

@@ -396,6 +396,8 @@ nav.abas .estojo span b{display:none}
 nav.abas .estojo.chegou svg,nav.abas .estojo.chegou{animation:chegou .6s steps(3)}
 @keyframes chegou{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
 .guardar-console{display:none;position:absolute;z-index:9;align-items:center;gap:8px;border:2px solid #1d1b3a;border-radius:8px;background:#2e2b6e;color:var(--am);font:10px var(--pixel);letter-spacing:.08em;padding:8px 12px;box-shadow:3px 3px 0 #0f0e22}
+/* #1273: 'Guardar no estojo' só depois de o console estar pronto (escondido ao carregar, em erro e na tela de boot); visibility mantém o lugar: sem salto de layout */
+body:not(.console-pronto) .guardar-console,body.console-falhou .guardar-console,body.console-boot .guardar-console{visibility:hidden;pointer-events:none}
 .guardar-console:hover{background:#3a3690}
 .guardar-console:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #0f0e22}
 body.aba-console .guardar-console{display:flex;top:8px;right:12px;height:36px}
