@@ -922,6 +922,7 @@
       "resumo_ia": "Short summary (AI)",
       "resumo_ia_aviso": "AI-generated, may contain errors.",
       "fonte": "Source: {fonte}",
+      "fonte_traduzida_ia": "Source: {fonte} (translated by AI)",
       "capa_fonte": "Cover: {fonte}",
       "pais_titulo": "Author’s country",
       "pais_sem": "No author’s country yet.",

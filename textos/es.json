@@ -922,6 +922,7 @@
       "resumo_ia": "Resumen corto (IA)",
       "resumo_ia_aviso": "Generado por IA, puede contener errores.",
       "fonte": "Fuente: {fonte}",
+      "fonte_traduzida_ia": "Fuente: {fonte} (traducida por IA)",
       "capa_fonte": "Portada: {fonte}",
       "pais_titulo": "País del autor",
       "pais_sem": "Aún sin país del autor.",

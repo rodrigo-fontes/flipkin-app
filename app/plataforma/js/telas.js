@@ -1,17 +1,17 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=d6fd217';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=d6fd217';
-import * as D from './dados.js?v=d6fd217';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=d6fd217';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=d6fd217';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=d6fd217';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=d6fd217';
-import { animacoesLigadas } from './animacoes.mjs?v=d6fd217';
-import { sonsLigados } from './sons.mjs?v=d6fd217';
-import { esc } from './ui.js?v=d6fd217';
-import { logoHtml } from '../marca/logo.mjs?v=d6fd217';
-import { esperaTela } from './espera_tela.mjs?v=d6fd217';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=1d8b307';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=1d8b307';
+import * as D from './dados.js?v=1d8b307';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=1d8b307';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=1d8b307';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=1d8b307';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=1d8b307';
+import { animacoesLigadas } from './animacoes.mjs?v=1d8b307';
+import { sonsLigados } from './sons.mjs?v=1d8b307';
+import { esc } from './ui.js?v=1d8b307';
+import { logoHtml } from '../marca/logo.mjs?v=1d8b307';
+import { esperaTela } from './espera_tela.mjs?v=1d8b307';
 
 // #1324: o campo de data (ex.: "Quero terminar até") abre o seletor ao clique ou toque em qualquer ponto dele.
 // showPicker() pede o seletor nativo; sem ele (ou se o navegador recusar), o campo só ganha o foco, como antes. Rótulo e teclado não mudam.
@@ -25,14 +25,14 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const c = e.target && e.target.closest ? e.target.closest('input[type="date"].lcdin') : null;
   if (c && !c.disabled && !c.readOnly) abrirSeletorData(c);
 });
-import * as R from './roteiro_rascunho.mjs?v=d6fd217';
-import { LUGAR_OK } from './falha_codigo.mjs?v=d6fd217';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=d6fd217';
-import { ESPECIES } from '../../pets/especies.mjs?v=d6fd217';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=d6fd217';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=d6fd217';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=d6fd217';
-import { VERSAO_APP } from './versoes.mjs?v=d6fd217';
+import * as R from './roteiro_rascunho.mjs?v=1d8b307';
+import { LUGAR_OK } from './falha_codigo.mjs?v=1d8b307';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=1d8b307';
+import { ESPECIES } from '../../pets/especies.mjs?v=1d8b307';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=1d8b307';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=1d8b307';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=1d8b307';
+import { VERSAO_APP } from './versoes.mjs?v=1d8b307';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -596,8 +596,9 @@ export function fichaExtra(f) {
   if (!f.sinopse) return ano + `<p class="fraco">${esc(t(f.ia_consultada ? 'app.livro.sinopse_vazia_ia' : 'app.livro.sinopse_vazia'))} ${avisoAceite('ia')}</p>` + credCapa;
   const nome = esc(t('app.livro.fonte_' + (f.fonte === 'google' ? 'google' : f.fonte === 'ia' ? 'ia' : 'openlibrary')));
   const fonte = /^https:\/\//.test(String(f.link || '')) ? `<a href="${esc(f.link)}" target="_blank" rel="noopener noreferrer">${nome}</a>` : nome;
+  const chaveFonte = f.sinopse_traduzida_ia ? 'app.livro.fonte_traduzida_ia' : 'app.livro.fonte';
   return ano + `<p class="rot" style="margin-top:8px">${esc(t('app.livro.sinopse_titulo'))}</p>${sinopseCaixa(f.sinopse)}
-    <p class="fraco">${esc(t('app.livro.fonte', { fonte: '\u0000' })).replace('\u0000', fonte)}</p>${credCapa}${f.resumo_ia && f.fonte !== 'ia' ? `<p class="rot" style="margin-top:8px">${esc(t('app.livro.resumo_ia'))}</p><p class="sinopse" style="white-space:pre-line;font-size:14px;line-height:1.45">${esc(f.resumo_ia)}</p><p class="fraco">${esc(t('app.livro.resumo_ia_aviso'))}</p>` : ''}`;
+    <p class="fraco">${esc(t(chaveFonte, { fonte: '\u0000' })).replace('\u0000', fonte)}</p>${credCapa}${f.resumo_ia && f.fonte !== 'ia' ? `<p class="rot" style="margin-top:8px">${esc(t('app.livro.resumo_ia'))}</p><p class="sinopse" style="white-space:pre-line;font-size:14px;line-height:1.45">${esc(f.resumo_ia)}</p><p class="fraco">${esc(t('app.livro.resumo_ia_aviso'))}</p>` : ''}`;
 }
 // "(estimado pela IA)" ao lado do país (#817): só quando o país do autor veio da IA (ficha ou lote); some se veio da planilha, de quem
 // escolheu ou do administrador. l.pais pode ser o lugar da história (sem país do autor): aí não há marca.
