@@ -1,14 +1,14 @@
 // FlipKin · painel do administrador (#652). Página só do dono: o servidor confere o e-mail (ação `admin`); aqui só desenha.
 // Usa a mesma sessão do app (entrar no app primeiro). Atualiza sozinho: ping a cada 10 s, o painel a cada 60 s.
-import * as C from './conta.js?v=c22fb61';
-import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=c22fb61';
-import { carregarTextos, t } from './textos.js?v=c22fb61';
-import { secaoConvites, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=c22fb61';
-import { dataCurta } from './convites_vis.mjs?v=c22fb61';
-import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=c22fb61';
-import { CODIGOS_PAIS } from './paises.mjs?v=c22fb61';
-import { logoHtml } from '../marca/logo.mjs?v=c22fb61';
-import { secaoMarcaAdmin, baixarSvg, baixarPngDeSvg, copiarTexto, copiarHtmlRico, gerarPostCitacaoSvg, gerarPostNovidadeSvg, gerarPostStorySvg, gerarCartaoFrenteSvg, gerarCartaoVersoSvg, gerarAssinaturaHtml } from './admin_presskit.mjs?v=c22fb61';
+import * as C from './conta.js?v=12fe603';
+import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=12fe603';
+import { carregarTextos, t } from './textos.js?v=12fe603';
+import { secaoConvites, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=12fe603';
+import { dataCurta } from './convites_vis.mjs?v=12fe603';
+import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=12fe603';
+import { CODIGOS_PAIS } from './paises.mjs?v=12fe603';
+import { logoHtml } from '../marca/logo.mjs?v=12fe603';
+import { secaoMarcaAdmin, baixarSvg, baixarPngDeSvg, copiarTexto, copiarHtmlRico, gerarPostCitacaoSvg, gerarPostNovidadeSvg, gerarPostStorySvg, gerarCartaoFrenteSvg, gerarCartaoVersoSvg, gerarAssinaturaHtml } from './admin_presskit.mjs?v=12fe603';
 
 const $ = (s) => document.querySelector(s);
 $('#marca-logo').innerHTML = logoHtml('sem_lema', { lado: true });   // a mesma logo do app (#1066): nome inclinado e quatro barras
@@ -96,7 +96,7 @@ function pessoas() {
 function desenhar() {
   const alvo = $('#conteudo'), foco = document.activeElement && document.activeElement.id, pos = document.activeElement && document.activeElement.selectionStart;
   const p = estado.painel;
-  alvo.innerHTML = '<section id="saude"></section>' + (p ? visaoGeral(p) + pessoas() + paisAutorSecao({ ...estado.pais, codigos: CODIGOS_PAIS }) + uso(p) : '<p class="aviso">Carregando os números…</p>');
+  alvo.innerHTML = (p ? pessoas() : '') + '<section id="saude"></section>' + (p ? visaoGeral(p) + paisAutorSecao({ ...estado.pais, codigos: CODIGOS_PAIS }) + uso(p) : '<p class="aviso">Carregando os números…</p>');
   desenharSaude();
   if (foco === 'busca' || foco === 'buscaObra') { const b = $('#' + foco); b.focus(); try { b.setSelectionRange(pos, pos); } catch (e) { /* */ } }
   if ($('#busca')) { $('#busca').oninput = (e) => { clearTimeout(desenhar.t); desenhar.t = setTimeout(() => { estado.busca = e.target.value; estado.pag = 0; carregarPessoas(); }, 300); }; }
