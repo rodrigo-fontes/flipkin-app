@@ -1380,7 +1380,7 @@ async function enviarGravacao(reenvio) {                         // reenvio: { b
     if (j.sessao && await pedirRenovacao()) j = await chamarConversa();   // login vencido: o app renova e tenta uma vez mais
     if (origem !== conexao) return;
     marcas.resposta = agoraMs();
-    diag('resposta', { ms: Date.now() - tEnv, ok: !!j.b64, vazio: !!j.vazio, erro: j.erro || '' });
+    diag('resposta', { ms: Date.now() - tEnv, ok: !!j.b64, vazio: !!j.vazio, erro: j.erro || '', codigo: String(j.codigo || '').replace(/[^\w]/g, '').slice(0, 40) });
     if (j.vazio) { const e = new Error('não ouvi nada'); e.vazio = true; throw e; }   // ela não ouviu fala: cancela
     if (j.erro === 'consentimento') {   // falta aceitar voz e/ou IA: o app abre o aceite; aqui só o aviso, nunca a palavra crua
       try { if (window.parent && window.parent !== window) window.parent.postMessage({ tipo: 'flipkin-consentimento', faltam: Array.isArray(j.faltam) ? j.faltam : ['voz', 'ia'] }, location.origin); } catch (x) { /* sem app pai */ }
