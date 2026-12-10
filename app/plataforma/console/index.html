@@ -17,9 +17,9 @@
 <title>FlipKin</title>
 <!-- Fontes do próprio app (../css/fontes.css, OFL, arquivos em ../fonts): nada é pedido ao Google (#400, #555) -->
 <link rel="stylesheet" href="../css/fontes.css">
-<script src="erro.js?v=e445fc7"></script>
-<script src="i18n.js?v=e445fc7"></script>
-<link rel="stylesheet" href="console.css?v=e445fc7">
+<script src="erro.js?v=d6fd217"></script>
+<script src="i18n.js?v=d6fd217"></script>
+<link rel="stylesheet" href="console.css?v=d6fd217">
 
 
 
@@ -60,6 +60,14 @@
             <div class="marca"><span>TELA DE PONTOS · 44×32</span><i aria-hidden="true"><b id="led"></b><b></b><em>BAT</em></i></div>
             <div class="lcd" id="lcd">
               <div class="icons" id="iconsTop"></div>
+              <div class="boot" id="boot" hidden>
+                <button type="button" class="boot-pular" aria-label="Pular a abertura"></button>
+                <b class="boot-logo" aria-hidden="true">FlipKin</b>
+                <canvas width="44" height="32" aria-hidden="true"></canvas>
+                <div class="boot-barra" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                <p class="boot-txt" role="status" aria-live="polite"></p>
+                <button type="button" class="boot-de-novo" hidden>Tentar de novo</button>
+              </div>
               <div class="confirma" id="confirmaDesliga" role="alertdialog" aria-labelledby="confT"><b id="confT">DESLIGAR A TRAÇA?</b><p>Ela para de comer, falar e mandar avisos. Sua leitura continua contando e, quando você ligar de novo, ela volta de onde parou.</p><span><button type="button" class="sim" id="confSim">A · DESLIGAR</button><button type="button" id="confNao">B · CANCELAR</button></span></div><i class="apagado" aria-hidden="true"></i><i class="linha" aria-hidden="true"></i><div class="sinc" id="sinc" role="status" aria-live="polite" hidden><span class="pontos" aria-hidden="true"><i></i><i></i><i></i></span><span id="sincTxt">SINCRONIZANDO</span></div><div class="tela" id="tela"><canvas id="cv" aria-label="Tela da Traça"></canvas></div>
               <div class="icons" id="iconsBot"></div>
             </div>
@@ -246,7 +254,8 @@
     <button id="aba-3" role="tab" aria-controls="t3" data-i="3" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Painel</button>
   </nav>
 </div>
-<script src="console.js?v=e445fc7"></script>
+<script src="boot.js?v=d6fd217"></script>
+<script src="console.js?v=d6fd217"></script>
 
 </body>
 </html>

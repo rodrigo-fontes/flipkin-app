@@ -411,7 +411,7 @@ function quadro() {
 }
 function passo() {                                     // relógio fixo: 2 quadros por segundo
   tick++;
-  if (!tracaLigada) return;                             // desligada: ela não se mexe nem fala
+  if (!tracaLigada || game.classList.contains('boot')) return;   // desligada ou no boot: ela não se mexe nem fala
   if (evento) { evento.q++; if (evento.q >= evento.fim) { const nx = evento.depois || null; evento = nx; if (nx && nx.ao) nx.ao(); } }
   if (tick >= falaAte) balao.classList.remove('on');
   if (ocupadaFalando()) proxFala = Math.max(proxFala, 20);   // conversando ou tocando um áudio: ela não fala sozinha
@@ -555,20 +555,72 @@ function aplicarLiga(animar) {
   document.documentElement.classList.toggle('traca-off', !tracaLigada);   // o Card esconde o que é só dela
   if (!animar) { game.classList.toggle('desligado', !tracaLigada); return; }
   if (!tracaLigada) {
-    balao.classList.remove('on'); game.classList.add('desligando'); somTV(false);
-    setTimeout(() => { game.classList.add('desligado'); game.classList.remove('desligando'); }, 560);
+    boot.abrir({ motivo: 'desligar', gravar: confirmarSwitch, depois: () => {
+      if (tracaLigada) return;
+      game.classList.add('desligando'); somTV(false);
+      setTimeout(() => { game.classList.add('desligado'); game.classList.remove('desligando'); }, 560);
+    } });
   } else {
-    game.classList.remove('desligado'); game.classList.add('ligando'); somTV(true); esperandoAcordar = true;
-    setTimeout(() => { game.classList.remove('ligando'); esperandoAcordar = false; contarAcordar(); }, 620);
+    game.classList.remove('desligado'); esperandoAcordar = true;
+    const motivo = guarda.ler('boot') ? 'ligar' : 'primeira'; guarda.por('boot', true);
+    boot.abrir({ motivo, gravar: confirmarSwitch, depois: () => { esperandoAcordar = false; contarAcordar(); } });
   }
 }
+// ---------- tela de boot (#1250, boot.js) ----------
+// O app (quem traz o iframe) grava o switch no banco e responde 'flipkin-gravado'; sozinho, o console grava só no aparelho.
+function confirmarSwitch() {
+  if (window.parent === window) return true;
+  return new Promise((resolve) => {
+    const fim = (ok) => { clearTimeout(prazo); removeEventListener('message', ouvir); resolve(ok); };
+    const ouvir = (e) => { if (e.origin === location.origin && e.data && e.data.tipo === 'flipkin-gravado') fim(e.data.ok === true); };
+    const prazo = setTimeout(() => fim(false), 30000);
+    addEventListener('message', ouvir);
+    parent.postMessage({ tipo: 'flipkin-gravar' }, location.origin);
+  });
+}
+// O pet do cartucho, sozinho: aparece de baixo para cima (revela 0..1) ou desce e some (desce 0..1).
+function petDoBoot(cvb, revela, desce) {
+  const salvo = buf.slice(); buf.fill(0); bicho(8, 20, 1, 0, 'anda'); const pet = buf.slice(); buf.set(salvo);
+  const c = cvb.getContext('2d'); c.clearRect(0, 0, LW, N); c.fillStyle = '#2f3a1f';
+  const linhas = []; for (let i = 0; i < LW * N; i++) if (pet[i] === 1) linhas.push((i / LW) | 0);
+  if (!linhas.length) return;
+  const alto = Math.min(...linhas), baixo = Math.max(...linhas), corte = baixo - Math.round((baixo - alto + 1) * revela), cai = Math.round((baixo - alto + 1) * desce);
+  for (let i = 0; i < LW * N; i++) { const y = (i / LW) | 0; if (pet[i] === 1 && y > corte && y + cai <= baixo) c.fillRect(i % LW, y + cai, 1, 1); }
+}
+// Quatro notas curtas subindo (descendo ao desligar). Sem gesto na página, o navegador não deixa tocar: fica mudo.
+function somBoot(desce) {
+  if (Date.now() - ultimoToque > 1500 && (!audio || audio.state !== 'running')) return;
+  const notas = [523, 659, 784, 1047]; if (desce) notas.reverse();
+  notas.forEach((f, i) => bip(f, 70, 1, i * .09, .03));
+}
+const boot = window.criarBoot({ el: document.getElementById('boot'), tr: (t) => tr(t), calmo: () => semMovimento(), pet: petDoBoot, som: somBoot,
+  aoMudar: (v) => {
+    game.classList.toggle('boot', v); document.documentElement.classList.toggle('com-boot', v);
+    if (v) { balao.classList.remove('on'); game.classList.remove('perguntando'); }
+  } });
+// Reset e cartucho: o boot segue a leitura do estado (carregar) até o sucesso ou a desistência.
+let esperandoCarga = [];
+const fimCarga = (ok) => { esperandoCarga.splice(0).forEach((r) => r(ok)); };
+function relerComBoot() {
+  const p = new Promise((r) => esperandoCarga.push(r));
+  clearTimeout(retentativa); teste = null; carregar();
+  return p;
+}
+// Enquanto o boot está na tela, o teclado só pula ou fecha: nada chega ao que está embaixo.
+addEventListener('keydown', (e) => {
+  if (!boot.ativo()) return;
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('.boot-de-novo')) { e.stopImmediatePropagation(); return; }
+  if (!['Enter', ' ', 'Escape', 'Backspace', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  if (e.key === 'Escape' || e.key === 'Backspace') boot.voltar(); else if (!e.key.startsWith('Arrow')) boot.pular();
+}, true);
 function perguntarDesliga(sim) {                                 // aviso na tela antes de desligar (A desliga, B cancela)
   game.classList.toggle('perguntando', sim === undefined);
   if (sim === undefined) { balao.classList.remove('on'); const pm = document.getElementById('pedeMic'); if (pm) pm.hidden = true; bip(1200, 40, 2); return; }
   if (sim) mudarLiga(); else bip(900, 40, 1);
 }
 function trocarLiga() {
-  if (game.classList.contains('desligando') || game.classList.contains('ligando') || game.classList.contains('verso')) return;
+  if (boot.ativo() || game.classList.contains('desligando') || game.classList.contains('ligando') || game.classList.contains('verso')) return;
   if (game.classList.contains('perguntando')) return perguntarDesliga(false);
   if (tracaLigada) return perguntarDesliga();
   mudarLiga();
@@ -583,6 +635,7 @@ async function mudarLiga() {
   if (liga) { resumoAcordar = { dias: antes ? Math.round((Date.now() - antes) / 864e5) : 0 }; contarAcordar(); }
 }
 function apertar(b) {
+  if (boot.ativo()) { if (b === 'B') boot.voltar(); else if (b === 'A') boot.pular(); return; }
   if (game.classList.contains('perguntando')) { if (b === 'A' || b === 'B') perguntarDesliga(b === 'A'); return; }
   if (!tracaLigada) return;                                       // desligada: os botões não acordam a Traça
   if (game.classList.contains('verso') || game.classList.contains('girando')) return;   // de costas: só o cartucho
@@ -622,7 +675,7 @@ tela.addEventListener('click', () => {                 // carinho
 });
 document.getElementById('sSom').addEventListener('click', (e) => { som = !som; guarda.por('som', som); e.currentTarget.classList.toggle('off', !som); e.currentTarget.setAttribute('aria-pressed', som); if (som) bip(2000, 40); });
 document.getElementById('sSom').classList.toggle('off', !som); document.getElementById('sSom').setAttribute('aria-pressed', som);
-document.getElementById('sRes').addEventListener('click', (e) => { const b = e.currentTarget; b.classList.add('flash'); setTimeout(() => b.classList.remove('flash'), 300); bip(1500, 50, 2); tela2 = null; sel = -1; pag = 0; balao.classList.remove('on'); ir(0); quadro(); pintar(); marcarIcones(); teste = null; carregar(); });   // RESET: volta para a tela inicial da Traça (e recarrega)
+document.getElementById('sRes').addEventListener('click', (e) => { const b = e.currentTarget; b.classList.add('flash'); setTimeout(() => b.classList.remove('flash'), 300); bip(1500, 50, 2); if (boot.ativo()) return; tela2 = null; sel = -1; pag = 0; balao.classList.remove('on'); ir(0); quadro(); pintar(); marcarIcones(); teste = null; if (tracaLigada && !game.classList.contains('verso')) boot.abrir({ motivo: 'reset', gravar: relerComBoot }); else carregar(); });   // RESET: volta para a tela inicial da Traça (e recarrega)
 
 
 // ---------- formatação ----------
@@ -1759,7 +1812,7 @@ const fonte = (gerar, vivo) => {
 };
 const hhmm = (d) => d.toLocaleString(loc(), { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
 function aplicar(d, origem) {
-  if (origem === 'api' && typeof d.ligada === 'boolean' && d.ligada !== tracaLigada && !game.classList.contains('ligando') && !game.classList.contains('desligando')) {
+  if (origem === 'api' && typeof d.ligada === 'boolean' && d.ligada !== tracaLigada && !game.classList.contains('boot') && !game.classList.contains('ligando') && !game.classList.contains('desligando')) {
     tracaLigada = d.ligada; guarda.por('ligada', d.ligada); aplicarLiga(false);   // a chave mudou pelo bot
   }
   const antes = tracaLigada ? guarda.ler('visto') : null;        // desligada: guarda o que aconteceu para quando ela acordar
@@ -1881,7 +1934,7 @@ async function carregar(tentativa = 0, renovada = false) {
   const copia = !dados || !lig ? mostrarCopia() : guarda.ler('ultimo');
   const dataCopia = copia && Date.parse(copia.geradoEm);
   const salvoEm = () => (Number.isFinite(dataCopia) ? tr(' · dados de ') + hhmm(new Date(dataCopia)) : '');
-  if (!lig) { fonte(() => (copia ? tr('Últimos dados salvos neste aparelho') + salvoEm() : tr(FOTO_TXT) + tr('. Entre no app para ver os seus dados.')), false); return; }
+  if (!lig) { fimCarga(true); fonte(() => (copia ? tr('Últimos dados salvos neste aparelho') + salvoEm() : tr(FOTO_TXT) + tr('. Entre no app para ver os seus dados.')), false); return; }
   fonte(() => tr(tentativa ? 'Tentando de novo…' : 'Buscando seus dados…') + salvoEm(), false);
   sinc('on', tentativa ? tr('TENTANDO DE NOVO') : (copia ? tr('SINCRONIZANDO') : tr('CONECTANDO')), !copia);
   if (!tentativa) inicioCarga = Date.now();
@@ -1903,12 +1956,12 @@ async function carregar(tentativa = 0, renovada = false) {
     exemplo(false);
     const agora = new Date();
     fonte(() => tr('Ao vivo · atualizado ') + hhmm(agora), true);
-    sinc('ok');
+    sinc('ok'); fimCarga(true);
   } catch (e) {
     if (consulta !== ctrl) return;
     if (/HTTP 401/.test(e.message || '')) {                         // o banco não reconhece quem pede: tentar de novo igual não adianta
       if (lig.sessao && !renovada) reabrir = true;                  // login vencido: o app renova e tenta uma vez mais
-      else { sinc('erro'); clearTimeout(avisoLongo); avisoCarga(null); fonte(() => tr('Entre no app de novo.') + salvoEm(), false); return; }
+      else { sinc('erro'); fimCarga(false); clearTimeout(avisoLongo); avisoCarga(null); fonte(() => tr('Entre no app de novo.') + salvoEm(), false); return; }
     } else {
       mostrarCopia();
       diag('estado falhou', { erro: String(e.name === 'AbortError' ? 'prazo' : e.message || '').slice(0, 60), ms: Date.now() - t0 });
@@ -1920,7 +1973,7 @@ async function carregar(tentativa = 0, renovada = false) {
         retentativa = setTimeout(() => carregar(tentativa + 1), RETENTATIVAS[tentativa]);
       } else {
         fonte(() => tr('Sem conexão com o banco') + salvoEm() + tr('. Toque em Atualizar agora, nos Ajustes.'), false);
-        sinc('erro'); clearTimeout(avisoLongo);
+        sinc('erro'); fimCarga(false); clearTimeout(avisoLongo);
         avisoCarga('falha', /HTTP \d|resposta inválida/.test(e.message || '') ? 'servidor' : 'rede');   // #1248: o botão repete a leitura de verdade
       }
     }
@@ -1930,7 +1983,7 @@ async function carregar(tentativa = 0, renovada = false) {
   }
   if (reabrir) {
     if (await pedirRenovacao()) return carregar(tentativa, true);
-    sinc('erro'); fonte(() => tr('Entre no app de novo.') + salvoEm(), false);
+    sinc('erro'); fimCarga(false); fonte(() => tr('Entre no app de novo.') + salvoEm(), false);
   }
 }
 
@@ -1952,7 +2005,8 @@ addEventListener('message', (e) => {
 });
 addEventListener('message', (e) => {
   if (e.origin !== location.origin || !e.data || e.data.tipo !== 'flipkin-reler-estado') return;
-  teste = null; if (consulta) consulta.abort(), consulta = null; carregar();
+  teste = null; if (consulta) consulta.abort(), consulta = null;
+  if (e.data.motivo === 'cartucho' && tracaLigada) boot.abrir({ motivo: 'cartucho', gravar: relerComBoot }); else carregar();
 });
 document.getElementById('bAtu').addEventListener('click', () => { teste = null; carregar(); });
 // #1248: "Tentar de novo" do aviso repete a leitura do começo (cancela a espera anterior; sem consulta duplicada).

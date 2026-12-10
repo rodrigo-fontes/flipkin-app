@@ -1,41 +1,41 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=e445fc7';
-import * as T from './telas.js?v=e445fc7';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=e445fc7';
-import { logoHtml } from '../marca/logo.mjs?v=e445fc7';
-import { esperaTela } from './espera_tela.mjs?v=e445fc7';
-import { cartuchosLiberados } from './recursos.mjs?v=e445fc7';
-import { apelidoValido } from './apelido.mjs?v=e445fc7';
-import { linguaDoNavegador, faltaSobreVoce, conferirApelidoNoBanco, apelidoSemResposta, apelidoVermelho } from './sobre_voce.mjs?v=e445fc7';
-import { codigoDeFalha, lugarDoErro, marcar as marcarPonto } from './falha_codigo.mjs?v=e445fc7';
-import { abrirCaixa } from './caixa.mjs?v=e445fc7';
-import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=e445fc7';
-import { nivelDoVolume, alturas } from './ondas.mjs?v=e445fc7';
-import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=e445fc7';
-import * as RR from './roteiro_rascunho.mjs?v=e445fc7';
-import { rotaDe, lerRota } from './rotas.mjs?v=e445fc7';
-import { $, esc, abrirFolha, fecharFolha as fecharFolhaUi, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=e445fc7';
-import { usarAdmin as usarAdminConsole, usarGuardado, iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, relerEstadoDoConsole, quadro, LARGURA } from './console.js?v=e445fc7';
-import { ESPECIES } from '../../pets/especies.mjs?v=e445fc7';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=e445fc7';
-import { emTutorial, iniciarTutorial, jaViu } from './tutorial.js?v=e445fc7';
-import * as Estojo from './estojo.js?v=e445fc7';
-import * as C from './conta.js?v=e445fc7';
-import * as SN from './senha.mjs?v=e445fc7';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=e445fc7';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=e445fc7';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=e445fc7';
-import { paginaDePct, paginaForaDoLimite, pctDePagina, pctValido, temTotal } from './registro_pct.mjs?v=e445fc7';
-import { telaDaAjuda } from './ajuda.mjs?v=e445fc7';
-import { retangulosDoQuadro } from './mini.mjs?v=e445fc7';
-import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=e445fc7';
-import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=e445fc7';
-import { textoDiagnostico, copiarTexto } from './diagnostico.mjs?v=e445fc7';
-import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=e445fc7';
-import { passosDaTela } from './guia.mjs?v=e445fc7';
-import * as AS from './assistente.js?v=e445fc7';
-import * as CC from './cad_carregando.mjs?v=e445fc7';
-import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, transcreverNota, lerFotoIA, editarNota, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, apagarNotaNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=e445fc7';
+import * as D from './dados.js?v=d6fd217';
+import * as T from './telas.js?v=d6fd217';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=d6fd217';
+import { logoHtml } from '../marca/logo.mjs?v=d6fd217';
+import { esperaTela } from './espera_tela.mjs?v=d6fd217';
+import { cartuchosLiberados } from './recursos.mjs?v=d6fd217';
+import { apelidoValido } from './apelido.mjs?v=d6fd217';
+import { linguaDoNavegador, faltaSobreVoce, conferirApelidoNoBanco, apelidoSemResposta, apelidoVermelho } from './sobre_voce.mjs?v=d6fd217';
+import { codigoDeFalha, lugarDoErro, marcar as marcarPonto } from './falha_codigo.mjs?v=d6fd217';
+import { abrirCaixa } from './caixa.mjs?v=d6fd217';
+import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=d6fd217';
+import { nivelDoVolume, alturas } from './ondas.mjs?v=d6fd217';
+import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=d6fd217';
+import * as RR from './roteiro_rascunho.mjs?v=d6fd217';
+import { rotaDe, lerRota } from './rotas.mjs?v=d6fd217';
+import { $, esc, abrirFolha, fecharFolha as fecharFolhaUi, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=d6fd217';
+import { usarAdmin as usarAdminConsole, usarGuardado, iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, relerEstadoDoConsole, quadro, LARGURA } from './console.js?v=d6fd217';
+import { ESPECIES } from '../../pets/especies.mjs?v=d6fd217';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=d6fd217';
+import { emTutorial, iniciarTutorial, jaViu } from './tutorial.js?v=d6fd217';
+import * as Estojo from './estojo.js?v=d6fd217';
+import * as C from './conta.js?v=d6fd217';
+import * as SN from './senha.mjs?v=d6fd217';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=d6fd217';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=d6fd217';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=d6fd217';
+import { paginaDePct, paginaForaDoLimite, pctDePagina, pctValido, temTotal } from './registro_pct.mjs?v=d6fd217';
+import { telaDaAjuda } from './ajuda.mjs?v=d6fd217';
+import { retangulosDoQuadro } from './mini.mjs?v=d6fd217';
+import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=d6fd217';
+import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=d6fd217';
+import { textoDiagnostico, copiarTexto } from './diagnostico.mjs?v=d6fd217';
+import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=d6fd217';
+import { passosDaTela } from './guia.mjs?v=d6fd217';
+import * as AS from './assistente.js?v=d6fd217';
+import * as CC from './cad_carregando.mjs?v=d6fd217';
+import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, transcreverNota, lerFotoIA, editarNota, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, apagarNotaNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=d6fd217';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -58,7 +58,7 @@ const focarChave = (k) => { const el = $('#cx-' + k); if (el && (!document.activ
 const pararAbrirTelegram = () => { if (tgCancelaAbrir) { tgCancelaAbrir(); tgCancelaAbrir = null; } };
 // Com a chave do banco, as mudanças do console (pilhas, ligar e hibernar, usar, cartucho encaixado) vão para o banco,
 // na ordem certa; o resto ainda fica só neste aparelho (Issue #135). Sem chave, tudo fica no aparelho.
-let noBanco = null, pedido = null, fila = Promise.resolve(), filaFalhou = false, falhaDoConsole = null;
+let noBanco = null, pedido = null, fila = Promise.resolve(), filaFalhou = false, falhaDoConsole = null, falhasDoConsole = 0;
 const CAMPO_DA_ACAO = { pilhas: 'pilhas', ligar: 'ligado', usar: 'usar', encaixar: 'encaixado' };
 // Código curto da falha do console (nunca a mensagem): http_<status>, <código do servidor> ou o motivo de rede; lista fechada de caracteres.
 const codigoDaFalhaDoConsole = (e) => { const m = e && /^[a-z0-9_]{1,24}$/.test(String(e.motivo || '')) ? e.motivo : e && e.status ? 'http_' + e.status : e && /^[a-z0-9_]{1,24}$/.test(String(e.codigo || '')) ? e.codigo : codigoDeFalha('console', e); return 'enc_' + m.slice(0, 20); };
@@ -77,7 +77,7 @@ function sincronizar() {
   falhaDoConsole = null;
   // #1219: noBanco = último gravado; se uma mudança falha, pedido volta para noBanco e a próxima tentativa a reenvia.
   fila = fila.then(async () => { for (const [a, v] of mudas) { await mudarConsole(acesso, a, v); noBanco = { ...noBanco, [CAMPO_DA_ACAO[a]]: v }; } })
-      .catch((e) => { pedido = { ...noBanco }; filaFalhou = true; falhaDoConsole = codigoDaFalhaDoConsole(e); aviso(t('app.banco.console_falhou') + ' ' + t('app.erro_tela.codigo', { codigo: falhaDoConsole }), 'erro'); });
+      .catch((e) => { pedido = { ...noBanco }; filaFalhou = true; falhasDoConsole += 1; falhaDoConsole = codigoDaFalhaDoConsole(e); aviso(t('app.banco.console_falhou') + ' ' + t('app.erro_tela.codigo', { codigo: falhaDoConsole }), 'erro'); });
 }
 const salvar = () => { D.salvar(E); sincronizar(); };
 const CHAVE_NAO_AVISAR = 'flipkin.nao_avisar_instalar';
@@ -126,7 +126,7 @@ async function instalarRoteiro(id, repetindo = false) {
     if (repetindo && E.fonte === 'banco') { await fila; if (await lerDoBanco()) desenhar(); }
     const antes = D.noConsole(E), novo = D.roteiro(E, id); if (!novo || !antes) return;
     if (antes.id === id) {
-      if (repetindo) { relerEstadoDoConsole(); desenhar(); aviso(t('app.roteiro.agora_sim', { nome: nomeDe(novo) }), 'ok'); }
+      if (repetindo) { relerEstadoDoConsole('cartucho'); desenhar(); aviso(t('app.roteiro.agora_sim', { nome: nomeDe(novo) }), 'ok'); }
       return;
     }
     await instalarRoteiroJa(id, antes, novo, repetindo); devolverFocoAposInstalar();
@@ -144,9 +144,9 @@ function devolverFocoAposInstalar() {
 // Sem conta/banco a fila já está vazia: só o rótulo troca. Falhou: volta ao anterior e deixa "Tentar de novo" (sem aviso de sucesso falso).
 async function encaixarEEsperar(de, para) {
   filaFalhou = false;
-  D.porNoConsole(E, para.id); V.rot = para.id; trocarCartucho(rotuloDo(para)); salvar();
+  D.porNoConsole(E, para.id); V.rot = para.id; const troca = trocarCartucho(rotuloDo(para)); salvar();
   await fila;
-  if (!filaFalhou) { relerEstadoDoConsole(); return true; }
+  if (!filaFalhou) { Promise.resolve(troca).then(() => relerEstadoDoConsole('cartucho')); return true; }   // o boot começa depois da animação da troca (#1250)
   D.porNoConsole(E, de.id); V.rot = de.id; trocarCartucho(rotuloDo(de));
   if (E.fonte === 'banco' && await lerDoBanco()) desenhar();   // o banco é quem manda: relê o que ficou de fato
   return false;
@@ -2447,7 +2447,7 @@ addEventListener('message', async (e) => {
     alca.addEventListener('click', () => { recolhido = !recolhido; try { localStorage.setItem('flipkin.console_recolhido', recolhido ? '1' : '0'); } catch (e) { /* sem armazenamento */ } aplicar(); });
     aplicar();
   }
-  iniciarConsole({ get E() { return E; }, salvar, mudou: (o) => { desenhar(); if (o === 'ligou') aviso(t('app.pilhas.ligado'), 'ok'); if (o === 'hibernou') aviso(t('app.pilhas.hibernando')); if (o === 'tirou') aviso(t('app.pilhas.tirou')); if (o === 'falhou') aviso(t('app.console.falhou'), 'erro'); } });
+  iniciarConsole({ get E() { return E; }, salvar, conferirGravacao: () => { const n = falhasDoConsole; return async () => { salvar(); await fila; return falhasDoConsole === n; }; }, mudou: (o) => { desenhar(); if (o === 'ligou') aviso(t('app.pilhas.ligado'), 'ok'); if (o === 'hibernou') aviso(t('app.pilhas.hibernando')); if (o === 'tirou') aviso(t('app.pilhas.tirou')); if (o === 'falhou') aviso(t('app.console.falhou'), 'erro'); } });
   pronto = true; desenhar();   // de novo, agora com o console carregado (na web ele fica à direita)
   if (link.vincularEmail) await confirmarEmailDoLink(link.vincularEmail);
   if (acesso && acesso.sessao && C.lerCartucho() && E.pessoa.cadastrado !== false) await resgatarCartucho();   // link de cartucho de quem já estava entrado
