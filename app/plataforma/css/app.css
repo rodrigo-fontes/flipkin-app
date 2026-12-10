@@ -340,7 +340,7 @@ textarea.lcdin{height:auto;padding:10px 12px;resize:vertical}
   nav.abas .chave{order:99;margin-top:auto;min-width:0;flex-direction:row}
   .registrar{left:14px;bottom:22px;right:auto;width:208px;justify-content:center}
   main#tela{grid-column:2;grid-row:1}
-  iframe.console:not(.fora){position:fixed;right:0;top:0;z-index:20;width:400px;border-left:1.5px solid rgba(201,194,255,.14);box-shadow:-10px 0 24px rgba(8,7,26,.45);transition:transform .35s cubic-bezier(.45,.05,.25,1)}
+  iframe.console:not(.fora){position:fixed;right:0;top:0;z-index:20;width:400px;background:#2e2b6e;border-left:2px solid rgba(201,194,255,.55);box-shadow:none;transition:transform .35s cubic-bezier(.45,.05,.25,1)}
   body.console-recolhido iframe.console:not(.fora){transform:translateX(100%);box-shadow:none;pointer-events:none}
   .topo{max-width:1180px;margin:0 auto;padding:30px 36px 14px}
   .topo h1{font-size:28px}
@@ -422,17 +422,19 @@ nav.abas hr{display:none}
 .alca-console{display:none}
 @media (min-width:1100px){
   body.com-console .alca-console{display:flex;position:fixed;z-index:22;top:50%;right:400px;width:22px;height:92px;margin-top:-46px;align-items:center;justify-content:center;padding:0;cursor:pointer;
-    border:2px solid #1d1b3a;border-right:0;border-radius:8px 0 0 8px;background:#2e2b6e;box-shadow:-3px 3px 0 #0f0e22;transition:right .35s cubic-bezier(.45,.05,.25,1),background .15s}
+    border:2px solid rgba(201,194,255,.55);border-right:0;border-radius:8px 0 0 8px;background:#3a3690;box-shadow:-3px 3px 0 #0f0e22;transition:right .35s cubic-bezier(.45,.05,.25,1),border-color .15s ease-out,box-shadow .15s ease-out}
   body.com-console:not(.console-pronto) .alca-console{visibility:hidden}   /* #1138: a aba só aparece com o console carregado (sem salto: ocupa o mesmo lugar) */
   body.com-console.folha-aberta .alca-console{visibility:hidden}   /* a aba do console não pode ficar por cima de uma folha aberta e cortar os botões dela (#498) */
-  body.com-console .alca-console:hover{background:#3a3690}
-  body.com-console .alca-console:focus-visible{outline:2px solid var(--am);outline-offset:2px}
+  body.com-console .alca-console:hover,body.com-console .alca-console:focus-visible{border-color:#c9c2ff;box-shadow:0 0 10px rgba(201,194,255,.45)}   /* só a alça acende (não a borda do painel); lilás, sem amarelo */
+  body.com-console .alca-console:focus-visible{outline:3px solid #e85a3c;outline-offset:2px}   /* foco de teclado: padrão do app (#e85a3c), não só lilás */
+  body.com-console .alca-console svg polygon{fill:#c9c2ff}
   body.com-console .alca-console .seta{transition:transform .35s}
   body.com-console.console-recolhido .alca-console{right:0}
   body.com-console.console-recolhido .alca-console .seta{transform:scaleX(-1);transform-origin:center}
   body.com-console .alca-console svg{transform-origin:center}
 }
 @media (prefers-reduced-motion:reduce){iframe.console,.guardar-console,.alca-console,.alca-console .seta{transition:none!important}}
+.sem-anim .alca-console{transition-property:right!important}   /* Ajustes: o brilho da alça entra sem transição; o recolher segue como antes */
 
 /* Caixa de cartucho (Recebidos, #443) */
 .cx-palco{position:relative;height:390px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;border-radius:16px;background:radial-gradient(circle at 50% 70%,#3a3390 0,transparent 70%)}

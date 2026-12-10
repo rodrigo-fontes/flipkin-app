@@ -1724,6 +1724,11 @@ addEventListener('message', (e) => {
   const a = document.getElementById('ajustesAdmin'); a.hidden = e.data.admin !== true;
   if (a.hidden && a.open) a.open = false;
 });
+// #1244: layout largo do app liga a classe que chapa o fundo do documento (o painel fica distinto do conteúdo).
+addEventListener('message', (e) => {
+  if (e.origin !== location.origin || !e.data || e.data.tipo !== 'flipkin-layout') return;
+  document.documentElement.classList.toggle('app-largo', e.data.largo === true);
+});
 addEventListener('message', (e) => {
   if (e.origin !== location.origin || !e.data || e.data.tipo !== 'flipkin-reler-estado') return;
   teste = null; if (consulta) consulta.abort(), consulta = null; carregar();
