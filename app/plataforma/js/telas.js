@@ -1,17 +1,17 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=ab54937';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=ab54937';
-import * as D from './dados.js?v=ab54937';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=ab54937';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=ab54937';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=ab54937';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=ab54937';
-import { animacoesLigadas } from './animacoes.mjs?v=ab54937';
-import { sonsLigados } from './sons.mjs?v=ab54937';
-import { esc } from './ui.js?v=ab54937';
-import { logoHtml } from '../marca/logo.mjs?v=ab54937';
-import { esperaTela } from './espera_tela.mjs?v=ab54937';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=bff1f55';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=bff1f55';
+import * as D from './dados.js?v=bff1f55';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=bff1f55';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=bff1f55';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=bff1f55';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=bff1f55';
+import { animacoesLigadas } from './animacoes.mjs?v=bff1f55';
+import { sonsLigados } from './sons.mjs?v=bff1f55';
+import { esc } from './ui.js?v=bff1f55';
+import { logoHtml } from '../marca/logo.mjs?v=bff1f55';
+import { esperaTela } from './espera_tela.mjs?v=bff1f55';
 
 // #1324: o campo de data (ex.: "Quero terminar até") abre o seletor ao clique ou toque em qualquer ponto dele.
 // showPicker() pede o seletor nativo; sem ele (ou se o navegador recusar), o campo só ganha o foco, como antes. Rótulo e teclado não mudam.
@@ -25,14 +25,14 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const c = e.target && e.target.closest ? e.target.closest('input[type="date"].lcdin') : null;
   if (c && !c.disabled && !c.readOnly) abrirSeletorData(c);
 });
-import * as R from './roteiro_rascunho.mjs?v=ab54937';
-import { LUGAR_OK } from './falha_codigo.mjs?v=ab54937';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=ab54937';
-import { ESPECIES } from '../../pets/especies.mjs?v=ab54937';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=ab54937';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=ab54937';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=ab54937';
-import { VERSAO_APP } from './versoes.mjs?v=ab54937';
+import * as R from './roteiro_rascunho.mjs?v=bff1f55';
+import { LUGAR_OK } from './falha_codigo.mjs?v=bff1f55';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=bff1f55';
+import { ESPECIES } from '../../pets/especies.mjs?v=bff1f55';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=bff1f55';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=bff1f55';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=bff1f55';
+import { VERSAO_APP } from './versoes.mjs?v=bff1f55';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -172,9 +172,7 @@ const EMBLEMA = '<svg viewBox="0 0 24 16" width="28" height="19" aria-hidden="tr
 export const ICONES16 = {};
 export const ICONES = {
   painel: 'M7 0h2v10H7zM4 2h2v8H4zM1 4h2v6H1z',
-  estante: 'M1 1h3v8H1zM5 1h3v8H5zM0 9h10v1H0z',
   microfone: 'M4 0h2v1h1v4H6v1H4V5H3V1h1zM1 3h1v3h1v1h4V6h1V3h1v4H8v1H2V7H1zM4 8h2v1H4zM3 9h4v1H3z',
-  roteiro: 'M4 0h1v1h-1zM4 1h4v4H4zM4 4h1v1h-1zM2 5h1v1H2zM4 5h1v1H4zM1 6h1v1H1zM4 6h1v1H4zM0 7h1v1H0zM1 8h1v1H1zM3 8h1v1H3zM5 8h1v1H5z',
   mapa: 'M2 0h6v1H2zM1 1h1v1H1zM8 1h1v1H8zM0 2h1v6H0zM9 2h1v6H9zM1 8h1v1H1zM8 8h1v1H8zM2 9h6v1H2zM3 2h2v2H3zM5 4h3v2H5zM3 6h1v2H3z',
   mais: 'M1 4h2v2H1zM4 4h2v2H4zM7 4h2v2H7z',
   retrospectiva: 'M2 0h6v1H2zM1 1h1v2H1zM8 1h1v2H8zM2 3h6v1H2zM0 5h10v5H0zM2 6v3h6V6z',
@@ -207,17 +205,19 @@ export const ICONES = {
   adicionar: 'M4 1h2v3h3v2H6v3H4V6H1V4h3z',
   pessoa: 'M3 0h4v1h1v3H7v1H3V4H2V1h1zM1 6h8v1h1v3H0V7h1z',
 };
-// Engrenagem (#1260), 16x16 num tom só: retângulos [x,y,w,h] cheios, menos o furo central (cortes na cor do fundo). Vira um caminho de pixels sem sobreposição.
-const caminhoPixels = (cheios, furo, n = 16) => {
+// Ícones 16x16 num tom só (#1260, #1257): retângulos [x,y,w,h] cheios, menos os cortes (na cor do fundo). Vira um caminho de pixels sem sobreposição.
+const caminhoPixels = (cheios, cortes, n = 16) => {
   const g = Array.from({ length: n }, () => Array(n).fill(false));
   for (const [x, y, w, h] of cheios) for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) g[j][i] = true;
-  const [fx, fy, fw, fh] = furo;
-  for (let j = fy; j < fy + fh; j++) for (let i = fx; i < fx + fw; i++) g[j][i] = false;
+  for (const [x, y, w, h] of cortes) for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) g[j][i] = false;
   let d = '';
   g.forEach((lin, j) => { let i = 0; while (i < n) { if (!lin[i]) { i++; continue; } let k = i; while (k < n && lin[k]) k++; d += `M${i} ${j}h${k - i}v1H${i}z`; i = k; } });
   return d;
 };
-ICONES16.ajustes = caminhoPixels([[7, 1, 2, 3], [7, 12, 2, 3], [1, 7, 3, 2], [12, 7, 3, 2], [2, 2, 2, 2], [12, 2, 2, 2], [2, 12, 2, 2], [12, 12, 2, 2], [3, 4, 10, 8], [4, 3, 8, 10]], [6, 6, 4, 4]);
+ICONES16.ajustes = caminhoPixels([[7, 1, 2, 3], [7, 12, 2, 3], [1, 7, 3, 2], [12, 7, 3, 2], [2, 2, 2, 2], [12, 2, 2, 2], [2, 12, 2, 2], [12, 12, 2, 2], [3, 4, 10, 8], [4, 3, 8, 10]], [[6, 6, 4, 4]]);
+// Aba Biblioteca (chave 'estante'): livro aberto. Aba Estante (chave 'roteiro'): três cartuchos sobre a tábua.
+ICONES16.estante = caminhoPixels([[1, 4, 6, 9], [9, 4, 6, 9], [7, 3, 2, 11]], [[2, 6, 4, 1], [2, 8, 4, 1], [2, 10, 4, 1], [10, 6, 4, 1], [10, 8, 4, 1], [10, 10, 4, 1]]);
+ICONES16.roteiro = caminhoPixels([[1, 4, 4, 9], [6, 4, 4, 9], [11, 4, 4, 9], [0, 13, 16, 2]], [[2, 5, 2, 1], [7, 5, 2, 1], [12, 5, 2, 1], [2, 8, 2, 3], [7, 8, 2, 3], [12, 8, 2, 3]]);
 export const icone = (k, cor) => (ICONES16[k] ? `<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="${cor}" d="${ICONES16[k]}"/></svg>` : `<svg viewBox="0 0 10 10" aria-hidden="true"><path fill="${cor}" fill-rule="evenodd" d="${ICONES[k]}"/></svg>`);
 // Roteiro de estudo (#471): ' · ESTUDO Cálculo I · Engenharia · 2027.1' para o subtítulo; vazio no roteiro de leitura.
 const rotuloEstudo = (r) => (r.tipo === 'estudo' ? ' · ' + t('app.roteiro.estudo_tag') + ' ' + [r.materia, r.curso, r.semestre].filter(Boolean).join(' · ') : '');

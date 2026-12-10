@@ -721,8 +721,8 @@
       "ajustes": "AJUSTES",
       "console": "CONSOLA",
       "painel": "PANEL",
-      "estante": "ESTANTERÍA",
-      "roteiro": "REPISA",
+      "estante": "BIBLIOTECA",
+      "roteiro": "ESTANTERÍA",
       "mapa": "MAPA",
       "mais": "MÁS",
       "usando": "EN USO",
@@ -753,9 +753,9 @@
       "col_progresso": "PROGRESO",
       "col_pais": "PAÍS",
       "col_roteiro": "PLAN",
-      "titulo": "Estantería",
+      "titulo": "Biblioteca",
       "sub": "{n} libros · {lidos} leídos",
-      "buscar": "Buscar en la estantería",
+      "buscar": "Buscar en la biblioteca",
       "filtro": {
         "todos": "TODOS",
         "lido": "LEÍDOS",
@@ -765,7 +765,7 @@
         "desejo": "DESEOS"
       },
       "vazio": "Ningún libro aquí.",
-      "atualizada": "Estantería actualizada",
+      "atualizada": "Biblioteca actualizada",
       "selecionar_todos": "Seleccionar todos los libros de la lista",
       "selecionar": "Seleccionar {titulo}",
       "lote_n": {
@@ -806,9 +806,9 @@
       "painel": "Cuánto del plan ya leíste, cuándo terminas y el ritmo de la semana.",
       "registrar_t": "CUÉNTANOS QUÉ LEÍSTE",
       "registrar": "Desde cualquier pantalla: di en qué página paraste. Tarda cinco segundos.",
-      "estante_t": "ESTANTERÍA",
+      "estante_t": "BIBLIOTECA",
       "estante": "Todos tus libros: leídos, leyendo, por leer, pausados y deseos.",
-      "roteiro_t": "REPISA",
+      "roteiro_t": "ESTANTERÍA",
       "roteiro": "Aquí están tus cartuchos. Cada uno trae un plan: una lista de libros con plazo. FlipKin calcula el ritmo para llegar.",
       "mapa_t": "MAPA",
       "mapa": "Cada libro leído sella el país del autor en tu pasaporte.",
@@ -852,7 +852,7 @@
       "titulo": "No se pudo armar esta pantalla",
       "texto": "No se perdió nada. Elige adónde ir; si se repite, envía el código de abajo.",
       "codigo": "Código: {codigo}",
-      "roteiro": "Mi repisa",
+      "roteiro": "Mi estantería",
       "painel": "Inicio"
     },
     "geral": {
@@ -938,20 +938,20 @@
       "cancelar": "Cancelar",
       "fechar": "Cerrar",
       "confirmar_titulo": "¿Mover a la papelera?",
-      "confirmar_texto": "El cartucho sale de la repisa, con {livros} sin leer. Queda en la papelera {dias} días y se puede restaurar. Lo que ya leíste sigue contando.",
+      "confirmar_texto": "El cartucho sale de la estantería, con {livros} sin leer. Queda en la papelera {dias} días y se puede restaurar. Lo que ya leíste sigue contando.",
       "atual_aviso": "Este cartucho está en la consola. Instala otro cartucho antes de moverlo a la papelera.",
-      "colocado": "¡Listo! Cartucho {nome} en la papelera. Si lo restauras, vuelve a la repisa.",
+      "colocado": "¡Listo! Cartucho {nome} en la papelera. Si lo restauras, vuelve a la estantería.",
       "desfazer": "DESHACER",
       "abrir": "Papelera ({n})",
       "titulo": "Papelera",
-      "explica": "Los cartuchos quedan aquí {dias} días y luego se borran para siempre. Los libros y lo que leíste quedan en tu estantería.",
+      "explica": "Los cartuchos quedan aquí {dias} días y luego se borran para siempre. Los libros y lo que leíste quedan en tu biblioteca.",
       "restam": "{n} días restantes",
       "vazia": "La papelera está vacía.",
       "restaurar": "Restaurar",
       "apagar_de_vez": "Borrar para siempre",
-      "restaurado": "¡Listo! Cartucho {nome} de vuelta en la repisa.",
+      "restaurado": "¡Listo! Cartucho {nome} de vuelta en la estantería.",
       "apagar_titulo": "¿Borrar para siempre?",
-      "apagar_texto": "El cartucho y su plan se borrarán y no se puede volver atrás. Los libros y lo que leíste quedan en tu estantería, como sueltos.",
+      "apagar_texto": "El cartucho y su plan se borrarán y no se puede volver atrás. Los libros y lo que leíste quedan en tu biblioteca, como sueltos.",
       "apagar_instrucao": "Para confirmar, escribe {palavra}.",
       "palavra": "BORRAR",
       "palavra_errada": "Escribe la palabra exactamente para confirmar.",
@@ -977,15 +977,15 @@
       "descer": "Bajar",
       "instalar": "Instalar",
       "instalar_titulo": "Instalar este cartucho",
-      "instalar_texto": "Este cartucho entra en la consola y su plan pasa a ser el actual. {atual} vuelve a la repisa, con todo lo que leíste.",
+      "instalar_texto": "Este cartucho entra en la consola y su plan pasa a ser el actual. {atual} vuelve a la estantería, con todo lo que leíste.",
       "instalar_nao_avisar": "No avisar de nuevo",
       "instalar_confirmar": "Instalar",
       "instalar_cancelar": "Ahora no",
       "atual": "ACTUAL",
-      "instalado": "¡Listo! Cartucho {nome} instalado: ahora corre en la consola. El anterior volvió a la repisa.",
+      "instalado": "¡Listo! Cartucho {nome} instalado: ahora corre en la consola. El anterior volvió a la estantería.",
       "instalando": "Instalando…",
       "desfazer": "DESHACER",
-      "desfeito": "¡Deshecho! Cartucho {nome} de vuelta en la consola. El otro volvió a la repisa.",
+      "desfeito": "¡Deshecho! Cartucho {nome} de vuelta en la consola. El otro volvió a la estantería.",
       "falhou": "El cartucho {nome} no encajó. El anterior sigue en la consola; solo vuelve a intentarlo.",
       "tentar_de_novo": "REINTENTAR",
       "instalando_lento": "Instalando el cartucho {nome}… sigue en curso.",
@@ -1041,7 +1041,7 @@
       "escolher": "Elegir los libros",
       "buscar": "Buscar libro o autor",
       "resultados": "RESULTADOS",
-      "da_estante": "DE TU ESTANTERÍA",
+      "da_estante": "DE TU BIBLIOTECA",
       "escolhidos": "{n} ELEGIDOS",
       "ordem": "ORDEN DE LECTURA",
       "resumo": "RESUMEN",
@@ -1093,7 +1093,7 @@
       "sec_erro_longo": "Usa hasta 60 letras",
       "sec_erro_repetido": "Ya existe una sección con ese nombre",
       "add_folha_titulo": "Añadir libro",
-      "add_nota": "Un libro nuevo que crees aquí también queda en tu estantería, aunque el plan no se cree.",
+      "add_nota": "Un libro nuevo que crees aquí también queda en tu biblioteca, aunque el plan no se cree.",
       "add_pronto": "Listo",
       "add_em": "Entra en: {secao}",
       "sec_sem_nome": "Libros",
@@ -1110,8 +1110,8 @@
       "rasc_continuar": "Seguir donde lo dejé",
       "rasc_descartar": "Descartar y empezar de nuevo",
       "rasc_perdidos": {
-        "um": "{n} libro ya no está en tu estantería y quedó fuera.",
-        "outros": "{n} libros ya no están en tu estantería y quedaron fuera."
+        "um": "{n} libro ya no está en tu biblioteca y quedó fuera.",
+        "outros": "{n} libros ya no están en tu biblioteca y quedaron fuera."
       }
     },
     "mapa": {
@@ -1286,7 +1286,7 @@
     "registro": {
       "botao": "LEÍ HOY",
       "titulo": "Registrar lectura",
-      "sem_livro": "Ningún libro en lectura. Elige uno en la Estantería.",
+      "sem_livro": "Ningún libro en lectura. Elige uno en la Biblioteca.",
       "outro": "OTRO…",
       "estava": "Estabas en la página {pagina} de {total}. ¿En qué página paraste?",
       "pagina": "Página",
@@ -1474,10 +1474,10 @@
       "de": "de: {nome}",
       "anonimo": "Alguien",
       "livros_n": "{n} libros",
-      "guardar": "Guardar en la repisa",
+      "guardar": "Guardar en la estantería",
       "recusar": "Rechazar",
       "bloquear": "Rechazar y bloquear",
-      "guardado": "¡Listo! Cartucho guardado en tu repisa.",
+      "guardado": "¡Listo! Cartucho guardado en tu estantería.",
       "fora": "{n} libros ya estaban en otro plan tuyo y quedaron fuera.",
       "recusado": "Cartucho rechazado.",
       "bloqueado": "Rechazado. Esa persona ya no puede enviarte cartuchos.",
@@ -1632,7 +1632,7 @@
         },
         "importar": {
           "t": "Traer mis libros",
-          "d": "Si ya usas Goodreads o una planilla, importa la lista y la app arma tu estantería."
+          "d": "Si ya usas Goodreads o una planilla, importa la lista y la app arma tu biblioteca."
         },
         "meta": {
           "t": "Meta del año",
@@ -1660,7 +1660,7 @@
     "cad": {
       "lema": "SISTEMA PORTÁTIL DE LECTURA",
       "chamada": "La app que te hace leer más.",
-      "sub": "Estantería, planes, metas, mapamundi y mural de citas. ¿Quieres más? Enciende la mascota.",
+      "sub": "Biblioteca, planes, metas, mapamundi y mural de citas. ¿Quieres más? Enciende la mascota.",
       "email": "CORREO ELECTRÓNICO",
       "receber_link": "Enviar enlace a mi correo",
       "google": "Continuar con Google",
@@ -1714,8 +1714,8 @@
         "rotulo": "Creando tu cuenta",
         "pet_t": "Tu consola está en camino",
         "pet_d": "La consola está siendo adquirida y puesta a tu disposición. El huevo ya la tiene en la mira, sin apenas parpadear.",
-        "leitura_t": "Ordenando tu estantería",
-        "leitura_d": "La estantería se está ordenando, libro por libro, para que empieces con todo en su lugar.",
+        "leitura_t": "Ordenando tu biblioteca",
+        "leitura_d": "La biblioteca se está ordenando, libro por libro, para que empieces con todo en su lugar.",
         "demora": "Está tardando más de lo normal. Quédate por aquí: seguimos trabajando en ello.",
         "erro_t": "No se pudo crear la cuenta ahora",
         "erro_d": "No se perdió nada. Revisa la conexión e inténtalo de nuevo.",
@@ -1802,8 +1802,8 @@
         "outros": "{n} libros leídos no tienen fecha y valen hoy"
       },
       "existentes": {
-        "um": "{n} ya está en tu estantería y no se modificará",
-        "outros": "{n} ya están en tu estantería y no se modificarán"
+        "um": "{n} ya está en tu biblioteca y no se modificará",
+        "outros": "{n} ya están en tu biblioteca y no se modificarán"
       },
       "repetidos": {
         "um": "{n} repetido en el archivo se descartó",
@@ -2070,12 +2070,12 @@
           "intro": "Aquí ves de un vistazo cómo va tu lectura de hoy y de tu plan actual."
         },
         "estante": {
-          "t": "Estantería",
+          "t": "Biblioteca",
           "intro": "Todos tus libros en un solo lugar: los que leíste, estás leyendo, quieres leer o pausaste."
         },
         "roteiro": {
-          "t": "Repisa",
-          "intro": "La repisa guarda tus cartuchos. Cada cartucho trae un plan: una lista de libros con plazo. FlipKin calcula el ritmo para que llegues."
+          "t": "Estantería",
+          "intro": "La estantería guarda tus cartuchos. Cada cartucho trae un plan: una lista de libros con plazo. FlipKin calcula el ritmo para que llegues."
         },
         "roteiro_cartucho": {
           "t": "Cartucho",
@@ -2173,7 +2173,7 @@
         },
         "e_desejo": {
           "t": "Lista de deseos",
-          "d": "Escribe el título de un libro que quieres leer y toca Añadir. Queda en la estantería como deseo, sin entrar en el plan."
+          "d": "Escribe el título de un libro que quieres leer y toca Añadir. Queda en la biblioteca como deseo, sin entrar en el plan."
         },
         "e_ficha": {
           "t": "Ficha del libro",
@@ -2189,7 +2189,7 @@
         },
         "e_capa_aparelho": {
           "t": "Portadas en tu dispositivo",
-          "d": "La app guarda en tu dispositivo las portadas que ya viste, hasta 30 días, y la estantería abre más rápido y gasta menos datos. Nada de eso va al servidor. Si una portada cambia, se descarga de nuevo pasado ese plazo o cuando cambies la portada del libro."
+          "d": "La app guarda en tu dispositivo las portadas que ya viste, hasta 30 días, y la biblioteca abre más rápido y gasta menos datos. Nada de eso va al servidor. Si una portada cambia, se descarga de nuevo pasado ese plazo o cuando cambies la portada del libro."
         },
         "e_pais": {
           "t": "País del autor",
@@ -2217,7 +2217,7 @@
         },
         "r_instalar": {
           "t": "Instalar cartucho",
-          "d": "Instalar pone este cartucho en la consola y su plan pasa a ser el actual. El anterior vuelve a la repisa, con todo lo que leíste. Puedes apagar el aviso en Ajustes. Si no encaja, el anterior sigue en la consola y el botón \"Intentar instalar de nuevo\" reintenta de verdad."
+          "d": "Instalar pone este cartucho en la consola y su plan pasa a ser el actual. El anterior vuelve a la estantería, con todo lo que leíste. Puedes apagar el aviso en Ajustes. Si no encaja, el anterior sigue en la consola y el botón \"Intentar instalar de nuevo\" reintenta de verdad."
         },
         "r_novo": {
           "t": "Nuevo plan",
@@ -2225,7 +2225,7 @@
         },
         "r_lixeira": {
           "t": "Papelera",
-          "d": "El botón Papelera, con icono y nombre, justo debajo de tus cartuchos, abre los cartuchos borrados. Se quedan guardados {dias} días y cualquiera se puede restaurar (vuelve a la repisa); después desaparecen del todo. Para tirar un cartucho, usa el botón rojo Tirar a la basura del cartucho. También puedes borrarlo antes del todo desde la propia papelera. El botón solo aparece cuando hay un cartucho o algo en la papelera."
+          "d": "El botón Papelera, con icono y nombre, justo debajo de tus cartuchos, abre los cartuchos borrados. Se quedan guardados {dias} días y cualquiera se puede restaurar (vuelve a la estantería); después desaparecen del todo. Para tirar un cartucho, usa el botón rojo Tirar a la basura del cartucho. También puedes borrarlo antes del todo desde la propia papelera. El botón solo aparece cuando hay un cartucho o algo en la papelera."
         },
         "r_enviar": {
           "t": "Enviar este cartucho",
@@ -2233,7 +2233,7 @@
         },
         "r_receber": {
           "t": "Recibir cartuchos",
-          "d": "En Recibidos están las cajas que enviaron los amigos: guárdala en la repisa, recházala, o recházala y bloquea a quien la envió. Mi código de amigo es lo que das para recibir. El sonido se puede activar o apagar en la caja."
+          "d": "En Recibidos están las cajas que enviaron los amigos: guárdala en la estantería, recházala, o recházala y bloquea a quien la envió. Mi código de amigo es lo que das para recibir. El sonido se puede activar o apagar en la caja."
         },
         "n_nome": {
           "t": "Paso 1 · Nombre",
@@ -2241,7 +2241,7 @@
         },
         "n_escolher": {
           "t": "Paso 2 · Libros",
-          "d": "Aquí todavía no se creó nada. Toca + Añadir libro (dentro de una sección) para elegir de tu estantería, buscar en internet o escribirlo a mano; el libro aparece en \"En tu plan\" y Quitar lo saca de ahí. Si es un apunte, lista o artículo, créalo solo con nombre, autor y páginas: FlipKin no guarda el archivo ni el texto. Revisar y crear lleva al último paso."
+          "d": "Aquí todavía no se creó nada. Toca + Añadir libro (dentro de una sección) para elegir de tu biblioteca, buscar en internet o escribirlo a mano; el libro aparece en \"En tu plan\" y Quitar lo saca de ahí. Si es un apunte, lista o artículo, créalo solo con nombre, autor y páginas: FlipKin no guarda el archivo ni el texto. Revisar y crear lleva al último paso."
         },
         "n_ordem": {
           "t": "Orden de lectura",
@@ -2261,7 +2261,7 @@
         },
         "m_passaporte": {
           "t": "Pasaporte",
-          "d": "Los países de los libros leídos y de los que están en el plan. Toca un país para ver los libros que lo marcaron y abrir cada uno. Un libro sin país del autor no cuenta: completa el país en la ficha del libro, en la Estantería."
+          "d": "Los países de los libros leídos y de los que están en el plan. Toca un país para ver los libros que lo marcaron y abrir cada uno. Un libro sin país del autor no cuenta: completa el país en la ficha del libro, en la Biblioteca."
         },
         "s_cartoes": {
           "t": "Totales",
@@ -2337,7 +2337,7 @@
         },
         "f_jornada": {
           "t": "Tu viaje",
-          "d": "Los totales de libros leídos, logros, notas y citas. Toca un número para ir directo a la Estantería, los Logros, las Notas o el Mural."
+          "d": "Los totales de libros leídos, logros, notas y citas. Toca un número para ir directo a la Biblioteca, los Logros, las Notas o el Mural."
         },
         "j_conta": {
           "t": "Cuenta",
@@ -2389,7 +2389,7 @@
         },
         "g_menu": {
           "t": "Menú",
-          "d": "La barra con Panel, Estantería, Repisa y Mapa lleva a cada parte de la app. El engranaje en la parte superior de cada pantalla abre los Ajustes (también están en Más). En el móvil, Más guarda Mural, Notas, Logros y Ajustes; en el ordenador están en el menú lateral."
+          "d": "La barra con Panel, Biblioteca, Estantería y Mapa lleva a cada parte de la app. El engranaje en la parte superior de cada pantalla abre los Ajustes (también están en Más). En el móvil, Más guarda Mural, Notas, Logros y Ajustes; en el ordenador están en el menú lateral."
         },
         "g_conta": {
           "t": "Tu cuenta",
@@ -2913,7 +2913,7 @@
         "desc": "Terminar un libro"
       },
       "livro5": {
-        "nome": "Estantería de cinco",
+        "nome": "Biblioteca de cinco",
         "desc": "Terminar 5 libros"
       },
       "livro10": {
@@ -2921,7 +2921,7 @@
         "desc": "Terminar 10 libros"
       },
       "livro20": {
-        "nome": "Media estantería",
+        "nome": "Media biblioteca",
         "desc": "Terminar 20 libros"
       },
       "madrugador": {
@@ -3205,7 +3205,7 @@
     "ctx_lendo": " ¡Y estás leyendo <b>{titulo}</b>!",
     "ctx_lido": " Ya leíste <b>{titulo}</b>.",
     "ctx_roteiro": " Está en tu plan de lectura: <b>{titulo}</b> (n.º {num}).",
-    "ctx_tenho": " Tienes <b>{titulo}</b> en tu estantería.",
+    "ctx_tenho": " Tienes <b>{titulo}</b> en tu biblioteca.",
     "lembranca_nota": "🕰 <b>{quando}</b>, leyendo <i>{livro}</i>, anotaste:\n\n<i>{texto}</i>",
     "lembranca_cit": "🕰 <b>{quando}</b>, leyendo <i>{livro}</i>, destacaste:\n\n<i>“{texto}”</i>",
     "lembranca_nota_sem": "🕰 <b>{quando}</b> anotaste:\n\n<i>{texto}</i>",

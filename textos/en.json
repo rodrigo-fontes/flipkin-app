@@ -721,8 +721,8 @@
       "ajustes": "SETTINGS",
       "console": "CONSOLE",
       "painel": "HOME",
-      "estante": "SHELF",
-      "roteiro": "RACK",
+      "estante": "LIBRARY",
+      "roteiro": "SHELF",
       "mapa": "MAP",
       "mais": "MORE",
       "usando": "IN USE",
@@ -753,9 +753,9 @@
       "col_progresso": "PROGRESS",
       "col_pais": "COUNTRY",
       "col_roteiro": "PLAN",
-      "titulo": "Shelf",
+      "titulo": "Library",
       "sub": "{n} books · {lidos} read",
-      "buscar": "Search your shelf",
+      "buscar": "Search your library",
       "filtro": {
         "todos": "ALL",
         "lido": "READ",
@@ -765,7 +765,7 @@
         "desejo": "WISHLIST"
       },
       "vazio": "No books here.",
-      "atualizada": "Shelf updated",
+      "atualizada": "Library updated",
       "selecionar_todos": "Select all books in the list",
       "selecionar": "Select {titulo}",
       "lote_n": {
@@ -806,9 +806,9 @@
       "painel": "How much of your plan you have read, when you will finish and this week’s pace.",
       "registrar_t": "TELL US WHAT YOU READ",
       "registrar": "From any screen: tell us the page you stopped at. Takes five seconds.",
-      "estante_t": "SHELF",
+      "estante_t": "LIBRARY",
       "estante": "All your books: read, reading, to read, shelved and wishlist.",
-      "roteiro_t": "RACK",
+      "roteiro_t": "SHELF",
       "roteiro": "Your cartridges live here. Each one holds a plan: a list of books with a deadline. FlipKin works out the pace to get you there.",
       "mapa_t": "MAP",
       "mapa": "Every book you finish stamps the author’s country in your passport.",
@@ -852,7 +852,7 @@
       "titulo": "This screen could not be built",
       "texto": "Nothing was lost. Pick where to go; if it happens again, send the code below.",
       "codigo": "Code: {codigo}",
-      "roteiro": "My rack",
+      "roteiro": "My shelf",
       "painel": "Home"
     },
     "geral": {
@@ -938,20 +938,20 @@
       "cancelar": "Cancel",
       "fechar": "Close",
       "confirmar_titulo": "Move to trash?",
-      "confirmar_texto": "The cartridge leaves the rack, with {livros} not yet read. It stays in the trash for {dias} days and can be restored. What you already read keeps counting.",
+      "confirmar_texto": "The cartridge leaves the shelf, with {livros} not yet read. It stays in the trash for {dias} days and can be restored. What you already read keeps counting.",
       "atual_aviso": "This cartridge is in the console. Install another cartridge before moving this one to the trash.",
-      "colocado": "Done! Cartridge {nome} is in the trash. If you restore it, it goes back to the rack.",
+      "colocado": "Done! Cartridge {nome} is in the trash. If you restore it, it goes back to the shelf.",
       "desfazer": "UNDO",
       "abrir": "Trash ({n})",
       "titulo": "Trash",
-      "explica": "Cartridges stay here for {dias} days and are then deleted for good. The books and what you read stay on your shelf.",
+      "explica": "Cartridges stay here for {dias} days and are then deleted for good. The books and what you read stay in your library.",
       "restam": "{n} days left",
       "vazia": "The trash is empty.",
       "restaurar": "Restore",
       "apagar_de_vez": "Delete for good",
-      "restaurado": "Done! Cartridge {nome} is back on the rack.",
+      "restaurado": "Done! Cartridge {nome} is back on the shelf.",
       "apagar_titulo": "Delete for good?",
-      "apagar_texto": "The cartridge and its plan will be deleted and can't be brought back. The books and what you read stay on your shelf, as standalone books.",
+      "apagar_texto": "The cartridge and its plan will be deleted and can't be brought back. The books and what you read stay in your library, as standalone books.",
       "apagar_instrucao": "To confirm, type {palavra}.",
       "palavra": "DELETE",
       "palavra_errada": "Type the word exactly to confirm.",
@@ -977,15 +977,15 @@
       "descer": "Move down",
       "instalar": "Install",
       "instalar_titulo": "Install this cartridge",
-      "instalar_texto": "This cartridge goes into the console and its plan becomes the current one. {atual} goes back to the rack, with everything you read.",
+      "instalar_texto": "This cartridge goes into the console and its plan becomes the current one. {atual} goes back to the shelf, with everything you read.",
       "instalar_nao_avisar": "Don't warn me again",
       "instalar_confirmar": "Install",
       "instalar_cancelar": "Not now",
       "atual": "CURRENT",
-      "instalado": "Done! Cartridge {nome} installed: it now runs on the console. The previous one went back to the rack.",
+      "instalado": "Done! Cartridge {nome} installed: it now runs on the console. The previous one went back to the shelf.",
       "instalando": "Installing…",
       "desfazer": "UNDO",
-      "desfeito": "Undone! Cartridge {nome} is back in the console. The other one went back to the rack.",
+      "desfeito": "Undone! Cartridge {nome} is back in the console. The other one went back to the shelf.",
       "falhou": "Cartridge {nome} did not fit. The previous one stays in the console; just try again.",
       "tentar_de_novo": "TRY AGAIN",
       "instalando_lento": "Installing cartridge {nome}… still in progress.",
@@ -1041,7 +1041,7 @@
       "escolher": "Pick the books",
       "buscar": "Search book or author",
       "resultados": "RESULTS",
-      "da_estante": "FROM YOUR SHELF",
+      "da_estante": "FROM YOUR LIBRARY",
       "escolhidos": "{n} PICKED",
       "ordem": "READING ORDER",
       "resumo": "SUMMARY",
@@ -1093,7 +1093,7 @@
       "sec_erro_longo": "Use up to 60 characters",
       "sec_erro_repetido": "A section with this name already exists",
       "add_folha_titulo": "Add book",
-      "add_nota": "A new book you create here also stays on your shelf, even if the plan is never created.",
+      "add_nota": "A new book you create here also stays in your library, even if the plan is never created.",
       "add_pronto": "Done",
       "add_em": "Goes into: {secao}",
       "sec_sem_nome": "Books",
@@ -1110,8 +1110,8 @@
       "rasc_continuar": "Pick up where I left off",
       "rasc_descartar": "Discard and start over",
       "rasc_perdidos": {
-        "um": "{n} book is no longer on your shelf and was left out.",
-        "outros": "{n} books are no longer on your shelf and were left out."
+        "um": "{n} book is no longer in your library and was left out.",
+        "outros": "{n} books are no longer in your library and were left out."
       }
     },
     "mapa": {
@@ -1286,7 +1286,7 @@
     "registro": {
       "botao": "READ TODAY",
       "titulo": "Log reading",
-      "sem_livro": "No book in progress. Pick one on your Shelf.",
+      "sem_livro": "No book in progress. Pick one on your Library.",
       "outro": "OTHER…",
       "estava": "You were on page {pagina} of {total}. Where did you stop?",
       "pagina": "Page",
@@ -1474,10 +1474,10 @@
       "de": "from: {nome}",
       "anonimo": "Someone",
       "livros_n": "{n} books",
-      "guardar": "Put on my rack",
+      "guardar": "Put on my shelf",
       "recusar": "Decline",
       "bloquear": "Decline and block",
-      "guardado": "Done! Cartridge saved to your rack.",
+      "guardado": "Done! Cartridge saved to your shelf.",
       "fora": "{n} books were already in another plan of yours and were left out.",
       "recusado": "Cartridge declined.",
       "bloqueado": "Declined. That person can no longer send you cartridges.",
@@ -1632,7 +1632,7 @@
         },
         "importar": {
           "t": "Bring my books",
-          "d": "If you already use Goodreads or a spreadsheet, import the list and the app builds your shelf for you."
+          "d": "If you already use Goodreads or a spreadsheet, import the list and the app builds your library for you."
         },
         "meta": {
           "t": "Yearly goal",
@@ -1660,7 +1660,7 @@
     "cad": {
       "lema": "PORTABLE READING SYSTEM",
       "chamada": "The app that gets you reading more.",
-      "sub": "Shelf, plans, goals, world map and a quote wall. Want more? Switch on the little pet.",
+      "sub": "Library, plans, goals, world map and a quote wall. Want more? Switch on the little pet.",
       "email": "E-MAIL",
       "receber_link": "Email me a sign-in link",
       "google": "Continue with Google",
@@ -1714,8 +1714,8 @@
         "rotulo": "Creating your account",
         "pet_t": "Your console is on its way",
         "pet_d": "The console is being acquired and made available. The egg has its eye on it, barely blinking.",
-        "leitura_t": "Tidying your bookshelf",
-        "leitura_d": "The shelf is being tidied, book by book, so you start with everything in place.",
+        "leitura_t": "Tidying your library",
+        "leitura_d": "The library is being tidied, book by book, so you start with everything in place.",
         "demora": "This is taking longer than usual. Stay here: we are still working on it.",
         "erro_t": "We could not create the account right now",
         "erro_d": "Nothing was lost. Check your connection and try again.",
@@ -1802,8 +1802,8 @@
         "outros": "{n} read books have no date and count as today"
       },
       "existentes": {
-        "um": "{n} is already on your shelf and won't be changed",
-        "outros": "{n} are already on your shelf and won't be changed"
+        "um": "{n} is already in your library and won't be changed",
+        "outros": "{n} are already in your library and won't be changed"
       },
       "repetidos": {
         "um": "{n} duplicate in the file was dropped",
@@ -2070,12 +2070,12 @@
           "intro": "Here you see at a glance how your reading is going today and in your current plan."
         },
         "estante": {
-          "t": "Bookshelf",
+          "t": "Library",
           "intro": "All your books in one place: the ones you read, are reading, want to read or paused."
         },
         "roteiro": {
-          "t": "Rack",
-          "intro": "The rack holds your cartridges. Each cartridge holds a plan: a list of books with a deadline. FlipKin works out the pace so you get there."
+          "t": "Shelf",
+          "intro": "The shelf holds your cartridges. Each cartridge holds a plan: a list of books with a deadline. FlipKin works out the pace so you get there."
         },
         "roteiro_cartucho": {
           "t": "Cartridge",
@@ -2173,7 +2173,7 @@
         },
         "e_desejo": {
           "t": "Wishlist",
-          "d": "Write the title of a book you want to read and tap Add. It stays on the shelf as a wish, without joining the plan."
+          "d": "Write the title of a book you want to read and tap Add. It stays in the library as a wish, without joining the plan."
         },
         "e_ficha": {
           "t": "Book sheet",
@@ -2189,7 +2189,7 @@
         },
         "e_capa_aparelho": {
           "t": "Covers on your device",
-          "d": "The app keeps the covers you have already seen on your device for up to 30 days, so the shelf opens faster and uses less data. None of it goes to the server. If a cover changes, it is downloaded again after that time or when you change the book's cover."
+          "d": "The app keeps the covers you have already seen on your device for up to 30 days, so the library opens faster and uses less data. None of it goes to the server. If a cover changes, it is downloaded again after that time or when you change the book's cover."
         },
         "e_pais": {
           "t": "Author’s country",
@@ -2217,7 +2217,7 @@
         },
         "r_instalar": {
           "t": "Install cartridge",
-          "d": "Installing puts this cartridge in the console and its plan becomes the current one. The previous cartridge goes back to the rack, with everything you read. You can turn the notice off in Settings. If it does not fit, the previous one stays in the console and the \"Try installing again\" button really retries."
+          "d": "Installing puts this cartridge in the console and its plan becomes the current one. The previous cartridge goes back to the shelf, with everything you read. You can turn the notice off in Settings. If it does not fit, the previous one stays in the console and the \"Try installing again\" button really retries."
         },
         "r_novo": {
           "t": "New plan",
@@ -2225,7 +2225,7 @@
         },
         "r_lixeira": {
           "t": "Trash",
-          "d": "The Trash button, with an icon and a label, sits just below your cartridges and opens the deleted ones. They stay saved for {dias} days and any of them can be restored (it goes back to the rack); after that they are gone for good. To throw a cartridge away, use the red Throw away button on the cartridge. You can also delete one for good earlier, from the trash itself. The button only shows when there is a cartridge or something in the trash."
+          "d": "The Trash button, with an icon and a label, sits just below your cartridges and opens the deleted ones. They stay saved for {dias} days and any of them can be restored (it goes back to the shelf); after that they are gone for good. To throw a cartridge away, use the red Throw away button on the cartridge. You can also delete one for good earlier, from the trash itself. The button only shows when there is a cartridge or something in the trash."
         },
         "r_enviar": {
           "t": "Send this cartridge",
@@ -2233,7 +2233,7 @@
         },
         "r_receber": {
           "t": "Receive cartridges",
-          "d": "Received holds the boxes friends sent: keep it on the rack, decline, or decline and block the sender. My friend code is what you give to receive. You can turn the sound on or off in the box."
+          "d": "Received holds the boxes friends sent: keep it on the shelf, decline, or decline and block the sender. My friend code is what you give to receive. You can turn the sound on or off in the box."
         },
         "n_nome": {
           "t": "Step 1 · Name",
@@ -2241,7 +2241,7 @@
         },
         "n_escolher": {
           "t": "Step 2 · Books",
-          "d": "Nothing has been created yet here. Tap + Add book (inside a section) to pick from your shelf, search the internet or type it in; the book shows up under \"In your plan\", and Remove takes it out. For a workbook, list or article, create it with just a name, author and pages: FlipKin does not keep the file or the text. Review and create takes you to the last step."
+          "d": "Nothing has been created yet here. Tap + Add book (inside a section) to pick from your library, search the internet or type it in; the book shows up under \"In your plan\", and Remove takes it out. For a workbook, list or article, create it with just a name, author and pages: FlipKin does not keep the file or the text. Review and create takes you to the last step."
         },
         "n_ordem": {
           "t": "Reading order",
@@ -2261,7 +2261,7 @@
         },
         "m_passaporte": {
           "t": "Passport",
-          "d": "The countries of books you have read and of those on your plan. Tap a country to see the books that marked it and open each one. A book with no author country does not count: fill in the country on the book card, in the Shelf."
+          "d": "The countries of books you have read and of those on your plan. Tap a country to see the books that marked it and open each one. A book with no author country does not count: fill in the country on the book card, in the Library."
         },
         "s_cartoes": {
           "t": "Totals",
@@ -2337,7 +2337,7 @@
         },
         "f_jornada": {
           "t": "Your journey",
-          "d": "Totals of books read, achievements, notes and quotes. Tap a number to jump straight to the Bookshelf, Achievements, Notes or Wall."
+          "d": "Totals of books read, achievements, notes and quotes. Tap a number to jump straight to the Library, Achievements, Notes or Wall."
         },
         "j_conta": {
           "t": "Account",
@@ -2389,7 +2389,7 @@
         },
         "g_menu": {
           "t": "Menu",
-          "d": "The bar with Dashboard, Bookshelf, Rack and Map takes you to each part of the app. The gear at the top of every screen opens Settings (they are also in More). On the phone, More holds Wall, Notes, Achievements and Settings; on the computer they are in the side menu."
+          "d": "The bar with Dashboard, Library, Shelf and Map takes you to each part of the app. The gear at the top of every screen opens Settings (they are also in More). On the phone, More holds Wall, Notes, Achievements and Settings; on the computer they are in the side menu."
         },
         "g_conta": {
           "t": "Your account",
@@ -2913,7 +2913,7 @@
         "desc": "Finish a book"
       },
       "livro5": {
-        "nome": "Shelf of five",
+        "nome": "Library of five",
         "desc": "Finish 5 books"
       },
       "livro10": {
@@ -2921,7 +2921,7 @@
         "desc": "Finish 10 books"
       },
       "livro20": {
-        "nome": "Half a bookcase",
+        "nome": "Half a library",
         "desc": "Finish 20 books"
       },
       "madrugador": {
@@ -3205,7 +3205,7 @@
     "ctx_lendo": " And you are reading <b>{titulo}</b>!",
     "ctx_lido": " You have already read <b>{titulo}</b>.",
     "ctx_roteiro": " It is on your reading plan: <b>{titulo}</b> (no. {num}).",
-    "ctx_tenho": " You have <b>{titulo}</b> on your shelf.",
+    "ctx_tenho": " You have <b>{titulo}</b> in your library.",
     "lembranca_nota": "🕰 <b>{quando}</b>, reading <i>{livro}</i>, you wrote:\n\n<i>{texto}</i>",
     "lembranca_cit": "🕰 <b>{quando}</b>, reading <i>{livro}</i>, you highlighted:\n\n<i>“{texto}”</i>",
     "lembranca_nota_sem": "🕰 <b>{quando}</b> you wrote:\n\n<i>{texto}</i>",

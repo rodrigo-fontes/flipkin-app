@@ -134,7 +134,7 @@ export const CONQUISTAS = [
   { nome: 'Volta ao mundo', progresso: '6 de 20 países', cor: '#8f82ff', marca: '◍', ganha: false },
   { nome: 'Maratona', progresso: '190 de 300 págs.', cor: '#e85a3c', marca: '▲', ganha: false },
   { nome: 'Prato limpo', data: '05/09', cor: '#3aa6e8', marca: '✓', ganha: true },
-  { nome: 'Estante de cinco', data: '20/10', cor: '#ffd23f', marca: '5', ganha: true },
+  { nome: 'Biblioteca de cinco', data: '20/10', cor: '#ffd23f', marca: '5', ganha: true },
   { nome: '???', progresso: 'conquista secreta', cor: 'transparent', marca: '?', ganha: false },
   { nome: 'Fim de semana literário', data: '12/10', cor: '#4fae32', marca: 'S', ganha: true },
 ];
