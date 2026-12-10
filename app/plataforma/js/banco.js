@@ -2,9 +2,9 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link do app de hoje),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=51f9a1c';
-import { codigoDePais } from './paises.mjs?v=51f9a1c';
-import { codigoDeFalha } from './falha_codigo.mjs?v=51f9a1c';
+import { PAGINA_FOTO } from './exemplo.mjs?v=ab54937';
+import { codigoDePais } from './paises.mjs?v=ab54937';
+import { codigoDeFalha } from './falha_codigo.mjs?v=ab54937';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -133,6 +133,7 @@ export const painelDeUso = (acesso, buscar = globalThis.fetch) => pedir(acesso, 
 // Aceites dos recursos opcionais (#689): { recursos: { voz|ia|memoria: { ativo, dado_em, retirado_em, precisa_renovar } }, menor } e a mudança
 // ({ recurso, ativo, mudou, apagado? } ou { erro: 'menor' | ... }). Retirar apaga o que o recurso guardou.
 export const consentimentosDoBanco = (acesso, buscar = globalThis.fetch) => pedir(acesso, { acao: 'consentimentos' }, buscar).then((d) => d.resultado);
+export const adiarPetDados = (acesso, buscar = globalThis.fetch) => pedir(acesso, { acao: 'pet_dados_adiar' }, buscar).then((d) => d.resultado);
 export const mudarConsentimento = (acesso, recurso, acao, buscar = globalThis.fetch) => pedir(acesso, { acao: 'consentir', valor: { recurso, acao } }, buscar).then((d) => d.resultado);
 // acao: pausar | retomar | abandonar | terminar | comecar
 export const mudarLivro = (acesso, livro, acao, buscar = globalThis.fetch) => pedir(acesso, { acao: 'livro', valor: { livro, acao } }, buscar).then((d) => d.resultado);

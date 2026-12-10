@@ -1,17 +1,17 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=51f9a1c';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=51f9a1c';
-import * as D from './dados.js?v=51f9a1c';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=51f9a1c';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=51f9a1c';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=51f9a1c';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=51f9a1c';
-import { animacoesLigadas } from './animacoes.mjs?v=51f9a1c';
-import { sonsLigados } from './sons.mjs?v=51f9a1c';
-import { esc } from './ui.js?v=51f9a1c';
-import { logoHtml } from '../marca/logo.mjs?v=51f9a1c';
-import { esperaTela } from './espera_tela.mjs?v=51f9a1c';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=ab54937';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=ab54937';
+import * as D from './dados.js?v=ab54937';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=ab54937';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=ab54937';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=ab54937';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=ab54937';
+import { animacoesLigadas } from './animacoes.mjs?v=ab54937';
+import { sonsLigados } from './sons.mjs?v=ab54937';
+import { esc } from './ui.js?v=ab54937';
+import { logoHtml } from '../marca/logo.mjs?v=ab54937';
+import { esperaTela } from './espera_tela.mjs?v=ab54937';
 
 // #1324: o campo de data (ex.: "Quero terminar até") abre o seletor ao clique ou toque em qualquer ponto dele.
 // showPicker() pede o seletor nativo; sem ele (ou se o navegador recusar), o campo só ganha o foco, como antes. Rótulo e teclado não mudam.
@@ -25,14 +25,14 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const c = e.target && e.target.closest ? e.target.closest('input[type="date"].lcdin') : null;
   if (c && !c.disabled && !c.readOnly) abrirSeletorData(c);
 });
-import * as R from './roteiro_rascunho.mjs?v=51f9a1c';
-import { LUGAR_OK } from './falha_codigo.mjs?v=51f9a1c';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=51f9a1c';
-import { ESPECIES } from '../../pets/especies.mjs?v=51f9a1c';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=51f9a1c';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=51f9a1c';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=51f9a1c';
-import { VERSAO_APP } from './versoes.mjs?v=51f9a1c';
+import * as R from './roteiro_rascunho.mjs?v=ab54937';
+import { LUGAR_OK } from './falha_codigo.mjs?v=ab54937';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=ab54937';
+import { ESPECIES } from '../../pets/especies.mjs?v=ab54937';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=ab54937';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=ab54937';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=ab54937';
+import { VERSAO_APP } from './versoes.mjs?v=ab54937';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -54,6 +54,7 @@ export function usarAceites(a) { aceites = a === false ? false : a && typeof a =
 export const RECURSOS_OPCIONAIS = ['ia', 'voz', 'memoria', 'pet_dados'];
 export const aceiteLido = () => !!(aceites && aceites.recursos);
 export const aceiteEstado = (k) => (aceites && aceites.recursos && aceites.recursos[k]) || {};
+export const aceiteBruto = () => aceites || null;
 export const aceiteMenor = () => !!(aceites && aceites.menor);
 // Convite único de "falta o aceite" (#908): botão inline "Pedir à IA" que leva a Ajustes, com o interruptor do recurso destacado.
 // Fica mudo enquanto não se sabe o estado do aceite, quando já está ativo e para menor (que não pode aceitar).
