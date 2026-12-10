@@ -2,7 +2,7 @@
 // Duas histórias: com pet (o ovo chegando com o console) e "só leitura" (a estante sendo arrumada, sem pet nem console).
 // Sempre pelo menos 1 s na tela; a partir de 8 s avisa que está demorando (região role=status própria, vazia até lá, para o leitor de tela anunciar); aos 30 s vira erro; com movimento reduzido tudo fica parado (CSS).
 // A falha mostra o erro e "Tentar de novo". Puro (sem DOM), para o teste de node.
-import { esc } from './ui.js?v=c72b5e1';
+import { esc } from './ui.js?v=e2bdb5b';
 
 export const MINIMO_MS = 1000, DEMORA_MS = 8000, TETO_MS = 30000;   // passou do teto, vira erro de rede com "Tentar de novo"
 
@@ -22,7 +22,17 @@ export function htmlCarregando({ pet, demora }, t) {
 }
 
 // erro: 'rede' (tentar de novo) | 'sessao' (a sessão caiu: só recarregar adianta)
-export function htmlErro(erro, t) {
+export function htmlErro(erro, t, verificando = false) {
+  // Convite com outro e-mail (#1254): o dono ainda não confirmou. Explica e dá saída (verificar de novo ou voltar), nunca fica sem botão.
+  if (erro === 'aguardando_confirmacao' || erro === 'recusado') {
+    if (erro === 'recusado') return `<div class="cc cc-erro" role="group" aria-labelledby="ccErrT" aria-describedby="ccErrD"><h1 id="ccErrT" tabindex="-1">${esc(t('app.convite.aguardando_t'))}</h1><p id="ccErrD" class="fraco">${esc(t('app.convite.recusado'))}</p>
+    <button class="btn cheio" data-acao="cad_voltar_erro">${esc(t('app.convite.sair'))}</button></div>`;
+    // Aguardando: relógio decorativo, duas linhas curtas e a tranquilização; "Verificar de novo" vira "Verificando…" (e desliga) durante a consulta.
+    return `<div class="cc cc-erro" role="group" aria-labelledby="ccErrT" aria-describedby="ccErrD"><div class="cc-relogio" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h1 id="ccErrT" tabindex="-1">${esc(t('app.convite.aguardando_t'))}</h1>
+    <div id="ccErrD"><p class="fraco">${esc(t('app.convite.aguardando_l1'))}</p><p class="fraco">${esc(t('app.convite.aguardando_l2'))}</p><p class="fraco">${esc(t('app.convite.aguardando_l3'))}</p></div>
+    <button class="btn cheio" data-acao="cad_verificar"${verificando ? ' disabled aria-disabled="true"' : ''}>${esc(t(verificando ? 'app.convite.verificando' : 'app.convite.de_novo'))}</button>
+    <button class="btn ghost cheio" data-acao="cad_voltar_erro">${esc(t('app.convite.sair'))}</button></div>`;
+  }
   const sessao = erro === 'sessao';
   return `<div class="cc cc-erro" role="group" aria-labelledby="ccErrT" aria-describedby="ccErrD"><h1 id="ccErrT" tabindex="-1">${esc(t('app.cad.carregando.erro_t'))}</h1><p id="ccErrD" class="fraco">${esc(t(sessao ? 'app.cad.carregando.erro_sessao' : 'app.cad.carregando.erro_d'))}</p>
     <button class="btn cheio" data-acao="${sessao ? 'cad_recarregar' : 'cad_fim'}">${esc(t(sessao ? 'app.cad.carregando.recarregar' : 'app.cad.carregando.tentar'))}</button>

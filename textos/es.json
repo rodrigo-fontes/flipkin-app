@@ -2481,6 +2481,10 @@
         "j_diag": {
           "t": "Copiar diagnóstico",
           "d": "Copia el diagnóstico de la app al portapapeles, para pegarlo en el chat cuando algo falle: sonido, micrófono y tiempos de la voz, sin dirección ni contraseña. Si el dispositivo no deja copiar, el texto aparece en un cuadro para seleccionarlo y copiarlo a mano."
+        },
+        "f_senha": {
+          "t": "Contraseña",
+          "d": "En Mi perfil, toca Definir contraseña (o Cambiar contraseña). La contraseña necesita 12 caracteres o más y el medidor debe llegar a Buena; mientras no llegue, Guardar queda apagado y el texto bajo el medidor dice qué falta (rojo: corta o rechazada; ámbar: aceptable, alarga la frase). Toca Mostrar, dentro del campo, para ver lo que escribiste. No hacen falta símbolos: una frase larga sirve. La app revisa en tu aparato; el servidor además comprueba si se filtró, sin guardar ni mostrar nunca la contraseña. La contraseña es opcional: el enlace por correo y Google siguen funcionando."
         }
       }
     },
@@ -2639,6 +2643,53 @@
       "nao": "No conectado",
       "conectando": "Conectando…",
       "desconectando": "Desconectando…"
+    },
+    "senha": {
+      "rotulo": "Contraseña",
+      "linha": "Opcional: entrar también con correo y contraseña",
+      "definir": "Definir contraseña",
+      "trocar": "Cambiar contraseña",
+      "titulo": "Contraseña de la cuenta",
+      "explica": "Usa 12 caracteres o más. Una frase larga vale más que los símbolos. Solo tú ves la contraseña.",
+      "campo": "Nueva contraseña",
+      "usuario": "Correo de la cuenta",
+      "mostrar": "Mostrar la contraseña",
+      "esconder": "Ocultar la contraseña",
+      "salvar": "Guardar contraseña",
+      "cancelar": "Ahora no",
+      "salva": "Contraseña guardada.",
+      "salva_sem_checar": "Contraseña guardada. No se pudo comprobar si ya se filtró; revísalo luego.",
+      "medidor": "Fuerza de la contraseña",
+      "vazia": "Escribe la nueva contraseña.",
+      "medindo": "Midiendo la fuerza de la contraseña…",
+      "faltam": "Faltan {n} caracteres.",
+      "nivel_fraca": "Débil: fácil de adivinar. Mezcla palabras sin relación.",
+      "nivel_razoavel": "Aceptable. Alarga la frase: falta poco para guardar.",
+      "nivel_boa": "Buena: puedes guardarla.",
+      "nivel_forte": "Fuerte: excelente elección.",
+      "erro_longa": "Demasiado larga: usa 72 caracteres como máximo.",
+      "erro_igual_email": "No uses tu correo en la contraseña.",
+      "erro_igual_nome": "No uses tu nombre en la contraseña.",
+      "erro_comum": "Demasiado común. Elige una frase solo tuya.",
+      "erro_vazada": "Esta contraseña apareció en filtraciones conocidas. Elige otra.",
+      "erro_limite": "Demasiados intentos. Espera un poco e inténtalo de nuevo.",
+      "erro_curta": "Muy corta: usa 12 caracteres o más.",
+      "erro_geral": "No se pudo guardar ahora. Inténtalo en un momento.",
+      "salvando": "Guardando…"
+    },
+    "convite": {
+      "aguardando_t": "Invitación esperando confirmación",
+      "aguardando": "Entraste con un correo distinto al de la invitación. Avisamos al dueño de FlipKin y al correo invitado: cuando el dueño confirme, se abre el acceso. No necesitas hacer nada.",
+      "aguardando_aviso": "Invitación esperando la confirmación del dueño. Te avisaremos por correo cuando se abra.",
+      "recusado": "El dueño no abrió esta invitación para esta cuenta. Puedes entrar con el correo que recibió la invitación.",
+      "nada": "Esta invitación venció, ya se usó o fue cancelada. Pide una nueva al dueño.",
+      "ligado": "Invitación aceptada. ¡Bienvenido!",
+      "sair": "Entrar con otro correo",
+      "de_novo": "Comprobar de nuevo",
+      "aguardando_l1": "Avisamos al dueño y al correo invitado.",
+      "aguardando_l2": "Cuando el dueño confirme, se libera el acceso.",
+      "aguardando_l3": "No tienes que hacer nada.",
+      "verificando": "Verificando…"
     }
   },
   "avulso": {

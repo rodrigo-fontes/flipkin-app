@@ -2481,6 +2481,10 @@
         "j_diag": {
           "t": "Copy diagnostics",
           "d": "Copies the app’s diagnostics to the clipboard, to paste in the chat when something goes wrong: sound, microphone and voice timings, with no address or password. If the device won’t allow copying, the text shows in a box for you to select and copy by hand."
+        },
+        "f_senha": {
+          "t": "Password",
+          "d": "In My profile, tap Set password (or Change password). The password needs 12 characters or more and the meter must reach Good; until then Save stays off and the text under the meter says what is missing (red: too short or refused; amber: fair, make the phrase longer). Tap Show, inside the field, to see what you typed. No symbols needed: a long phrase works. The app checks on your device; the server also checks whether it has leaked, and never stores or shows the password. The password is optional: the email link and Google keep working."
         }
       }
     },
@@ -2639,6 +2643,53 @@
       "nao": "Not connected",
       "conectando": "Connecting…",
       "desconectando": "Disconnecting…"
+    },
+    "senha": {
+      "rotulo": "Password",
+      "linha": "Optional: also sign in with email and password",
+      "definir": "Set password",
+      "trocar": "Change password",
+      "titulo": "Account password",
+      "explica": "Use 12 characters or more. A long phrase beats symbols. Only you can see the password.",
+      "campo": "New password",
+      "usuario": "Account email",
+      "mostrar": "Show password",
+      "esconder": "Hide password",
+      "salvar": "Save password",
+      "cancelar": "Not now",
+      "salva": "Password saved.",
+      "salva_sem_checar": "Password saved. We could not check whether it has leaked; check again later.",
+      "medidor": "Password strength",
+      "vazia": "Type the new password.",
+      "medindo": "Checking password strength…",
+      "faltam": "{n} more characters needed.",
+      "nivel_fraca": "Weak: easy to guess. Mix unrelated words.",
+      "nivel_razoavel": "Fair. Make the phrase longer: you are almost there.",
+      "nivel_boa": "Good: you can save it.",
+      "nivel_forte": "Strong: great choice.",
+      "erro_longa": "Too long: use 72 characters at most.",
+      "erro_igual_email": "Do not use your email in the password.",
+      "erro_igual_nome": "Do not use your name in the password.",
+      "erro_comum": "Too common. Pick a phrase that is only yours.",
+      "erro_vazada": "This password appeared in known leaks. Pick another one.",
+      "erro_limite": "Too many tries. Wait a bit and try again.",
+      "erro_curta": "Too short: use 12 characters or more.",
+      "erro_geral": "Could not save now. Try again in a moment.",
+      "salvando": "Saving…"
+    },
+    "convite": {
+      "aguardando_t": "Invite waiting for confirmation",
+      "aguardando": "You signed in with an email different from the invite. We told the FlipKin owner and the invited email: as soon as the owner confirms, access is opened. You do not need to do anything.",
+      "aguardando_aviso": "Invite waiting for the owner to confirm. We will email you when it opens.",
+      "recusado": "The owner did not open this invite for this account. You can sign in with the email that received the invite.",
+      "nada": "This invite expired, was already used or was cancelled. Ask the owner for a new one.",
+      "ligado": "Invite accepted. Welcome!",
+      "sair": "Sign in with another email",
+      "de_novo": "Check again",
+      "aguardando_l1": "We told the owner and the invited email.",
+      "aguardando_l2": "When the owner confirms, access is unlocked.",
+      "aguardando_l3": "You do not need to do anything.",
+      "verificando": "Checking…"
     }
   },
   "avulso": {

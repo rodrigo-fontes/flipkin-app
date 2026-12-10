@@ -2,7 +2,7 @@
 // token de uso único no fragmento do endereço (#entrar=…), o app o troca por uma sessão (função `conta`) e a guarda só neste
 // aparelho. O bot e o app se ligam por um botão: o app pede um código curto (função `vinculo`) e abre o Telegram com ele.
 // Tudo aqui é puro: o `fetch` e o armazenamento entram como argumento, para testar sem rede.
-import { BANCOS } from './banco.js?v=c72b5e1';
+import { BANCOS } from './banco.js?v=e2bdb5b';
 
 const SESSAO = 'flipkin.sessao', QUAL = 'flipkin.banco', VINCULAR = 'flipkin.vincular';
 const LINGUAS = ['pt', 'en', 'es'];
@@ -90,7 +90,10 @@ async function chamar(banco, funcao, corpo, sessao, buscar, chave = null) {
 }
 
 export const conviteAbriu = (banco, codigo, buscar = globalThis.fetch) => chamar(banco, 'conta', { acao: 'convite_abriu', codigo }, null, buscar).then(() => true, () => false);
-export const conviteLigar = (acesso, codigo, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'conta', { acao: 'convite_ligar', codigo }, buscar, armazem).then(() => true);
+// Devolve o estado: 'ligado' (mesmo e-mail do convite), 'aguardando' (outro e-mail: o dono precisa confirmar no painel, #1254) ou 'nada' (convite vencido, usado ou cancelado).
+export const conviteLigar = (acesso, codigo, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'conta', { acao: 'convite_ligar', codigo }, buscar, armazem).then((d) => (d && (d.estado === 'ligado' || d.estado === 'aguardando') ? d.estado : 'nada'));
+// Definir ou trocar a senha (#1254): só com sessão. O servidor confere de novo a regra e a senha vazada (sem bloquear se o serviço cair). Resolve { ok, verificacao }; erros em e.codigo.
+export const senhaDefinir = (acesso, senha, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'conta', { acao: 'senha_definir', senha }, buscar, armazem);
 // 1. A pessoa digita o e-mail: o link vai por e-mail. A resposta é sempre a mesma (não diz se a conta existe).
 export const pedirLink = (email, lingua, banco = 'teste', buscar = globalThis.fetch) => chamar(banco, 'conta', { acao: 'entrar', email: String(email || '').trim(), lingua }, null, buscar).then(() => true);
 // 2. Ela toca no link: o app troca o token por uma sessão. Devolve { acesso, pessoa } (pessoa null = ainda falta o cadastro).

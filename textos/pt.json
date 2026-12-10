@@ -2481,6 +2481,10 @@
         "j_diag": {
           "t": "Copiar diagnóstico",
           "d": "Copia o diagnóstico do app para a área de transferência, para colar no chat quando algo der errado: som, microfone e tempos da voz, sem endereço nem senha. Se o aparelho não deixar copiar, o texto aparece numa caixa para você selecionar e copiar à mão."
+        },
+        "f_senha": {
+          "t": "Senha",
+          "d": "Em Meu perfil, toque em Definir senha (ou Trocar senha). A senha precisa ter 12 caracteres ou mais e o medidor precisa chegar em Boa; enquanto não chega, Salvar fica desligado e o texto abaixo do medidor diz o que falta (vermelho: curta ou recusada; âmbar: razoável, alongue a frase). Toque em Mostrar, dentro do campo, para ver o que digitou. Não precisa de símbolos: uma frase longa serve. O app verifica no próprio aparelho; o servidor ainda confere se ela já vazou, sem nunca guardar ou mostrar a senha. A senha é opcional: o link por e-mail e o Google continuam funcionando."
         }
       }
     },
@@ -2639,6 +2643,53 @@
       "nao": "Não conectado",
       "conectando": "Conectando…",
       "desconectando": "Desconectando…"
+    },
+    "senha": {
+      "rotulo": "Senha",
+      "linha": "Opcional: entrar também com e-mail e senha",
+      "definir": "Definir senha",
+      "trocar": "Trocar senha",
+      "titulo": "Senha da conta",
+      "explica": "Use 12 caracteres ou mais. Uma frase longa vale mais que símbolos. Só você vê a senha.",
+      "campo": "Nova senha",
+      "usuario": "E-mail da conta",
+      "mostrar": "Mostrar a senha",
+      "esconder": "Esconder a senha",
+      "salvar": "Salvar senha",
+      "cancelar": "Agora não",
+      "salva": "Senha salva.",
+      "salva_sem_checar": "Senha salva. Não deu para conferir se ela já vazou; confira depois.",
+      "medidor": "Força da senha",
+      "vazia": "Digite a nova senha.",
+      "medindo": "Medindo a força da senha…",
+      "faltam": "Faltam {n} caracteres.",
+      "nivel_fraca": "Fraca: fácil de adivinhar. Misture palavras sem relação.",
+      "nivel_razoavel": "Razoável. Alongue a frase: falta pouco para salvar.",
+      "nivel_boa": "Boa: pode salvar.",
+      "nivel_forte": "Forte: ótima escolha.",
+      "erro_longa": "Longa demais: use no máximo 72 caracteres.",
+      "erro_igual_email": "Não use o seu e-mail na senha.",
+      "erro_igual_nome": "Não use o seu nome na senha.",
+      "erro_comum": "Senha comum demais. Escolha uma frase só sua.",
+      "erro_vazada": "Essa senha apareceu em vazamentos conhecidos. Escolha outra.",
+      "erro_limite": "Muitas tentativas. Espere um pouco e tente de novo.",
+      "erro_curta": "Muito curta: use 12 caracteres ou mais.",
+      "erro_geral": "Não foi possível salvar agora. Tente de novo em instantes.",
+      "salvando": "Salvando…"
+    },
+    "convite": {
+      "aguardando_t": "Convite aguardando confirmação",
+      "aguardando": "Você entrou com um e-mail diferente do convite. Avisamos o dono do FlipKin e o e-mail convidado: assim que o dono confirmar, o acesso é liberado. Você não precisa fazer nada.",
+      "aguardando_aviso": "Convite aguardando a confirmação do dono. Avisamos por e-mail quando liberar.",
+      "recusado": "O dono não liberou este convite para esta conta. Você pode entrar com o e-mail que recebeu o convite.",
+      "nada": "Este convite venceu, já foi usado ou foi cancelado. Peça um novo ao dono.",
+      "ligado": "Convite aceito. Bem-vindo!",
+      "sair": "Entrar com outro e-mail",
+      "de_novo": "Verificar de novo",
+      "aguardando_l1": "Avisamos o dono e o e-mail convidado.",
+      "aguardando_l2": "Quando o dono confirmar, o acesso é liberado.",
+      "aguardando_l3": "Você não precisa fazer nada.",
+      "verificando": "Verificando…"
     }
   },
   "avulso": {

@@ -1,25 +1,25 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=c72b5e1';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=c72b5e1';
-import * as D from './dados.js?v=c72b5e1';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=c72b5e1';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=c72b5e1';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=c72b5e1';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=c72b5e1';
-import { animacoesLigadas } from './animacoes.mjs?v=c72b5e1';
-import { sonsLigados } from './sons.mjs?v=c72b5e1';
-import { esc } from './ui.js?v=c72b5e1';
-import { logoHtml } from '../marca/logo.mjs?v=c72b5e1';
-import { esperaTela } from './espera_tela.mjs?v=c72b5e1';
-import * as R from './roteiro_rascunho.mjs?v=c72b5e1';
-import { LUGAR_OK } from './falha_codigo.mjs?v=c72b5e1';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=c72b5e1';
-import { ESPECIES } from '../../pets/especies.mjs?v=c72b5e1';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=c72b5e1';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=c72b5e1';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=c72b5e1';
-import { VERSAO_APP } from './versoes.mjs?v=c72b5e1';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=e2bdb5b';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=e2bdb5b';
+import * as D from './dados.js?v=e2bdb5b';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=e2bdb5b';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=e2bdb5b';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=e2bdb5b';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=e2bdb5b';
+import { animacoesLigadas } from './animacoes.mjs?v=e2bdb5b';
+import { sonsLigados } from './sons.mjs?v=e2bdb5b';
+import { esc } from './ui.js?v=e2bdb5b';
+import { logoHtml } from '../marca/logo.mjs?v=e2bdb5b';
+import { esperaTela } from './espera_tela.mjs?v=e2bdb5b';
+import * as R from './roteiro_rascunho.mjs?v=e2bdb5b';
+import { LUGAR_OK } from './falha_codigo.mjs?v=e2bdb5b';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=e2bdb5b';
+import { ESPECIES } from '../../pets/especies.mjs?v=e2bdb5b';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=e2bdb5b';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=e2bdb5b';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=e2bdb5b';
+import { VERSAO_APP } from './versoes.mjs?v=e2bdb5b';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -262,6 +262,19 @@ export function emailFolha(em) {
     <button class="btn cheio" data-acao="email_enviar" ${em.fazendo ? 'disabled' : ''}>${esc(t('app.email.enviar'))}</button>`}
     <button class="btn ghost cheio" data-acao="fechar">${esc(t(em.enviado ? 'app.email.fechar' : 'app.apagar.cancelar'))}</button>`;
 }
+// Senha opcional (#1254): campo com medidor de 4 níveis e motivo em texto. O app.js repinta o medidor sem redesenhar a folha (o foco fica no campo).
+export function senhaFolha(sn, trocar) {
+  // Campo oculto com o e-mail da conta: o gerenciador de senhas guarda a senha nova junto do usuário certo (não é lido por leitor de tela).
+  return `<h2>${esc(t(trocar ? 'app.senha.trocar' : 'app.senha.definir'))}</h2><p class="fraco">${esc(t('app.senha.explica'))}</p>
+    <input type="text" name="username" class="sn-oculto" autocomplete="username" aria-label="${esc(t('app.senha.usuario'))}" value="${esc(sn.email || '')}" readonly tabindex="-1" aria-hidden="true">
+    <label class="campo" id="snCampo"><span class="rot">${esc(t('app.senha.campo'))}</span>
+      <span class="sn-wrap"><input class="lcdin" id="snInput" data-campo="sn_senha" name="new-password" type="${sn.ver ? 'text' : 'password'}" autocomplete="new-password" enterkeyhint="done" autocapitalize="off" spellcheck="false" maxlength="200" aria-describedby="snTxt" value="${esc(sn.senha || '')}" ${sn.fazendo ? 'disabled' : ''}>
+      <button type="button" class="sn-ver" data-acao="senha_ver" aria-pressed="${sn.ver ? 'true' : 'false'}"${sn.fazendo ? ' disabled' : ''}>${esc(t('app.senha.mostrar'))}</button></span></label>
+    <div class="sn-barra" id="snBarra" aria-hidden="true" data-nivel=""><i></i><i></i><i></i><i></i></div>
+    <p class="fraco sn-txt" id="snTxt" role="status" aria-live="polite"><span id="snIc" class="sn-ic" aria-hidden="true"></span><span id="snTx"></span></p>
+    <button class="btn cheio" id="snSalvar" data-acao="senha_salvar" disabled>${esc(t(sn.fazendo ? 'app.senha.salvando' : 'app.senha.salvar'))}</button>
+    <button class="btn ghost cheio" data-acao="fechar">${esc(t('app.senha.cancelar'))}</button>`;
+}
 export function apagarFolha(E, ap) {
   return `<h2>${esc(t('app.apagar.titulo'))}</h2><p class="forte">${esc(t('app.apagar.aviso'))}</p>
     <p class="fraco">${esc(t('app.apagar.exporte'))}</p>
@@ -330,7 +343,7 @@ export function perfilTela(E, conta, banco = 'teste') {
   const marca = (cls, svg, rot, extra) => `<div class="aj-linha info"><span class="aj-marca ${cls}">${svg}</span><span class="aj-txt"><b>${esc(rot)}</b></span><span class="aj-valor">${extra}</span></div>`;
   const dado = (k, rot, val, extra = '') => `<div class="aj-linha info">${ico(k, '#c9c2ff')}<span class="aj-txt"><b>${esc(rot)}</b></span><span class="aj-valor">${extra || esc(val)}</span></div>`;
   const conta_ = `<section class="cartao aj-lista"><p class="rot">${esc(t('app.perfil.conta'))}</p>
-      ${logado ? dado('email', t('app.perfil.email'), quem, conta && !conta.email ? `<button class="btn sm" data-acao="email_abrir">${esc(t('app.email.adicionar'))}</button>` : '') + dado('chave', t('app.perfil.entrada'), entrada) + dado('mapa', t('app.perfil.ambiente'), t('app.conta_menu.ambiente_' + (banco === 'producao' ? 'producao' : 'teste'))) + dado('calendario', t('app.perfil.cadastro'), cad) : `<p class="fraco">${esc(t('app.conta.exemplo'))}</p>`}
+      ${logado ? dado('email', t('app.perfil.email'), quem, conta && !conta.email ? `<button class="btn sm" data-acao="email_abrir">${esc(t('app.email.adicionar'))}</button>` : '') + dado('chave', t('app.perfil.entrada'), entrada) + (conta && conta.email ? dado('chave', t('app.senha.rotulo'), '', `<button class="btn sm" data-acao="senha_abrir">${esc(t('app.senha.definir'))}</button>`) : '') + dado('mapa', t('app.perfil.ambiente'), t('app.conta_menu.ambiente_' + (banco === 'producao' ? 'producao' : 'teste'))) + dado('calendario', t('app.perfil.cadastro'), cad) : `<p class="fraco">${esc(t('app.conta.exemplo'))}</p>`}
       ${dado('relogio', t('app.perfil.fuso'), p.fuso || '—')}
       ${p.nascimento ? dado('relogio', t('app.perfil.nascimento'), data(p.nascimento)) : ''}
       ${p.pais || p.cidade ? dado('mapa', t('app.perfil.cidade') + ' · ' + t('app.perfil.pais'), [p.cidade, p.pais].filter(Boolean).join(', ')) : ''}

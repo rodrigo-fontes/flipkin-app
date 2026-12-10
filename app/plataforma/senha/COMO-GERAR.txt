@@ -1,0 +1,12 @@
+Os três arquivos zxcvbn-*.min.mjs foram gerados com esbuild (minify, formato esm) a partir de um arquivo de entrada assim (L = pt-br, en ou es-es):
+
+  import { ZxcvbnFactory } from '@zxcvbn-ts/core';
+  import graphs from '@zxcvbn-ts/language-common/dist/adjacencyGraphs.json.mjs';
+  import senhas from '@zxcvbn-ts/language-common/dist/passwords.json.mjs';
+  import palavras from '@zxcvbn-ts/language-L/dist/commonWords.json.mjs';
+  import seq from '@zxcvbn-ts/language-L/dist/wordSequences.json.mjs';
+  import translations from '@zxcvbn-ts/language-L/dist/translations.mjs';
+  export const criar = () => new ZxcvbnFactory({ translations, graphs, dictionary: { 'passwords-common': senhas, ['commonWords-L']: palavras, ...seq } });
+
+Versões: @zxcvbn-ts/core 4.3.0, language-common 4.2.0, language-pt-br 4.1.2, language-en 4.1.2, language-es-es 4.1.3.
+Sem diceware, sem lista de nomes, sem Wikipedia. Carregam só quando a pessoa abre a tela de senha (import dinâmico), do nosso domínio.

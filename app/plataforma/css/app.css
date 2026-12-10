@@ -1277,3 +1277,21 @@ blockquote.citacao p{margin:0}
 .cx-chave{min-height:44px}.cx-chave i{background:#7a79a0}.cx-chave[aria-checked="true"] i{background:#2e9e6b}
 .cx-chave[aria-disabled="true"]{opacity:1;cursor:not-allowed}.cx-chave[aria-disabled="true"] i{opacity:.7}
 #folha .btn.sm{min-height:44px}
+
+/* Medidor de senha (#1254): quatro blocos; a cor nunca vai sozinha (o texto com ícone abaixo diz o nível; o medidor é aria-hidden).
+   Contraste medido sobre o fim claro da folha (#2a2566): vermelho #ff8a7a 5,9:1, âmbar #f2c94c 8,5:1, verde #7ee08a 8,3:1; trilha com borda #8f8ab8 (4,2:1, mínimo 3:1 para não-texto). */
+.sn-barra{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:10px 0 6px}
+.sn-barra i{height:10px;border-radius:4px;background:rgba(255,255,255,.14);border:1px solid #8f8ab8;box-sizing:border-box;transition:background .2s}
+.sn-barra[data-tom="ruim"] i.on{background:#ff8a7a;border-color:#ff8a7a}
+.sn-barra[data-tom="medio"] i.on{background:#f2c94c;border-color:#f2c94c}
+.sn-barra[data-tom="bom"] i.on{background:#7ee08a;border-color:#7ee08a}
+.sn-txt{min-height:2.8em;margin:0 0 10px;display:flex;gap:8px;align-items:flex-start}
+.sn-ic{flex:none;width:1.2em;font-weight:700;text-align:center}
+.sn-txt[data-tom="ruim"] .sn-ic{color:#ff8a7a}.sn-txt[data-tom="medio"] .sn-ic{color:#f2c94c}.sn-txt[data-tom="bom"] .sn-ic{color:#7ee08a}
+.sn-wrap{position:relative;display:block}
+.sn-wrap .lcdin{width:100%;box-sizing:border-box;padding-right:96px}
+.sn-ver{position:absolute;right:2px;top:50%;transform:translateY(-50%);min-width:44px;min-height:44px;padding:0 10px;background:none;border:0;color:var(--lc);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
+.sn-ver[aria-pressed="true"]{color:#fff;font-weight:700}
+.sn-oculto{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0;padding:0}
+.cc-relogio{color:var(--lc);display:flex;justify-content:center}
+@media (prefers-reduced-motion:reduce){.sn-barra i{transition:none}}
