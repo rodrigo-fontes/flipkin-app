@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#1d1b3a">
 <link rel="icon" type="image/png" sizes="192x192" href="icones/icone-192.png">
-<link rel="stylesheet" href="css/fontes.css?v=de6ada7">
-<link rel="stylesheet" href="css/admin.css?v=de6ada7">
+<link rel="stylesheet" href="css/fontes.css?v=51f9a1c">
+<link rel="stylesheet" href="css/admin.css?v=51f9a1c">
 </head><body>
 <header class="topo"><div class="topo-marca"><div id="marca-logo"></div><span class="rotulo">Administração</span></div>
   <nav class="abas-admin" role="tablist" aria-label="Navegação da administração">
@@ -15,9 +15,10 @@
     <button type="button" id="aba-marca" class="btn-aba" role="tab" aria-selected="false" aria-controls="marca-raiz">Marca &amp; Press Kit</button>
   </nav>
   <div class="barra-acoes"><span id="banco" class="selo" hidden></span><span id="atualizado" class="fraco" aria-live="polite"></span>
-    <button id="atualizar" class="btn">Atualizar</button><a class="btn ghost" href="./">Voltar ao app</a></div></header>
-<main id="convites-raiz"></main>
-<main id="conteudo" aria-live="polite"><p class="aviso">Carregando…</p></main>
-<main id="marca-raiz" hidden></main>
-<script type="module" src="js/admin.js?v=de6ada7"></script>
+    <button id="atualizar" class="btn">Atualizar</button><button type="button" id="ajuda-btn" class="cv-ajuda-btn" aria-expanded="false" aria-controls="ajuda-box" aria-label="Ajuda sobre as abas do painel" title="Ajuda sobre as abas do painel">?</button><a class="btn ghost" href="./">Voltar ao app</a></div></header>
+<aside id="ajuda-box" class="ajuda-box" hidden></aside>
+<main id="convites-raiz" role="tabpanel" aria-labelledby="aba-painel"></main>
+<main id="conteudo" role="tabpanel" aria-labelledby="aba-painel" aria-live="polite"><p class="aviso">Carregando…</p></main>
+<main id="marca-raiz" role="tabpanel" aria-labelledby="aba-marca" hidden></main>
+<script type="module" src="js/admin.js?v=51f9a1c"></script>
 </body></html>

@@ -1,17 +1,17 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=de6ada7';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=de6ada7';
-import * as D from './dados.js?v=de6ada7';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=de6ada7';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=de6ada7';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=de6ada7';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=de6ada7';
-import { animacoesLigadas } from './animacoes.mjs?v=de6ada7';
-import { sonsLigados } from './sons.mjs?v=de6ada7';
-import { esc } from './ui.js?v=de6ada7';
-import { logoHtml } from '../marca/logo.mjs?v=de6ada7';
-import { esperaTela } from './espera_tela.mjs?v=de6ada7';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=51f9a1c';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=51f9a1c';
+import * as D from './dados.js?v=51f9a1c';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=51f9a1c';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=51f9a1c';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=51f9a1c';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=51f9a1c';
+import { animacoesLigadas } from './animacoes.mjs?v=51f9a1c';
+import { sonsLigados } from './sons.mjs?v=51f9a1c';
+import { esc } from './ui.js?v=51f9a1c';
+import { logoHtml } from '../marca/logo.mjs?v=51f9a1c';
+import { esperaTela } from './espera_tela.mjs?v=51f9a1c';
 
 // #1324: o campo de data (ex.: "Quero terminar até") abre o seletor ao clique ou toque em qualquer ponto dele.
 // showPicker() pede o seletor nativo; sem ele (ou se o navegador recusar), o campo só ganha o foco, como antes. Rótulo e teclado não mudam.
@@ -25,14 +25,14 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const c = e.target && e.target.closest ? e.target.closest('input[type="date"].lcdin') : null;
   if (c && !c.disabled && !c.readOnly) abrirSeletorData(c);
 });
-import * as R from './roteiro_rascunho.mjs?v=de6ada7';
-import { LUGAR_OK } from './falha_codigo.mjs?v=de6ada7';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=de6ada7';
-import { ESPECIES } from '../../pets/especies.mjs?v=de6ada7';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=de6ada7';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=de6ada7';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=de6ada7';
-import { VERSAO_APP } from './versoes.mjs?v=de6ada7';
+import * as R from './roteiro_rascunho.mjs?v=51f9a1c';
+import { LUGAR_OK } from './falha_codigo.mjs?v=51f9a1c';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=51f9a1c';
+import { ESPECIES } from '../../pets/especies.mjs?v=51f9a1c';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=51f9a1c';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=51f9a1c';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=51f9a1c';
+import { VERSAO_APP } from './versoes.mjs?v=51f9a1c';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';

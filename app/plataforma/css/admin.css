@@ -17,7 +17,8 @@ body{margin:0;background:var(--noite);color:var(--tx);font:14px/1.45 var(--corpo
 .btn.ghost{background:transparent;color:var(--tx);border:2px solid var(--lc)}
 .btn:focus-visible,input:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--am);outline-offset:2px}
 .selo{font:9px var(--pixel);letter-spacing:.1em;padding:5px 9px;border-radius:6px;background:var(--tinta);color:var(--lc);text-transform:uppercase}.selo.prod{background:var(--coral);color:#1d1b3a}
-main{padding:clamp(12px,3vw,28px);max-width:1400px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:22px}main>section{min-width:0}
+main{padding:clamp(12px,3vw,28px);max-width:1400px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:22px}main>section{min-width:0}main[hidden],.btn[hidden],[hidden]{display:none}
+.ajuda-box{max-width:1400px;margin:12px auto 0;padding:12px clamp(12px,3vw,28px);border-radius:12px;background:rgba(143,130,255,.12);border:1px solid var(--linha);color:var(--tx2);font-size:13px}.ajuda-box p{margin:0}
 h2{margin:0 0 10px;font:11px var(--pixel);letter-spacing:.16em;color:var(--lc);text-transform:uppercase}
 .fraco{color:var(--apagado);font-size:12px}.aviso{padding:24px;text-align:center;color:var(--tx2)}
 .grade{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}

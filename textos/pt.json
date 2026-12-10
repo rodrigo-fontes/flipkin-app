@@ -2124,6 +2124,10 @@
         "aceite": {
           "t": "Aviso dos termos",
           "intro": "Para continuar usando o FlipKin, precisamos que você aceite os termos e a política. Não quer agora? Toque em Sair e volte quando quiser."
+        },
+        "admin": {
+          "t": "Painel do dono",
+          "intro": "Aqui o dono acompanha o app e a marca. Use as duas abas no topo."
         }
       },
       "item": {
@@ -2490,8 +2494,17 @@
         "f_senha": {
           "t": "Senha",
           "d": "Em Meu perfil, toque em Definir senha (ou Trocar senha). A senha precisa ter 12 caracteres ou mais e o medidor precisa chegar em Boa; enquanto não chega, Salvar fica desligado e o texto abaixo do medidor diz o que falta (vermelho: curta ou recusada; âmbar: razoável, alongue a frase). Toque em Mostrar, dentro do campo, para ver o que digitou. Não precisa de símbolos: uma frase longa serve. O app verifica no próprio aparelho; o servidor ainda confere se ela já vazou, sem nunca guardar ou mostrar a senha. A senha é opcional: o link por e-mail e o Google continuam funcionando."
+        },
+        "ad_painel": {
+          "t": "Aba Painel",
+          "d": "Mostra convites, quem se cadastrou, saúde e uso do servidor. Carrega os dados só quando a aba está aberta."
+        },
+        "ad_marca": {
+          "t": "Aba Marca & Press Kit",
+          "d": "Traz o manual da marca, o estúdio de peças e os arquivos para a imprensa. Carrega separadamente do Painel."
         }
-      }
+      },
+      "abrir_admin": "Ajuda sobre as abas do painel"
     },
     "cartucho_pg": {
       "neste": "NESTE ROTEIRO",

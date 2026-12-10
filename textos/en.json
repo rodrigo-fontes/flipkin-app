@@ -2124,6 +2124,10 @@
         "aceite": {
           "t": "Terms notice",
           "intro": "To keep using FlipKin, you need to accept the terms and the policy. Not now? Tap Sign out and come back whenever you like."
+        },
+        "admin": {
+          "t": "Owner panel",
+          "intro": "Here the owner follows the app and the brand. Use the two tabs at the top."
         }
       },
       "item": {
@@ -2490,8 +2494,17 @@
         "f_senha": {
           "t": "Password",
           "d": "In My profile, tap Set password (or Change password). The password needs 12 characters or more and the meter must reach Good; until then Save stays off and the text under the meter says what is missing (red: too short or refused; amber: fair, make the phrase longer). Tap Show, inside the field, to see what you typed. No symbols needed: a long phrase works. The app checks on your device; the server also checks whether it has leaked, and never stores or shows the password. The password is optional: the email link and Google keep working."
+        },
+        "ad_painel": {
+          "t": "Panel tab",
+          "d": "Shows invitations, sign-ups, server health and usage. Loads its data only while the tab is open."
+        },
+        "ad_marca": {
+          "t": "Brand & Press Kit tab",
+          "d": "Holds the brand guide, the asset studio and the press files. Loads separately from the Panel."
         }
-      }
+      },
+      "abrir_admin": "Help on panel tabs"
     },
     "cartucho_pg": {
       "neste": "IN THIS PLAN",

@@ -1,14 +1,15 @@
 // FlipKin · painel do administrador (#652). Página só do dono: o servidor confere o e-mail (ação `admin`); aqui só desenha.
 // Usa a mesma sessão do app (entrar no app primeiro). Atualiza sozinho: ping a cada 10 s, o painel a cada 60 s.
-import * as C from './conta.js?v=de6ada7';
-import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=de6ada7';
-import { carregarTextos, t } from './textos.js?v=de6ada7';
-import { secaoConvites, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=de6ada7';
-import { dataCurta } from './convites_vis.mjs?v=de6ada7';
-import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=de6ada7';
-import { CODIGOS_PAIS } from './paises.mjs?v=de6ada7';
-import { logoHtml } from '../marca/logo.mjs?v=de6ada7';
-import { secaoMarcaAdmin, baixarSvg, baixarPngDeSvg, copiarTexto, copiarHtmlRico, gerarPostCitacaoSvg, gerarPostNovidadeSvg, gerarPostStorySvg, gerarCartaoFrenteSvg, gerarCartaoVersoSvg, gerarAssinaturaHtml } from './admin_presskit.mjs?v=de6ada7';
+import * as C from './conta.js?v=51f9a1c';
+import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=51f9a1c';
+import { carregarTextos, t } from './textos.js?v=51f9a1c';
+import { secaoConvites, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=51f9a1c';
+import { dataCurta } from './convites_vis.mjs?v=51f9a1c';
+import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=51f9a1c';
+import { CODIGOS_PAIS } from './paises.mjs?v=51f9a1c';
+import { TELAS } from './ajuda.mjs?v=51f9a1c';
+import { logoHtml } from '../marca/logo.mjs?v=51f9a1c';
+import { secaoMarcaAdmin, baixarSvg, baixarPngDeSvg, copiarTexto, copiarHtmlRico, gerarPostCitacaoSvg, gerarPostNovidadeSvg, gerarPostStorySvg, gerarCartaoFrenteSvg, gerarCartaoVersoSvg, gerarAssinaturaHtml } from './admin_presskit.mjs?v=51f9a1c';
 
 const $ = (s) => document.querySelector(s);
 $('#marca-logo').innerHTML = logoHtml('sem_lema', { lado: true });   // a mesma logo do app (#1066): nome inclinado e quatro barras
@@ -227,9 +228,9 @@ async function confirmarOuRecusarConvite(id, aceitar) {
 let timerConvites = null;
 function agendarAtualizacaoConvites(atraso = 25000) {
   clearTimeout(timerConvites);
-  if (parou || document.hidden) return;
+  if (parou || document.hidden || abaAtual !== 'painel') return;
   timerConvites = setTimeout(async () => {
-    if (parou || document.hidden) return;
+    if (parou || document.hidden || abaAtual !== 'painel') return;
     try {
       await recarregarConvites(true);
       desenharConvites();
@@ -274,7 +275,21 @@ async function carregarPessoas() {
   desenhar();
 }
 let parou = false;
-function naoDono() { parou = true; clearTimeout(timerConvites); const rz = $('#convites-raiz'); if (rz) rz.innerHTML = ''; const mr = $('#marca-raiz'); if (mr) mr.innerHTML = ''; clearInterval(ping.t); clearInterval(carregarPainel.t); bloqueio('Acesso restrito', 'Esta página é só do administrador. A conta com que você entrou no app precisa ter o e-mail do administrador, confirmado. Entre com esse e-mail e abra a página de novo.'); }
+let abaAtual = 'painel';
+let painelIniciado = false;
+let painelCarregando = false;
+function pararTimersPainel() {
+  clearInterval(ping.t); ping.t = null;
+  clearInterval(carregarPainel.t); carregarPainel.t = null;
+  clearTimeout(timerConvites); timerConvites = null;
+}
+function iniciarTimersPainel() {
+  if (parou || abaAtual !== 'painel') return;
+  if (!ping.t) ping.t = setInterval(ping, 10000);
+  if (!carregarPainel.t) carregarPainel.t = setInterval(() => { carregarPainel(); }, 60000);
+  agendarAtualizacaoConvites(25000);
+}
+function naoDono() { parou = true; pararTimersPainel(); const rz = $('#convites-raiz'); if (rz) rz.innerHTML = ''; const mr = $('#marca-raiz'); if (mr) mr.innerHTML = ''; bloqueio('Acesso restrito', 'Esta página é só do administrador. A conta com que você entrou no app precisa ter o e-mail do administrador, confirmado. Entre com esse e-mail e abra a página de novo.'); }
 
 function obterSvgAtual() {
   const mod = estadoMarca.modelo;
@@ -446,16 +461,36 @@ function desenharMarca() {
   ligarAcoesMarca(raiz);
 }
 
+async function ativarPainel() {
+  if (parou || abaAtual !== 'painel') return;
+  if (!painelIniciado && !painelCarregando) {
+    painelCarregando = true;
+    desenhar();
+    await ping(true);
+    if (parou || abaAtual !== 'painel') { painelCarregando = false; return; }
+    await Promise.all([ping(), carregarPainel(), carregarPessoas(), carregarConvites(false)]);
+    painelCarregando = false;
+    if (parou || abaAtual !== 'painel') return;
+    painelIniciado = true;
+  }
+  iniciarTimersPainel();
+}
+
 function trocarAba(aba) {
-  const painelAtivo = aba === 'painel';
+  abaAtual = aba === 'marca' ? 'marca' : 'painel';
+  const painelAtivo = abaAtual === 'painel';
   const conteudo = $('#conteudo');
   const convites = $('#convites-raiz');
   const marca = $('#marca-raiz');
   const abaP = $('#aba-painel');
   const abaM = $('#aba-marca');
+  const atualizar = $('#atualizar');
+  const atualizado = $('#atualizado');
   if (conteudo) conteudo.hidden = !painelAtivo;
   if (convites) convites.hidden = !painelAtivo;
   if (marca) marca.hidden = painelAtivo;
+  if (atualizar) atualizar.hidden = !painelAtivo;
+  if (atualizado) atualizado.hidden = !painelAtivo;
   if (abaP) {
     abaP.classList.toggle('ativa', painelAtivo);
     abaP.setAttribute('aria-selected', painelAtivo ? 'true' : 'false');
@@ -464,7 +499,31 @@ function trocarAba(aba) {
     abaM.classList.toggle('ativa', !painelAtivo);
     abaM.setAttribute('aria-selected', !painelAtivo ? 'true' : 'false');
   }
-  if (!painelAtivo) desenharMarca();
+  if (painelAtivo) {
+    ativarPainel();
+  } else {
+    pararTimersPainel();
+    desenharMarca();
+  }
+}
+
+// A ajuda [?] segue o mecanismo padrão do app: tela e itens em ajuda.mjs, textos em app.ajuda.* (#588).
+function ligarAjudaAdmin() {
+  const btn = $('#ajuda-btn');
+  const box = $('#ajuda-box');
+  if (btn) {
+    const rot = t('app.ajuda.abrir_admin');
+    btn.setAttribute('aria-label', rot);
+    btn.setAttribute('title', rot);
+    btn.onclick = () => {
+      if (!box) return;
+      box.hidden = !box.hidden;
+      btn.setAttribute('aria-expanded', box.hidden ? 'false' : 'true');
+    };
+  }
+  if (box) {
+    box.innerHTML = `<p class="forte">${esc(t('app.ajuda.tela.admin.intro'))}</p>` + TELAS.admin.map((i) => `<p><b>${esc(t('app.ajuda.item.' + i + '.t'))}</b> ${esc(t('app.ajuda.item.' + i + '.d'))}</p>`).join('');
+  }
 }
 
 (async () => {
@@ -472,7 +531,8 @@ function trocarAba(aba) {
   const b = $('#banco'); b.hidden = false; b.textContent = acesso.banco === 'producao' ? 'Produção' : 'Teste'; b.classList.toggle('prod', acesso.banco === 'producao');
   void BANCOS;
   try { await carregarTextos((navigator.language || 'pt').slice(0, 2)); } catch (e) { /* sem texto, aparece a chave */ }
-  $('#atualizar').onclick = () => { ping(false); carregarPainel(); carregarPessoas(); carregarConvites(false); };
+  ligarAjudaAdmin();
+  $('#atualizar').onclick = () => { if (abaAtual !== 'painel') return; ping(false); carregarPainel(); carregarPessoas(); carregarConvites(false); };
   const abaP = $('#aba-painel'), abaM = $('#aba-marca');
   if (abaP) abaP.onclick = () => { window.location.hash = '#painel'; trocarAba('painel'); };
   if (abaM) abaM.onclick = () => { window.location.hash = '#marca'; trocarAba('marca'); };
@@ -480,20 +540,12 @@ function trocarAba(aba) {
     const h = (window.location.hash || '').toLowerCase();
     trocarAba(h === '#marca' || h === '#presskit' || h === '#press-kit' ? 'marca' : 'painel');
   });
-  desenhar();
-  if (['#marca', '#presskit', '#press-kit'].includes((window.location.hash || '').toLowerCase())) {
-    trocarAba('marca');
-  }
-  await ping(true);
-  if (parou) return;
-  await Promise.all([ping(), carregarPainel(), carregarPessoas(), carregarConvites(false)]);
-  if (parou) return;
-  ping.t = setInterval(ping, 10000); carregarPainel.t = setInterval(() => { carregarPainel(); }, 60000);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { clearTimeout(timerConvites); return; }
-    if (!parou) {
+    if (!parou && abaAtual === 'painel') {
       recarregarConvites(true).then(() => { desenharConvites(); agendarAtualizacaoConvites(25000); }).catch(() => { agendarAtualizacaoConvites(45000); });
     }
   });
-  agendarAtualizacaoConvites(25000);
+  const hInicial = (window.location.hash || '').toLowerCase();
+  trocarAba(['#marca', '#presskit', '#press-kit'].includes(hInicial) ? 'marca' : 'painel');
 })();

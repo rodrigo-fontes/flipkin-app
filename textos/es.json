@@ -2124,6 +2124,10 @@
         "aceite": {
           "t": "Aviso de los términos",
           "intro": "Para seguir usando FlipKin, necesitas aceptar los términos y la política. ¿Ahora no? Toca Salir y vuelve cuando quieras."
+        },
+        "admin": {
+          "t": "Panel del dueño",
+          "intro": "Aquí el dueño sigue la app y la marca. Usa las dos pestañas de arriba."
         }
       },
       "item": {
@@ -2490,8 +2494,17 @@
         "f_senha": {
           "t": "Contraseña",
           "d": "En Mi perfil, toca Definir contraseña (o Cambiar contraseña). La contraseña necesita 12 caracteres o más y el medidor debe llegar a Buena; mientras no llegue, Guardar queda apagado y el texto bajo el medidor dice qué falta (rojo: corta o rechazada; ámbar: aceptable, alarga la frase). Toca Mostrar, dentro del campo, para ver lo que escribiste. No hacen falta símbolos: una frase larga sirve. La app revisa en tu aparato; el servidor además comprueba si se filtró, sin guardar ni mostrar nunca la contraseña. La contraseña es opcional: el enlace por correo y Google siguen funcionando."
+        },
+        "ad_painel": {
+          "t": "Pestaña Panel",
+          "d": "Muestra invitaciones, registros, salud y uso del servidor. Carga los datos solo mientras la pestaña está abierta."
+        },
+        "ad_marca": {
+          "t": "Pestaña Marca y Press Kit",
+          "d": "Reúne el manual de marca, el estudio de piezas y los archivos de prensa. Carga por separado del Panel."
         }
-      }
+      },
+      "abrir_admin": "Ayuda sobre las pestañas del panel"
     },
     "cartucho_pg": {
       "neste": "EN ESTE PLAN",
