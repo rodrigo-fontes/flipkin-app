@@ -77,7 +77,9 @@ input[aria-invalid=true]{border-color:var(--coral)}
 .marca-subnav{display:flex;flex-wrap:wrap;gap:8px}
 .btn-subaba{min-height:34px;padding:0 12px;border:1px solid var(--lc);border-radius:8px;background:transparent;color:var(--tx);font:10px var(--pixel);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
 .btn-subaba.ativa{background:var(--lc);color:var(--noite);border-color:var(--lc);font-weight:700}
-.marca-conteudo{display:grid;gap:18px}
+.marca-conteudo{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.marca-conteudo .grade.larga{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}   /* #1355: cabe em 320 px */
+.marca-acoes{display:flex;flex-wrap:wrap;gap:6px}.marca-acoes .btn{flex:1 1 auto;min-width:0;max-width:100%;text-align:center}   /* #1355: botões quebram de linha dentro do quadro */
 .paleta-admin{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
 .amostra-cor{background:rgba(0,0,0,.25);border:1px solid var(--linha);border-radius:10px;overflow:hidden;cursor:pointer;display:grid;grid-template-rows:48px auto}
 .amostra-cor:hover{border-color:var(--am)}

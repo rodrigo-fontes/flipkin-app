@@ -2,9 +2,9 @@
 // no git deste repositório desde a #254; nasceu do roteiro-de-leitura-bot) carregada dentro do app.
 // Sem pilhas, ele abre de costas, com as 4 pilhas AA na mesa; tocar nelas põe uma de cada vez, a tampa fecha devagar e ele
 // desvira (virarConsole, a animação dele), desligado. O switch OFF/ON dele liga (acorda) e desliga (hiberna) o pet.
-import * as D from './dados.js?v=512ce2d';
-import { t } from './textos.js?v=512ce2d';
-import { $, esc, espera, dica, tirarDica, som } from './ui.js?v=512ce2d';
+import * as D from './dados.js?v=410d8ed';
+import { t } from './textos.js?v=410d8ed';
+import { $, esc, espera, dica, tirarDica, som } from './ui.js?v=410d8ed';
 
 const CSS_PILHAS = `
 .game .costas .tampa{transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity .6s}
@@ -26,8 +26,8 @@ const CSS_PILHAS = `
 .compart .aa.invertida{transform:rotate(180deg)}`;
 const pilhaHTML = () => `<div class="aa" role="button" tabindex="0" aria-label="${esc(t('app.pilhas.pilha'))}"><span class="rot"><b>AA</b><i></i><span>FLIPKIN 1.5V</span></span><span class="base"></span></div>`;
 
-import { esperaTela } from './espera_tela.mjs?v=512ce2d';
-import { situacaoConsole, definirSituacao, aoCarregar } from './console_carga.mjs?v=512ce2d';
+import { esperaTela } from './espera_tela.mjs?v=410d8ed';
+import { situacaoConsole, definirSituacao, aoCarregar } from './console_carga.mjs?v=410d8ed';
 let f = null, cena = null, ctx = null;   // ctx: { E, salvar, mudou, voltar }
 export function iniciarConsole(contexto) {
   ctx = contexto;
@@ -39,7 +39,7 @@ let consoleRecarregando = () => {};
 let linguaEnviada = '', enviarLingua = () => {};
 function criarConsole() {
   if (f || !ctx) return;
-  f = document.createElement('iframe'); f.className = 'console carregando'; f.title = t('app.abas.console'); f.src = new URL('../console/index.html?v=512ce2d', import.meta.url);
+  f = document.createElement('iframe'); f.className = 'console carregando'; f.title = t('app.abas.console'); f.src = new URL('../console/index.html?v=410d8ed', import.meta.url);
   // #1138: pronto só depois do load e com a página do console rodando; falha (ou demora demais) mostra mensagem.
   const marcar = (sit) => { if (situacaoConsole() === sit) return; definirSituacao(sit); document.body.classList.toggle('console-pronto', sit === 'pronto'); document.body.classList.toggle('console-falhou', sit === 'falhou'); pintarEspera(); if (ctx) ctx.mudou(sit === 'falhou' ? 'falhou' : 'carga'); };
   definirSituacao('carregando'); document.body.classList.remove('console-pronto', 'console-falhou');
@@ -241,4 +241,4 @@ export function relerEstadoDoConsole(motivo) {
   try { if (f && f.contentWindow) f.contentWindow.postMessage({ tipo: 'flipkin-reler-estado', motivo }, location.origin); } catch (e) { /* console ainda não carregou: ele lê o estado na carga */ }
 }
 // O pet pequeno na tira de LCD do Painel usa o mesmo motor da tela de pontos.
-export { quadro, LARGURA } from '../../pets/motor.mjs?v=512ce2d';
+export { quadro, LARGURA } from '../../pets/motor.mjs?v=410d8ed';

@@ -1,6 +1,6 @@
 // FlipKin · Módulo de Marca, Press Kit e Estúdio de Criação para o painel do administrador (#1178).
 // 100% código próprio, sem bibliotecas externas, sem imagens de IA, sem consoles de terceiros e sem PII no git.
-import { esc } from './admin_vis.mjs?v=512ce2d';
+import { esc } from './admin_vis.mjs?v=410d8ed';
 
 export const QR_SITE_PATH = 'M1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM10 0h1v1h-1zM11 0h1v1h-1zM14 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM16 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM8 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM21 10h1v1h-1zM24 10h1v1h-1zM0 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM16 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM1 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM16 12h1v1h-1zM18 12h1v1h-1zM24 12h1v1h-1zM0 13h1v1h-1zM2 13h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM23 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM12 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM0 15h1v1h-1zM2 15h1v1h-1zM7 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM17 15h1v1h-1zM19 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM13 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM8 17h1v1h-1zM13 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM20 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM0 21h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM18 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM17 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM23 22h1v1h-1zM24 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM14 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM0 24h1v1h-1zM1 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM21 24h1v1h-1zM24 24h1v1h-1z';
 
@@ -87,6 +87,12 @@ export function wordmarkSvg({ x = 0, y = 0, tamanho = 64, corTexto = COR.indigo,
     ${barrasSvg(bx, by, hBarra, wBarra, gapBarra, monoBarras)}
   </g>`;
 }
+
+// E-mail impresso no verso do cartão de cada pessoa (#1355); outro nome usa o contato do projeto.
+export const EMAIL_CARTAO = {
+  'Rodrigo Fontes': 'rodrigo@flipkin.com.br',
+  'Andressa Rospirski': 'andressa@flipkin.com.br',
+};
 
 // Modelos dinâmicos de SVG
 export function gerarPostCitacaoSvg({ texto = '', autor = '', obra = '' } = {}) {
@@ -184,7 +190,7 @@ export function gerarCartaoFrenteSvg() {
 }
 
 export function gerarCartaoVersoSvg({ nome = 'Rodrigo Fontes', cargo = 'CRIADOR · FLIPKIN', url = 'www.flipkin.com.br', email = '', tel = '' } = {}) {
-  const mail = email || ['contato', 'flipkin.com.br'].join('@');
+  const mail = email || EMAIL_CARTAO[nome] || 'contato@flipkin.com.br';
   return `<svg xmlns="http://www.w3.org/2000/svg" width="96mm" height="56mm" viewBox="0 0 96 56" role="img" aria-label="Cartão de visita FlipKin — verso (90x50mm com sangria de 3mm)">
   <rect width="96" height="56" fill="${COR.papel}"/>
   <rect x="0" y="0" width="5.2" height="14" fill="${COR.amarelo}"/>
@@ -213,7 +219,7 @@ export function gerarCartaoVersoSvg({ nome = 'Rodrigo Fontes', cargo = 'CRIADOR 
 
 // Assinatura HTML para e-mail
 export function gerarAssinaturaHtml({ nome = 'Rodrigo Fontes', cargo = 'Criador · FlipKin', email = '', tel = '', site = 'www.flipkin.com.br' } = {}) {
-  const mail = email || ['contato', 'flipkin.com.br'].join('@');
+  const mail = email || 'contato@flipkin.com.br';
   return `<table cellpadding="0" cellspacing="0" border="0" style="font-family:Inter,Helvetica,Arial,sans-serif;color:#1d1b3a;font-size:13px;line-height:1.4">
   <tr>
     <td style="padding-right:16px;border-right:3px solid #ffd23f;vertical-align:middle">
@@ -681,7 +687,7 @@ function renderArquivos(est) {
               <text x="210" y="118" text-anchor="middle" font-family="Silkscreen, monospace" font-size="13" letter-spacing="2.2" fill="${COR.indigo}">SISTEMA PORTÁTIL DE LEITURA</text>
             </svg>
           </div>
-          <div style="display:flex;gap:6px">
+          <div class="marca-acoes">
             <button type="button" class="btn peq" data-baixa-oficial="logos/principal-colorida.svg">Baixar SVG</button>
             <button type="button" class="btn peq ghost" data-baixa-oficial="imagens/logos/principal-colorida.png">PNG</button>
           </div>
@@ -695,7 +701,7 @@ function renderArquivos(est) {
               ${wordmarkSvg({ x: 144, y: 82, tamanho: 58, corTexto: COR.papel })}
             </svg>
           </div>
-          <div style="display:flex;gap:6px">
+          <div class="marca-acoes">
             <button type="button" class="btn peq" data-baixa-oficial="logos/horizontal-escura.svg">Baixar SVG</button>
             <button type="button" class="btn peq ghost" data-baixa-oficial="imagens/logos/horizontal-escura.png">PNG</button>
           </div>
@@ -706,7 +712,7 @@ function renderArquivos(est) {
           <div style="background:#3aa6e8;padding:12px;border-radius:8px;margin:8px 0;text-align:center">
             <svg viewBox="0 0 24 16" height="42" shape-rendering="crispEdges">${emblemaGrupo('branco')}</svg>
           </div>
-          <div style="display:flex;gap:6px">
+          <div class="marca-acoes">
             <button type="button" class="btn peq" data-baixa-oficial="logos/simbolo-colorido.svg">Baixar SVG</button>
             <button type="button" class="btn peq ghost" data-baixa-oficial="imagens/logos/simbolo-colorido.png">PNG</button>
           </div>
@@ -720,7 +726,7 @@ function renderArquivos(est) {
               <g transform="translate(64 128) scale(16)" shape-rendering="crispEdges">${emblemaGrupo('colorido')}</g>
             </svg>
           </div>
-          <div style="display:flex;gap:6px">
+          <div class="marca-acoes">
             <button type="button" class="btn peq" data-baixa-oficial="logos/icone-app.svg">Baixar SVG</button>
             <button type="button" class="btn peq ghost" data-baixa-oficial="imagens/logos/icone-app-512.png">PNG</button>
           </div>
@@ -736,7 +742,7 @@ function renderArquivos(est) {
         <div class="cartao mini">
           <strong>Frente + Máscara UV</strong>
           <p class="fraco" style="margin:4px 0 8px">Frente padrão com máscara 100% preta de verniz UV.</p>
-          <div style="display:flex;gap:6px">
+          <div class="marca-acoes">
             <button type="button" class="btn peq" data-baixa-oficial="cartao/cartao-frente-96x56mm.svg">SVG Frente</button>
             <button type="button" class="btn peq ghost" data-baixa-oficial="cartao/cartao-frente-verniz-localizado-96x56mm.svg">SVG Máscara UV</button>
           </div>
@@ -744,7 +750,7 @@ function renderArquivos(est) {
         <div class="cartao mini">
           <strong>Rodrigo Fontes (Criador)</strong>
           <p class="fraco" style="margin:4px 0 8px">Verso oficial com QR Code para www.flipkin.com.br.</p>
-          <div style="display:flex;gap:6px">
+          <div class="marca-acoes">
             <button type="button" class="btn peq" data-baixa-oficial="cartao/cartao-verso-96x56mm.svg">SVG Verso</button>
             <button type="button" class="btn peq ghost" data-baixa-oficial="cartao/cartao-flipkin-90x50mm-sangria3mm.pdf">PDF Gráfica</button>
           </div>
@@ -752,7 +758,7 @@ function renderArquivos(est) {
         <div class="cartao mini">
           <strong>Andressa Rospirski (Leitora Chefe)</strong>
           <p class="fraco" style="margin:4px 0 8px">Verso oficial com QR Code para www.flipkin.com.br.</p>
-          <div style="display:flex;gap:6px">
+          <div class="marca-acoes">
             <button type="button" class="btn peq" data-baixa-oficial="cartao/cartao-andressa-verso-96x56mm.svg">SVG Verso</button>
             <button type="button" class="btn peq ghost" data-baixa-oficial="cartao/cartao-andressa-90x50mm-sangria3mm.pdf">PDF Gráfica</button>
           </div>
