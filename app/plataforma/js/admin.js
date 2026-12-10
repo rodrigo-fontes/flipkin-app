@@ -1,13 +1,14 @@
 // FlipKin · painel do administrador (#652). Página só do dono: o servidor confere o e-mail (ação `admin`); aqui só desenha.
 // Usa a mesma sessão do app (entrar no app primeiro). Atualiza sozinho: ping a cada 10 s, o painel a cada 60 s.
-import * as C from './conta.js?v=e2bdb5b';
-import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=e2bdb5b';
-import { carregarTextos, t } from './textos.js?v=e2bdb5b';
-import { secaoConvites, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=e2bdb5b';
-import { dataCurta } from './convites_vis.mjs?v=e2bdb5b';
-import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=e2bdb5b';
-import { CODIGOS_PAIS } from './paises.mjs?v=e2bdb5b';
-import { logoHtml } from '../marca/logo.mjs?v=e2bdb5b';
+import * as C from './conta.js?v=3a23795';
+import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=3a23795';
+import { carregarTextos, t } from './textos.js?v=3a23795';
+import { secaoConvites, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=3a23795';
+import { dataCurta } from './convites_vis.mjs?v=3a23795';
+import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=3a23795';
+import { CODIGOS_PAIS } from './paises.mjs?v=3a23795';
+import { logoHtml } from '../marca/logo.mjs?v=3a23795';
+import { secaoMarcaAdmin, baixarSvg, baixarPngDeSvg, copiarTexto, copiarHtmlRico, gerarPostCitacaoSvg, gerarPostNovidadeSvg, gerarPostStorySvg, gerarCartaoFrenteSvg, gerarCartaoVersoSvg, gerarAssinaturaHtml } from './admin_presskit.mjs?v=3a23795';
 
 const $ = (s) => document.querySelector(s);
 $('#marca-logo').innerHTML = logoHtml('sem_lema', { lado: true });   // a mesma logo do app (#1066): nome inclinado e quatro barras
@@ -17,6 +18,16 @@ const estado = { painel: null, pings: [], servidorMs: [], redeMs: [], authMs: []
   pais: { busca: '', obras: null, escolha: {}, aviso: '', carregando: false } };   // país do autor (#816)
 const POR_PAGINA = 25;
 const cv = { itens: [], total: 0, carregando: true, erro: false, semPermissao: false, email: '', nome: '', enviando: false, confirmar: false, msg: null, dialogo: null };   // convites (#1048)
+const estadoMarca = {
+  sub: 'manual',
+  modelo: 'citacao',
+  ladoCartao: 'verso',
+  linguaBio: 'pt',
+  citacao: { texto: 'Uma página por dia muda o jeito que você aprende e lembra do que leu.', autor: 'Autor', obra: 'Obra' },
+  novidade: { tag: 'NOVIDADE', linha1: 'Monte seu plano', linha2: 'de leitura em', destaque: 'um minuto.', desc1: 'Registre pelo app ou pelo Telegram e', desc2: 'acompanhe cada capítulo no seu ritmo.' },
+  story: { titulo: 'Leia e estude mais,', destaque: 'se divertindo.', textoChamada: 'Espaço para chamada,', subChamada: 'enquete ou link do app' },
+  cartao: { nome: 'Rodrigo Fontes', cargo: 'CEO · FLIPKIN', url: 'www.flipkin.com.br', email: '', tel: '' },
+};
 
 const chamar = (valor) => painelAdmin(acesso, valor);
 const kpi = (rot, n, sub = '') => `<div class="cartao kpi"><p class="rot">${esc(rot)}</p><p class="n">${esc(n)}</p><p class="sub">${esc(sub)}</p></div>`;
@@ -210,7 +221,198 @@ async function carregarPessoas() {
   desenhar();
 }
 let parou = false;
-function naoDono() { parou = true; const rz = $('#convites-raiz'); if (rz) rz.innerHTML = ''; clearInterval(ping.t); clearInterval(carregarPainel.t); bloqueio('Acesso restrito', 'Esta página é só do administrador. A conta com que você entrou no app precisa ter o e-mail do administrador, confirmado. Entre com esse e-mail e abra a página de novo.'); }
+function naoDono() { parou = true; const rz = $('#convites-raiz'); if (rz) rz.innerHTML = ''; const mr = $('#marca-raiz'); if (mr) mr.innerHTML = ''; clearInterval(ping.t); clearInterval(carregarPainel.t); bloqueio('Acesso restrito', 'Esta página é só do administrador. A conta com que você entrou no app precisa ter o e-mail do administrador, confirmado. Entre com esse e-mail e abra a página de novo.'); }
+
+function obterSvgAtual() {
+  const mod = estadoMarca.modelo;
+  if (mod === 'citacao') return { svg: gerarPostCitacaoSvg(estadoMarca.citacao), nome: 'flipkin-post-citacao.svg', w: 1080, h: 1080 };
+  if (mod === 'novidade') return { svg: gerarPostNovidadeSvg(estadoMarca.novidade), nome: 'flipkin-post-novidade.svg', w: 1080, h: 1080 };
+  if (mod === 'story') return { svg: gerarPostStorySvg(estadoMarca.story), nome: 'flipkin-post-story.svg', w: 1080, h: 1920 };
+  if (mod === 'cartao') {
+    const frente = estadoMarca.ladoCartao === 'frente';
+    return {
+      svg: frente ? gerarCartaoFrenteSvg() : gerarCartaoVersoSvg(estadoMarca.cartao),
+      nome: frente ? 'flipkin-cartao-frente.svg' : 'flipkin-cartao-verso.svg',
+      w: 1000,
+      h: 583,
+    };
+  }
+  return null;
+}
+
+function atualizarPreviewMarca() {
+  const cont = $('#preview-container');
+  if (!cont) return;
+  const mod = estadoMarca.modelo;
+  if (mod === 'citacao') cont.innerHTML = gerarPostCitacaoSvg(estadoMarca.citacao);
+  else if (mod === 'novidade') cont.innerHTML = gerarPostNovidadeSvg(estadoMarca.novidade);
+  else if (mod === 'story') cont.innerHTML = gerarPostStorySvg(estadoMarca.story);
+  else if (mod === 'cartao') {
+    cont.innerHTML = estadoMarca.ladoCartao === 'frente' ? gerarCartaoFrenteSvg() : gerarCartaoVersoSvg(estadoMarca.cartao);
+  } else if (mod === 'assinatura') {
+    cont.innerHTML = `<div style="background:#fff;padding:24px;border-radius:10px;display:inline-block">${gerarAssinaturaHtml({ ...estadoMarca.cartao, site: 'www.flipkin.com.br' })}</div>`;
+  }
+}
+
+function ligarAcoesMarca(raiz) {
+  raiz.querySelectorAll('.btn-subaba').forEach((btn) => {
+    btn.onclick = () => { estadoMarca.sub = btn.dataset.sub; desenharMarca(); };
+  });
+  raiz.querySelectorAll('[data-modelo]').forEach((btn) => {
+    btn.onclick = () => { estadoMarca.modelo = btn.dataset.modelo; desenharMarca(); };
+  });
+  raiz.querySelectorAll('[data-lado]').forEach((btn) => {
+    btn.onclick = () => { estadoMarca.ladoCartao = btn.dataset.lado; desenharMarca(); };
+  });
+  raiz.querySelectorAll('[data-lingua]').forEach((btn) => {
+    btn.onclick = () => { estadoMarca.linguaBio = btn.dataset.lingua; desenharMarca(); };
+  });
+
+  const bind = (id, obj, prop, fn) => {
+    const el = $(id);
+    if (!el) return;
+    el.oninput = () => {
+      obj[prop] = el.value;
+      if (fn) fn();
+      atualizarPreviewMarca();
+    };
+  };
+
+  bind('#ctrl-texto', estadoMarca.citacao, 'texto', () => {
+    const cnt = $('#cit-cont');
+    if (cnt) cnt.textContent = estadoMarca.citacao.texto.length;
+  });
+  bind('#ctrl-autor', estadoMarca.citacao, 'autor');
+  bind('#ctrl-obra', estadoMarca.citacao, 'obra');
+
+  bind('#ctrl-tag', estadoMarca.novidade, 'tag');
+  bind('#ctrl-l1', estadoMarca.novidade, 'linha1');
+  bind('#ctrl-l2', estadoMarca.novidade, 'linha2');
+  bind('#ctrl-destaque', estadoMarca.novidade, 'destaque');
+  bind('#ctrl-desc1', estadoMarca.novidade, 'desc1');
+  bind('#ctrl-desc2', estadoMarca.novidade, 'desc2');
+
+  bind('#ctrl-st-tit', estadoMarca.story, 'titulo');
+  bind('#ctrl-st-des', estadoMarca.story, 'destaque');
+  bind('#ctrl-st-c1', estadoMarca.story, 'textoChamada');
+  bind('#ctrl-st-c2', estadoMarca.story, 'subChamada');
+
+  const pRod = $('#preset-rodrigo');
+  if (pRod) {
+    pRod.onclick = () => {
+      estadoMarca.cartao.nome = 'Rodrigo Fontes';
+      estadoMarca.cartao.cargo = 'CRIADOR · FLIPKIN';
+      estadoMarca.cartao.url = 'www.flipkin.com.br';
+      estadoMarca.cartao.email = '';
+      estadoMarca.cartao.tel = '';
+      desenharMarca();
+    };
+  }
+  const pAnd = $('#preset-andressa');
+  if (pAnd) {
+    pAnd.onclick = () => {
+      estadoMarca.cartao.nome = 'Andressa Rospirski';
+      estadoMarca.cartao.cargo = 'LEITORA CHEFE · FLIPKIN';
+      estadoMarca.cartao.url = 'www.flipkin.com.br';
+      estadoMarca.cartao.email = '';
+      estadoMarca.cartao.tel = '';
+      desenharMarca();
+    };
+  }
+
+  bind('#ctrl-cv-nome', estadoMarca.cartao, 'nome');
+  bind('#ctrl-cv-cargo', estadoMarca.cartao, 'cargo');
+  bind('#ctrl-cv-url', estadoMarca.cartao, 'url');
+  bind('#ctrl-cv-email', estadoMarca.cartao, 'email');
+  bind('#ctrl-cv-tel', estadoMarca.cartao, 'tel');
+
+  bind('#ctrl-as-nome', estadoMarca.cartao, 'nome');
+  bind('#ctrl-as-cargo', estadoMarca.cartao, 'cargo');
+  bind('#ctrl-as-email', estadoMarca.cartao, 'email');
+  bind('#ctrl-as-tel', estadoMarca.cartao, 'tel');
+
+  const btnSvg = $('#btn-baixar-svg');
+  if (btnSvg) {
+    btnSvg.onclick = () => {
+      const item = obterSvgAtual();
+      if (item) baixarSvg(item.nome, item.svg);
+    };
+  }
+  const btnPng = $('#btn-baixar-png');
+  if (btnPng) {
+    btnPng.onclick = () => {
+      const item = obterSvgAtual();
+      if (item) baixarPngDeSvg(item.nome.replace(/\.svg$/, '.png'), item.svg, item.w, item.h);
+    };
+  }
+  const btnCopiarSvg = $('#btn-copiar-svg');
+  if (btnCopiarSvg) {
+    btnCopiarSvg.onclick = () => {
+      const item = obterSvgAtual();
+      if (item) copiarTexto(item.svg, btnCopiarSvg);
+    };
+  }
+  const btnAss = $('#btn-copiar-assinatura');
+  if (btnAss) {
+    btnAss.onclick = () => {
+      const html = gerarAssinaturaHtml({ ...estadoMarca.cartao, site: 'www.flipkin.com.br' });
+      copiarHtmlRico(html, btnAss);
+    };
+  }
+  const btnHtml = $('#btn-copiar-html');
+  if (btnHtml) {
+    btnHtml.onclick = () => {
+      const html = gerarAssinaturaHtml({ ...estadoMarca.cartao, site: 'www.flipkin.com.br' });
+      copiarTexto(html, btnHtml);
+    };
+  }
+  const btnImp = $('#btn-imprimir-cartao');
+  if (btnImp) btnImp.onclick = () => window.print();
+
+  raiz.querySelectorAll('[data-copiar]').forEach((el) => {
+    el.onclick = () => copiarTexto(el.dataset.copiar);
+  });
+  raiz.querySelectorAll('[data-copiar-texto]').forEach((btn) => {
+    btn.onclick = () => copiarTexto(btn.dataset.copiarTexto, btn);
+  });
+  raiz.querySelectorAll('[data-baixa-oficial]').forEach((btn) => {
+    btn.onclick = () => {
+      const path = `../docs/press-kit/${btn.dataset.baixaOficial}`;
+      const a = document.createElement('a');
+      a.href = path;
+      a.download = btn.dataset.baixaOficial.split('/').pop();
+      a.click();
+    };
+  });
+}
+
+function desenharMarca() {
+  const raiz = $('#marca-raiz');
+  if (!raiz) return;
+  raiz.innerHTML = secaoMarcaAdmin(estadoMarca);
+  ligarAcoesMarca(raiz);
+}
+
+function trocarAba(aba) {
+  const painelAtivo = aba === 'painel';
+  const conteudo = $('#conteudo');
+  const convites = $('#convites-raiz');
+  const marca = $('#marca-raiz');
+  const abaP = $('#aba-painel');
+  const abaM = $('#aba-marca');
+  if (conteudo) conteudo.hidden = !painelAtivo;
+  if (convites) convites.hidden = !painelAtivo;
+  if (marca) marca.hidden = painelAtivo;
+  if (abaP) {
+    abaP.classList.toggle('ativa', painelAtivo);
+    abaP.setAttribute('aria-selected', painelAtivo ? 'true' : 'false');
+  }
+  if (abaM) {
+    abaM.classList.toggle('ativa', !painelAtivo);
+    abaM.setAttribute('aria-selected', !painelAtivo ? 'true' : 'false');
+  }
+  if (!painelAtivo) desenharMarca();
+}
 
 (async () => {
   if (!acesso) return bloqueio('Entre primeiro', 'Para ver o painel, entre no app com a conta do administrador e volte aqui.');
@@ -218,7 +420,17 @@ function naoDono() { parou = true; const rz = $('#convites-raiz'); if (rz) rz.in
   void BANCOS;
   try { await carregarTextos((navigator.language || 'pt').slice(0, 2)); } catch (e) { /* sem texto, aparece a chave */ }
   $('#atualizar').onclick = () => { ping(false); carregarPainel(); carregarPessoas(); carregarConvites(false); };
+  const abaP = $('#aba-painel'), abaM = $('#aba-marca');
+  if (abaP) abaP.onclick = () => { window.location.hash = '#painel'; trocarAba('painel'); };
+  if (abaM) abaM.onclick = () => { window.location.hash = '#marca'; trocarAba('marca'); };
+  window.addEventListener('hashchange', () => {
+    const h = (window.location.hash || '').toLowerCase();
+    trocarAba(h === '#marca' || h === '#presskit' || h === '#press-kit' ? 'marca' : 'painel');
+  });
   desenhar();
+  if (['#marca', '#presskit', '#press-kit'].includes((window.location.hash || '').toLowerCase())) {
+    trocarAba('marca');
+  }
   await ping(true);
   if (parou) return;
   await Promise.all([ping(), carregarPainel(), carregarPessoas(), carregarConvites(false)]);
