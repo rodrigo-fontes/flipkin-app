@@ -295,10 +295,13 @@ function textoDiag() {
 addEventListener('error', (e) => diag('erro js', { msg: String(e.message || '').slice(0, 120), linha: e.lineno }));
 addEventListener('unhandledrejection', (e) => diag('erro promessa', { msg: String((e.reason && e.reason.message) || e.reason || '').slice(0, 120) }));
 // #1330: console guardado no estojo = silêncio total (bips, cliques, cartucho e voz); o app avisa por mensagem.
-let guardado = false;
+let guardado = false, noEstojo = false, emTroca = false;   // #1347: 'guardado' é o mudo geral (estojo ou troca de cartucho)
 function silenciar(sim) {
-  guardado = !!sim;
+  noEstojo = !!sim; guardado = noEstojo || emTroca;
   if (!guardado) return;
+  calarTudo();
+}
+function calarTudo() {
   [falaAudio, envAudio, tocadorFala].forEach((a) => { try { if (a) a.pause(); } catch (e) { /* nada tocando */ } });
   try { if (audio && audio.state === 'running') audio.suspend(); } catch (e) { /* já parado */ }   // corta o que já estava marcado
 }
@@ -553,6 +556,7 @@ function aplicarLiga(animar) {
   bt.setAttribute('aria-pressed', String(tracaLigada)); bt.setAttribute('aria-label', tracaLigada ? tr('Traça ligada: toque para desligar') : tr('Traça desligada: toque para ligar'));
   palco.classList.toggle('traca-off', !tracaLigada);
   document.documentElement.classList.toggle('traca-off', !tracaLigada);   // o Card esconde o que é só dela
+  if (!tracaLigada) [falaAudio, envAudio, tocadorFala].forEach((a) => { try { if (a) a.pause(); } catch (e) { /* nada tocando */ } });   // #1347: desligada, sem voz
   if (!animar) { game.classList.toggle('desligado', !tracaLigada); return; }
   if (!tracaLigada) {
     boot.abrir({ motivo: 'desligar', gravar: confirmarSwitch, depois: () => {
@@ -566,6 +570,38 @@ function aplicarLiga(animar) {
     boot.abrir({ motivo, gravar: confirmarSwitch, depois: () => { esperandoAcordar = false; contarAcordar(); } });
   }
 }
+// ---------- troca de cartucho (#1347) ----------
+// O console fica em OFF, mudo e inerte; liga sozinho com o cartucho novo e só volta a tudo quando o boot termina.
+const MS_OFF_NA_TROCA = 600, MS_CHAVE_NA_TROCA = 300;   // OFF por menos de 1 s; a chave desliza para ON e então vem o boot
+let ligadaAntes = true, trocaTimer = 0;
+function entrarTroca() {
+  if (emTroca) return;
+  emTroca = true; guardado = true; ligadaAntes = tracaLigada; tracaLigada = false;
+  calarTudo(); calaBalao(); game.classList.remove('perguntando'); game.classList.add('trocando'); aplicarLiga(false);
+}
+function sairTroca() { clearTimeout(trocaTimer); game.classList.remove('trocando'); emTroca = false; guardado = noEstojo; }
+function cancelarTroca() {                                        // a gravação do cartucho falhou: volta como estava
+  if (!emTroca) return;
+  sairTroca(); tracaLigada = ligadaAntes; aplicarLiga(false);
+}
+function ligarComCartucho() {
+  entrarTroca(); clearTimeout(trocaTimer);
+  trocaTimer = setTimeout(() => {
+    if (!emTroca) return;
+    tracaLigada = true; guarda.por('ligada', true); guarda.por('boot', true); aplicarLiga(false);
+    const gravar = ligadaAntes ? relerComBoot : async (de) => (await confirmarSwitch()) && relerComBoot(de);
+    trocaTimer = setTimeout(() => boot.abrir({ motivo: 'cartucho', gravar, depois: sairTroca }), MS_CHAVE_NA_TROCA);
+  }, MS_OFF_NA_TROCA);
+}
+// Desligada ou na troca, nada do aparelho responde (menos a chave e o cartucho, quando desligada; o boot sempre).
+const inerte = (e) => {
+  if (!emTroca && tracaLigada) return;
+  const t = e.target;
+  if (!t || !t.closest || !t.closest('#stage') || t.closest('#boot') || (!emTroca && t.closest('#sLiga, #cartucho'))) return;
+  e.stopImmediatePropagation(); e.preventDefault();
+};
+addEventListener('click', inerte, true);
+addEventListener('pointerdown', inerte, true);
 // ---------- tela de boot (#1250, boot.js) ----------
 // O app (quem traz o iframe) grava o switch no banco e responde 'flipkin-gravado'; sozinho, o console grava só no aparelho.
 function confirmarSwitch() {
@@ -942,6 +978,7 @@ class TocadorFluxo extends TocadorWA {
   }
   async _soltar() {
     if (guardado) this.bloqueado = true;                        // #1330: voz em fluxo não toca do estojo
+    if (typeof tracaLigada !== 'undefined' && !tracaLigada) this.bloqueado = true;   // #1347: desligada, sem voz
     if (this.parado || this.bloqueado) return;
     const c = audio || ctxAudio();
     if (c.state !== 'running') {
@@ -1033,6 +1070,7 @@ function player(cfg) {
       [falaAudio, envAudio].forEach((x) => { if (x && x !== a && !x.paused) x.pause(); });   // um de cada vez
       a.currentTime = 0;
       try {
+        if (typeof tracaLigada !== 'undefined' && !tracaLigada) throw Object.assign(new Error('desligada'), { name: 'NotAllowedError' });   // #1347
         if (guardado) throw Object.assign(new Error('guardado'), { name: 'NotAllowedError' });   // #1330: fica pronta para o ▶
         await a.play();
       }
@@ -1143,15 +1181,17 @@ function etapaEnvio(chave, primeira) {                            // #1221: etap
   etapaTimer = setTimeout(() => { if (etapaAtual !== chave || envio.hidden) return; pintaEtapa(chave, true); anunciar(palavra(chave) + ' · ' + tr('ainda trabalhando…')); }, MS_ETAPA_LENTA);
 }
 const MS_ETAPA_LENTA = 4000, MS_BARRA_CHEIA = 260;
-// #1275: o balão só abre depois que a barra de envio chegou a 100% (evento real: o áudio chegou ao servidor). O que vier antes fica guardado aqui.
-let barraCheia = false, filaBalao = [], barraTimer = 0;
+// #1275/#1347: o balão só abre com a faixa de envio fora da tela (nunca atrás dela). O que vier antes fica guardado aqui.
+let barraCheia = false, filaBalao = [], barraTimer = 0, barraDepois = null;
 const soltarFila = () => { const q = filaBalao; filaBalao = []; q.forEach((fn) => { try { fn(); } catch (e) { /* só o balão */ } }); };
 const semMovimento = () => { try { return matchMedia('(prefers-reduced-motion:reduce)').matches; } catch (e) { return false; } };
-function aposBarra(fn) { if (envio.hidden || barraCheia) fn(); else filaBalao.push(fn); }
-function completarBarra() {                                       // evento 'chegou' (ou o texto, que prova a chegada): 100%, transição curta, e só então o balão
-  if (barraCheia || envio.hidden) { return; }
+function aposBarra(fn) { if (envio.hidden) fn(); else filaBalao.push(fn); }
+function completarBarra(depois) {                                 // evento 'chegou' (ou o texto, que prova a chegada): 100%, transição curta, e só então 'depois'
+  if (envio.hidden) { return; }
+  if (barraCheia) { if (depois) depois(); return; }
+  if (depois) barraDepois = depois;                               // um 'chegou' atrasado não apaga o que o texto pediu
   clearInterval(envioRelogio); clearTimeout(barraTimer);
-  const fim = () => { barraCheia = true; if (emVoo && etapaAtual === 'Enviando…') etapaEnvio('Pensando…'); soltarFila(); };
+  const fim = () => { barraCheia = true; if (emVoo && etapaAtual === 'Enviando…') etapaEnvio('Pensando…'); const d = barraDepois; barraDepois = null; if (d) d(); };
   if (semMovimento()) { envioBarra.style.transition = 'none'; envioBarra.style.width = '100%'; fim(); return; }
   envioBarra.style.transition = ''; envioBarra.style.width = '100%'; barraTimer = setTimeout(fim, MS_BARRA_CHEIA);
 }
@@ -1159,6 +1199,8 @@ function progresso(liga) {
   if (!liga) { clearTimeout(etapaTimer); etapaAtual = ''; }
   clearInterval(envioRelogio);
   pensando = !!liga; document.getElementById('led').classList.toggle('pensa', !!liga);   // "…" na tela e o LED piscando
+  document.getElementById('stage').classList.toggle('com-envio', !!liga);   // #1347: com a faixa na tela não há balão (CSS)
+  barraDepois = null;
   if (!liga) { clearTimeout(barraTimer); envio.hidden = true; envioBarra.style.width = '0'; barraCheia = false; soltarFila(); return; }
   clearTimeout(barraTimer); soltarFila(); barraCheia = false; filaBalao = [];
   envio.hidden = false; envioBarra.style.transition = ''; balao.classList.remove('on'); posBalao(); posEnvio();
@@ -1593,8 +1635,9 @@ async function enviarGravacao(reenvio) {                         // reenvio: { b
         a.addEventListener('play', () => { progresso(false); const ico = document.getElementById('fIco'); ico && ico.setAttribute('d', 'M7 5h4v14H7zM13 5h4v14h-4z'); falandoCom(a); });
         a.addEventListener('pause', () => { const ico = document.getElementById('fIco'); ico && ico.setAttribute('d', 'M8 5l11 7-11 7z'); });
         a.addEventListener('ended', () => { conversando = false; proxFala = 30; });
-        atualizarFita(); completarBarra();                          // #1275: o texto prova que o áudio chegou; o balão espera a barra cheia (texto guardado até lá)
-        aposBarra(() => { if (origem !== conexao) return; mostrarLegenda(ev.texto, 4, true); anunciar(ev.texto); etapaEnvio('Falando…', true); });   // true: a legenda acabou de ser anunciada, 'Falando' não vai colada ao leitor
+        atualizarFita();                                            // #1275: o texto prova que o áudio chegou; o balão espera a faixa sair (texto guardado até lá)
+        aposBarra(() => { if (origem !== conexao) return; mostrarLegenda(ev.texto, 4, true); anunciar(ev.texto); });
+        completarBarra(() => progresso(false));                     // #1347: barra a 100%, a faixa sai e só então o balão
 
       } else if (ev.tipo === 'audio' && fx.tocador && typeof ev.pcm === 'string') {
         if (marcas.primeiro_audio == null) { marcas.primeiro_audio = agoraMs(); diag('primeiro pedaço de voz', { ms: Date.now() - tEnv }); }
@@ -1653,7 +1696,7 @@ async function enviarGravacao(reenvio) {                         // reenvio: { b
     if (falaAudio && falaAudio.pause) falaAudio.pause();
     falaAudio = null; falaQuando = '';
     atualizarFita();
-    completarBarra(); aposBarra(() => etapaEnvio('Falando…'));       // #1221/#1275: a resposta chegou; some quando o áudio começa a tocar (tocarFala volta)
+    completarBarra(() => etapaEnvio('Falando…'));       // #1221/#1275: a resposta chegou; some quando o áudio começa a tocar (tocarFala volta)
     const resp = new Blob([u8], { type: 'audio/wav' });
     guardarFala('1', quando, resp); preBaixando['1'] = quando;
     try { await tocarFala(resp); } finally { progresso(false); }
@@ -1812,7 +1855,7 @@ const fonte = (gerar, vivo) => {
 };
 const hhmm = (d) => d.toLocaleString(loc(), { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
 function aplicar(d, origem) {
-  if (origem === 'api' && typeof d.ligada === 'boolean' && d.ligada !== tracaLigada && !game.classList.contains('boot') && !game.classList.contains('ligando') && !game.classList.contains('desligando')) {
+  if (origem === 'api' && typeof d.ligada === 'boolean' && d.ligada !== tracaLigada && !emTroca && !game.classList.contains('boot') && !game.classList.contains('ligando') && !game.classList.contains('desligando')) {
     tracaLigada = d.ligada; guarda.por('ligada', d.ligada); aplicarLiga(false);   // a chave mudou pelo bot
   }
   const antes = tracaLigada ? guarda.ler('visto') : null;        // desligada: guarda o que aconteceu para quando ela acordar
@@ -1921,6 +1964,7 @@ function avisoCarga(modo, causa) {
   const el = typeof document !== 'undefined' && document.getElementById('avisoCarga'); if (!el) return;
   const txt = document.getElementById('avisoCargaTxt'), bt = document.getElementById('avisoCargaBtn');
   el.hidden = !modo; el.dataset.modo = modo || '';
+  const raiz = document.documentElement; if (raiz) raiz.classList.toggle('com-aviso', !!modo);   // #1347: nenhum balão por baixo da caixa
   bt.hidden = modo !== 'falha';
   if (modo === 'curta') txt.textContent = tr('Carregando o console…');
   else if (modo === 'longa') txt.textContent = tr('Esse cartucho está pedindo um sopro. Ainda estou tentando; é só esperar um pouco.');
@@ -2003,10 +2047,15 @@ addEventListener('message', (e) => {
   if (e.origin !== location.origin || !e.data || e.data.tipo !== 'flipkin-layout') return;
   document.documentElement.classList.toggle('app-largo', e.data.largo === true);
 });
+// #1347: o app avisa quando começa (e se desiste de) uma troca de cartucho.
+addEventListener('message', (e) => {
+  if (e.origin !== location.origin || !e.data || e.data.tipo !== 'flipkin-troca') return;
+  if (e.data.ativa === true) entrarTroca(); else cancelarTroca();
+});
 addEventListener('message', (e) => {
   if (e.origin !== location.origin || !e.data || e.data.tipo !== 'flipkin-reler-estado') return;
   teste = null; if (consulta) consulta.abort(), consulta = null;
-  if (e.data.motivo === 'cartucho' && tracaLigada) boot.abrir({ motivo: 'cartucho', gravar: relerComBoot }); else carregar();
+  if (e.data.motivo === 'cartucho') ligarComCartucho(); else carregar();
 });
 document.getElementById('bAtu').addEventListener('click', () => { teste = null; carregar(); });
 // #1248: "Tentar de novo" do aviso repete a leitura do começo (cancela a espera anterior; sem consulta duplicada).

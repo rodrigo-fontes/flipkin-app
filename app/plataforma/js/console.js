@@ -2,9 +2,9 @@
 // no git deste repositório desde a #254; nasceu do roteiro-de-leitura-bot) carregada dentro do app.
 // Sem pilhas, ele abre de costas, com as 4 pilhas AA na mesa; tocar nelas põe uma de cada vez, a tampa fecha devagar e ele
 // desvira (virarConsole, a animação dele), desligado. O switch OFF/ON dele liga (acorda) e desliga (hiberna) o pet.
-import * as D from './dados.js?v=bff1f55';
-import { t } from './textos.js?v=bff1f55';
-import { $, esc, espera, dica, tirarDica, som } from './ui.js?v=bff1f55';
+import * as D from './dados.js?v=512ce2d';
+import { t } from './textos.js?v=512ce2d';
+import { $, esc, espera, dica, tirarDica, som } from './ui.js?v=512ce2d';
 
 const CSS_PILHAS = `
 .game .costas .tampa{transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity .6s}
@@ -26,8 +26,8 @@ const CSS_PILHAS = `
 .compart .aa.invertida{transform:rotate(180deg)}`;
 const pilhaHTML = () => `<div class="aa" role="button" tabindex="0" aria-label="${esc(t('app.pilhas.pilha'))}"><span class="rot"><b>AA</b><i></i><span>FLIPKIN 1.5V</span></span><span class="base"></span></div>`;
 
-import { esperaTela } from './espera_tela.mjs?v=bff1f55';
-import { situacaoConsole, definirSituacao, aoCarregar } from './console_carga.mjs?v=bff1f55';
+import { esperaTela } from './espera_tela.mjs?v=512ce2d';
+import { situacaoConsole, definirSituacao, aoCarregar } from './console_carga.mjs?v=512ce2d';
 let f = null, cena = null, ctx = null;   // ctx: { E, salvar, mudou, voltar }
 export function iniciarConsole(contexto) {
   ctx = contexto;
@@ -39,7 +39,7 @@ let consoleRecarregando = () => {};
 let linguaEnviada = '', enviarLingua = () => {};
 function criarConsole() {
   if (f || !ctx) return;
-  f = document.createElement('iframe'); f.className = 'console carregando'; f.title = t('app.abas.console'); f.src = new URL('../console/index.html?v=bff1f55', import.meta.url);
+  f = document.createElement('iframe'); f.className = 'console carregando'; f.title = t('app.abas.console'); f.src = new URL('../console/index.html?v=512ce2d', import.meta.url);
   // #1138: pronto só depois do load e com a página do console rodando; falha (ou demora demais) mostra mensagem.
   const marcar = (sit) => { if (situacaoConsole() === sit) return; definirSituacao(sit); document.body.classList.toggle('console-pronto', sit === 'pronto'); document.body.classList.toggle('console-falhou', sit === 'falhou'); pintarEspera(); if (ctx) ctx.mudou(sit === 'falhou' ? 'falhou' : 'carga'); };
   definirSituacao('carregando'); document.body.classList.remove('console-pronto', 'console-falhou');
@@ -128,6 +128,8 @@ export async function mostrarConsole(comDica = true) {
   // O console de hoje tem páginas (o aparelho e as antigas Card, Mapa e Painel, escondidas aqui): volta sempre ao aparelho.
   const aoAparelho = () => { try { f.contentWindow.ir(0, false); } catch (e) { /* ainda carregando */ } };
   if (voltou) { aoAparelho(); setTimeout(aoAparelho, 350); }   // de novo depois do redimensionar do app de hoje
+  // #1347: cartucho trocado com o console fora de vista: o boot guardado roda agora, quando ele aparece.
+  if (bootPendente && ctx.E.console.pilhas) { const m = bootPendente; bootPendente = null; carregado().then(() => relerEstadoDoConsole(m)); }
   if (ctx.E.console.pilhas) return;
   await carregado(); if (ctx.E.console.pilhas || f.classList.contains('fora')) return;
   costasSemAnimar(); await espera(60);
@@ -181,7 +183,6 @@ async function porPilhas() {
 export async function tirarPilhas() {
   criarConsole();
   f.classList.remove('fora'); await carregado();
-  if (bootPendente) { const m = bootPendente; bootPendente = null; relerEstadoDoConsole(m); }
   const jogo = f.contentDocument.querySelector('.game');
   if (!jogo.classList.contains('verso')) { f.contentWindow.virarConsole(); await espera(1200); }
   const { comp, mesa } = montar(true); cena.ocupado = true;
@@ -230,9 +231,14 @@ export async function trocarCartucho(svg) {
 // o app avisa o iframe para reler só o estado (sem recarregar a página). O console responde 'flipkin-estado-relido' quando terminou.
 // motivo 'cartucho' pede a tela de boot (#1250). Com o console fora de vista, o boot fica guardado para quando ele aparecer.
 let bootPendente = null;
+// #1347: começo (e desistência) da troca: o console fica em OFF, mudo e inerte até o boot do cartucho novo.
+export function trocaNoConsole(ativa) {
+  if (!ativa) bootPendente = null;
+  try { if (f && f.contentWindow && ctx && ctx.E.console.pilhas) f.contentWindow.postMessage({ tipo: 'flipkin-troca', ativa }, location.origin); } catch (e) { /* console ainda não carregou */ }
+}
 export function relerEstadoDoConsole(motivo) {
   if (motivo && (!f || f.classList.contains('fora'))) { bootPendente = motivo; motivo = undefined; }
   try { if (f && f.contentWindow) f.contentWindow.postMessage({ tipo: 'flipkin-reler-estado', motivo }, location.origin); } catch (e) { /* console ainda não carregou: ele lê o estado na carga */ }
 }
 // O pet pequeno na tira de LCD do Painel usa o mesmo motor da tela de pontos.
-export { quadro, LARGURA } from '../../pets/motor.mjs?v=bff1f55';
+export { quadro, LARGURA } from '../../pets/motor.mjs?v=512ce2d';
