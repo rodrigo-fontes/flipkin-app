@@ -1303,3 +1303,5 @@ blockquote.citacao p{margin:0}
 .sn-oculto{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0;padding:0}
 .cc-relogio{color:var(--lc);display:flex;justify-content:center}
 @media (prefers-reduced-motion:reduce){.sn-barra i{transition:none}}
+
+.aviso-leitura{position:static;margin:0 0 12px;padding:10px 12px;border:2px solid #ff8fa3;border-radius:8px;background:#4a1022;color:#ffe9ee;font:13px/1.45 var(--corpo,inherit);overflow-wrap:anywhere}   /* #1272: no fluxo da tela, rola junto, não cobre cartão nem botão */
