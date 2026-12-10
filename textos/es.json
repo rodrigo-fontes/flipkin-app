@@ -1217,6 +1217,8 @@
       "erro_desligar": "No pude hablar con Telegram ahora. Sigue conectado. Inténtalo de nuevo."
     },
     "ajustes": {
+      "atalho": "Ajustes",
+      "atalho_dica": "Ajustes: idioma, meta, avisos y cuenta",
       "carregando": "Cargando tus ajustes…",
       "titulo": "Ajustes",
       "sub": "Mascota, idioma, Telegram y tus datos",
@@ -2383,7 +2385,7 @@
         },
         "g_menu": {
           "t": "Menú",
-          "d": "La barra con Panel, Estantería, Repisa y Mapa lleva a cada parte de la app. En el móvil, Más guarda Mural, Notas, Logros y Ajustes; en el ordenador están en el menú lateral."
+          "d": "La barra con Panel, Estantería, Repisa y Mapa lleva a cada parte de la app. El engranaje en la parte superior de cada pantalla abre los Ajustes (también están en Más). En el móvil, Más guarda Mural, Notas, Logros y Ajustes; en el ordenador están en el menú lateral."
         },
         "g_conta": {
           "t": "Tu cuenta",

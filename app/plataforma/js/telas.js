@@ -1,17 +1,17 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=ba5d7e7';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=ba5d7e7';
-import * as D from './dados.js?v=ba5d7e7';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=ba5d7e7';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=ba5d7e7';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=ba5d7e7';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=ba5d7e7';
-import { animacoesLigadas } from './animacoes.mjs?v=ba5d7e7';
-import { sonsLigados } from './sons.mjs?v=ba5d7e7';
-import { esc } from './ui.js?v=ba5d7e7';
-import { logoHtml } from '../marca/logo.mjs?v=ba5d7e7';
-import { esperaTela } from './espera_tela.mjs?v=ba5d7e7';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=de6ada7';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=de6ada7';
+import * as D from './dados.js?v=de6ada7';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=de6ada7';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=de6ada7';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=de6ada7';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=de6ada7';
+import { animacoesLigadas } from './animacoes.mjs?v=de6ada7';
+import { sonsLigados } from './sons.mjs?v=de6ada7';
+import { esc } from './ui.js?v=de6ada7';
+import { logoHtml } from '../marca/logo.mjs?v=de6ada7';
+import { esperaTela } from './espera_tela.mjs?v=de6ada7';
 
 // #1324: o campo de data (ex.: "Quero terminar até") abre o seletor ao clique ou toque em qualquer ponto dele.
 // showPicker() pede o seletor nativo; sem ele (ou se o navegador recusar), o campo só ganha o foco, como antes. Rótulo e teclado não mudam.
@@ -25,14 +25,14 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const c = e.target && e.target.closest ? e.target.closest('input[type="date"].lcdin') : null;
   if (c && !c.disabled && !c.readOnly) abrirSeletorData(c);
 });
-import * as R from './roteiro_rascunho.mjs?v=ba5d7e7';
-import { LUGAR_OK } from './falha_codigo.mjs?v=ba5d7e7';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=ba5d7e7';
-import { ESPECIES } from '../../pets/especies.mjs?v=ba5d7e7';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=ba5d7e7';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=ba5d7e7';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=ba5d7e7';
-import { VERSAO_APP } from './versoes.mjs?v=ba5d7e7';
+import * as R from './roteiro_rascunho.mjs?v=de6ada7';
+import { LUGAR_OK } from './falha_codigo.mjs?v=de6ada7';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=de6ada7';
+import { ESPECIES } from '../../pets/especies.mjs?v=de6ada7';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=de6ada7';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=de6ada7';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=de6ada7';
+import { VERSAO_APP } from './versoes.mjs?v=de6ada7';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -168,6 +168,7 @@ const CORES = ['#e85a3c', '#b5651d', '#3aa6e8', '#ffd23f', '#5b3fc4', '#4fae32',
 export const corDe = (id) => { let h = 0; for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return CORES[h % CORES.length]; };
 export const especie = (id) => ESPECIES.find((e) => e.id === id) || ESPECIES[0];
 const EMBLEMA = '<svg viewBox="0 0 24 16" width="28" height="19" aria-hidden="true" style="shape-rendering:crispEdges"><rect x="0" y="13" width="24" height="3" fill="#3aa6e8"/><rect x="1" y="3" width="10" height="11" fill="#fdfaf0"/><rect x="13" y="3" width="10" height="11" fill="#fdfaf0"/><rect x="11" y="2" width="2" height="13" fill="#e85a3c"/><rect x="20" y="0" width="1" height="3" fill="#ffd23f"/><rect x="19" y="1" width="3" height="1" fill="#ffd23f"/></svg>';
+export const ICONES16 = {};
 export const ICONES = {
   painel: 'M7 0h2v10H7zM4 2h2v8H4zM1 4h2v6H1z',
   estante: 'M1 1h3v8H1zM5 1h3v8H5zM0 9h10v1H0z',
@@ -180,7 +181,6 @@ export const ICONES = {
   mural: 'M1 2h3v3H3v1H2v1H1zM6 2h3v3H8v1H7v1H6z',
   notas: 'M2 0h6v10H2zM3 2v1h4V2zM3 4v1h4V4zM3 6v1h3V6z',
   conquistas: 'M2 0h6v4H7v1H6v2h2v2H2V7h2V5H3V4H2zM0 1h2v2H0zM8 1h2v2H8z',
-  ajustes: 'M4 0h2v2h2v2h2v2H8v2H6v2H4V8H2V6H0V4h2V2h2zM4 4v2h2V4z',
   estojo: 'M3 1h4v1H3zM1 3h8v6H1zM2 5v1h6V5z',
   console: 'M2 0h6v10H2zM3 1v4h4V1zM3 7h1v1H3zM6 6h1v1H6zM5 7h1v1H5z',
   chama: 'M4 0h2v2h1v1h1v1h1v5H8v1H7v1H3V9H2V8H1V4h1V3h1V2h1z',
@@ -206,7 +206,18 @@ export const ICONES = {
   adicionar: 'M4 1h2v3h3v2H6v3H4V6H1V4h3z',
   pessoa: 'M3 0h4v1h1v3H7v1H3V4H2V1h1zM1 6h8v1h1v3H0V7h1z',
 };
-export const icone = (k, cor) => `<svg viewBox="0 0 10 10" aria-hidden="true"><path fill="${cor}" fill-rule="evenodd" d="${ICONES[k]}"/></svg>`;
+// Engrenagem (#1260), 16x16 num tom só: retângulos [x,y,w,h] cheios, menos o furo central (cortes na cor do fundo). Vira um caminho de pixels sem sobreposição.
+const caminhoPixels = (cheios, furo, n = 16) => {
+  const g = Array.from({ length: n }, () => Array(n).fill(false));
+  for (const [x, y, w, h] of cheios) for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) g[j][i] = true;
+  const [fx, fy, fw, fh] = furo;
+  for (let j = fy; j < fy + fh; j++) for (let i = fx; i < fx + fw; i++) g[j][i] = false;
+  let d = '';
+  g.forEach((lin, j) => { let i = 0; while (i < n) { if (!lin[i]) { i++; continue; } let k = i; while (k < n && lin[k]) k++; d += `M${i} ${j}h${k - i}v1H${i}z`; i = k; } });
+  return d;
+};
+ICONES16.ajustes = caminhoPixels([[7, 1, 2, 3], [7, 12, 2, 3], [1, 7, 3, 2], [12, 7, 3, 2], [2, 2, 2, 2], [12, 2, 2, 2], [2, 12, 2, 2], [12, 12, 2, 2], [3, 4, 10, 8], [4, 3, 8, 10]], [6, 6, 4, 4]);
+export const icone = (k, cor) => (ICONES16[k] ? `<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="${cor}" d="${ICONES16[k]}"/></svg>` : `<svg viewBox="0 0 10 10" aria-hidden="true"><path fill="${cor}" fill-rule="evenodd" d="${ICONES[k]}"/></svg>`);
 // Roteiro de estudo (#471): ' · ESTUDO Cálculo I · Engenharia · 2027.1' para o subtítulo; vazio no roteiro de leitura.
 const rotuloEstudo = (r) => (r.tipo === 'estudo' ? ' · ' + t('app.roteiro.estudo_tag') + ' ' + [r.materia, r.curso, r.semestre].filter(Boolean).join(' · ') : '');
 const nomeRoteiro = (r) => r.nome || t('app.roteiro.sem_nome');
@@ -232,12 +243,14 @@ export function dadosCartucho(E, r, textos) {
     lingua: textos.lingua, textos: textos.catalogo };
 }
 
-export function topo(E, titulo, sub, voltar) {
+// Ajustes à vista (#1260): engrenagem fixa no canto direito do cabeçalho de toda tela, em todo aparelho. Acesa (amarelo) quando a tela é a de Ajustes.
+const engrenagem = (acesa) => `<button class="engrenagem${acesa ? ' acesa' : ''}" data-acao="sub" data-arg="ajustes"${acesa ? ' aria-current="page"' : ''} aria-label="${esc(t('app.ajustes.atalho'))}" title="${esc(t('app.ajustes.atalho_dica'))}">${icone('ajustes', acesa ? '#ffd23f' : '#c9c2ff')}</button>`;
+export function topo(E, titulo, sub, voltar, emAjustes = false) {
   if (forma === 'web' && voltar === 'mais') voltar = null;   // na web, Mural, Notas, Conquistas e Ajustes estão no menu
   return `<header class="topo"><div class="t">${voltar ? `<button class="voltar" data-acao="ir" data-arg="${voltar}" aria-label="${esc(t('app.geral.voltar'))}">‹</button>` : EMBLEMA}
     <div><h1>${esc(titulo)}</h1>${sub ? `<small>${esc(sub)}</small>` : ''}</div></div>
     <div class="acoes"><button class="ajuda" id="ajuda" data-acao="ajuda" aria-label="${esc(t('app.tutorial.abrir'))}" title="${esc(t('app.tutorial.abrir'))}">?</button>
-    ${forma === 'web' ? '' : consoleChip(E) + contaChip(E)}</div></header>`;   // na web o botão fica na barra lateral: o console cobre o canto de cima
+    ${forma === 'web' ? '' : consoleChip(E) + contaChip(E)}${engrenagem(emAjustes)}</div></header>`;   // na web o botão fica na barra lateral: o console cobre o canto de cima
 }
 
 // Menu. Celular: a barra de baixo (o estojo ou a aba Console primeiro, e o Mais com Mural, Notas, Conquistas e Ajustes).
@@ -1190,7 +1203,7 @@ function ajustes(E) {
       <textarea id="diagTxtApp" class="aj-diag" readonly hidden rows="6" aria-label="${esc(t('app.ajustes.diag_caixa'))}"></textarea>` : ''}
       ${linhaInfo('mais', t('app.ajustes.versao'), 'v' + VERSAO_APP, 'versaoDoApp')}
       <details class="aj-instalar"><summary>${ico('baixar', '#c9c2ff')}<span class="aj-txt"><b>${esc(t('app.instalar.titulo'))}</b></span>${chevron}</summary><p class="fraco">${esc(t('app.instalar.texto'))}</p></details></section>`;
-  return topo(E, t('app.ajustes.titulo'), nome, 'mais') + `<div class="miolo aj">
+  return topo(E, t('app.ajustes.titulo'), nome, 'mais', true) + `<div class="miolo aj">
     ${heroi}
     ${assistente}
     <div class="aj-grade">

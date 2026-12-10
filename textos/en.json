@@ -1217,6 +1217,8 @@
       "erro_desligar": "I couldn’t reach Telegram right now. It stays connected. Please try again."
     },
     "ajustes": {
+      "atalho": "Settings",
+      "atalho_dica": "Settings: language, goal, alerts and account",
       "carregando": "Loading your settings…",
       "titulo": "Settings",
       "sub": "Pet, language, Telegram and your data",
@@ -2383,7 +2385,7 @@
         },
         "g_menu": {
           "t": "Menu",
-          "d": "The bar with Dashboard, Bookshelf, Rack and Map takes you to each part of the app. On the phone, More holds Wall, Notes, Achievements and Settings; on the computer they are in the side menu."
+          "d": "The bar with Dashboard, Bookshelf, Rack and Map takes you to each part of the app. The gear at the top of every screen opens Settings (they are also in More). On the phone, More holds Wall, Notes, Achievements and Settings; on the computer they are in the side menu."
         },
         "g_conta": {
           "t": "Your account",

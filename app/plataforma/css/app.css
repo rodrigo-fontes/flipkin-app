@@ -384,7 +384,9 @@ textarea.lcdin{height:auto;padding:10px 12px;resize:vertical}
 .tut-nav .tut-prox{background:#1d1b3a;color:#ffd23f}
 .tut-nav button:focus-visible{outline:2px solid #e85a3c;outline-offset:2px}
 .ajuda{width:36px;height:36px;border-radius:10px;border:0;background:var(--tinta);color:var(--am);font:13px var(--pixel)}
-.topo .acoes{display:flex;gap:8px}
+.topo .acoes{display:flex;gap:8px;align-items:center}
+.engrenagem{flex:none;width:44px;height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:10px;background:var(--tinta);cursor:pointer}   /* #1260 */
+.engrenagem svg{width:24px;height:24px;shape-rendering:crispEdges}.engrenagem:focus-visible{outline:2px solid #e85a3c;outline-offset:2px}.engrenagem.acesa{box-shadow:inset 0 0 0 2px #ffd23f}
 @media (prefers-reduced-motion:reduce){.tut-holofote{transition:none}.dica-retro .seta{animation:none}}
 /* escondido, o console guarda a largura da coluna (mais largo, o app de hoje troca de página e mostra o Card) */
 @media (min-width:1100px){iframe.console.fora{left:auto;right:0;width:400px}}
@@ -895,6 +897,13 @@ blockquote.citacao p{margin:0}
   .topo .cons-estado{max-width:none;justify-content:center;width:36px;height:36px;border-radius:10px;background:var(--tinta)}
   .topo .cons-estado span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .topo .cons-estado i{width:12px;height:12px}
+}
+/* #1260: em 300 a 360 px a barra aperta: sem nome no chip (só o selo; o nome fica no aria-label), gaps menores e o título ganha o espaço que sobra */
+@media (max-width:360px){
+  .topo{padding-left:10px;padding-right:10px;gap:6px}
+  .topo .acoes{gap:4px}
+  .topo .conta-nome{display:none}
+  .topo .conta-chip{padding:4px 6px;gap:4px}
 }
 
 /* Capinha em 3D (#778), aprovada pelo Rodrigo em protótipo (07/12): caixa de plástico roxo claro translúcido, tampa com dobradiça, degrau na lateral
