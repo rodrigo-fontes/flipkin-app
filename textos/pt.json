@@ -896,6 +896,7 @@
       "ano": "Ano: {ano}",
       "sinopse_carregando": "Buscando a sinopse…",
       "sinopse_vazia": "Sem sinopse nas bases consultadas.",
+      "sinopse_vazia_ia": "Nem as bases consultadas nem a IA trouxeram uma sinopse deste livro.",
       "sinopse_titulo": "Sinopse",
       "sinopse_expandir": "Ler a sinopse completa",
       "capa_errada": "Não é essa capa",

@@ -896,6 +896,7 @@
       "ano": "Year: {ano}",
       "sinopse_carregando": "Looking up the synopsis…",
       "sinopse_vazia": "No synopsis in the databases searched.",
+      "sinopse_vazia_ia": "Neither the databases searched nor the AI had a synopsis for this book.",
       "sinopse_titulo": "Synopsis",
       "sinopse_expandir": "Read the full synopsis",
       "capa_errada": "Not this cover",

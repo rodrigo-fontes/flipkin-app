@@ -1,24 +1,24 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=1061785';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=1061785';
-import * as D from './dados.js?v=1061785';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=1061785';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=1061785';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=1061785';
-import { animacoesLigadas } from './animacoes.mjs?v=1061785';
-import { sonsLigados } from './sons.mjs?v=1061785';
-import { esc } from './ui.js?v=1061785';
-import { logoHtml } from '../marca/logo.mjs?v=1061785';
-import { esperaTela } from './espera_tela.mjs?v=1061785';
-import * as R from './roteiro_rascunho.mjs?v=1061785';
-import { LUGAR_OK } from './falha_codigo.mjs?v=1061785';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=1061785';
-import { ESPECIES } from '../../pets/especies.mjs?v=1061785';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=1061785';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=1061785';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=1061785';
-import { VERSAO_APP } from './versoes.mjs?v=1061785';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=ab95b78';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=ab95b78';
+import * as D from './dados.js?v=ab95b78';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=ab95b78';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=ab95b78';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=ab95b78';
+import { animacoesLigadas } from './animacoes.mjs?v=ab95b78';
+import { sonsLigados } from './sons.mjs?v=ab95b78';
+import { esc } from './ui.js?v=ab95b78';
+import { logoHtml } from '../marca/logo.mjs?v=ab95b78';
+import { esperaTela } from './espera_tela.mjs?v=ab95b78';
+import * as R from './roteiro_rascunho.mjs?v=ab95b78';
+import { LUGAR_OK } from './falha_codigo.mjs?v=ab95b78';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=ab95b78';
+import { ESPECIES } from '../../pets/especies.mjs?v=ab95b78';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=ab95b78';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=ab95b78';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=ab95b78';
+import { VERSAO_APP } from './versoes.mjs?v=ab95b78';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -564,7 +564,7 @@ export function fichaExtra(f) {
   if (!f || f.erro) return '';
   const credCapa = f.capa && /^https:\/\//.test(String(f.capa_link || '')) ? `<p class="fraco">${esc(t('app.livro.capa_fonte', { fonte: '\u0000' })).replace('\u0000', `<a href="${esc(f.capa_link)}" target="_blank" rel="noopener noreferrer">${esc(t(f.capa_fonte === 'openlibrary' ? 'app.livro.fonte_openlibrary' : 'app.livro.fonte_google'))}</a>`)}</p>` : '';
   const ano = (f.ano ? `<p class="fraco">${esc(t(f.ano_ia ? 'app.livro.ano_ia' : 'app.livro.ano', { ano: f.ano }))}</p>` : '') + (f.paginas ? `<p class="fraco">${esc(t('app.livro.paginas_ia', { n: num(f.paginas) }))}</p>` : '');
-  if (!f.sinopse) return ano + `<p class="fraco">${esc(t('app.livro.sinopse_vazia'))} ${avisoAceite('ia')}</p>` + credCapa;
+  if (!f.sinopse) return ano + `<p class="fraco">${esc(t(f.ia_consultada ? 'app.livro.sinopse_vazia_ia' : 'app.livro.sinopse_vazia'))} ${avisoAceite('ia')}</p>` + credCapa;
   const nome = esc(t('app.livro.fonte_' + (f.fonte === 'google' ? 'google' : f.fonte === 'ia' ? 'ia' : 'openlibrary')));
   const fonte = /^https:\/\//.test(String(f.link || '')) ? `<a href="${esc(f.link)}" target="_blank" rel="noopener noreferrer">${nome}</a>` : nome;
   return ano + `<p class="rot" style="margin-top:8px">${esc(t('app.livro.sinopse_titulo'))}</p>${sinopseCaixa(f.sinopse)}
