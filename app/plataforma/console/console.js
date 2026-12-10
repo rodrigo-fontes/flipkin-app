@@ -817,6 +817,90 @@ class TocadorWA {
   load() {}
 }
 
+// ---- Voz em fluxo (#1266) ----
+// A função conversa responde em NDJSON quando o pedido leva { fluxo: true }: { tipo:'texto' } assim que a IA pensou, depois
+// { tipo:'audio', taxa, pcm } (PCM 16 bits mono em base64, já com o rádio), por fim { tipo:'fim' } ou { tipo:'erro' }; ou
+// { tipo:'wav', b64 } quando o servidor caiu na síntese inteira. XHR (e não fetch) para manter o evento real de "subiu"
+// (#1221) e ler o texto aos poucos (onprogress). Prazo: msInicio até o 1º byte (o de sempre, 60 s) e, depois, msPausa
+// sem nada chegar. Resposta em JSON (barrada antes da IA, vazio, modo de sempre) volta como no postarJson.
+function postarFluxo(url, cabecalhos, corpo, msInicio, msPausa, aoSubir, aoEvento) {
+  return new Promise((ok, no) => {
+    const x = new XMLHttpRequest(); x.open('POST', url);
+    for (const k of Object.keys(cabecalhos)) x.setRequestHeader(k, cabecalhos[k]);
+    let lido = 0, ultimo = null, ndjson = false, prazo = 0, acabou = false;
+    const parar = (e) => { if (acabou) return; acabou = true; clearTimeout(prazo); no(e); };
+    const armar = (ms) => { clearTimeout(prazo); prazo = setTimeout(() => { try { x.abort(); } catch (e) { /* já fechou */ } parar(new Error(tr('A resposta demorou demais'))); }, ms); };
+    const linhas = (tudo) => {
+      const t = x.responseText || '';
+      while (lido < t.length) {
+        const i = t.indexOf('\n', lido); if (i < 0 && !tudo) break;
+        const fim = i < 0 ? t.length : i, l = t.slice(lido, fim).trim(); lido = fim + 1;
+        if (!l) continue;
+        let ev; try { ev = JSON.parse(l); } catch (e) { continue; }
+        ultimo = ev; try { aoEvento(ev); } catch (e) { diag('erro no evento da voz', { tipo: String(ev && ev.tipo || '').slice(0, 10) }); }
+      }
+    };
+    x.upload.onload = () => { try { aoSubir && aoSubir(); } catch (e) { /* só aviso */ } };
+    x.onreadystatechange = () => { if (x.readyState >= 2 && !ndjson) ndjson = /ndjson/.test(x.getResponseHeader('Content-Type') || ''); };
+    x.onprogress = () => { if (acabou) return; armar(msPausa); if (ndjson) linhas(false); };
+    x.onload = () => {
+      if (acabou) return;
+      if (x.status < 200 || x.status >= 300) { parar(new Error('HTTP ' + x.status)); return; }
+      if (ndjson) { linhas(true); acabou = true; clearTimeout(prazo); ok({ fluxo: true, ultimo: ultimo }); return; }
+      let j; try { j = JSON.parse(x.responseText); } catch (e) { parar(e); return; }
+      acabou = true; clearTimeout(prazo); ok(j);
+    };
+    x.onerror = () => parar(new Error(tr('sem conexão')));
+    armar(msInicio); x.send(corpo);
+  });
+}
+const pcmDeB64 = (b64) => { const bin = atob(b64), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); return u8; };
+function wavDePcm16(pcm, taxa) {                                  // PCM 16 bits mono → WAV (o mesmo cabeçalho do servidor)
+  const h = new DataView(new ArrayBuffer(44)), txt = (o, s) => { for (let i = 0; i < s.length; i++) h.setUint8(o + i, s.charCodeAt(i)); };
+  txt(0, 'RIFF'); h.setUint32(4, 36 + pcm.length, true); txt(8, 'WAVE'); txt(12, 'fmt '); h.setUint32(16, 16, true); h.setUint16(20, 1, true);
+  h.setUint16(22, 1, true); h.setUint32(24, taxa, true); h.setUint32(28, taxa * 2, true); h.setUint16(32, 2, true); h.setUint16(34, 16, true);
+  txt(36, 'data'); h.setUint32(40, pcm.length, true);
+  return new Blob([h.buffer, pcm], { type: 'audio/wav' });
+}
+// Tocador da voz que chega aos pedaços: agenda cada pedaço no Web Audio logo depois do anterior (mesmo contexto e mesma
+// espera de 1,2 s pelo contexto dos #1145/#1200), com um analisador só para a boca. Ao fim vira um TocadorWA comum com a
+// fala inteira, para o ▶ tocar de novo. semLegenda: o texto já está todo no balão desde o evento 'texto'.
+class TocadorFluxo extends TocadorWA {
+  constructor() { super(); this.vivo = true; this.pecas = []; this.taxa = 24000; this.prox = 0; this.fontes = []; this.semLegenda = true; this.comecou = false; this.parado = false; this.bloqueado = false; this.liberando = null; this._fim = new Promise((r) => { this._aoFim = r; }); }
+  async empurrar(b64, taxa) {
+    const u8 = pcmDeB64(b64), n = u8.length >> 1; this.pecas.push(u8); this.taxa = taxa || this.taxa; this.duration += n / this.taxa;
+    if (this.parado || this.bloqueado) return;
+    const c = audio || ctxAudio();
+    if (c.state !== 'running') {
+      if (!this.liberando) this.liberando = Promise.race([c.resume().then(() => { if (c.state !== 'running') throw 0; }), new Promise((_, nao) => setTimeout(nao, 1200))]).catch(() => { this.bloqueado = true; diag('play bloqueado', { estado: c.state }); });
+      await this.liberando; if (this.bloqueado || this.parado) return;
+    }
+    const buf = c.createBuffer(1, n, this.taxa), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (((u8[2 * i] & 255) | (u8[2 * i + 1] << 8)) << 16 >> 16) / 32768;
+    if (!this.an) { try { this.an = c.createAnalyser(); this.an.fftSize = 256; this.an.connect(c.destination); } catch (e) { this.an = null; } }
+    const f = c.createBufferSource(); f.buffer = buf; f.connect(this.an || c.destination);
+    const t = Math.max(c.currentTime + .08, this.prox);
+    if (!this.comecou) { this.comecou = true; this.inicio = t; this.paused = false; clearInterval(this._t); this._t = setInterval(() => this._emit('timeupdate'), 200); diag('tocando', { fluxo: 1 }); this._emit('play'); }
+    f.onended = () => { this.fontes = this.fontes.filter((x) => x !== f); this._acabou(); };
+    f.start(t); this.prox = t + buf.duration; this.fontes.push(f);
+  }
+  _acabou() { if (this.vivo || this.fontes.length || this.paused || !this.comecou || this.fonte) return; this.paused = true; this.pos = 0; clearInterval(this._t); this._emit('ended'); this._emit('pause'); }
+  finalizar() {                                                   // fim do fluxo (ou erro no meio): junta o que chegou
+    const total = this.pecas.reduce((t, p) => t + (p.length & ~1), 0), pcm = new Uint8Array(total);
+    let o = 0; for (const p of this.pecas) { pcm.set(p.subarray(0, p.length & ~1), o); o += p.length & ~1; }
+    if (total) { try { const c = audio || ctxAudio(), n = total >> 1, b = c.createBuffer(1, n, this.taxa), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (((pcm[2 * i] & 255) | (pcm[2 * i + 1] << 8)) << 16 >> 16) / 32768; this.buf = b; this.duration = b.duration; } catch (e) { /* sem contexto: fica só o WAV */ } }
+    this.vivo = false; this._aoFim(); this._acabou();
+    return total ? wavDePcm16(pcm, this.taxa) : null;
+  }
+  play() { if (this.vivo) return this._fim.then(() => super.play()); this.parado = false; return super.play(); }
+  pause() {
+    if (!this.fontes.length) { super.pause(); return; }
+    const fs = this.fontes; this.fontes = []; fs.forEach((f) => { try { f.stop(); } catch (e) { /* já parou */ } });
+    this.parado = true; this.paused = true; this.pos = 0; clearInterval(this._t); this._emit('pause');
+  }
+}
+// ---- fim da voz em fluxo ----
+
 // Monta um player. 1º toque: baixa o áudio (círculo girando, botão travado) e o ▶ fica azul = pronto.
 // 2º toque: toca (o ▶ volta à cor normal); tocando, outro toque pausa. Áudio que acabou de chegar toca direto.
 function player(cfg) {
@@ -896,12 +980,16 @@ const tocarFala = player({ qual: '1', bt: 'fPlay', ico: 'fIco', prog: 'fProg', t
   estado: () => ({ a: falaAudio, q: falaQuando }), guardar: (a, q) => { falaAudio = a; falaQuando = q; },
   aoTocar: (a, f) => {
     atualizarFita();
+    if (a.semLegenda && a.vivo) { falaAte = tick + Math.ceil((a.duration || 4) * 2) + 30; falandoCom(a); return; }   // fluxo (#1266): o balão já está aberto com o texto todo
     // Legenda de desenho animado: o balão já nasce do tamanho da frase inteira, e as palavras aparecem conforme ela fala.
-    balao.innerHTML = String(f.texto || '').split(/\s+/).filter(Boolean).map((w) => '<span class="pl">' + esc_(w) + '</span>').join(' ');
-    balao.classList.add('on', 'legenda'); falaAte = tick + Math.ceil((a.duration || 4) * 2) + 4; requestAnimationFrame(posBalao);
+    mostrarLegenda(f.texto, a.duration);
     falandoCom(a);
   },
   depois: (f) => { guarda.por('falaVista', f.quando); document.getElementById('fNova').hidden = true; } });
+function mostrarLegenda(texto, dur, todo) {
+  balao.innerHTML = String(texto || '').split(/\s+/).filter(Boolean).map((w) => '<span class="pl' + (todo ? ' v' : '') + '">' + esc_(w) + '</span>').join(' ');
+  balao.classList.add('on', 'legenda'); falaAte = tick + Math.ceil((dur || 4) * 2) + (todo ? 30 : 4); requestAnimationFrame(posBalao);
+}
 // Enquanto a voz toca: a boca mexe com o volume e a legenda avança (10 quadros por segundo).
 function legenda(a, tudo) {
   const ps = balao.querySelectorAll('.pl'); if (!ps.length) return;
@@ -916,7 +1004,7 @@ function falandoCom(a) {
     if (!a || a.paused) { pararFalando(a); return; }
     const nv = a.nivel ? a.nivel() : (Math.random() < .55 ? .1 : 0);   // <audio> de reserva: sem volume, mexe aleatório
     bocaAberta = nv > .07 ? 2 : nv > .025 ? 1 : 0;
-    legenda(a);
+    if (a.semLegenda) falaAte = Math.max(falaAte, tick + 6); else legenda(a);
     if (tela2 === null && !document.hidden) { quadro(); pintar(); }   // com a aba escondida não desenha (#846)
   }, 100);
 }
@@ -1317,7 +1405,8 @@ function preaquecerEnvio() {
 function temposDiag() {                                           // #1200: onde o tempo vai (ms entre marcas; só as que existem)
   const m = marcas, d = (a, b) => (m[a] != null && m[b] != null ? Math.round(m[b] - m[a]) : undefined);
   diag('tempos', { bip_ate_mic: d('aperta', 'gum_ini'), getusermedia: d('gum_ini', 'gum_fim'), gravador_start: d('start_pedido', 'start_evento'), aperta_ate_gravando: d('aperta', 'start_evento'),
-    soltar_ate_onstop: d('soltou', 'onstop'), soltar_ate_wav: d('soltou', 'wav_ini'), conversao_wav: d('wav_ini', 'wav_fim'), upload_e_servidor: d('up_ini', 'resposta'), soltar_ate_resposta: d('soltou', 'resposta') });
+    soltar_ate_onstop: d('soltou', 'onstop'), soltar_ate_wav: d('soltou', 'wav_ini'), conversao_wav: d('wav_ini', 'wav_fim'), upload_e_servidor: d('up_ini', 'resposta'), soltar_ate_resposta: d('soltou', 'resposta'),
+    soltar_ate_texto: d('soltou', 'texto'), texto_ate_primeiro_audio: d('texto', 'primeiro_audio'), soltar_ate_primeiro_audio: d('soltou', 'primeiro_audio') });   // #1266: marcas do fluxo
 }
 const FRASE_GUARDADO = 'Não consegui enviar. Veja a conexão e toque em Tentar de novo: seu áudio está guardado.';   // #1200: uma frase só, no balão e na região viva
 function posTentar() {                                            // acompanha resize/rotação (chamado junto com posGrava); só com o botão à vista
@@ -1375,8 +1464,60 @@ async function enviarGravacao(reenvio) {                         // reenvio: { b
     const tEnv = Date.now(); marcas.up_ini = agoraMs(); diag('enviando', { kb: Math.round(b64.length * .75 / 1024) });
     if (origem !== conexao) return;
     const chegou = () => { marcas.up_fim = agoraMs(); if (emVoo && etapaAtual === 'Enviando…') etapaEnvio('Pensando…'); };   // #1221: o áudio chegou ao servidor (evento real do envio)
-    const chamarConversa = () => { const l = ligacao(); return postarJson(l.base + 'conversa', Object.assign({ 'Content-Type': 'application/json' }, cabecalho(l)), JSON.stringify({ lingua: window.linguaConsole ? window.linguaConsole() : 'pt', audio: b64, mime: 'audio/wav' }), 60000, chegou); };
-    let j = await chamarConversa();
+    // #1266: só pede fluxo se o aparelho lê resposta aos poucos; senão, o JSON único de sempre.
+    const emFluxo = typeof postarFluxo === 'function' && typeof ReadableStream === 'function' && typeof XMLHttpRequest === 'function';
+    const fx = { texto: null, tocador: null, wav: null, quando: '' };
+    const aoEvento = (ev) => {
+      if (origem !== conexao || !ev) return;
+      if (ev.tipo === 'texto' && !fx.texto) {
+        fx.texto = ev; marcas.resposta = marcas.texto = agoraMs();
+        diag('resposta', { ms: Date.now() - tEnv, ok: true, fluxo: true, vazio: false, erro: '', codigo: '' });
+        envBlob = wav; if (envAudio) { envAudio.pause(); URL.revokeObjectURL(envAudio.src); } envAudio = null; envQuando = '';
+        fx.quando = ev.quando || new Date().toISOString();
+        dados.ultimaFala = { quando: fx.quando, texto: ev.texto, pergunta: ev.pergunta, estagio: ev.estagio, fase: ev.fase || dados.fase };
+        dados.ultimaPergunta = { quando: fx.quando, texto: ev.pergunta, mime: 'audio/wav' };
+        if (envBlob) guardarFala('enviado', fx.quando, envBlob);
+        if (falaAudio && falaAudio.pause) falaAudio.pause();
+        const a = new TocadorFluxo(); a._info = dados.ultimaFala; fx.tocador = a; falaAudio = a; falaQuando = fx.quando;
+        a.addEventListener('play', () => { progresso(false); const ico = document.getElementById('fIco'); ico && ico.setAttribute('d', 'M7 5h4v14H7zM13 5h4v14h-4z'); falandoCom(a); });
+        a.addEventListener('pause', () => { const ico = document.getElementById('fIco'); ico && ico.setAttribute('d', 'M8 5l11 7-11 7z'); });
+        a.addEventListener('ended', () => { conversando = false; proxFala = 30; });
+        atualizarFita(); mostrarLegenda(ev.texto, 4, true); anunciar(ev.texto);
+        etapaEnvio('Falando…');
+      } else if (ev.tipo === 'audio' && fx.tocador && typeof ev.pcm === 'string') {
+        if (marcas.primeiro_audio == null) { marcas.primeiro_audio = agoraMs(); diag('primeiro pedaço de voz', { ms: Date.now() - tEnv }); }
+        fx.tocador.empurrar(ev.pcm, Number(ev.taxa) || 0);
+      } else if (ev.tipo === 'wav' && typeof ev.b64 === 'string') { if (marcas.primeiro_audio == null) marcas.primeiro_audio = agoraMs(); fx.wav = new Blob([pcmDeB64(ev.b64)], { type: 'audio/wav' }); }
+    };
+    const chamarConversa = () => {
+      const l = ligacao(), url = l.base + 'conversa', cab = Object.assign({ 'Content-Type': 'application/json' }, cabecalho(l));
+      const corpo = JSON.stringify(Object.assign({ lingua: window.linguaConsole ? window.linguaConsole() : 'pt', audio: b64, mime: 'audio/wav' }, emFluxo ? { fluxo: true } : {}));
+      return emFluxo ? postarFluxo(url, cab, corpo, 60000, 20000, chegou, aoEvento) : postarJson(url, cab, corpo, 60000, chegou);
+    };
+    let j;
+    try { j = await chamarConversa(); }
+    catch (e) { if (!fx.texto) throw e; j = { fluxo: true, ultimo: { tipo: 'erro', erro: tr('A voz parou no meio. O texto ficou no balão.') } }; diag('erro conversa', { msg: 'fluxo cortado' }); }   // o texto já chegou: nada de Tentar de novo
+    if (j.fluxo) {                                                // #1266: a resposta veio em fluxo
+      if (origem !== conexao) return;
+      if (!fx.texto) { const e = new Error((j.ultimo && j.ultimo.erro) || 'sem resposta'); e.frase = true; throw e; }
+      const ult = j.ultimo || {};
+      if (fx.wav) {                                               // queda: a voz veio inteira (síntese de sempre)
+        if (fx.tocador) { fx.tocador.finalizar(); falaAudio = null; falaQuando = ''; }
+        guardarFala('1', fx.quando, fx.wav); preBaixando['1'] = fx.quando;
+        try { await tocarFala(fx.wav); } finally { progresso(false); }
+        if (falaAudio && !falaAudio.paused) falaAudio.addEventListener('ended', () => { conversando = false; proxFala = 30; }, { once: true });
+        else { conversando = false; aviso(tr('Chegou! Toque ▶ para ouvir 🎧'), 10); }
+        return;
+      }
+      const a = fx.tocador; await (a.liberando || Promise.resolve());
+      const blob = a.finalizar();
+      if (blob && ult.tipo === 'fim') { guardarFala('1', fx.quando, blob); preBaixando['1'] = fx.quando; falasMem['1'] = { quando: fx.quando, blob: blob }; }
+      progresso(false); atualizarFita();
+      if (ult.tipo !== 'fim') { aviso(ult.erro || tr('A voz parou no meio. O texto ficou no balão.'), 12); diag('conversa recusada', { msg: 'fluxo ' + String(ult.codigo || 'cortado').replace(/[^\w]/g, '').slice(0, 30) }); }
+      else if (!a.comecou && blob) { aviso(tr('Chegou! Toque ▶ para ouvir 🎧'), 10); }   // o aparelho não deixou tocar sozinho
+      if (a.paused) conversando = false;
+      return;
+    }
     if (j.sessao && await pedirRenovacao()) j = await chamarConversa();   // login vencido: o app renova e tenta uma vez mais
     if (origem !== conexao) return;
     marcas.resposta = agoraMs();
