@@ -1249,7 +1249,6 @@
       "banco_producao": "producción",
       "so_leitura": "Tus registros, notas, citas, planes y el orden de los libros se guardan en tu cuenta. Lo que solo está en este dispositivo se va con él.",
       "desconectar": "Desconectar este dispositivo",
-      "desconectado": "Desconectado. Datos de ejemplo restaurados.",
       "exportar": "Exportar mis datos",
       "exportar_texto": "Descarga un archivo con todo lo que FlipKin guarda sobre ti.",
       "exportar_celular": "Para exportar tus datos, abre FlipKin en la computadora.",
@@ -2161,7 +2160,7 @@
         },
         "p_pet_dados": {
           "t": "Una mascota que conoce tus lecturas",
-          "d": "Aparece en el panel mientras no respondas. Activar enciende la función con un toque y registra la fecha del consentimiento; Ahora no vuelve a preguntar tras 5 días la primera vez y 30 días después (solo en este dispositivo). Ver qué se envía abre el texto completo. Los menores de 18 años no la ven. Para desactivarla después, usa Ajustes."
+          "d": "Aparece en el panel mientras no respondas. Activar enciende la función con un toque y registra la fecha del consentimiento; Ahora no vuelve a preguntar tras 5 días la primera vez y 30 días después (queda guardado en tu cuenta y vale en todos los dispositivos). Ver qué se envía abre el texto completo. Los menores de 18 años no la ven. Para desactivarla después, usa Ajustes."
         },
         "e_busca": {
           "t": "Buscar",
@@ -2373,7 +2372,7 @@
         },
         "j_dados": {
           "t": "Tus datos",
-          "d": "Exportar descarga un archivo con todo lo que FlipKin guarda de ti (en el ordenador). Importar trae libros de una hoja de cálculo: eliges el archivo, ves la vista previa y confirmas. Ver tus datos muestra lo que se guarda y deja borrar la cuenta. Licencias lista las fuentes y bibliotecas usadas."
+          "d": "Exportar descarga un archivo con todo lo que FlipKin guarda de ti (en el ordenador). Importar trae libros de una hoja de cálculo: eliges el archivo, ves la vista previa y confirmas. Ver tus datos muestra lo que se guarda y deja borrar la cuenta. Licencias lista las fuentes y bibliotecas usadas. Desconectar este dispositivo hace lo mismo que Salir de la cuenta: te lleva a la pantalla de entrada y tus datos siguen guardados en la cuenta."
         },
         "j_avisos": {
           "t": "Avisos",

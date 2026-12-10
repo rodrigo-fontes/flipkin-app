@@ -1285,6 +1285,8 @@ blockquote.citacao p{margin:0}
 #cartaoPetDados .pd-lista li{display:flex;align-items:center;gap:8px}#cartaoPetDados .pd-lista svg{width:18px;height:18px;flex:none}
 #cartaoPetDados .pd-ver{display:inline-flex;align-items:center;min-height:44px;margin-right:14px;padding:0;border:0;background:none;color:var(--am);font:inherit;font-size:13px;text-decoration:underline}
 #cartaoPetDados .btn{min-height:44px;margin-top:8px}
+#cartaoPetDados .pd-acoes{display:flex;flex-direction:column}
+@media (min-width:1100px){#cartaoPetDados .pd-acoes{flex-direction:row;gap:12px}#cartaoPetDados .pd-acoes .btn{width:auto;min-width:220px}}   /* tela larga: botões lado a lado, na largura dos outros (#1358) */
 #cartaoPetDados .btn.ghost{color:#fff;border-color:rgba(255,255,255,.85)}   /* branco sobre o cartão escuro: contraste AA */
 
 /* Interruptor Conectado/Desconectado dos cartões Telegram e Google (#1183) */

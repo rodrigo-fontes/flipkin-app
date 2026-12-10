@@ -1249,7 +1249,6 @@
       "banco_producao": "produção",
       "so_leitura": "Seus registros, notas, citações, roteiros e a ordem dos livros ficam na sua conta. O que for só deste aparelho sai daqui.",
       "desconectar": "Desconectar deste aparelho",
-      "desconectado": "Desconectado. Dados de exemplo de volta.",
       "exportar": "Exportar meus dados",
       "exportar_texto": "Baixa um arquivo com tudo o que o FlipKin guarda sobre você.",
       "exportar_celular": "Para exportar seus dados, abra o FlipKin no computador.",
@@ -2161,7 +2160,7 @@
         },
         "p_pet_dados": {
           "t": "Pet que conhece suas leituras",
-          "d": "Aparece no painel enquanto você não respondeu. Ligar liga o recurso com um toque e registra a data do aceite; Agora não pergunta de novo depois de 5 dias na primeira vez e de 30 dias nas seguintes (vale só neste aparelho). Ver o que é enviado abre o texto completo. Menores de 18 anos não veem. Para desligar depois, use Ajustes."
+          "d": "Aparece no painel enquanto você não respondeu. Ligar liga o recurso com um toque e registra a data do aceite; Agora não pergunta de novo depois de 5 dias na primeira vez e de 30 dias nas seguintes (fica guardado na conta e vale em todos os aparelhos). Ver o que é enviado abre o texto completo. Menores de 18 anos não veem. Para desligar depois, use Ajustes."
         },
         "e_busca": {
           "t": "Buscar",
@@ -2373,7 +2372,7 @@
         },
         "j_dados": {
           "t": "Seus dados",
-          "d": "Exportar baixa um arquivo com tudo o que o FlipKin guarda de você (no computador). Importar traz livros de uma planilha: você escolhe o arquivo, vê a prévia e confirma. Ver seus dados mostra o que fica guardado e deixa apagar a conta. Licenças lista as fontes e bibliotecas usadas."
+          "d": "Exportar baixa um arquivo com tudo o que o FlipKin guarda de você (no computador). Importar traz livros de uma planilha: você escolhe o arquivo, vê a prévia e confirma. Ver seus dados mostra o que fica guardado e deixa apagar a conta. Licenças lista as fontes e bibliotecas usadas. Desconectar deste aparelho faz o mesmo que Sair da conta: leva à tela de entrada, e seus dados continuam guardados na conta."
         },
         "j_avisos": {
           "t": "Avisos",

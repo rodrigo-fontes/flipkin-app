@@ -1,17 +1,17 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=410d8ed';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=410d8ed';
-import * as D from './dados.js?v=410d8ed';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=410d8ed';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=410d8ed';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=410d8ed';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=410d8ed';
-import { animacoesLigadas } from './animacoes.mjs?v=410d8ed';
-import { sonsLigados } from './sons.mjs?v=410d8ed';
-import { esc } from './ui.js?v=410d8ed';
-import { logoHtml } from '../marca/logo.mjs?v=410d8ed';
-import { esperaTela } from './espera_tela.mjs?v=410d8ed';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=d9a2c2c';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=d9a2c2c';
+import * as D from './dados.js?v=d9a2c2c';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=d9a2c2c';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=d9a2c2c';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=d9a2c2c';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=d9a2c2c';
+import { animacoesLigadas } from './animacoes.mjs?v=d9a2c2c';
+import { sonsLigados } from './sons.mjs?v=d9a2c2c';
+import { esc } from './ui.js?v=d9a2c2c';
+import { logoHtml } from '../marca/logo.mjs?v=d9a2c2c';
+import { esperaTela } from './espera_tela.mjs?v=d9a2c2c';
 
 // #1324: o campo de data (ex.: "Quero terminar até") abre o seletor ao clique ou toque em qualquer ponto dele.
 // showPicker() pede o seletor nativo; sem ele (ou se o navegador recusar), o campo só ganha o foco, como antes. Rótulo e teclado não mudam.
@@ -25,14 +25,14 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const c = e.target && e.target.closest ? e.target.closest('input[type="date"].lcdin') : null;
   if (c && !c.disabled && !c.readOnly) abrirSeletorData(c);
 });
-import * as R from './roteiro_rascunho.mjs?v=410d8ed';
-import { LUGAR_OK } from './falha_codigo.mjs?v=410d8ed';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=410d8ed';
-import { ESPECIES } from '../../pets/especies.mjs?v=410d8ed';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=410d8ed';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=410d8ed';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=410d8ed';
-import { VERSAO_APP } from './versoes.mjs?v=410d8ed';
+import * as R from './roteiro_rascunho.mjs?v=d9a2c2c';
+import { LUGAR_OK } from './falha_codigo.mjs?v=d9a2c2c';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=d9a2c2c';
+import { ESPECIES } from '../../pets/especies.mjs?v=d9a2c2c';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=d9a2c2c';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=d9a2c2c';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=d9a2c2c';
+import { VERSAO_APP } from './versoes.mjs?v=d9a2c2c';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -79,9 +79,9 @@ export function cartaoPetDados() {
   return `<section class="cartao" id="cartaoPetDados" aria-labelledby="petDadosT"><p class="rot" id="petDadosT">${esc(t('app.recursos.pet_dados_t'))}</p><p class="fraco">${esc(t('app.recursos.pet_dados_d'))}</p>
     <ul class="pd-lista">${linha('globo', 'l1')}${linha('pessoa', 'l2')}${linha('ajustes', 'l3')}</ul>
     <button type="button" class="pd-ver" data-acao="aceite_abrir" data-arg="pet_dados">${esc(t('app.recursos.ver_enviado'))}</button>
-    <button type="button" class="pd-ver" data-acao="aceite_ir" data-arg="pet_dados">${esc(t('app.abas.ajustes'))}</button>
-    <button class="btn cheio" id="petDadosLigar" data-acao="pet_dados_ativar">${esc(t('app.recursos.ativar'))}</button>
-    <button class="btn ghost cheio" data-acao="pet_dados_depois">${esc(t('app.recursos.agora_nao'))}</button></section>`;
+    <button type="button" class="pd-ver" data-acao="aceite_ir" data-arg="pet_dados">${esc(t('app.conta_menu.ajustes'))}</button>
+    <div class="pd-acoes"><button class="btn cheio" id="petDadosLigar" data-acao="pet_dados_ativar">${esc(t('app.recursos.ativar'))}</button>
+    <button class="btn ghost cheio" data-acao="pet_dados_depois">${esc(t('app.recursos.agora_nao'))}</button></div></section>`;
 }
 const ICONE_RECURSO = { ia: 'chama', voz: 'sino', memoria: 'console', pet_dados: 'console' };
 function cartaoRecursos() {
@@ -1192,7 +1192,7 @@ function ajustes(E) {
   const dados = `<section class="cartao aj-lista"><p class="rot">${esc(t('app.ajustes.dados'))}</p>${banco
       ? `<p class="fraco">${esc(t('app.ajustes.fonte_banco'))}</p>${painelDono ? `<p class="fraco">${esc(t('app.ajustes.fonte_banco_adm', { banco: t('app.ajustes.banco_' + (E.banco || 'teste')) }))}</p>` : ''}${forma === 'web'
         ? linhaAcao('baixar', t('app.ajustes.exportar'), t('app.ajustes.exportar_texto'), 'exportar') + linhaAcao('subir', t('app.importar.botao'), t('app.importar.texto_ajustes'), 'importar_abrir')
-        : `<p class="fraco">${esc(t('app.ajustes.exportar_celular'))}</p>`}${linhaAcao('sair', t('app.ajustes.desconectar'), t('app.ajustes.so_leitura'), 'desconectar', '', true)}`
+        : `<p class="fraco">${esc(t('app.ajustes.exportar_celular'))}</p>`}${linhaAcao('sair', t('app.ajustes.desconectar'), t('app.ajustes.so_leitura'), 'sair', '', true)}`   // mesmo caminho do "Sair da conta": sem dados de exemplo (#1358)
       : `<p class="fraco">${esc(t('app.ajustes.fonte_exemplo'))}</p>${linhaAcao('sair', t('app.ajustes.recomecar'), '', 'recomecar', '', true)}`}</section>`;
   const avisoInstalar = naoAvisarInstalarE(E);
   const sobre = `<section class="cartao aj-lista"><p class="rot">${esc(t('app.ajustes.g_sobre'))}</p>

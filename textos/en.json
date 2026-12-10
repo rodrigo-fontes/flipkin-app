@@ -1249,7 +1249,6 @@
       "banco_producao": "production",
       "so_leitura": "Your logs, notes, quotes, plans and book order are kept in your account. Whatever is only on this device leaves with it.",
       "desconectar": "Disconnect this device",
-      "desconectado": "Disconnected. Sample data restored.",
       "exportar": "Export my data",
       "exportar_texto": "Downloads a file with everything FlipKin keeps about you.",
       "exportar_celular": "To export your data, open FlipKin on a computer.",
@@ -2161,7 +2160,7 @@
         },
         "p_pet_dados": {
           "t": "A pet that knows your reading",
-          "d": "Shows on the dashboard until you answer. Turn on enables the feature with one tap and records the date of your consent; Not now asks again after 5 days the first time and 30 days after that (this device only). See what is sent opens the full text. People under 18 never see it. To turn it off later, use Settings."
+          "d": "Shows on the dashboard until you answer. Turn on enables the feature with one tap and records the date of your consent; Not now asks again after 5 days the first time and 30 days after that (saved to your account, so it applies on every device). See what is sent opens the full text. People under 18 never see it. To turn it off later, use Settings."
         },
         "e_busca": {
           "t": "Search",
@@ -2373,7 +2372,7 @@
         },
         "j_dados": {
           "t": "Your data",
-          "d": "Export downloads a file with everything FlipKin keeps about you (on the computer). Import brings books from a spreadsheet: you choose the file, see the preview and confirm. See your data shows what is kept and lets you delete your account. Licenses lists the fonts and libraries used."
+          "d": "Export downloads a file with everything FlipKin keeps about you (on the computer). Import brings books from a spreadsheet: you choose the file, see the preview and confirm. See your data shows what is kept and lets you delete your account. Licenses lists the fonts and libraries used. Disconnect this device does the same as Sign out: it takes you to the sign-in screen, and your data stays in your account."
         },
         "j_avisos": {
           "t": "Notices",
