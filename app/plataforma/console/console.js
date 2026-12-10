@@ -251,19 +251,20 @@ let audio = null, som = guarda.ler('som') !== false;
 function sessaoAudio(tipo) { try { if (navigator.audioSession && navigator.audioSession.type !== tipo) navigator.audioSession.type = tipo; } catch (e) { /* Safari antigo */ } }
 // No iPhone, depois de usar o microfone o contexto de áudio pode ficar "interrompido" e não voltar com resume():
 // dentro de um toque, um contexto que não está tocando é trocado por um novo (criado no toque, ele já nasce ligado).
-let ultimoToque = 0;
+let ultimoToque = 0, audioNasceu = 0;
 ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'].forEach((n) => addEventListener(n, () => { ultimoToque = Date.now(); }, { capture: true }));
 function ctxNovo() {
   try { if (audio && audio.state !== 'closed') audio.close(); } catch (e) { /* nada */ }
   audio = null; return ctxAudio();
 }
 function ctxAudio() {
-  if (audio && audio.state !== 'running' && (audio.state === 'closed' || Date.now() - ultimoToque < 1500)) {
+  // #1330: no iPhone o contexto nasce parado e só liga depois; trocar um recém-nascido descartava o clique e o cartucho já marcados nele.
+  if (audio && audio.state !== 'running' && (audio.state === 'closed' || (Date.now() - ultimoToque < 1500 && Date.now() - audioNasceu > 1000))) {
     try { diag('contexto novo', { era: audio.state }); } catch (e) { /* diag ainda não existe */ }
     try { if (audio.state !== 'closed') audio.close(); } catch (e) { /* nada */ }
     audio = null;
   }
-  audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+  if (!audio) { audio = new (window.AudioContext || window.webkitAudioContext)(); audioNasceu = Date.now(); }
   if (audio.state !== 'running') { try { audio.resume(); } catch (e) { /* tenta no próximo toque */ } }
   return audio;
 }
@@ -293,8 +294,17 @@ function textoDiag() {
 }
 addEventListener('error', (e) => diag('erro js', { msg: String(e.message || '').slice(0, 120), linha: e.lineno }));
 addEventListener('unhandledrejection', (e) => diag('erro promessa', { msg: String((e.reason && e.reason.message) || e.reason || '').slice(0, 120) }));
+// #1330: console guardado no estojo = silêncio total (bips, cliques, cartucho e voz); o app avisa por mensagem.
+let guardado = false;
+function silenciar(sim) {
+  guardado = !!sim;
+  if (!guardado) return;
+  [falaAudio, envAudio, tocadorFala].forEach((a) => { try { if (a) a.pause(); } catch (e) { /* nada tocando */ } });
+  try { if (audio && audio.state === 'running') audio.suspend(); } catch (e) { /* já parado */ }   // corta o que já estava marcado
+}
+addEventListener('message', (e) => { if (e.origin === location.origin && e.data && e.data.tipo === 'flipkin-guardado') silenciar(e.data.guardado === true); });
 function bip(f = 1800, ms = 60, n = 1, atraso = 0, vol = .05) {
-  if (!som) return;
+  if (!som || guardado) return;
   try {
     ctxAudio();
     for (let i = 0; i < n; i++) {
@@ -454,7 +464,7 @@ function posBalao() {
 const SEQ_VERSO = 'AABBABAB'; let seqVerso = '';
 function somCartucho(sai) {
   // Cartucho de verdade: o estalo seco da trava, o plástico raspando no trilho e o "toc" da carcaça.
-  if (!som) return;
+  if (!som || guardado) return;
   try {
     ctxAudio();
     const t0 = audio.currentTime, sr = audio.sampleRate;
@@ -518,7 +528,7 @@ function tocarCartucho() {
 // A chave vale para o app e para o bot (o app grava no banco; o console sozinho guarda só no aparelho).
 var tracaLigada = guarda.ler('ligada') !== false, desligouEm = guarda.ler('desligouEm') || 0, resumoAcordar = null, esperandoAcordar = false;
 function somTV(liga) {                                            // o "tum" do tubo e o chiado agudo sumindo (ou subindo)
-  if (!som) return;
+  if (!som || guardado) return;
   try {
     ctxAudio(); const t = audio.currentTime;
     const o = audio.createOscillator(), g = audio.createGain(); o.type = 'sine';
@@ -878,6 +888,7 @@ class TocadorFluxo extends TocadorWA {
     await this._soltar();
   }
   async _soltar() {
+    if (guardado) this.bloqueado = true;                        // #1330: voz em fluxo não toca do estojo
     if (this.parado || this.bloqueado) return;
     const c = audio || ctxAudio();
     if (c.state !== 'running') {
@@ -968,7 +979,10 @@ function player(cfg) {
       if (pronto) await montar(pronto);
       [falaAudio, envAudio].forEach((x) => { if (x && x !== a && !x.paused) x.pause(); });   // um de cada vez
       a.currentTime = 0;
-      try { await a.play(); }
+      try {
+        if (guardado) throw Object.assign(new Error('guardado'), { name: 'NotAllowedError' });   // #1330: fica pronta para o ▶
+        await a.play();
+      }
       catch (e) {
         if (e && e.name === 'NotAllowedError') {                  // o aparelho não deixou tocar sozinho: espera um toque
           bt.classList.add('pronto'); atualizarFita();
@@ -1109,7 +1123,7 @@ function bipTecla(b) { bip(b === 'B' ? 1300 : 1900, 50, 1, .04, .09); }
 function cliqueTecla(grave, solta) {
   // Botão de controle de videogame: ao apertar, um "toc" abafado de borracha batendo no plástico;
   // ao soltar, um "tic" leve. Feito de ruído curto filtrado + o corpo grave do plástico.
-  if (!som) return;
+  if (!som || guardado) return;
   try {
     ctxAudio();
     const t = audio.currentTime, sr = audio.sampleRate;
@@ -1164,7 +1178,7 @@ setTimeout(talvezPedirMic, 1500);
 
 // Sons do gravador (respeitam a chave SOM): sobe ao começar, desce e "fuuu" ao enviar, grave ao cancelar.
 function somGravador(tipo) {
-  if (!som) return;
+  if (!som || guardado) return;
   try {
     ctxAudio();
     const t = audio.currentTime, nota = (f1, f2, ini, dur, forma, vol) => {
@@ -1771,7 +1785,8 @@ let consulta = null, retentativa = null, conexao = 0;
 
 function estadoValido(d) {
   return !!(d && typeof d.fase === 'string' && typeof d.estado === 'string' &&
-    d.medidores && ['fome', 'energia', 'humor', 'sabedoria'].every((k) => Number.isFinite(d.medidores[k])) &&
+    d.medidores && ['fome', 'energia', 'humor'].every((k) => Number.isFinite(d.medidores[k])) &&
+    (d.medidores.sabedoria === null || Number.isFinite(d.medidores.sabedoria)) &&      // #1330: no ovo (sem leitura) o banco manda null
     d.comeuHoje && d.luta && Number.isFinite(d.luta.nocautes) && d.faixa &&
     typeof d.faixa.nome === 'string' && Number.isSafeInteger(d.faixa.graus) &&
     d.faixa.graus >= 0 && d.faixa.graus <= 10 &&
@@ -1896,9 +1911,11 @@ async function carregar(tentativa = 0, renovada = false) {
       else { sinc('erro'); clearTimeout(avisoLongo); avisoCarga(null); fonte(() => tr('Entre no app de novo.') + salvoEm(), false); return; }
     } else {
       mostrarCopia();
+      diag('estado falhou', { erro: String(e.name === 'AbortError' ? 'prazo' : e.message || '').slice(0, 60), ms: Date.now() - t0 });
       if (tentativa < RETENTATIVAS.length) {
-        fonte(() => tr('O banco está demorando… tentando de novo') + salvoEm(), false);
-        sinc('on', tr('BANCO DEMORANDO…'), !copia);
+        const lento = e.name === 'AbortError';                      // #1330: só o prazo estourado é "demora"; erro não se disfarça de lentidão
+        fonte(() => (lento ? tr('O banco está demorando… tentando de novo') : tr('Tentando de novo…')) + salvoEm(), false);
+        sinc('on', lento ? tr('BANCO DEMORANDO…') : tr('TENTANDO DE NOVO'), !copia);
         if (Date.now() - inicioCarga >= ESPERA_LONGA) avisoCarga('longa');
         retentativa = setTimeout(() => carregar(tentativa + 1), RETENTATIVAS[tentativa]);
       } else {

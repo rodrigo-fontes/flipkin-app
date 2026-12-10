@@ -2,9 +2,9 @@
 // no git deste repositório desde a #254; nasceu do roteiro-de-leitura-bot) carregada dentro do app.
 // Sem pilhas, ele abre de costas, com as 4 pilhas AA na mesa; tocar nelas põe uma de cada vez, a tampa fecha devagar e ele
 // desvira (virarConsole, a animação dele), desligado. O switch OFF/ON dele liga (acorda) e desliga (hiberna) o pet.
-import * as D from './dados.js?v=9a7c27b';
-import { t } from './textos.js?v=9a7c27b';
-import { $, esc, espera, dica, tirarDica, som } from './ui.js?v=9a7c27b';
+import * as D from './dados.js?v=5369c62';
+import { t } from './textos.js?v=5369c62';
+import { $, esc, espera, dica, tirarDica, som } from './ui.js?v=5369c62';
 
 const CSS_PILHAS = `
 .game .costas .tampa{transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity .6s}
@@ -26,8 +26,8 @@ const CSS_PILHAS = `
 .compart .aa.invertida{transform:rotate(180deg)}`;
 const pilhaHTML = () => `<div class="aa" role="button" tabindex="0" aria-label="${esc(t('app.pilhas.pilha'))}"><span class="rot"><b>AA</b><i></i><span>FLIPKIN 1.5V</span></span><span class="base"></span></div>`;
 
-import { esperaTela } from './espera_tela.mjs?v=9a7c27b';
-import { situacaoConsole, definirSituacao, aoCarregar } from './console_carga.mjs?v=9a7c27b';
+import { esperaTela } from './espera_tela.mjs?v=5369c62';
+import { situacaoConsole, definirSituacao, aoCarregar } from './console_carga.mjs?v=5369c62';
 let f = null, cena = null, ctx = null;   // ctx: { E, salvar, mudou, voltar }
 export function iniciarConsole(contexto) {
   ctx = contexto;
@@ -39,7 +39,7 @@ let consoleRecarregando = () => {};
 let linguaEnviada = '', enviarLingua = () => {};
 function criarConsole() {
   if (f || !ctx) return;
-  f = document.createElement('iframe'); f.className = 'console carregando'; f.title = t('app.abas.console'); f.src = new URL('../console/index.html?v=9a7c27b', import.meta.url);
+  f = document.createElement('iframe'); f.className = 'console carregando'; f.title = t('app.abas.console'); f.src = new URL('../console/index.html?v=5369c62', import.meta.url);
   // #1138: pronto só depois do load e com a página do console rodando; falha (ou demora demais) mostra mensagem.
   const marcar = (sit) => { if (situacaoConsole() === sit) return; definirSituacao(sit); document.body.classList.toggle('console-pronto', sit === 'pronto'); document.body.classList.toggle('console-falhou', sit === 'falhou'); pintarEspera(); if (ctx) ctx.mudou(sit === 'falhou' ? 'falhou' : 'carga'); };
   definirSituacao('carregando'); document.body.classList.remove('console-pronto', 'console-falhou');
@@ -49,7 +49,7 @@ function criarConsole() {
   consoleRecarregando = () => { clearTimeout(limite); marcar('carregando'); limite = setTimeout(() => marcar('falhou'), 20000); };
   // O console fala a língua da pessoa: manda ao carregar e sempre que ela mudar (postMessage, sem ?lang= na URL).
   enviarLingua = () => { const l = ctx && ctx.E && ctx.E.pessoa && ctx.E.pessoa.lingua; if (!l || !f.contentWindow) return; if (l === linguaEnviada && !enviarLingua.forcar) return; enviarLingua.forcar = false; linguaEnviada = l; try { f.contentWindow.postMessage({ tipo: 'flipkin-lingua', lingua: l }, location.origin); } catch (e) { /* ainda carregando */ } };
-  f.addEventListener('load', () => { enviarLingua.forcar = true; enviarLingua(); enviarAdmin(); enviarLayout(); });
+  f.addEventListener('load', () => { enviarLingua.forcar = true; enviarLingua(); enviarAdmin(); enviarLayout(); enviarGuardado(); });
   f.addEventListener('load', () => { if (rotuloAtual) pintarCartucho(rotuloAtual); });   // o console recarregado também mostra o cartucho instalado
   f.classList.add('fora'); $('#tela').after(f); pintarEspera();   // escondido sem display:none, para o console desenhar com o tamanho certo
 }
@@ -64,6 +64,10 @@ const carregado = () => (f.contentWindow && f.contentWindow.virarConsole ? Promi
 // #1240: o bloco "Ajustes" do console só aparece para o administrador. Sem sinal confirmado, o console o mantém escondido.
 let ehAdmin = false;
 function enviarAdmin() { try { if (f && f.contentWindow) f.contentWindow.postMessage({ tipo: 'flipkin-admin', admin: ehAdmin === true }, location.origin); } catch (e) { /* ainda carregando: o load reenvia */ } }
+// #1330: guardado no estojo, o console fica em silêncio total.
+let guardado = false;
+function enviarGuardado() { try { if (f && f.contentWindow) f.contentWindow.postMessage({ tipo: 'flipkin-guardado', guardado }, location.origin); } catch (e) { /* ainda carregando: o load reenvia */ } }
+export function usarGuardado(v) { guardado = v === true; enviarGuardado(); }
 // #1244: o app avisa o console quando o layout é largo (>= 1100 px), para o painel ganhar fundo chapado.
 const largoMq = typeof matchMedia === 'function' ? matchMedia('(min-width:1100px)') : null;
 function enviarLayout() { try { if (f && f.contentWindow) f.contentWindow.postMessage({ tipo: 'flipkin-layout', largo: !!(largoMq && largoMq.matches) }, location.origin); } catch (e) { /* ainda carregando: o load reenvia */ } }
@@ -220,4 +224,4 @@ export function relerEstadoDoConsole() {
   try { if (f && f.contentWindow) f.contentWindow.postMessage({ tipo: 'flipkin-reler-estado' }, location.origin); } catch (e) { /* console ainda não carregou: ele lê o estado na carga */ }
 }
 // O pet pequeno na tira de LCD do Painel usa o mesmo motor da tela de pontos.
-export { quadro, LARGURA } from '../../pets/motor.mjs?v=9a7c27b';
+export { quadro, LARGURA } from '../../pets/motor.mjs?v=5369c62';
