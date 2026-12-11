@@ -1,15 +1,15 @@
 // FlipKin · painel do administrador (#652). Página só do dono: o servidor confere o e-mail (ação `admin`); aqui só desenha.
 // Usa a mesma sessão do app (entrar no app primeiro). Atualiza sozinho: ping a cada 10 s, o painel a cada 60 s.
-import * as C from './conta.js?v=58a6ebc';
-import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=58a6ebc';
-import { carregarTextos, t } from './textos.js?v=58a6ebc';
-import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=58a6ebc';
-import { dataCurta } from './convites_vis.mjs?v=58a6ebc';
-import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=58a6ebc';
-import { CODIGOS_PAIS } from './paises.mjs?v=58a6ebc';
-import { TELAS } from './ajuda.mjs?v=58a6ebc';
-import { logoHtml } from '../marca/logo.mjs?v=58a6ebc';
-import { secaoMarcaAdmin, baixarSvg, baixarPngDeSvg, copiarTexto, copiarHtmlRico, gerarPostCitacaoSvg, gerarPostNovidadeSvg, gerarPostStorySvg, gerarCartaoFrenteSvg, gerarCartaoVersoSvg, gerarAssinaturaHtml } from './admin_presskit.mjs?v=58a6ebc';
+import * as C from './conta.js?v=f1fc69b';
+import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=f1fc69b';
+import { carregarTextos, t } from './textos.js?v=f1fc69b';
+import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=f1fc69b';
+import { dataCurta } from './convites_vis.mjs?v=f1fc69b';
+import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=f1fc69b';
+import { CODIGOS_PAIS } from './paises.mjs?v=f1fc69b';
+import { TELAS } from './ajuda.mjs?v=f1fc69b';
+import { logoHtml } from '../marca/logo.mjs?v=f1fc69b';
+import { secaoMarcaAdmin, baixarSvg, baixarPngDeSvg, copiarTexto, copiarHtmlRico, gerarPostCitacaoSvg, gerarPostNovidadeSvg, gerarPostStorySvg, gerarCartaoFrenteSvg, gerarCartaoVersoSvg, gerarAssinaturaHtml } from './admin_presskit.mjs?v=f1fc69b';
 
 const $ = (s) => document.querySelector(s);
 $('#marca-logo').innerHTML = logoHtml('sem_lema', { lado: true });   // a mesma logo do app (#1066): nome inclinado e quatro barras
@@ -228,11 +228,16 @@ async function recarregarConvites(propagarErro = false) {
 }
 async function agirConvite(d) {
   cv.dialogo = null; cv.msg = null;
+  // Cancelar: o convite sai da lista na hora (#1471); se a Função falhar ele volta, com aviso.
+  const pos = d.tipo === 'cancelar' ? cv.itens.findIndex((x) => x.id === d.id) : -1, guardado = pos >= 0 ? cv.itens[pos] : null, totalAntes = cv.total;
+  if (guardado) { cv.itens.splice(pos, 1); cv.total = Math.max(0, (cv.total || 0) - 1); desenharConvites(); }
+  const voltar = () => { if (guardado && !cv.itens.some((x) => x.id === d.id)) { cv.itens.splice(Math.min(pos, cv.itens.length), 0, guardado); cv.total = totalAntes; } };
   try {
     const r = await convitesAdmin(acesso, { secao: d.tipo, id: d.id });
+    if (!r.ok && r.erro !== 'cancelado') voltar();
     if (r.ok) cv.msg = { texto: t(d.tipo === 'reenviar' ? 'convites_admin.reenviado' : 'convites_admin.cancelado_ok', { email: d.email }) };
     else cv.msg = { erro: true, texto: t(r.erro === 'ja_criou' ? 'convites_admin.ja_criou' : r.erro === 'cancelado' ? 'convites_admin.ja_cancelado' : 'convites_admin.falha') };
-  } catch (e) { if (e && e.codigo === 'acao') { cv.semPermissao = true; return naoDono(); } cv.msg = { erro: true, texto: t('convites_admin.falha') }; }
+  } catch (e) { if (e && e.codigo === 'acao') { cv.semPermissao = true; return naoDono(); } voltar(); cv.msg = { erro: true, texto: t('convites_admin.falha') }; }
   await recarregarConvites(); desenharConvites();
 }
 async function confirmarOuRecusarConvite(id, aceitar) {
