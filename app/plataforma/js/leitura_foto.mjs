@@ -10,21 +10,25 @@
 
 // ---------- Regra de qualidade (compartilhada com a tela e com os testes) ----------
 export const LIMIAR = Object.freeze({
-  baixa: 85,        // confiança abaixo disto conta como palavra de baixa confiança
-  fracaoErro: 0.15, // mais do que esta fração de palavras baixas no trecho marcado: erro (não mostra texto ruim)
+  baixa: 75,        // confiança abaixo disto conta como palavra de baixa confiança (#1425: era 85 e rejeitava foto nítida)
+  fracaoErro: 0.25, // mais do que esta fração de palavras baixas no trecho marcado: erro (não mostra texto ruim)
   duvida: 80,       // confiança abaixo disto: a palavra aparece "em dúvida" (sublinhada) na conferência
 });
 export const TETO = 1000;   // o banco recusa citação com mais de 1.000 caracteres (#810)
 
 export const emDuvida = (p) => Number(p?.conf) < LIMIAR.duvida;
 
-// Avalia as palavras marcadas (os versículos tirados não contam). erro=true quando mais de 15% têm confiança < 85.
+// Palavra curta ("e", "a", "de", "o") ou só pontuação: o leitor dá confiança baixa a elas mesmo em foto nítida, e são
+// metade do texto em português. Não entram na conta do erro (#1425); a palavra de 3+ letras e o número entram.
+const entraNaQualidade = (p) => (String(p.texto ?? '').match(/[\p{L}\p{N}]/gu) || []).length >= 3 || /\d/.test(String(p.texto ?? ''));
+
+// Avalia as palavras marcadas (os versículos tirados e as palavras curtas não contam). erro=true quando mais de 25% têm confiança < 75.
 export function qualidade(palavras) {
-  const contam = (palavras || []).filter((p) => p && !p.versiculo);
+  const todas = (palavras || []).filter((p) => p && !p.versiculo);
+  const contam = todas.filter((p) => p.texto === undefined || entraNaQualidade(p));   // só estas decidem o erro
   const baixas = contam.filter((p) => Number(p.conf) < LIMIAR.baixa).length;
-  const total = contam.length;
-  const fracao = total ? baixas / total : 0;
-  return { total, baixas, fracao, erro: total > 0 && fracao > LIMIAR.fracaoErro, duvidas: contam.filter(emDuvida).map((p) => p.id) };
+  const fracao = contam.length ? baixas / contam.length : 0;
+  return { total: todas.length, baixas, fracao, erro: contam.length > 0 && fracao > LIMIAR.fracaoErro, duvidas: todas.filter(emDuvida).map((p) => p.id) };
 }
 
 // ---------- Endireitar (deskew) ----------
