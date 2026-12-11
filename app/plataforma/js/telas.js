@@ -1,17 +1,17 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=d5adecd';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=d5adecd';
-import * as D from './dados.js?v=d5adecd';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=d5adecd';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=d5adecd';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=d5adecd';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=d5adecd';
-import { animacoesLigadas } from './animacoes.mjs?v=d5adecd';
-import { sonsLigados } from './sons.mjs?v=d5adecd';
-import { esc } from './ui.js?v=d5adecd';
-import { logoHtml } from '../marca/logo.mjs?v=d5adecd';
-import { esperaTela } from './espera_tela.mjs?v=d5adecd';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=397c727';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=397c727';
+import * as D from './dados.js?v=397c727';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=397c727';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=397c727';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=397c727';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=397c727';
+import { animacoesLigadas } from './animacoes.mjs?v=397c727';
+import { sonsLigados } from './sons.mjs?v=397c727';
+import { esc } from './ui.js?v=397c727';
+import { logoHtml } from '../marca/logo.mjs?v=397c727';
+import { esperaTela } from './espera_tela.mjs?v=397c727';
 
 // #1324: o campo de data (ex.: "Quero terminar até") abre o seletor ao clique ou toque em qualquer ponto dele.
 // showPicker() pede o seletor nativo; sem ele (ou se o navegador recusar), o campo só ganha o foco, como antes. Rótulo e teclado não mudam.
@@ -25,14 +25,14 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const c = e.target && e.target.closest ? e.target.closest('input[type="date"].lcdin') : null;
   if (c && !c.disabled && !c.readOnly) abrirSeletorData(c);
 });
-import * as R from './roteiro_rascunho.mjs?v=d5adecd';
-import { LUGAR_OK } from './falha_codigo.mjs?v=d5adecd';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=d5adecd';
-import { ESPECIES } from '../../pets/especies.mjs?v=d5adecd';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=d5adecd';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=d5adecd';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=d5adecd';
-import { VERSAO_APP } from './versoes.mjs?v=d5adecd';
+import * as R from './roteiro_rascunho.mjs?v=397c727';
+import { LUGAR_OK } from './falha_codigo.mjs?v=397c727';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=397c727';
+import { ESPECIES } from '../../pets/especies.mjs?v=397c727';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=397c727';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=397c727';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=397c727';
+import { VERSAO_APP } from './versoes.mjs?v=397c727';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -524,6 +524,7 @@ export function metaAnoFolha(ma, existe) {
 export function painel(E, recebidos = 0) {
   if (!D.vivos(E).length) return semRoteiro(E, t('app.painel.titulo'));
   const r = D.noConsole(E), e = r.estado_app, p = e.painel, lendo = e.livros.find((l) => l.status === 'lendo') || e.livros.find((l) => l.status === 'a_ler');
+  const metaAtrasada = p.situacao === 'Atrasado';
   const pct = Math.round((p.pct || 0) * 100), av = D.avulsosNoPresente(E), sem = (p.semana || [0, 0, 0, 0, 0, 0, 0]).map((v, i) => v + av.semana[i]), hojePag = (p.hojePaginas || 0) + av.hoje, max = Math.max(1, ...sem), dias = diasDaSemana(E.hoje);
   const pet = D.petLigado(E), esp = especie(r.cartucho.especie);
   const faltaPag = Math.max(0, (p.paginasRoteiro || 0) - (p.lidas || 0)), faltaLiv = Math.max(0, (p.livrosTotal || 0) - (p.livrosLidos || 0));
@@ -540,7 +541,7 @@ export function painel(E, recebidos = 0) {
       ${tileIco('chama', '#e85a3c', t('app.painel.sequencia'), t('unidades.dias', { n: num(p.sequencia || 0) }, p.sequencia || 0), 'amarelo')}
       ${tileIco('pagina', '#8f82ff', t('app.painel.hoje'), t('unidades.paginas', { n: num(hojePag) }, hojePag))}
       ${tileIco('relogio', '#3aa6e8', t('app.painel.ritmo'), t('unidades.paginas_por_dia', { n: num(Math.round(p.media || 0)) }))}
-      ${tileIco('calendario', '#4fae32', t(r.tipo === 'estudo' ? 'app.painel.prova' : 'app.painel.meta') + (p.meta ? ' · ' + data(p.meta, 'curta') : ''), p.situacao || '—', 'verde')}
+      ${tileIco('calendario', metaAtrasada ? '#ff9277' : '#4fae32', t(r.tipo === 'estudo' ? 'app.painel.prova' : 'app.painel.meta') + (p.meta ? ' · ' + data(p.meta, 'curta') : ''), p.situacao || '—', metaAtrasada ? 'meta-atrasada' : 'verde')}
     </div>
     ${cartuchoAviso(E, recebidos)}
     <div class="par">

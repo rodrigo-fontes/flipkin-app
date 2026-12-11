@@ -492,6 +492,7 @@ button.cartao:hover{border-color:rgba(255,210,63,.6)}
 .tile.com-icone .ico{width:32px;height:32px}
 .tile.com-icone .ico svg{width:18px;height:18px}
 .tile.com-icone b{margin-top:0;font-size:16px;line-height:1.2}
+.tile .meta-atrasada{color:var(--coral-claro)}
 .pct-grande{font:22px var(--titulo);color:var(--am)}
 .faltam{margin-top:6px;font:10px var(--pixel);letter-spacing:.08em;color:var(--am)}
 .heroi .anel{flex:none;width:80px;height:80px}
