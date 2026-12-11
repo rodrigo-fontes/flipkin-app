@@ -1446,3 +1446,26 @@ main#tela>.novo-rodape{margin-top:auto}
 .cf-av-ic svg{width:24px;height:24px}.cf-av b{display:block;font:12px var(--pixel);margin-bottom:2px}.cf-av span:not(.cf-av-ic){font-size:14px;line-height:1.45}
 .cf-aviso .cf-cab{padding-bottom:6px;border-bottom:1px solid rgba(201,194,255,.15)}
 @media (prefers-reduced-motion:reduce){.cf-alca,.cf-ajuda{transition:none!important}}
+/* Cor da citação (#1441): folha com miolo rolável e "Excluir" fixo no pé; 4 fitas + "Outra cor" */
+.folha:has(.cit-opc){overflow:hidden;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+.cit-opc{display:flex;flex-direction:column;gap:12px;min-height:0;flex:1}
+.cit-rolar{flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
+.cit-rolar>*{flex:none}
+.cit-pe{flex:none;border-top:1px solid rgba(201,194,255,.3);padding-top:10px}
+.cit-pe .btn{width:100%;min-height:44px}
+.cit-grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:8px;position:relative}
+.cit-grade .cit-cor{position:relative;min-height:44px;min-width:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 2px;background:rgba(255,255,255,.08);color:var(--tx);border:1px solid rgba(201,194,255,.55);border-radius:8px;font:12px/1.2 var(--corpo,inherit);cursor:pointer;overflow-wrap:anywhere;text-align:center}
+.cit-grade .cit-sw{display:grid;place-items:center;width:30px;height:16px;border-radius:3px;border:2px solid #f1efff;box-shadow:0 0 0 1px rgba(0,0,0,.55)}
+.cit-grade .cit-sw b{font:700 11px/1 var(--corpo,inherit);color:#1d1b3a;text-shadow:0 0 2px #fff,0 0 2px #fff}
+.cit-grade .cit-outra .cit-sw{border-radius:50%;width:20px;height:20px}
+.cit-grade .cit-outra[aria-pressed="true"] .cit-sw{border-radius:3px;width:30px;height:16px}
+.cit-grade .cit-cor[aria-pressed="true"]{outline:3px solid #ffd23f;outline-offset:1px;border-color:#ffd23f;font-weight:700}
+.cit-grade .cit-cor:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.cit-input{position:absolute;right:0;bottom:0;width:44px;height:44px;opacity:0;pointer-events:none;border:0;padding:0}
+.cit-dica{margin:6px 0 0}
+.cf-mural{margin-top:12px;padding-top:4px;border-top:1px solid rgba(201,194,255,.3)}
+.cf-mural .cf-previa{margin:12px 0 6px}
+.cf-mural .cf-previa blockquote{font-size:15px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.cf-mural-t{margin-top:10px}
+@media (prefers-reduced-motion:reduce){.cit-grade .cit-cor{transition:none}}
+.papel .fita{opacity:1;border:1px solid rgba(0,0,0,.5);box-shadow:0 0 0 1px rgba(255,255,255,.6)}

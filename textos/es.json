@@ -1182,7 +1182,8 @@
         "amarelo": "amarillo",
         "verde": "verde",
         "rosa": "rosa",
-        "azul": "azul"
+        "azul": "azul",
+        "personalizada": "personalizado"
       },
       "apagar": "Eliminar cita",
       "apagar_titulo": "¿Eliminar esta cita?",
@@ -1190,7 +1191,12 @@
       "apagar_espera": "Eliminar ({n})",
       "apagar_sim": "Eliminar para siempre",
       "apagada": "Cita borrada",
-      "sumiu": "Esta cita ya no está en el mural."
+      "sumiu": "Esta cita ya no está en el mural.",
+      "cor_titulo": "Color de la cita en el mural",
+      "outra_cor": "Otro color",
+      "outra_cor_hex": "Otro color: {hex}",
+      "cor_dica": "Toca Otro color para elegir cualquier color. Los colores muy claros u oscuros se ajustan para seguir visibles.",
+      "mural_bloco": "Mural"
     },
     "notas": {
       "titulo": "Notas",
@@ -2441,7 +2447,7 @@
         },
         "u_opcoes": {
           "t": "Opciones: color",
-          "d": "Toca ⋯ en una cita para ver el texto y cambiar el color de la cinta (amarillo, verde, rosa o azul). El color también aparece escrito."
+          "d": "Toca ⋯ en una cita para ver el texto y elegir el color de la cinta: amarillo, verde, rosa, azul u Otro color, que abre el selector de color del dispositivo. Los colores muy claros u oscuros se ajustan para seguir visibles. El botón Eliminar cita siempre queda visible al pie de la hoja."
         },
         "u_apagar": {
           "t": "Eliminar",
@@ -2481,7 +2487,7 @@
         },
         "u_conferir": {
           "t": "Paso 3: revisar",
-          "d": "La caja muestra el texto leído, que no se puede editar. Las palabras dudosas aparecen resaltadas y los ajustes automáticos (palabra partida unida, versículos quitados, […]) quedan en un resumen que se abre al tocar. Si algo salió mal, toca Volver al marcado o toma otra foto. Si la IA leyó el texto, compáralo con el libro (también se equivoca) y usa Usar la lectura del aparato para deshacer. Elige el color del marcador (puedes cambiarlo luego en el mural). Si está bien, indica la página, el capítulo o el porcentaje (opcional) y toca Guardar cita. El máximo es 1.000 caracteres: si pasa, reduce el marcado."
+          "d": "La caja muestra el texto leído, que no se puede editar. Las palabras dudosas aparecen resaltadas y los ajustes automáticos (palabra partida unida, versículos quitados, […]) quedan en un resumen que se abre al tocar. Si algo salió mal, toca Volver al marcado o toma otra foto. Si la IA leyó el texto, compáralo con el libro (también se equivoca) y usa Usar la lectura del dispositivo para deshacer. En el bloque Mural, debajo del texto, elige el color de la cita en el mural: las cuatro cintas u Otro color (puedes cambiarlo después). Si está bien, indica la página, el capítulo o el porcentaje (opcional) y toca Guardar cita. El máximo es 1.000 caracteres: si pasa, reduce el marcado."
         },
         "n_progresso": {
           "t": "Progreso",

@@ -1182,7 +1182,8 @@
         "amarelo": "yellow",
         "verde": "green",
         "rosa": "pink",
-        "azul": "blue"
+        "azul": "blue",
+        "personalizada": "custom"
       },
       "apagar": "Delete quote",
       "apagar_titulo": "Delete this quote?",
@@ -1190,7 +1191,12 @@
       "apagar_espera": "Delete ({n})",
       "apagar_sim": "Delete for good",
       "apagada": "Quote deleted",
-      "sumiu": "This quote is no longer on the wall."
+      "sumiu": "This quote is no longer on the wall.",
+      "cor_titulo": "Quote color on the wall",
+      "outra_cor": "Other color",
+      "outra_cor_hex": "Other color: {hex}",
+      "cor_dica": "Tap Other color to pick any color. Very light or dark colors are adjusted so they stay visible.",
+      "mural_bloco": "Wall"
     },
     "notas": {
       "titulo": "Notes",
@@ -2441,7 +2447,7 @@
         },
         "u_opcoes": {
           "t": "Options: color",
-          "d": "Tap ⋯ on a quote to see the text and change the tape color (yellow, green, pink or blue). The color is also written out."
+          "d": "Tap ⋯ on a quote to see the text and pick the tape color: yellow, green, pink, blue or Other color, which opens the device color picker. Very light or dark colors are adjusted so they stay visible. The Delete quote button always stays visible at the bottom of the sheet."
         },
         "u_apagar": {
           "t": "Delete",
@@ -2481,7 +2487,7 @@
         },
         "u_conferir": {
           "t": "Step 3: check",
-          "d": "The box shows the text that was read, which cannot be edited. Doubtful words are highlighted and the automatic adjustments (split word joined, verse numbers removed, […]) sit in a summary that opens when tapped. If something came out wrong, tap Back to marking or take another photo. If the AI read the text, compare it with the book (it can also be wrong) and use Use the on-device reading to undo. Pick the highlighter color (you can change it later in the mural). If it is right, enter the page, chapter or percentage (optional) and tap Save quote. The maximum is 1,000 characters: past that, shrink the marking."
+          "d": "The box shows the text that was read, which can't be edited. Doubtful words are highlighted and the automatic fixes (joined split words, removed verse numbers, […]) sit in a summary that opens on tap. If something went wrong, tap Back to marking or take another photo. If the AI read the text, compare it with the book (it also makes mistakes) and use Use the device reading to undo it. In the Wall block, below the text, pick the quote color on the wall: the four tapes or Other color (you can change it later). If it is right, enter the page, chapter or percentage (optional) and tap Save quote. The maximum is 1,000 characters: if it is longer, shrink the marking."
         },
         "n_progresso": {
           "t": "Progress",

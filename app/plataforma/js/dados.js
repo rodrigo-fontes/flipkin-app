@@ -3,7 +3,8 @@
 // banco pela função `plataforma` (banco.js converte a resposta de estado_plataforma neste mesmo formato).
 // As funções são puras sobre o objeto de estado (E), para rodar igual no navegador e nos testes do Node.
 
-import * as EXEMPLO from './exemplo.mjs?v=7dd1cf4';
+import * as EXEMPLO from './exemplo.mjs?v=2917261';
+import { CORES_NOMES, corValida, normalizarCor } from './cor_citacao.mjs?v=2917261';
 
 const copia = (x) => JSON.parse(JSON.stringify(x));
 
@@ -169,7 +170,7 @@ export function criarRoteiro(E, { nome, prazo, livros }, sorteio = Math.random) 
 }
 // Citação de texto fixo (#810): no máximo 1.000 caracteres (o banco recusa acima disso); só cor, favorita e apagar mudam.
 export const TETO_CITACAO = 1000;
-export const CORES_CITACAO = ['amarelo', 'verde', 'rosa', 'azul'];
+export const CORES_CITACAO = CORES_NOMES;
 // O campo "página, capítulo ou porcentagem": número vai para pagina; o resto, como escrito (até 40), para posicao.
 export function posicaoDaCitacao(v) {
   const s = String(v ?? '').trim();
@@ -184,7 +185,7 @@ export function guardarNota(E, { tipo, livroId, texto, pagina, cor }) {
   if (tipo === 'citacao' && t.length > TETO_CITACAO) return null;
   const a = livroReal(E, livroId), pos = tipo === 'citacao' ? posicaoDaCitacao(pagina) : { pagina: +pagina || null, posicao: null };
   const item = { id: novoIdLocal(tipo === 'citacao' ? 'c' : 'n'), roteiro_id: a && a.r ? a.r.id : null, livro_id: livroId,
-    pagina: pos.pagina, dia: E.hoje, texto: t, ...(tipo === 'citacao' ? { cor: cor || 'amarelo', posicao: pos.posicao } : {}) };
+    pagina: pos.pagina, dia: E.hoje, texto: t, ...(tipo === 'citacao' ? { cor: normalizarCor(cor).cor, posicao: pos.posicao } : {}) };
   (tipo === 'citacao' ? E.citacoes : E.notas).unshift(item); return item;
 }
 // Só uma citação favorita por roteiro: é ela que vai no balão do cartucho concluído.
@@ -193,7 +194,7 @@ export function favoritar(E, id) {
   const agora = !c.favorita; E.citacoes.filter((x) => x.roteiro_id === c.roteiro_id).forEach((x) => (x.favorita = false)); c.favorita = agora; return agora;
 }
 export function mudarCorCitacao(E, id, cor) {
-  const c = E.citacoes.find((x) => x.id === id); if (!c || !CORES_CITACAO.includes(cor)) return false; c.cor = cor; return true;
+  const c = E.citacoes.find((x) => x.id === id); if (!c || !corValida(cor)) return false; c.cor = normalizarCor(cor).cor; return true;
 }
 export function apagarNota(E, id) {
   const i = E.notas.findIndex((x) => x.id === id); if (i < 0) return false; E.notas.splice(i, 1); return true;

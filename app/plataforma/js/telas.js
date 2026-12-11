@@ -1,20 +1,22 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=7dd1cf4';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=7dd1cf4';
-import * as D from './dados.js?v=7dd1cf4';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=7dd1cf4';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=7dd1cf4';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=7dd1cf4';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=7dd1cf4';
-import { animacoesLigadas } from './animacoes.mjs?v=7dd1cf4';
-import { sonsLigados } from './sons.mjs?v=7dd1cf4';
-import { esc } from './ui.js?v=7dd1cf4';
-import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=7dd1cf4';
-import { avisoIaHtml, cfCabecalho, guiaHtml } from './citacao_foto_passos.mjs?v=7dd1cf4';
-import { logoHtml } from '../marca/logo.mjs?v=7dd1cf4';
-import { esperaTela } from './espera_tela.mjs?v=7dd1cf4';
-import { menuMais } from './mais_menu.mjs?v=7dd1cf4';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=2917261';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=2917261';
+import * as D from './dados.js?v=2917261';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=2917261';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=2917261';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=2917261';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=2917261';
+import { animacoesLigadas } from './animacoes.mjs?v=2917261';
+import { sonsLigados } from './sons.mjs?v=2917261';
+import { esc } from './ui.js?v=2917261';
+import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=2917261';
+import { avisoIaHtml, cfCabecalho, guiaHtml } from './citacao_foto_passos.mjs?v=2917261';
+import { logoHtml } from '../marca/logo.mjs?v=2917261';
+import { esperaTela } from './espera_tela.mjs?v=2917261';
+import { menuMais } from './mais_menu.mjs?v=2917261';
+import { normalizarCor } from './cor_citacao.mjs?v=2917261';
+import { seletorCorHtml } from './cor_citacao_tela.mjs?v=2917261';
 
 // #1324: o campo de data (ex.: "Quero terminar até") abre o seletor ao clique ou toque em qualquer ponto dele.
 // showPicker() pede o seletor nativo; sem ele (ou se o navegador recusar), o campo só ganha o foco, como antes. Rótulo e teclado não mudam.
@@ -28,14 +30,14 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const c = e.target && e.target.closest ? e.target.closest('input[type="date"].lcdin') : null;
   if (c && !c.disabled && !c.readOnly) abrirSeletorData(c);
 });
-import * as R from './roteiro_rascunho.mjs?v=7dd1cf4';
-import { LUGAR_OK } from './falha_codigo.mjs?v=7dd1cf4';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=7dd1cf4';
-import { ESPECIES } from '../../pets/especies.mjs?v=7dd1cf4';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=7dd1cf4';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=7dd1cf4';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=7dd1cf4';
-import { VERSAO_APP } from './versoes.mjs?v=7dd1cf4';
+import * as R from './roteiro_rascunho.mjs?v=2917261';
+import { LUGAR_OK } from './falha_codigo.mjs?v=2917261';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=2917261';
+import { ESPECIES } from '../../pets/especies.mjs?v=2917261';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=2917261';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=2917261';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=2917261';
+import { VERSAO_APP } from './versoes.mjs?v=2917261';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -1122,8 +1124,8 @@ export function mais(E, sub, estado = {}) {
 }
 // Mural (#810): a citação tem texto fixo (palavra do autor). No cartão: favoritar (estrela) e "opções" (cor e apagar); a cor
 // também vai em texto para leitor de tela; "p." só quando a posição é número, nada quando está vazia.
-const FITAS = { amarelo: '#ffd23f', verde: '#4fae32', rosa: '#ff6fae', azul: '#3aa6e8' };
-const corCit = (c) => (FITAS[c.cor] ? c.cor : 'amarelo');
+const corCit = (c) => normalizarCor(c.cor);   // #1441: { cor, hex, nome }: a fita usa .hex (com contraste garantido)
+const nomeDaCor = (n) => t('app.mural.cor_nome.' + (n.nome || 'personalizada'));
 export function posicaoCitacao(c) {
   if (c.pagina != null && c.pagina !== '' && Number.isFinite(+c.pagina)) return t('app.mural.pagina', { n: num(+c.pagina) });
   return c.posicao ? String(c.posicao) : '';
@@ -1133,8 +1135,8 @@ function mural(E, filtro) {
   return topo(E, t('app.mural.titulo'), t('app.mural.sub', { n: num(E.citacoes.length) }, E.citacoes.length), 'mais') + `<div class="miolo">
     <div class="chips"><button class="chip" aria-pressed="${filtro === 'todas'}" data-acao="fmural" data-arg="todas">${esc(t('app.mural.todas'))}</button><button class="chip" aria-pressed="${filtro === 'favoritas'}" data-acao="fmural" data-arg="favoritas">${esc(t('app.mural.favoritas'))}</button></div>
     ${!ls.length ? vazio('mural', '#ffd23f', t('app.mural.vazio')) : ''}<div class="mural-grade">${ls.map((c) => {
-      const l = D.livro(E, c.livro_id) || { titulo: '' }, cor = corCit(c), pos = posicaoCitacao(c), nomeCor = t('app.mural.cor_nome.' + cor);
-      return `<figure class="papel"><span class="fita" style="background:${FITAS[cor]}" aria-hidden="true"></span><blockquote>${esc(c.texto)}</blockquote><figcaption><span>${esc(l.titulo.toUpperCase())}${pos ? ' · ' + esc(pos) : ''}<span class="so-leitor"> · ${esc(t('app.mural.cor_rotulo', { cor: nomeCor }))}</span></span><span class="papel-acoes"><button class="estrela" data-acao="fav" data-arg="${c.id}" aria-pressed="${!!c.favorita}" aria-label="${esc(t('app.mural.favorita'))}">${c.favorita ? '★' : '☆'}</button><button class="papel-mais" data-acao="cit_opcoes" data-arg="${c.id}" aria-label="${esc(t('app.mural.opcoes'))}" title="${esc(t('app.mural.opcoes'))}"><span aria-hidden="true">⋯</span> <span class="papel-mais-rotulo">${esc(t('app.mural.opcoes_rotulo'))}</span></button></span></figcaption></figure>`;
+      const l = D.livro(E, c.livro_id) || { titulo: '' }, cor = corCit(c), pos = posicaoCitacao(c), nomeCor = nomeDaCor(cor);
+      return `<figure class="papel"><span class="fita" style="background:${cor.hex}" aria-hidden="true"></span><blockquote>${esc(c.texto)}</blockquote><figcaption><span>${esc(l.titulo.toUpperCase())}${pos ? ' · ' + esc(pos) : ''}<span class="so-leitor"> · ${esc(t('app.mural.cor_rotulo', { cor: nomeCor }))}</span></span><span class="papel-acoes"><button class="estrela" data-acao="fav" data-arg="${c.id}" aria-pressed="${!!c.favorita}" aria-label="${esc(t('app.mural.favorita'))}">${c.favorita ? '★' : '☆'}</button><button class="papel-mais" data-acao="cit_opcoes" data-arg="${c.id}" aria-label="${esc(t('app.mural.opcoes'))}" title="${esc(t('app.mural.opcoes'))}"><span aria-hidden="true">⋯</span> <span class="papel-mais-rotulo">${esc(t('app.mural.opcoes_rotulo'))}</span></button></span></figcaption></figure>`;
     }).join('')}</div>
     <button class="convite" data-acao="nova" data-arg="citacao">📷 <span class="fraco">${esc(t('app.mural.foto'))}</span></button></div>`;
 }
@@ -1142,13 +1144,14 @@ function mural(E, filtro) {
 export function citacaoFolha(E, cit) {
   const c = E.citacoes.find((x) => x.id === cit.id); if (!c) return `<p class="fraco">${esc(t('app.mural.sumiu'))}</p>`;
   const l = D.livro(E, c.livro_id) || { titulo: '' }, cor = corCit(c), pos = posicaoCitacao(c);
-  return `<h2>${esc(t('app.mural.opcoes_titulo'))}</h2>
-    <figure class="papel cit-previa"><span class="fita" style="background:${FITAS[cor]}" aria-hidden="true"></span><blockquote>${esc(c.texto)}</blockquote><figcaption><span>${esc(l.titulo.toUpperCase())}${pos ? ' · ' + esc(pos) : ''}</span></figcaption></figure>
+  // #1441: o miolo rola; "Excluir citação" fica fixo no pé da folha (resolve o corte da #1376).
+  return `<div class="cit-opc"><div class="cit-rolar"><h2>${esc(t('app.mural.opcoes_titulo'))}</h2>
+    <figure class="papel cit-previa"><span class="fita" style="background:${cor.hex}" aria-hidden="true"></span><blockquote>${esc(c.texto)}</blockquote><figcaption><span>${esc(l.titulo.toUpperCase())}${pos ? ' · ' + esc(pos) : ''}</span></figcaption></figure>
     <p class="fraco">${esc(t('app.mural.texto_fixo'))}</p>
     ${interruptorCompartilhar(E, c, 'citacao')}
-    <p class="rot">${esc(t('app.mural.cor'))}</p>
-    <div class="chips cit-cores" role="group" aria-label="${esc(t('app.mural.cor'))}">${D.CORES_CITACAO.map((k) => `<button class="chip cit-cor" aria-pressed="${cor === k}" data-acao="cit_cor" data-arg="${k}"><i style="background:${FITAS[k]}" aria-hidden="true"></i>${esc(t('app.mural.cor_nome.' + k))}</button>`).join('')}</div>
-    <button class="btn destrutivo" data-acao="cit_apagar_abrir">${esc(t('app.mural.apagar'))}</button>`;
+    <p class="rot">${esc(t('app.mural.cor_titulo'))}</p>
+    ${seletorCorHtml(cor.cor, 'cit_cor')}</div>
+    <div class="cit-pe"><button class="btn destrutivo" data-acao="cit_apagar_abrir">${esc(t('app.mural.apagar'))}</button></div></div>`;
 }
 // Confirmação de apagar: não dá para desfazer; o botão só acende depois da espera (app.js conta os segundos).
 export function citacaoApagarFolha(E, cit, segundos) {
@@ -1326,7 +1329,9 @@ export function citacaoFoto(E, nova, livros) {
     ${cf.textoIA != null ? `<p class="fraco cf-nota cf-ia-nota">${esc(t('app.cfoto.ia_lido'))}</p>` : v.duvidas.length ? `<p class="fraco cf-nota">${esc(t('app.cfoto.duvida'))}</p>` : ''}
     ${cf.textoIA != null && cf.linhas && cf.marcadas.size ? `<button class="btn discreto sm cf-ia-btn" data-acao="cf_ia_voltar">${esc(t('app.cfoto.ia_voltar_leitura'))}</button>` : ''}
     ${ajustes ? `<details class="fraco cf-ajustes"><summary>${esc(t('app.cfoto.ajustes_n', { n: num(v.ajustes.length) }, v.ajustes.length))}</summary><ul>${ajustes}</ul></details>` : ''}
-    <div class="chips cit-cores cf-cores" role="group" aria-label="${esc(t('app.mural.cor'))}">${D.CORES_CITACAO.map((k) => `<button class="chip cit-cor" aria-pressed="${(nova.cor || 'amarelo') === k}" data-acao="cf_cor" data-arg="${k}"><i style="background:${FITAS[k]}" aria-hidden="true"></i>${esc(t('app.mural.cor_nome.' + k))}</button>`).join('')}</div>
+    ${v.podeConcluir ? `<section class="cf-mural" aria-labelledby="cfMuralRot"><p class="rot" id="cfMuralRot">${esc(t('app.mural.mural_bloco'))}</p>
+      <figure class="papel cit-previa cf-previa"><span class="fita" style="background:${normalizarCor(nova.cor).hex}" aria-hidden="true"></span><blockquote>${esc(v.texto || '')}</blockquote></figure>
+      <p class="rot cf-mural-t">${esc(t('app.mural.cor_titulo'))}</p>${seletorCorHtml(nova.cor, 'cf_cor')}</section>` : ''}
     <label class="campo"><span class="rot">${esc(t('app.nova.posicao'))}</span><input class="lcdin" data-campo="nova_pagina" type="text" maxlength="40" autocomplete="off" value="${esc(nova.pagina || '')}"></label></div>
     <div class="cf-botoes cf-rodape"><button class="btn discreto sm" data-acao="cf_refazer">${esc(t('app.cfoto.refazer'))}</button>
       <button class="btn sm" data-acao="cf_concluir"${v.podeConcluir ? '' : ' disabled'}>${esc(t('app.cfoto.salvar'))}</button></div></div>`;
