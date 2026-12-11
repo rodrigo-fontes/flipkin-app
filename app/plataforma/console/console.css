@@ -721,5 +721,5 @@ nav.abas{display:none!important}section.aba:not(#t0){display:none!important}.tri
 @media(prefers-reduced-motion:reduce){.game.trocando #sLiga .trilho i{transition:none}}
 html.com-boot .avisoCarga,html.com-boot .cauda,html.com-boot .balao{display:none!important}
 /* #1347: balão nunca atrás da faixa de envio nem da caixa de carregando */
-.stage.com-envio .balao,.stage.com-envio .cauda,html.com-aviso .balao,html.com-aviso .cauda{display:none!important}
+.stage.com-envio .balao,.stage.com-envio .cauda,html.com-aviso .balao,html.com-aviso .cauda,html.com-sinc .balao,html.com-sinc .cauda{display:none!important}
 @media(prefers-reduced-motion:reduce){.game .lcd .boot{animation:bootEntra .2s linear}}

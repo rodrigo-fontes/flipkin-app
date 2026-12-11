@@ -265,7 +265,7 @@ function ctxAudio() {
     audio = null;
   }
   if (!audio) { audio = new (window.AudioContext || window.webkitAudioContext)(); audioNasceu = Date.now(); }
-  if (audio.state !== 'running') { try { audio.resume(); } catch (e) { /* tenta no próximo toque */ } }
+  if (!guardado && audio.state !== 'running') { try { audio.resume(); } catch (e) { /* tenta no próximo toque */ } }
   return audio;
 }
 // ---------- diagnóstico (Ajustes › Copiar diagnóstico) ----------
@@ -577,7 +577,11 @@ let ligadaAntes = true, trocaTimer = 0;
 function entrarTroca() {
   if (emTroca) return;
   emTroca = true; guardado = true; ligadaAntes = tracaLigada; tracaLigada = false;
-  calarTudo(); calaBalao(); game.classList.remove('perguntando'); game.classList.add('trocando'); aplicarLiga(false);
+  calarTudo();
+  // Suspender conserva bips já agendados. Descarte-os para não tocar quando o som voltar.
+  const anterior = audio; audio = null;
+  try { if (anterior && anterior.state !== 'closed') anterior.close().catch(() => {}); } catch (e) { /* já fechado */ }
+  calaBalao(); game.classList.remove('perguntando'); game.classList.add('trocando'); aplicarLiga(false);
 }
 function sairTroca() { clearTimeout(trocaTimer); game.classList.remove('trocando'); emTroca = false; guardado = noEstojo; }
 function cancelarTroca() {                                        // a gravação do cartucho falhou: volta como estava
@@ -829,7 +833,7 @@ function destravarAudio() {
 }
 addEventListener('pointerdown', destravarAudio, { capture: true });
 addEventListener('pointerdown', () => { if (!audio || audio.state !== 'running') { try { ctxAudio(); } catch (e) { /* sem som */ } } }, { capture: true });
-addEventListener('touchend', () => { if (audio && audio.state !== 'running') { try { audio.resume(); } catch (e) { /* nada */ } } }, { capture: true });
+addEventListener('touchend', () => { if (!guardado && audio && audio.state !== 'running') { try { audio.resume(); } catch (e) { /* nada */ } } }, { capture: true });
 addEventListener('keydown', destravarAudio, { capture: true });
 
 // ---------- áudios guardados no aparelho ----------
@@ -883,10 +887,13 @@ class TocadorWA {
   get currentTime() { return this.paused || !audio ? this.pos : Math.min(this.duration, audio.currentTime - this.inicio); }
   set currentTime(v) { this.pos = v; }
   play() {
+    const bloqueado = () => Object.assign(new Error(tr('o aparelho pediu um toque')), { name: 'NotAllowedError' });
+    if (guardado) return Promise.reject(bloqueado());
     const ctx = ctxAudio();
     if (!this.buf) return Promise.reject(new Error('sem áudio'));
     // Só começa (e só avisa "tocando": ícone de pausa e texto no balão) depois que o som está mesmo saindo.
     const tocar = () => {
+      if (guardado || ctx.state === 'closed') throw bloqueado();
       const c = audio || ctx;
       this._parar();
       const f = c.createBufferSource(); f.buffer = this.buf; this.fonte = f;
@@ -904,7 +911,7 @@ class TocadorWA {
     return Promise.race([ctx.resume().then(() => { if (ctx.state !== 'running') throw 0; }),          // sem toque recente, o aparelho pode não deixar
       new Promise((_, nao) => setTimeout(nao, 1200))]).then(tocar, () => {
         this._parar(); this.paused = true; clearInterval(this._t); this._emit('pause'); diag('play bloqueado', { estado: ctx.state });
-        const e = new Error(tr('o aparelho pediu um toque')); e.name = 'NotAllowedError'; throw e;
+        throw bloqueado();
       });
   }
   nivel() {                                                       // volume de agora (0 a ~0,5)
@@ -983,7 +990,9 @@ class TocadorFluxo extends TocadorWA {
     const c = audio || ctxAudio();
     if (c.state !== 'running') {
       if (!this.liberando) this.liberando = Promise.race([c.resume().then(() => { if (c.state !== 'running') throw 0; }), new Promise((_, nao) => setTimeout(nao, 1200))]).catch(() => { this.bloqueado = true; diag('play bloqueado', { estado: c.state }); });
-      await this.liberando; if (this.bloqueado || this.parado) return;
+      await this.liberando;
+      if (guardado || c.state === 'closed') this.bloqueado = true;
+      if (this.bloqueado || this.parado) return;
     }
     while (this.fila.length) {
       const u8 = this.fila.shift(), n = u8.length >> 1;
@@ -1922,6 +1931,7 @@ function sinc(estado, texto, grande) {
   if (typeof document === 'undefined') return;                   // simulador sem página
   const el = document.getElementById('sinc'), led = document.querySelector('.marca i b+b'), txt = document.getElementById('sincTxt');
   if (!el || !led) return;
+  document.documentElement.classList.toggle('com-sinc', estado === 'on');
   clearTimeout(sincFim);
   led.classList.remove('sincroniza', 'sincronizou', 'falhou');
   if (estado === 'on') { txt.textContent = texto || tr('SINCRONIZANDO'); el.classList.toggle('grande', !!grande); el.hidden = false; led.classList.add('sincroniza'); return; }
