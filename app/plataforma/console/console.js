@@ -503,21 +503,25 @@ function somCartucho(sai) {
     }
   } catch (e) { /* sem som */ }
 }
-function virarConsole() {
-  if (game.classList.contains('girando')) return;
+let giroConsole = 0;
+function virarConsole(destino) {
+  const imediato = typeof destino === 'boolean';
+  if (game.classList.contains('girando') && !imediato) return;
+  clearTimeout(giroConsole);
   const costas = document.getElementById('costas'), cart = document.getElementById('cartucho'), palco = document.getElementById('stage');
-  const verso = !game.classList.contains('verso');
-  game.style.transition = 'none'; game.classList.remove('plano'); game.classList.add('girando'); void game.offsetWidth; game.style.transition = '';
+  const verso = imediato ? destino : !game.classList.contains('verso');
+  game.style.transition = 'none'; game.classList.remove('plano'); game.classList.add('girando'); void game.offsetWidth; if (!imediato) game.style.transition = '';
   game.classList.toggle('verso', verso);
   if (verso) { palco.classList.add('de-costas'); balao.classList.remove('on'); }
-  bip(700, 90, 1, 0, .03); bip(1100, 90, 1, .2, .03);
+  if (!imediato) { bip(700, 90, 1, 0, .03); bip(1100, 90, 1, .2, .03); }
   costas.setAttribute('aria-hidden', String(!verso)); cart.tabIndex = verso ? 0 : -1;
-  setTimeout(() => {
+  const terminar = () => {
     game.style.transition = 'none'; game.classList.remove('girando');
-    if (verso) { game.classList.add('plano'); bip(2400, 50, 3); }
+    if (verso) { game.classList.add('plano'); if (!imediato) bip(2400, 50, 3); }
     else { costas.classList.remove('solto', 'pondo'); palco.classList.remove('de-costas'); evento = { tipo: 'feliz', q: 0, fim: 4 }; }
     void game.offsetWidth; game.style.transition = '';
-  }, 980);
+  };
+  if (imediato) terminar(); else giroConsole = setTimeout(terminar, 980);
 }
 function tocarCartucho() {
   const costas = document.getElementById('costas');

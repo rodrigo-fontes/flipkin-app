@@ -2,9 +2,10 @@
 // no git deste repositório desde a #254; nasceu do roteiro-de-leitura-bot) carregada dentro do app.
 // Sem pilhas, ele abre de costas, com as 4 pilhas AA na mesa; tocar nelas põe uma de cada vez, a tampa fecha devagar e ele
 // desvira (virarConsole, a animação dele), desligado. O switch OFF/ON dele liga (acorda) e desliga (hiberna) o pet.
-import * as D from './dados.js?v=10f082b';
-import { t } from './textos.js?v=10f082b';
-import { $, esc, espera, dica, tirarDica, som } from './ui.js?v=10f082b';
+import * as D from './dados.js?v=f343d05';
+import { animacaoPilhas } from './animacao_pilhas.mjs?v=f343d05';
+import { t } from './textos.js?v=f343d05';
+import { $, esc, espera, dica, tirarDica, som } from './ui.js?v=f343d05';
 
 const CSS_PILHAS = `
 .game .costas .tampa{transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity .6s}
@@ -15,6 +16,9 @@ const CSS_PILHAS = `
 .compart .vaga::before{top:-4px}.compart .vaga::after{bottom:-4px}
 .mesa{position:absolute;left:0;right:0;bottom:3%;display:flex;gap:14px;justify-content:center;align-items:flex-end;z-index:6}
 .mesa .aa{cursor:pointer}
+.pular-pilhas{position:fixed;z-index:100;top:max(8px,env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));min-width:44px;min-height:44px;padding:0 12px;border:2px solid #1d1b3a;border-radius:8px;background:#ffd23f;color:#1d1b3a;font:inherit}
+.pular-pilhas:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.game.pilhas-sem-transicao .costas .tampa{transition:none}
 .aa{position:relative;flex:none;border-radius:5px 5px 4px 4px;background:linear-gradient(90deg,#111015 0%,#3d3b45 22%,#5a5866 30%,#2b2a32 55%,#18171c 100%);box-shadow:2px 4px 0 rgba(0,0,0,.35)}
 .aa::before{content:'';position:absolute;left:32%;right:32%;top:-5px;height:6px;border-radius:2px 2px 0 0;background:linear-gradient(90deg,#8d8c94,#e9e8ee 40%,#a8a7af)}
 .aa .rot{position:absolute;left:0;right:0;top:14%;bottom:20%;background:linear-gradient(90deg,#b9361e 0%,#e85a3c 25%,#ff8a6b 32%,#e85a3c 50%,#a8301a 100%);overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:5px}
@@ -26,8 +30,8 @@ const CSS_PILHAS = `
 .compart .aa.invertida{transform:rotate(180deg)}`;
 const pilhaHTML = () => `<div class="aa" role="button" tabindex="0" aria-label="${esc(t('app.pilhas.pilha'))}"><span class="rot"><b>AA</b><i></i><span>FLIPKIN 1.5V</span></span><span class="base"></span></div>`;
 
-import { esperaTela } from './espera_tela.mjs?v=10f082b';
-import { situacaoConsole, definirSituacao, aoCarregar } from './console_carga.mjs?v=10f082b';
+import { esperaTela } from './espera_tela.mjs?v=f343d05';
+import { situacaoConsole, definirSituacao, aoCarregar } from './console_carga.mjs?v=f343d05';
 let f = null, cena = null, ctx = null;   // ctx: { E, salvar, mudou, voltar }
 export function iniciarConsole(contexto) {
   ctx = contexto;
@@ -39,7 +43,7 @@ let consoleRecarregando = () => {};
 let linguaEnviada = '', enviarLingua = () => {};
 function criarConsole() {
   if (f || !ctx) return;
-  f = document.createElement('iframe'); f.className = 'console carregando'; f.title = t('app.abas.console'); f.src = new URL('../console/index.html?v=10f082b', import.meta.url);
+  f = document.createElement('iframe'); f.className = 'console carregando'; f.title = t('app.abas.console'); f.src = new URL('../console/index.html?v=f343d05', import.meta.url);
   // #1138: pronto só depois do load e com a página do console rodando; falha (ou demora demais) mostra mensagem.
   const marcar = (sit) => { if (situacaoConsole() === sit) return; definirSituacao(sit); document.body.classList.toggle('console-pronto', sit === 'pronto'); document.body.classList.toggle('console-falhou', sit === 'falhou'); pintarEspera(); if (ctx) ctx.mudou(sit === 'falhou' ? 'falhou' : 'carga'); };
   definirSituacao('carregando'); document.body.classList.remove('console-pronto', 'console-falhou');
@@ -161,45 +165,85 @@ function montar(dentro) {
 const voo = (b, de, para, inverso) => b.animate(inverso
   ? [{ transform: `translate(${de.x}px,${de.y}px) rotate(${de.r}deg)` }, { transform: `translate(${de.x}px,${de.y - 18}px) rotate(${de.r}deg)`, offset: 0.2 }, { transform: 'translate(0,-18px) rotate(0deg)', offset: 0.8 }, { transform: 'translate(0,0) rotate(0deg)' }]
   : [{ transform: 'translate(0,0) rotate(0deg)' }, { transform: 'translate(0,-18px) rotate(0deg)', offset: 0.2 }, { transform: `translate(${para.x}px,${para.y - 18}px) rotate(${para.r}deg)`, offset: 0.8 }, { transform: `translate(${para.x}px,${para.y}px) rotate(${para.r}deg)` }],
-  { duration: 1100, easing: 'cubic-bezier(.45,.05,.3,1)', fill: inverso ? 'none' : 'forwards' }).finished;
+  { duration: 1100, easing: 'cubic-bezier(.45,.05,.3,1)', fill: inverso ? 'none' : 'forwards' });
 
-// Uma pilha de cada vez: sobe da mesa, vai até a vaga e desce no lugar (clac), com pausa; no fim a tampa fecha devagar.
+function encaixarPilha(pilha, vaga, i) {
+  pilha.getAnimations().forEach(animacao => animacao.cancel());
+  pilha.onclick = pilha.onkeydown = null;
+  pilha.classList.toggle('invertida', i % 2 === 1);
+  vaga.append(pilha);
+}
+function fecharTampaImediata(jogo) {
+  jogo.classList.add('pilhas-sem-transicao');
+  jogo.classList.remove('abrindo');
+  void jogo.offsetWidth;
+  jogo.classList.remove('pilhas-sem-transicao');
+}
+function prepararAnimacaoPilhas(d) {
+  return animacaoPilhas(d, t('app.pilhas.pular'), matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+// Uma pilha de cada vez; Pular conclui a operação sem esperar os voos e a tampa.
 async function porPilhas() {
-  if (!cena || cena.ocupado) return; cena.ocupado = true; tirarDica();
-  const { jogo, comp, mesa, w, d } = cena;
-  jogo.classList.add('abrindo'); som('solta'); await espera(1100);
-  const pilhas = [...mesa.children], vagas = [...comp.children];
-  for (let i = 0; i < pilhas.length; i++) {
-    const b = pilhas[i], a = b.getBoundingClientRect(), v = vagas[i].getBoundingClientRect(), r = i % 2 ? 180 : 0;
-    await voo(b, null, { x: v.left - a.left, y: v.top - a.top, r }, false);
-    b.getAnimations().forEach((x) => x.cancel()); b.onclick = null; b.classList.toggle('invertida', r === 180); vagas[i].append(b); som('clac');
-    await espera(420);
+  if (!cena || cena.ocupado) return;
+  const atual = cena; atual.ocupado = true; tirarDica();
+  const { jogo, comp, mesa, w, d } = atual;
+  const pilhas = [...mesa.children], vagas = [...comp.children], animacao = prepararAnimacaoPilhas(d);
+  let instaladas = false;
+  const salvarPilhas = () => {
+    if (instaladas) return;
+    D.porPilhas(ctx.E); desligarVivo(w); ctx.salvar(); instaladas = true;
+  };
+  try {
+    animacao.iniciar();
+    jogo.classList.add('abrindo'); som('solta'); await animacao.esperar(1100);
+    for (const [i, b] of pilhas.entries()) {
+      const a = b.getBoundingClientRect(), v = vagas[i].getBoundingClientRect();
+      await animacao.voo(voo(b, null, { x: v.left - a.left, y: v.top - a.top, r: i % 2 ? 180 : 0 }, false));
+      encaixarPilha(b, vagas[i], i); som('clac'); await animacao.esperar(420);
+    }
+    await animacao.esperar(500); jogo.classList.remove('abrindo');
+    await animacao.esperar(950); som('tampa'); await animacao.esperar(600);
+    salvarPilhas(); w.virarConsole(); await animacao.esperar(1200);
+  } catch (erro) {
+    if (!animacao.pulou(erro)) throw erro;
+    pilhas.forEach((pilha, i) => encaixarPilha(pilha, vagas[i], i));
+    fecharTampaImediata(jogo); salvarPilhas(); w.virarConsole(false);
+  } finally {
+    animacao.encerrar(); jogo.classList.remove('abrindo'); atual.ocupado = false;
   }
-  await espera(500); jogo.classList.remove('abrindo'); await espera(950); som('tampa'); await espera(600);
-  D.porPilhas(ctx.E); desligarVivo(w); ctx.salvar(); cena = null;
-  w.virarConsole(); await espera(1200);
+  cena = null;
   ctx.mudou('pilhas');
   dica(d.getElementById('sLiga'), `<b>${esc(t('app.pilhas.ligue_aqui'))}</b>${esc(t('app.pilhas.ligue_texto'))}`, 'baixo');
 }
-// Tirar as pilhas (depois da confirmação): vira de costas, a tampa abre e as pilhas saem. O pet some; os dados ficam.
+// Tirar as pilhas (depois da confirmação): o pet some; os dados ficam.
 export async function tirarPilhas() {
   criarConsole();
   f.classList.remove('fora'); await carregado();
-  const jogo = f.contentDocument.querySelector('.game');
-  if (!jogo.classList.contains('verso')) { f.contentWindow.virarConsole(); await espera(1200); }
-  const { comp, mesa } = montar(true); cena.ocupado = true;
-  await espera(400); jogo.classList.add('abrindo'); som('solta'); await espera(1100);
-  const vagas = [...comp.children];
-  for (let i = 0; i < vagas.length; i++) {
-    const b = vagas[i].querySelector('.aa'); if (!b) continue;
-    const a = b.getBoundingClientRect(); b.classList.remove('invertida'); mesa.append(b);
-    const c = b.getBoundingClientRect(); som('clac');
-    await voo(b, { x: a.left - c.left, y: a.top - c.top, r: i % 2 ? 180 : 0 }, null, true);
-    b.onclick = porPilhas; await espera(420);
+  const atual = montar(true); atual.ocupado = true;
+  const { comp, mesa, jogo, w, d } = atual;
+  const vagas = [...comp.children], animacao = prepararAnimacaoPilhas(d);
+  const devolver = (b) => { b.classList.remove('invertida'); mesa.append(b); };
+  try {
+    animacao.iniciar();
+    if (!jogo.classList.contains('verso')) { w.virarConsole(); await animacao.esperar(1200); }
+    await animacao.esperar(400); jogo.classList.add('abrindo'); som('solta'); await animacao.esperar(1100);
+    for (const [i, vaga] of vagas.entries()) {
+      const b = vaga.querySelector('.aa'); if (!b) continue;
+      const a = b.getBoundingClientRect(); devolver(b);
+      const c = b.getBoundingClientRect(); som('clac');
+      await animacao.voo(voo(b, { x: a.left - c.left, y: a.top - c.top, r: i % 2 ? 180 : 0 }, null, true));
+      await animacao.esperar(420);
+    }
+    await animacao.esperar(500); jogo.classList.remove('abrindo'); await animacao.esperar(950); som('tampa');
+  } catch (erro) {
+    if (!animacao.pulou(erro)) throw erro;
+    for (const vaga of vagas) { const b = vaga.querySelector('.aa'); if (b) devolver(b); }
+    fecharTampaImediata(jogo); w.virarConsole(true);
+  } finally {
+    animacao.encerrar(); jogo.classList.remove('abrindo'); atual.ocupado = false;
   }
-  await espera(500); jogo.classList.remove('abrindo'); await espera(950); som('tampa');
   D.tirarPilhas(ctx.E); try { localStorage.removeItem('traca.ligada'); } catch (e) { /* */ } ctx.salvar();
-  cena.ocupado = false; ctx.mudou('tirou');
+  montar(false); ctx.mudou('tirou');
   dica(mesa, `<b>${esc(t('app.pilhas.sem_pilhas'))}</b>${esc(t('app.pilhas.dica_guardado'))}`, 'cima');
 }
 // O cartucho de trás do console (o que se vê quando ele vira de costas) é o roteiro instalado: a arte do rótulo dele, a mesma da estante.
@@ -268,4 +312,4 @@ export function relerEstadoDoConsole(motivo) {
   }
 }
 // O pet pequeno na tira de LCD do Painel usa o mesmo motor da tela de pontos.
-export { quadro, LARGURA } from '../../pets/motor.mjs?v=10f082b';
+export { quadro, LARGURA } from '../../pets/motor.mjs?v=f343d05';
