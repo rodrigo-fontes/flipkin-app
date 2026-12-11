@@ -4,7 +4,7 @@
 // o trecho que a foto já traz marcado (grifo ou seleção do Kindle) e as palavras em dúvida no texto conferido.
 //
 // A FOTO NÃO É GUARDADA: nada aqui escreve em cache, service worker, IndexedDB ou localStorage, nem em log.
-import { aplicarArrasto, intervalo, moverPonta, palavrasEmOrdem, textoDoTrecho, TETO } from './leitura_foto.mjs?v=b4206a0';
+import { aplicarArrasto, intervalo, moverPonta, palavrasEmOrdem, textoDoTrecho, TETO } from './leitura_foto.mjs?v=7dd1cf4';
 
 // ---------- Passos ----------
 export const PASSOS = Object.freeze(['foto', 'marcar', 'conferir']);
@@ -170,13 +170,17 @@ export function trechoJaMarcado(rgba, largura, altura, linhas) {
   const papelCor = cromaDoPapel(fundos);
   const marcada = fundos.map((f) => !!f && (fracaoColorida(f.px, papelCor) >= CROMA.fracao || (f.sat >= GRIFO.saturacao && f.sat - satPapel >= GRIFO.saturacao * 0.7) || (papel - f.lum >= GRIFO.maisEscuro && f.lum >= 90)));
   if (marcada.filter(Boolean).length > ordem.length * GRIFO.maxFracao) return new Set();
-  let melhor = [0, -1], ini = -1, ultimo = -1;
-  const fechar = () => { if (ini >= 0 && ultimo - ini > melhor[1] - melhor[0]) melhor = [ini, ultimo]; ini = -1; };
+  const trechos = []; let ini = -1, ultimo = -1;
+  const fechar = () => { if (ini >= 0) trechos.push([ini, ultimo]); ini = -1; };
   for (let i = 0; i < ordem.length; i++) {
     if (marcada[i]) { if (ini < 0) ini = i; ultimo = i; }
     else if (ini >= 0 && i - ultimo > 1) fechar();   // dois buracos seguidos: o trecho acabou
   }
   fechar();
+  // Dois trechos compridos separados por só duas palavras são o mesmo: o reflexo na tela apaga o grifo num canto (#1437).
+  const comprido = (t) => t[1] - t[0] + 1 >= 4;
+  for (let i = trechos.length - 1; i > 0; i--) if (trechos[i][0] - trechos[i - 1][1] <= 3 && comprido(trechos[i]) && comprido(trechos[i - 1])) trechos.splice(i - 1, 2, [trechos[i - 1][0], trechos[i][1]]);
+  const melhor = trechos.reduce((m, t) => (t[1] - t[0] > m[1] - m[0] ? t : m), [0, -1]);
   if (melhor[1] - melhor[0] + 1 < GRIFO.minimo) return new Set();
   const trecho = ordem.slice(melhor[0], melhor[1] + 1);
   if (trecho.reduce((t, p) => t + (Number(p.conf) || 0), 0) / trecho.length < GRIFO.confMedia) return new Set();   // lixo da leitura (número de página, sombra), não grifo

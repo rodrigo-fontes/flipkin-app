@@ -78,3 +78,59 @@ export function acharCalha(img) {
   if (menor > Math.min(esq, dir) * 0.3) return null;
   return Math.round((melhor + 0.5) * passo);
 }
+
+// Nivela a iluminação: cada ponto é comparado com a média da vizinhança (não com o branco da foto). Letra clara por reflexo,
+// sombra ou seleção cinza volta a ficar escura e o papel volta a ficar branco. `raio` acompanha o tamanho da foto.
+export function nivelar(img, { raio, de = 0.55, ate = 0.85 } = {}) {
+  const { dados, largura: w, altura: h } = img, r = raio || Math.max(8, Math.round(Math.max(w, h) / 100));
+  const soma = new Uint32Array((w + 1) * (h + 1));   // imagem integral (cabe em 32 bits até 16 milhões de pontos)
+  for (let y = 0; y < h; y++) { let s = 0; for (let x = 0; x < w; x++) { s += dados[y * w + x]; soma[(y + 1) * (w + 1) + x + 1] = soma[y * (w + 1) + x + 1] + s; } }
+  const saida = new Uint8Array(w * h);
+  for (let y = 0; y < h; y++) {
+    const a = Math.max(0, y - r), b = Math.min(h, y + r + 1);
+    for (let x = 0; x < w; x++) {
+      const e = Math.max(0, x - r), d = Math.min(w, x + r + 1);
+      const media = (soma[b * (w + 1) + d] - soma[a * (w + 1) + d] - soma[b * (w + 1) + e] + soma[a * (w + 1) + e]) / ((b - a) * (d - e));
+      saida[y * w + x] = Math.max(0, Math.min(255, ((dados[y * w + x] / Math.max(1, media) - de) / (ate - de)) * 255));
+    }
+  }
+  return { dados: saida, largura: w, altura: h };
+}
+
+const mediana = (v) => { const o = [...v].sort((a, b) => a - b); return o.length ? o[o.length >> 1] : 0; };
+
+// Quanto as linhas lidas ainda estão tortas. Devolve { graus, perspectiva }: `graus` é o giro comum a todas (positivo: a linha
+// desce para a direita); `perspectiva` é quanto a inclinação muda por pixel de altura (foto tirada de lado).
+export function tortoDasLinhas(linhas) {
+  const medidas = [];
+  for (const l of linhas || []) {
+    const ps = l.palavras.map((p) => p.caixa).filter(Boolean);
+    if (ps.length < 4) continue;
+    const xs = ps.map((c) => c.x + c.w / 2), ys = ps.map((c) => c.y + c.h / 2), n = ps.length;
+    const mx = xs.reduce((a, b) => a + b, 0) / n, my = ys.reduce((a, b) => a + b, 0) / n;
+    let num = 0, den = 0;
+    for (let i = 0; i < n; i++) { num += (xs[i] - mx) * (ys[i] - my); den += (xs[i] - mx) ** 2; }
+    if (den > 0 && Math.abs(num / den) < 0.6) medidas.push({ y: my, m: num / den });
+  }
+  if (medidas.length < 3) return { graus: 0, perspectiva: 0, meio: 0, inclinacao: 0 };
+  const inclinacoes = [];   // Theil-Sen: mediana das variações entre pares, não se deixa levar por uma linha lida errado
+  if (medidas.length >= 6) for (let i = 0; i < medidas.length; i++) for (let j = i + 1; j < medidas.length; j++) { const dy = medidas[j].y - medidas[i].y; if (Math.abs(dy) > 1) inclinacoes.push((medidas[j].m - medidas[i].m) / dy); }
+  const b = mediana(inclinacoes), meio = mediana(medidas.map((l) => l.y)), a = mediana(medidas.map((l) => l.m - b * (l.y - meio)));
+  return { graus: (Math.atan(mediana(medidas.map((l) => l.m))) * 180) / Math.PI, perspectiva: b, meio, inclinacao: a };
+}
+
+// Endireita linhas que ainda "abrem em leque" (perspectiva): cada ponto (x, y) vem da altura y + (a + b·(y−meio))·(x−centro).
+// Trabalha em RGBA; as bordas que ficam sem imagem viram papel branco.
+export function desentortar(rgba, largura, altura, { inclinacao: a, perspectiva: b, meio }) {
+  const saida = new Uint8ClampedArray(rgba.length).fill(255), cx = largura / 2;
+  for (let y = 0; y < altura; y++) {
+    const m = a + b * (y - meio);
+    for (let x = 0; x < largura; x++) {
+      const sy = y + m * (x - cx), y0 = Math.floor(sy), t = sy - y0;
+      if (y0 < 0 || y0 >= altura - 1) continue;
+      const i = (y * largura + x) * 4, p = (y0 * largura + x) * 4, q = p + largura * 4;
+      for (let c = 0; c < 3; c++) saida[i + c] = rgba[p + c] * (1 - t) + rgba[q + c] * t;
+    }
+  }
+  return saida;
+}

@@ -7,6 +7,7 @@
 // não (cacheMethod 'none': o tesseract.js, por padrão, guardaria no IndexedDB). O leitor só existe enquanto a tela está aberta.
 //
 // Tudo o que é lógica pura (sem navegador) é exportado e testado em node: app/plataforma/leitura_foto.test.mjs.
+import { tortoDasLinhas, desentortar } from './preparo_foto.mjs?v=7dd1cf4';
 
 // ---------- Regra de qualidade (compartilhada com a tela e com os testes) ----------
 export const LIMIAR = Object.freeze({
@@ -274,19 +275,32 @@ export function opcoesDoLeitor(base = new URL('../ocr/', import.meta.url).href, 
 
 // Endireita a imagem num canvas: mede a inclinação numa cópia pequena e gira a foto inteira. Devolve { canvas, graus }.
 // Fica só na memória; quem chama solta a referência ao sair da tela.
-export function endireitarCanvas(fonte, doc = globalThis.document) {
+// `ajuste` vem da própria leitura (tortoDasLinhas), quando a medida pela tinta errou (fundo escuro, moldura do leitor):
+// { graus } soma ao giro; { leque } desentorta a perspectiva. O canvas cresce para o giro não cortar o fim das linhas.
+export function endireitarCanvas(fonte, doc = globalThis.document, ajuste = {}) {
   const lw = fonte.naturalWidth || fonte.videoWidth || fonte.width, lh = fonte.naturalHeight || fonte.videoHeight || fonte.height;
   const novo = (w, h) => { const c = doc.createElement('canvas'); c.width = w; c.height = h; return c; };
   const esc = Math.min(1, 600 / Math.max(lw, lh)), pw = Math.max(1, Math.round(lw * esc)), ph = Math.max(1, Math.round(lh * esc));
   const peq = novo(pw, ph), cp = peq.getContext('2d', { willReadFrequently: true });
   cp.drawImage(fonte, 0, 0, pw, ph);
-  const graus = estimarInclinacao(paraCinza(cp.getImageData(0, 0, pw, ph).data, pw, ph));
-  const saida = novo(lw, lh), c = saida.getContext('2d');
-  c.fillStyle = '#fff'; c.fillRect(0, 0, lw, lh);
-  if (precisaEndireitar(graus)) { c.translate(lw / 2, lh / 2); c.rotate((-graus * Math.PI) / 180); c.translate(-lw / 2, -lh / 2); }
+  const medido = estimarInclinacao(paraCinza(cp.getImageData(0, 0, pw, ph).data, pw, ph));
+  const graus = (precisaEndireitar(medido) ? medido : 0) + (ajuste.graus || 0), rad = (-graus * Math.PI) / 180;
+  const cos = Math.abs(Math.cos(rad)), sen = Math.abs(Math.sin(rad));
+  const w = Math.round(lw * cos + lh * sen), h = Math.round(lw * sen + lh * cos);
+  const saida = novo(w, h), c = saida.getContext('2d', { willReadFrequently: true });
+  c.fillStyle = '#fff'; c.fillRect(0, 0, w, h);
+  c.translate(w / 2, h / 2); if (graus) c.rotate(rad); c.translate(-lw / 2, -lh / 2);
   c.drawImage(fonte, 0, 0, lw, lh);
-  return { canvas: saida, graus: precisaEndireitar(graus) ? graus : 0 };
+  if (ajuste.leque) {
+    const img = c.getImageData(0, 0, w, h);
+    img.data.set(desentortar(img.data, w, h, ajuste.leque));
+    c.putImageData(img, 0, 0);
+  }
+  return { canvas: saida, graus };
 }
+
+// Quantas palavras de 3+ letras saíram com confiança: compara duas leituras da mesma foto.
+const firmes = (linhas) => palavrasEmOrdem(linhas).filter((p) => p.conf >= 75 && /\p{L}{3}/u.test(p.texto)).length;
 
 // Cria o leitor (carrega o tesseract.js só agora, quando a pessoa abre a foto de citação).
 // `carregar` e `endireitar` existem para o teste trocar; na tela, use os padrões.
@@ -303,7 +317,25 @@ export async function criarLeitor(lingua, { extras = [], carregar = () => import
         return { imagem: canvas, graus, linhas: linhasDoResultado(r.data) };
       }
       const { lerNoCanvas } = await import('./leitura_canvas.mjs');   // partes, ampliação e segunda chance (#1437)
-      return { imagem: canvas, graus, linhas: await lerNoCanvas(canvas, (c) => worker.recognize(c, {}, { blocks: true, text: false }).then((r) => r.data)) };
+      const lerEm = (alvo) => lerNoCanvas(alvo, (c) => worker.recognize(c, {}, { blocks: true, text: false }).then((r) => r.data));
+      let atual = { canvas, graus }, linhas = await lerEm(canvas);
+      // As linhas lidas dizem se a foto ainda está torta (outro ângulo): corrige e lê de novo, no máximo 3 vezes.
+      const ajuste = { graus: 0, leque: null };
+      for (let volta = 0; volta < 3; volta++) {
+        const torto = tortoDasLinhas(linhas);
+        const antes = { ...ajuste };
+        const abre = Math.abs(torto.perspectiva) * atual.canvas.height > 0.035;   // ~2° de diferença entre o alto e o pé
+        if (abre && !ajuste.leque) ajuste.leque = torto;
+        else if (Math.abs(torto.graus) > 0.4 && !ajuste.leque) ajuste.graus += torto.graus;
+        else break;
+        const nova = endireitar(imagem, ajuste);
+        const lidas = await lerEm(nova.canvas);
+        if (firmes(lidas) < firmes(linhas)) {   // piorou: volta ao que estava (refaz também a cópia em cor de quem chamou)
+          nova.canvas.width = 0; atual.canvas.width = 0; atual = endireitar(imagem, antes); break;
+        }
+        atual.canvas.width = 0; atual = nova; linhas = lidas;
+      }
+      return { imagem: atual.canvas, graus: atual.graus, linhas };
     },
     encerrar: () => worker.terminate(),
   };
