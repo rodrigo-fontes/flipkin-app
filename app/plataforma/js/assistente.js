@@ -2,8 +2,8 @@
 // e depois, já com a conta, 5 primeiro roteiro, 6 meta do ano, 7 Telegram e 8 pronto. Cada passo pode ser pulado e o assistente retoma de onde parou.
 // A conta só nasce por e-mail ou Google; o Telegram nunca cria conta: é ligado aqui no passo 7 (ou depois, em Ajustes).
 // O [?] de cada passo acende, um a um, os elementos marcados com data-alvo, com a mesma dica retrô do passeio (tutorial.js).
-import { esc } from './ui.js?v=bef2738';
-import { icone, ICONE_TG } from './telas.js?v=bef2738';
+import { esc } from './ui.js?v=8b21a71';
+import { icone, ICONE_TG } from './telas.js?v=8b21a71';
 
 export const TOTAL = 8;
 const CHAVE = 'flipkin.assistente', DESTINO = 'flipkin.assistente_destino', CANCELADO = 'flipkin.assistente_cancelado';
@@ -36,7 +36,7 @@ export const passoPedido = (n, atual, telegramLigado) => (n === 7 && telegramLig
 const pontos = (n) => `<div class="passos" role="img" aria-label="${n}/${TOTAL}">${Array.from({ length: TOTAL }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</div>`;
 const palco = (k, cor, svg = null, classe = '') => `<div class="as-palco${classe}" aria-hidden="true"><span class="as-brilho b1"></span><span class="as-brilho b2"></span><span class="as-brilho b3"></span>${svg || icone(k, cor)}</div>`;
 const cabeca = (passo, t) => `<div class="as-topo">${pontos(passo)}<button class="as-ajuda" data-acao="as_ajuda" aria-label="${esc(t('app.assistente.ajuda_rotulo'))}">?</button></div>`;
-const pe = (passo, t, depois = true) => `<div class="as-pe">${depois ? `<button class="btn ghost sm sem-borda" data-acao="as_depois">${esc(t('app.assistente.depois'))}</button>` : ''}${passo > 5 ? `<button class="btn ghost sm sem-borda" data-acao="as_voltar">${esc(t('app.geral.voltar'))}</button>` : ''}</div>`;
+const pe = (passo, t, depois = true) => `<div class="as-pe">${depois ? `<button class="btn discreto sm" data-acao="as_depois">${esc(t('app.assistente.depois'))}</button>` : ''}${passo > 5 ? `<button class="btn discreto sm" data-acao="as_voltar">${esc(t('app.geral.voltar'))}</button>` : ''}</div>`;
 const SUGESTOES = { livros: [6, 12, 24, 52], paginas: [2000, 5000, 10000, 20000] };
 
 // ctx: { nome, meta: { tipo, valor } | null, metaAtual: bool, roteiros: n, tg: { ligado, esperando }, pet: bool, fez: { roteiro, meta, tg } }
@@ -74,7 +74,7 @@ export const pilula = (passo, t) => `<button id="asPill" class="as-pill" data-ac
 export const destaque = (passo, t) => `<div id="asDestaque" class="as-destaque"><div class="as-dlg" role="alertdialog" aria-modal="true" aria-labelledby="asDlgT" aria-describedby="asDlgD">
   <h2 id="asDlgT" tabindex="-1">${esc(t('app.assistente.destaque.t'))}</h2><p id="asDlgD">${esc(t('app.assistente.destaque.d', { n: passo, total: TOTAL }))}</p>
   <button class="as-pill as-pill-dlg" data-acao="as_retomar"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>${esc(t('app.assistente.destaque.continuar'))}<b aria-hidden="true">›</b></button>
-  <button class="btn ghost cheio" data-acao="as_cancelar">${esc(t('app.assistente.destaque.cancelar'))}</button>
+  <button class="btn discreto cheio" data-acao="as_cancelar">${esc(t('app.assistente.destaque.cancelar'))}</button>
   <p id="asDlgEscolha" class="as-escolha" role="status" aria-live="polite"></p></div></div>`;   // vazia até a pessoa tocar fora ou apertar Esc (texto injetado: o leitor de tela anuncia)
 
 // ---- o guia [?] do passo (formato do tutorial.js) ----

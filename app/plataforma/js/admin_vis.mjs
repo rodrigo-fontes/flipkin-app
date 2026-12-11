@@ -83,7 +83,7 @@ export function paisAutorSecao({ busca = '', obras = null, escolha = {}, aviso =
   const linhas = (obras || []).map((o) => `<tr><td><b>${esc(o.titulo || '(sem título)')}</b></td><td>${esc(o.autor || '—')}</td><td class="num">${num(o.leitores)}</td>
     <td>${esc(o.pais_autor || '—')}${o.pais_autor && FONTE_PAIS[o.pais_autor_fonte] ? `<br><span class="fraco">${esc(FONTE_PAIS[o.pais_autor_fonte])}</span>` : o.pais_autor ? '<br><span class="fraco">da planilha</span>' : ''}</td>
     <td><select data-obra="${esc(o.obra)}" aria-label="${esc('Novo país de ' + (o.titulo || 'obra'))}">${opcoesPais(codigos, o.pais_autor, escolha[o.obra])}</select></td>
-    <td><button class="btn ghost" data-trocar="${esc(o.obra)}">Trocar</button></td></tr>`).join('');
+    <td><button class="btn sec" data-trocar="${esc(o.obra)}">Trocar</button></td></tr>`).join('');
   const vazio = carregando ? 'Buscando…' : obras ? 'Nenhuma obra do catálogo comum com esse título ou autor.' : 'Digite ao menos 2 letras do título ou do autor.';
   return `<section><h2>País do autor</h2><div class="cartao"><p class="fraco" style="margin:0 0 8px">Ache a obra pelo título ou pelo autor e troque o país do autor. A troca vale para todos que têm o livro e fica registrada (quem, quando, de/para). Livros criados à mão por uma pessoa não aparecem: eles são só de quem os criou.</p>
     <div class="busca"><input type="search" id="buscaObra" placeholder="Buscar obra por título ou autor" maxlength="80" value="${esc(busca)}" aria-label="Buscar obra por título ou autor"></div>

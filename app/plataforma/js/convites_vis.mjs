@@ -1,6 +1,6 @@
 // FlipKin · tela de Convites do painel do dono (#1048): só as peças puras (HTML e datas), com t() injetado para testar sem a página.
 // O servidor manda as datas em UTC ("2026-12-08T17:02:00Z"); aqui saem em dd/mm hh:mm no horário de São Paulo.
-import { esc } from './admin_vis.mjs?v=bef2738';
+import { esc } from './admin_vis.mjs?v=8b21a71';
 
 export const POR_PAGINA_CONVITES = 10;
 export const EMAIL_OK = (s) => typeof s === 'string' && s.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(s.trim());
@@ -88,12 +88,12 @@ export function secaoFila(est, t) {
 export function dialogoConvite(d, t) {
   if (!d) return '';
   if (d.tipo === 'fora') return `<div class="cv-fundo"><div class="cv-dlg cartao" role="alertdialog" aria-modal="true" aria-labelledby="cv-dt" aria-describedby="cv-dd"><h3 id="cv-dt">${esc(t('convites_admin.fora_t', { email: d.email }))}</h3><p id="cv-dd">${esc(t('convites_admin.fora_d'))}</p>
-    <div class="pag"><button type="button" class="btn ghost" id="cv-voltar">${esc(t('convites_admin.voltar'))}</button><button type="button" class="btn" id="cv-confirma">${esc(t('convites_admin.recusar'))}</button></div></div></div>`;
+    <div class="pag"><button type="button" class="btn discreto" id="cv-voltar">${esc(t('convites_admin.voltar'))}</button><button type="button" class="btn" id="cv-confirma">${esc(t('convites_admin.recusar'))}</button></div></div></div>`;
   const re = d.tipo === 'reenviar';
   const titulo = re ? t('convites_admin.re_t', { email: d.email }) : t('convites_admin.can_t');
   const texto = re ? t('convites_admin.re_d', { data: dataCurta(d.enviado_em) }) : t('convites_admin.can_d');
   return `<div class="cv-fundo"><div class="cv-dlg cartao" role="alertdialog" aria-modal="true" aria-labelledby="cv-dt" aria-describedby="cv-dd"><h3 id="cv-dt">${esc(titulo)}</h3><p id="cv-dd">${esc(texto)}</p>
-    <div class="pag"><button type="button" class="btn ghost" id="cv-voltar">${esc(t(re ? 'convites_admin.voltar' : 'convites_admin.manter'))}</button><button type="button" class="btn" id="cv-confirma">${esc(t(re ? 'convites_admin.re_ok' : 'convites_admin.can_ok'))}</button></div></div></div>`;
+    <div class="pag"><button type="button" class="btn discreto" id="cv-voltar">${esc(t(re ? 'convites_admin.voltar' : 'convites_admin.manter'))}</button><button type="button" class="btn" id="cv-confirma">${esc(t(re ? 'convites_admin.re_ok' : 'convites_admin.can_ok'))}</button></div></div></div>`;
 }
 
 export function secaoConvites(est, t) {
@@ -102,7 +102,7 @@ export function secaoConvites(est, t) {
   <div class="cartao"><h3>${esc(t('convites_admin.form_titulo'))}</h3><form id="cv-form" novalidate class="cv-form">
     <label>${esc(t('convites_admin.email'))}<input type="email" id="cv-email" autocomplete="off" value="${esc(est.email)}" ${est.msg && est.msg.erro && est.msg.campo ? 'aria-invalid="true"' : ''}></label>
     <label>${esc(t('convites_admin.nome'))}<input type="text" id="cv-nome" autocomplete="off" maxlength="60" value="${esc(est.nome)}" aria-describedby="cv-dica"><span id="cv-dica" class="fraco">${esc(t('convites_admin.nome_dica'))}</span></label>
-    <div class="cv-botoes"><button type="submit" class="btn" id="cv-enviar" ${est.enviando ? 'disabled' : ''}>${esc(t(est.enviando ? 'convites_admin.enviando' : 'convites_admin.enviar'))}</button><button type="button" class="btn ghost" id="cv-limpar">${esc(t('convites_admin.limpar'))}</button></div>
+    <div class="cv-botoes"><button type="submit" class="btn" id="cv-enviar" ${est.enviando ? 'disabled' : ''}>${esc(t(est.enviando ? 'convites_admin.enviando' : 'convites_admin.enviar'))}</button><button type="button" class="btn discreto" id="cv-limpar">${esc(t('convites_admin.limpar'))}</button></div>
     <div id="cv-msg" aria-live="polite">${msg}</div></form></div>
   <div class="cartao" style="margin-top:12px"><div class="cv-lista-topo"><h3>${esc(t('convites_admin.lista_titulo'))}</h3><button type="button" class="cv-ajuda-btn" id="cv-ajuda-btn" aria-expanded="${est.ajuda ? 'true' : 'false'}" aria-controls="cv-ajuda-txt" aria-label="${esc(t('convites_admin.ajuda_abrir'))}" title="${esc(t('convites_admin.ajuda_abrir'))}">?</button></div><p id="cv-ajuda-txt" class="cv-ajuda-txt"${est.ajuda ? '' : ' hidden'}>${esc(t('convites_admin.confirmacao_dica'))}</p>${listaConvites(est, t)}</div>${dialogoConvite(est.dialogo, t)}</section>`;
 }

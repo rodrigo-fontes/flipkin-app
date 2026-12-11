@@ -1,15 +1,15 @@
 // FlipKin · painel do administrador (#652). Página só do dono: o servidor confere o e-mail (ação `admin`); aqui só desenha.
 // Usa a mesma sessão do app (entrar no app primeiro). Atualiza sozinho: ping a cada 10 s, o painel a cada 60 s.
-import * as C from './conta.js?v=bef2738';
-import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=bef2738';
-import { carregarTextos, t } from './textos.js?v=bef2738';
-import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=bef2738';
-import { dataCurta } from './convites_vis.mjs?v=bef2738';
-import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=bef2738';
-import { CODIGOS_PAIS } from './paises.mjs?v=bef2738';
-import { TELAS } from './ajuda.mjs?v=bef2738';
-import { logoHtml } from '../marca/logo.mjs?v=bef2738';
-import { secaoMarcaAdmin, baixarSvg, baixarPngDeSvg, copiarTexto, copiarHtmlRico, gerarPostCitacaoSvg, gerarPostNovidadeSvg, gerarPostStorySvg, gerarCartaoFrenteSvg, gerarCartaoVersoSvg, gerarAssinaturaHtml } from './admin_presskit.mjs?v=bef2738';
+import * as C from './conta.js?v=8b21a71';
+import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=8b21a71';
+import { carregarTextos, t } from './textos.js?v=8b21a71';
+import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=8b21a71';
+import { dataCurta } from './convites_vis.mjs?v=8b21a71';
+import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=8b21a71';
+import { CODIGOS_PAIS } from './paises.mjs?v=8b21a71';
+import { TELAS } from './ajuda.mjs?v=8b21a71';
+import { logoHtml } from '../marca/logo.mjs?v=8b21a71';
+import { secaoMarcaAdmin, baixarSvg, baixarPngDeSvg, copiarTexto, copiarHtmlRico, gerarPostCitacaoSvg, gerarPostNovidadeSvg, gerarPostStorySvg, gerarCartaoFrenteSvg, gerarCartaoVersoSvg, gerarAssinaturaHtml } from './admin_presskit.mjs?v=8b21a71';
 
 const $ = (s) => document.querySelector(s);
 $('#marca-logo').innerHTML = logoHtml('sem_lema', { lado: true });   // a mesma logo do app (#1066): nome inclinado e quatro barras
@@ -90,10 +90,10 @@ function pessoas() {
   const linhas = (d ? d.itens : []).map((x) => `<tr><td><b>${esc(x.nome || '(sem nome)')}</b>${x.apelido ? `<br><span class="fraco">@${esc(x.apelido)}</span>` : ''}</td><td>${esc(x.email || '—')}<br><span class="fraco">${esc(x.provedor || '')}</span></td>
     <td>${esc(dataHora(x.criado_em))}<br><span class="fraco">${esc(haQuanto(x.criado_em))}</span></td><td>${esc(dataHora(x.ultimo_acesso))}<br><span class="fraco">${esc(haQuanto(x.ultimo_acesso))}</span></td>
     <td><span class="chip">${esc(String(x.lingua || '').toUpperCase())}</span></td><td class="num">${num(x.livros)}</td><td class="num">${num(x.roteiros)}</td><td class="num">${num(x.leituras)}</td><td>${esc(x.ultima_leitura || '—')}</td><td>${x.telegram ? 'sim' : '—'}</td></tr>`).join('');
-  return `<section><h2>Quem se cadastrou</h2><div class="cartao"><div class="busca"><input type="search" id="busca" placeholder="Buscar por nome, apelido ou e-mail" value="${esc(estado.busca)}" aria-label="Buscar pessoas"><button class="btn ghost" id="baixar">Baixar esta página (CSV)</button></div>
+  return `<section><h2>Quem se cadastrou</h2><div class="cartao"><div class="busca"><input type="search" id="busca" placeholder="Buscar por nome, apelido ou e-mail" value="${esc(estado.busca)}" aria-label="Buscar pessoas"><button class="btn sec" id="baixar">Baixar esta página (CSV)</button></div>
     <div class="rolagem"><table><thead><tr><th>Pessoa</th><th>E-mail</th><th>Cadastro</th><th>Último acesso</th><th>Língua</th><th class="num">Livros</th><th class="num">Roteiros</th><th class="num">Leituras</th><th>Última leitura</th><th>Telegram</th></tr></thead>
     <tbody>${linhas || `<tr><td colspan="10" class="fraco">${d ? 'Ninguém encontrado.' : 'Carregando…'}</td></tr>`}</tbody></table></div>
-    <div class="pag"><span class="fraco">${total ? `${num(de)}–${num(ate)} de ${num(total)}` : ''}</span><button class="btn ghost" id="ant" ${estado.pag ? '' : 'disabled'}>‹ Anteriores</button><button class="btn ghost" id="prox" ${ate < total ? '' : 'disabled'}>Próximas ›</button></div></div></section>`;
+    <div class="pag"><span class="fraco">${total ? `${num(de)}–${num(ate)} de ${num(total)}` : ''}</span><button class="btn discreto" id="ant" ${estado.pag ? '' : 'disabled'}>‹ Anteriores</button><button class="btn discreto" id="prox" ${ate < total ? '' : 'disabled'}>Próximas ›</button></div></div></section>`;
 }
 function desenhar() {
   const alvo = $('#conteudo'), foco = document.activeElement && document.activeElement.id, pos = document.activeElement && document.activeElement.selectionStart;

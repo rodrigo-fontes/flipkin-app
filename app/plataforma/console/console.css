@@ -122,8 +122,12 @@ canvas{display:block;image-rendering:pixelated}
 .pt{width:10px;height:10px;border-radius:50%;background:#e9a23b;flex:none}.pt.vivo{background:#2fb35c}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .kpi{display:grid;gap:0}.kpi b{font:400 22px/1.15 Silkscreen,monospace;white-space:nowrap}.kpi span{font-size:13px;font-weight:600;color:var(--mute)}
-button.lin{min-height:44px;border:2px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font:800 14px Nunito,sans-serif;cursor:pointer;padding:6px 12px}
-button.lin:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+button.lin{min-height:48px;border:0;border-radius:12px;background:#ffd23f;color:#1d1b3a;font:400 12px Silkscreen,monospace;line-height:1.35;cursor:pointer;padding:0 16px;box-shadow:3px 3px 0 var(--egg2)}
+button.lin:hover{background:#ffdf68}
+button.lin:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--egg2)}
+button.lin.sec,.cfg .acoes button.lin,#bDiag{background:rgba(143,130,255,.24);color:var(--ink);border:2px solid #8f82ff;box-shadow:none}
+button.lin.sec:hover,.cfg .acoes button.lin:hover,#bDiag:hover{background:rgba(143,130,255,.34)}
+button.lin:disabled,button.lin[disabled]{opacity:1;background:rgba(42,29,18,.08);color:var(--mute);border:2px dashed var(--mute);box-shadow:none}
 .fonte{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}.fonte span{flex:1}
 details summary{cursor:pointer;font-weight:800;font-size:15px;min-height:40px;display:flex;align-items:center}
 .cfg{display:grid;gap:8px;margin-top:6px}.cfg label{font-size:14px;font-weight:600}

@@ -1,17 +1,17 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=bef2738';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=bef2738';
-import * as D from './dados.js?v=bef2738';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=bef2738';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=bef2738';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=bef2738';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=bef2738';
-import { animacoesLigadas } from './animacoes.mjs?v=bef2738';
-import { sonsLigados } from './sons.mjs?v=bef2738';
-import { esc } from './ui.js?v=bef2738';
-import { logoHtml } from '../marca/logo.mjs?v=bef2738';
-import { esperaTela } from './espera_tela.mjs?v=bef2738';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=8b21a71';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=8b21a71';
+import * as D from './dados.js?v=8b21a71';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=8b21a71';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=8b21a71';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=8b21a71';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=8b21a71';
+import { animacoesLigadas } from './animacoes.mjs?v=8b21a71';
+import { sonsLigados } from './sons.mjs?v=8b21a71';
+import { esc } from './ui.js?v=8b21a71';
+import { logoHtml } from '../marca/logo.mjs?v=8b21a71';
+import { esperaTela } from './espera_tela.mjs?v=8b21a71';
 
 // #1324: o campo de data (ex.: "Quero terminar até") abre o seletor ao clique ou toque em qualquer ponto dele.
 // showPicker() pede o seletor nativo; sem ele (ou se o navegador recusar), o campo só ganha o foco, como antes. Rótulo e teclado não mudam.
@@ -25,14 +25,14 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const c = e.target && e.target.closest ? e.target.closest('input[type="date"].lcdin') : null;
   if (c && !c.disabled && !c.readOnly) abrirSeletorData(c);
 });
-import * as R from './roteiro_rascunho.mjs?v=bef2738';
-import { LUGAR_OK } from './falha_codigo.mjs?v=bef2738';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=bef2738';
-import { ESPECIES } from '../../pets/especies.mjs?v=bef2738';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=bef2738';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=bef2738';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=bef2738';
-import { VERSAO_APP } from './versoes.mjs?v=bef2738';
+import * as R from './roteiro_rascunho.mjs?v=8b21a71';
+import { LUGAR_OK } from './falha_codigo.mjs?v=8b21a71';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=8b21a71';
+import { ESPECIES } from '../../pets/especies.mjs?v=8b21a71';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=8b21a71';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=8b21a71';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=8b21a71';
+import { VERSAO_APP } from './versoes.mjs?v=8b21a71';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -665,7 +665,7 @@ export function fichaLivro(E, id) {
 export const varsAjuda = () => ({ dias: num(D.DIAS_NA_LIXEIRA) });
 export function ajudaFolha(tela) {
   const itens = (ids) => ids.map((i) => `<div class="ajuda-item"><p class="forte">${esc(t('app.ajuda.item.' + i + '.t'))}</p><p class="fraco">${esc(t('app.ajuda.item.' + i + '.d', varsAjuda()))}</p></div>`).join('');
-  return `<div class="ajuda-cab"><h2>${esc(t('app.ajuda.titulo_ajuda', { tela: t('app.ajuda.tela.' + tela + '.t') }))}</h2><button type="button" class="btn ghost sm" data-acao="fechar">${esc(t('app.ajuda.sair'))}</button></div><p class="fraco">${esc(t('app.ajuda.tela.' + tela + '.intro'))}</p>
+  return `<div class="ajuda-cab"><h2>${esc(t('app.ajuda.titulo_ajuda', { tela: t('app.ajuda.tela.' + tela + '.t') }))}</h2><button type="button" class="btn discreto sm" data-acao="fechar">${esc(t('app.ajuda.sair'))}</button></div><p class="fraco">${esc(t('app.ajuda.tela.' + tela + '.intro'))}</p>
     ${itens(AJUDA_TELAS[tela] || [])}<p class="rot" style="margin-top:12px">${esc(t('app.ajuda.em_todas'))}</p>${itens(AJUDA_GLOBAIS.filter((i) => i !== 'g_admin' || ehAdmin()))}
     <button class="btn cheio" data-acao="passeio_ver">${esc(t('app.ajuda.passeio'))}</button>`;
 }
