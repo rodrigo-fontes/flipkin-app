@@ -1,19 +1,20 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=05b6d48';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=05b6d48';
-import * as D from './dados.js?v=05b6d48';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=05b6d48';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=05b6d48';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=05b6d48';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=05b6d48';
-import { animacoesLigadas } from './animacoes.mjs?v=05b6d48';
-import { sonsLigados } from './sons.mjs?v=05b6d48';
-import { esc } from './ui.js?v=05b6d48';
-import { cfChip, cfMarcarHtml, cfTitulo, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=05b6d48';
-import { logoHtml } from '../marca/logo.mjs?v=05b6d48';
-import { esperaTela } from './espera_tela.mjs?v=05b6d48';
-import { menuMais } from './mais_menu.mjs?v=05b6d48';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=b4206a0';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=b4206a0';
+import * as D from './dados.js?v=b4206a0';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=b4206a0';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=b4206a0';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=b4206a0';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=b4206a0';
+import { animacoesLigadas } from './animacoes.mjs?v=b4206a0';
+import { sonsLigados } from './sons.mjs?v=b4206a0';
+import { esc } from './ui.js?v=b4206a0';
+import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=b4206a0';
+import { avisoIaHtml, cfCabecalho, guiaHtml } from './citacao_foto_passos.mjs?v=b4206a0';
+import { logoHtml } from '../marca/logo.mjs?v=b4206a0';
+import { esperaTela } from './espera_tela.mjs?v=b4206a0';
+import { menuMais } from './mais_menu.mjs?v=b4206a0';
 
 // #1324: o campo de data (ex.: "Quero terminar até") abre o seletor ao clique ou toque em qualquer ponto dele.
 // showPicker() pede o seletor nativo; sem ele (ou se o navegador recusar), o campo só ganha o foco, como antes. Rótulo e teclado não mudam.
@@ -27,14 +28,14 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const c = e.target && e.target.closest ? e.target.closest('input[type="date"].lcdin') : null;
   if (c && !c.disabled && !c.readOnly) abrirSeletorData(c);
 });
-import * as R from './roteiro_rascunho.mjs?v=05b6d48';
-import { LUGAR_OK } from './falha_codigo.mjs?v=05b6d48';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=05b6d48';
-import { ESPECIES } from '../../pets/especies.mjs?v=05b6d48';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=05b6d48';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=05b6d48';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=05b6d48';
-import { VERSAO_APP } from './versoes.mjs?v=05b6d48';
+import * as R from './roteiro_rascunho.mjs?v=b4206a0';
+import { LUGAR_OK } from './falha_codigo.mjs?v=b4206a0';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=b4206a0';
+import { ESPECIES } from '../../pets/especies.mjs?v=b4206a0';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=b4206a0';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=b4206a0';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=b4206a0';
+import { VERSAO_APP } from './versoes.mjs?v=b4206a0';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -1267,7 +1268,7 @@ export function novaNota(E, nova) {
 // O estado da foto (nova.foto) é montado em app.js com o motor (leitura_foto.mjs + citacao_foto.mjs, carregados só aqui).
 // A foto (canvas) nunca passa por esta função: app.js põe o canvas no lugar de #cfFoto depois de desenhar.
 // nova.foto.vista: { texto, n, caracteres, teto, longo, podeConcluir, pedacos: [{ t, duvida }], ajustes, duvidas }.
-const passoCf = (n, chave, extra = '') => `<div class="cf-cab"><h2 class="cf-titulo" id="cfTitulo" tabindex="-1">${esc(t('app.cfoto.' + chave))}</h2>${extra}</div>`;
+const passoCf = (n, chave) => cfCabecalho(n, t('app.cfoto.' + chave));
 export function cfMarcasSvg(cf, previa, sobre) {
   const sel = previa || cf.marcadas, ps = (cf.linhas || []).flatMap((l) => l.palavras);
   return ps.map((p) => {
@@ -1279,16 +1280,12 @@ export function cfLista(cf) {
   const foco = cf.foco ?? (cf.linhas[0] && cf.linhas[0].palavras[0].id);
   return `<div class="cf-lista" role="group" aria-label="${esc(t('app.cfoto.lista'))}" aria-describedby="cfListaDica cfListaTeclas">${cf.linhas.map((l) => `<p class="cf-linha">${l.palavras.map((p) => `<button class="cf-pal${cf.marcadas.has(p.id) ? ' on' : ''}${cf.ancora === p.id ? ' ancora' : ''}" data-acao="cf_palavra" data-arg="${p.id}" aria-pressed="${cf.marcadas.has(p.id)}" tabindex="${p.id === foco ? 0 : -1}">${esc(p.texto)}</button>`).join(' ')}</p>`).join('')}</div>`;
 }
-export function cfPontas(cf) {
-  const vazio = !cf.marcadas.size, b = (chave) => `<button class="btn sec sm" data-acao="cf_ponta" data-arg="${chave}" aria-label="${esc(t('app.cfoto.rot_' + chave))}"${vazio ? ' disabled' : ''}>${esc(t('app.cfoto.' + chave))}</button>`;
-  return `<div class="cf-pontas" role="group" aria-label="${esc(t('app.cfoto.ajustar'))}">${b('mais_inicio')}${b('menos_inicio')}${b('menos_fim')}${b('mais_fim')}</div>`;
-}
 // A IA (#812, etapa 2b): opcional. O botão diz que conta no limite do dia; a tela própria avisa para onde a foto vai antes de enviar.
 export const IA_FOTOS_POR_DIA = IA_POR_DIA;
 const iaBotao = () => iaBotaoHtml(icone('faisca', 'currentColor'));
 export function iaTela(cf) {
-  const ia = cf.ia, passo = cf.passo === 'conferir' ? 3 : cf.passo === 'marcar' ? 2 : 1;
-  const cab = passoCf(passo, 't_ia');
+  const ia = cf.ia;
+  const cab = passoCf(0, 't_ia');
   if (ia.estado === 'enviando') return `<div class="cf cf-passo-ia">${cab}<div class="cf-meio"><div class="voz-caixa transcrevendo" aria-busy="true"><p class="voz-estado" role="status" aria-live="polite"><span class="roda" aria-hidden="true"></span><span class="pontos" aria-hidden="true"><i></i><i></i><i></i></span><span>${esc(t('app.cfoto.ia_enviando'))}</span></p></div></div>
     <div class="cf-botoes cf-rodape"><button class="btn discreto sm" data-acao="cf_ia_cancelar">${esc(t('app.geral.cancelar'))}</button></div></div>`;
   if (ia.estado === 'erro') {
@@ -1297,14 +1294,7 @@ export function iaTela(cf) {
     return `<div class="cf cf-passo-ia">${cab}<div class="cf-meio"><div class="voz-caixa erro cf-erro" role="alert"><p>${esc(t('app.cfoto.ia_erro.' + c, { max: num(ia.max || (c === 'longa' ? 1000 : IA_FOTOS_POR_DIA)) }))}</p></div></div>
       <div class="cf-botoes cf-rodape"><button class="btn discreto sm" data-acao="cf_ia_cancelar">${esc(t('app.cfoto.ia_voltar'))}</button>${outra ? `<button class="btn sec sm" data-acao="cf_outra">${esc(t('app.cfoto.outra_foto'))}</button>` : ''}${de_novo ? `<button class="btn sm" data-acao="cf_ia_aviso">${esc(t('app.voz.tentar'))}</button>` : ''}</div></div>`;
   }
-  return `<div class="cf cf-passo-ia">${cab}<div class="cf-meio"><div class="voz-caixa">
-    <p class="forte">${esc(t('app.cfoto.ia_aviso_titulo'))}</p>
-    <p>${esc(t('app.cfoto.ia_aviso_texto'))}</p>
-    <p class="fraco">${esc(t('app.cfoto.ia_aviso_google'))}</p>
-    <p class="fraco">${esc(t('app.cfoto.ia_conta_texto', { max: num(IA_FOTOS_POR_DIA) }))}</p>
-    ${ia.aceitou !== true ? `<p class="fraco">${esc(t('app.cfoto.ia_aviso_aceite'))}</p>` : ''}</div></div>
-    <div class="cf-botoes cf-rodape"><button class="btn discreto sm" data-acao="cf_ia_cancelar">${esc(t('app.geral.cancelar'))}</button>
-      <button class="btn sm" data-acao="cf_ia_enviar"${ia.ocupado ? ' disabled aria-busy="true"' : ''}>${esc(t(ia.aceitou !== true ? 'app.cfoto.ia_aceitar_enviar' : 'app.cfoto.ia_enviar'))}</button></div></div>`;
+  return avisoIaHtml(ia, IA_FOTOS_POR_DIA);
 }
 export function citacaoFoto(E, nova, livros) {
   const cf = nova.foto || { passo: 'foto' }, v = cf.vista || { texto: '', n: 0, pedacos: [], ajustes: [], duvidas: [] };
@@ -1313,9 +1303,10 @@ export function citacaoFoto(E, nova, livros) {
   const msg = cf.erro ? t('app.cfoto.erro_' + (['ruim', 'vazia', 'leitor', 'imagem', 'grande'].includes(cf.erro) ? cf.erro : 'leitor')) : '';
   const erro = cf.erro ? `<div class="voz-caixa erro cf-erro" role="alert"><p>${esc(msg)}</p>${cf.passo === 'foto' && comIA ? `<div class="voz-botoes">${iaBotao()}</div>` : ''}</div>` : '';
   if (cf.ia) return iaTela(cf);
+  if (cf.guia != null) return guiaHtml(cf.guia, t('app.ajuda.item.' + ['u_foto', 'u_marcar', 'u_conferir'][cf.guia] + '.d', varsAjuda()));   // o guia da primeira visita (#1443); o [?] o reabre
   if (cf.passo === 'foto') {
     const lendo = cf.lendo ? `<p class="cf-lendo" role="status" aria-live="polite"><span class="voz-ponto" aria-hidden="true"></span>${esc(cf.progresso > 0 ? t('app.cfoto.lendo', { pct: num(Math.round(cf.progresso * 100)) }) : t('app.cfoto.carregando'))}</p>` : '';
-    return `<div class="cf cf-passo-foto">${passoCf(1, cfTitulo(cf))}<div class="cf-meio">${seletor}
+    return `<div class="cf cf-passo-foto">${passoCf(1, 'titulo')}<div class="cf-meio">${seletor}
       <p class="fraco">${esc(t('app.cfoto.foto_texto'))}</p><p class="fraco">${esc(t('app.cfoto.grifo_dica'))}</p>
       ${erro}${lendo}</div>
       <div class="cf-botoes cf-rodape">
@@ -1324,12 +1315,11 @@ export function citacaoFoto(E, nova, livros) {
       </div></div>`;
   }
   if (cf.passo === 'marcar') {
-    const vista = cf.lista ? cfLista(cf) : `<div class="cf-palco" id="cfPalco">${cfChip(cf)}<div class="cf-foto" id="cfFoto" role="img" aria-label="${esc(t('app.cfoto.foto_alt'))}"><div class="cf-quadro" id="cfQuadro"><svg id="cfMarcas" viewBox="0 0 ${cf.largura} ${cf.altura}" preserveAspectRatio="none" aria-hidden="true">${cfMarcasSvg(cf)}</svg></div></div></div>`;
-    const alterna = `<button class="btn discreto sm cf-alterna" data-acao="cf_lista" aria-pressed="${!!cf.lista}">${esc(t(cf.lista ? 'app.cfoto.ver_foto' : 'app.cfoto.lista'))}</button>`;
-    return cfMarcarHtml(cf, v, { cab: passoCf(2, cfTitulo(cf), alterna), erro, vista, pontas: cfPontas(cf), ia: comIA ? iaBotao() : '' });
+    const vista = cf.lista ? cfLista(cf) : `<div class="cf-palco" id="cfPalco"><div class="cf-foto" id="cfFoto" role="img" aria-label="${esc(t('app.cfoto.foto_alt'))}"><div class="cf-quadro" id="cfQuadro"><svg id="cfMarcas" viewBox="0 0 ${cf.largura} ${cf.altura}" preserveAspectRatio="none" aria-hidden="true">${cfMarcasSvg(cf)}</svg></div></div></div>`;
+    return cfMarcarHtml(cf, v, { cab: passoCf(2, 'titulo'), erro, vista, ia: comIA ? iaBotao() : '' });
   }
   const ajustes = (cf.textoIA != null ? [] : v.ajustes).map((a) => `<li>${esc(a.tipo === 'hifen' ? t('app.cfoto.ajuste_hifen', { palavras: a.palavras.join(', ') }) : a.tipo === 'versiculo' ? t('app.cfoto.ajuste_versiculo', { n: num(a.n) }, a.n) : t('app.cfoto.ajuste_corte'))}</li>`).join('');
-  return `<div class="cf cf-passo-conferir">${passoCf(3, 't_conferir')}<div class="cf-meio">${erro}
+  return `<div class="cf cf-passo-conferir">${passoCf(3, 'titulo')}<div class="cf-meio">${erro}
     <div class="campo"><span class="rot" id="cfCaixaRot">${esc(t('app.cfoto.caixa'))}</span>
       <blockquote class="cf-caixa" aria-labelledby="cfCaixaRot" aria-describedby="cfConta">${v.pedacos.map((p) => (p.duvida ? `<mark class="cf-duvida" title="${esc(t('app.cfoto.duvida_uma'))}">${esc(p.t)}</mark>` : esc(p.t))).join('')}</blockquote>
       <small class="fraco contador${v.longo ? ' erro' : ''}" id="cfConta" role="status">${esc(v.longo ? t('app.cfoto.longa', { n: num(v.caracteres), max: num(v.teto) }) : t('app.nova.contador', { n: num(v.caracteres), max: num(v.teto) }))}</small></div>

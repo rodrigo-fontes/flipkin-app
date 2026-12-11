@@ -4,7 +4,7 @@
 // o trecho que a foto já traz marcado (grifo ou seleção do Kindle) e as palavras em dúvida no texto conferido.
 //
 // A FOTO NÃO É GUARDADA: nada aqui escreve em cache, service worker, IndexedDB ou localStorage, nem em log.
-import { aplicarArrasto, intervalo, moverPonta, palavrasEmOrdem, textoDoTrecho, TETO } from './leitura_foto.mjs?v=05b6d48';
+import { aplicarArrasto, intervalo, moverPonta, palavrasEmOrdem, textoDoTrecho, TETO } from './leitura_foto.mjs?v=b4206a0';
 
 // ---------- Passos ----------
 export const PASSOS = Object.freeze(['foto', 'marcar', 'conferir']);
@@ -246,4 +246,13 @@ export function erroDaIA(r, e) {
   if (e) return e.codigo === 'sessao' ? 'sessao' : 'rede';
   const c = r && r.erro;
   return IA_ERROS.includes(c) ? c : 'leitura';
+}
+
+// ---------- As pontas do trecho marcado (#1443) ----------
+// A primeira e a última palavra marcadas, na ordem de leitura: o texto das duas e os ids. null sem marcação.
+export function pontasDoTrecho(linhas, marcadas) {
+  const ps = palavrasEmOrdem(linhas || []).filter((p) => marcadas && marcadas.has(p.id));
+  if (!ps.length) return null;
+  const ini = ps[0], fim = ps[ps.length - 1];
+  return { inicio: ini.id, fim: fim.id, textoInicio: ini.texto, textoFim: fim.texto, caixaInicio: ini.caixa, caixaFim: fim.caixa };
 }
