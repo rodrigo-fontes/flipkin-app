@@ -2401,7 +2401,7 @@
         },
         "g_ajuda": {
           "t": "Ayuda y recorrido",
-          "d": "El ? abre esta ayuda, siempre de la pantalla en que estás. El botón de abajo repite el recorrido completo por la app."
+          "d": "El ? abre la ayuda de la pantalla actual. Salir cierra la ayuda en cualquier momento. Puedes repetir el recorrido completo desde esta hoja."
         },
         "c_capinha": {
           "t": "Carcasa y encarte",
@@ -2508,7 +2508,8 @@
           "d": "El icono de corona, antes del engranaje, abre el panel de administración. Solo aparece en la cuenta del administrador. En el panel, la marca FlipKin vuelve a la app."
         }
       },
-      "abrir_admin": "Ayuda sobre las pestañas del panel"
+      "abrir_admin": "Ayuda sobre las pestañas del panel",
+      "sair": "Salir"
     },
     "cartucho_pg": {
       "neste": "EN ESTE PLAN",

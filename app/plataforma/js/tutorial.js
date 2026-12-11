@@ -1,8 +1,8 @@
 // FlipKin · o passeio do app (primeira entrada, e de novo pelo botão ?). Cada passo acende uma parte do app, escurece o
 // resto e explica em uma dica retrô (a caixa amarela com seta de pixel, o padrão de toda ajuda do app).
 // Os passos são uma lista de { alvo: () => elemento, titulo, texto, lado }; um alvo que não está na tela é pulado.
-import { $, esc, dica, tirarDica, som } from './ui.js?v=880544c';
-import { t } from './textos.js?v=880544c';
+import { $, esc, dica, tirarDica, som } from './ui.js?v=10f082b';
+import { t } from './textos.js?v=10f082b';
 
 const VISTO = 'flipkin.tutorial';
 export const jaViu = () => { try { return localStorage.getItem(VISTO) === '1'; } catch (e) { return true; } };
@@ -31,7 +31,8 @@ function mostrar() {
   Object.assign(estado.holofote.style, { left: r.left + ox - app.left - folga + 'px', top: r.top + oy - app.top - folga + 'px', width: r.width + folga * 2 + 'px', height: r.height + folga * 2 + 'px' });
   const n = estado.passos.length, ultimo = estado.i === n - 1;
   const el = dica(alvo, `<b>${esc(p.titulo)}</b>${esc(p.texto)}<span class="tut-nav"><span class="tut-n">${estado.i + 1}/${n}</span>
-    ${estado.i ? `<button data-tut="voltar" aria-label="${esc(t('app.tutorial.voltar'))}">◀</button>` : `<button data-tut="pular">${esc(t('app.tutorial.pular'))}</button>`}
+    <button data-tut="pular">${esc(t('app.ajuda.sair'))}</button>
+    ${estado.i ? `<button data-tut="voltar" aria-label="${esc(t('app.tutorial.voltar'))}">◀</button>` : ''}
     ${ultimo && estado.extra ? `<button data-tut="extra">${esc(estado.extra.rotulo)}</button>` : ''}
     <button data-tut="proximo" class="tut-prox">${esc(ultimo ? estado.rotuloFim || t('app.tutorial.comecar') : t('app.tutorial.proximo'))}</button></span>`, p.lado);
   el.classList.add('tut-dica'); el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', p.titulo);

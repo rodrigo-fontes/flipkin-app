@@ -2401,7 +2401,7 @@
         },
         "g_ajuda": {
           "t": "Help and tour",
-          "d": "The ? opens this help, always for the screen you are on. The button below replays the full tour of the app."
+          "d": "The ? opens help for the current screen. Exit closes help at any time. You can restart the full app tour from this panel."
         },
         "c_capinha": {
           "t": "Case and insert",
@@ -2508,7 +2508,8 @@
           "d": "The crown icon, before the gear, opens the admin panel. It only shows for the administrator account. In the panel, the FlipKin logo takes you back to the app."
         }
       },
-      "abrir_admin": "Help on panel tabs"
+      "abrir_admin": "Help on panel tabs",
+      "sair": "Exit"
     },
     "cartucho_pg": {
       "neste": "IN THIS PLAN",

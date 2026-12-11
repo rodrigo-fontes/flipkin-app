@@ -87,6 +87,8 @@ nav.abas button[aria-selected=true]{color:var(--am)}
 .folha.on{transform:none}
 #folha:focus{outline:0}   /* o painel recebe foco ao abrir; não é controle, sem contorno (#768) */
 .folha .pega{width:44px;height:5px;border-radius:3px;background:rgba(201,194,255,.4);margin:0 auto}
+.ajuda-cab{position:sticky;top:0;z-index:1;display:flex;flex:none;align-items:center;justify-content:space-between;gap:10px;padding:4px 0;background:#2a2566}
+.ajuda-cab .btn{flex:none;min-width:44px;min-height:44px}
 .folha h2{margin:0;font:20px var(--titulo);color:#fff}
 .pagina{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
 .pagina input{height:64px;text-align:center;font:26px 'Press Start 2P',monospace;border-radius:12px;border:3px solid var(--lt);background:var(--lcd);color:var(--lt);width:100%}
@@ -386,7 +388,8 @@ textarea.lcdin{height:auto;padding:10px 12px;resize:vertical}
 .tut-holofote{position:absolute;z-index:31;border-radius:14px;pointer-events:none;box-shadow:0 0 0 3px #ffd23f,0 0 0 300vmax rgba(10,9,28,.74);transition:left .3s steps(4),top .3s steps(4),width .3s steps(4),height .3s steps(4)}
 .tut-dica{z-index:33;max-width:280px}
 .tut-dica .caixa{padding:11px 12px 9px}
-.tut-nav{display:flex;align-items:center;gap:8px;margin-top:10px}
+.tut-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.tut-nav button[data-tut="pular"]{min-width:44px;min-height:44px}
 .tut-nav .tut-n{flex:1;font:400 10px var(--pixel);letter-spacing:.08em;opacity:.7}
 .tut-nav button{border:2px solid #1d1b3a;border-radius:6px;background:#fff6c4;color:#1d1b3a;font:400 10px var(--pixel);letter-spacing:.06em;padding:6px 9px}
 .tut-nav .tut-prox{background:#1d1b3a;color:#ffd23f}

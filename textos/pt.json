@@ -2401,7 +2401,7 @@
         },
         "g_ajuda": {
           "t": "Ajuda e passeio",
-          "d": "O ? abre esta ajuda, sempre da tela em que você está. O botão abaixo refaz o passeio completo pelo app."
+          "d": "O ? abre a ajuda da tela em que você está. Sair fecha a ajuda a qualquer momento. Você pode refazer o passeio completo pelo app nesta folha."
         },
         "c_capinha": {
           "t": "Capinha e encarte",
@@ -2508,7 +2508,8 @@
           "d": "O ícone de coroa, antes da engrenagem, abre o painel do administrador. Só aparece para a conta do administrador. No painel, a marca FlipKin volta ao app."
         }
       },
-      "abrir_admin": "Ajuda sobre as abas do painel"
+      "abrir_admin": "Ajuda sobre as abas do painel",
+      "sair": "Sair"
     },
     "cartucho_pg": {
       "neste": "NESTE ROTEIRO",
