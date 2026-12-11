@@ -965,7 +965,7 @@ function wavDePcm16(pcm, taxa) {                                  // PCM 16 bits
 }
 // Tocador da voz que chega aos pedaços: agenda cada pedaço no Web Audio logo depois do anterior (mesmo contexto e mesma
 // espera de 1,2 s pelo contexto dos #1145/#1200), com um analisador só para a boca. Ao fim vira um TocadorWA comum com a
-// fala inteira, para o ▶ tocar de novo. semLegenda: o texto já está todo no balão desde o evento 'texto'.
+// fala inteira, para o ▶ tocar de novo. semLegenda: a resposta em fluxo aparece inteira com a voz.
 class TocadorFluxo extends TocadorWA {
   constructor() { super(); this.vivo = true; this.pecas = []; this.taxa = 24000; this.prox = 0; this.fontes = []; this.semLegenda = true; this.comecou = false; this.parado = false; this.bloqueado = false; this.liberando = null; this.fila = []; this.fimChegou = false; this.atrasados = 0; this._fim = new Promise((r) => { this._aoFim = r; }); }
   // Folga (#1270): junta ~250 ms de áudio antes de começar a tocar (pedaço que chega mais devagar que a fala deixaria buracos);
@@ -1100,7 +1100,7 @@ const tocarFala = player({ qual: '1', bt: 'fPlay', ico: 'fIco', prog: 'fProg', t
   estado: () => ({ a: falaAudio, q: falaQuando }), guardar: (a, q) => { falaAudio = a; falaQuando = q; },
   aoTocar: (a, f) => {
     atualizarFita();
-    if (a.semLegenda && a.vivo) { falaAte = tick + Math.ceil((a.duration || 4) * 2) + 30; falandoCom(a); return; }   // fluxo (#1266): o balão já está aberto com o texto todo
+    if (a.semLegenda && a.vivo) { falaAte = tick + Math.ceil((a.duration || 4) * 2) + 30; falandoCom(a); return; }   // fluxo (#1266): usa a legenda inteira
     // Legenda de desenho animado: o balão já nasce do tamanho da frase inteira, e as palavras aparecem conforme ela fala.
     aposBarra(() => mostrarLegenda(f.texto, a.duration));          // #1275: nunca antes da barra cheia
     falandoCom(a);
@@ -1619,7 +1619,16 @@ async function enviarGravacao(reenvio) {                         // reenvio: { b
     const chegou = () => { marcas.up_fim = agoraMs(); if (emVoo) completarBarra(); };   // #1221: o áudio chegou ao servidor (evento real do envio)
     // #1266: só pede fluxo se o aparelho lê resposta aos poucos; senão, o JSON único de sempre.
     const emFluxo = typeof postarFluxo === 'function' && typeof ReadableStream === 'function' && typeof XMLHttpRequest === 'function';
-    const fx = { texto: null, tocador: null, wav: null, quando: '' };
+    const fx = { texto: null, tocador: null, wav: null, quando: '', legendaExibida: false };
+    const mostrarTextoFluxo = () => {
+      if (fx.legendaExibida || origem !== conexao) return;
+      fx.legendaExibida = true;
+      aposBarra(() => {
+        if (origem !== conexao) return;
+        mostrarLegenda(fx.texto.texto, 4, true);
+        anunciar(fx.texto.texto);
+      });
+    };
     const aoEvento = (ev) => {
       if (origem !== conexao || !ev) return;
       if (ev.tipo === 'texto' && !fx.texto) {
@@ -1632,12 +1641,13 @@ async function enviarGravacao(reenvio) {                         // reenvio: { b
         if (envBlob) guardarFala('enviado', fx.quando, envBlob);
         if (falaAudio && falaAudio.pause) falaAudio.pause();
         const a = new TocadorFluxo(); a._info = dados.ultimaFala; fx.tocador = a; falaAudio = a; falaQuando = fx.quando;
-        a.addEventListener('play', () => { progresso(false); const ico = document.getElementById('fIco'); ico && ico.setAttribute('d', 'M7 5h4v14H7zM13 5h4v14h-4z'); falandoCom(a); });
+        a.addEventListener('play', () => { completarBarra(() => progresso(false)); const ico = document.getElementById('fIco'); ico && ico.setAttribute('d', 'M7 5h4v14H7zM13 5h4v14h-4z'); falandoCom(a); });
         a.addEventListener('pause', () => { const ico = document.getElementById('fIco'); ico && ico.setAttribute('d', 'M8 5l11 7-11 7z'); });
-        a.addEventListener('ended', () => { conversando = false; proxFala = 30; });
-        atualizarFita();                                            // #1275: o texto prova que o áudio chegou; o balão espera a faixa sair (texto guardado até lá)
-        aposBarra(() => { if (origem !== conexao) return; mostrarLegenda(ev.texto, 4, true); anunciar(ev.texto); });
-        completarBarra(() => progresso(false));                     // #1347: barra a 100%, a faixa sai e só então o balão
+        // O evento play vem do agendamento. O relógio do áudio confirma que a voz já começou (#1373).
+        a.addEventListener('timeupdate', () => { if (a.fontes.length && a.currentTime > 0) mostrarTextoFluxo(); });
+        a.addEventListener('ended', () => { if (a.comecou) mostrarTextoFluxo(); conversando = false; proxFala = 30; });
+        atualizarFita();
+        completarBarra();                                           // o texto confirma o envio; a faixa mostra Pensando até a voz chegar
 
       } else if (ev.tipo === 'audio' && fx.tocador && typeof ev.pcm === 'string') {
         if (marcas.primeiro_audio == null) { marcas.primeiro_audio = agoraMs(); diag('primeiro pedaço de voz', { ms: Date.now() - tEnv }); }
@@ -1667,8 +1677,13 @@ async function enviarGravacao(reenvio) {                         // reenvio: { b
       const a = fx.tocador; await (a.liberando || Promise.resolve());
       const blob = a.finalizar();
       if (blob && ult.tipo === 'fim') { guardarFala('1', fx.quando, blob); preBaixando['1'] = fx.quando; falasMem['1'] = { quando: fx.quando, blob: blob }; }
-      progresso(false); atualizarFita();
-      if (ult.tipo !== 'fim') { aviso(ult.erro || tr('A voz parou no meio. O texto ficou no balão.'), 12); diag('conversa recusada', { msg: 'fluxo ' + String(ult.codigo || 'cortado').replace(/[^\w]/g, '').slice(0, 30) }); }
+      completarBarra(() => progresso(false)); atualizarFita();
+      if (ult.tipo !== 'fim') {
+        const erroVoz = ult.erro || tr('A voz parou no meio. O texto ficou no balão.');
+        if (blob) aviso(erroVoz, 12);
+        else { mostrarTextoFluxo(); document.getElementById('fInfo').textContent = erroVoz; }
+        diag('conversa recusada', { msg: 'fluxo ' + String(ult.codigo || 'cortado').replace(/[^\w]/g, '').slice(0, 30) });
+      }
       else if (!a.comecou && blob) { aviso(tr('Chegou! Toque ▶ para ouvir 🎧'), 10); }   // o aparelho não deixou tocar sozinho
       if (a.paused) conversando = false;
       return;
