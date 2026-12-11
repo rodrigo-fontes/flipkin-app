@@ -2484,7 +2484,7 @@
         },
         "u_marcar": {
           "t": "Step 2: mark",
-          "d": "Drag your finger over the words of the passage to mark it (the magnifier shows the passage enlarged). Then drag the handles at the ends to adjust the start and the end; with the keyboard, the arrow keys move the focused end, word by word. The line below the photo says where the passage starts and ends. Prefer not to drag? Tap Prefer tapping the words? and tap the first and the last word (Back to the photo undoes the switch). Clear marking starts over; New photo goes back to the first step. With at least one word marked, tap Continue: read text. If the reading is poor, a notice appears: mark again, tap New photo or Try with AI."
+          "d": "Drag your finger over the words of the passage to mark it (the magnifier shows the passage enlarged). Then drag the handles at the ends to adjust the start and the end; with the keyboard, the arrow keys move the focused end, word by word. In Fine adjust, the buttons Start or End one word earlier or later move that end one word per tap. The line below the photo says where the passage starts and ends. Prefer not to drag? Tap Prefer tapping the words? and tap the first and the last word (Back to the photo undoes the switch). Clear marking starts over; New photo goes back to the first step. With at least one word marked, tap Continue: read text. If the reading is poor, a notice appears: mark again, tap New photo or Try with AI."
         },
         "u_conferir": {
           "t": "Step 3: check",
@@ -2639,7 +2639,7 @@
         "outros": "{n} words marked"
       },
       "nada": "No words marked.",
-      "conferir": "Continue: read text",
+      "conferir": "Check the passage",
       "outra_foto": "New photo",
       "caixa": "Text from the book (cannot be edited)",
       "duvida": "Words highlighted in orange, with a wavy underline, were uncertain. If one came out wrong, redo the marking or take another photo.",
@@ -2699,10 +2699,9 @@
       "passo_conferir": "Check the quote",
       "passo_feito": "done",
       "ajuda_abrir": "Help for this step",
-      "inst_alcas": "Drag the ends of the passage to adjust it.",
       "alca_inicio": "Start of the passage: «{palavra}»",
       "alca_fim": "End of the passage: «{palavra}»",
-      "alca_teclas": "With the keyboard, the arrow keys move the ends of the passage, word by word.",
+      "alca_teclas": "With the keyboard, the arrows move the ends of the passage one word at a time; Shift with the arrows moves one line.",
       "legenda": "Starts at «{ini}» · Ends at «{fim}»",
       "precisa_marcar": "Mark at least one word",
       "ia_aviso_recorte": "Only the crop around the passage is sent.",
@@ -2714,13 +2713,29 @@
       "guia_1_t": "Photo",
       "guia_1_d": "Photograph the page, straight and up close.",
       "guia_2_t": "Mark the passage",
-      "guia_2_d": "Drag the ends of the passage. If you prefer, use «Prefer tapping the words?».",
+      "guia_2_d": "Tap the first word, then the last. To fine-tune, use Fine adjust (‹ › arrows) or drag the yellow circles; keyboard arrows work too.",
       "guia_3_t": "Check",
       "guia_3_d": "Compare it with the book and save.",
       "guia_ponto": "Card {n} of 3",
       "guia_proximo": "Next",
       "guia_entendi": "Got it",
-      "guia_ajuda": "See help for this step"
+      "guia_ajuda": "See help for this step",
+      "aj_inicio": "Start",
+      "aj_fim": "End",
+      "inst_1": "Tap the first word",
+      "inst_2": "Now tap the last word",
+      "inst_3": "Done. Check the passage.",
+      "inst_passo": "{n}/2",
+      "cx_inicio": "Starts at:",
+      "cx_fim": "Ends at:",
+      "cx_vazia": "tap the text",
+      "fino": "Fine adjust",
+      "fino_inicio_antes": "Start one word earlier",
+      "fino_inicio_depois": "Start one word later",
+      "fino_fim_antes": "End one word earlier",
+      "fino_fim_depois": "End one word later",
+      "lista_c": "List",
+      "ver_foto_c": "Photo"
     },
     "conexao": {
       "sim": "Connected",

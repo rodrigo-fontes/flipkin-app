@@ -2484,7 +2484,7 @@
         },
         "u_marcar": {
           "t": "Passo 2: marcar",
-          "d": "Arraste o dedo sobre as palavras do trecho para marcá-lo (a lupa mostra o trecho ampliado). Depois, arraste as alças das pontas para ajustar o começo e o fim; com o teclado, as setas movem a ponta focada, palavra por palavra. A linha abaixo da foto diz onde o trecho começa e termina. Prefere não arrastar? Toque em Prefere tocar nas palavras? e toque na primeira e na última palavra (Voltar à foto desfaz a troca). Limpar marcação recomeça; Nova foto volta ao primeiro passo. Com ao menos uma palavra marcada, toque em Continuar: ler texto. Se a leitura ficar ruim, aparece um aviso: marque de novo, toque em Nova foto ou em Tentar com a IA."
+          "d": "Arraste o dedo sobre as palavras do trecho para marcá-lo (a lupa mostra o trecho ampliado). Depois, arraste as alças das pontas para ajustar o começo e o fim; com o teclado, as setas movem a ponta focada, palavra por palavra. Em Ajuste fino, os botões Começar ou Terminar uma palavra antes ou depois movem a ponta uma palavra por toque. A linha abaixo da foto diz onde o trecho começa e termina. Prefere não arrastar? Toque em Prefere tocar nas palavras? e toque na primeira e na última palavra (Voltar à foto desfaz a troca). Limpar marcação recomeça; Nova foto volta ao primeiro passo. Com ao menos uma palavra marcada, toque em Continuar: ler texto. Se a leitura ficar ruim, aparece um aviso: marque de novo, toque em Nova foto ou em Tentar com a IA."
         },
         "u_conferir": {
           "t": "Passo 3: conferir",
@@ -2639,7 +2639,7 @@
         "outros": "{n} palavras marcadas"
       },
       "nada": "Nenhuma palavra marcada.",
-      "conferir": "Continuar: ler texto",
+      "conferir": "Conferir o trecho",
       "outra_foto": "Nova foto",
       "caixa": "Texto do livro (não dá para editar)",
       "duvida": "As palavras destacadas em laranja, com sublinhado ondulado, ficaram em dúvida. Se alguma saiu errada, refaça a marcação ou tire outra foto.",
@@ -2699,10 +2699,9 @@
       "passo_conferir": "Confira a citação",
       "passo_feito": "concluído",
       "ajuda_abrir": "Ajuda deste passo",
-      "inst_alcas": "Arraste as pontas do trecho para ajustar.",
       "alca_inicio": "Começo do trecho: «{palavra}»",
       "alca_fim": "Fim do trecho: «{palavra}»",
-      "alca_teclas": "Com o teclado, as setas movem as pontas do trecho, palavra por palavra.",
+      "alca_teclas": "Com o teclado, as setas movem as pontas do trecho uma palavra por vez; Shift com as setas move uma linha.",
       "legenda": "Começa em «{ini}» · Termina em «{fim}»",
       "precisa_marcar": "Marque ao menos uma palavra",
       "ia_aviso_recorte": "Vai só o recorte em volta do trecho.",
@@ -2714,13 +2713,29 @@
       "guia_1_t": "Foto",
       "guia_1_d": "Fotografe a página, reta e de perto.",
       "guia_2_t": "Marque o trecho",
-      "guia_2_d": "Arraste as pontas do trecho. Se preferir, use «Prefere tocar nas palavras?».",
+      "guia_2_d": "Toque na primeira palavra e depois na última. Para acertar, use o Ajuste fino (setas ‹ ›) ou arraste os círculos amarelos; o teclado também move com as setas.",
       "guia_3_t": "Confira",
       "guia_3_d": "Compare com o livro e salve.",
       "guia_ponto": "Cartão {n} de 3",
       "guia_proximo": "Próximo",
       "guia_entendi": "Entendi",
-      "guia_ajuda": "Ver a ajuda deste passo"
+      "guia_ajuda": "Ver a ajuda deste passo",
+      "aj_inicio": "Início",
+      "aj_fim": "Fim",
+      "inst_1": "Toque na primeira palavra",
+      "inst_2": "Agora toque na última palavra",
+      "inst_3": "Pronto. Confira o trecho.",
+      "inst_passo": "{n}/2",
+      "cx_inicio": "Começa em:",
+      "cx_fim": "Termina em:",
+      "cx_vazia": "toque no texto",
+      "fino": "Ajuste fino",
+      "fino_inicio_antes": "Começar uma palavra antes",
+      "fino_inicio_depois": "Começar uma palavra depois",
+      "fino_fim_antes": "Terminar uma palavra antes",
+      "fino_fim_depois": "Terminar uma palavra depois",
+      "lista_c": "Lista",
+      "ver_foto_c": "Foto"
     },
     "conexao": {
       "sim": "Conectado",

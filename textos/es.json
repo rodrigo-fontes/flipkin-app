@@ -2484,7 +2484,7 @@
         },
         "u_marcar": {
           "t": "Paso 2: marcar",
-          "d": "Arrastra el dedo sobre las palabras del pasaje para marcarlo (la lupa muestra el pasaje ampliado). Después, arrastra las asas de los extremos para ajustar el inicio y el final; con el teclado, las flechas mueven el extremo enfocado, palabra por palabra. La línea bajo la foto dice dónde empieza y termina el pasaje. ¿Prefieres no arrastrar? Toca ¿Prefieres tocar las palabras? y toca la primera y la última palabra (Volver a la foto deshace el cambio). Borrar marcado empieza de nuevo; Nueva foto vuelve al primer paso. Con al menos una palabra marcada, toca Continuar: leer texto. Si la lectura queda mala, aparece un aviso: marca de nuevo, toca Nueva foto o Probar con la IA."
+          "d": "Arrastra el dedo sobre las palabras del pasaje para marcarlo (la lupa muestra el pasaje ampliado). Después, arrastra las asas de los extremos para ajustar el inicio y el final; con el teclado, las flechas mueven el extremo enfocado, palabra por palabra. En Ajuste fino, los botones Empezar o Terminar una palabra antes o después mueven ese extremo una palabra por toque. La línea bajo la foto dice dónde empieza y termina el pasaje. ¿Prefieres no arrastrar? Toca ¿Prefieres tocar las palabras? y toca la primera y la última palabra (Volver a la foto deshace el cambio). Borrar marcado empieza de nuevo; Nueva foto vuelve al primer paso. Con al menos una palabra marcada, toca Continuar: leer texto. Si la lectura queda mala, aparece un aviso: marca de nuevo, toca Nueva foto o Probar con la IA."
         },
         "u_conferir": {
           "t": "Paso 3: revisar",
@@ -2639,7 +2639,7 @@
         "outros": "{n} palabras marcadas"
       },
       "nada": "Ninguna palabra marcada.",
-      "conferir": "Continuar: leer texto",
+      "conferir": "Revisar el fragmento",
       "outra_foto": "Nueva foto",
       "caixa": "Texto del libro (no se puede editar)",
       "duvida": "Las palabras resaltadas en naranja, con subrayado ondulado, quedaron en duda. Si alguna salió mal, rehaz la marca o toma otra foto.",
@@ -2699,10 +2699,9 @@
       "passo_conferir": "Revisa la cita",
       "passo_feito": "hecho",
       "ajuda_abrir": "Ayuda de este paso",
-      "inst_alcas": "Arrastra los extremos del pasaje para ajustarlo.",
       "alca_inicio": "Inicio del pasaje: «{palavra}»",
       "alca_fim": "Final del pasaje: «{palavra}»",
-      "alca_teclas": "Con el teclado, las flechas mueven los extremos del pasaje, palabra por palabra.",
+      "alca_teclas": "Con el teclado, las flechas mueven los extremos del pasaje de una palabra en una; Shift con las flechas mueve una línea.",
       "legenda": "Empieza en «{ini}» · Termina en «{fim}»",
       "precisa_marcar": "Marca al menos una palabra",
       "ia_aviso_recorte": "Solo se envía el recorte alrededor del pasaje.",
@@ -2714,13 +2713,29 @@
       "guia_1_t": "Foto",
       "guia_1_d": "Fotografía la página, recta y de cerca.",
       "guia_2_t": "Marca el pasaje",
-      "guia_2_d": "Arrastra los extremos del pasaje. Si prefieres, usa «¿Prefieres tocar las palabras?».",
+      "guia_2_d": "Toca la primera palabra y luego la última. Para afinar, usa el Ajuste fino (flechas ‹ ›) o arrastra los círculos amarillos; las flechas del teclado también sirven.",
       "guia_3_t": "Revisa",
       "guia_3_d": "Compáralo con el libro y guarda.",
       "guia_ponto": "Tarjeta {n} de 3",
       "guia_proximo": "Siguiente",
       "guia_entendi": "Entendido",
-      "guia_ajuda": "Ver la ayuda de este paso"
+      "guia_ajuda": "Ver la ayuda de este paso",
+      "aj_inicio": "Inicio",
+      "aj_fim": "Fin",
+      "inst_1": "Toca la primera palabra",
+      "inst_2": "Ahora toca la última palabra",
+      "inst_3": "Listo. Revisa el fragmento.",
+      "inst_passo": "{n}/2",
+      "cx_inicio": "Empieza en:",
+      "cx_fim": "Termina en:",
+      "cx_vazia": "toca el texto",
+      "fino": "Ajuste fino",
+      "fino_inicio_antes": "Empezar una palabra antes",
+      "fino_inicio_depois": "Empezar una palabra después",
+      "fino_fim_antes": "Terminar una palabra antes",
+      "fino_fim_depois": "Terminar una palabra después",
+      "lista_c": "Lista",
+      "ver_foto_c": "Foto"
     },
     "conexao": {
       "sim": "Conectado",
