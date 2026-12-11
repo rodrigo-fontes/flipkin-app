@@ -1113,7 +1113,8 @@
       "rasc_perdidos": {
         "um": "{n} livro não está mais na sua biblioteca e ficou de fora.",
         "outros": "{n} livros não estão mais na sua biblioteca e ficaram de fora."
-      }
+      },
+      "add_sem_autor": "informe o autor"
     },
     "mapa": {
       "titulo": "Mapa",
@@ -2240,7 +2241,7 @@
         },
         "n_escolher": {
           "t": "Passo 2 · Livros",
-          "d": "Aqui nada foi criado ainda. Toque em + Adicionar livro (dentro de uma seção) para escolher da sua biblioteca, buscar na internet ou escrever na mão; o livro aparece em \"No seu roteiro\", e Remover o tira de lá. Se for apostila, lista ou artigo, crie só com nome, autor e páginas: o FlipKin não guarda o arquivo nem o texto. Revisar e criar leva ao último passo."
+          "d": "Aqui nada foi criado ainda. Toque em + Adicionar livro (dentro de uma seção) para escolher da sua biblioteca, buscar na internet ou escrever na mão; o livro aparece em \"No seu roteiro\", e Remover o tira de lá. Se for apostila, lista ou artigo, crie só com nome, autor e páginas: o FlipKin não guarda o arquivo nem o texto. Revisar e criar leva ao último passo. Se o catálogo não trouxer autor ou páginas, complete esses campos antes de adicionar."
         },
         "n_ordem": {
           "t": "Ordem de leitura",

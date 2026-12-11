@@ -1113,7 +1113,8 @@
       "rasc_perdidos": {
         "um": "{n} book is no longer in your library and was left out.",
         "outros": "{n} books are no longer in your library and were left out."
-      }
+      },
+      "add_sem_autor": "enter the author"
     },
     "mapa": {
       "titulo": "Map",
@@ -2240,7 +2241,7 @@
         },
         "n_escolher": {
           "t": "Step 2 · Books",
-          "d": "Nothing has been created yet here. Tap + Add book (inside a section) to pick from your library, search the internet or type it in; the book shows up under \"In your plan\", and Remove takes it out. For a workbook, list or article, create it with just a name, author and pages: FlipKin does not keep the file or the text. Review and create takes you to the last step."
+          "d": "Nothing has been created yet here. Tap + Add book (inside a section) to pick from your library, search the internet or type it in; the book shows up under \"In your plan\", and Remove takes it out. For a workbook, list or article, create it with just a name, author and pages: FlipKin does not keep the file or the text. Review and create takes you to the last step. If the catalog has no author or page count, fill in the missing fields before adding the book."
         },
         "n_ordem": {
           "t": "Reading order",
