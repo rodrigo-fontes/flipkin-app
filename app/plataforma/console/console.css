@@ -727,3 +727,64 @@ html.com-boot .avisoCarga,html.com-boot .cauda,html.com-boot .balao{display:none
 /* #1347: balão nunca atrás da faixa de envio nem da caixa de carregando */
 .stage.com-envio .balao,.stage.com-envio .cauda,html.com-aviso .balao,html.com-aviso .cauda,html.com-sinc .balao,html.com-sinc .cauda{display:none!important}
 @media(prefers-reduced-motion:reduce){.game .lcd .boot{animation:bootEntra .2s linear}}
+
+/* Guia do console (#1386): fora do aparelho para continuar acessível no verso e durante a abertura. */
+.ajuda-console-abrir {
+  position: fixed;
+  z-index: 51;
+  top: calc(env(safe-area-inset-top, 0px) + 8px);
+  right: calc(env(safe-area-inset-right, 0px) + 8px);
+  width: 44px;
+  height: 44px;
+  border: 2px solid #2a1d12;
+  border-radius: 50%;
+  background: #f2c94c;
+  color: #2a1d12;
+  font: 700 22px system-ui, sans-serif;
+  cursor: pointer;
+}
+.ajuda-console-abrir::before { content: "?"; }
+.ajuda-console {
+  width: min(36rem, calc(100% - max(16px, env(safe-area-inset-left)) - max(16px, env(safe-area-inset-right))));
+  max-height: calc(100% - max(16px, env(safe-area-inset-top)) - max(16px, env(safe-area-inset-bottom)));
+  padding: 0;
+  border: 2px solid #2a1d12;
+  border-radius: 16px;
+  background: #fffdf6;
+  color: #2a1d12;
+  font: 1rem/1.5 system-ui, sans-serif;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.ajuda-console::backdrop { background: rgb(28 22 16 / 68%); }
+.ajuda-console header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 16px;
+  background: #fffdf6;
+  border-bottom: 1px solid #d9d2c3;
+}
+.ajuda-console h2 { margin: 0; font-size: 1.2rem; }
+.ajuda-console h3 { margin: 1em 0 .4em; font-size: 1.05rem; }
+.ajuda-console-corpo { padding: 0 16px 16px; }
+.ajuda-console ul { margin: 0; padding-inline-start: 1.25rem; }
+.ajuda-console li + li { margin-top: .4em; }
+.ajuda-console button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #2a1d12;
+  border-radius: 8px;
+  background: #f2c94c;
+  color: #2a1d12;
+  font: inherit;
+  cursor: pointer;
+}
+.ajuda-console button:focus-visible, .ajuda-console-abrir:focus-visible {
+  outline: 2px solid #2a1d12;
+  outline-offset: 2px;
+}

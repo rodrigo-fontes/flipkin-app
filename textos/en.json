@@ -840,7 +840,15 @@
       "estado_ligado": "Console on",
       "estado_desligado": "Console off",
       "estado_sem_pilhas": "Console without batteries",
-      "estado_guardado": "Console in its case"
+      "estado_guardado": "Console in its case",
+      "ajuda": {
+        "titulo": "How to use the console",
+        "sair": "Close",
+        "controles": "On the device\nON/OFF turns Traça on or off. When asked, A · Turn off confirms and B · Cancel keeps Traça on. Your reading still counts while Traça is off.\n↑ and ↓ switch rows. ← and → move through the icons in a row. In Meters, ↑ and ← go back a page, and ↓ and → go forward.\nA opens the selected icon. On Light, A switches the light on or off. B goes back to the device’s home screen or clears the selection.\nSOUND turns the device’s sound effects on or off.\nRESET returns to the home screen and reloads Traça’s data.\nDuring the opening, tap the screen or press A to skip. B closes the opening. If loading fails, use Try again.\nOn the home screen, tap Traça to pet her.\nTo flip the device, press A A B B A B A B. On the back, tap the cartridge to remove it. Tap again to insert it and flip back.\nOn a computer, use the arrow keys, Enter or Space for A, and Esc or Backspace for B.",
+        "voz": "Voice chat\nTo chat with MIC, enable voice and AI in the app settings. Hold to record and release to send. After a quick tap, recording continues until you tap MIC again or tap Send. Drag sideways to cancel.\nAllow microphone opens the device’s permission prompt. Not now dismisses the prompt.\nWhen recording is paused, Resume continues recording and MIC sends what you’ve already recorded. Try again resends the saved audio after a failed attempt.",
+        "audios": "Audio\n▶ on the You row plays your last recording. ▶ on Traça’s row plays her last reply. Tap again to stop playback.\nDetails (⌄) expands or collapses the audio transcripts. Hide (×) hides the audio panel. Audios brings it back.",
+        "ajustes": "Help, updates and extras\n(?) opens this guide. Close returns you to the console.\nThe New pet version notice reloads the page. Try again in the connection notice fetches your data again.\nWhen tabs are available, FlipKin returns to the device, Card shows Traça’s profile, Map opens the passport, and Panel shows your reading stats. On a computer, keys 1 to 4 open these tabs.\nUnder Card, Settings expands or collapses the options. Refresh now fetches account data. Copy diagnostics copies device information to share with support.\nUnder Try other states, Hungry, Sick and Hibernating show those states. Eating plays a meal animation. Clean plate and move simulates a feast and moving to another country. Next stage shows an evolution. Visited countries simulates visits on the map. Back to real data ends the simulation."
+      }
     },
     "estojo": {
       "guardar": "PUT IN THE CASE",

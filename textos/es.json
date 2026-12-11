@@ -840,7 +840,15 @@
       "estado_ligado": "Consola encendida",
       "estado_desligado": "Consola apagada",
       "estado_sem_pilhas": "Consola sin pilas",
-      "estado_guardado": "Consola en su estuche"
+      "estado_guardado": "Consola en su estuche",
+      "ajuda": {
+        "titulo": "Cómo usar la consola",
+        "sair": "Salir",
+        "controles": "En el dispositivo\nON/OFF enciende o apaga a Traça. En la confirmación, A · Apagar confirma y B · Cancelar la mantiene encendida. Tu lectura sigue contando cuando Traça está apagada.\n↑ y ↓ cambian de fila. ← y → recorren los iconos de la fila. En el Medidor, ↑ y ← retroceden una página, y ↓ y → avanzan.\nA abre el icono seleccionado. En Luz, A enciende o apaga la luz. B vuelve a la pantalla inicial del dispositivo o borra la selección.\nSONIDO activa o silencia los efectos de sonido del dispositivo.\nRESET vuelve a la pantalla inicial y vuelve a cargar los datos de Traça.\nDurante la apertura, toca la pantalla o pulsa A para saltarla. B cierra la apertura. Si falla la carga, toca Intentar de nuevo.\nEn la pantalla inicial, toca a Traça para acariciarla.\nPara dar la vuelta al dispositivo, pulsa A A B B A B A B. Toca el cartucho en la parte de atrás para sacarlo. Tócalo otra vez para insertarlo y volver al frente.\nEn el ordenador, usa las flechas, Intro o Espacio para A, y Esc o Retroceso para B.",
+        "voz": "Conversación por voz\nPara conversar con MIC, activa los permisos de voz e IA en los ajustes de la app. Mantén pulsado para grabar y suelta para enviar. Con un toque rápido, la grabación sigue hasta que vuelvas a tocar MIC o pulses Enviar. Arrastra hacia un lado para cancelar.\nPermitir micrófono abre la solicitud de permiso del dispositivo. Ahora no cierra el aviso.\nSi la grabación está en pausa, Reanudar sigue grabando y MIC envía lo que ya grabaste. Intentar de nuevo reenvía el audio guardado si falla el primer envío.",
+        "audios": "Audios\n▶ en la fila Tú reproduce tu último audio. ▶ en la fila de Traça reproduce su última respuesta. Toca de nuevo para detener la reproducción.\nDetalles (⌄) muestra o recoge los textos de los audios. Ocultar (×) oculta el panel de audio. Audios lo vuelve a mostrar.",
+        "ajustes": "Ayuda, actualizaciones y extras\n(?) abre esta guía. Salir vuelve a la consola.\nEl aviso Nueva versión de la mascota vuelve a cargar la página. Intentar de nuevo en el aviso de conexión vuelve a buscar tus datos.\nCuando están disponibles las pestañas, FlipKin vuelve al dispositivo, Ficha muestra el perfil de Traça, Mapa abre el pasaporte y Panel muestra las estadísticas de lectura. En el ordenador, las teclas 1 a 4 abren esas pestañas.\nEn Ficha, Ajustes muestra u oculta las opciones. Actualizar ahora busca los datos de tu cuenta. Copiar diagnóstico copia información del dispositivo para compartir con soporte.\nEn Probar otros estados, Con hambre, Enferma e Hibernando muestran esos estados. Comiendo anima una comida. Plato limpio y mudanza simula un banquete y una mudanza a otro país. Siguiente etapa muestra la evolución. Países visitados simula visitas en el mapa. Volver a los datos reales termina la simulación."
+      }
     },
     "estojo": {
       "guardar": "GUARDAR EN EL ESTUCHE",

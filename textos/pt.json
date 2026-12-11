@@ -840,7 +840,15 @@
       "estado_ligado": "Console ligado",
       "estado_desligado": "Console desligado",
       "estado_sem_pilhas": "Console sem pilhas",
-      "estado_guardado": "Console no estojo"
+      "estado_guardado": "Console no estojo",
+      "ajuda": {
+        "titulo": "Como usar o console",
+        "sair": "Sair",
+        "controles": "No aparelho\nON/OFF liga ou desliga a Traça. Na confirmação, A · Desligar confirma e B · Cancelar mantém a Traça ligada. Sua leitura continua contando com a Traça desligada.\n↑ e ↓ trocam de fileira. ← e → percorrem os ícones da fileira. No Medidor, ↑ e ← voltam uma página, e ↓ e → avançam.\nA abre o ícone selecionado. No ícone Luz, A acende ou apaga a luz. B volta para a tela inicial do aparelho ou limpa a seleção.\nSOM liga ou silencia os efeitos sonoros do aparelho.\nRESET volta à tela inicial e recarrega os dados da Traça.\nDurante a abertura, toque na tela ou pressione A para pular. B fecha a abertura. Se o carregamento falhar, Tentar de novo repete a tentativa.\nNa tela inicial, toque na Traça para fazer carinho.\nPara virar o aparelho, pressione A A B B A B A B. No verso, toque no cartucho para tirá-lo. Toque de novo para encaixá-lo e voltar à frente.\nNo computador, use as setas, Enter ou Espaço para A, e Esc ou Backspace para B.",
+        "voz": "Conversa por voz\nPara conversar pelo MIC, ative os aceites de voz e IA nos Ajustes do app. Segure para gravar e solte para enviar. Com um toque rápido, a gravação continua até você tocar de novo no MIC ou em Enviar. Arraste para o lado para cancelar.\nPermitir microfone abre o pedido de permissão do aparelho. Agora não fecha o aviso.\nSe a gravação estiver pausada, Retomar continua a gravação e MIC envia o que já foi gravado. Tentar de novo reenvia o áudio guardado quando o primeiro envio falha.",
+        "audios": "Áudios\n▶ na linha Você toca seu último áudio. ▶ na linha da Traça toca a última resposta dela. Toque de novo para interromper.\nDetalhes (⌄) mostra ou recolhe os textos dos áudios. Esconder (×) oculta a fita. Áudios traz a fita de volta.",
+        "ajustes": "Ajuda, atualizações e extras\n(?) abre este guia. Sair volta ao console.\nO aviso Versão nova do pet recarrega a página. Tentar de novo no aviso de conexão busca seus dados de novo.\nQuando as abas estão disponíveis, FlipKin volta ao aparelho, Card mostra a ficha da Traça, Mapa abre o passaporte e Painel mostra as estatísticas de leitura. No computador, as teclas 1 a 4 abrem essas abas.\nEm Card, Ajustes abre ou recolhe as opções. Atualizar agora busca os dados da conta. Copiar diagnóstico copia informações do aparelho para compartilhar com o suporte.\nEm Experimentar outros estados, Com fome, Doente e Hibernando mostram esses estados. Comendo anima uma refeição. Prato limpo e mudança simula um banquete e uma mudança de país. Próxima fase mostra a evolução. Países visitados simula visitas no mapa. Voltar aos dados reais encerra a simulação."
+      }
     },
     "estojo": {
       "guardar": "GUARDAR NO ESTOJO",

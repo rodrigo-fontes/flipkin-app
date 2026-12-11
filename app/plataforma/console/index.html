@@ -17,9 +17,9 @@
 <title>FlipKin</title>
 <!-- Fontes do próprio app (../css/fontes.css, OFL, arquivos em ../fonts): nada é pedido ao Google (#400, #555) -->
 <link rel="stylesheet" href="../css/fontes.css">
-<script src="erro.js?v=309966b"></script>
-<script src="i18n.js?v=309966b"></script>
-<link rel="stylesheet" href="console.css?v=309966b">
+<script src="erro.js?v=05b6d48"></script>
+<script src="i18n.js?v=05b6d48"></script>
+<link rel="stylesheet" href="console.css?v=05b6d48">
 
 
 
@@ -27,6 +27,18 @@
 </head>
 <body>
 <button class="versao-nova" id="versaoNova" type="button" hidden>✨ Versão nova do pet · toque para atualizar</button>
+<button class="ajuda-console-abrir" id="ajudaConsoleAbrir" type="button" aria-label="AJUDA" aria-haspopup="dialog" aria-controls="ajudaConsole"></button>
+<dialog class="ajuda-console" id="ajudaConsole" aria-labelledby="ajudaConsoleTitulo">
+  <header>
+    <h2 id="ajudaConsoleTitulo">AJUDA</h2>
+    <form method="dialog"><button type="submit" autofocus><span id="ajudaConsoleSair">Esconder</span></button></form>
+  </header>
+  <div class="ajuda-console-corpo">
+    <p id="ajudaConsoleEstado" role="status" aria-live="polite"></p>
+    <button id="ajudaConsoleTentar" type="button" hidden>Tentar de novo</button>
+    <div id="ajudaConsoleGuia"></div>
+  </div>
+</dialog>
 <div class="app">
   <div class="corpo" id="corpo">
     <section class="aba fixa" id="t0" role="tabpanel" aria-labelledby="aba-0">
@@ -254,8 +266,9 @@
     <button id="aba-3" role="tab" aria-controls="t3" data-i="3" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Painel</button>
   </nav>
 </div>
-<script src="boot.js?v=309966b"></script>
-<script src="console.js?v=309966b"></script>
+<script type="module" src="ajuda.mjs"></script>
+<script src="boot.js?v=05b6d48"></script>
+<script src="console.js?v=05b6d48"></script>
 
 </body>
 </html>

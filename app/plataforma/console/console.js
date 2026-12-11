@@ -652,7 +652,7 @@ function relerComBoot() {
 }
 // Enquanto o boot está na tela, o teclado só pula ou fecha: nada chega ao que está embaixo.
 addEventListener('keydown', (e) => {
-  if (!boot.ativo()) return;
+  if (!boot.ativo() || e.target.closest('#ajudaConsole, #ajudaConsoleAbrir')) return;
   if ((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('.boot-de-novo')) { e.stopImmediatePropagation(); return; }
   if (!['Enter', ' ', 'Escape', 'Backspace', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
   e.preventDefault(); e.stopImmediatePropagation();
