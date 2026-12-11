@@ -4,11 +4,11 @@
 // o trecho que a foto já traz marcado (grifo ou seleção do Kindle) e as palavras em dúvida no texto conferido.
 //
 // A FOTO NÃO É GUARDADA: nada aqui escreve em cache, service worker, IndexedDB ou localStorage, nem em log.
-import { aplicarArrasto, intervalo, moverPonta, palavrasEmOrdem, textoDoTrecho, TETO } from './leitura_foto.mjs?v=0471293';
+import { aplicarArrasto, intervalo, moverPonta, palavrasEmOrdem, textoDoTrecho, TETO } from './leitura_foto.mjs?v=1218e02';
 
 // ---------- Passos ----------
 export const PASSOS = Object.freeze(['foto', 'marcar', 'conferir']);
-export const novoEstado = (livro) => ({ passo: 'foto', livro, lendo: false, progresso: 0, erro: null, linhas: null, largura: 0, altura: 0, marcadas: new Set(), ancora: null, achado: false, lista: false, pagina: '' });
+export const novoEstado = (livro) => ({ passo: 'foto', livro, lendo: false, progresso: 0, erro: null, linhas: null, largura: 0, altura: 0, marcadas: new Set(), ancora: null, achado: false, modo: 'sem', lista: false, pagina: '' });
 
 // O que a pessoa pode fazer em cada passo: avançar para conferir só com algo marcado; concluir só sem erro e dentro do teto.
 // Símbolo solto numa ponta do texto (a alça "]" ou "[" da seleção do Kindle, um "|" de borda) sai; o "[…]" do corte fica.
@@ -48,8 +48,18 @@ export function comLeitura(estado, { linhas, largura, altura, achadas }) {
   const palavras = palavrasEmOrdem(linhas || []);
   if (!palavras.length) return { ...estado, lendo: false, erro: 'vazia', linhas: null };
   const marcadas = new Set(achadas || []);
-  const e = { ...estado, lendo: false, progresso: 1, erro: null, linhas, largura, altura, marcadas, ancora: null, achado: marcadas.size > 0, passo: 'marcar' };
-  if (marcadas.size && resumo(e).qualidade.erro) { e.erro = 'ruim'; e.achado = false; }   // o erro manda: nada de "achei um trecho marcado"
+  const e = { ...estado, lendo: false, progresso: 1, erro: null, linhas, largura, altura, marcadas, ancora: null, achado: marcadas.size > 0, modo: marcadas.size ? 'com' : 'sem', passo: 'marcar' };
+  if (marcadas.size && resumo(e).qualidade.erro) { e.erro = 'ruim'; e.achado = false; e.modo = 'sem'; }   // o erro manda: nada de "achei um trecho marcado"
+  return e;
+}
+
+// Trocar de modo na tela de marcar (#1424): "Não é isso" ('sem') limpa o que foi achado; "Já tem grifo" ('com') sem achado
+// começa com todas as palavras lidas, para a pessoa ajustar as pontas.
+export function trocarModo(estado, modo) {
+  if (!estado.linhas || (modo !== 'com' && modo !== 'sem')) return estado;
+  const marcadas = modo === 'sem' ? new Set() : estado.marcadas.size ? estado.marcadas : new Set(palavrasEmOrdem(estado.linhas).map((p) => p.id));
+  const e = { ...estado, modo, marcadas, ancora: null, achado: modo === 'com' && estado.achado, lista: false, erro: null };
+  if (marcadas.size && resumo(e).qualidade.erro) e.erro = 'ruim';
   return e;
 }
 

@@ -1127,8 +1127,9 @@ blockquote.citacao p{margin:0}
 
 /* Citação por foto (#812): três passos sem rolagem. Na marcação a folha tem altura fixa e a foto ocupa o que sobra.
    A marcação não é só cor: a palavra marcada também ganha um traço embaixo (e aria-pressed na lista). */
-.folha:has(.cf){overflow:hidden;height:90%;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
-@media(min-width:900px){.folha:has(.cf){height:86vh;height:86dvh}}
+.folha:has(.cf){overflow:hidden;height:100%;max-height:none;border-radius:0;padding:max(10px,env(safe-area-inset-top,0px)) 12px calc(12px + env(safe-area-inset-bottom,0px))}
+/* #1424: a altura de janela inteira só vale quando a moldura #app ocupa a janela (a partir de 1100 px); entre 520 e 1099 px a folha segue a moldura de 400 px, sem passar do topo */
+@media(min-width:1100px){.folha:has(.cf){height:100vh;height:100dvh;width:min(1280px,100%);max-height:none;border-radius:0}}
 .cf{display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}
 .cf > *{flex:none}
 /* O meio rola por dentro quando a tela é baixa; o cabeçalho e o rodapé de botões ficam sempre à vista, nunca por cima de um campo. */
@@ -1136,11 +1137,7 @@ blockquote.citacao p{margin:0}
 .cf-meio > *{flex:none}
 .cf-rodape{padding-top:8px;border-top:1px solid rgba(201,194,255,.15)}
 .cf-cab{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
-.cf-cab .rot{width:100%}
 .folha .cf-titulo{font:24px var(--nota);color:#fff;flex:1}
-.cf-passos{display:flex;gap:6px;list-style:none;margin:0;padding:0}
-.cf-passos li{width:22px;height:6px;border-radius:3px;background:rgba(201,194,255,.25)}
-.cf-passos li.feito{background:var(--lc)}.cf-passos li.on{background:var(--am)}
 .cf-botoes{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .cf-botoes .btn:last-child{margin-left:auto}
 .cf-botoes .btn{flex:0 1 auto;white-space:normal;text-align:center}
@@ -1157,7 +1154,7 @@ blockquote.citacao p{margin:0}
 .arquivo-nome{overflow-wrap:anywhere;font-size:13px;line-height:1.4}
 .cf-lendo{display:flex;align-items:center;gap:8px;color:var(--tx2)}
 .cf-dica{font-size:13px}
-.cf-meio > .cf-palco{flex:1 1 auto;min-height:150px}
+.cf-meio > .cf-palco,.cf-lado-foto > .cf-palco{flex:1 1 auto;min-height:150px;position:relative}
 .cf-palco{display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none;
   cursor:url("data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' width='24' height='24'%3E%3Cpath d='M4 20l3-1 11-11-2-2L5 17z' fill='%23ffe45c' stroke='%231d1b3a' stroke-width='1.5'/%3E%3Cpath d='M3 22h8' stroke='%23ffe45c' stroke-width='3'/%3E%3C/svg%3E") 3 21,crosshair}
 .cf-foto{position:relative;border-radius:8px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.4);background:#fff}
@@ -1186,6 +1183,21 @@ blockquote.citacao p{margin:0}
 .cf-duvida{background:#ffd9c7;color:#1d1b3a;font-weight:700;text-decoration:underline wavy #b8361c;text-decoration-thickness:2px;text-underline-offset:3px}
 .cf-ajustes{font-size:13px}.cf-ajustes summary{cursor:pointer;min-height:32px;display:flex;align-items:center}.cf-ajustes ul{margin:4px 0 0;padding-left:18px;max-height:5.5em;overflow-y:auto}
 .cf-titulo:focus{outline:0}
+/* #1424: a marcação ocupa a tela toda. Celular: foto em cima e texto lido embaixo; PC: texto lido ao lado da foto. */
+.cf-corpo{flex-direction:column;gap:8px;overflow:hidden}
+.cf-lado-foto{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:6px}
+.cf-lado-foto > .cf-lista{flex:1 1 auto;min-height:0}
+.cf-texto{flex:0 1 34%;min-height:0;overflow-y:auto;background:var(--noite2);border:1px solid var(--lilas);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:6px}
+.cf-texto .cf-texto-vivo{-webkit-line-clamp:unset;display:block;max-height:none;overflow:visible}
+.cf-cab .cf-alterna{margin-left:auto;min-height:44px}
+.cf-chip{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:2;max-width:96%;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;justify-content:center;background:var(--noite2);border:1px solid var(--lilas);border-radius:20px;padding:4px 6px 4px 12px;font-size:13px;color:var(--tx)}
+.cf-chip-a{min-height:44px;padding:0 8px;background:none;border:0;color:var(--am);text-decoration:underline;font:inherit;cursor:pointer}
+@media(min-width:900px){.cf-corpo{flex-direction:row}.cf-lado-foto{flex:1 1 auto}.cf-texto{flex:0 0 380px}}
+.btn.ia{background:var(--lilas);color:var(--noite);border:0;box-shadow:3px 3px 0 var(--tinta)}
+.btn.ia:active{transform:translate(1px,1px);box-shadow:none}
+.btn.ia .ico{display:inline-flex;width:16px;height:16px}.btn.ia .ico svg{width:100%;height:100%}
+.cf-ia-btn.ia{flex-direction:column}
+
 @media (prefers-reduced-motion:reduce){.cf *{transition:none!important;animation:none!important}}
 .cf-nota{font-size:13px}
 .cf-cores{margin:0;gap:6px}.cf-cores .chip.cit-cor{padding:0 10px;font-size:12px}
