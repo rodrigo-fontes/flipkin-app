@@ -2496,7 +2496,7 @@
         },
         "ad_painel": {
           "t": "Panel tab",
-          "d": "Shows invitations, sign-ups, server health and usage. Loads its data only while the tab is open."
+          "d": "Shows invitations, sign-ups, server health and usage. Loads its data only while the tab is open. In Waiting for access, Grant access sends the access email and Decline removes the person from the queue without notice."
         },
         "ad_marca": {
           "t": "Brand & Press Kit tab",
@@ -2707,6 +2707,17 @@
       "aguardando_l2": "When the owner confirms, access is unlocked.",
       "aguardando_l3": "You do not need to do anything.",
       "verificando": "Checking…"
+    },
+    "fila": {
+      "titulo": "You're in the queue",
+      "l1": "Beta access is released gradually by the team.",
+      "l2": "We keep only your email, your language and the date you declared you are 18 or older, to let you know when you get access. We send nothing else. If you don't get access within 90 days, we delete this data.",
+      "l3": "To leave sooner, tap Leave the queue.",
+      "politica": "Details in the privacy policy.",
+      "sair": "Leave the queue",
+      "saindo": "Leaving…",
+      "saiu": "You left the queue and we deleted your queue data.",
+      "falhou": "I couldn't remove you from the queue right now. Try again."
     }
   },
   "avulso": {
@@ -3365,6 +3376,21 @@
     "recusado_ok": "Access rejected for {email}.",
     "erro_estado": "This invite is no longer awaiting confirmation",
     "erro_sem_conta": "The person hasn't created an account yet",
-    "erro_convite": "Invite not found"
+    "erro_convite": "Invite not found",
+    "fila_titulo": "Waiting for access",
+    "fila_carregando": "Loading the queue…",
+    "fila_vazia": "No one is waiting for access.",
+    "fila_erro": "I couldn't load the queue.",
+    "fila_app": "Came in through the app on {data}",
+    "fila_landing": "Signed up on the site on {data}",
+    "liberar": "Grant access",
+    "aria_liberar": "Grant access to {email}",
+    "liberado_ok": "Access granted to {email}. Email sent.",
+    "liberado_simulado": "Access granted to {email}, but email sending is off in this environment.",
+    "liberar_envio": "Access granted to {email}, but the email didn't go out. Use Resend in the invites list.",
+    "fila_ja": "This person already has access.",
+    "fila_falha": "I couldn't finish. Try again.",
+    "fora_t": "Decline {email}?",
+    "fora_d": "No email is sent. The queue data is deleted and the person can't rejoin it for 30 days."
   }
 }

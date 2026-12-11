@@ -1,6 +1,6 @@
 // FlipKin · tela de Convites do painel do dono (#1048): só as peças puras (HTML e datas), com t() injetado para testar sem a página.
 // O servidor manda as datas em UTC ("2026-12-08T17:02:00Z"); aqui saem em dd/mm hh:mm no horário de São Paulo.
-import { esc } from './admin_vis.mjs?v=d9a2c2c';
+import { esc } from './admin_vis.mjs?v=66aae1d';
 
 export const POR_PAGINA_CONVITES = 10;
 export const EMAIL_OK = (s) => typeof s === 'string' && s.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(s.trim());
@@ -69,8 +69,26 @@ export function listaConvites(est, t) {
   return `<div class="cv-cab" aria-hidden="true">${cab}</div><ul class="cv-lista">${est.itens.map((c) => linhaConvite(c, t, est.agindoId)).join('')}</ul>${est.itens.length < est.total ? `<div class="pag"><button type="button" class="btn ghost" id="cv-mais">${esc(t('convites_admin.ver_mais'))}</button></div>` : ''}`;
 }
 
+// Fila "aguardando liberação" (#1254, PR C): quem confirmou na landing ou entrou no app sem convite.
+export function secaoFila(est, t) {
+  const msg = est.msg ? `<p class="${est.msg.erro ? 'erro' : 'ok-msg'}">${esc(est.msg.texto)}</p>` : '';
+  let corpo;
+  if (est.carregando && !est.itens.length) corpo = `<p class="aviso" role="status">${esc(t('convites_admin.fila_carregando'))}</p>`;
+  else if (est.erro) corpo = `<div class="aviso erro" role="alert"><p>${esc(t('convites_admin.fila_erro'))}</p><button type="button" class="btn" id="fl-atualizar">${esc(t('convites_admin.atualizar'))}</button></div>`;
+  else if (!est.itens.length) corpo = `<p class="aviso">${esc(t('convites_admin.fila_vazia'))}</p>`;
+  else corpo = `<ul class="cv-lista">${est.itens.map((x) => {
+    const ag = est.agindoId === x.id;
+    return `<li class="cv"><div class="cv-c cv-quem"><b>${esc(x.email)}</b><br><span class="fraco">${esc(t(x.origem === 'app' ? 'convites_admin.fila_app' : 'convites_admin.fila_landing', { data: dataCurta(x.fila_em || x.confirmado_em) }))}</span></div>
+    <div class="cv-c cv-acoes"><button type="button" class="btn peq" id="fl-lib-${esc(x.id)}" data-liberar="${esc(x.id)}" ${est.agindoId ? 'disabled' : ''} aria-label="${esc(t('convites_admin.aria_liberar', { email: x.email }))}">${ag ? '…' : esc(t('convites_admin.liberar'))}</button>
+    <button type="button" class="btn ghost peq" id="fl-fora-${esc(x.id)}" data-fora="${esc(x.id)}" ${est.agindoId ? 'disabled' : ''} aria-label="${esc(t('convites_admin.aria_recusar', { email: x.email }))}">${esc(t('convites_admin.recusar'))}</button></div></li>`;
+  }).join('')}</ul>${est.itens.length < est.total ? `<div class="pag"><button type="button" class="btn ghost" id="fl-mais">${esc(t('convites_admin.ver_mais'))}</button></div>` : ''}`;
+  return `<section id="fila"><h2>${esc(t('convites_admin.fila_titulo'))}</h2><div class="cartao"><div id="fl-msg" tabindex="-1" aria-live="polite">${msg}</div>${corpo}</div></section>`;
+}
+
 export function dialogoConvite(d, t) {
   if (!d) return '';
+  if (d.tipo === 'fora') return `<div class="cv-fundo"><div class="cv-dlg cartao" role="alertdialog" aria-modal="true" aria-labelledby="cv-dt" aria-describedby="cv-dd"><h3 id="cv-dt">${esc(t('convites_admin.fora_t', { email: d.email }))}</h3><p id="cv-dd">${esc(t('convites_admin.fora_d'))}</p>
+    <div class="pag"><button type="button" class="btn ghost" id="cv-voltar">${esc(t('convites_admin.voltar'))}</button><button type="button" class="btn" id="cv-confirma">${esc(t('convites_admin.recusar'))}</button></div></div></div>`;
   const re = d.tipo === 'reenviar';
   const titulo = re ? t('convites_admin.re_t', { email: d.email }) : t('convites_admin.can_t');
   const texto = re ? t('convites_admin.re_d', { data: dataCurta(d.enviado_em) }) : t('convites_admin.can_d');

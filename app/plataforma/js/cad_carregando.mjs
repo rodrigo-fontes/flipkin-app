@@ -2,7 +2,7 @@
 // Duas histórias: com pet (o ovo chegando com o console) e "só leitura" (a estante sendo arrumada, sem pet nem console).
 // Sempre pelo menos 1 s na tela; a partir de 8 s avisa que está demorando (região role=status própria, vazia até lá, para o leitor de tela anunciar); aos 30 s vira erro; com movimento reduzido tudo fica parado (CSS).
 // A falha mostra o erro e "Tentar de novo". Puro (sem DOM), para o teste de node.
-import { esc } from './ui.js?v=d9a2c2c';
+import { esc } from './ui.js?v=66aae1d';
 
 export const MINIMO_MS = 1000, DEMORA_MS = 8000, TETO_MS = 30000;   // passou do teto, vira erro de rede com "Tentar de novo"
 
@@ -22,7 +22,12 @@ export function htmlCarregando({ pet, demora }, t) {
 }
 
 // erro: 'rede' (tentar de novo) | 'sessao' (a sessão caiu: só recarregar adianta)
-export function htmlErro(erro, t, verificando = false) {
+export function htmlErro(erro, t, verificando = false, lingua = 'pt') {
+  // Fila do beta (#1254, PR C): diz o que fica guardado, por quanto tempo e como sair. A resposta do servidor é a mesma para todos.
+  if (erro === 'fila') return `<div class="cc cc-erro" role="group" aria-labelledby="ccErrT" aria-describedby="ccErrD"><h1 id="ccErrT" tabindex="-1">${esc(t('app.fila.titulo'))}</h1>
+    <div id="ccErrD"><p class="fraco">${esc(t('app.fila.l1'))}</p><p class="fraco">${esc(t('app.fila.l2'))}</p><p class="fraco">${esc(t('app.fila.l3'))} <a href="https://flipkin.com.br/privacidade.html?lang=${esc(lingua)}" target="_blank" rel="noopener">${esc(t('app.fila.politica'))}</a></p></div>
+    <button class="btn cheio" data-acao="cad_fila_sair">${esc(t('app.fila.sair'))}</button>
+    <button class="btn ghost cheio" data-acao="cad_voltar_erro">${esc(t('app.geral.voltar'))}</button></div>`;
   // Convite com outro e-mail (#1254): o dono ainda não confirmou. Explica e dá saída (verificar de novo ou voltar), nunca fica sem botão.
   if (erro === 'aguardando_confirmacao' || erro === 'recusado') {
     if (erro === 'recusado') return `<div class="cc cc-erro" role="group" aria-labelledby="ccErrT" aria-describedby="ccErrD"><h1 id="ccErrT" tabindex="-1">${esc(t('app.convite.aguardando_t'))}</h1><p id="ccErrD" class="fraco">${esc(t('app.convite.recusado'))}</p>

@@ -2496,7 +2496,7 @@
         },
         "ad_painel": {
           "t": "Aba Painel",
-          "d": "Mostra convites, quem se cadastrou, saúde e uso do servidor. Carrega os dados só quando a aba está aberta."
+          "d": "Mostra convites, quem se cadastrou, saúde e uso do servidor. Carrega os dados só quando a aba está aberta. Em Aguardando liberação, Liberar manda o e-mail de acesso e Recusar tira da fila sem avisar."
         },
         "ad_marca": {
           "t": "Aba Marca & Press Kit",
@@ -2707,6 +2707,17 @@
       "aguardando_l2": "Quando o dono confirmar, o acesso é liberado.",
       "aguardando_l3": "Você não precisa fazer nada.",
       "verificando": "Verificando…"
+    },
+    "fila": {
+      "titulo": "Você está na fila",
+      "l1": "O acesso ao beta é liberado aos poucos, pela equipe.",
+      "l2": "Guardamos só seu e-mail, a língua e a data em que você declarou ter 18 anos ou mais, para avisar quando liberarmos. Não mandamos mais nada. Se não for liberado em 90 dias, apagamos esses dados.",
+      "l3": "Para sair antes, toque em Sair da fila.",
+      "politica": "Detalhes na política de privacidade.",
+      "sair": "Sair da fila",
+      "saindo": "Saindo…",
+      "saiu": "Você saiu da fila e apagamos seus dados dela.",
+      "falhou": "Não consegui tirar você da fila agora. Tente de novo."
     }
   },
   "avulso": {
@@ -3365,6 +3376,21 @@
     "recusado_ok": "Acesso recusado para {email}.",
     "erro_estado": "Este convite não está mais aguardando confirmação",
     "erro_sem_conta": "A pessoa ainda não criou a conta",
-    "erro_convite": "Convite não encontrado"
+    "erro_convite": "Convite não encontrado",
+    "fila_titulo": "Aguardando liberação",
+    "fila_carregando": "Buscando a fila…",
+    "fila_vazia": "Ninguém aguardando liberação.",
+    "fila_erro": "Não consegui carregar a fila.",
+    "fila_app": "Entrou pelo app em {data}",
+    "fila_landing": "Inscrito no site em {data}",
+    "liberar": "Liberar",
+    "aria_liberar": "Liberar acesso para {email}",
+    "liberado_ok": "Acesso liberado para {email}. E-mail enviado.",
+    "liberado_simulado": "Acesso liberado para {email}, mas o envio de e-mail está desligado neste ambiente.",
+    "liberar_envio": "Acesso liberado para {email}, mas o e-mail não saiu. Use Reenviar na lista de convites.",
+    "fila_ja": "Essa pessoa já foi liberada.",
+    "fila_falha": "Não consegui concluir. Tente de novo.",
+    "fora_t": "Recusar {email}?",
+    "fora_d": "Nenhum e-mail é enviado. Os dados da fila são apagados e a pessoa não volta a ela por 30 dias."
   }
 }

@@ -2496,7 +2496,7 @@
         },
         "ad_painel": {
           "t": "Pestaña Panel",
-          "d": "Muestra invitaciones, registros, salud y uso del servidor. Carga los datos solo mientras la pestaña está abierta."
+          "d": "Muestra invitaciones, registros, salud y uso del servidor. Carga los datos solo mientras la pestaña está abierta. En Esperando acceso, Liberar envía el correo de acceso y Rechazar saca de la fila sin avisar."
         },
         "ad_marca": {
           "t": "Pestaña Marca y Press Kit",
@@ -2707,6 +2707,17 @@
       "aguardando_l2": "Cuando el dueño confirme, se libera el acceso.",
       "aguardando_l3": "No tienes que hacer nada.",
       "verificando": "Verificando…"
+    },
+    "fila": {
+      "titulo": "Estás en la fila",
+      "l1": "El equipo libera el acceso a la beta poco a poco.",
+      "l2": "Solo guardamos tu correo, el idioma y la fecha en que declaraste tener 18 años o más, para avisarte cuando liberemos tu acceso. No enviamos nada más. Si no se libera en 90 días, borramos esos datos.",
+      "l3": "Para salir antes, toca Salir de la fila.",
+      "politica": "Detalles en la política de privacidad.",
+      "sair": "Salir de la fila",
+      "saindo": "Saliendo…",
+      "saiu": "Saliste de la fila y borramos tus datos de ella.",
+      "falhou": "No pude sacarte de la fila ahora. Inténtalo de nuevo."
     }
   },
   "avulso": {
@@ -3365,6 +3376,21 @@
     "recusado_ok": "Acceso rechazado para {email}.",
     "erro_estado": "Esta invitación ya no está esperando confirmación",
     "erro_sem_conta": "La persona aún no ha creado la cuenta",
-    "erro_convite": "Invitación no encontrada"
+    "erro_convite": "Invitación no encontrada",
+    "fila_titulo": "Esperando acceso",
+    "fila_carregando": "Buscando la fila…",
+    "fila_vazia": "Nadie está esperando acceso.",
+    "fila_erro": "No pude cargar la fila.",
+    "fila_app": "Entró por la app el {data}",
+    "fila_landing": "Inscrito en el sitio el {data}",
+    "liberar": "Liberar",
+    "aria_liberar": "Liberar el acceso de {email}",
+    "liberado_ok": "Acceso liberado para {email}. Correo enviado.",
+    "liberado_simulado": "Acceso liberado para {email}, pero el envío de correo está apagado en este entorno.",
+    "liberar_envio": "Acceso liberado para {email}, pero el correo no salió. Usa Reenviar en la lista de invitaciones.",
+    "fila_ja": "Esta persona ya tiene acceso.",
+    "fila_falha": "No pude terminar. Inténtalo de nuevo.",
+    "fora_t": "¿Rechazar a {email}?",
+    "fora_d": "No se envía ningún correo. Los datos de la fila se borran y la persona no puede volver a ella durante 30 días."
   }
 }

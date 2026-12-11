@@ -1,15 +1,15 @@
 // FlipKin · painel do administrador (#652). Página só do dono: o servidor confere o e-mail (ação `admin`); aqui só desenha.
 // Usa a mesma sessão do app (entrar no app primeiro). Atualiza sozinho: ping a cada 10 s, o painel a cada 60 s.
-import * as C from './conta.js?v=d9a2c2c';
-import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=d9a2c2c';
-import { carregarTextos, t } from './textos.js?v=d9a2c2c';
-import { secaoConvites, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=d9a2c2c';
-import { dataCurta } from './convites_vis.mjs?v=d9a2c2c';
-import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=d9a2c2c';
-import { CODIGOS_PAIS } from './paises.mjs?v=d9a2c2c';
-import { TELAS } from './ajuda.mjs?v=d9a2c2c';
-import { logoHtml } from '../marca/logo.mjs?v=d9a2c2c';
-import { secaoMarcaAdmin, baixarSvg, baixarPngDeSvg, copiarTexto, copiarHtmlRico, gerarPostCitacaoSvg, gerarPostNovidadeSvg, gerarPostStorySvg, gerarCartaoFrenteSvg, gerarCartaoVersoSvg, gerarAssinaturaHtml } from './admin_presskit.mjs?v=d9a2c2c';
+import * as C from './conta.js?v=66aae1d';
+import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=66aae1d';
+import { carregarTextos, t } from './textos.js?v=66aae1d';
+import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=66aae1d';
+import { dataCurta } from './convites_vis.mjs?v=66aae1d';
+import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=66aae1d';
+import { CODIGOS_PAIS } from './paises.mjs?v=66aae1d';
+import { TELAS } from './ajuda.mjs?v=66aae1d';
+import { logoHtml } from '../marca/logo.mjs?v=66aae1d';
+import { secaoMarcaAdmin, baixarSvg, baixarPngDeSvg, copiarTexto, copiarHtmlRico, gerarPostCitacaoSvg, gerarPostNovidadeSvg, gerarPostStorySvg, gerarCartaoFrenteSvg, gerarCartaoVersoSvg, gerarAssinaturaHtml } from './admin_presskit.mjs?v=66aae1d';
 
 const $ = (s) => document.querySelector(s);
 $('#marca-logo').innerHTML = logoHtml('sem_lema', { lado: true });   // a mesma logo do app (#1066): nome inclinado e quatro barras
@@ -19,6 +19,7 @@ const estado = { painel: null, pings: [], servidorMs: [], redeMs: [], authMs: []
   pais: { busca: '', obras: null, escolha: {}, aviso: '', carregando: false } };   // país do autor (#816)
 const POR_PAGINA = 25;
 const cv = { itens: [], total: 0, carregando: true, erro: false, semPermissao: false, email: '', nome: '', enviando: false, confirmar: false, msg: null, dialogo: null, agindoId: null, ajuda: false };   // convites (#1048)
+const fl = { itens: [], total: 0, carregando: true, erro: false, agindoId: null, msg: null };   // fila do beta (#1254)
 const estadoMarca = {
   sub: 'manual',
   modelo: 'citacao',
@@ -137,7 +138,11 @@ function desenharConvites() {
   const raiz = $('#convites-raiz'); if (!raiz) return;
   const foco = document.activeElement && document.activeElement.id;
   if (cv.semPermissao) { raiz.innerHTML = `<section><h2>${esc(t('convites_admin.titulo'))}</h2><p class="aviso">${esc(t('convites_admin.sem_permissao'))}</p></section>`; return; }
-  raiz.innerHTML = secaoConvites(cv, t);
+  raiz.innerHTML = secaoConvites(cv, t) + secaoFila(fl, t);
+  if ($('#fl-atualizar')) $('#fl-atualizar').onclick = () => carregarFila(false);
+  if ($('#fl-mais')) $('#fl-mais').onclick = () => carregarFila(true);
+  for (const b of raiz.querySelectorAll('button[data-liberar]')) b.onclick = () => agirFila('liberar', Number(b.dataset.liberar));
+  for (const b of raiz.querySelectorAll('button[data-fora]')) b.onclick = () => { const x = fl.itens.find((y) => y.id === Number(b.dataset.fora)); if (x) { cv.dialogo = { tipo: 'fora', id: x.id, email: x.email, volta: b.dataset.fora }; desenharConvites(); } };
   const f = $('#cv-form');
   $('#cv-email').oninput = (e) => { cv.email = e.target.value; cv.confirmar = false; };
   $('#cv-nome').oninput = (e) => { cv.nome = e.target.value; };
@@ -152,7 +157,7 @@ function desenharConvites() {
   for (const b of raiz.querySelectorAll('button[data-cancelar]')) b.onclick = () => { const c = cv.itens.find((x) => x.id === b.dataset.cancelar); if (c) { cv.dialogo = { tipo: 'cancelar', id: c.id, email: c.email, volta: b.dataset.cancelar }; desenharConvites(); } };
   if (cv.dialogo) {
     const fechar = () => { const v = cv.dialogo.volta, tipo = cv.dialogo.tipo; cv.dialogo = null; desenharConvites(); const b = raiz.querySelector(`button[data-${tipo}="${v}"]`); if (b) b.focus(); };
-    $('#cv-voltar').onclick = fechar; $('#cv-confirma').onclick = () => agirConvite(cv.dialogo);
+    $('#cv-voltar').onclick = fechar; $('#cv-confirma').onclick = () => { const d = cv.dialogo; if (d.tipo !== 'fora') return agirConvite(d); cv.dialogo = null; agirFila('recusar', d.id); };
     $('.cv-dlg').onkeydown = (e) => { if (e.key === 'Escape') fechar(); };
     $('#cv-voltar').focus();
   } else if (foco && $('#' + foco)) { try { $('#' + foco).focus(); } catch (e) { /* */ } }
@@ -164,6 +169,36 @@ async function carregarConvites(mais) {
     cv.itens = mais ? cv.itens.concat(r.itens || []) : (r.itens || []); cv.total = r.total || 0;
   } catch (e) { if (e && e.codigo === 'acao') { cv.semPermissao = true; return naoDono(); } cv.erro = true; }
   cv.carregando = false; desenharConvites();
+}
+// Fila "aguardando liberação" (#1254): erro aqui não derruba os convites.
+async function carregarFila(mais, quieto) {
+  if (!quieto) { fl.carregando = true; fl.erro = false; if (!mais) fl.itens = []; desenharConvites(); }
+  try {
+    const r = await convitesAdmin(acesso, { secao: 'aguardando', limite: quieto ? Math.max(POR_PAGINA_CONVITES, fl.itens.length) : POR_PAGINA_CONVITES, desloc: mais ? fl.itens.length : 0 });
+    fl.itens = mais ? fl.itens.concat(r.itens || []) : (r.itens || []); fl.total = r.total || 0; fl.erro = false;
+  } catch (e) { if (!quieto) fl.erro = true; }
+  fl.carregando = false; desenharConvites();
+}
+// Depois de Liberar ou Recusar a linha some: o foco vai ao item que ficou na mesma posição, ou à mensagem da fila se não sobrou nenhum (#1254).
+function focarFila(pos) {
+  const raiz = $('#convites-raiz'); if (!raiz) return;
+  const botoes = raiz.querySelectorAll('button[data-liberar]');
+  const alvo = botoes.length ? botoes[Math.min(Math.max(pos, 0), botoes.length - 1)] : $('#fl-msg');
+  if (alvo) { if (alvo.id === 'fl-msg') alvo.tabIndex = -1; alvo.focus(); }
+}
+async function agirFila(secao, id) {
+  if (fl.agindoId) return;
+  const pos = fl.itens.findIndex((y) => y.id === id);
+  const x = fl.itens.find((y) => y.id === id), email = (x && x.email) || '';
+  fl.agindoId = id; fl.msg = null; desenharConvites();
+  try {
+    const r = await convitesAdmin(acesso, { secao, id });
+    if (r && r.ok) fl.msg = { texto: t(secao === 'recusar' ? 'convites_admin.recusado_ok' : r.simulado ? 'convites_admin.liberado_simulado' : 'convites_admin.liberado_ok', { email }) };
+    else fl.msg = { erro: true, texto: t(r && r.erro === 'envio' ? 'convites_admin.liberar_envio' : r && r.erro === 'ja_liberado' ? 'convites_admin.fila_ja' : 'convites_admin.fila_falha', { email }) };
+  } catch (e) { fl.msg = { erro: true, texto: t('convites_admin.fila_falha') }; }
+  fl.agindoId = null;
+  await carregarFila(false, true); await recarregarConvites(); desenharConvites();
+  focarFila(pos);
 }
 async function enviarConvite(confirmar) {
   if (cv.enviando) return;
@@ -468,7 +503,7 @@ async function ativarPainel() {
     desenhar();
     await ping(true);
     if (parou || abaAtual !== 'painel') { painelCarregando = false; return; }
-    await Promise.all([ping(), carregarPainel(), carregarPessoas(), carregarConvites(false)]);
+    await Promise.all([ping(), carregarPainel(), carregarPessoas(), carregarConvites(false), carregarFila(false)]);
     painelCarregando = false;
     if (parou || abaAtual !== 'painel') return;
     painelIniciado = true;
@@ -532,7 +567,7 @@ function ligarAjudaAdmin() {
   void BANCOS;
   try { await carregarTextos((navigator.language || 'pt').slice(0, 2)); } catch (e) { /* sem texto, aparece a chave */ }
   ligarAjudaAdmin();
-  $('#atualizar').onclick = () => { if (abaAtual !== 'painel') return; ping(false); carregarPainel(); carregarPessoas(); carregarConvites(false); };
+  $('#atualizar').onclick = () => { if (abaAtual !== 'painel') return; ping(false); carregarPainel(); carregarPessoas(); carregarConvites(false); carregarFila(false); };
   const abaP = $('#aba-painel'), abaM = $('#aba-marca');
   if (abaP) abaP.onclick = () => { window.location.hash = '#painel'; trocarAba('painel'); };
   if (abaM) abaM.onclick = () => { window.location.hash = '#marca'; trocarAba('marca'); };
