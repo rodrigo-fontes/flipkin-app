@@ -1,15 +1,15 @@
 // FlipKin · painel do administrador (#652). Página só do dono: o servidor confere o e-mail (ação `admin`); aqui só desenha.
 // Usa a mesma sessão do app (entrar no app primeiro). Atualiza sozinho: ping a cada 10 s, o painel a cada 60 s.
-import * as C from './conta.js?v=69f6191';
-import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=69f6191';
-import { carregarTextos, t } from './textos.js?v=69f6191';
-import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=69f6191';
-import { dataCurta } from './convites_vis.mjs?v=69f6191';
-import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=69f6191';
-import { CODIGOS_PAIS } from './paises.mjs?v=69f6191';
-import { TELAS } from './ajuda.mjs?v=69f6191';
-import { logoHtml } from '../marca/logo.mjs?v=69f6191';
-import { secaoMarcaAdmin, baixarSvg, baixarPngDeSvg, copiarTexto, copiarHtmlRico, gerarPostCitacaoSvg, gerarPostNovidadeSvg, gerarPostStorySvg, gerarCartaoFrenteSvg, gerarCartaoVersoSvg, gerarAssinaturaHtml } from './admin_presskit.mjs?v=69f6191';
+import * as C from './conta.js?v=53c2fe4';
+import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=53c2fe4';
+import { carregarTextos, t } from './textos.js?v=53c2fe4';
+import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=53c2fe4';
+import { dataCurta } from './convites_vis.mjs?v=53c2fe4';
+import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=53c2fe4';
+import { CODIGOS_PAIS } from './paises.mjs?v=53c2fe4';
+import { TELAS } from './ajuda.mjs?v=53c2fe4';
+import { logoHtml } from '../marca/logo.mjs?v=53c2fe4';
+import { secaoMarcaAdmin, baixarSvg, baixarPngDeSvg, copiarTexto, copiarHtmlRico, gerarPostCitacaoSvg, gerarPostNovidadeSvg, gerarPostStorySvg, gerarCartaoFrenteSvg, gerarCartaoVersoSvg, gerarAssinaturaHtml } from './admin_presskit.mjs?v=53c2fe4';
 
 const $ = (s) => document.querySelector(s);
 $('#marca-logo').innerHTML = logoHtml('sem_lema', { lado: true });   // a mesma logo do app (#1066): nome inclinado e quatro barras
@@ -190,13 +190,20 @@ async function agirFila(secao, id) {
   if (fl.agindoId) return;
   const pos = fl.itens.findIndex((y) => y.id === id);
   const x = fl.itens.find((y) => y.id === id), email = (x && x.email) || '';
+  // Liberar/Recusar: a linha sai da fila na hora (#1486); se a Função falhar ela volta, com aviso.
+  const guardado = pos >= 0 ? fl.itens[pos] : null, totalAntes = fl.total;
+  if (guardado) { fl.itens.splice(pos, 1); fl.total = Math.max(0, (fl.total || 0) - 1); }
+  const voltar = () => { if (guardado && !fl.itens.some((y) => y.id === id)) { fl.itens.splice(Math.min(pos, fl.itens.length), 0, guardado); fl.total = totalAntes; } };
   fl.agindoId = id; fl.msg = null; desenharConvites();
   try {
     const r = await convitesAdmin(acesso, { secao, id });
+    if (!(r && r.ok) && !(r && r.erro === 'ja_liberado') && !(r && r.erro === 'envio')) voltar();
     if (r && r.ok) fl.msg = { texto: t(secao === 'recusar' ? 'convites_admin.recusado_ok' : r.simulado ? 'convites_admin.liberado_simulado' : 'convites_admin.liberado_ok', { email }) };
     else fl.msg = { erro: true, texto: t(r && r.erro === 'envio' ? 'convites_admin.liberar_envio' : r && r.erro === 'ja_liberado' ? 'convites_admin.fila_ja' : 'convites_admin.fila_falha', { email }) };
-  } catch (e) { fl.msg = { erro: true, texto: t('convites_admin.fila_falha') }; }
+  } catch (e) { voltar(); fl.msg = { erro: true, texto: t('convites_admin.fila_falha') }; }
   fl.agindoId = null;
+  // O convite criado ao liberar também sai de "Convites enviados" (#1486); o servidor já o filtra, aqui só tiramos o que ficou na tela.
+  if (secao === 'liberar' && guardado && !fl.itens.some((y) => y.id === id)) { const n = cv.itens.length; cv.itens = cv.itens.filter((c) => c.criou_conta || String(c.email).toLowerCase() !== String(guardado.email).toLowerCase()); cv.total = Math.max(0, (cv.total || 0) - (n - cv.itens.length)); }
   await carregarFila(false, true); await recarregarConvites(); desenharConvites();
   focarFila(pos);
 }
