@@ -1391,3 +1391,32 @@ main#tela>.novo-rodape{margin-top:auto}
 @media (max-width:1099px){
   nav.abas button:not(.marca-inicio):not(.estojo){flex:1 1 auto;min-width:0;min-height:44px;padding:0 2px;gap:3px;text-align:center;line-height:1.3;font-size:9px;letter-spacing:0;overflow-wrap:normal}
 }
+
+/* Mais (#1387) */
+.miolo.mais-menu{width:100%;max-width:600px;gap:16px;padding-inline:max(var(--margem),env(safe-area-inset-left,0px)) max(var(--margem),env(safe-area-inset-right,0px));container-type:inline-size}
+.mais-menu h2{margin:0 0 8px}
+.mais-grade,.mais-lista{display:grid;gap:10px}
+.mais-grade{grid-template-columns:repeat(2,minmax(0,1fr))}
+@container (max-width:306px){.mais-grade{grid-template-columns:1fr}}
+.mais-cartao.cartao{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:0;border-radius:10px;box-shadow:inset 6px 0 var(--mais-cor)}
+.mais-cartao:focus-within,.mais-cartao:hover{border-color:var(--mais-cor)}
+.mais-destino{display:flex;align-items:center;gap:10px;min-height:56px;height:100%;padding:10px 0 10px 16px;text-align:start;border:0;border-radius:10px;background:none}
+.mais-icone{flex:none;width:36px;height:36px;display:grid;place-items:center;border:2px solid var(--mais-cor);border-radius:8px;background:#1d1b3a}
+.mais-icone svg{width:24px;height:24px;shape-rendering:crispEdges}
+.mais-texto{display:grid;flex:1;gap:2px;overflow-wrap:anywhere}
+.mais-texto b{font:15px var(--titulo)}
+.mais-texto small,.mais-nota{font-size:11px}
+.mais-texto small{color:var(--apagado)}
+.mais-ajuda{width:44px;height:44px;display:grid;place-items:center;background:none;border:0;border-radius:8px}
+.mais-ajuda span{display:grid;place-items:center;width:24px;height:24px;border:1px solid var(--apagado);border-radius:50%;font:12px var(--pixel)}
+.mais-destino:focus-visible,.mais-ajuda:focus-visible{outline:2px solid var(--lc);outline-offset:-3px}
+.mais-destaque .mais-icone{width:44px;height:44px}
+.mais-destaque .mais-icone svg{width:30px;height:30px}
+.mais-destaque progress{grid-column:1/-1;appearance:none;width:auto;height:10px;margin:0 14px 14px 16px;border:0;border-radius:6px;overflow:hidden;background:var(--noite)}
+.mais-destaque progress::-webkit-progress-bar{background:var(--noite)}
+.mais-destaque progress::-webkit-progress-value{background:var(--mais-cor)}
+.mais-destaque progress::-moz-progress-bar{background:var(--mais-cor)}
+.mais-selo{align-self:center;border:1px dashed var(--apagado);border-radius:6px;padding:3px 6px;font:11px var(--pixel);text-align:center;max-width:86px}
+.mais-ajustes{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px}
+.mais-ajustes .btn{min-height:44px}
+@media(prefers-reduced-motion:no-preference){.mais-cartao{transition:transform .15s}.mais-cartao:hover{transform:translateY(-2px)}}

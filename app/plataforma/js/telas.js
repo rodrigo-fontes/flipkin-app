@@ -1,18 +1,19 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=210386c';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=210386c';
-import * as D from './dados.js?v=210386c';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=210386c';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=210386c';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=210386c';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=210386c';
-import { animacoesLigadas } from './animacoes.mjs?v=210386c';
-import { sonsLigados } from './sons.mjs?v=210386c';
-import { esc } from './ui.js?v=210386c';
-import { cfChip, cfMarcarHtml, cfTitulo, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=210386c';
-import { logoHtml } from '../marca/logo.mjs?v=210386c';
-import { esperaTela } from './espera_tela.mjs?v=210386c';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=309966b';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=309966b';
+import * as D from './dados.js?v=309966b';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=309966b';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=309966b';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=309966b';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=309966b';
+import { animacoesLigadas } from './animacoes.mjs?v=309966b';
+import { sonsLigados } from './sons.mjs?v=309966b';
+import { esc } from './ui.js?v=309966b';
+import { cfChip, cfMarcarHtml, cfTitulo, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=309966b';
+import { logoHtml } from '../marca/logo.mjs?v=309966b';
+import { esperaTela } from './espera_tela.mjs?v=309966b';
+import { menuMais } from './mais_menu.mjs?v=309966b';
 
 // #1324: o campo de data (ex.: "Quero terminar até") abre o seletor ao clique ou toque em qualquer ponto dele.
 // showPicker() pede o seletor nativo; sem ele (ou se o navegador recusar), o campo só ganha o foco, como antes. Rótulo e teclado não mudam.
@@ -26,14 +27,14 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const c = e.target && e.target.closest ? e.target.closest('input[type="date"].lcdin') : null;
   if (c && !c.disabled && !c.readOnly) abrirSeletorData(c);
 });
-import * as R from './roteiro_rascunho.mjs?v=210386c';
-import { LUGAR_OK } from './falha_codigo.mjs?v=210386c';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=210386c';
-import { ESPECIES } from '../../pets/especies.mjs?v=210386c';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=210386c';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=210386c';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=210386c';
-import { VERSAO_APP } from './versoes.mjs?v=210386c';
+import * as R from './roteiro_rascunho.mjs?v=309966b';
+import { LUGAR_OK } from './falha_codigo.mjs?v=309966b';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=309966b';
+import { ESPECIES } from '../../pets/especies.mjs?v=309966b';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=309966b';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=309966b';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=309966b';
+import { VERSAO_APP } from './versoes.mjs?v=309966b';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -665,8 +666,12 @@ export function fichaLivro(E, id) {
 // ---------- AJUDA DA TELA (#588): o [?] abre a ajuda da tela em que a pessoa está; "Em todas as telas" fecha com o que vale em qualquer uma ----------
 // Valores dos textos da ajuda (Issue #944): o prazo da lixeira sai da mesma constante que a lixeira usa.
 export const varsAjuda = () => ({ dias: num(D.DIAS_NA_LIXEIRA) });
-export function ajudaFolha(tela) {
+export function ajudaFolha(tela, item) {
   const itens = (ids) => ids.map((i) => `<div class="ajuda-item"><p class="forte">${esc(t('app.ajuda.item.' + i + '.t'))}</p><p class="fraco">${esc(t('app.ajuda.item.' + i + '.d', varsAjuda()))}</p></div>`).join('');
+  if (item && AJUDA_TELAS[tela]?.includes(item)) {
+    const titulo = t('app.ajuda.item.' + item + '.t');
+    return `<div class="ajuda-cab"><h2>${esc(t('app.ajuda.titulo_ajuda', { tela: titulo }))}</h2><button type="button" class="btn discreto sm" data-acao="fechar">${esc(t('app.ajuda.sair'))}</button></div><p>${esc(t('app.ajuda.item.' + item + '.d', varsAjuda()))}</p>`;
+  }
   return `<div class="ajuda-cab"><h2>${esc(t('app.ajuda.titulo_ajuda', { tela: t('app.ajuda.tela.' + tela + '.t') }))}</h2><button type="button" class="btn discreto sm" data-acao="fechar">${esc(t('app.ajuda.sair'))}</button></div><p class="fraco">${esc(t('app.ajuda.tela.' + tela + '.intro'))}</p>
     ${itens(AJUDA_TELAS[tela] || [])}<p class="rot" style="margin-top:12px">${esc(t('app.ajuda.em_todas'))}</p>${itens(AJUDA_GLOBAIS.filter((i) => i !== 'g_admin' || ehAdmin()))}
     <button class="btn cheio" data-acao="passeio_ver">${esc(t('app.ajuda.passeio'))}</button>`;
@@ -1112,11 +1117,7 @@ export function mais(E, sub, estado = {}) {
   if (sub === 'ajustes') return ajustes(E);
   if (sub === 'retrospectiva') return forma === 'web' ? retrospectiva(E, estado.ano) : soWeb(E, t('app.retro.titulo'));
   if (sub === 'estatisticas') return forma === 'web' ? estatisticas(E) : soWeb(E, t('app.estatisticas.titulo'));
-  const it = (k, a, d) => `<button class="cartao largo" data-acao="sub" data-arg="${k}"><p class="forte">${esc(a)}</p><p class="fraco">${esc(d)}</p></button>`;
-  return topo(E, t('app.mais.titulo'), E.pessoa.nome) + `<div class="miolo">
-    ${it('mural', t('app.mural.titulo'), t('app.mural.sub', { n: num(E.citacoes.length) }, E.citacoes.length))}${it('notas', t('app.notas.titulo'), t('app.notas.sub', { n: num(E.notas.length) }, E.notas.length))}
-    ${it('conquistas', t('app.conquistas.titulo'), t('app.conquistas.de', { n: num(E.conquistas.filter((c) => c.ganha).length), total: num(E.conquistas.length) }))}
-    ${forma === 'web' ? '' : it('retrospectiva', t('app.retro.titulo'), t('app.retro.so_web'))}${forma === 'web' ? '' : it('estatisticas', t('app.estatisticas.titulo'), t('app.estatisticas.so_web'))}</div>`;
+  return topo(E, t('app.mais.titulo'), E.pessoa.nome) + menuMais(E, forma === 'web', icone);
 }
 // Mural (#810): a citação tem texto fixo (palavra do autor). No cartão: favoritar (estrela) e "opções" (cor e apagar); a cor
 // também vai em texto para leitor de tela; "p." só quando a posição é número, nada quando está vazia.

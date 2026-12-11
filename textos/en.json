@@ -1140,7 +1140,14 @@
       "pais_vazio": "No book by an author from this country yet."
     },
     "mais": {
-      "titulo": "More"
+      "titulo": "More",
+      "meus_livros": "My books",
+      "meu_progresso": "My progress",
+      "mural": "Quote wall",
+      "retro": "Your year in books",
+      "numeros": "Pages and hours",
+      "so_web": "Web only",
+      "aviso_web": "Badged items show a notice here. Open FlipKin on your computer to see the full content."
     },
     "mural": {
       "titulo": "Quote wall",
@@ -2100,7 +2107,7 @@
         },
         "mais": {
           "t": "More",
-          "intro": "From here you reach the Wall, Notes, Achievements and Settings."
+          "intro": "Open your quotes, notes, achievements, reading stats, and settings."
         },
         "mural": {
           "t": "Quote wall",
@@ -2507,6 +2514,30 @@
         "g_admin": {
           "t": "Admin panel",
           "d": "The crown icon, before the gear, opens the admin panel. It only shows for the administrator account. In the panel, the FlipKin logo takes you back to the app."
+        },
+        "x_mural": {
+          "t": "Quote wall",
+          "d": "Collect quotes from your books. Open the Quote wall to save them and mark favorites."
+        },
+        "x_notas": {
+          "t": "Notes",
+          "d": "Write and edit your reading notes. The card shows how many notes you have."
+        },
+        "x_conquistas": {
+          "t": "Achievements",
+          "d": "The bar shows how many achievements you have earned. Open the card to see your badges and how to earn the rest."
+        },
+        "x_retrospectiva": {
+          "t": "Year in review",
+          "d": "See the books and highlights from a year of reading. The full review is available in the desktop web app."
+        },
+        "x_estatisticas": {
+          "t": "Stats",
+          "d": "Track pages, hours, and other reading stats. The full dashboard is available in the desktop web app."
+        },
+        "x_ajustes": {
+          "t": "Settings",
+          "d": "Manage your account, language, preferences, and FlipKin features."
         }
       },
       "abrir_admin": "Help on panel tabs",

@@ -1140,7 +1140,14 @@
       "pais_vazio": "Todavía ningún libro de un autor de este país."
     },
     "mais": {
-      "titulo": "Más"
+      "titulo": "Más",
+      "meus_livros": "Mis libros",
+      "meu_progresso": "Mi progreso",
+      "mural": "Mural",
+      "retro": "Tu año en libros",
+      "numeros": "Páginas y horas",
+      "so_web": "Solo en la web",
+      "aviso_web": "Los elementos con sello muestran un aviso aquí. Abre FlipKin en el ordenador para ver el contenido completo."
     },
     "mural": {
       "titulo": "Mural de citas",
@@ -2100,7 +2107,7 @@
         },
         "mais": {
           "t": "Más",
-          "intro": "Desde aquí llegas al Mural, las Notas, los Logros y los Ajustes."
+          "intro": "Abre tus citas, notas, logros, estadísticas de lectura y ajustes."
         },
         "mural": {
           "t": "Mural de citas",
@@ -2507,6 +2514,30 @@
         "g_admin": {
           "t": "Panel de administración",
           "d": "El icono de corona, antes del engranaje, abre el panel de administración. Solo aparece en la cuenta del administrador. En el panel, la marca FlipKin vuelve a la app."
+        },
+        "x_mural": {
+          "t": "Mural",
+          "d": "Reúne citas de los libros que has leído. Abre el Mural para guardarlas y marcar tus favoritas."
+        },
+        "x_notas": {
+          "t": "Notas",
+          "d": "Escribe y edita tus notas de lectura. La tarjeta muestra cuántas notas tienes."
+        },
+        "x_conquistas": {
+          "t": "Logros",
+          "d": "La barra muestra cuántos logros has conseguido. Abre la tarjeta para ver tus medallas y cómo conseguir las demás."
+        },
+        "x_retrospectiva": {
+          "t": "Retrospectiva",
+          "d": "Consulta los libros y los momentos destacados de un año de lectura. El contenido completo está en la versión web para ordenador."
+        },
+        "x_estatisticas": {
+          "t": "Números",
+          "d": "Consulta las páginas, las horas y otras cifras de lectura. El panel completo está en la versión web para ordenador."
+        },
+        "x_ajustes": {
+          "t": "Ajustes",
+          "d": "Gestiona tu cuenta, idioma, preferencias y funciones de FlipKin."
         }
       },
       "abrir_admin": "Ayuda sobre las pestañas del panel",

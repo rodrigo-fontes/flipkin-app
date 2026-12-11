@@ -1,7 +1,7 @@
 // FlipKin · citação por foto: a tela de marcação em tela cheia (Issue #1424, prévia docs/previas/1424-marque-o-trecho.html).
 // Só monta HTML. O modo (cf.modo) é 'com' (a foto já tinha grifo: abre com o texto lido para conferir) ou 'sem' (abre na ferramenta de grifar).
-import { t, num } from './textos.js?v=210386c';
-import { esc } from './ui.js?v=210386c';
+import { t, num } from './textos.js?v=309966b';
+import { esc } from './ui.js?v=309966b';
 
 // O botão da IA só aparece depois de uma falha (decisão do ux): cor e ícone próprios, para não competir com o botão principal amarelo.
 export const IA_POR_DIA = 20;   // o limite do servidor (FOTOS_IA_POR_DIA em supabase/functions/plataforma)
