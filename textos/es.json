@@ -2159,7 +2159,7 @@
         },
         "p_ritmo": {
           "t": "Racha, hoy y ritmo",
-          "d": "Racha son los días seguidos con lectura. Hoy muestra lo que leíste hoy (con sueltos), Ritmo es el promedio de páginas por día y Esta semana resume los últimos siete días, también con sueltos."
+          "d": "En pantallas con poco espacio, el Panel da prioridad al progreso del itinerario y al libro actual. Cuando hay espacio, también muestra Racha (días consecutivos de lectura), Hoy, Ritmo (páginas al día) y Esta semana. Hoy y Esta semana incluyen lecturas sueltas. En Más › Números puedes consultar los totales de lectura y el historial mensual."
         },
         "p_meta": {
           "t": "Meta del año",
@@ -2167,7 +2167,7 @@
         },
         "p_compartilhar": {
           "t": "Compartir mi progreso",
-          "d": "Genera una imagen de tu progreso para enviar a quien quieras. Nada se publica solo."
+          "d": "Cuando esté visible la sección Esta semana, toca Compartir mi progreso para generar una imagen y enviarla a quien quieras."
         },
         "p_sem_roteiro": {
           "t": "Aún sin plan",
@@ -2179,11 +2179,11 @@
         },
         "p_pet": {
           "t": "La mascota es opcional",
-          "d": "Sin la consola, la app funciona igual. Si quieres la mascota, abre la consola desde la invitación del panel o desde los Ajustes."
+          "d": "Abre la consola desde la invitación del Panel, cuando esté visible, o desde Ajustes para ver a tu mascota."
         },
         "p_pet_dados": {
           "t": "Una mascota que conoce tus lecturas",
-          "d": "Aparece en el panel mientras no respondas. Activar enciende la función con un toque y registra la fecha del consentimiento; Ahora no vuelve a preguntar tras 5 días la primera vez y 30 días después (queda guardado en tu cuenta y vale en todos los dispositivos). Ver qué se envía abre el texto completo. Los menores de 18 años no la ven. Para desactivarla después, usa Ajustes."
+          "d": "La tarjeta aparece cuando hay espacio en el Panel y el consentimiento está pendiente. Activar enciende la función y registra la fecha del consentimiento. Ahora no aplaza el recordatorio en todos tus dispositivos durante 5 días la primera vez y 30 días las siguientes. Ver qué se envía abre el texto completo. También puedes gestionar la función en Ajustes. La función está disponible a partir de los 18 años."
         },
         "e_busca": {
           "t": "Buscar",

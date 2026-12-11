@@ -2159,7 +2159,7 @@
         },
         "p_ritmo": {
           "t": "Streak, today and pace",
-          "d": "Streak is the days in a row you read. Today shows what you read today (including loose books), Pace is your average pages per day and This week sums up the last seven days, loose books included."
+          "d": "On screens with limited space, the Dashboard prioritizes route progress and your current book. When there is room, it also shows Streak (consecutive reading days), Today, Pace (pages per day), and This week. Today and This week include standalone reading. Go to More › Numbers for reading totals and monthly history."
         },
         "p_meta": {
           "t": "Yearly goal",
@@ -2167,7 +2167,7 @@
         },
         "p_compartilhar": {
           "t": "Share my progress",
-          "d": "Makes an image of your progress to send to anyone you like. Nothing is published on its own."
+          "d": "When the This week section is visible, tap Share my progress to create an image you can send to anyone you like."
         },
         "p_sem_roteiro": {
           "t": "No plan yet",
@@ -2179,11 +2179,11 @@
         },
         "p_pet": {
           "t": "The pet is optional",
-          "d": "Without the console the app works just the same. If you want the pet, open the console from the dashboard invitation or from Settings."
+          "d": "Open the console from the Dashboard invitation, when visible, or from Settings to see your pet."
         },
         "p_pet_dados": {
           "t": "A pet that knows your reading",
-          "d": "Shows on the dashboard until you answer. Turn on enables the feature with one tap and records the date of your consent; Not now asks again after 5 days the first time and 30 days after that (saved to your account, so it applies on every device). See what is sent opens the full text. People under 18 never see it. To turn it off later, use Settings."
+          "d": "The card appears when there is room on the Dashboard and consent is pending. Turn on enables the feature and records the consent date. Not now postpones the reminder across devices for 5 days the first time and 30 days after that. See what is sent opens the full text. You can also manage the feature in Settings. The feature is available from age 18."
         },
         "e_busca": {
           "t": "Search",

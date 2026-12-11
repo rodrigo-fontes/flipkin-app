@@ -2159,7 +2159,7 @@
         },
         "p_ritmo": {
           "t": "Sequência, hoje e ritmo",
-          "d": "Sequência são os dias seguidos com leitura. Hoje mostra o que você leu hoje (com avulsos), Ritmo é a média de páginas por dia e Esta semana resume os últimos sete dias, também com avulsos."
+          "d": "Em telas com pouco espaço, o Painel prioriza o progresso do roteiro e o livro atual. Quando há espaço, mostra também Sequência (dias seguidos com leitura), Hoje, Ritmo (páginas por dia) e Esta semana. Hoje e Esta semana incluem leituras avulsas. Em Mais › Números, você encontra os totais de leitura e o histórico por mês."
         },
         "p_meta": {
           "t": "Meta do ano",
@@ -2167,7 +2167,7 @@
         },
         "p_compartilhar": {
           "t": "Compartilhar meu progresso",
-          "d": "Gera uma imagem do seu progresso para você mandar a quem quiser. Nada é publicado sozinho."
+          "d": "Quando a seção Esta semana estiver visível, toque em Compartilhar meu progresso para gerar uma imagem e mandar a quem quiser."
         },
         "p_sem_roteiro": {
           "t": "Sem roteiro ainda",
@@ -2179,11 +2179,11 @@
         },
         "p_pet": {
           "t": "O pet é opcional",
-          "d": "Sem o console, o app funciona igual. Se quiser o bichinho, abra o console pelo convite do painel ou pelos Ajustes."
+          "d": "Abra o console pelo convite do Painel, quando ele aparecer, ou pelos Ajustes para ver seu bichinho."
         },
         "p_pet_dados": {
           "t": "Pet que conhece suas leituras",
-          "d": "Aparece no painel enquanto você não respondeu. Ligar liga o recurso com um toque e registra a data do aceite; Agora não pergunta de novo depois de 5 dias na primeira vez e de 30 dias nas seguintes (fica guardado na conta e vale em todos os aparelhos). Ver o que é enviado abre o texto completo. Menores de 18 anos não veem. Para desligar depois, use Ajustes."
+          "d": "O cartão aparece quando há espaço no Painel e o aceite está pendente. Ligar ativa o recurso e registra a data do aceite. Agora não adia o lembrete por 5 dias na primeira vez e por 30 dias nas seguintes, em todos os aparelhos. Ver o que é enviado abre o texto completo. Você também pode gerenciar o recurso em Ajustes. O recurso está disponível a partir dos 18 anos."
         },
         "e_busca": {
           "t": "Buscar",
