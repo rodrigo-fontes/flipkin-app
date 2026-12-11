@@ -1,41 +1,41 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=d6ff6d5';
-import * as T from './telas.js?v=d6ff6d5';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=d6ff6d5';
-import { logoHtml } from '../marca/logo.mjs?v=d6ff6d5';
-import { esperaTela } from './espera_tela.mjs?v=d6ff6d5';
-import { cartuchosLiberados } from './recursos.mjs?v=d6ff6d5';
-import { apelidoValido } from './apelido.mjs?v=d6ff6d5';
-import { linguaDoNavegador, faltaSobreVoce, conferirApelidoNoBanco, apelidoSemResposta, apelidoVermelho } from './sobre_voce.mjs?v=d6ff6d5';
-import { codigoDeFalha, lugarDoErro, marcar as marcarPonto } from './falha_codigo.mjs?v=d6ff6d5';
-import { abrirCaixa } from './caixa.mjs?v=d6ff6d5';
-import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=d6ff6d5';
-import { nivelDoVolume, alturas } from './ondas.mjs?v=d6ff6d5';
-import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=d6ff6d5';
-import * as RR from './roteiro_rascunho.mjs?v=d6ff6d5';
-import { rotaDe, lerRota } from './rotas.mjs?v=d6ff6d5';
-import { $, esc, abrirFolha, fecharFolha as fecharFolhaUi, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=d6ff6d5';
-import { usarAdmin as usarAdminConsole, usarGuardado, iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, trocaNoConsole, relerEstadoDoConsole, quadro, LARGURA } from './console.js?v=d6ff6d5';
-import { ESPECIES } from '../../pets/especies.mjs?v=d6ff6d5';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=d6ff6d5';
-import { emTutorial, iniciarTutorial, jaViu } from './tutorial.js?v=d6ff6d5';
-import * as Estojo from './estojo.js?v=d6ff6d5';
-import * as C from './conta.js?v=d6ff6d5';
-import * as SN from './senha.mjs?v=d6ff6d5';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=d6ff6d5';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=d6ff6d5';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=d6ff6d5';
-import { paginaDePct, paginaForaDoLimite, pctDePagina, pctValido, temTotal } from './registro_pct.mjs?v=d6ff6d5';
-import { telaDaAjuda } from './ajuda.mjs?v=d6ff6d5';
-import { retangulosDoQuadro } from './mini.mjs?v=d6ff6d5';
-import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=d6ff6d5';
-import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=d6ff6d5';
-import { textoDiagnostico, copiarTexto } from './diagnostico.mjs?v=d6ff6d5';
-import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=d6ff6d5';
-import { passosDaTela } from './guia.mjs?v=d6ff6d5';
-import * as AS from './assistente.js?v=d6ff6d5';
-import * as CC from './cad_carregando.mjs?v=d6ff6d5';
-import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, adiarPetDados, transcreverNota, lerFotoIA, editarNota, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, apagarNotaNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=d6ff6d5';
+import * as D from './dados.js?v=bca713e';
+import * as T from './telas.js?v=bca713e';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=bca713e';
+import { logoHtml } from '../marca/logo.mjs?v=bca713e';
+import { esperaTela } from './espera_tela.mjs?v=bca713e';
+import { cartuchosLiberados } from './recursos.mjs?v=bca713e';
+import { apelidoValido } from './apelido.mjs?v=bca713e';
+import { linguaDoNavegador, faltaSobreVoce, conferirApelidoNoBanco, apelidoSemResposta, apelidoVermelho } from './sobre_voce.mjs?v=bca713e';
+import { codigoDeFalha, lugarDoErro, marcar as marcarPonto } from './falha_codigo.mjs?v=bca713e';
+import { abrirCaixa } from './caixa.mjs?v=bca713e';
+import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=bca713e';
+import { nivelDoVolume, alturas } from './ondas.mjs?v=bca713e';
+import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=bca713e';
+import * as RR from './roteiro_rascunho.mjs?v=bca713e';
+import { rotaDe, lerRota } from './rotas.mjs?v=bca713e';
+import { $, esc, abrirFolha, fecharFolha as fecharFolhaUi, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=bca713e';
+import { usarAdmin as usarAdminConsole, usarGuardado, iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, trocaNoConsole, relerEstadoDoConsole, quadro, LARGURA } from './console.js?v=bca713e';
+import { ESPECIES } from '../../pets/especies.mjs?v=bca713e';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=bca713e';
+import { emTutorial, iniciarTutorial, jaViu } from './tutorial.js?v=bca713e';
+import * as Estojo from './estojo.js?v=bca713e';
+import * as C from './conta.js?v=bca713e';
+import * as SN from './senha.mjs?v=bca713e';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=bca713e';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=bca713e';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=bca713e';
+import { paginaDePct, paginaForaDoLimite, pctDePagina, pctValido, temTotal } from './registro_pct.mjs?v=bca713e';
+import { telaDaAjuda } from './ajuda.mjs?v=bca713e';
+import { retangulosDoQuadro } from './mini.mjs?v=bca713e';
+import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=bca713e';
+import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=bca713e';
+import { textoDiagnostico, copiarTexto } from './diagnostico.mjs?v=bca713e';
+import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=bca713e';
+import { passosDaTela } from './guia.mjs?v=bca713e';
+import * as AS from './assistente.js?v=bca713e';
+import * as CC from './cad_carregando.mjs?v=bca713e';
+import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, adiarPetDados, transcreverNota, lerFotoIA, editarNota, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, apagarNotaNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=bca713e';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -1028,9 +1028,9 @@ function montarFoto() {
   const ponto = (ev) => { const b = $('#cfQuadro').getBoundingClientRect(); return [((ev.clientX - b.left) * cf.largura) / b.width, ((ev.clientY - b.top) * cf.altura) / b.height]; };
   const folga = () => { const hs = cf.linhas.flatMap((l) => l.palavras).map((p) => p.caixa.h).sort((a, b) => a - b); return (hs[Math.floor(hs.length / 2)] || 20) * 0.6; };
   const svg = $('#cfMarcas'), vivo = $('#cfVivo'), textoVivo = $('#cfTextoVivo');
-  const pintar = (previa, sobre) => {
+  const pintar = (previa, sobre, atualizarResumo = !!previa) => {
     svg.innerHTML = T.cfMarcasSvg(cf, previa, sobre);
-    if (previa) { const r = CF.resumo({ ...cf, marcadas: previa }); vivo.textContent = r.n ? t('app.cfoto.marcadas', { n: num(r.n) }, r.n) : t('app.cfoto.nada'); if (textoVivo) textoVivo.textContent = r.texto; }
+    if (atualizarResumo) { const r = CF.resumo({ ...cf, marcadas: previa || cf.marcadas }); vivo.textContent = r.n ? t('app.cfoto.marcadas', { n: num(r.n) }, r.n) : t('app.cfoto.nada'); if (textoVivo) textoVivo.textContent = r.texto; }
   };
   palco.onpointerdown = (ev) => {
     if (ev.button > 0 || !ev.isPrimary) return;
@@ -1049,7 +1049,13 @@ function montarFoto() {
     cf.marcadas = arrastoCf.previa; cf.ancora = null; arrastoCf = null; cf.achado = false; fimDoGesto(cf);
     redesenharNova();
   };
-  palco.onpointerup = soltar; palco.onpointercancel = () => { arrastoCf = null; pintar(null); };
+  const cancelar = () => {
+    if (!arrastoCf) return;
+    arrastoCf = null;
+    pintar(null, null, true);
+  };
+  palco.onpointerup = soltar;
+  palco.onpointercancel = palco.onlostpointercapture = cancelar;
   palco.onpointerleave = (ev) => { if (!arrastoCf && ev.pointerType === 'mouse') pintar(null); };
 }
 // Mostra só o recorte em volta do texto, o maior que couber; o quadro (foto + marcas) anda junto, então o toque continua certo.

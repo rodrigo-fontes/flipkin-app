@@ -1,6 +1,6 @@
 // Diagnóstico do app (Issue #1240): o mesmo texto do "Copiar diagnóstico" do console, lido de traca_diag no localStorage
 // (o console grava até 150 eventos, inclusive os 'tempos' da voz). Sem endereço nem chave. Mantém o formato de textoDiag() do console.
-import { VERSAO_PET } from './versoes.mjs?v=d6ff6d5';
+import { VERSAO_PET } from './versoes.mjs?v=bca713e';
 
 export function eventosDiag(armazem) {
   try { const v = JSON.parse(armazem.getItem('traca_diag') || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; }

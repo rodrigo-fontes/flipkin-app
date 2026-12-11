@@ -1052,6 +1052,8 @@ blockquote.citacao p{margin:0}
 .papel .estrela:focus-visible,.papel-mais:focus-visible{outline:2px solid #c8195c;outline-offset:-4px;border-radius:8px}
 .cit-previa{transform:none!important;margin:14px 0 10px}
 .cit-cores{flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.cit-previa ~ .cit-cores{flex:none;overflow:visible}
+.cit-previa ~ [data-acao="cit_apagar_abrir"]{flex:none;min-height:44px}
 .chip.cit-cor{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 14px}
 .chip.cit-cor i{width:14px;height:14px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
 .contador{display:block;margin-top:4px;text-align:right}
@@ -1159,7 +1161,7 @@ blockquote.citacao p{margin:0}
 .cf-foto rect{fill:transparent;stroke:rgba(143,130,255,.35);stroke-width:1px;vector-effect:non-scaling-stroke}
 .cf-foto rect.sobre{fill:rgba(255,228,92,.22)}
 .cf-foto rect.previa{fill:rgba(255,228,92,.38);stroke:none}
-.cf-foto rect.on{fill:rgba(255,214,0,.5);stroke:none;mix-blend-mode:multiply}
+.cf-foto rect.on{fill:none;stroke:#c27a00;stroke-width:1.5px}
 .cf-foto rect.tirando{fill:rgba(232,90,60,.18);stroke:var(--coral);stroke-dasharray:3 2}
 .cf-foto line{stroke:#c27a00;stroke-width:2px;vector-effect:non-scaling-stroke}
 .cf-vivo{font-size:13px;color:var(--tx2)}
