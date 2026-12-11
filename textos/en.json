@@ -860,7 +860,8 @@
       "continuar": "Continue",
       "salvar": "Save",
       "cancelar": "Cancel",
-      "agora_nao": "Not now"
+      "agora_nao": "Not now",
+      "inicio": "FlipKin: go to the Dashboard"
     },
     "painel": {
       "titulo": "Home",
@@ -1247,8 +1248,6 @@
       "fonte_banco": "Your data is kept in your account.",
       "banco_teste": "test",
       "banco_producao": "production",
-      "so_leitura": "Your logs, notes, quotes, plans and book order are kept in your account. Whatever is only on this device leaves with it.",
-      "desconectar": "Disconnect this device",
       "exportar": "Export my data",
       "exportar_texto": "Downloads a file with everything FlipKin keeps about you.",
       "exportar_celular": "To export your data, open FlipKin on a computer.",
@@ -1934,13 +1933,14 @@
       "retencao": "Accounts 30 days old or more: {n} of {total} still log reading.",
       "ia": "AI this month: R$ {reais}. Last 7 days: {audios} voice messages and {fotos} photos.",
       "so_numeros": "Counts only here. Names, sign-ups and server health are in the admin panel.",
-      "abrir_admin": "Open the admin panel"
+      "abrir_admin": "Open the admin panel",
+      "atalho_admin": "Admin panel"
     },
     "conta": {
       "titulo": "ACCOUNT",
-      "dentro": "You are signed in as {nome}. Signing out only disconnects this device; your data stays in your account.",
+      "dentro": "You are signed in as {nome}. Disconnect only applies to this device; your data stays in your account.",
       "exemplo": "You are looking at example data, without an account.",
-      "sair": "Sign out",
+      "sair": "Disconnect",
       "entrar": "Sign in or create an account",
       "saiu": "You signed out. Sign in again whenever you like."
     },
@@ -2340,7 +2340,7 @@
         },
         "j_conta": {
           "t": "Account",
-          "d": "At the top: your name, level and points, with the Open my profile button. Signing out only disconnects this device; your data stays in your account. Without an account you see sample data and can restart with it from scratch."
+          "d": "At the top: your name, level and points, with the Open my profile button. Disconnect only applies to this device and takes you to the sign-in screen; your data stays in your account. Without an account you see sample data and can restart with it from scratch."
         },
         "j_lingua": {
           "t": "Language",
@@ -2372,7 +2372,7 @@
         },
         "j_dados": {
           "t": "Your data",
-          "d": "Export downloads a file with everything FlipKin keeps about you (on the computer). Import brings books from a spreadsheet: you choose the file, see the preview and confirm. See your data shows what is kept and lets you delete your account. Licenses lists the fonts and libraries used. Disconnect this device does the same as Sign out: it takes you to the sign-in screen, and your data stays in your account."
+          "d": "Export downloads a file with everything FlipKin keeps about you (on the computer). Import brings books from a spreadsheet: you choose the file, see the preview and confirm. See your data shows what is kept and lets you delete your account. Licenses lists the fonts and libraries used."
         },
         "j_avisos": {
           "t": "Notices",
@@ -2388,11 +2388,11 @@
         },
         "g_menu": {
           "t": "Menu",
-          "d": "The bar with Dashboard, Library, Shelf and Map takes you to each part of the app. The gear at the top of every screen opens Settings (they are also in More). On the phone, More holds Wall, Notes, Achievements and Settings; on the computer they are in the side menu."
+          "d": "The bar with Dashboard, Library, Shelf and Map takes you to each part of the app. The gear at the top of every screen opens Settings (they are also in More). On the phone, More holds Wall, Notes, Achievements and Settings; on the computer they are in the side menu. Tapping the FlipKin logo takes you back to the Dashboard."
         },
         "g_conta": {
           "t": "Your account",
-          "d": "Tap your level and name to open the account menu: the XP bar (points in this level and how many are left), the day streak, total points and next level, and the My profile, Settings and Sign out buttons."
+          "d": "Tap your level and name to open the account menu: the XP bar (points in this level and how many are left), the day streak, total points and next level, and the My profile, Settings and Disconnect buttons."
         },
         "g_estojo": {
           "t": "Console and case",
@@ -2501,6 +2501,10 @@
         "ad_marca": {
           "t": "Brand & Press Kit tab",
           "d": "Holds the brand guide, the asset studio and the press files. Loads separately from the Panel."
+        },
+        "g_admin": {
+          "t": "Admin panel",
+          "d": "The crown icon, before the gear, opens the admin panel. It only shows for the administrator account. In the panel, the FlipKin logo takes you back to the app."
         }
       },
       "abrir_admin": "Help on panel tabs"

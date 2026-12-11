@@ -860,7 +860,8 @@
       "continuar": "Continuar",
       "salvar": "Salvar",
       "cancelar": "Cancelar",
-      "agora_nao": "Agora não"
+      "agora_nao": "Agora não",
+      "inicio": "FlipKin: ir para o Painel"
     },
     "painel": {
       "titulo": "Painel",
@@ -1247,8 +1248,6 @@
       "fonte_banco": "Seus dados ficam guardados na sua conta.",
       "banco_teste": "teste",
       "banco_producao": "produção",
-      "so_leitura": "Seus registros, notas, citações, roteiros e a ordem dos livros ficam na sua conta. O que for só deste aparelho sai daqui.",
-      "desconectar": "Desconectar deste aparelho",
       "exportar": "Exportar meus dados",
       "exportar_texto": "Baixa um arquivo com tudo o que o FlipKin guarda sobre você.",
       "exportar_celular": "Para exportar seus dados, abra o FlipKin no computador.",
@@ -1934,13 +1933,14 @@
       "retencao": "Com 30 dias de conta ou mais: {n} de {total} ainda registram leitura.",
       "ia": "IA no mês: R$ {reais}. Em 7 dias: {audios} áudios e {fotos} fotos.",
       "so_numeros": "Aqui, só números. Nomes, cadastros e saúde do servidor estão no painel do administrador.",
-      "abrir_admin": "Abrir o painel do administrador"
+      "abrir_admin": "Abrir o painel do administrador",
+      "atalho_admin": "Painel do administrador"
     },
     "conta": {
       "titulo": "CONTA",
-      "dentro": "Você entrou como {nome}. Sair só desconecta este aparelho; seus dados continuam na sua conta.",
+      "dentro": "Você entrou como {nome}. Desconectar só vale neste aparelho; seus dados continuam na sua conta.",
       "exemplo": "Você está vendo dados de exemplo, sem conta.",
-      "sair": "Sair da conta",
+      "sair": "Desconectar",
       "entrar": "Entrar ou criar conta",
       "saiu": "Você saiu. Entre de novo quando quiser."
     },
@@ -2340,7 +2340,7 @@
         },
         "j_conta": {
           "t": "Conta",
-          "d": "No alto: o seu nome, nível e pontos, com o botão Abrir meu perfil. Sair só desconecta este aparelho; seus dados continuam na sua conta. Sem conta, você vê dados de exemplo e pode recomeçar com eles do zero."
+          "d": "No alto: o seu nome, nível e pontos, com o botão Abrir meu perfil. Desconectar só vale neste aparelho e leva à tela de entrada; seus dados continuam na sua conta. Sem conta, você vê dados de exemplo e pode recomeçar com eles do zero."
         },
         "j_lingua": {
           "t": "Língua",
@@ -2372,7 +2372,7 @@
         },
         "j_dados": {
           "t": "Seus dados",
-          "d": "Exportar baixa um arquivo com tudo o que o FlipKin guarda de você (no computador). Importar traz livros de uma planilha: você escolhe o arquivo, vê a prévia e confirma. Ver seus dados mostra o que fica guardado e deixa apagar a conta. Licenças lista as fontes e bibliotecas usadas. Desconectar deste aparelho faz o mesmo que Sair da conta: leva à tela de entrada, e seus dados continuam guardados na conta."
+          "d": "Exportar baixa um arquivo com tudo o que o FlipKin guarda de você (no computador). Importar traz livros de uma planilha: você escolhe o arquivo, vê a prévia e confirma. Ver seus dados mostra o que fica guardado e deixa apagar a conta. Licenças lista as fontes e bibliotecas usadas."
         },
         "j_avisos": {
           "t": "Avisos",
@@ -2388,11 +2388,11 @@
         },
         "g_menu": {
           "t": "Menu",
-          "d": "A barra com Painel, Biblioteca, Estante e Mapa leva a cada parte do app. A engrenagem no topo de toda tela abre os Ajustes (eles também ficam em Mais). No celular, Mais guarda Mural, Notas, Conquistas e Ajustes; no computador eles ficam no menu lateral."
+          "d": "A barra com Painel, Biblioteca, Estante e Mapa leva a cada parte do app. A engrenagem no topo de toda tela abre os Ajustes (eles também ficam em Mais). No celular, Mais guarda Mural, Notas, Conquistas e Ajustes; no computador eles ficam no menu lateral. Tocar na marca FlipKin leva de volta ao Painel."
         },
         "g_conta": {
           "t": "Sua conta",
-          "d": "Toque no seu nível e nome para abrir o menu da conta: a barra de XP (pontos deste nível e quanto falta), a sequência de dias, os pontos totais e o próximo nível, e os botões Meu perfil, Ajustes e Sair."
+          "d": "Toque no seu nível e nome para abrir o menu da conta: a barra de XP (pontos deste nível e quanto falta), a sequência de dias, os pontos totais e o próximo nível, e os botões Meu perfil, Ajustes e Desconectar."
         },
         "g_estojo": {
           "t": "Console e estojo",
@@ -2501,6 +2501,10 @@
         "ad_marca": {
           "t": "Aba Marca & Press Kit",
           "d": "Traz o manual da marca, o estúdio de peças e os arquivos para a imprensa. Carrega separadamente do Painel."
+        },
+        "g_admin": {
+          "t": "Painel do administrador",
+          "d": "O ícone de coroa, antes da engrenagem, abre o painel do administrador. Só aparece para a conta do administrador. No painel, a marca FlipKin volta ao app."
         }
       },
       "abrir_admin": "Ajuda sobre as abas do painel"
