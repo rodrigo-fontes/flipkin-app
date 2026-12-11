@@ -1,17 +1,17 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=a7a66c8';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=a7a66c8';
-import * as D from './dados.js?v=a7a66c8';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=a7a66c8';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=a7a66c8';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=a7a66c8';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=a7a66c8';
-import { animacoesLigadas } from './animacoes.mjs?v=a7a66c8';
-import { sonsLigados } from './sons.mjs?v=a7a66c8';
-import { esc } from './ui.js?v=a7a66c8';
-import { logoHtml } from '../marca/logo.mjs?v=a7a66c8';
-import { esperaTela } from './espera_tela.mjs?v=a7a66c8';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=93bb0f6';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=93bb0f6';
+import * as D from './dados.js?v=93bb0f6';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=93bb0f6';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=93bb0f6';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=93bb0f6';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=93bb0f6';
+import { animacoesLigadas } from './animacoes.mjs?v=93bb0f6';
+import { sonsLigados } from './sons.mjs?v=93bb0f6';
+import { esc } from './ui.js?v=93bb0f6';
+import { logoHtml } from '../marca/logo.mjs?v=93bb0f6';
+import { esperaTela } from './espera_tela.mjs?v=93bb0f6';
 
 // #1324: o campo de data (ex.: "Quero terminar até") abre o seletor ao clique ou toque em qualquer ponto dele.
 // showPicker() pede o seletor nativo; sem ele (ou se o navegador recusar), o campo só ganha o foco, como antes. Rótulo e teclado não mudam.
@@ -25,14 +25,14 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const c = e.target && e.target.closest ? e.target.closest('input[type="date"].lcdin') : null;
   if (c && !c.disabled && !c.readOnly) abrirSeletorData(c);
 });
-import * as R from './roteiro_rascunho.mjs?v=a7a66c8';
-import { LUGAR_OK } from './falha_codigo.mjs?v=a7a66c8';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=a7a66c8';
-import { ESPECIES } from '../../pets/especies.mjs?v=a7a66c8';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=a7a66c8';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=a7a66c8';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=a7a66c8';
-import { VERSAO_APP } from './versoes.mjs?v=a7a66c8';
+import * as R from './roteiro_rascunho.mjs?v=93bb0f6';
+import { LUGAR_OK } from './falha_codigo.mjs?v=93bb0f6';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=93bb0f6';
+import { ESPECIES } from '../../pets/especies.mjs?v=93bb0f6';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=93bb0f6';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=93bb0f6';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=93bb0f6';
+import { VERSAO_APP } from './versoes.mjs?v=93bb0f6';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -1232,15 +1232,16 @@ export function registro(E, reg) {
   const opcoes = D.paraRegistrar(E); if (reg.livro && !opcoes.some((o) => o.livro_id === reg.livro)) { const l = D.livro(E, reg.livro); if (l) opcoes.unshift(l); }
   const l = D.livro(E, reg.livro); if (!l) return `<h2>${esc(t('app.registro.titulo'))}</h2><p class="fraco">${esc(t('app.registro.sem_livro'))}</p>`;
   return `<h2>${esc(t('app.registro.titulo'))}</h2>
-    <div class="chips">${opcoes.map((x) => `<button class="chip" aria-pressed="${x.livro_id === reg.livro}" data-acao="reglivro" data-arg="${x.livro_id}">${esc(x.titulo.toUpperCase())}</button>`).join('')}<button class="chip" data-acao="ir" data-arg="estante">${esc(t('app.registro.outro'))}</button></div>
+    <div class="chips reg-livros">${opcoes.map((x) => `<button class="chip" aria-pressed="${x.livro_id === reg.livro}" data-acao="reglivro" data-arg="${x.livro_id}" aria-label="${esc(x.titulo)}"><span class="reg-titulo">${esc(x.titulo.toUpperCase())}</span></button>`).join('')}<button class="chip" data-acao="ir" data-arg="estante">${esc(t('app.registro.outro'))}</button></div>
     <p class="fraco">${esc(t('app.registro.estava', { pagina: num(l.pagina_atual || 0), total: num(l.paginas) }))}</p>
-    ${l.paginas > 0 ? `<div class="reg-campos"><label class="reg-c"><span>${esc(t('app.registro.pagina'))}</span><input data-campo="pagina" id="pagReg" type="number" inputmode="numeric" min="0" max="${l.paginas}" value="${reg.pagina}"></label><span class="reg-igual" aria-hidden="true">=</span><label class="reg-c"><span>${esc(t('app.registro.porcentagem'))}</span><input data-campo="pct" id="pctReg" type="number" inputmode="decimal" min="0" max="100" value="${pctDePagina(reg.pagina, l.paginas) ?? ''}"></label></div>
+    ${l.paginas > 0 ? `<div class="reg-campos"><label class="reg-c"><span>${esc(t('app.registro.pagina'))}</span><input data-campo="pagina" id="pagReg" type="number" inputmode="numeric" min="0" max="${l.paginas}" value="${reg.pagina}"></label><span class="reg-igual" aria-hidden="true">=</span><label class="reg-c reg-pct"><span>${esc(t('app.registro.porcentagem'))}</span><span class="reg-caixa"><input data-campo="pct" id="pctReg" type="number" inputmode="decimal" min="0" max="100" value="${pctDePagina(reg.pagina, l.paginas) ?? ''}"><b aria-hidden="true">%</b></span></label></div>
     <p class="fraco centro" id="pctAviso" role="alert"></p>`
       : `<p class="fraco">${esc(t('app.registro.sem_total'))}</p><div class="reg-campos"><label class="reg-c"><span>${esc(t('app.registro.pagina'))}</span><input data-campo="pagina" id="pagReg" type="number" inputmode="numeric" min="0" value="${reg.pagina}"></label></div><p class="fraco centro" id="pctAviso" role="alert"></p>`}
-    <div class="chips centro reg-atalhos"><button class="redondo" data-acao="pag" data-arg="-1" aria-label="${esc(t('app.registro.menos'))}">−</button><button class="redondo" data-acao="pag" data-arg="1" aria-label="${esc(t('app.registro.mais'))}">+</button>${[5, 10, 20, 50].map((n) => `<button class="chip" data-acao="maispag" data-arg="${n}">+${n}</button>`).join('')}${l.paginas > 0 ? `<button class="chip" data-acao="fimlivro">${esc(t('app.registro.fim'))}</button>` : ''}</div>
-    <div class="seg">${['hoje', 'ontem', 'outro'].map((k) => `<button aria-pressed="${reg.dia === k}" data-acao="dia" data-arg="${k}">${esc(t('app.registro.dia_' + k))}</button>`).join('')}</div>
+    <div class="reg-passos"><button class="redondo" data-acao="pag" data-arg="-1" aria-label="${esc(t('app.registro.menos'))}">−</button><button class="redondo" data-acao="pag" data-arg="1" aria-label="${esc(t('app.registro.mais'))}">+</button></div>
+    <div class="chips centro reg-atalhos"><button class="chip" data-acao="maispag" data-arg="10">+10</button>${l.paginas > 0 ? `<button class="chip" data-acao="fimlivro">${esc(t('app.registro.fim'))}</button>` : ''}</div>
+    <div class="seg reg-dia">${['hoje', 'ontem', 'outro'].map((k) => `<button aria-pressed="${reg.dia === k}" data-acao="dia" data-arg="${k}">${esc(t('app.registro.dia_' + k))}</button>`).join('')}</div>
     <p class="fraco centro" id="regResumo" aria-live="polite"></p>
-    <div class="linha" style="gap:10px"><button class="btn ghost sm" data-acao="crono" style="flex:1">${esc(t(reg.crono ? 'app.registro.parar' : 'app.registro.cronometro'))}</button><button class="btn" data-acao="salvar" style="flex:1.4">${esc(t('app.geral.salvar'))}</button></div>`;
+    <div class="linha reg-acoes" style="gap:10px"><button class="btn ghost sm" data-acao="crono" style="flex:1">${esc(t(reg.crono ? 'app.registro.parar' : 'app.registro.cronometro'))}</button><button class="btn" data-acao="salvar" style="flex:1.4">${esc(t('app.geral.salvar'))}</button></div>`;
 }
 export function resumoRegistro(E, reg, pagina) {
   const l = D.livro(E, reg.livro); if (!l) return '';

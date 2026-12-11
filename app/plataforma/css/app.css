@@ -92,8 +92,15 @@ nav.abas button[aria-selected=true]{color:var(--am)}
 .pagina input{height:64px;text-align:center;font:26px 'Press Start 2P',monospace;border-radius:12px;border:3px solid var(--lt);background:var(--lcd);color:var(--lt);width:100%}
 .reg-campos{display:flex;align-items:flex-end;justify-content:center;gap:8px}.reg-c{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0;font:10px var(--pixel);color:#e2deff}
 .reg-c input{height:52px;min-width:44px;text-align:center;font:20px 'Press Start 2P',monospace;border-radius:12px;border:3px solid var(--lt);background:var(--lcd);color:var(--lt);width:100%;box-sizing:border-box}.reg-c input[aria-invalid]{border-color:#ff6b6b}
+/* Porcentagem em lilás (Página fica no verde do LCD) e "%" fixo dentro do campo (#1375) */
+.reg-pct .reg-caixa{position:relative;display:block}.reg-pct input{background:var(--lc);color:var(--noite);border-color:var(--lilas);padding:0 28px 0 8px;appearance:textfield}
+.reg-pct input::-webkit-inner-spin-button,.reg-pct input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.reg-caixa b{position:absolute;right:10px;top:50%;transform:translateY(-50%);font:14px 'Press Start 2P',monospace;color:var(--noite);pointer-events:none}
 .reg-c input:focus-visible{outline:3px solid var(--am);outline-offset:2px}   /* foco de teclado nos campos Página e % (#1256), como nos demais campos */
-.reg-igual{font:20px var(--pixel);color:#e2deff;padding-bottom:14px}#folha .reg-atalhos .chip{min-height:44px;min-width:44px}#pctAviso{min-height:1.2em;margin:4px 0}
+.reg-igual{font:20px var(--pixel);color:#e2deff;padding-bottom:14px}#folha .reg-livros .chip,#folha .reg-atalhos .chip,#folha .reg-dia button,#folha .reg-acoes .btn{min-height:44px;min-width:44px}#pctAviso{min-height:1.2em;margin:4px 0}
+/* Fila de livros (#1375): quebra em linhas, nada sai da tela; o título corta com reticências (nome inteiro no aria-label); "Outro" fica sempre visível */
+#folha .reg-livros{flex-wrap:wrap;overflow:visible}#folha .reg-livros .chip{flex:0 1 auto;min-width:0;max-width:100%}#folha .reg-livros .reg-titulo{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.reg-passos{display:flex;justify-content:center;gap:24px}.reg-passos .redondo{flex:none}
 .redondo{width:50px;height:50px;border-radius:14px;border:0;background:rgba(255,255,255,.1);color:#fff;font:24px var(--titulo)}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
 .seg button{border:0;border-radius:10px;padding:10px 4px;background:rgba(255,255,255,.08);color:#e2deff;font:10px var(--pixel);letter-spacing:.06em}
@@ -1333,3 +1340,6 @@ blockquote.citacao p{margin:0}
 @media (prefers-reduced-motion:reduce){.sn-barra i{transition:none}}
 
 .aviso-leitura{position:static;margin:0 0 12px;padding:10px 12px;border:2px solid #ff8fa3;border-radius:8px;background:#4a1022;color:#ffe9ee;font:13px/1.45 var(--corpo,inherit);overflow-wrap:anywhere}   /* #1272: no fluxo da tela, rola junto, não cobre cartão nem botão */
+
+/* Folha sem movimento para quem pede menos animação (#1375): o deslize de abertura some; a folha aparece direto */
+@media (prefers-reduced-motion:reduce){.folha{transition:none}}

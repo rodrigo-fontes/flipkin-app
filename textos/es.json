@@ -2385,7 +2385,7 @@
         },
         "g_registrar": {
           "t": "Registrar lectura",
-          "d": "Elige el libro y escribe la página o el porcentaje: un campo sigue al otro (35% de un libro de 100 páginas es la página 35). Solo vale de 0 a 100%, y nunca por debajo de la página en que ya estabas. Los botones − y + y +5, +10, +20, +50 cuentan en páginas, y FIN DEL LIBRO va a la última. Un libro sin total de páginas solo acepta la página. Marca hoy, ayer u otro día, y guarda. El cronómetro mide el tiempo de lectura."
+          "d": "Elige el libro y escribe la página o el porcentaje: un campo sigue al otro (35% de un libro de 100 páginas es la página 35). Solo vale de 0 a 100%, y nunca por debajo de la página en que ya estabas. Los botones − y + cambian una página, +10 marca diez páginas después de donde estabas, y FIN DEL LIBRO va a la última. Un libro sin total de páginas solo acepta la página. Marca hoy, ayer u otro día, y guarda. El cronómetro mide el tiempo de lectura."
         },
         "g_menu": {
           "t": "Menú",

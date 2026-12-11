@@ -1,7 +1,7 @@
 // FlipKin · a logo oficial, num só lugar (#1103). Tudo que mostra a marca no app chama estas funções.
 // Variantes: 'completa' (nome, barras e lema; o lema só em português), 'sem_lema' (tamanhos pequenos, en e es) e 'icone' (só o emblema).
 // O nome é texto vivo na Russo One (fonte embarcada; sem ela cai na do sistema, ainda legível). Os SVGs desta pasta são a mesma arte.
-import { esc } from '../js/ui.js?v=a7a66c8';
+import { esc } from '../js/ui.js?v=93bb0f6';
 
 const R = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
 const LINHAS = [[3, 6, 6], [3, 8, 5], [3, 10, 6], [15, 6, 6], [15, 8, 6], [15, 10, 4]];
