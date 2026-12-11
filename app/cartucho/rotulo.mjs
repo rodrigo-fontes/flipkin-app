@@ -8,7 +8,7 @@
 // Textos vêm do catálogo (textos/<lingua>.json, seções `cartucho` e `unidades`), passado por quem chama.
 // Fonte das letras de gibi: Bangers (quem mostra o SVG carrega a fonte; sem ela, cai em Impact).
 
-import { ilustrar, tomDaEspecie } from './ilustracoes.mjs?v=1218e02';
+import { ilustrar, tomDaEspecie } from './ilustracoes.mjs?v=210386c';
 
 export const LARGURA_ROTULO = 200, ALTURA_ROTULO = 190;
 export const CENARIOS = ['raios', 'ceu', 'mar', 'montanhas', 'cidade', 'floresta', 'espaco'];

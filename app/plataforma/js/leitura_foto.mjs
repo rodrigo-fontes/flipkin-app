@@ -298,8 +298,12 @@ export async function criarLeitor(lingua, { extras = [], carregar = () => import
   return {
     async ler(imagem) {
       const { canvas, graus } = endireitar(imagem);
-      const r = await worker.recognize(canvas, {}, { blocks: true, text: false });
-      return { imagem: canvas, graus, linhas: linhasDoResultado(r.data) };
+      if (typeof canvas?.getContext !== 'function') {   // sem canvas de verdade (teste): leitura direta
+        const r = await worker.recognize(canvas, {}, { blocks: true, text: false });
+        return { imagem: canvas, graus, linhas: linhasDoResultado(r.data) };
+      }
+      const { lerNoCanvas } = await import('./leitura_canvas.mjs');   // partes, ampliação e segunda chance (#1437)
+      return { imagem: canvas, graus, linhas: await lerNoCanvas(canvas, (c) => worker.recognize(c, {}, { blocks: true, text: false }).then((r) => r.data)) };
     },
     encerrar: () => worker.terminate(),
   };

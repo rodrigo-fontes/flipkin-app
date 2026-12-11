@@ -4,7 +4,7 @@
 // o trecho que a foto já traz marcado (grifo ou seleção do Kindle) e as palavras em dúvida no texto conferido.
 //
 // A FOTO NÃO É GUARDADA: nada aqui escreve em cache, service worker, IndexedDB ou localStorage, nem em log.
-import { aplicarArrasto, intervalo, moverPonta, palavrasEmOrdem, textoDoTrecho, TETO } from './leitura_foto.mjs?v=1218e02';
+import { aplicarArrasto, intervalo, moverPonta, palavrasEmOrdem, textoDoTrecho, TETO } from './leitura_foto.mjs?v=210386c';
 
 // ---------- Passos ----------
 export const PASSOS = Object.freeze(['foto', 'marcar', 'conferir']);
@@ -126,7 +126,7 @@ export function tecla(linhas, marcadas, focoId, { key, shiftKey }) {
 // Grifo de marca-texto (amarelo, verde, rosa…) ou a seleção cinza do Kindle: o fundo da palavra é colorido, ou bem mais escuro
 // que o papel do resto da página (e ainda claro o bastante para não ser tinta). Pega o maior trecho seguido (um buraco de uma
 // palavra é tolerado, a leitura às vezes falha num pedaço). Página toda "marcada" é foto amarelada, não grifo: nada vem marcado.
-export const GRIFO = Object.freeze({ saturacao: 0.22, maisEscuro: 28, minimo: 2, maxFracao: 0.85 });
+export const GRIFO = Object.freeze({ saturacao: 0.22, maisEscuro: 28, minimo: 2, maxFracao: 0.85, confMedia: 60 });
 
 function fundoDaCaixa(rgba, largura, altura, c) {
   const x0 = Math.max(0, Math.floor(c.x)), y0 = Math.max(0, Math.floor(c.y)), x1 = Math.min(largura, Math.ceil(c.x + c.w)), y1 = Math.min(altura, Math.ceil(c.y + c.h));
@@ -141,7 +141,23 @@ function fundoDaCaixa(rgba, largura, altura, c) {
   const claros = px.slice(0, Math.max(1, Math.ceil(px.length * 0.5)));   // a metade mais clara é o fundo; a escura é a letra
   const m = [0, 1, 2, 3].map((i) => claros.reduce((s, p) => s + p[i], 0) / claros.length);
   const mx = Math.max(m[0], m[1], m[2]), mn = Math.min(m[0], m[1], m[2]);
-  return { lum: m[3], sat: mx ? (mx - mn) / mx : 0 };
+  return { lum: m[3], sat: mx ? (mx - mn) / mx : 0, px };
+}
+
+// Marca-texto fino (roxo, rosa) cobre só parte da caixa da palavra e some na "metade mais clara": mede a fração de pixels da
+// caixa cuja cor (R-G, B-G) se afasta da cor do papel. Tinta (escura) não conta.
+const CROMA = Object.freeze({ distancia: 20, minLum: 110, fracao: 0.15 });
+const croma = (p) => [p[0] - p[1], p[2] - p[1]];
+function fracaoColorida(px, papel) {
+  let n = 0, c = 0;
+  for (const p of px) { if (p[3] < CROMA.minLum) continue; n++; const k = croma(p); if (Math.hypot(k[0] - papel[0], k[1] - papel[1]) >= CROMA.distancia) c++; }
+  return n >= 6 ? c / n : 0;
+}
+function cromaDoPapel(fundos) {   // mediana da cor dos pixels claros de todas as palavras (o papel domina)
+  const r = [], b = [];
+  for (const f of fundos) if (f) for (const p of f.px) if (p[3] >= CROMA.minLum) { const k = croma(p); r.push(k[0]); b.push(k[1]); }
+  const med = (v) => (v.length ? v.sort((x, y) => x - y)[v.length >> 1] : 0);
+  return [med(r), med(b)];
 }
 
 export function trechoJaMarcado(rgba, largura, altura, linhas) {
@@ -151,7 +167,8 @@ export function trechoJaMarcado(rgba, largura, altura, linhas) {
   const lums = fundos.filter(Boolean).map((f) => f.lum).sort((a, b) => a - b), sats = fundos.filter(Boolean).map((f) => f.sat).sort((a, b) => a - b);
   if (!lums.length) return new Set();
   const papel = lums[Math.floor(lums.length * 0.75)], satPapel = sats[Math.floor(sats.length * 0.25)];
-  const marcada = fundos.map((f) => !!f && ((f.sat >= GRIFO.saturacao && f.sat - satPapel >= GRIFO.saturacao * 0.7) || (papel - f.lum >= GRIFO.maisEscuro && f.lum >= 90)));
+  const papelCor = cromaDoPapel(fundos);
+  const marcada = fundos.map((f) => !!f && (fracaoColorida(f.px, papelCor) >= CROMA.fracao || (f.sat >= GRIFO.saturacao && f.sat - satPapel >= GRIFO.saturacao * 0.7) || (papel - f.lum >= GRIFO.maisEscuro && f.lum >= 90)));
   if (marcada.filter(Boolean).length > ordem.length * GRIFO.maxFracao) return new Set();
   let melhor = [0, -1], ini = -1, ultimo = -1;
   const fechar = () => { if (ini >= 0 && ultimo - ini > melhor[1] - melhor[0]) melhor = [ini, ultimo]; ini = -1; };
@@ -161,7 +178,9 @@ export function trechoJaMarcado(rgba, largura, altura, linhas) {
   }
   fechar();
   if (melhor[1] - melhor[0] + 1 < GRIFO.minimo) return new Set();
-  return new Set(ordem.slice(melhor[0], melhor[1] + 1).map((p) => p.id));
+  const trecho = ordem.slice(melhor[0], melhor[1] + 1);
+  if (trecho.reduce((t, p) => t + (Number(p.conf) || 0), 0) / trecho.length < GRIFO.confMedia) return new Set();   // lixo da leitura (número de página, sombra), não grifo
+  return new Set(trecho.map((p) => p.id));
 }
 
 // ---------- Conferir: o texto com as palavras em dúvida destacadas ----------
