@@ -2167,7 +2167,7 @@
         },
         "p_compartilhar": {
           "t": "Compartir mi progreso",
-          "d": "Cuando esté visible la sección Esta semana, toca Compartir mi progreso para generar una imagen y enviarla a quien quieras."
+          "d": "En la sección Esta semana, toca el botón azul con tres puntos conectados para crear y compartir una imagen de tu progreso."
         },
         "p_sem_roteiro": {
           "t": "Aún sin plan",
@@ -2431,7 +2431,7 @@
         },
         "c_acoes": {
           "t": "Seguir leyendo y Ver los libros",
-          "d": "Seguir leyendo abre el registro de lectura del libro en curso. Ver los libros baja hasta la lista. Editar plan, Enviar cartucho e Instalar cartucho completan la columna."
+          "d": "Seguir leyendo abre el registro del libro en curso. Ver los libros baja hasta la lista. El botón azul con tres puntos conectados abre Enviar cartucho. Editar plan e Instalar cartucho completan la columna."
         },
         "c_livros": {
           "t": "Libros del plan",

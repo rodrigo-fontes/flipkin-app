@@ -1,22 +1,22 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=f1fc69b';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=f1fc69b';
-import * as D from './dados.js?v=f1fc69b';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=f1fc69b';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=f1fc69b';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=f1fc69b';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=f1fc69b';
-import { animacoesLigadas } from './animacoes.mjs?v=f1fc69b';
-import { sonsLigados } from './sons.mjs?v=f1fc69b';
-import { esc } from './ui.js?v=f1fc69b';
-import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=f1fc69b';
-import { avisoIaHtml, cfCabecalho, guiaHtml } from './citacao_foto_passos.mjs?v=f1fc69b';
-import { logoHtml } from '../marca/logo.mjs?v=f1fc69b';
-import { esperaTela } from './espera_tela.mjs?v=f1fc69b';
-import { menuMais } from './mais_menu.mjs?v=f1fc69b';
-import { normalizarCor } from './cor_citacao.mjs?v=f1fc69b';
-import { seletorCorHtml } from './cor_citacao_tela.mjs?v=f1fc69b';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=69f6191';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=69f6191';
+import * as D from './dados.js?v=69f6191';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=69f6191';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=69f6191';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=69f6191';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=69f6191';
+import { animacoesLigadas } from './animacoes.mjs?v=69f6191';
+import { sonsLigados } from './sons.mjs?v=69f6191';
+import { esc } from './ui.js?v=69f6191';
+import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=69f6191';
+import { avisoIaHtml, cfCabecalho, guiaHtml } from './citacao_foto_passos.mjs?v=69f6191';
+import { logoHtml } from '../marca/logo.mjs?v=69f6191';
+import { esperaTela } from './espera_tela.mjs?v=69f6191';
+import { menuMais } from './mais_menu.mjs?v=69f6191';
+import { normalizarCor } from './cor_citacao.mjs?v=69f6191';
+import { seletorCorHtml } from './cor_citacao_tela.mjs?v=69f6191';
 
 // #1324: o campo de data (ex.: "Quero terminar até") abre o seletor ao clique ou toque em qualquer ponto dele.
 // showPicker() pede o seletor nativo; sem ele (ou se o navegador recusar), o campo só ganha o foco, como antes. Rótulo e teclado não mudam.
@@ -30,14 +30,14 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const c = e.target && e.target.closest ? e.target.closest('input[type="date"].lcdin') : null;
   if (c && !c.disabled && !c.readOnly) abrirSeletorData(c);
 });
-import * as R from './roteiro_rascunho.mjs?v=f1fc69b';
-import { LUGAR_OK } from './falha_codigo.mjs?v=f1fc69b';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=f1fc69b';
-import { ESPECIES } from '../../pets/especies.mjs?v=f1fc69b';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=f1fc69b';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=f1fc69b';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=f1fc69b';
-import { VERSAO_APP } from './versoes.mjs?v=f1fc69b';
+import * as R from './roteiro_rascunho.mjs?v=69f6191';
+import { LUGAR_OK } from './falha_codigo.mjs?v=69f6191';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=69f6191';
+import { ESPECIES } from '../../pets/especies.mjs?v=69f6191';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=69f6191';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=69f6191';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=69f6191';
+import { VERSAO_APP } from './versoes.mjs?v=69f6191';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -225,6 +225,7 @@ ICONES16.ajustes = caminhoPixels([[7, 1, 2, 3], [7, 12, 2, 3], [1, 7, 3, 2], [12
 // Aba Biblioteca (chave 'estante'): livro aberto. Aba Estante (chave 'roteiro'): três cartuchos sobre a tábua.
 ICONES16.estante = caminhoPixels([[1, 4, 6, 9], [9, 4, 6, 9], [7, 3, 2, 11]], [[2, 6, 4, 1], [2, 8, 4, 1], [2, 10, 4, 1], [10, 6, 4, 1], [10, 8, 4, 1], [10, 10, 4, 1]]);
 ICONES16.roteiro = caminhoPixels([[1, 4, 4, 9], [6, 4, 4, 9], [11, 4, 4, 9], [0, 13, 16, 2]], [[2, 5, 2, 1], [7, 5, 2, 1], [12, 5, 2, 1], [2, 8, 2, 3], [7, 8, 2, 3], [12, 8, 2, 3]]);
+const iconeCompartilhar = '<svg class="ico-compartilhar" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg>';
 export const icone = (k, cor) => (ICONES16[k] ? `<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="${cor}" d="${ICONES16[k]}"/></svg>` : `<svg viewBox="0 0 10 10" aria-hidden="true"><path fill="${cor}" fill-rule="evenodd" d="${ICONES[k]}"/></svg>`);
 // Roteiro de estudo (#471): ' · ESTUDO Cálculo I · Engenharia · 2027.1' para o subtítulo; vazio no roteiro de leitura.
 const rotuloEstudo = (r) => (r.tipo === 'estudo' ? ' · ' + t('app.roteiro.estudo_tag') + ' ' + [r.materia, r.curso, r.semestre].filter(Boolean).join(' · ') : '');
@@ -552,7 +553,7 @@ export function painel(E, recebidos = 0) {
     ${cartuchoAviso(E, recebidos)}
     <div class="par">
     ${metaAnoCartao(E)}
-    <section class="cartao"><div class="linha esp"><p class="rot">${esc(t('app.painel.semana'))}</p><button class="btn partilhar sm" data-acao="compartilhar">${esc(t('app.compartilhar.botao'))}</button></div><div class="barras">${sem.map((v, i) => `<div><em>${v ? num(v) : ''}</em><span style="height:calc((100% - 40px) * ${(v / max).toFixed(3)} + 3px)" class="${i === 6 ? 'hoje' : ''}"></span><small>${esc(dias[i])}</small></div>`).join('')}</div></section>
+    <section class="cartao"><div class="linha esp"><p class="rot">${esc(t('app.painel.semana'))}</p><button class="btn partilhar sm" data-acao="compartilhar">${iconeCompartilhar}<span>${esc(t('app.compartilhar.botao'))}</span></button></div><div class="barras">${sem.map((v, i) => `<div><em>${v ? num(v) : ''}</em><span style="height:calc((100% - 40px) * ${(v / max).toFixed(3)} + 3px)" class="${i === 6 ? 'hoje' : ''}"></span><small>${esc(dias[i])}</small></div>`).join('')}</div></section>
     </div>
     ${E.console.usar && !E.console.pilhas && forma !== 'web' ? `<button class="convite" data-acao="ir" data-arg="console"><canvas class="mini-lcd" width="88" height="64"></canvas><span><b>${esc(t('app.painel.convite_titulo'))}</b><span class="fraco">${esc(t('app.painel.convite_texto'))}</span></span></button>` : ''}
     ${E.console.usar && pet && forma !== 'web' ? `<button class="lcdtira" data-acao="ir" data-arg="console"><canvas class="mini-lcd" width="88" height="64"></canvas><span><b>${esc(esp.nome[E.pessoa.lingua] || esp.nome.pt)} · ${esc((esp.fases[e.pet.nFase || 0].nome[E.pessoa.lingua] || esp.fases[e.pet.nFase || 0].nome.pt))}</b><span>${esc(t('app.painel.abrir_console'))}</span></span></button>` : ''}
@@ -730,7 +731,7 @@ const botaoLixo = (rotId) => `<button class="btn sm destrutivo" data-acao="lixei
 // Sem o recurso de cartuchos liberado, o jogar no lixo ainda precisa estar à vista: um cartão só com ele.
 export const lixoCartao = (rotId) => `<section class="cartao"><div class="linha" style="gap:8px;flex-wrap:wrap">${botaoLixo(rotId)}</div></section>`;
 export const cartuchosCartao = (E, rotId, recebidos) => (E.fonte !== 'banco' || !E.cartuchos ? '' : `<section class="cartao"><p class="rot">${esc(t('app.cartucho.titulo'))}</p>
-  <div class="linha" style="gap:8px;flex-wrap:wrap"><div class="cart-par"><button class="btn sm partilhar" data-acao="cart_enviar_abrir" data-arg="${esc(rotId)}">${ico('subir', 'currentColor')}${esc(t('app.cartucho.enviar'))}</button>${botaoLixo(rotId)}</div>
+  <div class="linha" style="gap:8px;flex-wrap:wrap"><div class="cart-par"><button class="btn sm partilhar" data-acao="cart_enviar_abrir" data-arg="${esc(rotId)}">${iconeCompartilhar}<span>${esc(t('app.cartucho.enviar'))}</span></button>${botaoLixo(rotId)}</div>
   <button class="btn sm sec" data-acao="cart_recebidos">${esc(t('app.cartucho.recebidos'))}${recebidos ? ` (${num(recebidos)})` : ''}</button>
   <button class="btn sm sec" data-acao="cart_codigo">${esc(t('app.cartucho.codigo_botao'))}</button></div></section>`);
 // Aviso no painel: só aparece quando há cartucho esperando.
@@ -744,14 +745,14 @@ export function enviarCartucho(E, c) {
     <div class="seg" style="flex-direction:column;align-items:stretch">${MODOS_CARTUCHO.map((k) => `<button aria-pressed="${c.modo === k}" data-acao="cart_modo" data-arg="${k}" ${k === 'completo' && !concluido ? 'disabled' : ''}>${esc(t('app.cartucho.modo_' + k))}</button>`).join('')}</div>
     ${trechosSecao(E, c)}
     <button class="btn cheio" data-acao="cart_enviar">${esc(t('app.cartucho.enviar_botao'))}</button>
-    <button class="btn cheio partilhar" data-acao="cart_link">${esc(t('app.cartucho.link_botao'))}</button>
+    <button class="btn cheio partilhar" data-acao="cart_link">${iconeCompartilhar}<span>${esc(t('app.cartucho.link_botao'))}</span></button>
     <button class="btn sm" data-acao="cart_links">${esc(t('app.cartucho.links_botao'))}</button>`;
 }
 export const linkFolha = (url, expira) => `<h2>${esc(t('app.cartucho.link_titulo'))}</h2><p class="fraco">${esc(t('app.cartucho.link_explica'))}</p>
   <label class="campo"><input class="lcdin" readonly data-campo="cart_url" value="${esc(url)}" aria-label="${esc(t('app.cartucho.link_titulo'))}"></label>
   <p class="fraco">${esc(t('app.cartucho.link_valido', { data: dataCurta(expira), usos: 0, max: 5 }))}</p>
   <button class="btn cheio" data-acao="cart_link_copiar" data-arg="${esc(url)}">${esc(t('app.cartucho.link_copiar'))}</button>
-  <button class="btn cheio partilhar" data-acao="cart_link_enviar" data-arg="${esc(url)}">${esc(t('app.cartucho.link_compartilhar'))}</button>`;
+  <button class="btn cheio partilhar" data-acao="cart_link_enviar" data-arg="${esc(url)}">${iconeCompartilhar}<span>${esc(t('app.cartucho.link_compartilhar'))}</span></button>`;
 export const linksFolha = (lista) => `<h2>${esc(t('app.cartucho.links_titulo'))}</h2>${lista.length ? lista.map((x) => `<section class="cartao"><p class="forte">${esc(x.nome || '')}</p>
   <p class="fraco">${esc(t('app.cartucho.link_valido', { data: dataCurta(x.expira_em), usos: num(x.usos), max: num(x.usos_max) }))}</p>
   <button class="btn sm" data-acao="cart_link_cancelar" data-arg="${esc(x.id)}">${esc(t('app.cartucho.link_cancelar'))}</button></section>`).join('') : `<p class="fraco">${esc(t('app.cartucho.links_vazio'))}</p>`}`;
@@ -903,7 +904,7 @@ export function cartuchoPagina(E, rotId, textos, opcoes = {}, recebidos = 0) {
     ${lendo ? `<button class="btn" data-acao="registrar" data-arg="${esc(lendo.livro_id)}">${esc(t('app.cartucho_pg.continuar'))}</button>` : ''}
     <button class="btn sec" data-acao="cartucho_livros">${esc(t('app.cartucho_pg.ver_livros'))}</button>
     ${forma === 'web' ? `<button class="btn sec" data-acao="editar_roteiro" data-arg="${esc(r.id)}">${esc(t('app.editor.editar'))}</button>` : ''}
-    ${E.fonte === 'banco' && E.cartuchos ? `<button class="btn partilhar" data-acao="cart_enviar_abrir" data-arg="${esc(r.id)}">${ico('subir', 'currentColor')}${esc(t('app.cartucho.enviar'))}</button>` : ''}
+    ${E.fonte === 'banco' && E.cartuchos ? `<button class="btn partilhar" data-acao="cart_enviar_abrir" data-arg="${esc(r.id)}">${iconeCompartilhar}<span>${esc(t('app.cartucho.enviar'))}</span></button>` : ''}
     ${atual ? `<p class="cp-atual">${esc(t('app.roteiro.atual'))}</p>` : `<button class="btn cheio" data-acao="instalar" data-arg="${esc(r.id)}">${ico('baixar', 'currentColor')}<span class="inst-txt">${esc(t(especial ? 'app.roteiro.voltar_a_este' : 'app.cartucho_pg.colocar'))}</span></button>`}
     <span class="so-leitor" role="status" data-inst-status></span>
     <p class="fraco cp-nota">${esc(t('app.cartucho_pg.nota'))}</p></section>`;

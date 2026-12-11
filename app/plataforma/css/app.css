@@ -1377,7 +1377,10 @@ main#tela>.novo-rodape{margin-top:auto}
 .btn.sec{background:rgba(143,130,255,.24);color:#fff;border:2px solid var(--lilas);box-shadow:none}
 .btn.discreto{background:transparent;color:var(--lc);border:0;box-shadow:none;padding:0 10px}
 .btn.destrutivo{background:transparent;color:var(--coral-claro);border:2px solid var(--coral-claro);box-shadow:none}
-.btn.partilhar{background:#0a6ea8;color:#fff;box-shadow:3px 3px 0 #064467}
+.btn.partilhar{background:#0a6ea8;color:#fff;box-shadow:3px 3px 0 #064467;min-height:44px;min-width:44px;white-space:normal}
+.btn.partilhar.sm{font-size:11px}
+.btn.partilhar .ico-compartilhar{width:20px;height:20px;flex:none}
+.btn.partilhar span{min-width:0;overflow-wrap:anywhere}
 .btn.sec:active,.btn.discreto:active,.btn.destrutivo:active{transform:translate(1px,1px);box-shadow:none}
 .btn.partilhar:active{box-shadow:1px 1px 0 #064467}
 .btn.sec.sm,.btn.discreto.sm,.btn.destrutivo.sm,.btn.partilhar.sm{white-space:normal;line-height:1.3;padding-top:6px;padding-bottom:6px}

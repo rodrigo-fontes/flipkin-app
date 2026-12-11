@@ -2167,7 +2167,7 @@
         },
         "p_compartilhar": {
           "t": "Compartilhar meu progresso",
-          "d": "Quando a seção Esta semana estiver visível, toque em Compartilhar meu progresso para gerar uma imagem e mandar a quem quiser."
+          "d": "Na seção Esta semana, toque no botão azul com três pontos conectados para gerar e compartilhar uma imagem do seu progresso."
         },
         "p_sem_roteiro": {
           "t": "Sem roteiro ainda",
@@ -2431,7 +2431,7 @@
         },
         "c_acoes": {
           "t": "Continuar lendo e Ver os livros",
-          "d": "Continuar lendo abre o registro de leitura do livro em andamento. Ver os livros desce a página até a lista. Editar roteiro, Enviar cartucho e Instalar cartucho completam a coluna."
+          "d": "Continuar lendo abre o registro do livro em andamento. Ver os livros desce até a lista. O botão azul com três pontos conectados abre Enviar cartucho. Editar roteiro e Instalar cartucho completam a coluna."
         },
         "c_livros": {
           "t": "Livros do roteiro",

@@ -2167,7 +2167,7 @@
         },
         "p_compartilhar": {
           "t": "Share my progress",
-          "d": "When the This week section is visible, tap Share my progress to create an image you can send to anyone you like."
+          "d": "In the This week section, tap the blue button with three connected dots to create and share an image of your progress."
         },
         "p_sem_roteiro": {
           "t": "No plan yet",
@@ -2431,7 +2431,7 @@
         },
         "c_acoes": {
           "t": "Keep reading and See the books",
-          "d": "Keep reading opens the reading log for the book in progress. See the books scrolls down to the list. Edit plan, Send cartridge and Install cartridge complete the column."
+          "d": "Keep reading opens the reading log for the book in progress. See the books scrolls down to the list. The blue button with three connected dots opens Send cartridge. Edit plan and Install cartridge complete the column."
         },
         "c_livros": {
           "t": "Plan books",
