@@ -2462,7 +2462,7 @@
         },
         "u_marcar": {
           "t": "Passo 2: marcar",
-          "d": "Toque e segure numa palavra e arraste: a marcação avança palavra por palavra; começar numa palavra marcada tira. Com o mouse, a palavra sob o cursor fica mais clara antes de apertar. Sem arrastar: abra a Lista de palavras e toque na primeira e na última palavra (no teclado, setas andam e Shift com as setas aumenta ou diminui), ou use + e − no começo e no fim. Se a leitura do trecho ficar ruim, toque em Marcar outro trecho, Tirar outra foto ou Tentar com a IA (a tela do aviso é a do passo 1). Depois, toque em Conferir."
+          "d": "Toque e segure numa palavra e arraste: a marcação avança palavra por palavra; começar numa palavra marcada tira. Ao arrastar com o dedo ou com uma caneta, a lupa acima do toque mostra o trecho ampliado. Com o mouse, a palavra sob o cursor fica mais clara antes de apertar. Sem arrastar: abra a Lista de palavras e toque na primeira e na última palavra (no teclado, setas andam e Shift com as setas aumenta ou diminui), ou use + e − no começo e no fim. Se a leitura do trecho ficar ruim, toque em Marcar outro trecho, Tirar outra foto ou Tentar com a IA (a tela do aviso é a do passo 1). Depois, toque em Conferir."
         },
         "u_conferir": {
           "t": "Passo 3: conferir",

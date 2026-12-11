@@ -2462,7 +2462,7 @@
         },
         "u_marcar": {
           "t": "Paso 2: marcar",
-          "d": "Mantén el dedo sobre una palabra y arrastra: la marca avanza palabra por palabra; empezar en una palabra marcada la quita. Con el ratón, la palabra bajo el cursor se aclara antes de pulsar. Sin arrastrar: abre la Lista de palabras y toca la primera y la última palabra (con el teclado, las flechas avanzan y Shift con las flechas aumenta o reduce), o usa + y − al inicio y al final. Si el fragmento se lee mal, toca Marcar otro fragmento, Tomar otra foto o Probar con la IA (el aviso es el mismo del paso 1). Luego toca Revisar."
+          "d": "Mantén el dedo sobre una palabra y arrastra: la marca avanza palabra por palabra; empezar en una palabra marcada la quita. Al arrastrar con el dedo o un lápiz táctil, la lupa muestra el fragmento ampliado por encima del punto de contacto. Con el ratón, la palabra bajo el cursor se aclara antes de pulsar. Sin arrastrar: abre la Lista de palabras y toca la primera y la última palabra (con el teclado, las flechas avanzan y Shift con las flechas aumenta o reduce), o usa + y − al inicio y al final. Si el fragmento se lee mal, toca Marcar otro fragmento, Tomar otra foto o Probar con la IA (el aviso es el mismo del paso 1). Luego toca Revisar."
         },
         "u_conferir": {
           "t": "Paso 3: revisar",

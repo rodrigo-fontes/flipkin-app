@@ -2462,7 +2462,7 @@
         },
         "u_marcar": {
           "t": "Step 2: mark",
-          "d": "Touch and hold a word and drag: the mark grows word by word; starting on a marked word removes it. With a mouse, the word under the pointer gets lighter before you press. Without dragging: open the Word list and tap the first and the last word (on a keyboard, arrows move and Shift with the arrows grows or shrinks), or use + and − at the start and at the end. If the passage reads poorly, tap Mark another passage, Take another photo or Try with AI (the notice screen is the one from step 1). Then tap Check."
+          "d": "Touch and hold a word and drag: the mark grows word by word; starting on a marked word removes it. When you drag with a finger or stylus, the magnifier shows the passage above the point of contact. With a mouse, the word under the pointer gets lighter before you press. Without dragging: open the Word list and tap the first and the last word (on a keyboard, arrows move and Shift with the arrows grows or shrinks), or use + and − at the start and at the end. If the passage reads poorly, tap Mark another passage, Take another photo or Try with AI (the notice screen is the one from step 1). Then tap Check."
         },
         "u_conferir": {
           "t": "Step 3: check",
