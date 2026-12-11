@@ -386,13 +386,22 @@ textarea.lcdin{height:auto;padding:10px 12px;resize:vertical}
 .dica-retro.esquerda .seta{right:-13px;clip-path:polygon(0 0,0 100%,33% 100%,33% 75%,66% 75%,66% 58%,100% 58%,100% 42%,66% 42%,66% 25%,33% 25%,33% 0)}
 .tut-veu{position:absolute;inset:0;z-index:30}
 .tut-holofote{position:absolute;z-index:31;border-radius:14px;pointer-events:none;box-shadow:0 0 0 3px #ffd23f,0 0 0 300vmax rgba(10,9,28,.74);transition:left .3s steps(4),top .3s steps(4),width .3s steps(4),height .3s steps(4)}
+.tut-x{position:absolute;z-index:34;top:calc(6px + env(safe-area-inset-top,0px));right:6px;width:44px;height:44px;border:2px solid #1d1b3a;border-radius:50%;background:#ffd23f;color:#1d1b3a;font:700 16px var(--voz);line-height:1;padding:0}
+.tut-x:focus-visible{outline:2px solid #e85a3c;outline-offset:2px}
 .tut-dica{z-index:33;max-width:280px}
-.tut-dica .caixa{padding:11px 12px 9px}
-.tut-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
-.tut-nav button[data-tut="pular"]{min-width:44px;min-height:44px}
-.tut-nav .tut-n{flex:1;font:400 10px var(--pixel);letter-spacing:.08em;opacity:.7}
-.tut-nav button{border:2px solid #1d1b3a;border-radius:6px;background:#fff6c4;color:#1d1b3a;font:400 10px var(--pixel);letter-spacing:.06em;padding:6px 9px}
-.tut-nav .tut-prox{background:#1d1b3a;color:#ffd23f}
+.tut-dica .caixa{padding:11px 12px 9px;display:flex;flex-direction:column;box-sizing:border-box;max-height:calc(100% - 20px);max-height:min(calc(100vh - 20px),calc(100% - 20px))}
+.tut-corpo{display:block;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.tut-nav{flex:0 0 auto}
+.tut-corpo b{padding-right:40px}
+.tut-nav{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.tut-topo,.tut-bts{display:flex;align-items:center;gap:8px;min-width:0}
+.tut-topo{justify-content:space-between}
+.tut-bts{flex-wrap:wrap;justify-content:flex-end}
+.tut-nav .tut-n{flex:0 0 auto;font:400 11px var(--pixel);letter-spacing:.08em;opacity:.85}
+.tut-nav button{box-sizing:border-box;min-width:44px;min-height:44px;border:2px solid #1d1b3a;border-radius:6px;background:#fff6c4;color:#1d1b3a;font:400 11px var(--pixel);letter-spacing:.04em;line-height:1.2;padding:6px 9px;white-space:normal}
+.tut-bts button{flex:1 1 auto}
+.tut-bts button[data-tut="voltar"]{flex:0 0 44px}
+.tut-nav .tut-prox{flex:2 1 90px;background:#1d1b3a;color:#ffd23f}
 .tut-nav button:focus-visible{outline:2px solid #e85a3c;outline-offset:2px}
 .ajuda{width:36px;height:36px;border-radius:10px;border:0;background:var(--tinta);color:var(--am);font:13px var(--pixel)}
 .topo .acoes{display:flex;gap:8px;align-items:center}
