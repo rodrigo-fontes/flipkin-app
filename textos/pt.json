@@ -2160,7 +2160,7 @@
         },
         "p_ritmo": {
           "t": "Sequência, hoje e ritmo",
-          "d": "Em telas com pouco espaço, o Painel prioriza o progresso do roteiro e o livro atual. Quando há espaço, mostra também Sequência (dias seguidos com leitura), Hoje, Ritmo (páginas por dia) e Esta semana. Hoje e Esta semana incluem leituras avulsas. Em Mais › Números, você encontra os totais de leitura e o histórico por mês."
+          "d": "Em telas estreitas ou baixas, o Painel prioriza o progresso do roteiro e o livro atual. Quando há espaço, mostra também a sequência de leitura, as páginas de hoje, o ritmo diário e o gráfico Esta semana, com os dias e a quantidade de páginas lidas. Hoje e Esta semana incluem leituras avulsas. Em Mais › Números, você encontra os totais de leitura e o histórico por mês."
         },
         "p_meta": {
           "t": "Meta do ano",
@@ -2168,7 +2168,7 @@
         },
         "p_compartilhar": {
           "t": "Compartilhar meu progresso",
-          "d": "Na seção Esta semana, toque no botão azul com três pontos conectados para gerar e compartilhar uma imagem do seu progresso."
+          "d": "Quando a seção Esta semana estiver visível, toque no botão azul Compartilhar para gerar e compartilhar uma imagem do seu progresso."
         },
         "p_sem_roteiro": {
           "t": "Sem roteiro ainda",

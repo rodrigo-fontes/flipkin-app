@@ -2160,7 +2160,7 @@
         },
         "p_ritmo": {
           "t": "Streak, today and pace",
-          "d": "On screens with limited space, the Dashboard prioritizes route progress and your current book. When there is room, it also shows Streak (consecutive reading days), Today, Pace (pages per day), and This week. Today and This week include standalone reading. Go to More › Numbers for reading totals and monthly history."
+          "d": "On narrow or short screens, the Dashboard prioritizes route progress and your current book. When there is room, it also shows your reading streak, pages read today, daily pace, and the This week chart with days and page counts. Today and This week include standalone reading. Go to More › Numbers for reading totals and monthly history."
         },
         "p_meta": {
           "t": "Yearly goal",
@@ -2168,7 +2168,7 @@
         },
         "p_compartilhar": {
           "t": "Share my progress",
-          "d": "In the This week section, tap the blue button with three connected dots to create and share an image of your progress."
+          "d": "When the This week section is visible, tap the blue Share button to create and share an image of your progress."
         },
         "p_sem_roteiro": {
           "t": "No plan yet",

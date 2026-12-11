@@ -2160,7 +2160,7 @@
         },
         "p_ritmo": {
           "t": "Racha, hoy y ritmo",
-          "d": "En pantallas con poco espacio, el Panel da prioridad al progreso del itinerario y al libro actual. Cuando hay espacio, también muestra Racha (días consecutivos de lectura), Hoy, Ritmo (páginas al día) y Esta semana. Hoy y Esta semana incluyen lecturas sueltas. En Más › Números puedes consultar los totales de lectura y el historial mensual."
+          "d": "En pantallas estrechas o bajas, el Panel da prioridad al progreso del itinerario y al libro actual. Cuando hay espacio, también muestra la racha de lectura, las páginas de hoy, el ritmo diario y el gráfico Esta semana con los días y las páginas leídas. Hoy y Esta semana incluyen lecturas sueltas. En Más › Números puedes consultar los totales de lectura y el historial mensual."
         },
         "p_meta": {
           "t": "Meta del año",
@@ -2168,7 +2168,7 @@
         },
         "p_compartilhar": {
           "t": "Compartir mi progreso",
-          "d": "En la sección Esta semana, toca el botón azul con tres puntos conectados para crear y compartir una imagen de tu progreso."
+          "d": "Cuando se vea la sección Esta semana, toca el botón azul Compartir para crear y compartir una imagen de tu progreso."
         },
         "p_sem_roteiro": {
           "t": "Aún sin plan",
