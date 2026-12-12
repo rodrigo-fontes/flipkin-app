@@ -1164,7 +1164,11 @@
       "sec_lidos": "Read",
       "sec_roteiro": "In the reading plan",
       "pais_nota": "Country of the book’s author",
-      "pais_fechar": "Close"
+      "pais_fechar": "Close",
+      "viagens": "Completed trips",
+      "dias_com_leitura": "Days with logged reading",
+      "cidades_das_obras": "Cities in the books",
+      "cidades_vazias": "No cities have been recorded for the books you finished."
     },
     "mais": {
       "titulo": "More",
@@ -2348,7 +2352,7 @@
         },
         "m_passaporte": {
           "t": "Passport",
-          "d": "Countries with finished books have a solid border. Countries with books in the reading plan have a dashed border. Tap a country to see the counts and the books grouped into Read and In the reading plan. Tap a book to open its details. To close the sheet, use the X, drag the handle down, or press Esc. Books with no author country are left out of the Passport. Add it in the book details in the Library."
+          "d": "A solid border marks a country with a finished book and a dashed border marks a country in the reading plan. Tap a country to see trips, days with logged reading, cities, and books. Each completed read counts as a trip, including rereads. Sessions on the same day count once. The author’s country determines the stamp. Cities are book settings and may be in a different country. Tap a book to open its details. Close the sheet with the X, by dragging the handle down, or by pressing Esc. If the author’s country is missing, add it in the book details in the Library. The list shows each book’s current status, and the stamp remains during a reread."
         },
         "s_cartoes": {
           "t": "Totals",

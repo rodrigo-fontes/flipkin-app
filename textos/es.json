@@ -1164,7 +1164,11 @@
       "sec_lidos": "Leídos",
       "sec_roteiro": "En el itinerario",
       "pais_nota": "País del autor del libro",
-      "pais_fechar": "Cerrar"
+      "pais_fechar": "Cerrar",
+      "viagens": "Viajes completados",
+      "dias_com_leitura": "Días con lectura registrada",
+      "cidades_das_obras": "Ciudades de las obras",
+      "cidades_vazias": "Todavía no hay ciudades registradas en las obras leídas."
     },
     "mais": {
       "titulo": "Más",
@@ -2348,7 +2352,7 @@
         },
         "m_passaporte": {
           "t": "Pasaporte",
-          "d": "Los países con libros leídos tienen un borde continuo. Los países con libros en el itinerario tienen un borde discontinuo. Toca un país para ver las cantidades y los libros separados en Leídos y En el itinerario. Toca un libro para abrir su ficha. Para cerrar la hoja, usa la X, arrastra el tirador hacia abajo o pulsa Esc. Los libros sin país del autor no aparecen en el Pasaporte. Añade este dato en la ficha del libro, en la Biblioteca."
+          "d": "El borde continuo marca un país con un libro leído y el discontinuo, un país en el itinerario. Toca un país para ver los viajes, los días con lectura registrada, las ciudades y los libros. Cada lectura completada cuenta como un viaje, incluidas las relecturas. Las sesiones del mismo día cuentan una vez. El país del autor determina el sello. Las ciudades son lugares de las obras y pueden estar en otro país. Toca un libro para abrir su ficha. Cierra la hoja con la X, arrastrando el tirador hacia abajo o pulsando Esc. Si falta el país del autor, añádelo en la ficha del libro en la Biblioteca. La lista muestra el estado actual de cada libro y el sello se mantiene durante una relectura."
         },
         "s_cartoes": {
           "t": "Totales",

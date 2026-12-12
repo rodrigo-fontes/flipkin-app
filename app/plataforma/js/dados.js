@@ -3,8 +3,8 @@
 // banco pela função `plataforma` (banco.js converte a resposta de estado_plataforma neste mesmo formato).
 // As funções são puras sobre o objeto de estado (E), para rodar igual no navegador e nos testes do Node.
 
-import * as EXEMPLO from './exemplo.mjs?v=4010adf';
-import { CORES_NOMES, corValida, normalizarCor } from './cor_citacao.mjs?v=4010adf';
+import * as EXEMPLO from './exemplo.mjs?v=85ae327';
+import { CORES_NOMES, corValida, normalizarCor } from './cor_citacao.mjs?v=85ae327';
 
 const copia = (x) => JSON.parse(JSON.stringify(x));
 
@@ -72,8 +72,9 @@ export function avulsosNoPresente(E) {
 export const paisDoMapa = (l) => (l ? (Object.prototype.hasOwnProperty.call(l, 'pais_autor') ? l.pais_autor : l.pais) || null : null);
 // Um país é "visto" quando há um livro lido dele (concluído ou do passado); lendo não conta. Mapa, Números e Retrospectiva usam esta conta.
 export const paisesVistos = (livros) => [...new Set(livros.filter((l) => l.status === 'lido').map(paisDoMapa).filter(Boolean))];
+export const conclusoesDoLivro = (E, l) => E.viagens_por_livro?.[l.livro_id] ?? (l.status === 'lido' ? 1 : 0);
 export function passaporte(E) {
-  const ls = todosLivros(E), vistos = paisesVistos(ls);
+  const ls = todosLivros(E), vistos = [...new Set(ls.filter(l => conclusoesDoLivro(E, l) > 0).map(paisDoMapa).filter(Boolean))];
   return { vistos, planejados: [...new Set(ls.map(paisDoMapa).filter(Boolean))].filter((p) => !vistos.includes(p)) };
 }
 // Os livros que marcaram um país no Mapa (#865): os lidos primeiro, depois os que ainda estão no roteiro. É o que abre ao tocar no país.
@@ -81,6 +82,20 @@ export function livrosDoPais(E, c) {
   const cod = String(c || '').toUpperCase(), ordem = { lido: 0, lendo: 1, a_ler: 2, abandonado: 3 };
   return todosLivros(E).filter((l) => String(paisDoMapa(l) || '').toUpperCase() === cod)
     .sort((a, b) => (ordem[a.status] ?? 9) - (ordem[b.status] ?? 9) || String(a.titulo).localeCompare(String(b.titulo)));
+}
+// Cada ciclo concluído conta como viagem, inclusive releituras. Os dias vêm das sessões
+// registradas e são únicos por país. A cidade pertence à obra e pode ficar em outro país.
+export function viagemDoPais(E, livros) {
+  const ids = new Set(livros.map(l => l.livro_id));
+  const dias = new Set(sessoes(E).filter(s => ids.has(s.livro_id) && s.sessao > 0 && s.dia).map(s => s.dia));
+  const cidades = new Set();
+  let viagens = 0;
+  for (const l of livros) {
+    const concluidos = conclusoesDoLivro(E, l);
+    viagens += concluidos;
+    if (concluidos && typeof l.cidade === 'string' && l.cidade.trim()) cidades.add(l.cidade.trim());
+  }
+  return { viagens, dias: dias.size, cidades: [...cidades].sort((a, b) => a.localeCompare(b, E.pessoa.lingua)) };
 }
 export function secoes(r) {
   const out = [];

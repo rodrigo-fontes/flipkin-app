@@ -1164,7 +1164,11 @@
       "sec_lidos": "Lidos",
       "sec_roteiro": "No roteiro",
       "pais_nota": "País do autor do livro",
-      "pais_fechar": "Fechar"
+      "pais_fechar": "Fechar",
+      "viagens": "Viagens concluídas",
+      "dias_com_leitura": "Dias com leitura registrada",
+      "cidades_das_obras": "Cidades das obras",
+      "cidades_vazias": "Ainda não há cidades registradas nas obras lidas."
     },
     "mais": {
       "titulo": "Mais",
@@ -2348,7 +2352,7 @@
         },
         "m_passaporte": {
           "t": "Passaporte",
-          "d": "Os países de livros lidos têm borda contínua. Os países de livros no roteiro têm borda tracejada. Toque num país para ver as quantidades e os livros separados em Lidos e No roteiro. Toque num livro para abrir a ficha. Para sair da folha, use o X, arraste a alça para baixo ou pressione Esc. Livro sem país do autor não aparece no Passaporte. Preencha esse dado na ficha do livro, na Biblioteca."
+          "d": "A borda contínua indica país com livro lido e a tracejada, país no roteiro. Toque num país para ver viagens, dias com leitura registrada, cidades e livros. Cada leitura concluída conta como uma viagem, inclusive releituras. Sessões no mesmo dia contam uma vez. O país do autor define o carimbo. As cidades são locais das obras e podem ficar em outro país. Toque no livro para abrir a ficha. Para fechar a folha, use o X, arraste a alça para baixo ou pressione Esc. Se faltar o país do autor, preencha-o na ficha do livro, na Biblioteca. A lista mostra a situação atual dos livros, e o carimbo continua valendo durante uma releitura."
         },
         "s_cartoes": {
           "t": "Totais",
