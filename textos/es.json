@@ -2181,7 +2181,7 @@
         },
         "mural": {
           "t": "Mural de citas",
-          "intro": "Los fragmentos que te marcaron, con el libro y la página. El texto de una cita no se edita: es la palabra del autor."
+          "intro": "Toca el botón de foto para guardar una cita. El texto no se puede editar. Para enviarla en un cartucho, abre ⋯ y activa Se puede compartir. Comparte hasta 280 caracteres e indica la obra y su autoría. Vuelve a esta guía con el botón [?] de arriba."
         },
         "notas": {
           "t": "Notas",
