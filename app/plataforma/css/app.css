@@ -157,6 +157,7 @@ iframe.console[aria-busy="true"]{visibility:hidden}   /* #1347: a espera do app 
 .cartuchos button[aria-pressed=true] svg{filter:drop-shadow(0 0 0 var(--am)) drop-shadow(0 0 6px var(--am))}
 /* cadastro */
 .cad{position:absolute;inset:0;z-index:25;overflow-y:auto;background:linear-gradient(180deg,#14122e 0%,#2a2270 40%,#5b3fc4 100%);padding:28px max(20px,calc(50% - 190px));display:flex;flex-direction:column;gap:12px}
+.cad>*{flex-shrink:0}   /* conteúdo maior que a tela rola; não espreme os botões uns sobre os outros (#1552) */
 .cad>:first-child{margin-top:auto}.cad>:last-child{margin-bottom:auto}   /* centrada na vertical; se não couber, rola do topo */
 .cad .marca-logo{align-self:center;margin:auto 0 2px}.cad .logo{margin:0;transform:skewX(-12deg) scale(.78)}
 .cad .lema{text-align:center;font-size:9px;letter-spacing:.26em;margin:0 0 6px}
@@ -1633,3 +1634,20 @@ nav.abas .selo-pilhas svg{width:10px;height:10px}
 .pet-aviso:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .nav-fim .cons-estado[data-estado=sem_pilhas]{padding:4px 8px;margin:0 12px 8px}
 .topo .cons-estado[data-estado=sem_pilhas]{background:#ff8a4c}
+
+/* Toques de pelo menos 44 px a 390 px (#1552, medição do #1392): chips, segmentados, metas, ajuda, caixas de marcar, links e resumos */
+.lcdin{min-height:45px;box-sizing:border-box}
+.chip,.seg button,.aj-metas button,.as-sugestoes button,.filtros .chips button,.chips button{min-height:45px;min-width:44px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center}
+.seg button{display:grid}
+.as-ajuda{width:44px;height:44px}
+.busca input{min-height:45px;box-sizing:border-box}
+label.linha input[type=checkbox]{width:22px;height:22px;margin:11px;transform:scale(2);flex:none}
+label.linha a{display:inline-block;min-height:44px;line-height:44px;box-sizing:border-box}
+details>summary{min-height:44px;box-sizing:border-box;display:flex;align-items:center}
+.item>button{min-height:44px;display:flex;align-items:center;text-align:left}
+.item>button[data-acao^="mover:"]{flex:none;min-width:45px;justify-content:center}
+#folha .reg-livros .chip{min-width:45px}
+.cad .seg button,#cadApelidoSug .seg button,#folha .reg-dia button,#folha .reg-acoes .btn,.ed-barra button{min-height:45px}
+.capa-aviso{width:44px;height:44px;top:-11px;right:-11px;border:14px solid transparent;background-clip:padding-box;box-sizing:border-box}
+[data-aceite-inert]{visibility:hidden}   /* o que fica atrás do diálogo de aceite não aparece nem se mede: a tela atrás não compete com os botões do aceite (#1552) */
+.item>button.seta{flex:none;width:45px;min-width:45px;justify-content:center}
