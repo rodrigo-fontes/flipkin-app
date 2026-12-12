@@ -134,9 +134,10 @@ main#tela{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 .papel figcaption{align-items:center;display:flex;justify-content:space-between;margin-top:8px;font:8px var(--pixel);letter-spacing:.08em;color:#6b65a8}
 /* conquistas */
 .conq{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 8px;text-align:center}
-.conq .ic{width:56px;height:56px;margin:0 auto 6px;border-radius:12px;display:grid;place-items:center;font:20px var(--titulo);color:var(--noite);box-shadow:3px 3px 0 rgba(0,0,0,.35)}
-.conq .ic.nao{background:rgba(255,255,255,.08)!important;color:var(--lc);border:2px dashed rgba(201,194,255,.4);box-shadow:none}
-.conq small{display:block;font:8px var(--pixel);letter-spacing:.06em;color:var(--lc);margin-top:2px}
+.conq .ic{width:56px;height:56px;margin:0 auto 6px;border-radius:12px;display:grid;place-items:center;background:#342d4d;color:#ded7ed;border:2px dashed #a79dbb}
+.conq .ic svg{width:30px;height:30px}
+.conq .ganha .ic{background:var(--cor-selo);color:#21192e;border-color:transparent;box-shadow:3px 3px 0 rgba(0,0,0,.35)}
+.conq small{display:block;font:600 12px/1.35 var(--corpo);color:var(--lc);margin-top:4px}
 /* passaporte */
 .carimbos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .carimbo{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;font:13px var(--pixel);border:2.5px solid}
@@ -568,7 +569,7 @@ button.pais{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%
 .conq .medalha{padding:12px 6px 10px;border-radius:14px;border:1.5px solid rgba(201,194,255,.15);background:rgba(255,255,255,.04)}
 .conq .medalha.ganha{border-color:rgba(255,210,63,.5);background:rgba(255,210,63,.07)}
 .conq .nome{font:600 12.5px var(--corpo)}
-.conq .ic.nao{filter:grayscale(1);opacity:.55}
+.conq .descricao{margin:4px 0 0;font:13px/1.35 var(--corpo);color:var(--tx2);overflow-wrap:anywhere}
 /* retrospectiva e números */
 .hero-ano{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .ano-grande{font:56px/1 var(--titulo);letter-spacing:-1px;background:linear-gradient(180deg,#fff 0%,#c9c2ff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(3px 3px 0 var(--coral))}

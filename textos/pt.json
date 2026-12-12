@@ -1265,7 +1265,9 @@
       "titulo": "Conquistas",
       "sub": "Medalhas das suas leituras (só livros concluídos no FlipKin)",
       "de": "{n} de {total} conquistas",
-      "vazio": "As medalhas aparecem aqui conforme você lê. Registre a primeira leitura para começar."
+      "vazio": "As medalhas aparecem aqui conforme você lê. Registre a primeira leitura para começar.",
+      "ganha": "Conquistada em {data}",
+      "bloqueada": "Bloqueada"
     },
     "tg": {
       "texto_entrar": "Entre com o seu e-mail para conectar o Telegram.",
@@ -2395,7 +2397,7 @@
         },
         "q_medalhas": {
           "t": "As medalhas",
-          "d": "As coloridas você já ganhou, com a data. As apagadas ainda faltam. As secretas só aparecem depois de ganhas. Só livros concluídos no FlipKin contam: leitura do passado não vale medalha."
+          "d": "Cada conquista tem seu próprio ícone. Os selos coloridos mostram a data em que você os ganhou. Os de borda tracejada ainda estão bloqueados. A descrição explica como ganhar cada selo e fica visível depois da conquista. As secretas só aparecem depois de ganhas. Só livros concluídos no FlipKin contam."
         },
         "f_dados": {
           "t": "Seus dados",

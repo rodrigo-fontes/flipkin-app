@@ -1265,7 +1265,9 @@
       "titulo": "Achievements",
       "sub": "Badges from your reading (only books finished in FlipKin)",
       "de": "{n} of {total} achievements",
-      "vazio": "Medals show up here as you read. Log your first reading to start."
+      "vazio": "Medals show up here as you read. Log your first reading to start.",
+      "ganha": "Earned on {data}",
+      "bloqueada": "Locked"
     },
     "tg": {
       "texto_entrar": "Sign in with your email to connect Telegram.",
@@ -2395,7 +2397,7 @@
         },
         "q_medalhas": {
           "t": "The medals",
-          "d": "The colored ones you have earned, with the date. The faded ones are still to come. Secret ones only show after you earn them. Only books finished in FlipKin count: a past reading earns no badge."
+          "d": "Each achievement has its own icon. Colored badges show the date you earned them. Badges with a dashed border are still locked. The description explains how to earn each badge and stays visible after you earn it. Secret achievements only appear once earned. Only books finished in FlipKin count."
         },
         "f_dados": {
           "t": "Your details",

@@ -1,25 +1,25 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=64e6d31';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=64e6d31';
-import * as D from './dados.js?v=64e6d31';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=64e6d31';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=64e6d31';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=64e6d31';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=64e6d31';
-import { animacoesLigadas } from './animacoes.mjs?v=64e6d31';
-import { sonsLigados } from './sons.mjs?v=64e6d31';
-import { esc } from './ui.js?v=64e6d31';
-import { revisaoBloco } from './revisao.js?v=64e6d31';
-import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=64e6d31';
-export { cfFinoAberto } from './citacao_foto_tela.mjs?v=64e6d31';
-import { avisoIaHtml, cfCabecalho, guiaHtml } from './citacao_foto_passos.mjs?v=64e6d31';
-import { logoHtml } from '../marca/logo.mjs?v=64e6d31';
-import { esperaTela } from './espera_tela.mjs?v=64e6d31';
-import { menuMais } from './mais_menu.mjs?v=64e6d31';
-import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=64e6d31';
-import { normalizarCor } from './cor_citacao.mjs?v=64e6d31';
-import { seletorCorHtml } from './cor_citacao_tela.mjs?v=64e6d31';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=db6bcbf';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=db6bcbf';
+import * as D from './dados.js?v=db6bcbf';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=db6bcbf';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=db6bcbf';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=db6bcbf';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=db6bcbf';
+import { animacoesLigadas } from './animacoes.mjs?v=db6bcbf';
+import { sonsLigados } from './sons.mjs?v=db6bcbf';
+import { esc } from './ui.js?v=db6bcbf';
+import { revisaoBloco } from './revisao.js?v=db6bcbf';
+import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=db6bcbf';
+export { cfFinoAberto } from './citacao_foto_tela.mjs?v=db6bcbf';
+import { avisoIaHtml, cfCabecalho, guiaHtml } from './citacao_foto_passos.mjs?v=db6bcbf';
+import { logoHtml } from '../marca/logo.mjs?v=db6bcbf';
+import { esperaTela } from './espera_tela.mjs?v=db6bcbf';
+import { menuMais } from './mais_menu.mjs?v=db6bcbf';
+import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=db6bcbf';
+import { normalizarCor } from './cor_citacao.mjs?v=db6bcbf';
+import { seletorCorHtml } from './cor_citacao_tela.mjs?v=db6bcbf';
 
 // #1324: o campo de data (ex.: "Quero terminar até") abre o seletor ao clique ou toque em qualquer ponto dele.
 // showPicker() pede o seletor nativo; sem ele (ou se o navegador recusar), o campo só ganha o foco, como antes. Rótulo e teclado não mudam.
@@ -33,14 +33,14 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const c = e.target && e.target.closest ? e.target.closest('input[type="date"].lcdin') : null;
   if (c && !c.disabled && !c.readOnly) abrirSeletorData(c);
 });
-import * as R from './roteiro_rascunho.mjs?v=64e6d31';
-import { LUGAR_OK } from './falha_codigo.mjs?v=64e6d31';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=64e6d31';
-import { ESPECIES } from '../../pets/especies.mjs?v=64e6d31';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=64e6d31';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=64e6d31';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=64e6d31';
-import { VERSAO_APP } from './versoes.mjs?v=64e6d31';
+import * as R from './roteiro_rascunho.mjs?v=db6bcbf';
+import { LUGAR_OK } from './falha_codigo.mjs?v=db6bcbf';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=db6bcbf';
+import { ESPECIES } from '../../pets/especies.mjs?v=db6bcbf';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=db6bcbf';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=db6bcbf';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=db6bcbf';
+import { VERSAO_APP } from './versoes.mjs?v=db6bcbf';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -1156,6 +1156,75 @@ export function mapaPais(E, c) {
 const textoConquista = (c, campo) => { if (!c.chave) return null; const k = `conquistas.itens.${c.chave}.${campo}`, v = t(k); return v && v !== k ? v : null; };
 const nomeConquista = (c) => textoConquista(c, 'nome') || c.nome;
 const descConquista = (c) => textoConquista(c, 'desc') || c.progresso || '';
+// Traços na grade de 10 × 10, agrupados pela cor do selo conquistado.
+const SELOS_CONQUISTAS = {
+  // Ritmo de leitura: pena, corredor, vento, talheres, pista e onda.
+  inspirado: ['#ffd23f', 'M1 9h2V7h2V5h2V3h2V1H6v2H4v2H2v2H1z'],
+  sprint: ['#ffd23f', 'M7 1h2v2H7zM1 4h3V3h3v2h2v1H6v1H4v2H1V8h2V6h2V5H1zM6 7h2v2H7V8H6z'],
+  dia50: ['#ffd23f', 'M1 2h6v1H1zM0 4h9v1H0zM2 6h6v1H2zM1 8h4v1H1z'],
+  dia100: ['#ffd23f', 'M1 1h1v2h1V1h1v2h1v2H4v4H2V5H1zM7 1h2v8H7V6H6V3h1z'],
+  semana300: ['#ffd23f', 'M3 1h4v1h2v1h1v4H9v1H7v1H3V8H1V7H0V3h1V2h2zM3 3v1H2v2h1v1h4V6h1V4H7V3z'],
+  mes1000: ['#ffd23f', 'M0 6h2V5h1V4h1V3h1V2h4v1H7v3h1v1h2v2H0z'],
+  // Constância: página, calendário, muda, bigorna, marco, caracol e fim de semana.
+  primeira: ['#7be0a4', ICONES.pagina],
+  seq7: ['#7be0a4', ICONES.calendario],
+  habito21: ['#7be0a4', 'M1 2h3v1h1v1h1V3h1V2h2v2H8v1H6v3h2v1H2V8h2V6H3V5H2V4H1z'],
+  seq30: ['#7be0a4', 'M0 2h10v2H9v1H7v1H6v1h2v2H2V7h2V6H3V5H2V4H0z'],
+  seq100: ['#7be0a4', 'M1 8h8v1H1zM2 3h1V2h1v5H2V6h1V4H2zM5 2h4v5H5zM6 3v3h2V3z'],
+  devagar25: ['#7be0a4', 'M1 4h1V3h4v1h1v3h1V5h1v2h1v2H0V7h1zM3 4v3h3V5H5v1H4V4z'],
+  fds4: ['#7be0a4', 'M1 2h8v7H1zM2 4v4h6V4zM3 0h1v3H3zM6 0h1v3H6zM5 5h2v2H5z'],
+  // Páginas e livros: pilhas, estantes e encadernações.
+  pag1000: ['#9ad0ff', 'M2 1h6v5H2zM3 2v1h4V2zM1 7h8v1H1zM0 9h10v1H0z'],
+  pag5000: ['#9ad0ff', 'M4 1h2v2h1v2h1v2h1v2H1V7h1V5h1V3h1zM3 6v1h4V6z'],
+  pag10000: ['#9ad0ff', 'M1 2h6v1h2v2h1v3H0V3h1zM2 3v2h1V3zM4 3v2h2V3zM1 8h2v1H1zM7 8h2v1H7z'],
+  livro1: ['#9ad0ff', 'M2 1h6v6H3v1h5v1H2zM4 2v3h1V2z'],
+  livro5: ['#9ad0ff', 'M0 8h10v1H0zM1 3h1v4H1zM3 2h2v5H3zM6 4h1v3H6zM8 2h1v5H8z'],
+  livro10: ['#9ad0ff', 'M0 1h10v8H0zM1 2v2h1V2zM3 2v2h2V2zM6 2v2h3V2zM1 5v3h3V5zM5 5v3h1V5zM7 5v3h2V5z'],
+  livro20: ['#9ad0ff', 'M0 1h10v8H0zM1 2v2h8V2zM1 5v3h1V5zM3 5v3h1V5zM5 5v3h2V5zM8 5v3h1V5z'],
+  calhamaco: ['#9ad0ff', 'M1 1h8v5H3v2h6v1H2V8H1zM3 2v2h4V2zM4 7h5v1H4z'],
+  secao: ['#9ad0ff', 'M0 1h10v2H0zM0 7h10v2H0zM1 4h2v2H1zM4 4h2v2H4zM7 4h2v2H7z'],
+  // Horários, retomadas e marcos de leitura.
+  madrugador: ['#ffb59d', 'M4 1h2v1H4zM1 2h1v1H1zM8 2h1v1H8zM3 4h4v1h1v2H2V5h1zM0 8h10v1H0z'],
+  coruja: ['#ffb59d', 'M1 1h2v1h4V1h2v6H8v1H2V7H1zM2 3v2h2V3zM6 3v2h2V3zM4 6v1h2V6z'],
+  almoco: ['#ffb59d', 'M3 2h4v1h1v4H7v1H3V7H2V3h1zM4 4v2h2V4zM0 2h1v6H0zM9 2h1v6H9z'],
+  fenix: ['#ffb59d', 'M0 2h1v1h1v1h2V2h1V1h2v2H6v2h2V4h1V3h1v4H8v1H6v1H4V8H2V7H0z'],
+  voltaporcima: ['#ffb59d', 'M5 1h2v1h1v1h1v1H7v2H6v1H5v1H2V7H1V5h2v1h2V4H3V3h1V2h1z'],
+  relampago: ['#ffb59d', 'M5 0h3v1H7v2H6v1h3v1H8v1H7v1H6v1H5v1H4v1H3V8h1V6H1V5h1V4h1V3h1V2h1z'],
+  elefante: ['#ffb59d', 'M1 2h5v1h2v1h1v4h1v1H8V6H7v2H5V7H3v2H1V7H0V4h1zM6 4v1h1V4z'],
+  cronometro: ['#ffb59d', ICONES.relogio],
+  cronometro10: ['#ffb59d', 'M3 0h4v1H6v1h2v1h1v5H8v1H2V8H1V3h1V2h2V1H3zM3 4v3h4V4H6v2H5V4z'],
+  // Escrita, citações e desafios.
+  escriba: ['#ff9bb0', ICONES.lapis],
+  colecionador: ['#ff9bb0', ICONES.estojo],
+  cacador: ['#ff9bb0', ICONES.alvo],
+  critico: ['#ff9bb0', 'M1 1h8v6H5v1H4v1H3V7H1zM3 3v1h4V3zM3 5v1h3V5z'],
+  desafio: ['#ff9bb0', 'M0 8h10v1H0zM1 5h2V4h1V3h1V2h1v2h1v1h2v2H1z'],
+  desafio3: ['#ff9bb0', ICONES.conquistas],
+  // Viagens: cúpula, bússola, passaporte, globo, rosa dos ventos, ampulheta e vaso.
+  russa: ['#c9c2ff', 'M4 0h2v2h1v1h1v1h1v2H8v1H6v2h3v1H1V9h3V7H2V6H1V4h1V3h1V2h1z'],
+  explorador: ['#c9c2ff', 'M3 0h4v1h2v2h1v4H9v2H7v1H3V9H1V7H0V3h1V1h2zM3 6v2h2V7h1V6h1V3H5v1H4v2z'],
+  paises5: ['#c9c2ff', 'M1 0h8v10H1zM2 2v6h1V2zM5 3v1H4v2h1v1h2V6h1V4H7V3z'],
+  paises10: ['#c9c2ff', ICONES.globo],
+  continentes: ['#c9c2ff', 'M4 0h2v3h1v1h3v2H7v1H6v3H4V7H3V6H0V4h3V3h1z'],
+  seculos5: ['#c9c2ff', 'M1 0h8v1H8v2H7v1H6v2h1v1h1v2h1v1H1V9h1V7h1V6h1V4H3V3H2V1H1zM3 1v1h4V1zM3 8v1h4V8z'],
+  antigo: ['#c9c2ff', 'M3 1h4v1H6v2h2v1h1v3H8v1H2V8H1V5h1V4h2V2H3zM3 5v1h4V5z'],
+};
+
+function medalhaConquista(c) {
+  const [cor, caminho] = Object.hasOwn(SELOS_CONQUISTAS, c.chave)
+    ? SELOS_CONQUISTAS[c.chave]
+    : ['#ffd23f', ICONES.marcador];
+  const icone = !c.chave && c.marca
+    ? esc(c.marca)
+    : `<svg viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${caminho}"/></svg>`;
+  const desc = descConquista(c);
+  return `<div class="medalha${c.ganha ? ' ganha' : ''}">
+    <div class="ic" style="--cor-selo:${cor}" aria-hidden="true">${icone}</div>
+    <div class="nome">${esc(nomeConquista(c))}</div>
+    ${desc ? `<p class="descricao">${esc(desc)}</p>` : ''}
+    <small>${esc(c.ganha ? t('app.conquistas.ganha', { data: c.data }) : t('app.conquistas.bloqueada'))}</small>
+  </div>`;
+}
 // ---------- MAIS ----------
 export function mais(E, sub, estado = {}) {
   if (sub === 'mural') return mural(E, estado.filtroMural || 'todas');
@@ -1166,7 +1235,7 @@ export function mais(E, sub, estado = {}) {
   if (sub === 'conquistas') { const g = E.conquistas.filter((c) => c.ganha).length; return topo(E, t('app.conquistas.titulo'), t('app.conquistas.sub'), 'mais') + `<div class="miolo">
     ${E.conquistas.length ? `<section class="cartao heroi linha" style="gap:14px">${ico('conquistas', '#ffd23f')}<div style="flex:1"><span class="forte">${esc(t('app.conquistas.de', { n: num(g), total: num(E.conquistas.length) }))}</span>
       <div class="barra"><i style="width:${Math.round((g / E.conquistas.length) * 100)}%"></i></div></div></section>
-    <div class="conq">${E.conquistas.map((c) => `<div class="medalha${c.ganha ? ' ganha' : ''}"><div class="ic ${c.ganha ? '' : 'nao'}" style="background:${c.cor}">${esc(c.marca)}</div><div class="nome">${esc(nomeConquista(c))}</div><small>${esc(c.ganha ? c.data : descConquista(c))}</small></div>`).join('')}</div>`
+    <div class="conq">${E.conquistas.map(medalhaConquista).join('')}</div>`
       : vazio('conquistas', '#ffd23f', t('app.conquistas.vazio'))}</div>`; }
   if (sub === 'ajustes') return ajustes(E);
   if (sub === 'retrospectiva') return forma === 'web' ? retrospectiva(E, estado.ano) : soWeb(E, t('app.retro.titulo'));

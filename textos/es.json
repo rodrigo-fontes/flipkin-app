@@ -1265,7 +1265,9 @@
       "titulo": "Logros",
       "sub": "Medallas de tus lecturas (solo libros terminados en FlipKin)",
       "de": "{n} de {total} logros",
-      "vazio": "Las medallas aparecen aquí a medida que lees. Registra tu primera lectura para empezar."
+      "vazio": "Las medallas aparecen aquí a medida que lees. Registra tu primera lectura para empezar.",
+      "ganha": "Conseguida el {data}",
+      "bloqueada": "Bloqueada"
     },
     "tg": {
       "texto_entrar": "Entra con tu correo para conectar Telegram.",
@@ -2395,7 +2397,7 @@
         },
         "q_medalhas": {
           "t": "Las medallas",
-          "d": "Las de color ya las ganaste, con la fecha. Las apagadas aún faltan. Las secretas solo aparecen cuando las ganas. Solo cuentan los libros terminados en FlipKin: una lectura del pasado no da medalla."
+          "d": "Cada logro tiene su propio icono. Los sellos de color muestran la fecha en que los conseguiste. Los que tienen el borde discontinuo siguen bloqueados. La descripción explica cómo conseguir cada sello y sigue visible después de conseguirlo. Los logros secretos solo aparecen después de conseguirlos. Solo cuentan los libros terminados en FlipKin."
         },
         "f_dados": {
           "t": "Tus datos",
