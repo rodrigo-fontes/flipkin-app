@@ -1,26 +1,26 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=c6172b0';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=c6172b0';
-import * as D from './dados.js?v=c6172b0';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=c6172b0';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=c6172b0';
-import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=c6172b0';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=c6172b0';
-import { animacoesLigadas } from './animacoes.mjs?v=c6172b0';
-import { sonsLigados } from './sons.mjs?v=c6172b0';
-import { esc } from './ui.js?v=c6172b0';
-import { revisaoBloco } from './revisao.js?v=c6172b0';
-import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=c6172b0';
-export { cfFinoAberto } from './citacao_foto_tela.mjs?v=c6172b0';
-import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=c6172b0';
-import { avisoIaHtml, cfCabecalho, guiaHtml } from './citacao_foto_passos.mjs?v=c6172b0';
-import { logoHtml } from '../marca/logo.mjs?v=c6172b0';
-import { esperaTela } from './espera_tela.mjs?v=c6172b0';
-import { menuMais } from './mais_menu.mjs?v=c6172b0';
-import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=c6172b0';
-import { normalizarCor } from './cor_citacao.mjs?v=c6172b0';
-import { seletorCorHtml } from './cor_citacao_tela.mjs?v=c6172b0';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=3dde2ac';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=3dde2ac';
+import * as D from './dados.js?v=3dde2ac';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=3dde2ac';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=3dde2ac';
+import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=3dde2ac';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=3dde2ac';
+import { animacoesLigadas } from './animacoes.mjs?v=3dde2ac';
+import { sonsLigados } from './sons.mjs?v=3dde2ac';
+import { esc } from './ui.js?v=3dde2ac';
+import { revisaoBloco } from './revisao.js?v=3dde2ac';
+import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=3dde2ac';
+export { cfFinoAberto } from './citacao_foto_tela.mjs?v=3dde2ac';
+import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=3dde2ac';
+import { avisoIaHtml, cfCabecalho, guiaHtml } from './citacao_foto_passos.mjs?v=3dde2ac';
+import { logoHtml } from '../marca/logo.mjs?v=3dde2ac';
+import { esperaTela } from './espera_tela.mjs?v=3dde2ac';
+import { menuMais } from './mais_menu.mjs?v=3dde2ac';
+import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=3dde2ac';
+import { normalizarCor } from './cor_citacao.mjs?v=3dde2ac';
+import { seletorCorHtml } from './cor_citacao_tela.mjs?v=3dde2ac';
 
 // #1324: o campo de data (ex.: "Quero terminar até") abre o seletor ao clique ou toque em qualquer ponto dele.
 // showPicker() pede o seletor nativo; sem ele (ou se o navegador recusar), o campo só ganha o foco, como antes. Rótulo e teclado não mudam.
@@ -34,14 +34,14 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const c = e.target && e.target.closest ? e.target.closest('input[type="date"].lcdin') : null;
   if (c && !c.disabled && !c.readOnly) abrirSeletorData(c);
 });
-import * as R from './roteiro_rascunho.mjs?v=c6172b0';
-import { LUGAR_OK } from './falha_codigo.mjs?v=c6172b0';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=c6172b0';
-import { ESPECIES } from '../../pets/especies.mjs?v=c6172b0';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=c6172b0';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=c6172b0';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=c6172b0';
-import { VERSAO_APP } from './versoes.mjs?v=c6172b0';
+import * as R from './roteiro_rascunho.mjs?v=3dde2ac';
+import { LUGAR_OK } from './falha_codigo.mjs?v=3dde2ac';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=3dde2ac';
+import { ESPECIES } from '../../pets/especies.mjs?v=3dde2ac';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=3dde2ac';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=3dde2ac';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=3dde2ac';
+import { VERSAO_APP } from './versoes.mjs?v=3dde2ac';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -246,6 +246,7 @@ const URL_CAPA = /^https:\/\/covers\.openlibrary\.org\/[\w\-./]+(\?default=false
 const URL_CAPA_GOOGLE = /^https:\/\/books\.google\.com\/books\/content\?[\w\-=&.%]+$/;
 export const capaReal = (l) => (l && typeof l.capa === 'string' && (URL_CAPA.test(l.capa) || URL_CAPA_GOOGLE.test(l.capa)) ? l.capa : null);
 const capaImg = (l) => (capaReal(l) ? `<img class="capa-img" src="${esc(URL_CAPA.test(capaReal(l)) ? capaReal(l).replace(/\?default=false$/, '') + '?default=false' : capaReal(l))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : '');
+const capaTexto = l => `<span class="capa-texto"><b>${esc(l.titulo.toUpperCase())}</b>${l.autor ? `<em>${esc(l.autor)}</em>` : ''}</span>`;
 export const capaMini = (id, w = 46, h = 64, l = null) => `<span class="capa-mini${capaReal(l) ? ' com-foto' : ''}" style="width:${w}px;height:${h}px;background:${corDe(id)}">${capaReal(l) ? `<span class="espera-fk mini" aria-hidden="true">${BARRAS_FK}</span>` : ''}${capaImg(l)}</span>`;
 
 export function dadosCartucho(E, r, textos) {
@@ -578,7 +579,7 @@ export function estante(E, { filtro = 'todos', busca = '', vista = 'capas', orde
     ${forma === 'web' ? `<div class="seg vistas">${['capas', 'tabela'].map((k) => `<button aria-pressed="${vista === k}" data-acao="vista" data-arg="${k}">${esc(t('app.estante.vista_' + k))}</button>`).join('')}</div>` : ''}</div>
     ${filtro === 'desejo' && E.fonte === 'banco' ? `<div class="linha" style="gap:8px;margin:8px 0"><input class="lcdin" data-campo="desejo_titulo" aria-label="${esc(t('app.desejos.placeholder'))}" maxlength="200" style="flex:1" placeholder="${esc(t('app.desejos.placeholder'))}" autocomplete="off"><button class="btn sm" data-acao="desejo_add">${esc(t('app.desejos.adicionar'))}</button></div>` : ''}
     ${!mostrar.length ? vazio('estante', '#8f82ff', t('app.estante.vazio')) : forma === 'web' && vista === 'tabela' ? tabelaEstante(E, mostrar, ordem, dir, sel)
-      : `<div class="capas">${mostrar.map((l) => `<button class="capa" data-acao="livro" data-arg="${l.livro_id}" aria-label="${esc(l.titulo + (l.autor ? ' — ' + l.autor : ''))}"><div class="c${capaReal(l) ? ' com-foto' : ''}" style="background:${corDe(l.livro_id)}">${capaImg(l)}<span>${esc(l.titulo.toUpperCase())}<em>${esc(l.autor)}</em></span>${l.status === 'lendo' ? `<i class="prog" style="width:${Math.round((l.progresso || 0) * 100)}%"></i>` : ''}</div>${selo(l)}<span class="dica" aria-hidden="true"><b>${esc(l.titulo.toUpperCase())}</b>${l.autor ? `<i>${esc(l.autor)}</i>` : ''}</span></button>`).join('')}</div>${mostrar.some(capaReal) ? `<p class="fraco credito-capas">${esc(t('app.capas.credito'))} <a href="https://openlibrary.org" target="_blank" rel="noopener noreferrer">Open Library</a></p>` : ''}`}
+      : `<div class="capas">${mostrar.map((l) => `<button class="capa" data-acao="livro" data-arg="${l.livro_id}" aria-label="${esc(l.titulo + (l.autor ? ' — ' + l.autor : ''))}"><div class="c${capaReal(l) ? ' com-foto' : ''}" style="background:${corDe(l.livro_id)}">${capaImg(l)}${capaTexto(l)}${l.status === 'lendo' ? `<i class="prog" style="width:${Math.round((l.progresso || 0) * 100)}%"></i>` : ''}</div>${selo(l)}<span class="dica" aria-hidden="true"><b>${esc(l.titulo.toUpperCase())}</b>${l.autor ? `<i>${esc(l.autor)}</i>` : ''}</span></button>`).join('')}</div>${mostrar.some(capaReal) ? `<p class="fraco credito-capas">${esc(t('app.capas.credito'))} <a href="https://openlibrary.org" target="_blank" rel="noopener noreferrer">Open Library</a></p>` : ''}`}
     </div>
   </div>`;
 }
@@ -1081,7 +1082,7 @@ export function novoAdicionarFolha(E, novo) {
     <label class="busca">${icone('estante', '#c9c2ff')}<input data-campo="novo_busca" aria-label="${esc(t('app.novo.buscar'))}" placeholder="${esc(t('app.novo.buscar'))}" value="${esc(novo.busca)}" autocomplete="off"></label>
     <div class="busca-livros-resultados">
     <div class="linha esp"><p class="rot">${esc(t(novo.busca ? 'app.novo.resultados' : 'app.novo.da_estante'))}</p>${novo.roteiro ? '' : `<span class="rot amarelo">${esc(t('app.novo.n_livros_cx', { n: num(novo.livros.length) }, novo.livros.length))}</span>`}</div>
-    <div class="capas">${lista.slice(0, 9).map((l) => { const on = novo.livros.some((x) => x.id === l.id); return `<button class="capa${on ? ' marcada' : ''}" ${novo.roteiro ? 'data-acao="rot_add_livro"' : 'data-acao="escolher"'} data-arg="${esc(l.id)}"${novo.roteiro ? '' : ` aria-pressed="${on}"`}><div class="c" style="background:${corDe(l.id)}"><span>${esc(l.titulo.toUpperCase())}<em>${esc(l.autor)}</em></span></div>${on ? '<span class="selo" style="background:#4fae32">✓</span>' : ''}</button>`; }).join('')}</div>
+    <div class="capas">${lista.slice(0, 9).map((l) => { const on = novo.livros.some((x) => x.id === l.id); return `<button class="capa${on ? ' marcada' : ''}" ${novo.roteiro ? 'data-acao="rot_add_livro"' : 'data-acao="escolher"'} data-arg="${esc(l.id)}"${novo.roteiro ? '' : ` aria-pressed="${on}"`}><div class="c" style="background:${corDe(l.id)}">${capaTexto(l)}</div>${on ? '<span class="selo" style="background:#4fae32">✓</span>' : ''}</button>`; }).join('')}</div>
     ${adicionarLivroCartao(E, novo)}
     ${E.fonte === 'banco' && novo.tipo === 'estudo' && novo.item ? `<section class="cartao"><p class="rot">${esc(t('app.novo.item_titulo'))}</p><p class="fraco">${esc(t('app.novo.item_texto'))}</p>
       <div class="seg">${['apostila', 'lista', 'artigo'].map((f) => `<button aria-pressed="${novo.item.forma === f}" data-acao="item_forma" data-arg="${f}">${esc(t('app.forma.' + f))}</button>`).join('')}</div>

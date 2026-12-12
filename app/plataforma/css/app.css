@@ -60,8 +60,9 @@ main::-webkit-scrollbar{display:none}
 .capa .c{position:relative;width:96px;height:130px;border-radius:4px 7px 7px 4px;box-shadow:3px 3px 0 rgba(0,0,0,.35);overflow:hidden;text-align:left}
 .capa .c::before{content:'';position:absolute;left:5px;top:0;bottom:0;width:2px;background:rgba(0,0,0,.2)}
 .capa .c::after{content:'';position:absolute;left:12px;right:7px;top:10px;height:2px;background:#fff;opacity:.6}
-.capa .c span{position:absolute;left:10px;right:5px;bottom:7px;padding:4px 5px;border-radius:3px;background:rgba(20,18,46,.78);font:8px/1.25 var(--pixel);color:#fff}
-.capa .c span em{display:block;margin-top:3px;font:8px var(--corpo);font-style:normal;color:#e2deff}
+.capa .c .capa-texto{position:absolute;left:10px;right:5px;bottom:7px;max-height:calc(100% - 21px);overflow:hidden;padding:4px 5px;border-radius:3px;background:rgba(20,18,46,.78);font:8px/1.25 var(--pixel);color:#fff}
+.capa-texto b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere;font-weight:inherit}
+.capa-texto em{display:block;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:8px var(--corpo);font-style:normal;color:#e2deff}
 /* Título e autor ao passar o mouse ou focar (#628): as capas nem sempre deixam ler o nome. Só onde há mouse. */
 .capa .dica{display:none;position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);z-index:30;width:max-content;min-width:120px;max-width:240px;padding:9px 12px;border-radius:7px;background:#3f3935;color:#fff;box-shadow:0 3px 10px rgba(0,0,0,.35);text-align:left;pointer-events:none}
 .capa .dica b{display:block;font:10px/1.35 var(--pixel);letter-spacing:.08em;overflow-wrap:anywhere}
@@ -627,8 +628,8 @@ blockquote.citacao p{margin:0}
   .mural-grade .papel{margin:0}
   .estat .par:has(>:nth-child(3)){grid-template-columns:repeat(3,1fr)}
   .roteiro>.linha>.btn{flex:0 0 auto!important}
-  .capa .c span{font-size:9px;padding:5px 6px}
-  .capa .c span em{font-size:9px}
+  .capa .c .capa-texto{font-size:9px;padding:5px 6px}
+  .capa .c .capa-texto em{font-size:9px}
   .painel .par:first-child{grid-template-columns:1.15fr 1fr}
   .barras span{max-width:34px}
   .vazio{padding:60px 24px}
@@ -640,7 +641,7 @@ blockquote.citacao p{margin:0}
 
 /* capa real do Open Library (#506): a imagem cobre a capa gerada; sem ela (ou se falhar) vale a capa gerada */
 .capa-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;background:#14122e}
-.capa .c.com-foto span,.capa .c.com-foto::after{display:none}
+.capa .c.com-foto .capa-texto,.capa .c.com-foto::after{display:none}
 .capa .c.com-foto::before{z-index:2}
 .capa .c.com-foto .prog{z-index:3}
 .capa-mini{position:relative;overflow:hidden}
