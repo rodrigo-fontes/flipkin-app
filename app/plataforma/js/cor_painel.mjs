@@ -1,10 +1,10 @@
 // Painel "Outra cor" (#1470): seletor de cor próprio, no lugar do input type=color (que não abre no iPhone).
 // Hex editável, grade de 24 cores, quadrado de saturação/brilho e barra de matiz (role=slider), tudo em português claro.
-// Enquanto aberto, a prévia é LOCAL (só a fita e a amostra); nada é gravado até "Usar esta cor".
-import { t } from './textos.js?v=043dc5c';
-import { esc } from './ui.js?v=043dc5c';
-import { normalizarCor } from './cor_citacao.mjs?v=043dc5c';
-import { GRADE, hsvParaHex, hexParaHsv, teclaQuadrado, teclaMatiz, pontoQuadrado, pontoMatiz } from './cor_hsv.mjs?v=043dc5c';
+// Enquanto aberto, a prévia é LOCAL (só a fita e a amostra); nada é gravado até "OK" (e "Cancelar" descarta a prévia).
+import { t } from './textos.js?v=6b8c0a5';
+import { esc } from './ui.js?v=6b8c0a5';
+import { normalizarCor } from './cor_citacao.mjs?v=6b8c0a5';
+import { GRADE, hsvParaHex, hexParaHsv, teclaQuadrado, teclaMatiz, pontoQuadrado, pontoMatiz } from './cor_hsv.mjs?v=6b8c0a5';
 
 const K = 'app.mural.cor_painel.';
 const HEX = /^#[0-9a-f]{6}$/i;
@@ -13,7 +13,7 @@ export const nomeTom = (c) => t(K + 'tom', { matiz: t(K + 'matiz.' + c.matiz), t
 export function painelHtml() {
   const grade = GRADE.map((c) => `<button class="cp-pr" style="background:${c.hex}" data-acao="cor_pronta" data-arg="${c.hex}" aria-label="${esc(nomeTom(c))}" aria-pressed="false"></button>`).join('');
   return `<div class="cp" role="region" aria-labelledby="cpTit" data-cor-painel hidden>
-    <div class="cp-topo"><button class="cp-voltar" data-acao="cor_voltar">‹ ${esc(t(K + 'voltar'))}</button><h4 id="cpTit">${esc(t(K + 'titulo'))}</h4></div>
+    <div class="cp-topo"><h4 id="cpTit">${esc(t(K + 'titulo'))}</h4></div>
     <div class="cp-cols"><div>
       <div class="cp-linha"><div class="cp-amo" data-cp="amo" role="img" aria-label="${esc(t(K + 'previa'))}"></div>
         <div class="cp-campo"><label for="cpHex">${esc(t(K + 'hex_rotulo'))}</label><input id="cpHex" class="cp-hex" data-cp="hex" maxlength="7" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="cpMsg"></div></div>
@@ -59,7 +59,7 @@ export function abrirPainel(raiz, acao, abriu) {
   const cor = normalizarCor(corAtualDe(raiz)).hex;
   P = { raiz, acao, hsv: hexParaHsv(cor), txt: cor, forcar: false, ajustada: null, abriu, digitando: false, prs: [...raiz.querySelectorAll('.cp-pr')] };
   fileira.hidden = true; painel.hidden = false; pintar();
-  const v = raiz.querySelector('.cp-voltar'); if (v && v.focus) v.focus();
+  const v = raiz.querySelector('.cp-usar'); if (v && v.focus) v.focus();
 }
 export function fecharPainel() {
   if (!P) return; const { raiz, abriu } = P; P = null;

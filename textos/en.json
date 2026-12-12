@@ -1210,9 +1210,8 @@
       "cor_dica": "Tap Pick another color to pick any color. Very light or dark colors are adjusted so they stay visible.",
       "mural_bloco": "Wall",
       "cor_painel": {
-        "voltar": "Back",
         "titulo": "Other color",
-        "usar": "Use this color",
+        "usar": "OK",
         "cancelar": "Cancel",
         "hex_rotulo": "Color code",
         "hex_invalido": "Invalid color. Use 6 letters or numbers, like #7a5cff.",
@@ -2500,7 +2499,7 @@
         },
         "u_opcoes": {
           "t": "Options: color",
-          "d": "Tap ⋯ on a quote to see its text and pick the tape color: yellow, green, pink, blue or Pick another color. The color changes right away and is saved in the background: Saving… appears, then Color saved with Undo for 5 seconds; if saving fails, the color goes back and you can Try again. In Pick another color, pick one of the 24 ready-made colors, drag on the square and the hue bar (or use the arrow keys) or type the code, like #7a5cff; the tape shows a live preview and nothing is saved until you tap Use this color. Cancel or Back discard it, and so does Esc. Colors that are too light or too dark are adjusted to stay readable, and the notice shows the chosen and the adjusted color side by side. The Delete quote button is always visible at the bottom of the sheet."
+          "d": "Tap ⋯ on a quote to see its text and pick the tape color: yellow, green, pink, blue or Pick another color. The color changes right away and is saved in the background: Saving… appears, then Color saved with Undo for 5 seconds; if saving fails, the color goes back and you can Try again. In Pick another color, pick one of the 24 ready-made colors, drag on the square and the hue bar (or use the arrow keys) or type the code, like #7a5cff; the tape shows a live preview and nothing changes until you tap OK, which applies the color and goes back. Cancel discards the preview and goes back without changing the color, and so does Esc. Colors that are too light or too dark are adjusted to stay readable, and the notice shows the chosen and the adjusted color side by side. The Delete quote button is always visible at the bottom of the sheet."
         },
         "u_apagar": {
           "t": "Delete",

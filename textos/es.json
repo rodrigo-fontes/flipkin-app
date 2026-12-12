@@ -1210,9 +1210,8 @@
       "cor_dica": "Toca Elegir otro color para elegir cualquier color. Los colores muy claros u oscuros se ajustan para seguir visibles.",
       "mural_bloco": "Mural",
       "cor_painel": {
-        "voltar": "Volver",
         "titulo": "Otro color",
-        "usar": "Usar este color",
+        "usar": "OK",
         "cancelar": "Cancelar",
         "hex_rotulo": "Código del color",
         "hex_invalido": "Color no válido. Usa 6 letras o números, como #7a5cff.",
@@ -2500,7 +2499,7 @@
         },
         "u_opcoes": {
           "t": "Opciones: color",
-          "d": "Toca ⋯ en una cita para ver el texto y elegir el color de la cinta: amarillo, verde, rosa, azul u Elegir otro color. El color cambia al instante y se guarda en segundo plano: aparece Guardando… y luego Color guardado, con Deshacer durante 5 segundos; si no se puede guardar, el color vuelve y puedes Intentar de nuevo. En Elegir otro color, elige uno de los 24 colores listos, arrastra en el cuadrado y en la barra de matiz (o usa las flechas del teclado) o escribe el código, como #7a5cff; la cinta muestra la vista previa en vivo y no se guarda nada hasta tocar Usar este color. Cancelar o Volver lo descartan, y Esc también. Los colores demasiado claros u oscuros se ajustan para que se lean bien, y el aviso muestra el elegido y el ajustado lado a lado. El botón Eliminar cita queda siempre visible al pie de la hoja."
+          "d": "Toca ⋯ en una cita para ver el texto y elegir el color de la cinta: amarillo, verde, rosa, azul u Elegir otro color. El color cambia al instante y se guarda en segundo plano: aparece Guardando… y luego Color guardado, con Deshacer durante 5 segundos; si no se puede guardar, el color vuelve y puedes Intentar de nuevo. En Elegir otro color, elige uno de los 24 colores listos, arrastra en el cuadrado y en la barra de matiz (o usa las flechas del teclado) o escribe el código, como #7a5cff; la cinta muestra la vista previa en vivo y no cambia nada hasta tocar OK, que aplica el color y vuelve. Cancelar descarta la vista previa y vuelve sin cambiar el color, y Esc también. Los colores demasiado claros u oscuros se ajustan para que se lean bien, y el aviso muestra el elegido y el ajustado lado a lado. El botón Eliminar cita queda siempre visible al pie de la hoja."
         },
         "u_apagar": {
           "t": "Eliminar",

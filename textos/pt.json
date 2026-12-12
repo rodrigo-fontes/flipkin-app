@@ -1210,9 +1210,8 @@
       "cor_dica": "Toque em Escolher outra cor para escolher qualquer cor. Cores muito claras ou escuras são ajustadas para continuar visíveis.",
       "mural_bloco": "Mural",
       "cor_painel": {
-        "voltar": "Voltar",
         "titulo": "Outra cor",
-        "usar": "Usar esta cor",
+        "usar": "OK",
         "cancelar": "Cancelar",
         "hex_rotulo": "Código da cor",
         "hex_invalido": "Cor inválida. Use 6 letras ou números, como #7a5cff.",
@@ -2500,7 +2499,7 @@
         },
         "u_opcoes": {
           "t": "Opções: cor",
-          "d": "Toque em ⋯ numa citação para ver o texto e escolher a cor da fita: amarelo, verde, rosa, azul ou Escolher outra cor. A cor muda na hora e é guardada em segundo plano: aparece Salvando… e depois Cor salva, com Desfazer por 5 segundos; se não der para salvar, a cor volta e você pode Tentar de novo. Em Escolher outra cor, escolha uma das 24 cores prontas, arraste no quadrado e na barra de matiz (ou use as setas do teclado) ou digite o código, como #7a5cff; a fita mostra a prévia ao vivo e nada é guardado até tocar em Usar esta cor. Cancelar ou Voltar descartam, e Esc também. Cores muito claras ou escuras são ajustadas para continuar legíveis, e o aviso mostra a escolhida e a ajustada lado a lado. O botão Excluir citação fica sempre visível no pé da folha."
+          "d": "Toque em ⋯ numa citação para ver o texto e escolher a cor da fita: amarelo, verde, rosa, azul ou Escolher outra cor. A cor muda na hora e é guardada em segundo plano: aparece Salvando… e depois Cor salva, com Desfazer por 5 segundos; se não der para salvar, a cor volta e você pode Tentar de novo. Em Escolher outra cor, escolha uma das 24 cores prontas, arraste no quadrado e na barra de matiz (ou use as setas do teclado) ou digite o código, como #7a5cff; a fita mostra a prévia ao vivo e nada muda até tocar em OK, que aplica a cor e volta. Cancelar descarta a prévia e volta sem mudar a cor, e Esc também. Cores muito claras ou escuras são ajustadas para continuar legíveis, e o aviso mostra a escolhida e a ajustada lado a lado. O botão Excluir citação fica sempre visível no pé da folha."
         },
         "u_apagar": {
           "t": "Excluir",
