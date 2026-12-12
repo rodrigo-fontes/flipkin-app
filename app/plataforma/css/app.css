@@ -239,6 +239,7 @@ body:has(.abrindo:not(.espera-tela)) .registrar,body:has(#cad) .registrar{displa
 .oculto{display:none!important}
 
 .dica-retro{position:absolute;z-index:32;max-width:250px;animation:dicaEntra .25s steps(3)}
+.dica-retro.sem-toque,.dica-retro.sem-toque *{pointer-events:none}   /* #1515 */
 .dica-retro .caixa{background:#ffd23f;color:#1d1b3a;border:2px solid #1d1b3a;border-radius:6px;box-shadow:4px 4px 0 #e85a3c;padding:9px 11px;font:600 13px/1.4 var(--voz)}
 .dica-retro .caixa b{display:block;font:400 11px var(--pixel);letter-spacing:.1em;margin-bottom:3px}
 .dica-retro .seta{position:absolute;width:18px;height:12px;background:#1d1b3a;animation:dicaPisca 1s steps(1) infinite}

@@ -605,7 +605,7 @@ function ligarComCartucho() {
 const inerte = (e) => {
   if (!emTroca && tracaLigada) return;
   const t = e.target;
-  if (!t || !t.closest || !t.closest('#stage') || t.closest('#boot') || (!emTroca && t.closest('#sLiga, #cartucho'))) return;
+  if (!t || !t.closest || !t.closest('#stage') || t.closest('#boot') || (!emTroca && t.closest('#sLiga, #cartucho, .mesa .aa'))) return;   // #1515: com o pet desligado (sem pilhas) as pilhas da mesa ainda respondem
   e.stopImmediatePropagation(); e.preventDefault();
 };
 addEventListener('click', inerte, true);

@@ -2,10 +2,10 @@
 // no git deste repositório desde a #254; nasceu do roteiro-de-leitura-bot) carregada dentro do app.
 // Sem pilhas, ele abre de costas, com as 4 pilhas AA na mesa; tocar nelas põe uma de cada vez, a tampa fecha devagar e ele
 // desvira (virarConsole, a animação dele), desligado. O switch OFF/ON dele liga (acorda) e desliga (hiberna) o pet.
-import * as D from './dados.js?v=1a1ccdf';
-import { animacaoPilhas } from './animacao_pilhas.mjs?v=1a1ccdf';
-import { t } from './textos.js?v=1a1ccdf';
-import { $, esc, espera, dica, tirarDica, som } from './ui.js?v=1a1ccdf';
+import * as D from './dados.js?v=74d006e';
+import { animacaoPilhas } from './animacao_pilhas.mjs?v=74d006e';
+import { t } from './textos.js?v=74d006e';
+import { $, esc, espera, dica, tirarDica, som } from './ui.js?v=74d006e';
 
 const CSS_PILHAS = `
 .game .costas .tampa{transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity .6s}
@@ -30,8 +30,8 @@ const CSS_PILHAS = `
 .compart .aa.invertida{transform:rotate(180deg)}`;
 const pilhaHTML = () => `<div class="aa" role="button" tabindex="0" aria-label="${esc(t('app.pilhas.pilha'))}"><span class="rot"><b>AA</b><i></i><span>FLIPKIN 1.5V</span></span><span class="base"></span></div>`;
 
-import { esperaTela } from './espera_tela.mjs?v=1a1ccdf';
-import { situacaoConsole, definirSituacao, aoCarregar } from './console_carga.mjs?v=1a1ccdf';
+import { esperaTela } from './espera_tela.mjs?v=74d006e';
+import { situacaoConsole, definirSituacao, aoCarregar } from './console_carga.mjs?v=74d006e';
 let f = null, cena = null, ctx = null;   // ctx: { E, salvar, mudou, voltar }
 export function iniciarConsole(contexto) {
   ctx = contexto;
@@ -43,7 +43,7 @@ let consoleRecarregando = () => {};
 let linguaEnviada = '', enviarLingua = () => {};
 function criarConsole() {
   if (f || !ctx) return;
-  f = document.createElement('iframe'); f.className = 'console carregando'; f.title = t('app.abas.console'); f.src = new URL('../console/index.html?v=1a1ccdf', import.meta.url);
+  f = document.createElement('iframe'); f.className = 'console carregando'; f.title = t('app.abas.console'); f.src = new URL('../console/index.html?v=74d006e', import.meta.url);
   // #1138: pronto só depois do load e com a página do console rodando; falha (ou demora demais) mostra mensagem.
   const marcar = (sit) => { if (situacaoConsole() === sit) return; definirSituacao(sit); document.body.classList.toggle('console-pronto', sit === 'pronto'); document.body.classList.toggle('console-falhou', sit === 'falhou'); pintarEspera(); if (ctx) ctx.mudou(sit === 'falhou' ? 'falhou' : 'carga'); };
   definirSituacao('carregando'); document.body.classList.remove('console-pronto', 'console-falhou');
@@ -147,6 +147,13 @@ function costasSemAnimar() {
   jogo.style.transition = 'none'; jogo.classList.add('verso', 'plano'); d.getElementById('stage').classList.add('de-costas');
   d.getElementById('costas').setAttribute('aria-hidden', 'false'); void jogo.offsetWidth; jogo.style.transition = '';
 }
+// #1515: o compartimento só tem tamanho com o console de costas; medido de frente (display:none), as pilhas ficavam com 0 px e sumiam.
+function medirPilhas(d, comp) {
+  const v = comp.children[0].getBoundingClientRect();
+  if (!v.width || !v.height) return false;
+  d.querySelectorAll('.aa').forEach((b) => { b.style.width = v.width + 'px'; b.style.height = v.height + 'px'; });
+  return true;
+}
 function montar(dentro) {
   const d = f.contentDocument, jogo = d.querySelector('.game');
   if (!d.getElementById('cssPilhas')) { const st = d.createElement('style'); st.id = 'cssPilhas'; st.textContent = CSS_PILHAS; d.head.append(st); }
@@ -156,8 +163,7 @@ function montar(dentro) {
   let mesa = d.querySelector('.mesa'); if (!mesa) { mesa = d.createElement('div'); mesa.className = 'mesa'; d.getElementById('stage').append(mesa); }
   if (!dentro && !mesa.children.length && !comp.querySelector('.aa')) mesa.innerHTML = pilhaHTML().repeat(4);
   if (dentro && !comp.querySelector('.aa')) [...comp.children].forEach((v, i) => { v.innerHTML = pilhaHTML(); v.firstChild.classList.toggle('invertida', i % 2 === 1); });
-  const v = comp.children[0].getBoundingClientRect();
-  d.querySelectorAll('.aa').forEach((b) => { b.style.width = v.width + 'px'; b.style.height = v.height + 'px'; });
+  medirPilhas(d, comp);
   mesa.querySelectorAll('.aa').forEach((b) => { b.onclick = porPilhas; b.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') porPilhas(); }; });
   cena = { w: f.contentWindow, d, jogo, comp, mesa };
   return cena;
@@ -213,7 +219,28 @@ async function porPilhas() {
   }
   cena = null;
   ctx.mudou('pilhas');
-  dica(d.getElementById('sLiga'), `<b>${esc(t('app.pilhas.ligue_aqui'))}</b>${esc(t('app.pilhas.ligue_texto'))}`, 'baixo');
+  avisoLigue(d);
+  setTimeout(() => { if (d.querySelector && document.querySelector('.dica-retro.sem-toque')) avisoLigue(d); }, 150);   // #1515: reposiciona com o console já assentado
+}
+// #1515: o aviso "LIGUE AQUI" é só leitura: não intercepta o toque, e o switch continua tocável por baixo dele.
+function avisoLigue(d) {
+  const el = dica(d.getElementById('sLiga'), `<b>${esc(t('app.pilhas.ligue_aqui'))}</b>${esc(t('app.pilhas.ligue_texto'))}`, 'baixo');
+  if (el) { el.classList.add('sem-toque'); esconderNaAjuda(d, el); foraDoSwitch(d, el); }
+}
+// #1515: rede de segurança: se por qualquer motivo (console ainda assentando, tela pequena) o aviso cair sobre o switch, desce até logo abaixo dele.
+function foraDoSwitch(d, el) {
+  const s = d.getElementById('sLiga'), fr = f && f.getBoundingClientRect(); if (!s || !fr) return;
+  const sw = s.getBoundingClientRect(), a = el.getBoundingClientRect();
+  const base = sw.bottom + fr.top;
+  if (sw.width && a.left < sw.right + fr.left && a.right > sw.left + fr.left && a.top < base && a.bottom > sw.top + fr.top) el.style.top = (el.offsetTop + base + 16 - a.top) + 'px';
+}
+// #1515: o aviso mora na página, por cima do iframe: com o guia "Como usar o console" aberto ele esconderia o texto, então some e volta ao fechar.
+function esconderNaAjuda(d, el) {
+  const abrir = d.getElementById('ajudaConsoleAbrir'), guia = d.getElementById('ajudaConsole');
+  if (!abrir || !guia || abrir.dataset.aviso) return;
+  abrir.dataset.aviso = '1';
+  abrir.addEventListener('click', () => document.querySelectorAll('.dica-retro.sem-toque').forEach((x) => x.classList.add('oculto')), true);
+  guia.addEventListener('close', () => document.querySelectorAll('.dica-retro.sem-toque').forEach((x) => x.classList.remove('oculto')));
 }
 // Tirar as pilhas (depois da confirmação): o pet some; os dados ficam.
 export async function tirarPilhas() {
@@ -226,6 +253,7 @@ export async function tirarPilhas() {
   try {
     animacao.iniciar();
     if (!jogo.classList.contains('verso')) { w.virarConsole(); await animacao.esperar(1200); }
+    medirPilhas(d, comp);   // #1515: agora de costas, com tamanho
     await animacao.esperar(400); jogo.classList.add('abrindo'); som('solta'); await animacao.esperar(1100);
     for (const [i, vaga] of vagas.entries()) {
       const b = vaga.querySelector('.aa'); if (!b) continue;
@@ -238,11 +266,12 @@ export async function tirarPilhas() {
   } catch (erro) {
     if (!animacao.pulou(erro)) throw erro;
     for (const vaga of vagas) { const b = vaga.querySelector('.aa'); if (b) devolver(b); }
-    fecharTampaImediata(jogo); w.virarConsole(true);
+    fecharTampaImediata(jogo); w.virarConsole(true); medirPilhas(d, comp);
   } finally {
     animacao.encerrar(); jogo.classList.remove('abrindo'); atual.ocupado = false;
   }
   D.tirarPilhas(ctx.E); try { localStorage.removeItem('traca.ligada'); } catch (e) { /* */ } ctx.salvar();
+  desligarVivo(w);   // #1515: o console vivo também fica OFF (sem isso ele seguia "ligado" por dentro e o som se perdia ao recolocar)
   montar(false); ctx.mudou('tirou');
   dica(mesa, `<b>${esc(t('app.pilhas.sem_pilhas'))}</b>${esc(t('app.pilhas.dica_guardado'))}`, 'cima');
 }
@@ -312,4 +341,4 @@ export function relerEstadoDoConsole(motivo) {
   }
 }
 // O pet pequeno na tira de LCD do Painel usa o mesmo motor da tela de pontos.
-export { quadro, LARGURA } from '../../pets/motor.mjs?v=1a1ccdf';
+export { quadro, LARGURA } from '../../pets/motor.mjs?v=74d006e';
