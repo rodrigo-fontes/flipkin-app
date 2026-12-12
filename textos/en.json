@@ -2544,7 +2544,7 @@
         },
         "u_foto": {
           "t": "Step 1: the photo",
-          "d": "The first time, three cards show the steps (Photo, Mark the passage, Check); tap Got it to start. The [?] at the top of the step reopens the guide. Tap Take photo or Gallery: the photo is not kept anywhere. If the page already has a highlighted passage or a Kindle selection, it comes marked. If the reading is poor, a notice appears: tap New photo (page straight, close up, no glare) or Try with AI. The AI reads the marked passage by default, up to 5 quotes a day, only for people 18 or older. The first time, the Read the quote with AI? screen explains: only the crop of the passage goes to Google (a free service that may use the content to improve its products, including human review); keep fingers, background and names out. Tap Use AI (accepts and sends) or On device only (reads without sending anything); both count the same and neither is pre-selected. You can withdraw the consent in Settings, without affecting voice. If the AI fails or the daily limit is over, the app uses the device reading and tells you."
+          "d": "The first time, three cards show the steps (Photo, Mark the passage, Check); tap Got it to start. The [?] at the top of the step reopens the guide. Tap Take photo or Gallery: the photo is not kept anywhere. If the page already has a highlighted passage or a Kindle selection, it comes marked. If the reading is poor, a notice appears: tap New photo (page straight, close up, no glare) or Try with AI. The AI reads the marked passage by default, up to 5 quotes a day, only for people 18 or older. The first time, the Read the quote with AI? screen explains: only the crop of the passage goes to Google (a free service that may use the content to improve its products, including human review); keep fingers, background and names out. Without consent, tap Accept AI (consent is a separate step; then you send the crop) or Not now (reads only on your device, sending nothing, and the question does not come back by itself). You can withdraw the consent in Settings, without affecting voice. If the AI fails or the daily limit is over, the app uses the device reading and tells you."
         },
         "u_marcar": {
           "t": "Step 2: mark",
@@ -2746,9 +2746,9 @@
     "voz": {
       "falar": "Record with voice",
       "escrever": "I'd rather type",
-      "aviso": "The audio goes to Google only to become text. FlipKin does not keep the audio; Google keeps logs for up to 55 days to detect abuse, without using them for training.",
+      "aviso": "The audio goes to Google (Gemini) to generate the reply, and may be processed outside Brazil. Google handles the audio under its own rules.",
       "aceite_titulo": "To speak the note",
-      "aceite_texto": "We still need your consent for voice and AI. You can withdraw it anytime in Settings, and your text notes stay yours.",
+      "aceite_texto": "There are two consents, each with its own button. Each one shows what leaves the app.",
       "aceitar": "Accept and record",
       "gravando": "Recording",
       "pausado": "Paused",
@@ -2827,7 +2827,6 @@
       "ia_aviso_titulo": "Read the quote with AI?",
       "ia_aviso_texto": "If you use AI, I will send only the crop of the photo around the passage, so it can read the text. If the device has already read some text, it may go along (up to 1000 characters) as a hint. FlipKin does not keep the photo or the crop anywhere. This consent is only for this AI reading (not the voice one) and is for people 18 or older.",
       "ia_aviso_google": "We send the crop to Google (the free Gemini service, in the US). In that service, Google may use the content to improve its products, including human review. Keep fingers, background and names out of the photo.",
-      "ia_aviso_aceite": "By tapping Use AI, you state you are 18 or older and accept sending the crop to Google. You can withdraw any time in Settings. On device only reads without sending anything.",
       "ia_enviar": "Send the crop",
       "ia_aceitar_enviar": "Accept and send",
       "ia_enviando": "The AI is reading the crop…",
@@ -2892,7 +2891,6 @@
       "fino_fim_depois": "End one word later",
       "lista_c": "List",
       "ver_foto_c": "Photo",
-      "ia_usar": "Use AI",
       "ia_local": "On device only",
       "ia_fallback_limite": "The AI reading limit is over for today; using the device reading.",
       "ia_fallback_geral": "The AI could not read right now; using the device reading.",
@@ -2994,6 +2992,21 @@
       "confirmar": "Delete permanently",
       "feito": "Reading cycle undone",
       "desde": "Since {inicio}"
+    },
+    "oferta": {
+      "texto": "To use this feature we need your consent. {o_que} goes to Google (Gemini), which may process the data outside Brazil, only to generate the answer. Google handles this data under its own rules. There is a daily limit of uses. You can withdraw your consent whenever you want, in Settings.",
+      "o_que_voz": "Your audio",
+      "o_que_ia": "The text you write, your notes and quotes",
+      "o_que_foto": "The crop of the photo around the passage",
+      "guarda_voz": "We keep the text of the conversation for up to 90 days; the audio is not kept.",
+      "sem_voz": "Without consent, you write the note.",
+      "sem_ia": "Without consent, AI questions stay off.",
+      "sem_foto": "Without consent, the photo is read only on your device.",
+      "titulo_voz": "Voice consent",
+      "titulo_ia": "AI consent",
+      "aceitar_voz": "Accept voice",
+      "aceitar_ia": "Accept AI",
+      "agora_nao": "Not now"
     }
   },
   "avulso": {

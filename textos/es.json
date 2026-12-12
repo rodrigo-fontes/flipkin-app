@@ -2544,7 +2544,7 @@
         },
         "u_foto": {
           "t": "Paso 1: la foto",
-          "d": "La primera vez, tres tarjetas muestran los pasos (Foto, Marca el pasaje, Revisa); toca Entendido para empezar. El [?] arriba del paso reabre la guía. Toca Hacer foto o Galería: la foto no se guarda en ningún lugar. Si la página ya tiene un pasaje subrayado o una selección de Kindle, ya viene marcado. Si la lectura queda mala, aparece un aviso: toca Nueva foto (página recta, de cerca, sin reflejo) o Probar con la IA. La IA lee el pasaje marcado por defecto, hasta 5 citas por día, solo para mayores de 18 años. La primera vez, la pantalla ¿Leer la cita con IA? explica: solo va a Google el recorte del pasaje (servicio gratuito que puede usar el contenido para mejorar sus productos, incluida la revisión humana); evita dedos, fondo y nombres. Toca Usar IA (acepta y envía) o Solo en el aparato (lee sin enviar nada); los dos valen igual y ninguno viene marcado. Puedes retirar la aceptación en Ajustes, sin afectar la voz. Si la IA falla o el límite del día se acaba, la app usa la lectura del aparato y te avisa."
+          "d": "La primera vez, tres tarjetas muestran los pasos (Foto, Marca el pasaje, Revisa); toca Entendido para empezar. El [?] arriba del paso reabre la guía. Toca Hacer foto o Galería: la foto no se guarda en ningún lugar. Si la página ya tiene un pasaje subrayado o una selección de Kindle, ya viene marcado. Si la lectura queda mala, aparece un aviso: toca Nueva foto (página recta, de cerca, sin reflejo) o Probar con la IA. La IA lee el pasaje marcado por defecto, hasta 5 citas por día, solo para mayores de 18 años. La primera vez, la pantalla ¿Leer la cita con IA? explica: solo va a Google el recorte del pasaje (servicio gratuito que puede usar el contenido para mejorar sus productos, incluida la revisión humana); evita dedos, fondo y nombres. Sin la aceptación, toca Aceptar la IA (la aceptación es un paso aparte; luego envías el recorte) o Ahora no (lee solo en tu aparato, sin enviar nada, y la pregunta no vuelve sola). Puedes retirar la aceptación en Ajustes, sin afectar la voz. Si la IA falla o el límite del día se acaba, la app usa la lectura del aparato y te avisa."
         },
         "u_marcar": {
           "t": "Paso 2: marcar",
@@ -2746,9 +2746,9 @@
     "voz": {
       "falar": "Grabar con voz",
       "escrever": "Prefiero escribir",
-      "aviso": "El audio va a Google solo para convertirse en texto. FlipKin no guarda el audio; Google guarda registros hasta 55 días para detectar abusos, sin usarlos para entrenar.",
+      "aviso": "El audio va a Google (Gemini) para generar la respuesta y puede procesarse fuera de Brasil. Google trata el audio según sus propias reglas.",
       "aceite_titulo": "Para decir la nota",
-      "aceite_texto": "Falta tu consentimiento para la voz y la IA. Puedes retirarlo cuando quieras en Ajustes, y tus notas en texto siguen siendo tuyas.",
+      "aceite_texto": "Son dos aceptaciones, cada una con su botón. En cada una ves qué sale de la app.",
       "aceitar": "Aceptar y grabar",
       "gravando": "Grabando",
       "pausado": "En pausa",
@@ -2827,7 +2827,6 @@
       "ia_aviso_titulo": "¿Leer la cita con IA?",
       "ia_aviso_texto": "Si usas la IA, enviaré solo el recorte de la foto alrededor del pasaje, para que lea el texto. Si el aparato ya leyó algún texto, puede ir también (hasta 1000 caracteres), como pista. FlipKin no guarda la foto ni el recorte en ningún sitio. Esta aceptación es solo para esta lectura por IA (no la de la voz) y es para mayores de 18 años.",
       "ia_aviso_google": "Enviamos el recorte a Google (servicio gratuito de Gemini, en EE. UU.). En ese servicio, Google puede usar el contenido para mejorar sus productos, incluida la revisión humana. Evita dedos, fondo y nombres en la foto.",
-      "ia_aviso_aceite": "Al tocar en Usar IA, declaras ser mayor de 18 años y aceptas el envío del recorte a Google. Puedes retirarlo cuando quieras en Ajustes. Solo en el aparato lee sin enviar nada.",
       "ia_enviar": "Enviar el recorte",
       "ia_aceitar_enviar": "Aceptar y enviar",
       "ia_enviando": "La IA está leyendo el recorte…",
@@ -2892,7 +2891,6 @@
       "fino_fim_depois": "Terminar una palabra después",
       "lista_c": "Lista",
       "ver_foto_c": "Foto",
-      "ia_usar": "Usar IA",
       "ia_local": "Solo en el aparato",
       "ia_fallback_limite": "El límite de lecturas por IA se acabó por hoy; usando la lectura del aparato.",
       "ia_fallback_geral": "La IA no pudo leer ahora; usando la lectura del aparato.",
@@ -2994,6 +2992,21 @@
       "confirmar": "Borrar definitivamente",
       "feito": "Ciclo de lectura deshecho",
       "desde": "Desde {inicio}"
+    },
+    "oferta": {
+      "texto": "Para usar esta función hace falta tu aceptación. {o_que} va a Google (Gemini), que puede procesar los datos fuera de Brasil, solo para generar la respuesta. Google trata esos datos según sus propias reglas. Hay un límite de usos por día. Puedes retirar tu aceptación cuando quieras, en Ajustes.",
+      "o_que_voz": "Tu audio",
+      "o_que_ia": "El texto que escribas, tus notas y citas",
+      "o_que_foto": "El recorte de la foto alrededor del pasaje",
+      "guarda_voz": "Guardamos el texto de la conversación hasta 90 días; el audio no se guarda.",
+      "sem_voz": "Sin aceptación, escribes la nota.",
+      "sem_ia": "Sin aceptación, las preguntas con IA quedan desactivadas.",
+      "sem_foto": "Sin aceptación, la foto se lee solo en tu aparato.",
+      "titulo_voz": "Aceptación de la voz",
+      "titulo_ia": "Aceptación de la IA",
+      "aceitar_voz": "Aceptar la voz",
+      "aceitar_ia": "Aceptar la IA",
+      "agora_nao": "Ahora no"
     }
   },
   "avulso": {

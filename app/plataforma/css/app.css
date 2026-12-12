@@ -1674,3 +1674,8 @@ details>summary{min-height:44px;box-sizing:border-box;display:flex;align-items:c
 .capa-aviso{width:44px;height:44px;top:-11px;right:-11px;border:14px solid transparent;background-clip:padding-box;box-sizing:border-box}
 [data-aceite-inert]{visibility:hidden}   /* o que fica atrás do diálogo de aceite não aparece nem se mede: a tela atrás não compete com os botões do aceite (#1552) */
 .item>button.seta{flex:none;width:45px;min-width:45px;justify-content:center}
+/* #1446: oferta de aceite (foto e voz): um bloco por recurso, cada um com o seu botão */
+.cf-oferta p{margin:0 0 8px;font-size:15px;line-height:1.45}
+.voz-aceite{display:flex;flex-direction:column;gap:8px;padding:10px 0;border-top:1px dashed var(--borda,rgba(255,255,255,.2))}
+.voz-aceite p{margin:0;line-height:1.45}
+.voz-aceite .btn{min-height:44px;align-self:flex-start}

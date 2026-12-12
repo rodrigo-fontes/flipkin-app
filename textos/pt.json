@@ -2544,7 +2544,7 @@
         },
         "u_foto": {
           "t": "Passo 1: a foto",
-          "d": "Na primeira vez, três cartões mostram os passos (Foto, Marque o trecho, Confira); toque em Entendi para começar. O [?] no alto do passo reabre o guia. Toque em Tirar foto ou Galeria: a foto não fica guardada em lugar nenhum. Se a página já tiver um trecho grifado ou selecionado no Kindle, ele já vem marcado. Se a leitura ficar ruim, aparece um aviso: toque em Nova foto (página reta, de perto, sem reflexo) ou em Tentar com a IA. A IA lê o trecho marcado por padrão, até 5 citações por dia, só para maiores de 18 anos. Na primeira vez, a tela Ler a citação com IA? explica: vai só o recorte do trecho ao Google (serviço gratuito, que pode usar o conteúdo para melhorar seus produtos, inclusive com revisão humana); evite dedos, fundo e nomes. Toque em Usar IA (aceita e envia) ou em Só no aparelho (lê sem enviar nada); os dois valem igual e nenhum vem marcado. Você pode retirar o aceite em Ajustes, sem afetar a voz. Se a IA falhar ou o limite do dia acabar, o app usa a leitura do aparelho e avisa."
+          "d": "Na primeira vez, três cartões mostram os passos (Foto, Marque o trecho, Confira); toque em Entendi para começar. O [?] no alto do passo reabre o guia. Toque em Tirar foto ou Galeria: a foto não fica guardada em lugar nenhum. Se a página já tiver um trecho grifado ou selecionado no Kindle, ele já vem marcado. Se a leitura ficar ruim, aparece um aviso: toque em Nova foto (página reta, de perto, sem reflexo) ou em Tentar com a IA. A IA lê o trecho marcado por padrão, até 5 citações por dia, só para maiores de 18 anos. Na primeira vez, a tela Ler a citação com IA? explica: vai só o recorte do trecho ao Google (serviço gratuito, que pode usar o conteúdo para melhorar seus produtos, inclusive com revisão humana); evite dedos, fundo e nomes. Sem o aceite, toque em Aceitar a IA (o aceite é um passo à parte; depois você envia o recorte) ou em Agora não (lê só no aparelho, sem enviar nada, e a pergunta não volta sozinha). Você pode retirar o aceite em Ajustes, sem afetar a voz. Se a IA falhar ou o limite do dia acabar, o app usa a leitura do aparelho e avisa."
         },
         "u_marcar": {
           "t": "Passo 2: marcar",
@@ -2746,9 +2746,9 @@
     "voz": {
       "falar": "Gravar com voz",
       "escrever": "Prefiro escrever",
-      "aviso": "O áudio vai ao Google só para virar texto. O FlipKin não guarda o áudio; o Google guarda registros por até 55 dias para detectar abuso, sem usar para treinar.",
+      "aviso": "O áudio vai ao Google (Gemini) para gerar a resposta, e pode ser processado fora do Brasil. O Google trata o áudio conforme as regras dele.",
       "aceite_titulo": "Para falar a nota",
-      "aceite_texto": "Falta o seu aceite da voz e da IA. Você pode retirar quando quiser em Ajustes, e as notas em texto continuam suas.",
+      "aceite_texto": "São dois aceites, cada um com o seu botão. Em cada um você vê o que sai do app.",
       "aceitar": "Aceitar e gravar",
       "gravando": "Gravando",
       "pausado": "Pausado",
@@ -2827,7 +2827,6 @@
       "ia_aviso_titulo": "Ler a citação com IA?",
       "ia_aviso_texto": "Se você usar a IA, vou mandar só o recorte da foto em volta do trecho, para ela ler o texto. Se o aparelho já tiver lido algum texto, ele pode ir junto (até 1000 caracteres), como pista. O FlipKin não guarda a foto, nem o recorte, em lugar nenhum. Esse aceite é só para esta leitura por IA (não é o da voz) e vale para maiores de 18 anos.",
       "ia_aviso_google": "Enviamos o recorte ao Google (serviço gratuito do Gemini, nos EUA). Nesse serviço, o Google pode usar o conteúdo para melhorar seus produtos, inclusive com revisão humana. Evite dedos, fundo e nomes na foto.",
-      "ia_aviso_aceite": "Ao tocar em Usar IA, você declara ser maior de 18 anos e aceita o envio do recorte ao Google. Dá para retirar quando quiser em Ajustes. Só no aparelho lê sem enviar nada.",
       "ia_enviar": "Enviar o recorte",
       "ia_aceitar_enviar": "Aceitar e enviar",
       "ia_enviando": "A IA está lendo o recorte…",
@@ -2892,7 +2891,6 @@
       "fino_fim_depois": "Terminar uma palavra depois",
       "lista_c": "Lista",
       "ver_foto_c": "Foto",
-      "ia_usar": "Usar IA",
       "ia_local": "Só no aparelho",
       "ia_fallback_limite": "O limite de leituras por IA acabou por hoje; usando a leitura do aparelho.",
       "ia_fallback_geral": "A IA não conseguiu ler agora; usando a leitura do aparelho.",
@@ -2994,6 +2992,21 @@
       "confirmar": "Apagar definitivamente",
       "feito": "Ciclo desfeito",
       "desde": "Desde {inicio}"
+    },
+    "oferta": {
+      "texto": "Para usar essa funcionalidade é preciso o seu aceite. {o_que} vai ao Google (Gemini), que pode processar os dados fora do Brasil, só para gerar a resposta. O Google trata esses dados conforme as regras dele. Há um limite de usos por dia. Você pode retirar o aceite quando quiser, em Ajustes.",
+      "o_que_voz": "O seu áudio",
+      "o_que_ia": "O texto que você escrever, as suas notas e citações",
+      "o_que_foto": "O recorte da foto em volta do trecho",
+      "guarda_voz": "Guardamos o texto da conversa por até 90 dias; o áudio não fica conosco.",
+      "sem_voz": "Sem o aceite, você escreve a nota.",
+      "sem_ia": "Sem o aceite, as perguntas com IA ficam desligadas.",
+      "sem_foto": "Sem o aceite, a foto é lida só no seu aparelho.",
+      "titulo_voz": "Aceite da voz",
+      "titulo_ia": "Aceite da IA",
+      "aceitar_voz": "Aceitar a voz",
+      "aceitar_ia": "Aceitar a IA",
+      "agora_nao": "Agora não"
     }
   },
   "avulso": {
