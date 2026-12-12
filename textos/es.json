@@ -810,7 +810,7 @@
     },
     "tutorial": {
       "abrir": "Ayuda de esta pantalla",
-      "pular": "SALTAR",
+      "pular": "Omitir",
       "voltar": "Volver",
       "proximo": "SIGUIENTE ▶",
       "comecar": "¡EMPEZAR!",
@@ -2623,7 +2623,87 @@
         }
       },
       "abrir_admin": "Ayuda sobre las pestañas del panel",
-      "sair": "Salir"
+      "sair": "Salir",
+      "janela": {
+        "registro": {
+          "livro": {
+            "t": "Qué libro",
+            "d": "Toca el libro que leíste. \"Otro\" abre tu estante."
+          },
+          "pagina": {
+            "t": "Página o porcentaje",
+            "d": "Escribe la página en que paraste, o el porcentaje: los dos campos se mueven juntos."
+          },
+          "atalhos": {
+            "t": "Atajos",
+            "d": "Suma +10 páginas, o marca el libro como terminado."
+          },
+          "dia": {
+            "t": "Qué día fue",
+            "d": "Hoy, ayer u otro día: el registro va a la fecha elegida."
+          },
+          "acoes": {
+            "t": "Cronómetro y guardar",
+            "d": "Usa el cronómetro para medir el tiempo de lectura y guarda el registro."
+          }
+        },
+        "citacao_opcoes": {
+          "texto": {
+            "t": "La cita",
+            "d": "El texto aparece como se guardó; no se edita aquí."
+          },
+          "cor": {
+            "t": "Color de la cinta",
+            "d": "Elige el color de la cita en el mural, una lista o una tuya."
+          },
+          "apagar": {
+            "t": "Eliminar",
+            "d": "Elimina la cita. Pide confirmación antes."
+          }
+        },
+        "nova_nota": {
+          "livro": {
+            "t": "Libro de la nota",
+            "d": "Elige a qué libro pertenece la nota."
+          },
+          "texto": {
+            "t": "Tu nota",
+            "d": "Escribe la nota. Los botones de formato y el micrófono ayudan."
+          },
+          "salvar": {
+            "t": "Guardar",
+            "d": "Guarda la nota. Se activa cuando hay texto."
+          }
+        },
+        "cartucho_enviar": {
+          "codigo": {
+            "t": "Código",
+            "d": "Dale un código al cartucho para que quien lo reciba lo escriba."
+          },
+          "modo": {
+            "t": "Cómo enviar",
+            "d": "Elige el modo de envío del cartucho."
+          },
+          "enviar": {
+            "t": "Enviar",
+            "d": "Confirma y genera el envío."
+          }
+        },
+        "importar": {
+          "arquivo": {
+            "t": "Archivo",
+            "d": "Elige el archivo CSV con tus libros."
+          },
+          "previa": {
+            "t": "Vista previa",
+            "d": "Mira cuántos libros entran antes de confirmar."
+          },
+          "aplicar": {
+            "t": "Importar",
+            "d": "Confirma la importación; se puede deshacer después."
+          }
+        }
+      }
     },
     "cartucho_pg": {
       "neste": "EN ESTE PLAN",

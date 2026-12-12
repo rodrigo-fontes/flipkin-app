@@ -4,7 +4,7 @@ export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&a
 export const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Folha que sobe de baixo (registro, ficha do livro, nova citação, confirmações).
-export function abrirFolha(html) { const f = $('#folha'); f.innerHTML = '<div class="pega"></div>' + html; f.classList.add('on'); $('#veu').classList.add('on'); document.body.classList.add('folha-aberta'); f.focus(); }
+export function abrirFolha(html) { const f = $('#folha'); f.innerHTML = '<div class="pega"></div>' + html; f.classList.add('on'); $('#veu').classList.add('on'); document.body.classList.add('folha-aberta'); f.focus(); document.dispatchEvent(new Event('flipkin:folha')); }
 export function fecharFolha() { $('#folha').classList.remove('on'); $('#veu').classList.remove('on'); document.body.classList.remove('folha-aberta'); }
 export const folhaAberta = () => $('#folha').classList.contains('on');
 

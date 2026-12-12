@@ -810,7 +810,7 @@
     },
     "tutorial": {
       "abrir": "Help for this screen",
-      "pular": "SKIP",
+      "pular": "Skip",
       "voltar": "Back",
       "proximo": "NEXT ▶",
       "comecar": "LET’S GO!",
@@ -2623,7 +2623,87 @@
         }
       },
       "abrir_admin": "Help on panel tabs",
-      "sair": "Exit"
+      "sair": "Exit",
+      "janela": {
+        "registro": {
+          "livro": {
+            "t": "Which book",
+            "d": "Tap the book you read. \"Other\" opens your shelf."
+          },
+          "pagina": {
+            "t": "Page or percentage",
+            "d": "Type the page you stopped at, or the percentage: both fields move together."
+          },
+          "atalhos": {
+            "t": "Shortcuts",
+            "d": "Add +10 pages, or mark the book as finished."
+          },
+          "dia": {
+            "t": "Which day",
+            "d": "Today, yesterday or another day: the entry goes to the chosen date."
+          },
+          "acoes": {
+            "t": "Timer and save",
+            "d": "Use the timer to measure reading time and save to keep the entry."
+          }
+        },
+        "citacao_opcoes": {
+          "texto": {
+            "t": "The quote",
+            "d": "The text appears as saved; it is not edited here."
+          },
+          "cor": {
+            "t": "Tape color",
+            "d": "Pick the quote color on the wall, a ready one or your own."
+          },
+          "apagar": {
+            "t": "Delete",
+            "d": "Deletes the quote. It asks you to confirm first."
+          }
+        },
+        "nova_nota": {
+          "livro": {
+            "t": "Note book",
+            "d": "Choose which book the note belongs to."
+          },
+          "texto": {
+            "t": "Your note",
+            "d": "Write the note. The format buttons and the microphone help."
+          },
+          "salvar": {
+            "t": "Save",
+            "d": "Saves the note. It turns on once there is text."
+          }
+        },
+        "cartucho_enviar": {
+          "codigo": {
+            "t": "Code",
+            "d": "Give the cartridge a code for the receiver to type."
+          },
+          "modo": {
+            "t": "How to send",
+            "d": "Choose how the cartridge is sent."
+          },
+          "enviar": {
+            "t": "Send",
+            "d": "Confirms and creates the shipment."
+          }
+        },
+        "importar": {
+          "arquivo": {
+            "t": "File",
+            "d": "Choose the CSV file with your books."
+          },
+          "previa": {
+            "t": "Preview",
+            "d": "See how many books come in before confirming."
+          },
+          "aplicar": {
+            "t": "Import",
+            "d": "Confirms the import; you can undo it later."
+          }
+        }
+      }
     },
     "cartucho_pg": {
       "neste": "IN THIS PLAN",

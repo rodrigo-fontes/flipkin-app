@@ -810,7 +810,7 @@
     },
     "tutorial": {
       "abrir": "Ajuda desta tela",
-      "pular": "PULAR",
+      "pular": "Pular",
       "voltar": "Voltar",
       "proximo": "PRÓXIMO ▶",
       "comecar": "COMEÇAR!",
@@ -2623,7 +2623,87 @@
         }
       },
       "abrir_admin": "Ajuda sobre as abas do painel",
-      "sair": "Sair"
+      "sair": "Sair",
+      "janela": {
+        "registro": {
+          "livro": {
+            "t": "Qual livro",
+            "d": "Toque no livro que você leu. \"Outro\" abre a estante."
+          },
+          "pagina": {
+            "t": "Página ou porcentagem",
+            "d": "Digite a página em que parou, ou a porcentagem: os dois campos andam juntos."
+          },
+          "atalhos": {
+            "t": "Atalhos",
+            "d": "Some +10 páginas, ou marque o livro como terminado."
+          },
+          "dia": {
+            "t": "Que dia foi",
+            "d": "Hoje, ontem ou outro dia: o registro vai para a data escolhida."
+          },
+          "acoes": {
+            "t": "Cronômetro e salvar",
+            "d": "Use o cronômetro para medir o tempo de leitura e salve para guardar o registro."
+          }
+        },
+        "citacao_opcoes": {
+          "texto": {
+            "t": "A citação",
+            "d": "O texto aparece como foi guardado; ele não se edita aqui."
+          },
+          "cor": {
+            "t": "Cor da fita",
+            "d": "Escolha a cor da citação no mural, uma pronta ou outra sua."
+          },
+          "apagar": {
+            "t": "Excluir",
+            "d": "Apaga a citação. Pede confirmação antes."
+          }
+        },
+        "nova_nota": {
+          "livro": {
+            "t": "Livro da nota",
+            "d": "Escolha a qual livro a nota pertence."
+          },
+          "texto": {
+            "t": "Sua nota",
+            "d": "Escreva a nota. Os botões de formato e o microfone ajudam."
+          },
+          "salvar": {
+            "t": "Salvar",
+            "d": "Guarda a nota. Fica ativo quando há texto."
+          }
+        },
+        "cartucho_enviar": {
+          "codigo": {
+            "t": "Código",
+            "d": "Dê um código ao cartucho para quem recebe digitar."
+          },
+          "modo": {
+            "t": "Como enviar",
+            "d": "Escolha o modo de envio do cartucho."
+          },
+          "enviar": {
+            "t": "Enviar",
+            "d": "Confirma e gera o envio."
+          }
+        },
+        "importar": {
+          "arquivo": {
+            "t": "Arquivo",
+            "d": "Escolha o arquivo CSV com seus livros."
+          },
+          "previa": {
+            "t": "Prévia",
+            "d": "Veja quantos livros entram antes de confirmar."
+          },
+          "aplicar": {
+            "t": "Importar",
+            "d": "Confirma a importação; dá para desfazer depois."
+          }
+        }
+      }
     },
     "cartucho_pg": {
       "neste": "NESTE ROTEIRO",
