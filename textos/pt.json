@@ -3478,7 +3478,8 @@
     "entendendo": "🧠 Entendendo o que você pediu…",
     "anotando": "✍️ Anotando…",
     "guardando": "📚 Guardando…",
-    "cancelado": "Cancelado, nada foi gravado."
+    "cancelado": "Cancelado, nada foi gravado.",
+    "sem_pendente": "Essa pergunta já foi respondida ou venceu; nada foi refeito."
   },
   "automatico": {
     "folga_saldo": " Saldo: {saldo}.",

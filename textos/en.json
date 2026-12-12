@@ -3478,7 +3478,8 @@
     "entendendo": "🧠 Working out what you asked…",
     "anotando": "✍️ Writing it down…",
     "guardando": "📚 Saving…",
-    "cancelado": "Cancelled, nothing was saved."
+    "cancelado": "Cancelled, nothing was saved.",
+    "sem_pendente": "This question was already answered or has expired; nothing was redone."
   },
   "automatico": {
     "folga_saldo": " Balance: {saldo}.",
