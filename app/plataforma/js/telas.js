@@ -1,23 +1,23 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=fc2f20b';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=fc2f20b';
-import * as D from './dados.js?v=fc2f20b';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=fc2f20b';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=fc2f20b';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=fc2f20b';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=fc2f20b';
-import { animacoesLigadas } from './animacoes.mjs?v=fc2f20b';
-import { sonsLigados } from './sons.mjs?v=fc2f20b';
-import { esc } from './ui.js?v=fc2f20b';
-import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=fc2f20b';
-export { cfFinoAberto } from './citacao_foto_tela.mjs?v=fc2f20b';
-import { avisoIaHtml, cfCabecalho, guiaHtml } from './citacao_foto_passos.mjs?v=fc2f20b';
-import { logoHtml } from '../marca/logo.mjs?v=fc2f20b';
-import { esperaTela } from './espera_tela.mjs?v=fc2f20b';
-import { menuMais } from './mais_menu.mjs?v=fc2f20b';
-import { normalizarCor } from './cor_citacao.mjs?v=fc2f20b';
-import { seletorCorHtml } from './cor_citacao_tela.mjs?v=fc2f20b';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=6fb000c';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=6fb000c';
+import * as D from './dados.js?v=6fb000c';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=6fb000c';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=6fb000c';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=6fb000c';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=6fb000c';
+import { animacoesLigadas } from './animacoes.mjs?v=6fb000c';
+import { sonsLigados } from './sons.mjs?v=6fb000c';
+import { esc } from './ui.js?v=6fb000c';
+import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=6fb000c';
+export { cfFinoAberto } from './citacao_foto_tela.mjs?v=6fb000c';
+import { avisoIaHtml, cfCabecalho, guiaHtml } from './citacao_foto_passos.mjs?v=6fb000c';
+import { logoHtml } from '../marca/logo.mjs?v=6fb000c';
+import { esperaTela } from './espera_tela.mjs?v=6fb000c';
+import { menuMais } from './mais_menu.mjs?v=6fb000c';
+import { normalizarCor } from './cor_citacao.mjs?v=6fb000c';
+import { seletorCorHtml } from './cor_citacao_tela.mjs?v=6fb000c';
 
 // #1324: o campo de data (ex.: "Quero terminar até") abre o seletor ao clique ou toque em qualquer ponto dele.
 // showPicker() pede o seletor nativo; sem ele (ou se o navegador recusar), o campo só ganha o foco, como antes. Rótulo e teclado não mudam.
@@ -31,14 +31,14 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const c = e.target && e.target.closest ? e.target.closest('input[type="date"].lcdin') : null;
   if (c && !c.disabled && !c.readOnly) abrirSeletorData(c);
 });
-import * as R from './roteiro_rascunho.mjs?v=fc2f20b';
-import { LUGAR_OK } from './falha_codigo.mjs?v=fc2f20b';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=fc2f20b';
-import { ESPECIES } from '../../pets/especies.mjs?v=fc2f20b';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=fc2f20b';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=fc2f20b';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=fc2f20b';
-import { VERSAO_APP } from './versoes.mjs?v=fc2f20b';
+import * as R from './roteiro_rascunho.mjs?v=6fb000c';
+import { LUGAR_OK } from './falha_codigo.mjs?v=6fb000c';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=6fb000c';
+import { ESPECIES } from '../../pets/especies.mjs?v=6fb000c';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=6fb000c';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=6fb000c';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=6fb000c';
+import { VERSAO_APP } from './versoes.mjs?v=6fb000c';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';

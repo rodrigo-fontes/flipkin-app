@@ -199,7 +199,7 @@
     "livro_nao_encontrado": "Não encontrei \"{consulta}\" nos seus livros. Se for um livro novo, use <code>/avulso</code>.",
     "varios_lendo": "Você está lendo mais de um livro: {lista}. Diga qual, por exemplo: <code>/li 120 {exemplo}</code>",
     "varios_encontrados": "Encontrei mais de um: {lista}. Diga qual pelo título completo.",
-    "nenhum_livro": "Você ainda não tem livros. Monte um roteiro na plataforma ou mande <code>/avulso Título</code>.",
+    "nenhum_livro": "Você ainda não tem livros, então não tenho onde registrar. Para começar: mande <code>/avulso Título</code> (livro fora de roteiro), escreva <code>quero ler Título</code> ou <code>/quero Título</code> (lista de desejos), ou monte um roteiro no app.",
     "data_futura": "Essa data ainda não chegou. Mande a página de hoje ou de um dia que já passou.",
     "data_invalida": "Não entendi a data. Exemplo: <code>120 28/11</code>",
     "desfeito_leitura": "a página {pagina} de <b>{titulo}</b>",
@@ -660,7 +660,7 @@
     "sequencia_folgas": "🔥 Sequência: {dias} · 🛟 {folgas}",
     "semana": "📅 <b>Últimos 7 dias:</b> {paginas}",
     "dias_semana": "S T Q Q S S D",
-    "sem_livros": "📚 Ainda não há livros no seu roteiro. Monte um na plataforma ou mande <code>/avulso Título</code>."
+    "sem_livros": "📚 Ainda não há livros no seu roteiro. Mande <code>/avulso Título</code>, escreva <code>quero ler Título</code> (lista de desejos) ou monte um roteiro no app."
   },
   "ficha": {
     "titulo": "📖 <b>{titulo}</b>",
@@ -3289,6 +3289,7 @@
     "recusou_voz": "Tudo bem. Não ouvi o áudio e nada saiu daqui. Se mudar de ideia, mande de novo e toque em Aceito, ou use <code>/aceitar voz</code>.",
     "aviso_voz": "🎙 <b>Conversa por voz</b>\nPara ouvir e responder, o seu áudio e a resposta do pet são enviados ao <b>Google (Gemini)</b>. Eu guardo só o texto da conversa, por até 90 dias; o áudio não fica comigo. O Telegram guarda as próprias cópias.\nQuer ligar? Toque em <b>Aceito</b> ou mande <code>/aceitar voz</code>. Retire quando quiser com <code>/retirar voz</code>.",
     "aviso_ia": "🤖 <b>Perguntas com IA</b>\nPara responder, o texto da sua pergunta ou das frases soltas que você escrever (como “parei na 150 do Stoner”), as suas notas e citações, e as fotos de página ou de trecho que você mandar, são enviados ao <b>Google (Gemini)</b>. Eu não guardo a pergunta, a resposta nem a foto. O Telegram guarda as próprias cópias.\nQuer ligar? Toque em <b>Aceito</b> ou mande <code>/aceitar ia</code>. Retire quando quiser com <code>/retirar ia</code>.",
+    "frase_solta_sem_aceite": "Não entendi essa frase como comando. Para eu interpretar frases soltas (como “parei na 150 do Stoner”), falta o seu aceite de perguntas com IA: toque em <b>Aceito</b> ou mande <code>/aceitar ia</code>. Sem isso, use os comandos, como <code>/li 150</code>.",
     "inicio_titulo": "🔒 <b>Antes de começar</b>\nEstes recursos são opcionais e só ligam com o seu aceite. Toque nos botões abaixo; você retira quando quiser.",
     "inicio_voz": "🎙 <b>Voz</b>: o seu áudio e a resposta do pet vão ao Google (Gemini). Guardo só o texto, por até 90 dias.",
     "inicio_ia": "🤖 <b>Perguntas com IA</b>: sua pergunta ou frase solta, notas, citações e fotos de página vão ao Google (Gemini). Não guardo a pergunta, a resposta nem a foto.",

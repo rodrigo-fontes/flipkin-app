@@ -199,7 +199,7 @@
     "livro_nao_encontrado": "I couldn't find \"{consulta}\" in your books. If it's a new book, use <code>/avulso</code>.",
     "varios_lendo": "You're reading more than one book: {lista}. Tell me which, for example: <code>/li 120 {exemplo}</code>",
     "varios_encontrados": "I found more than one: {lista}. Tell me which by its full title.",
-    "nenhum_livro": "You don't have any books yet. Build a reading plan on the platform or send <code>/avulso Title</code>.",
+    "nenhum_livro": "You don't have any books yet, so I have nowhere to log this. To start: send <code>/avulso Title</code> (a book outside a plan), write <code>I want to read Title</code> or <code>/quero Title</code> (wishlist), or build a reading plan in the app.",
     "data_futura": "That date hasn't come yet. Send today's page or one from a day that has passed.",
     "data_invalida": "I didn't get the date. Example: <code>120 28/11</code>",
     "desfeito_leitura": "page {pagina} of <b>{titulo}</b>",
@@ -660,7 +660,7 @@
     "sequencia_folgas": "🔥 Streak: {dias} · 🛟 {folgas}",
     "semana": "📅 <b>Last 7 days:</b> {paginas}",
     "dias_semana": "M T W T F S S",
-    "sem_livros": "📚 Your reading plan has no books yet. Build one on the platform or send <code>/avulso Title</code>."
+    "sem_livros": "📚 There are no books in your plan yet. Send <code>/avulso Title</code>, write <code>I want to read Title</code> (wishlist) or build a plan in the app."
   },
   "ficha": {
     "titulo": "📖 <b>{titulo}</b>",
@@ -3289,6 +3289,7 @@
     "recusou_voz": "All good. I did not listen to the audio and nothing left here. If you change your mind, send it again and tap I agree, or use <code>/accept voice</code>.",
     "aviso_voz": "🎙 <b>Voice chat</b>\nTo listen and answer, your audio and the pet's reply are sent to <b>Google (Gemini)</b>. I only keep the text of the conversation, for up to 90 days; the audio is not kept. Telegram keeps its own copies.\nTurn it on? Tap <b>I agree</b> or send <code>/accept voice</code>. Withdraw any time with <code>/withdraw voice</code>.",
     "aviso_ia": "🤖 <b>AI questions</b>\nTo answer, the text of your question or of loose sentences you write (like “I stopped at page 150 of Stoner”), your notes and quotes, and the page or passage photos you send, are sent to <b>Google (Gemini)</b>. I don't keep the question, the answer or the photo. Telegram keeps its own copies.\nTurn it on? Tap <b>I agree</b> or send <code>/accept ai</code>. Withdraw any time with <code>/withdraw ai</code>.",
+    "frase_solta_sem_aceite": "I didn't understand that as a command. To read free-form sentences (like “stopped at 150 of Stoner”) I need your OK for AI questions: tap <b>I agree</b> or send <code>/accept ai</code>. Without it, use commands, like <code>/li 150</code>.",
     "inicio_titulo": "🔒 <b>Before we start</b>\nThese features are optional and only turn on with your consent. Tap the buttons below; you can withdraw any time.",
     "inicio_voz": "🎙 <b>Voice</b>: your audio and the pet's reply go to Google (Gemini). I keep only the text, for up to 90 days.",
     "inicio_ia": "🤖 <b>AI questions</b>: your question or loose sentence, notes, quotes and page photos go to Google (Gemini). I do not keep the question, the answer or the photo.",
