@@ -1610,3 +1610,8 @@ main#tela:has(>.painel) .topo .cons-estado{font-size:11px}
 .cit-st:empty{display:none}
 .cit-st-b{min-height:44px;min-width:44px;background:none;border:1px solid var(--lc);color:var(--tx);border-radius:6px;padding:0 12px;font:12px var(--corpo,inherit);cursor:pointer}
 @media (prefers-reduced-motion:reduce){.cp,.cp *,.cit-st,.cit-st *{animation:none!important;transition:none!important}}
+/* Botão "Outra cor" em linha própria, abaixo das 4 fitas (#1521) */
+.cit-grade .cit-outra{grid-column:1/-1;flex-direction:row;justify-content:flex-start;gap:12px;min-height:48px;padding:8px 14px;background:#2b2760;color:#fff;border:2px solid #c9c2ff;font:700 15px/1.2 var(--corpo,inherit);text-align:left}
+.cit-grade .cit-outra span{flex:1}
+.cit-grade .cit-outra .cit-sw{width:28px;height:28px;flex:none}
+.cit-grade .cit-outra[aria-pressed="true"] .cit-sw{width:30px;height:16px}

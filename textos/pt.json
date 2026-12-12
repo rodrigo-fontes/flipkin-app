@@ -1194,9 +1194,9 @@
       "apagada": "Citação apagada",
       "sumiu": "Esta citação não está mais no mural.",
       "cor_titulo": "Cor da citação no mural",
-      "outra_cor": "Outra cor",
+      "outra_cor": "Escolher outra cor",
       "outra_cor_hex": "Outra cor: {hex}",
-      "cor_dica": "Toque em Outra cor para escolher qualquer cor. Cores muito claras ou escuras são ajustadas para continuar visíveis.",
+      "cor_dica": "Toque em Escolher outra cor para escolher qualquer cor. Cores muito claras ou escuras são ajustadas para continuar visíveis.",
       "mural_bloco": "Mural",
       "cor_painel": {
         "voltar": "Voltar",
@@ -2487,7 +2487,7 @@
         },
         "u_opcoes": {
           "t": "Opções: cor",
-          "d": "Toque em ⋯ numa citação para ver o texto e escolher a cor da fita: amarelo, verde, rosa, azul ou Outra cor. A cor muda na hora e é guardada em segundo plano: aparece Salvando… e depois Cor salva, com Desfazer por 5 segundos; se não der para salvar, a cor volta e você pode Tentar de novo. Em Outra cor, escolha uma das 24 cores prontas, arraste no quadrado e na barra de matiz (ou use as setas do teclado) ou digite o código, como #7a5cff; a fita mostra a prévia ao vivo e nada é guardado até tocar em Usar esta cor. Cancelar ou Voltar descartam, e Esc também. Cores muito claras ou escuras são ajustadas para continuar legíveis, e o aviso mostra a escolhida e a ajustada lado a lado. O botão Excluir citação fica sempre visível no pé da folha."
+          "d": "Toque em ⋯ numa citação para ver o texto e escolher a cor da fita: amarelo, verde, rosa, azul ou Escolher outra cor. A cor muda na hora e é guardada em segundo plano: aparece Salvando… e depois Cor salva, com Desfazer por 5 segundos; se não der para salvar, a cor volta e você pode Tentar de novo. Em Escolher outra cor, escolha uma das 24 cores prontas, arraste no quadrado e na barra de matiz (ou use as setas do teclado) ou digite o código, como #7a5cff; a fita mostra a prévia ao vivo e nada é guardado até tocar em Usar esta cor. Cancelar ou Voltar descartam, e Esc também. Cores muito claras ou escuras são ajustadas para continuar legíveis, e o aviso mostra a escolhida e a ajustada lado a lado. O botão Excluir citação fica sempre visível no pé da folha."
         },
         "u_apagar": {
           "t": "Excluir",
@@ -2527,7 +2527,7 @@
         },
         "u_conferir": {
           "t": "Passo 3: conferir",
-          "d": "A caixa mostra o texto lido, que não dá para editar. Palavras em dúvida aparecem destacadas e os ajustes automáticos (palavra partida juntada, versículos tirados, […]) ficam num resumo que abre ao tocar. Se algo saiu errado, toque em Voltar à marcação ou tire outra foto. Se o texto foi lido pela IA, compare com o livro (ela também erra) e use Usar a leitura do aparelho para desfazer. No bloco Mural, abaixo do texto, escolha a cor da citação no mural: as quatro fitas ou Outra cor (dá para trocar depois). Se está certo, informe a página, o capítulo ou a porcentagem (opcional) e toque em Salvar citação. O máximo é 1.000 caracteres: passou disso, diminua a marcação."
+          "d": "A caixa mostra o texto lido, que não dá para editar. Palavras em dúvida aparecem destacadas e os ajustes automáticos (palavra partida juntada, versículos tirados, […]) ficam num resumo que abre ao tocar. Se algo saiu errado, toque em Voltar à marcação ou tire outra foto. Se o texto foi lido pela IA, compare com o livro (ela também erra) e use Usar a leitura do aparelho para desfazer. No bloco Mural, abaixo do texto, escolha a cor da citação no mural: as quatro fitas ou Escolher outra cor (dá para trocar depois). Se está certo, informe a página, o capítulo ou a porcentagem (opcional) e toque em Salvar citação. O máximo é 1.000 caracteres: passou disso, diminua a marcação."
         },
         "n_progresso": {
           "t": "Progresso",

@@ -1194,9 +1194,9 @@
       "apagada": "Cita borrada",
       "sumiu": "Esta cita ya no está en el mural.",
       "cor_titulo": "Color de la cita en el mural",
-      "outra_cor": "Otro color",
+      "outra_cor": "Elegir otro color",
       "outra_cor_hex": "Otro color: {hex}",
-      "cor_dica": "Toca Otro color para elegir cualquier color. Los colores muy claros u oscuros se ajustan para seguir visibles.",
+      "cor_dica": "Toca Elegir otro color para elegir cualquier color. Los colores muy claros u oscuros se ajustan para seguir visibles.",
       "mural_bloco": "Mural",
       "cor_painel": {
         "voltar": "Volver",
@@ -2487,7 +2487,7 @@
         },
         "u_opcoes": {
           "t": "Opciones: color",
-          "d": "Toca ⋯ en una cita para ver el texto y elegir el color de la cinta: amarillo, verde, rosa, azul u Otro color. El color cambia al instante y se guarda en segundo plano: aparece Guardando… y luego Color guardado, con Deshacer durante 5 segundos; si no se puede guardar, el color vuelve y puedes Intentar de nuevo. En Otro color, elige uno de los 24 colores listos, arrastra en el cuadrado y en la barra de matiz (o usa las flechas del teclado) o escribe el código, como #7a5cff; la cinta muestra la vista previa en vivo y no se guarda nada hasta tocar Usar este color. Cancelar o Volver lo descartan, y Esc también. Los colores demasiado claros u oscuros se ajustan para que se lean bien, y el aviso muestra el elegido y el ajustado lado a lado. El botón Eliminar cita queda siempre visible al pie de la hoja."
+          "d": "Toca ⋯ en una cita para ver el texto y elegir el color de la cinta: amarillo, verde, rosa, azul u Elegir otro color. El color cambia al instante y se guarda en segundo plano: aparece Guardando… y luego Color guardado, con Deshacer durante 5 segundos; si no se puede guardar, el color vuelve y puedes Intentar de nuevo. En Elegir otro color, elige uno de los 24 colores listos, arrastra en el cuadrado y en la barra de matiz (o usa las flechas del teclado) o escribe el código, como #7a5cff; la cinta muestra la vista previa en vivo y no se guarda nada hasta tocar Usar este color. Cancelar o Volver lo descartan, y Esc también. Los colores demasiado claros u oscuros se ajustan para que se lean bien, y el aviso muestra el elegido y el ajustado lado a lado. El botón Eliminar cita queda siempre visible al pie de la hoja."
         },
         "u_apagar": {
           "t": "Eliminar",
@@ -2527,7 +2527,7 @@
         },
         "u_conferir": {
           "t": "Paso 3: revisar",
-          "d": "La caja muestra el texto leído, que no se puede editar. Las palabras dudosas aparecen resaltadas y los ajustes automáticos (palabra partida unida, versículos quitados, […]) quedan en un resumen que se abre al tocar. Si algo salió mal, toca Volver al marcado o toma otra foto. Si la IA leyó el texto, compáralo con el libro (también se equivoca) y usa Usar la lectura del dispositivo para deshacer. En el bloque Mural, debajo del texto, elige el color de la cita en el mural: las cuatro cintas u Otro color (puedes cambiarlo después). Si está bien, indica la página, el capítulo o el porcentaje (opcional) y toca Guardar cita. El máximo es 1.000 caracteres: si pasa, reduce el marcado."
+          "d": "La caja muestra el texto leído, que no se puede editar. Las palabras dudosas aparecen resaltadas y los ajustes automáticos (palabra partida unida, versículos quitados, […]) quedan en un resumen que se abre al tocar. Si algo salió mal, toca Volver al marcado o toma otra foto. Si la IA leyó el texto, compáralo con el libro (también se equivoca) y usa Usar la lectura del dispositivo para deshacer. En el bloque Mural, debajo del texto, elige el color de la cita en el mural: las cuatro cintas u Elegir otro color (puedes cambiarlo después). Si está bien, indica la página, el capítulo o el porcentaje (opcional) y toca Guardar cita. El máximo es 1.000 caracteres: si pasa, reduce el marcado."
         },
         "n_progresso": {
           "t": "Progreso",

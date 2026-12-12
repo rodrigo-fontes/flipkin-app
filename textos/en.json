@@ -1194,9 +1194,9 @@
       "apagada": "Quote deleted",
       "sumiu": "This quote is no longer on the wall.",
       "cor_titulo": "Quote color on the wall",
-      "outra_cor": "Other color",
+      "outra_cor": "Pick another color",
       "outra_cor_hex": "Other color: {hex}",
-      "cor_dica": "Tap Other color to pick any color. Very light or dark colors are adjusted so they stay visible.",
+      "cor_dica": "Tap Pick another color to pick any color. Very light or dark colors are adjusted so they stay visible.",
       "mural_bloco": "Wall",
       "cor_painel": {
         "voltar": "Back",
@@ -2487,7 +2487,7 @@
         },
         "u_opcoes": {
           "t": "Options: color",
-          "d": "Tap ⋯ on a quote to see its text and pick the tape color: yellow, green, pink, blue or Other color. The color changes right away and is saved in the background: Saving… appears, then Color saved with Undo for 5 seconds; if saving fails, the color goes back and you can Try again. In Other color, pick one of the 24 ready-made colors, drag on the square and the hue bar (or use the arrow keys) or type the code, like #7a5cff; the tape shows a live preview and nothing is saved until you tap Use this color. Cancel or Back discard it, and so does Esc. Colors that are too light or too dark are adjusted to stay readable, and the notice shows the chosen and the adjusted color side by side. The Delete quote button is always visible at the bottom of the sheet."
+          "d": "Tap ⋯ on a quote to see its text and pick the tape color: yellow, green, pink, blue or Pick another color. The color changes right away and is saved in the background: Saving… appears, then Color saved with Undo for 5 seconds; if saving fails, the color goes back and you can Try again. In Pick another color, pick one of the 24 ready-made colors, drag on the square and the hue bar (or use the arrow keys) or type the code, like #7a5cff; the tape shows a live preview and nothing is saved until you tap Use this color. Cancel or Back discard it, and so does Esc. Colors that are too light or too dark are adjusted to stay readable, and the notice shows the chosen and the adjusted color side by side. The Delete quote button is always visible at the bottom of the sheet."
         },
         "u_apagar": {
           "t": "Delete",
@@ -2527,7 +2527,7 @@
         },
         "u_conferir": {
           "t": "Step 3: check",
-          "d": "The box shows the text that was read, which can't be edited. Doubtful words are highlighted and the automatic fixes (joined split words, removed verse numbers, […]) sit in a summary that opens on tap. If something went wrong, tap Back to marking or take another photo. If the AI read the text, compare it with the book (it also makes mistakes) and use Use the device reading to undo it. In the Wall block, below the text, pick the quote color on the wall: the four tapes or Other color (you can change it later). If it is right, enter the page, chapter or percentage (optional) and tap Save quote. The maximum is 1,000 characters: if it is longer, shrink the marking."
+          "d": "The box shows the text that was read, which can't be edited. Doubtful words are highlighted and the automatic fixes (joined split words, removed verse numbers, […]) sit in a summary that opens on tap. If something went wrong, tap Back to marking or take another photo. If the AI read the text, compare it with the book (it also makes mistakes) and use Use the device reading to undo it. In the Wall block, below the text, pick the quote color on the wall: the four tapes or Pick another color (you can change it later). If it is right, enter the page, chapter or percentage (optional) and tap Save quote. The maximum is 1,000 characters: if it is longer, shrink the marking."
         },
         "n_progresso": {
           "t": "Progress",
