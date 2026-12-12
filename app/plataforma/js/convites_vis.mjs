@@ -1,6 +1,6 @@
 // FlipKin · tela de Convites do painel do dono (#1048): só as peças puras (HTML e datas), com t() injetado para testar sem a página.
 // O servidor manda as datas em UTC ("2026-12-08T17:02:00Z"); aqui saem em dd/mm hh:mm no horário de São Paulo.
-import { esc } from './admin_vis.mjs?v=db6bcbf';
+import { esc } from './admin_vis.mjs?v=dd172af';
 
 export const POR_PAGINA_CONVITES = 10;
 export const EMAIL_OK = (s) => typeof s === 'string' && s.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(s.trim());
@@ -55,7 +55,7 @@ function linhaConvite(c, t, agindoId) {
   const q = (rot, v) => `<div class="cv-c" data-rot="${esc(rot)}">${v}</div>`;
   const cls = ['cv', canc ? 'cancelado' : '', e.aguardando ? 'aguardando' : ''].filter(Boolean).join(' ');
   return `<li class="${cls}"><div class="cv-c cv-quem"><b>${em}</b>${c.nome ? `<br><span class="fraco">${esc(c.nome)}</span>` : ''}${canc ? `<br><span class="estado-c espera"><i aria-hidden="true">${ic('x')}</i> ${esc(t('convites_admin.cancelado'))}</span>` : ''}</div>
-    ${q(t('convites_admin.col_enviado'), esc(dataCurta(c.enviado_em)))}${q(t('convites_admin.col_abriu'), marca(e.abriu))}
+    ${q(t('convites_admin.col_enviado'), esc(c.enviado_em ? dataCurta(c.enviado_em) : t('convites_admin.nao_enviado')))}${q(t('convites_admin.col_abriu'), marca(e.abriu))}
     ${q(t('convites_admin.col_conta'), marca(e.conta) + (e.conta.outra ? ` <span class="chip">${esc(e.conta.outra)}</span>` : ''))}${q(t('convites_admin.col_acesso'), marca(e.acesso))}
     <div class="cv-c cv-acoes">${acoes}</div></li>`;
 }
@@ -91,7 +91,7 @@ export function dialogoConvite(d, t) {
     <div class="pag"><button type="button" class="btn discreto" id="cv-voltar">${esc(t('convites_admin.voltar'))}</button><button type="button" class="btn" id="cv-confirma">${esc(t('convites_admin.recusar'))}</button></div></div></div>`;
   const re = d.tipo === 'reenviar';
   const titulo = re ? t('convites_admin.re_t', { email: d.email }) : t('convites_admin.can_t');
-  const texto = re ? t('convites_admin.re_d', { data: dataCurta(d.enviado_em) }) : t('convites_admin.can_d');
+  const texto = re ? (d.enviado_em ? t('convites_admin.re_d', { data: dataCurta(d.enviado_em) }) : t('convites_admin.re_d_nunca')) : t('convites_admin.can_d');
   return `<div class="cv-fundo"><div class="cv-dlg cartao" role="alertdialog" aria-modal="true" aria-labelledby="cv-dt" aria-describedby="cv-dd"><h3 id="cv-dt">${esc(titulo)}</h3><p id="cv-dd">${esc(texto)}</p>
     <div class="pag"><button type="button" class="btn discreto" id="cv-voltar">${esc(t(re ? 'convites_admin.voltar' : 'convites_admin.manter'))}</button><button type="button" class="btn" id="cv-confirma">${esc(t(re ? 'convites_admin.re_ok' : 'convites_admin.can_ok'))}</button></div></div></div>`;
 }

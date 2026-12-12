@@ -3667,6 +3667,8 @@
     "fila_ja": "This person already has access.",
     "fila_falha": "I couldn't finish. Try again.",
     "fora_t": "Decline {email}?",
-    "fora_d": "No email is sent. The queue data is deleted and the person can't rejoin it for 30 days."
+    "fora_d": "No email is sent. The queue data is deleted and the person can't rejoin it for 30 days.",
+    "nao_enviado": "Not sent",
+    "re_d_nunca": "This invitation's email has not gone out yet. Send it now?"
   }
 }

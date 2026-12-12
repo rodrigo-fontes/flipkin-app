@@ -3667,6 +3667,8 @@
     "fila_ja": "Esta persona ya tiene acceso.",
     "fila_falha": "No pude terminar. Inténtalo de nuevo.",
     "fora_t": "¿Rechazar a {email}?",
-    "fora_d": "No se envía ningún correo. Los datos de la fila se borran y la persona no puede volver a ella durante 30 días."
+    "fora_d": "No se envía ningún correo. Los datos de la fila se borran y la persona no puede volver a ella durante 30 días.",
+    "nao_enviado": "No salió",
+    "re_d_nunca": "El correo de esta invitación aún no salió. ¿Enviarlo ahora?"
   }
 }

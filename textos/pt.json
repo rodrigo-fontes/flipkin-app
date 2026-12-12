@@ -3667,6 +3667,8 @@
     "fila_ja": "Essa pessoa já foi liberada.",
     "fila_falha": "Não consegui concluir. Tente de novo.",
     "fora_t": "Recusar {email}?",
-    "fora_d": "Nenhum e-mail é enviado. Os dados da fila são apagados e a pessoa não volta a ela por 30 dias."
+    "fora_d": "Nenhum e-mail é enviado. Os dados da fila são apagados e a pessoa não volta a ela por 30 dias.",
+    "nao_enviado": "Não saiu",
+    "re_d_nunca": "O e-mail deste convite ainda não saiu. Enviar agora?"
   }
 }
