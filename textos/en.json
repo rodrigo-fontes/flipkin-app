@@ -1455,7 +1455,7 @@
       "prazo_t": "How long each one keeps it",
       "p_supabase": "Supabase: while your account exists.",
       "p_lixeira": "Cartridge trash: a cartridge you put in the trash is kept for 60 days and then permanently deleted (sooner, if you delete it yourself).",
-      "p_gemini": "Google Gemini: up to 55 days, only to detect abuse and meet legal duties, and not used to train models.",
+      "p_gemini": "Google Gemini: voice and AI questions, up to 55 days, only to detect abuse and meet legal duties, not used for training. Quote photo reading (only the crop, if you accept): free service, in which Google may use the content to improve its products, including human review.",
       "p_telegram": "Telegram: until you delete the messages or the account, under Telegram’s own policy.",
       "p_resend": "Resend: 30 days of email history.",
       "prazo_nota": "These are the default periods each one publishes today; they may change.",
@@ -2066,7 +2066,11 @@
       "apaga_pet_dados": "Turning it off stops the pet from receiving your books, goals and notes, and it goes back to answering without knowing your reading. Nothing of yours is deleted. You can turn it on again any time.",
       "ligou": "On: {recurso}.",
       "desligou": "Off: {recurso}.",
-      "erro_mudar_tentar": "Couldn't change that right now. Nothing was changed. Tap the button again to try once more."
+      "erro_mudar_tentar": "Couldn't change that right now. Nothing was changed. Tap the button again to try once more.",
+      "foto_ia_gratuita_t": "Photo quotes read by AI",
+      "foto_ia_gratuita_d": "AI reads the crop of the quote photo, up to 5 a day. Only for people 18 or older.",
+      "foto_ia_gratuita_texto": "Only the crop of the photo around the passage is sent to Google (Gemini, free service) to read the quote. In that service Google may use the content to improve its products, including human review. FlipKin does not keep the photo. It is only for people 18 or older and is separate from the voice consent. Without it, reading happens on your device only.",
+      "apaga_foto_ia_gratuita": "AI stops reading photos; reading happens on your device only. Voice does not change. FlipKin did not keep the photo, so there is nothing to delete."
     },
     "aviso": {
       "titulo": "Notices",
@@ -2531,11 +2535,11 @@
         },
         "u_foto": {
           "t": "Step 1: the photo",
-          "d": "The first time, three cards show the steps (Photo, Mark the passage, Check); tap Got it to start. The [?] at the top of the step reopens the guide. Tap Take photo or Gallery: the reading happens on your device, without AI, and the photo is not kept anywhere. If the page already has a highlighted passage or a Kindle selection, it comes marked. If the reading is poor, a notice appears: tap New photo (page straight, close up, no glare) or Try with AI (optional). Before sending, the Before sending screen says: only the crop of the passage goes, Google keeps logs for up to 55 days without training on the photo, and each send counts toward the limit of 20 AI photos per day (Learn more has the details). Adults only, with the AI consent. Cancel goes back without sending anything; if the AI cannot read it, the screen says why."
+          "d": "The first time, three cards show the steps (Photo, Mark the passage, Check); tap Got it to start. The [?] at the top of the step reopens the guide. Tap Take photo or Gallery: the photo is not kept anywhere. If the page already has a highlighted passage or a Kindle selection, it comes marked. If the reading is poor, a notice appears: tap New photo (page straight, close up, no glare) or Try with AI. The AI reads the marked passage by default, up to 5 quotes a day, only for people 18 or older. The first time, the Read the quote with AI? screen explains: only the crop of the passage goes to Google (a free service that may use the content to improve its products, including human review); keep fingers, background and names out. Tap Use AI (accepts and sends) or On device only (reads without sending anything); both count the same and neither is pre-selected. You can withdraw the consent in Settings, without affecting voice. If the AI fails or the daily limit is over, the app uses the device reading and tells you."
         },
         "u_marcar": {
           "t": "Step 2: mark",
-          "d": "Drag your finger over the words of the passage to mark it (the magnifier shows the passage enlarged). Then drag the handles at the ends to adjust the start and the end; with the keyboard, the arrow keys move the focused end, word by word. In Fine adjust, the buttons Start or End one word earlier or later move that end one word per tap. The line below the photo says where the passage starts and ends. Prefer not to drag? Tap Prefer tapping the words? and tap the first and the last word (Back to the photo undoes the switch). Clear marking starts over; New photo goes back to the first step. With at least one word marked, tap Continue: read text. If the reading is poor, a notice appears: mark again, tap New photo or Try with AI."
+          "d": "Drag your finger over the words of the passage to mark it (the magnifier shows the passage enlarged). Then drag the handles at the ends to adjust the start and the end; with the keyboard, the arrow keys move the focused end, word by word. In Fine adjust, the buttons Start or End one word earlier or later move that end one word per tap. The line below the photo says where the passage starts and ends. Prefer not to drag? Tap Prefer tapping the words? and tap the first and the last word (Back to the photo undoes the switch). Clear marking starts over; New photo goes back to the first step. With at least one word marked, tap Continue: read text (with AI if you accepted; otherwise on your device). If the reading is poor, a notice appears: mark again, tap New photo or Try with AI."
         },
         "u_conferir": {
           "t": "Step 3: check",
@@ -2729,12 +2733,12 @@
       },
       "t_ia": "Check with AI",
       "tentar_ia": "Try with AI",
-      "ia_conta": "Counts toward your limit of {max} AI photos a day",
+      "ia_conta": "Up to {max} quotes a day with AI",
       "ia_sem_conta": "To use AI, sign in to your account.",
-      "ia_aviso_titulo": "Before sending",
-      "ia_aviso_texto": "I will send the AI only the crop of the photo around the passage, so it can read the text. If the device has already read some text, it may go along (up to 1000 characters) as a hint. FlipKin does not keep the photo or the crop anywhere.",
-      "ia_aviso_google": "Google reads it and keeps logs for up to 55 days, without using the photo for training.",
-      "ia_aviso_aceite": "Your consent for AI is missing. By sending, you accept; you can withdraw it any time in Settings.",
+      "ia_aviso_titulo": "Read the quote with AI?",
+      "ia_aviso_texto": "If you use AI, I will send only the crop of the photo around the passage, so it can read the text. If the device has already read some text, it may go along (up to 1000 characters) as a hint. FlipKin does not keep the photo or the crop anywhere. This consent is only for this AI reading (not the voice one) and is for people 18 or older.",
+      "ia_aviso_google": "We send the crop to Google (the free Gemini service, in the US). In that service, Google may use the content to improve its products, including human review. Keep fingers, background and names out of the photo.",
+      "ia_aviso_aceite": "By tapping Use AI, you state you are 18 or older and accept sending the crop to Google. You can withdraw any time in Settings. On device only reads without sending anything.",
       "ia_enviar": "Send the crop",
       "ia_aceitar_enviar": "Accept and send",
       "ia_enviando": "The AI is reading the crop…",
@@ -2767,8 +2771,8 @@
       "alca_teclas": "With the keyboard, the arrows move the ends of the passage one word at a time; Shift with the arrows moves one line.",
       "legenda": "Starts at «{ini}» · Ends at «{fim}»",
       "precisa_marcar": "Mark at least one word",
-      "ia_aviso_recorte": "Only the crop around the passage is sent.",
-      "ia_aviso_limite": "Counts toward the limit of {max} per day.",
+      "ia_aviso_recorte": "Only the crop of the photo around the passage is sent, never the whole photo. FlipKin does not keep the crop.",
+      "ia_aviso_limite": "Up to {max} quotes a day with AI. Over the limit or if the AI fails, reading continues on your device.",
       "ia_rot_recorte": "Crop",
       "ia_rot_google": "Google",
       "ia_rot_limite": "Limit",
@@ -2798,7 +2802,12 @@
       "fino_fim_antes": "End one word earlier",
       "fino_fim_depois": "End one word later",
       "lista_c": "List",
-      "ver_foto_c": "Photo"
+      "ver_foto_c": "Photo",
+      "ia_usar": "Use AI",
+      "ia_local": "On device only",
+      "ia_fallback_limite": "The AI reading limit is over for today; using the device reading.",
+      "ia_fallback_geral": "The AI could not read right now; using the device reading.",
+      "ia_fallback_menor": "AI reading is only for people 18 or older; using the device reading."
     },
     "conexao": {
       "sim": "Connected",
@@ -3319,7 +3328,8 @@
     "recursos": {
       "voz": "voice",
       "ia": "AI questions",
-      "memoria": "pet memory"
+      "memoria": "pet memory",
+      "foto_ia_gratuita": "quote by photo with AI"
     },
     "titulo": "🔒 <b>Your optional features</b>",
     "linha_ativo": "✅ {recurso} · on since {data}",
@@ -3358,7 +3368,11 @@
     "botao_ver": "🔒 See what is on",
     "aceitou_tudo": "✅ Turned on: <b>voice</b>, <b>AI questions</b> and <b>pet memory</b>. This is what you accepted:",
     "retirar_tudo_dica": "To turn them off any time: <code>/withdraw all</code> (or one at a time).",
-    "retirou_tudo": "✅ Withdrawn: <b>voice</b>, <b>AI questions</b> and <b>pet memory</b>. Nothing else is sent through these features."
+    "retirou_tudo": "✅ Withdrawn: <b>voice</b>, <b>AI questions</b> and <b>pet memory</b>. Nothing else is sent through these features.",
+    "aviso_foto_ia_gratuita": "📷 <b>Quote by photo with AI</b>\nTo read the quote, only the crop of the photo around the passage is sent to <b>Google (Gemini, free service)</b>. In that service Google may use the content to improve its products, including human review. I do not keep the photo. Only for people over 18, up to 5 photos a day, and separate from the voice consent.\nWant to turn it on? Tap <b>I agree</b> or send <code>/accept photo</code>. Withdraw any time with <code>/withdraw photo</code>.",
+    "passo_foto_ia_gratuita": "Agreed, reading your photo…",
+    "combinado_foto_ia_gratuita": "Okay, no AI on the photo.",
+    "recusou_foto_ia_gratuita": "All good. I did not read the photo and nothing left here. If you change your mind, send the photo again and tap I agree, or use <code>/accept photo</code>."
   },
   "resumo": {
     "titulo": "🗓 <b>WEEKLY SUMMARY</b>",

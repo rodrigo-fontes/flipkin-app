@@ -1455,7 +1455,7 @@
       "prazo_t": "Por quanto tempo cada um guarda",
       "p_supabase": "Supabase: enquanto a sua conta existir.",
       "p_lixeira": "Lixeira de cartuchos: um cartucho colocado na lixeira fica guardado por 60 dias e depois é apagado de vez (ou antes, se você apagar).",
-      "p_gemini": "Google Gemini: até 55 dias, só para detectar abuso e cumprir a lei, sem usar para treinar modelos.",
+      "p_gemini": "Google Gemini: voz e perguntas à IA, até 55 dias, só para detectar abuso e cumprir a lei, sem treino. Leitura da foto da citação (só o recorte, se você aceitar): serviço gratuito, em que o Google pode usar o conteúdo para melhorar seus produtos, inclusive com revisão humana.",
       "p_telegram": "Telegram: até você apagar as mensagens ou a conta, pela política do próprio Telegram.",
       "p_resend": "Resend: 30 dias de histórico dos e-mails.",
       "prazo_nota": "São os prazos padrão que cada um publica hoje; podem mudar.",
@@ -2066,7 +2066,11 @@
       "apaga_pet_dados": "Ao desligar, o pet deixa de receber seus livros, metas e notas e volta a responder sem conhecer suas leituras. Nada seu é apagado. Você pode ligar de novo quando quiser.",
       "ligou": "Ligado: {recurso}.",
       "desligou": "Desligado: {recurso}.",
-      "erro_mudar_tentar": "Não consegui mudar agora. Nada foi alterado. Toque de novo no botão para tentar outra vez."
+      "erro_mudar_tentar": "Não consegui mudar agora. Nada foi alterado. Toque de novo no botão para tentar outra vez.",
+      "foto_ia_gratuita_t": "Citação por foto com IA",
+      "foto_ia_gratuita_d": "A IA lê o recorte da foto da citação, até 5 por dia. Só para maiores de 18 anos.",
+      "foto_ia_gratuita_texto": "É enviado ao Google (Gemini, serviço gratuito) só o recorte da foto em volta do trecho, para ler a citação. Nesse serviço o Google pode usar o conteúdo para melhorar seus produtos, inclusive com revisão humana. O FlipKin não guarda a foto. Vale só para maiores de 18 anos e é separado do aceite da voz. Sem este aceite, a leitura é só no aparelho.",
+      "apaga_foto_ia_gratuita": "A IA deixa de ler fotos; a leitura passa a ser só no aparelho. A voz não muda. O FlipKin não guardava a foto, então não há o que apagar."
     },
     "aviso": {
       "titulo": "Avisos",
@@ -2531,11 +2535,11 @@
         },
         "u_foto": {
           "t": "Passo 1: a foto",
-          "d": "Na primeira vez, três cartões mostram os passos (Foto, Marque o trecho, Confira); toque em Entendi para começar. O [?] no alto do passo reabre o guia. Toque em Tirar foto ou Galeria: a leitura é feita no seu aparelho, sem IA, e a foto não fica guardada em lugar nenhum. Se a página já tiver um trecho grifado ou selecionado no Kindle, ele já vem marcado. Se a leitura ficar ruim, aparece um aviso: toque em Nova foto (página reta, de perto, sem reflexo) ou em Tentar com a IA (opcional). Antes de enviar, a tela Antes de enviar avisa: vai só o recorte do trecho, o Google guarda registros por até 55 dias sem treinar com a foto, e cada envio conta no limite de 20 fotos por IA do dia (Saiba mais traz os detalhes). É só para maiores de idade e com o aceite da IA. Cancelar volta sem enviar nada; se a IA não puder ler, a tela diz o motivo."
+          "d": "Na primeira vez, três cartões mostram os passos (Foto, Marque o trecho, Confira); toque em Entendi para começar. O [?] no alto do passo reabre o guia. Toque em Tirar foto ou Galeria: a foto não fica guardada em lugar nenhum. Se a página já tiver um trecho grifado ou selecionado no Kindle, ele já vem marcado. Se a leitura ficar ruim, aparece um aviso: toque em Nova foto (página reta, de perto, sem reflexo) ou em Tentar com a IA. A IA lê o trecho marcado por padrão, até 5 citações por dia, só para maiores de 18 anos. Na primeira vez, a tela Ler a citação com IA? explica: vai só o recorte do trecho ao Google (serviço gratuito, que pode usar o conteúdo para melhorar seus produtos, inclusive com revisão humana); evite dedos, fundo e nomes. Toque em Usar IA (aceita e envia) ou em Só no aparelho (lê sem enviar nada); os dois valem igual e nenhum vem marcado. Você pode retirar o aceite em Ajustes, sem afetar a voz. Se a IA falhar ou o limite do dia acabar, o app usa a leitura do aparelho e avisa."
         },
         "u_marcar": {
           "t": "Passo 2: marcar",
-          "d": "Arraste o dedo sobre as palavras do trecho para marcá-lo (a lupa mostra o trecho ampliado). Depois, arraste as alças das pontas para ajustar o começo e o fim; com o teclado, as setas movem a ponta focada, palavra por palavra. Em Ajuste fino, os botões Começar ou Terminar uma palavra antes ou depois movem a ponta uma palavra por toque. A linha abaixo da foto diz onde o trecho começa e termina. Prefere não arrastar? Toque em Prefere tocar nas palavras? e toque na primeira e na última palavra (Voltar à foto desfaz a troca). Limpar marcação recomeça; Nova foto volta ao primeiro passo. Com ao menos uma palavra marcada, toque em Continuar: ler texto. Se a leitura ficar ruim, aparece um aviso: marque de novo, toque em Nova foto ou em Tentar com a IA."
+          "d": "Arraste o dedo sobre as palavras do trecho para marcá-lo (a lupa mostra o trecho ampliado). Depois, arraste as alças das pontas para ajustar o começo e o fim; com o teclado, as setas movem a ponta focada, palavra por palavra. Em Ajuste fino, os botões Começar ou Terminar uma palavra antes ou depois movem a ponta uma palavra por toque. A linha abaixo da foto diz onde o trecho começa e termina. Prefere não arrastar? Toque em Prefere tocar nas palavras? e toque na primeira e na última palavra (Voltar à foto desfaz a troca). Limpar marcação recomeça; Nova foto volta ao primeiro passo. Com ao menos uma palavra marcada, toque em Continuar: ler texto (com a IA, se você aceitou; senão, no aparelho). Se a leitura ficar ruim, aparece um aviso: marque de novo, toque em Nova foto ou em Tentar com a IA."
         },
         "u_conferir": {
           "t": "Passo 3: conferir",
@@ -2729,12 +2733,12 @@
       },
       "t_ia": "Conferir com a IA",
       "tentar_ia": "Tentar com a IA",
-      "ia_conta": "Conta no limite de {max} fotos por IA do dia",
+      "ia_conta": "Até {max} citações por dia com IA",
       "ia_sem_conta": "Para usar a IA, entre com a sua conta.",
-      "ia_aviso_titulo": "Antes de enviar",
-      "ia_aviso_texto": "Vou mandar à IA só o recorte da foto em volta do trecho, para ela ler o texto. Se o aparelho já tiver lido algum texto, ele pode ir junto (até 1000 caracteres), como pista. O FlipKin não guarda a foto, nem o recorte, em lugar nenhum.",
-      "ia_aviso_google": "O Google lê e guarda registros por até 55 dias, sem usar a foto para treinar.",
-      "ia_aviso_aceite": "Falta o seu aceite da IA. Ao enviar, você aceita; dá para retirar quando quiser em Ajustes.",
+      "ia_aviso_titulo": "Ler a citação com IA?",
+      "ia_aviso_texto": "Se você usar a IA, vou mandar só o recorte da foto em volta do trecho, para ela ler o texto. Se o aparelho já tiver lido algum texto, ele pode ir junto (até 1000 caracteres), como pista. O FlipKin não guarda a foto, nem o recorte, em lugar nenhum. Esse aceite é só para esta leitura por IA (não é o da voz) e vale para maiores de 18 anos.",
+      "ia_aviso_google": "Enviamos o recorte ao Google (serviço gratuito do Gemini, nos EUA). Nesse serviço, o Google pode usar o conteúdo para melhorar seus produtos, inclusive com revisão humana. Evite dedos, fundo e nomes na foto.",
+      "ia_aviso_aceite": "Ao tocar em Usar IA, você declara ser maior de 18 anos e aceita o envio do recorte ao Google. Dá para retirar quando quiser em Ajustes. Só no aparelho lê sem enviar nada.",
       "ia_enviar": "Enviar o recorte",
       "ia_aceitar_enviar": "Aceitar e enviar",
       "ia_enviando": "A IA está lendo o recorte…",
@@ -2767,8 +2771,8 @@
       "alca_teclas": "Com o teclado, as setas movem as pontas do trecho uma palavra por vez; Shift com as setas move uma linha.",
       "legenda": "Começa em «{ini}» · Termina em «{fim}»",
       "precisa_marcar": "Marque ao menos uma palavra",
-      "ia_aviso_recorte": "Vai só o recorte em volta do trecho.",
-      "ia_aviso_limite": "Conta no limite de {max} por dia.",
+      "ia_aviso_recorte": "Vai só o recorte da foto em volta do trecho, nunca a foto inteira. O FlipKin não guarda o recorte.",
+      "ia_aviso_limite": "Até {max} citações por dia com IA. Passou do limite ou a IA falhou: a leitura segue no aparelho.",
       "ia_rot_recorte": "Recorte",
       "ia_rot_google": "Google",
       "ia_rot_limite": "Limite",
@@ -2798,7 +2802,12 @@
       "fino_fim_antes": "Terminar uma palavra antes",
       "fino_fim_depois": "Terminar uma palavra depois",
       "lista_c": "Lista",
-      "ver_foto_c": "Foto"
+      "ver_foto_c": "Foto",
+      "ia_usar": "Usar IA",
+      "ia_local": "Só no aparelho",
+      "ia_fallback_limite": "O limite de leituras por IA acabou por hoje; usando a leitura do aparelho.",
+      "ia_fallback_geral": "A IA não conseguiu ler agora; usando a leitura do aparelho.",
+      "ia_fallback_menor": "A leitura por IA é só para maiores de 18 anos; usando a leitura do aparelho."
     },
     "conexao": {
       "sim": "Conectado",
@@ -3319,7 +3328,8 @@
     "recursos": {
       "voz": "voz",
       "ia": "perguntas com IA",
-      "memoria": "memória do pet"
+      "memoria": "memória do pet",
+      "foto_ia_gratuita": "citação por foto com IA"
     },
     "titulo": "🔒 <b>Seus recursos opcionais</b>",
     "linha_ativo": "✅ {recurso} · ligado desde {data}",
@@ -3358,7 +3368,11 @@
     "botao_ver": "🔒 Ver o que está ligado",
     "aceitou_tudo": "✅ Ligados: <b>voz</b>, <b>perguntas com IA</b> e <b>memória do pet</b>. É isto que você aceitou:",
     "retirar_tudo_dica": "Para desligar quando quiser: <code>/retirar tudo</code> (ou um de cada vez).",
-    "retirou_tudo": "✅ Retirados: <b>voz</b>, <b>perguntas com IA</b> e <b>memória do pet</b>. Nada mais é enviado por esses recursos."
+    "retirou_tudo": "✅ Retirados: <b>voz</b>, <b>perguntas com IA</b> e <b>memória do pet</b>. Nada mais é enviado por esses recursos.",
+    "aviso_foto_ia_gratuita": "📷 <b>Citação por foto com IA</b>\nPara ler a citação, só o recorte da foto em volta do trecho é enviado ao <b>Google (Gemini, serviço gratuito)</b>. Nesse serviço o Google pode usar o conteúdo para melhorar seus produtos, inclusive com revisão humana. Eu não guardo a foto. Vale só para maiores de 18 anos, até 5 fotos por dia, e é separado do aceite da voz.\nQuer ligar? Toque em <b>Aceito</b> ou mande <code>/aceitar foto</code>. Retire quando quiser com <code>/retirar foto</code>.",
+    "passo_foto_ia_gratuita": "Aceito, lendo sua foto…",
+    "combinado_foto_ia_gratuita": "Certo, sem IA na foto.",
+    "recusou_foto_ia_gratuita": "Tudo bem. Não li a foto e nada saiu daqui. Se mudar de ideia, mande a foto de novo e toque em Aceito, ou use <code>/aceitar foto</code>."
   },
   "resumo": {
     "titulo": "🗓 <b>RESUMO DA SEMANA</b>",

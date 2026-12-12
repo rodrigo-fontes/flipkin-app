@@ -1,7 +1,7 @@
 // FlipKin · citação por foto: a faixa de passo, o guia da primeira visita e o aviso da IA (Issue #1443, prévia docs/previas/1443-fluxo-da-foto.html).
 // Só monta HTML. Telas de passo: cabeçalho (título + faixa "Passo X de 3" com 3 pontos e o [?] de 44 px), miolo, rodapé fixo.
-import { t, num } from './textos.js?v=3722748';
-import { esc } from './ui.js?v=3722748';
+import { t, num } from './textos.js?v=18ea2a5';
+import { esc } from './ui.js?v=18ea2a5';
 
 const SVG = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const ICO = {
@@ -41,6 +41,8 @@ export function avisoIaHtml(ia, max) {
   return `<div class="cf cf-passo-ia cf-aviso"><div class="cf-cab"><h2 class="cf-titulo" id="cfTitulo" tabindex="-1">${esc(t('app.cfoto.ia_aviso_titulo'))}</h2></div>
     <div class="cf-meio">${linha('recorte', 'recorte', t('app.cfoto.ia_aviso_recorte'))}${linha('google', 'google', t('app.cfoto.ia_aviso_google'))}${linha('limite', 'limite', t('app.cfoto.ia_aviso_limite', { max: num(max) }))}
       <details class="cf-guia-mais"><summary>${esc(t('app.cfoto.ia_saiba_mais'))}</summary><p>${esc(t('app.cfoto.ia_aviso_texto'))}</p>${aceita ? `<p>${esc(t('app.cfoto.ia_aviso_aceite'))}</p>` : ''}</details></div>
-    <div class="cf-botoes cf-rodape"><button class="btn discreto sm" data-acao="cf_ia_cancelar">${esc(t('app.geral.cancelar'))}</button>
-      <button class="btn sm" data-acao="cf_ia_enviar"${ia.ocupado ? ' disabled aria-busy="true"' : ''}>${esc(t(aceita ? 'app.cfoto.ia_aceitar_enviar' : 'app.cfoto.ia_enviar'))}</button></div></div>`;
+    <div class="cf-botoes cf-rodape">${aceita
+      // #1438: a escolha é livre; os dois botões têm o mesmo tamanho e a mesma cor, e nenhum vem marcado.
+      ? `<button class="btn sec sm" data-acao="cf_ia_enviar"${ia.ocupado ? ' disabled aria-busy="true"' : ''}>${esc(t('app.cfoto.ia_usar'))}</button><button class="btn sec sm" data-acao="cf_ia_local"${ia.ocupado ? ' disabled' : ''}>${esc(t('app.cfoto.ia_local'))}</button>`
+      : `<button class="btn discreto sm" data-acao="cf_ia_cancelar">${esc(t('app.geral.cancelar'))}</button><button class="btn sm" data-acao="cf_ia_enviar"${ia.ocupado ? ' disabled aria-busy="true"' : ''}>${esc(t('app.cfoto.ia_enviar'))}</button>`}</div></div>`;
 }

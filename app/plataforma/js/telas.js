@@ -1,25 +1,25 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=3722748';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=3722748';
-import * as D from './dados.js?v=3722748';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=3722748';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=3722748';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=3722748';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=3722748';
-import { animacoesLigadas } from './animacoes.mjs?v=3722748';
-import { sonsLigados } from './sons.mjs?v=3722748';
-import { esc } from './ui.js?v=3722748';
-import { revisaoBloco } from './revisao.js?v=3722748';
-import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=3722748';
-export { cfFinoAberto } from './citacao_foto_tela.mjs?v=3722748';
-import { avisoIaHtml, cfCabecalho, guiaHtml } from './citacao_foto_passos.mjs?v=3722748';
-import { logoHtml } from '../marca/logo.mjs?v=3722748';
-import { esperaTela } from './espera_tela.mjs?v=3722748';
-import { menuMais } from './mais_menu.mjs?v=3722748';
-import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=3722748';
-import { normalizarCor } from './cor_citacao.mjs?v=3722748';
-import { seletorCorHtml } from './cor_citacao_tela.mjs?v=3722748';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=18ea2a5';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=18ea2a5';
+import * as D from './dados.js?v=18ea2a5';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=18ea2a5';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=18ea2a5';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=18ea2a5';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=18ea2a5';
+import { animacoesLigadas } from './animacoes.mjs?v=18ea2a5';
+import { sonsLigados } from './sons.mjs?v=18ea2a5';
+import { esc } from './ui.js?v=18ea2a5';
+import { revisaoBloco } from './revisao.js?v=18ea2a5';
+import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=18ea2a5';
+export { cfFinoAberto } from './citacao_foto_tela.mjs?v=18ea2a5';
+import { avisoIaHtml, cfCabecalho, guiaHtml } from './citacao_foto_passos.mjs?v=18ea2a5';
+import { logoHtml } from '../marca/logo.mjs?v=18ea2a5';
+import { esperaTela } from './espera_tela.mjs?v=18ea2a5';
+import { menuMais } from './mais_menu.mjs?v=18ea2a5';
+import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=18ea2a5';
+import { normalizarCor } from './cor_citacao.mjs?v=18ea2a5';
+import { seletorCorHtml } from './cor_citacao_tela.mjs?v=18ea2a5';
 
 // #1324: o campo de data (ex.: "Quero terminar até") abre o seletor ao clique ou toque em qualquer ponto dele.
 // showPicker() pede o seletor nativo; sem ele (ou se o navegador recusar), o campo só ganha o foco, como antes. Rótulo e teclado não mudam.
@@ -33,14 +33,14 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const c = e.target && e.target.closest ? e.target.closest('input[type="date"].lcdin') : null;
   if (c && !c.disabled && !c.readOnly) abrirSeletorData(c);
 });
-import * as R from './roteiro_rascunho.mjs?v=3722748';
-import { LUGAR_OK } from './falha_codigo.mjs?v=3722748';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=3722748';
-import { ESPECIES } from '../../pets/especies.mjs?v=3722748';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=3722748';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=3722748';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=3722748';
-import { VERSAO_APP } from './versoes.mjs?v=3722748';
+import * as R from './roteiro_rascunho.mjs?v=18ea2a5';
+import { LUGAR_OK } from './falha_codigo.mjs?v=18ea2a5';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=18ea2a5';
+import { ESPECIES } from '../../pets/especies.mjs?v=18ea2a5';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=18ea2a5';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=18ea2a5';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=18ea2a5';
+import { VERSAO_APP } from './versoes.mjs?v=18ea2a5';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -59,7 +59,7 @@ export function usarPainel(p) { painelDono = p && typeof p === 'object' ? p : nu
 // Aceites dos recursos opcionais (#689): null = ainda lendo; false = não consegui ler; objeto = { recursos: { ia|voz|memoria: { ativo, dado_em, precisa_renovar } }, menor }.
 let aceites = null;
 export function usarAceites(a) { aceites = a === false ? false : a && typeof a === 'object' && a.recursos ? a : null; }
-export const RECURSOS_OPCIONAIS = ['ia', 'voz', 'memoria', 'pet_dados'];
+export const RECURSOS_OPCIONAIS = ['ia', 'voz', 'memoria', 'pet_dados', 'foto_ia_gratuita'];
 export const aceiteLido = () => !!(aceites && aceites.recursos);
 export const aceiteEstado = (k) => (aceites && aceites.recursos && aceites.recursos[k]) || {};
 export const aceiteBruto = () => aceites || null;
@@ -91,12 +91,12 @@ export function cartaoPetDados() {
     <div class="pd-acoes"><button class="btn cheio" id="petDadosLigar" data-acao="pet_dados_ativar">${esc(t('app.recursos.ativar'))}</button>
     <button class="btn discreto cheio" data-acao="pet_dados_depois">${esc(t('app.recursos.agora_nao'))}</button></div></section>`;
 }
-const ICONE_RECURSO = { ia: 'chama', voz: 'sino', memoria: 'console', pet_dados: 'console' };
+const ICONE_RECURSO = { ia: 'chama', voz: 'sino', memoria: 'console', pet_dados: 'console', foto_ia_gratuita: 'chama' };
 function cartaoRecursos() {
   const corpo = aceites === false ? `<p class="fraco">${esc(t('app.recursos.erro_ler'))}</p>`
     : !aceites ? `<p class="fraco">${esc(t('app.recursos.carregando'))}</p>`
     : RECURSOS_OPCIONAIS.map((k) => {
-      const r = aceites.recursos[k] || {}, ativo = r.ativo === true, trava = aceites.menor === true && !ativo;
+      const r = aceites.recursos[k] || {}, ativo = r.ativo === true, trava = aceites.menor === true && !ativo || (k === 'foto_ia_gratuita' && aceites.maior_declarado === false && !ativo);
       const estado = ativo ? t('app.recursos.ligado_desde', { data: dataCurta(r.dado_em) }) : r.precisa_renovar ? t('app.recursos.renovar') : t('app.recursos.desligado');
       return `<button class="aj-linha${destaqueAceite === k ? ' aj-destaque' : ''}" id="aceite_${k}" role="switch" aria-checked="${ativo}" data-acao="aceite_abrir" data-arg="${k}"${destaqueAceite === k ? ` data-ligue="${esc(t('app.recursos.ligue_aqui'))}"` : ''}${trava ? ' disabled' : ''}>${ico(ICONE_RECURSO[k], '#c9c2ff')}<span class="aj-txt"><b>${esc(t('app.recursos.' + k + '_t'))}</b><small>${esc(t('app.recursos.' + k + '_d'))}</small><small>${esc(estado)}</small></span><span class="sw" aria-hidden="true"><i></i></span></button>`;
     }).join('') + (aceites.menor ? `<p class="fraco">${esc(t('app.recursos.menor'))}</p>` : '');
