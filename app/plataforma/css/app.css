@@ -1390,6 +1390,13 @@ main#tela>.novo-rodape{margin-top:auto}
 .novo-rodape .btn.cheio{flex:1;width:auto;white-space:normal}
 /* "Pronto" no pé da folha Adicionar livro: encostado na borda de baixo (a folha tem 26 px de respiro) */
 .folha .rodape-fixo.folha-pe{bottom:-26px;margin-bottom:-26px;padding-bottom:14px;flex:none}
+/* #1418: a própria folha rola até os últimos resultados da busca de livros. */
+.folha:has(.novo-busca-externa){scroll-padding-bottom:72px}
+.novo-busca-externa :is(.rot,.btn.sm){font-size:11px}
+.novo-busca-externa .btn.sm{min-width:44px}
+.novo-resultados{margin:4px 0 0;padding:0;list-style:none}
+.novo-resultados .item+.item{border-top:1px solid rgba(201,194,255,.18)}
+.novo-resultado-titulo{flex:1;overflow-wrap:anywhere}
 /* desativado: tracejado, sem sombra, e legivel (o .btn.ed-voz fica de fora: o girador dele e escuro) */
 .btn:not(.ed-voz):disabled,.btn:not(.ed-voz)[disabled]{opacity:1;background:rgba(255,255,255,.08);color:#c9c2ff;border:2px dashed rgba(201,194,255,.55);box-shadow:none}
 /* barra de baixo: itens de largura igual, que encolhem e quebram o rotulo em vez de sair da tela (9 px em todas as larguras; o .estojo fica com o seu padding) */

@@ -2264,7 +2264,7 @@
         },
         "n_escolher": {
           "t": "Passo 2 · Livros",
-          "d": "Aqui nada foi criado ainda. Toque em + Adicionar livro (dentro de uma seção) para escolher da sua biblioteca, buscar na internet ou escrever na mão; o livro aparece em \"No seu roteiro\", e Remover o tira de lá. Se for apostila, lista ou artigo, crie só com nome, autor e páginas: o FlipKin não guarda o arquivo nem o texto. Revisar e criar leva ao último passo. Se o catálogo não trouxer autor ou páginas, complete esses campos antes de adicionar."
+          "d": "Em + Adicionar livro, escolha um livro da estante, busque na internet ou preencha os dados à mão. Role a janela para ver todos os resultados da busca na internet. Se faltarem autor ou páginas, complete os campos antes de adicionar. O livro aparece em “No seu roteiro”, onde você pode removê-lo. Para apostila, lista ou artigo, informe só nome, autor e páginas. O roteiro só é criado depois de revisar e confirmar."
         },
         "n_ordem": {
           "t": "Ordem de leitura",

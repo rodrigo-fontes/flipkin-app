@@ -1,23 +1,23 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=464f166';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=464f166';
-import * as D from './dados.js?v=464f166';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=464f166';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=464f166';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=464f166';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=464f166';
-import { animacoesLigadas } from './animacoes.mjs?v=464f166';
-import { sonsLigados } from './sons.mjs?v=464f166';
-import { esc } from './ui.js?v=464f166';
-import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=464f166';
-export { cfFinoAberto } from './citacao_foto_tela.mjs?v=464f166';
-import { avisoIaHtml, cfCabecalho, guiaHtml } from './citacao_foto_passos.mjs?v=464f166';
-import { logoHtml } from '../marca/logo.mjs?v=464f166';
-import { esperaTela } from './espera_tela.mjs?v=464f166';
-import { menuMais } from './mais_menu.mjs?v=464f166';
-import { normalizarCor } from './cor_citacao.mjs?v=464f166';
-import { seletorCorHtml } from './cor_citacao_tela.mjs?v=464f166';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=89dd907';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=89dd907';
+import * as D from './dados.js?v=89dd907';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=89dd907';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=89dd907';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=89dd907';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=89dd907';
+import { animacoesLigadas } from './animacoes.mjs?v=89dd907';
+import { sonsLigados } from './sons.mjs?v=89dd907';
+import { esc } from './ui.js?v=89dd907';
+import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=89dd907';
+export { cfFinoAberto } from './citacao_foto_tela.mjs?v=89dd907';
+import { avisoIaHtml, cfCabecalho, guiaHtml } from './citacao_foto_passos.mjs?v=89dd907';
+import { logoHtml } from '../marca/logo.mjs?v=89dd907';
+import { esperaTela } from './espera_tela.mjs?v=89dd907';
+import { menuMais } from './mais_menu.mjs?v=89dd907';
+import { normalizarCor } from './cor_citacao.mjs?v=89dd907';
+import { seletorCorHtml } from './cor_citacao_tela.mjs?v=89dd907';
 
 // #1324: o campo de data (ex.: "Quero terminar até") abre o seletor ao clique ou toque em qualquer ponto dele.
 // showPicker() pede o seletor nativo; sem ele (ou se o navegador recusar), o campo só ganha o foco, como antes. Rótulo e teclado não mudam.
@@ -31,14 +31,14 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const c = e.target && e.target.closest ? e.target.closest('input[type="date"].lcdin') : null;
   if (c && !c.disabled && !c.readOnly) abrirSeletorData(c);
 });
-import * as R from './roteiro_rascunho.mjs?v=464f166';
-import { LUGAR_OK } from './falha_codigo.mjs?v=464f166';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=464f166';
-import { ESPECIES } from '../../pets/especies.mjs?v=464f166';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=464f166';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=464f166';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=464f166';
-import { VERSAO_APP } from './versoes.mjs?v=464f166';
+import * as R from './roteiro_rascunho.mjs?v=89dd907';
+import { LUGAR_OK } from './falha_codigo.mjs?v=89dd907';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=89dd907';
+import { ESPECIES } from '../../pets/especies.mjs?v=89dd907';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=89dd907';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=89dd907';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=89dd907';
+import { VERSAO_APP } from './versoes.mjs?v=89dd907';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -980,9 +980,17 @@ function adicionarLivroCartao(E, novo) {
   const avisoDados = avisos.length ? `<p class="fraco" role="status">${esc(avisos.map((chave) => t('app.novo.' + chave)).join(' · '))}</p>` : '';
   const manual = m ? `${avisoDados}${campo('titulo', 'add_nome', m.titulo, 'maxlength="200"')}${campo('autor', 'add_autor', m.autor, 'maxlength="120"')}${campo('paginas', 'add_paginas', m.paginas, 'inputmode="numeric"')}
     <div class="linha" style="gap:8px"><button class="btn sm sec" data-acao="nv_manual_add">${esc(t('app.novo.add_adicionar'))}</button><button class="btn discreto sm" data-acao="nv_manual_fechar">${esc(t('app.novo.add_cancelar'))}</button></div>` : `<div class="linha" style="gap:8px;flex-wrap:wrap">
-    <button class="btn sm sec" data-acao="nv_buscar" ${q.length < 2 || a.carregando ? 'disabled' : ''}>${esc(t(a.carregando ? 'app.novo.add_buscando' : 'app.novo.add_buscar'))}</button><button class="btn sec sm" data-acao="nv_manual">${esc(t('app.novo.add_manual'))}</button></div>`;
-  const lista = Array.isArray(a.lista) && !m ? (a.lista.length ? a.lista.map((c, i) => `<div class="item"><span class="lombada" style="background:${corDe(c.isbn13 || c.titulo)}"></span><span style="flex:1;min-width:0"><b>${esc(c.titulo)}</b><br><span class="fraco">${esc([c.autor || t('app.novo.add_sem_autor'), c.paginas > 0 ? t('app.novo.add_pag', { n: num(c.paginas) }) : t('app.novo.add_sem_pag')].filter(Boolean).join(' · '))}</span></span><button class="btn sm sec" data-acao="nv_add" data-arg="${i}">${esc(t('app.novo.add_adicionar'))}</button></div>`).join('') : `<p class="fraco">${esc(t('app.novo.add_nada'))}</p>`) : '';
-  return `<section class="cartao"><p class="rot">${esc(t('app.novo.add_titulo'))}</p><p class="fraco">${esc(t('app.novo.add_texto'))}</p>${manual}${a.erro && !m ? `<p class="fraco">${esc(t('app.novo.add_erro'))}</p>` : ''}${lista}</section>`;
+    <button class="btn sm sec" data-acao="nv_buscar" ${a.carregando ? 'disabled aria-busy="true"' : q.length < 2 ? 'disabled' : ''}>${esc(t(a.carregando ? 'app.novo.add_buscando' : 'app.novo.add_buscar'))}</button><button class="btn sec sm" data-acao="nv_manual">${esc(t('app.novo.add_manual'))}</button></div>`;
+  const itens = Array.isArray(a.lista) && !m ? a.lista.map((c, i) => {
+    const detalhes = [c.autor || t('app.novo.add_sem_autor'), c.paginas > 0 ? t('app.novo.add_pag', { n: num(c.paginas) }) : t('app.novo.add_sem_pag')];
+    const adicionar = t('app.novo.add_adicionar');
+    return `<li class="item"><span class="lombada" aria-hidden="true" style="background:${corDe(c.isbn13 || c.titulo)}"></span>
+      <span class="novo-resultado-titulo"><b>${esc(c.titulo)}</b><br><span class="fraco">${esc(detalhes.join(' · '))}</span></span>
+      <button class="btn sm sec" data-acao="nv_add" data-arg="${i}" aria-label="${esc(adicionar + ' — ' + c.titulo)}">${esc(adicionar)}</button></li>`;
+  }) : null;
+  const lista = itens?.length ? `<ul class="novo-resultados" role="list">${itens.join('')}</ul>`
+    : itens ? `<p class="fraco">${esc(t('app.novo.add_nada'))}</p>` : '';
+  return `<section class="cartao novo-busca-externa"><p class="rot">${esc(t('app.novo.add_titulo'))}</p><p class="fraco">${esc(t('app.novo.add_texto'))}</p>${manual}${a.erro && !m ? `<p class="fraco">${esc(t('app.novo.add_erro'))}</p>` : ''}${lista}</section>`;
 }
 
 // Indicador de progresso (#938): os três passos com nome, sempre à vista.

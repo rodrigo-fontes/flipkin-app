@@ -2264,7 +2264,7 @@
         },
         "n_escolher": {
           "t": "Step 2 · Books",
-          "d": "Nothing has been created yet here. Tap + Add book (inside a section) to pick from your library, search the internet or type it in; the book shows up under \"In your plan\", and Remove takes it out. For a workbook, list or article, create it with just a name, author and pages: FlipKin does not keep the file or the text. Review and create takes you to the last step. If the catalog has no author or page count, fill in the missing fields before adding the book."
+          "d": "In + Add book, pick a book from your library, search the internet, or enter its details yourself. Scroll the dialog to see all the internet search results. If the author or page count is missing, fill it in before adding the book. The book appears under “In your plan,” where you can remove it. For a workbook, list, or article, enter just the name, author, and pages. Review and confirm to create the plan."
         },
         "n_ordem": {
           "t": "Reading order",
