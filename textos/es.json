@@ -707,7 +707,16 @@
       "citacao": "PASAJE",
       "nota": "NOTA",
       "voz": "VOZ",
-      "pagina": "pág. {n}"
+      "pagina": "pág. {n}",
+      "botao_pais": "Este no es el país del autor",
+      "botao_capa": "Pedir revisión de la portada",
+      "rotulo_pais": "Pedir a la moderación que revise el país del autor de este libro",
+      "rotulo_capa": "Pedir a la moderación que revise la portada de este libro",
+      "em_revisao_pais": "País del autor en revisión por la moderación.",
+      "em_revisao_capa": "Portada en revisión por la moderación.",
+      "ok_pais": "Pedido enviado. La moderación revisará el país del autor.",
+      "ok_capa": "Pedido enviado. La moderación revisará la portada.",
+      "erro": "No se pudo enviar el pedido ahora. Inténtalo de nuevo en un momento."
     },
     "forma": {
       "apostila": "APUNTE",
@@ -2600,6 +2609,10 @@
         "e_biblioteca": {
           "t": "Agregar y quitar un libro",
           "d": "La biblioteca es tuya y no depende de un plan de lectura. Agregar libro: busca por título o ISBN, o escríbelo a mano con autor y páginas; entra como libro suelto y luego puede ir a un plan. Quitar de la biblioteca (en la ficha del libro): el libro se borra para siempre junto con sus lecturas, notas y citas; la pantalla muestra cuántas son antes de confirmar y no se puede deshacer."
+        },
+        "e_revisao": {
+          "t": "Pedir revisión",
+          "d": "Si el país del autor o la portada están mal, toca el botón: el pedido va a la moderación y la ficha muestra \"en revisión\" hasta que el administrador decida. Mientras tanto, el dato automático sigue vigente."
         }
       },
       "abrir_admin": "Ayuda sobre las pestañas del panel",

@@ -707,7 +707,16 @@
       "citacao": "TRECHO",
       "nota": "NOTA",
       "voz": "VOZ",
-      "pagina": "pág. {n}"
+      "pagina": "pág. {n}",
+      "botao_pais": "Este não é o país do autor",
+      "botao_capa": "Pedir revisão da capa",
+      "rotulo_pais": "Pedir à moderação que revise o país do autor deste livro",
+      "rotulo_capa": "Pedir à moderação que revise a capa deste livro",
+      "em_revisao_pais": "País do autor em revisão pela moderação.",
+      "em_revisao_capa": "Capa em revisão pela moderação.",
+      "ok_pais": "Pedido enviado. A moderação vai revisar o país do autor.",
+      "ok_capa": "Pedido enviado. A moderação vai revisar a capa.",
+      "erro": "Não deu para enviar o pedido agora. Tente de novo em instantes."
     },
     "forma": {
       "apostila": "APOSTILA",
@@ -2600,6 +2609,10 @@
         "e_biblioteca": {
           "t": "Adicionar e remover livro",
           "d": "A biblioteca é sua e não depende de roteiro. Adicionar livro: busque pelo título ou ISBN, ou escreva na mão com autor e páginas; o livro entra como avulso e depois pode ir para um roteiro. Remover da biblioteca (na ficha do livro): o livro sai de vez, junto com as leituras, notas e citações dele; a tela mostra quantas são antes de você confirmar e não dá para desfazer."
+        },
+        "e_revisao": {
+          "t": "Pedir revisão",
+          "d": "Se o país do autor ou a capa estiverem errados, toque no botão: o pedido vai para a moderação e a ficha mostra \"em revisão\" até o administrador decidir. Enquanto isso, o dado automático continua valendo."
         }
       },
       "abrir_admin": "Ajuda sobre as abas do painel",

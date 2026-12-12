@@ -1,7 +1,7 @@
 // FlipKin · citação por foto: a tela de marcação em tela cheia (Issues #1424 e #1443, prévia docs/previas/1443-fluxo-da-foto.html).
 // Só monta HTML. Com ou sem grifo achado, a tela é a mesma: as pontas do trecho têm alças (montadas em citacao_foto_alcas.mjs) e a lista de palavras é a alternativa.
-import { t, num } from './textos.js?v=1501a75';
-import { esc } from './ui.js?v=1501a75';
+import { t, num } from './textos.js?v=647c93b';
+import { esc } from './ui.js?v=647c93b';
 
 // O botão da IA só aparece depois de uma falha (decisão do ux): cor e ícone próprios, para não competir com o botão principal amarelo.
 export const IA_POR_DIA = 20;   // o limite do servidor (FOTOS_IA_POR_DIA em supabase/functions/plataforma)

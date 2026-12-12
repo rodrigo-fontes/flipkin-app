@@ -2,9 +2,9 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link do app de hoje),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=1501a75';
-import { codigoDePais } from './paises.mjs?v=1501a75';
-import { codigoDeFalha } from './falha_codigo.mjs?v=1501a75';
+import { PAGINA_FOTO } from './exemplo.mjs?v=647c93b';
+import { codigoDePais } from './paises.mjs?v=647c93b';
+import { codigoDeFalha } from './falha_codigo.mjs?v=647c93b';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -129,6 +129,8 @@ export const painelAdmin = (acesso, valor, buscar = globalThis.fetch) => pedir(a
 // Correção do país do autor (#801), só do administrador: { livro, pais: 'UA' } → { ok, trocou, obra, antes } ou { erro }. Para os demais, erro 'acao'.
 // Convites do beta (#1048), só do dono: valor { secao: 'listar' | 'enviar' | 'reenviar' | 'cancelar', ... } (ver a função plataforma). Para os demais, erro 'acao'.
 export const convitesAdmin = (acesso, valor, buscar = globalThis.fetch) => pedir(acesso, { acao: 'convites', valor }, buscar).then((d) => d.resultado);
+// Pedido de revisão (#907): { op: 'pedir', livro, tipo: 'pais' | 'capa' } → { ok, ja } ou { erro }; { op: 'minhas' } → { pendentes: [{ livro, tipo }] }.
+export const revisaoDoBanco = (acesso, valor, buscar = globalThis.fetch) => pedir(acesso, { acao: 'revisao_pedido', valor }, buscar).then((d) => d.resultado);
 export const painelDeUso = (acesso, buscar = globalThis.fetch) => pedir(acesso, { acao: 'painel_uso' }, buscar).then((d) => d.resultado);
 // Aceites dos recursos opcionais (#689): { recursos: { voz|ia|memoria: { ativo, dado_em, retirado_em, precisa_renovar } }, menor } e a mudança
 // ({ recurso, ativo, mudou, apagado? } ou { erro: 'menor' | ... }). Retirar apaga o que o recurso guardou.

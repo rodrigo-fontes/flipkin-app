@@ -707,7 +707,16 @@
       "citacao": "EXCERPT",
       "nota": "NOTE",
       "voz": "VOICE",
-      "pagina": "p. {n}"
+      "pagina": "p. {n}",
+      "botao_pais": "This is not the author's country",
+      "botao_capa": "Ask for a cover review",
+      "rotulo_pais": "Ask moderation to review this book's author country",
+      "rotulo_capa": "Ask moderation to review this book's cover",
+      "em_revisao_pais": "Author country under moderation review.",
+      "em_revisao_capa": "Cover under moderation review.",
+      "ok_pais": "Request sent. Moderation will review the author's country.",
+      "ok_capa": "Request sent. Moderation will review the cover.",
+      "erro": "Could not send the request now. Try again in a moment."
     },
     "forma": {
       "apostila": "HANDOUT",
@@ -2600,6 +2609,10 @@
         "e_biblioteca": {
           "t": "Add and remove a book",
           "d": "Your library is yours and does not depend on a reading plan. Add book: search by title or ISBN, or type it in with author and pages; it joins as a standalone book and can go into a plan later. Remove from library (on the book sheet): the book is deleted for good along with its readings, notes and quotes; the screen shows how many before you confirm and it cannot be undone."
+        },
+        "e_revisao": {
+          "t": "Ask for a review",
+          "d": "If the author's country or the cover is wrong, tap the button: the request goes to moderation and the page shows \"under review\" until the administrator decides. Meanwhile the automatic data stays."
         }
       },
       "abrir_admin": "Help on panel tabs",
