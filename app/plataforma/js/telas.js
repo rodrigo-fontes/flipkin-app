@@ -1,23 +1,23 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=009d581';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=009d581';
-import * as D from './dados.js?v=009d581';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=009d581';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=009d581';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=009d581';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=009d581';
-import { animacoesLigadas } from './animacoes.mjs?v=009d581';
-import { sonsLigados } from './sons.mjs?v=009d581';
-import { esc } from './ui.js?v=009d581';
-import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=009d581';
-export { cfFinoAberto } from './citacao_foto_tela.mjs?v=009d581';
-import { avisoIaHtml, cfCabecalho, guiaHtml } from './citacao_foto_passos.mjs?v=009d581';
-import { logoHtml } from '../marca/logo.mjs?v=009d581';
-import { esperaTela } from './espera_tela.mjs?v=009d581';
-import { menuMais } from './mais_menu.mjs?v=009d581';
-import { normalizarCor } from './cor_citacao.mjs?v=009d581';
-import { seletorCorHtml } from './cor_citacao_tela.mjs?v=009d581';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=648aed1';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=648aed1';
+import * as D from './dados.js?v=648aed1';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=648aed1';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=648aed1';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=648aed1';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=648aed1';
+import { animacoesLigadas } from './animacoes.mjs?v=648aed1';
+import { sonsLigados } from './sons.mjs?v=648aed1';
+import { esc } from './ui.js?v=648aed1';
+import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=648aed1';
+export { cfFinoAberto } from './citacao_foto_tela.mjs?v=648aed1';
+import { avisoIaHtml, cfCabecalho, guiaHtml } from './citacao_foto_passos.mjs?v=648aed1';
+import { logoHtml } from '../marca/logo.mjs?v=648aed1';
+import { esperaTela } from './espera_tela.mjs?v=648aed1';
+import { menuMais } from './mais_menu.mjs?v=648aed1';
+import { normalizarCor } from './cor_citacao.mjs?v=648aed1';
+import { seletorCorHtml } from './cor_citacao_tela.mjs?v=648aed1';
 
 // #1324: o campo de data (ex.: "Quero terminar até") abre o seletor ao clique ou toque em qualquer ponto dele.
 // showPicker() pede o seletor nativo; sem ele (ou se o navegador recusar), o campo só ganha o foco, como antes. Rótulo e teclado não mudam.
@@ -31,14 +31,14 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const c = e.target && e.target.closest ? e.target.closest('input[type="date"].lcdin') : null;
   if (c && !c.disabled && !c.readOnly) abrirSeletorData(c);
 });
-import * as R from './roteiro_rascunho.mjs?v=009d581';
-import { LUGAR_OK } from './falha_codigo.mjs?v=009d581';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=009d581';
-import { ESPECIES } from '../../pets/especies.mjs?v=009d581';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=009d581';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=009d581';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=009d581';
-import { VERSAO_APP } from './versoes.mjs?v=009d581';
+import * as R from './roteiro_rascunho.mjs?v=648aed1';
+import { LUGAR_OK } from './falha_codigo.mjs?v=648aed1';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=648aed1';
+import { ESPECIES } from '../../pets/especies.mjs?v=648aed1';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=648aed1';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=648aed1';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=648aed1';
+import { VERSAO_APP } from './versoes.mjs?v=648aed1';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -568,6 +568,7 @@ export function estante(E, { filtro = 'todos', busca = '', vista = 'capas', orde
   const chips = ['todos', 'lido', 'lendo', 'a_ler', 'abandonado', 'desejo'];
   const mostrar = (filtro === 'desejo' ? E.desejos.map((l) => ({ ...l, status: 'desejo' })) : ls.filter((l) => filtro === 'todos' || l.status === filtro)).filter((l) => !q || normalizarBuscaLivro(l.titulo + ' ' + l.autor).includes(q));
   return topo(E, t('app.estante.titulo'), t('app.estante.sub', { n: num(c.todos), lidos: num(c.lido) })) + `<div class="miolo">
+    ${E.fonte === 'banco' ? `<button class="btn sm sec" data-acao="bib_abrir">${ico('adicionar', 'currentColor')}${esc(t('app.biblioteca.adicionar'))}</button>` : ''}
     <label class="busca">${icone('estante', '#c9c2ff')}<input data-campo="busca" placeholder="${esc(t('app.estante.buscar'))}" value="${esc(busca)}" autocomplete="off"></label>
     <div class="busca-livros-resultados">
     <div class="filtros"><div class="chips">${chips.map((k) => `<button class="chip" aria-pressed="${filtro === k}" data-acao="filtro" data-arg="${k}">${esc(t('app.estante.filtro.' + k))} ${num(c[k])}</button>`).join('')}</div>
@@ -668,6 +669,7 @@ export function fichaLivro(E, id) {
     <button class="btn cheio" data-acao="registrar" data-arg="${id}">${ico('adicionar', 'currentColor')}${esc(t('app.livro.registrar'))}</button>` : ''}
     <p class="fraco">${esc(t('app.livro.notas', { n: num(n) }, n))}</p>
     ${paisAutorCampo(E, l)}
+    ${E.fonte === 'banco' && l.status ? `<button class="btn destrutivo cheio" data-acao="bib_remover_abrir" data-arg="${esc(id)}">${esc(t('app.biblioteca.remover'))}</button>` : ''}
     ${E.fonte === 'banco' && E.desejos.some((x) => x.livro_id === id) ? `<button class="btn destrutivo cheio" data-acao="desejo_tirar" data-arg="${id}">${esc(t('app.desejos.tirar'))}</button>` : ''}`;
 }
 

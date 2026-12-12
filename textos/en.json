@@ -2592,6 +2592,10 @@
         "x_ajustes": {
           "t": "Settings",
           "d": "Manage your account, language, preferences, and FlipKin features."
+        },
+        "e_biblioteca": {
+          "t": "Add and remove a book",
+          "d": "Your library is yours and does not depend on a reading plan. Add book: search by title or ISBN, or type it in with author and pages; it joins as a standalone book and can go into a plan later. Remove from library (on the book sheet): the book is deleted for good along with its readings, notes and quotes; the screen shows how many before you confirm and it cannot be undone."
         }
       },
       "abrir_admin": "Help on panel tabs",
@@ -2839,6 +2843,24 @@
       "saindo": "Leaving…",
       "saiu": "You left the queue and we deleted your queue data.",
       "falhou": "I couldn't remove you from the queue right now. Try again."
+    },
+    "biblioteca": {
+      "adicionar": "Add book",
+      "add_titulo": "ADD TO YOUR LIBRARY",
+      "add_texto": "Your library is yours and needs no reading plan. Search by title or ISBN (FlipKin brings author, pages and cover) or type it in, with author and pages.",
+      "add_feito": "Book added to your library",
+      "add_ja_existe": "You already have this book in your library",
+      "remover": "Remove from library",
+      "rem_titulo": "REMOVE FROM LIBRARY?",
+      "rem_texto": "The book leaves your library. This cannot be undone.",
+      "rem_perde": "Also deleted: {leituras} logged readings, {notas} notes and {citacoes} quotes of this book.",
+      "rem_nada": "This book has no readings, notes or quotes.",
+      "rem_roteiro": "It also leaves the reading plan it is in.",
+      "rem_botao": "Remove",
+      "rem_feito": "Book removed from your library",
+      "rem_erro_ultimo_livro": "It is the only book in the plan. Delete the plan to remove the book.",
+      "rem_erro_roteiro_concluido": "Its plan is already complete; the book stays as part of that achievement.",
+      "rem_erro_falha": "That did not work. Try again."
     }
   },
   "avulso": {

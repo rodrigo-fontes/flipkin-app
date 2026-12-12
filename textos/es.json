@@ -2592,6 +2592,10 @@
         "x_ajustes": {
           "t": "Ajustes",
           "d": "Gestiona tu cuenta, idioma, preferencias y funciones de FlipKin."
+        },
+        "e_biblioteca": {
+          "t": "Agregar y quitar un libro",
+          "d": "La biblioteca es tuya y no depende de un plan de lectura. Agregar libro: busca por título o ISBN, o escríbelo a mano con autor y páginas; entra como libro suelto y luego puede ir a un plan. Quitar de la biblioteca (en la ficha del libro): el libro se borra para siempre junto con sus lecturas, notas y citas; la pantalla muestra cuántas son antes de confirmar y no se puede deshacer."
         }
       },
       "abrir_admin": "Ayuda sobre las pestañas del panel",
@@ -2839,6 +2843,24 @@
       "saindo": "Saliendo…",
       "saiu": "Saliste de la fila y borramos tus datos de ella.",
       "falhou": "No pude sacarte de la fila ahora. Inténtalo de nuevo."
+    },
+    "biblioteca": {
+      "adicionar": "Agregar libro",
+      "add_titulo": "AGREGAR A LA BIBLIOTECA",
+      "add_texto": "La biblioteca es tuya y no necesita plan de lectura. Busca por título o ISBN (FlipKin trae autor, páginas y portada) o escríbelo a mano, con autor y páginas.",
+      "add_feito": "Libro agregado a la biblioteca",
+      "add_ja_existe": "Ya tienes este libro en la biblioteca",
+      "remover": "Quitar de la biblioteca",
+      "rem_titulo": "¿QUITAR DE LA BIBLIOTECA?",
+      "rem_texto": "El libro sale de tu biblioteca. Esto no se puede deshacer.",
+      "rem_perde": "También se borran: {leituras} lecturas registradas, {notas} notas y {citacoes} citas de este libro.",
+      "rem_nada": "Este libro no tiene lecturas, notas ni citas.",
+      "rem_roteiro": "También sale del plan de lectura en el que está.",
+      "rem_botao": "Quitar",
+      "rem_feito": "Libro quitado de la biblioteca",
+      "rem_erro_ultimo_livro": "Es el único libro del plan. Borra el plan para quitar el libro.",
+      "rem_erro_roteiro_concluido": "Su plan ya está completo; el libro queda como parte del logro.",
+      "rem_erro_falha": "No funcionó ahora. Inténtalo de nuevo."
     }
   },
   "avulso": {

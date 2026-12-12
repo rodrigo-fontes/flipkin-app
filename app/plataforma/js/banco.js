@@ -2,9 +2,9 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link do app de hoje),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=009d581';
-import { codigoDePais } from './paises.mjs?v=009d581';
-import { codigoDeFalha } from './falha_codigo.mjs?v=009d581';
+import { PAGINA_FOTO } from './exemplo.mjs?v=648aed1';
+import { codigoDePais } from './paises.mjs?v=648aed1';
+import { codigoDeFalha } from './falha_codigo.mjs?v=648aed1';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -178,6 +178,7 @@ export const criarItem = gravar('item');                     // { forma: 'aposti
 // Livro novo (#624): buscarLivros → { candidatos: [{ titulo, autor, paginas|null, isbn13|null }], fonte }; criarLivro { titulo, autor?, paginas, isbn13? } → { ok, livro } ou { erro, livro? }.
 export const buscarLivros = (acesso, valor, buscar = globalThis.fetch) => pedir(acesso, { acao: 'buscar_livro', valor }, buscar).then((d) => d.resultado);
 export const criarLivro = gravar('livro_criar');
+export const removerLivro = gravar('livro_remover');   // { livro } (#1434): tira da biblioteca; leva leituras, notas e citações. Erros: livro_nao_encontrado, ultimo_livro, roteiro_concluido
 export const mudarUnidadeLivro = gravar('roteiro_unidade');   // { livro, unidade?, de?, ate? } → { ok } ou { erro: intervalo | alem_das_paginas | livro_nao_encontrado } (#473)
 export const mudarTipoRoteiro = gravar('roteiro_tipo');       // { roteiro, tipo: 'leitura' | 'estudo', materia?, curso?, semestre? } → { ok } ou { erro } (#471)
 export const definirPaisAutor = gravar('pais_autor');            // { livro, pais: 'FR' } → { ok } ou { erro: 'ja_tem' | 'livro' | 'pais' } (#578; só preenche obra sem país)

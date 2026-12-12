@@ -2592,6 +2592,10 @@
         "x_ajustes": {
           "t": "Ajustes",
           "d": "Gerencie sua conta, idioma, preferências e recursos do FlipKin."
+        },
+        "e_biblioteca": {
+          "t": "Adicionar e remover livro",
+          "d": "A biblioteca é sua e não depende de roteiro. Adicionar livro: busque pelo título ou ISBN, ou escreva na mão com autor e páginas; o livro entra como avulso e depois pode ir para um roteiro. Remover da biblioteca (na ficha do livro): o livro sai de vez, junto com as leituras, notas e citações dele; a tela mostra quantas são antes de você confirmar e não dá para desfazer."
         }
       },
       "abrir_admin": "Ajuda sobre as abas do painel",
@@ -2839,6 +2843,24 @@
       "saindo": "Saindo…",
       "saiu": "Você saiu da fila e apagamos seus dados dela.",
       "falhou": "Não consegui tirar você da fila agora. Tente de novo."
+    },
+    "biblioteca": {
+      "adicionar": "Adicionar livro",
+      "add_titulo": "ADICIONAR À BIBLIOTECA",
+      "add_texto": "A biblioteca é sua e não precisa de roteiro. Busque pelo título ou ISBN (o FlipKin traz autor, páginas e capa) ou escreva na mão, com autor e páginas.",
+      "add_feito": "Livro adicionado à biblioteca",
+      "add_ja_existe": "Você já tem esse livro na biblioteca",
+      "remover": "Remover da biblioteca",
+      "rem_titulo": "REMOVER DA BIBLIOTECA?",
+      "rem_texto": "O livro sai da sua biblioteca. Isso não pode ser desfeito.",
+      "rem_perde": "Também serão apagados: {leituras} leituras registradas, {notas} notas e {citacoes} citações deste livro.",
+      "rem_nada": "Este livro não tem leituras, notas nem citações.",
+      "rem_roteiro": "Ele também sai do roteiro em que está.",
+      "rem_botao": "Remover",
+      "rem_feito": "Livro removido da biblioteca",
+      "rem_erro_ultimo_livro": "É o único livro do roteiro. Apague o roteiro para tirar o livro.",
+      "rem_erro_roteiro_concluido": "O roteiro dele já foi concluído; o livro fica como parte da conquista.",
+      "rem_erro_falha": "Não deu certo agora. Tente de novo."
     }
   },
   "avulso": {
