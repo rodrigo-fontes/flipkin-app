@@ -730,7 +730,9 @@
       "guardado": "GUARDADA",
       "chave_usando": "Consola en uso. Toca para guardarla.",
       "chave_guardado": "Consola guardada. Toca para usarla.",
-      "retrospectiva": "RETROSPECTIVA"
+      "retrospectiva": "RETROSPECTIVA",
+      "sem_pilhas": "Sin pilas",
+      "console_sem_pilhas": "Consola, sin pilas"
     },
     "so_web": {
       "rot": "SOLO EN LA WEB",
@@ -1341,7 +1343,9 @@
       "diag_texto": "Copia el registro técnico de la app (sonido, micrófono y tiempos de la voz) para pegarlo en el chat. No lleva dirección ni contraseña.",
       "diag_copiado": "Copiado ✓ · pégalo en el chat",
       "diag_manual": "Selecciona y copia el texto de abajo",
-      "diag_caixa": "Texto del diagnóstico"
+      "diag_caixa": "Texto del diagnóstico",
+      "pet_aviso": "Sin pilas: toca para ponerlas",
+      "pet_aviso_aria": "{nome}, sin pilas. Abrir la consola"
     },
     "registro": {
       "botao": "LEÍ HOY",
@@ -2411,7 +2415,7 @@
         },
         "j_pet": {
           "t": "Mascota",
-          "d": "Abre la consola y muestra si la mascota tiene pilas. Quitarlas deja a la mascota hibernando, sin avisos y sin comer, hasta que la enciendas otra vez."
+          "d": "Abre la consola y muestra si la mascota tiene pilas. Sin pilas, la tarjeta se vuelve naranja con el aviso \"Sin pilas\": tócala para ponerlas. Quitarlas deja a la mascota hibernando, sin avisos y sin comer, hasta que la enciendas otra vez."
         },
         "j_meta": {
           "t": "Meta diaria",

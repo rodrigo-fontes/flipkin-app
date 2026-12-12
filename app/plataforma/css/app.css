@@ -880,8 +880,8 @@ blockquote.citacao p{margin:0}
 .cons-estado[data-estado=desligado]{color:#ff6b5a}
 .cons-estado[data-estado=falhou]{white-space:normal;line-height:1.35;max-width:100%}   /* frase longa quebra em vez de estourar (#1138) */
 .cons-estado[data-estado=desligado] i{background:#ff4d3a;box-shadow:0 0 6px #ff4d3a}
-.cons-estado[data-estado=sem_pilhas]{color:#ffd23f}
-.cons-estado[data-estado=sem_pilhas] i{background:#ffd23f;box-shadow:0 0 6px #ffd23f}
+.cons-estado[data-estado=sem_pilhas]{color:#ff8a4c;font-weight:700}   /* #1516: chip do computador, texto laranja sem fundo, como na prévia */
+.cons-estado[data-estado=sem_pilhas] svg{width:14px;height:14px;flex:none}
 .nav-fim .cons-estado{padding:0 12px 8px}
 @media (max-width:1099px){.cons-estado{white-space:normal;line-height:1.35;max-width:122px}.cons-estado i{flex:none}.cons-estado span{overflow-wrap:anywhere}}
 
@@ -1615,3 +1615,17 @@ main#tela:has(>.painel) .topo .cons-estado{font-size:11px}
 .cit-grade .cit-outra span{flex:1}
 .cit-grade .cit-outra .cit-sw{width:28px;height:28px;flex:none}
 .cit-grade .cit-outra[aria-pressed="true"] .cit-sw{width:30px;height:16px}
+
+/* #1516: selo "Sem pilhas" no Console do menu e cartão do pet em Ajustes (sem pulso) */
+nav.abas button.atencao{position:relative;color:#ff8a4c}
+nav.abas .selo-pilhas{display:inline-flex;align-items:center;gap:3px;background:#ff8a4c;color:#1d1b3a;border-radius:6px;padding:1px 4px;font:8px var(--pixel);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;position:absolute;top:-4px;left:50%;margin-left:2px}
+nav.abas .selo-pilhas svg{width:10px;height:10px}
+@media (min-width:1100px){nav.abas .selo-pilhas{position:static;margin:0 0 0 auto}}
+.pet-aviso{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;text-align:left;background:#ff8a4c;color:#1d1b3a;border:0;border-radius:12px;padding:12px;font:600 13px var(--corpo);cursor:pointer}
+.pet-aviso .av{width:36px;height:36px;border-radius:10px;background:#1d1b3a;color:#ff8a4c;display:grid;place-items:center;flex:none}
+.pet-aviso .av svg{width:22px;height:22px}
+.pet-aviso small{display:block;color:#1d1b3a;margin-top:2px;font-weight:600}
+.pet-aviso .ir{margin-left:auto;font:14px var(--pixel)}
+.pet-aviso:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.nav-fim .cons-estado[data-estado=sem_pilhas]{padding:4px 8px;margin:0 12px 8px}
+.topo .cons-estado[data-estado=sem_pilhas]{background:#ff8a4c}

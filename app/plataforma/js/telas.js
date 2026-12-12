@@ -1,23 +1,24 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=648aed1';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=648aed1';
-import * as D from './dados.js?v=648aed1';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=648aed1';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=648aed1';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=648aed1';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=648aed1';
-import { animacoesLigadas } from './animacoes.mjs?v=648aed1';
-import { sonsLigados } from './sons.mjs?v=648aed1';
-import { esc } from './ui.js?v=648aed1';
-import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=648aed1';
-export { cfFinoAberto } from './citacao_foto_tela.mjs?v=648aed1';
-import { avisoIaHtml, cfCabecalho, guiaHtml } from './citacao_foto_passos.mjs?v=648aed1';
-import { logoHtml } from '../marca/logo.mjs?v=648aed1';
-import { esperaTela } from './espera_tela.mjs?v=648aed1';
-import { menuMais } from './mais_menu.mjs?v=648aed1';
-import { normalizarCor } from './cor_citacao.mjs?v=648aed1';
-import { seletorCorHtml } from './cor_citacao_tela.mjs?v=648aed1';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=1501a75';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=1501a75';
+import * as D from './dados.js?v=1501a75';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=1501a75';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=1501a75';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=1501a75';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=1501a75';
+import { animacoesLigadas } from './animacoes.mjs?v=1501a75';
+import { sonsLigados } from './sons.mjs?v=1501a75';
+import { esc } from './ui.js?v=1501a75';
+import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=1501a75';
+export { cfFinoAberto } from './citacao_foto_tela.mjs?v=1501a75';
+import { avisoIaHtml, cfCabecalho, guiaHtml } from './citacao_foto_passos.mjs?v=1501a75';
+import { logoHtml } from '../marca/logo.mjs?v=1501a75';
+import { esperaTela } from './espera_tela.mjs?v=1501a75';
+import { menuMais } from './mais_menu.mjs?v=1501a75';
+import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=1501a75';
+import { normalizarCor } from './cor_citacao.mjs?v=1501a75';
+import { seletorCorHtml } from './cor_citacao_tela.mjs?v=1501a75';
 
 // #1324: o campo de data (ex.: "Quero terminar até") abre o seletor ao clique ou toque em qualquer ponto dele.
 // showPicker() pede o seletor nativo; sem ele (ou se o navegador recusar), o campo só ganha o foco, como antes. Rótulo e teclado não mudam.
@@ -31,14 +32,14 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const c = e.target && e.target.closest ? e.target.closest('input[type="date"].lcdin') : null;
   if (c && !c.disabled && !c.readOnly) abrirSeletorData(c);
 });
-import * as R from './roteiro_rascunho.mjs?v=648aed1';
-import { LUGAR_OK } from './falha_codigo.mjs?v=648aed1';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=648aed1';
-import { ESPECIES } from '../../pets/especies.mjs?v=648aed1';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=648aed1';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=648aed1';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=648aed1';
-import { VERSAO_APP } from './versoes.mjs?v=648aed1';
+import * as R from './roteiro_rascunho.mjs?v=1501a75';
+import { LUGAR_OK } from './falha_codigo.mjs?v=1501a75';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=1501a75';
+import { ESPECIES } from '../../pets/especies.mjs?v=1501a75';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=1501a75';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=1501a75';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=1501a75';
+import { VERSAO_APP } from './versoes.mjs?v=1501a75';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -269,7 +270,7 @@ export function topo(E, titulo, sub, voltar, emAjustes = false) {
 // Menu. Celular: a barra de baixo (o estojo ou a aba Console primeiro, e o Mais com Mural, Notas, Conquistas e Ajustes).
 // Web: a barra lateral com tudo à vista; o console fica fixo à direita e, guardado, vira o estojo no fim do menu.
 const MAIS = ['mural', 'notas', 'conquistas', 'retrospectiva', 'ajustes'];
-const itemMenu = (k, sel) => `<button role="tab" data-acao="${MAIS.includes(k) ? 'sub' : 'ir'}" data-arg="${k}" aria-selected="${sel}">${icone(k, sel ? '#ffd23f' : '#9d97d9')}<span>${esc(t('app.abas.' + k))}</span></button>`;
+const itemMenu = (k, sel, E) => (k === 'console' && E ? itemConsole(E, sel, { icone, esc, t }) : `<button role="tab" data-acao="${MAIS.includes(k) ? 'sub' : 'ir'}" data-arg="${k}" aria-selected="${sel}">${icone(k, sel ? '#ffd23f' : '#9d97d9')}<span>${esc(t('app.abas.' + k))}</span></button>`);
 export const botaoEstojo = () => `<button class="estojo" data-acao="tirar_console" aria-label="${esc(t('app.estojo.tirar'))}" title="${esc(t('app.estojo.tirar'))}">${icone('estojo', '#ffd23f')}<span><b>${esc(t('app.estojo.console'))}</b>${esc(t('app.estojo.no_estojo'))}</span></button>`;
 // Folha de licenças (#309): as fontes e bibliotecas que o app usa, com a licença de cada uma. Lista em docs/LICENCAS.md.
 export const FONTES_LICENCA = ['Inter', 'Russo One', 'Silkscreen', 'Press Start 2P', 'Bangers', 'Nunito', 'Kalam', 'Crimson Pro'];
@@ -491,7 +492,7 @@ export function retrospectiva(E, anoEscolhido) {
 }
 // Estado do console, sempre à vista (pedido do Rodrigo, 06/12): no estojo, sem pilhas, desligado ou ligado.
 const estadoConsole = (E) => (!E.console.usar ? 'guardado' : !E.console.pilhas ? 'sem_pilhas' : E.console.ligado ? 'ligado' : 'desligado');
-const consoleChip = (E) => { const e = estadoConsole(E); const sit = situacaoConsole(); const nome = t(chaveChip(e, sit)); return `<div class="cons-estado" data-estado="${estadoChip(e, sit)}" role="status" title="${esc(nome)}"><i aria-hidden="true"></i><span>${esc(nome)}</span></div>`; };
+const consoleChip = (E) => { const e = estadoConsole(E); const sit = situacaoConsole(); const nome = t(chaveChip(e, sit)); return `<div class="cons-estado" data-estado="${estadoChip(e, sit)}" role="status" title="${esc(nome)}">${estadoChip(e, sit) === 'sem_pilhas' ? iconePilha() : '<i aria-hidden="true"></i>'}<span>${esc(nome)}</span></div>`; };
 export function abas(E, aba, sub) {
   const sel = (k) => (MAIS.includes(k) ? aba === 'mais' && sub === k : aba === k);
   if (forma === 'web') {
@@ -500,7 +501,7 @@ export function abas(E, aba, sub) {
       + ['mural', 'notas', 'conquistas', 'retrospectiva'].map((k) => itemMenu(k, sel(k))).join('')
       + `<div class="nav-fim">${consoleChip(E)}${contaChip(E)}${E.console.usar ? '' : botaoEstojo()}</div>`;
   }
-  return (E.console.usar ? itemMenu('console', aba === 'console') : botaoEstojo())
+  return (E.console.usar ? itemMenu('console', aba === 'console', E) : botaoEstojo())
     + ['painel', 'estante', 'roteiro', 'mapa'].map((k) => itemMenu(k, sel(k))).join('')
     + `<button role="tab" data-acao="ir" data-arg="mais" aria-selected="${aba === 'mais'}">${icone('mais', aba === 'mais' ? '#ffd23f' : '#9d97d9')}<span>${esc(t('app.abas.mais'))}</span></button>`;
 }
@@ -1215,7 +1216,7 @@ function ajustes(E) {
       <p class="fraco">${esc(banco ? (n ? t('app.nivel.valor', { n: n.nivel }) + ' · ' + t('app.nivel.faixa.' + faixaDoNivel(n.nivel)[1]) : '') : t('app.conta.exemplo'))}</p>
       ${n && banco ? `<div class="barra-nivel" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${esc(t('app.nivel.titulo'))}"><i style="width:${pct}%"></i></div><p class="fraco">${esc(n.ate == null ? t('app.nivel.maximo') : t('app.nivel.falta', { falta: n.ate - n.pontos, prox: n.nivel + 1 }))}</p>` : ''}
       <div class="aj-acoes"><button class="btn sm" data-acao="sub" data-arg="perfil">${ico('lapis', '#14122e')}${esc(t('app.perfil.abrir'))}</button><button class="btn sec sm" data-acao="sair">${ico('sair', 'currentColor')}${esc(t(banco ? 'app.conta.sair' : 'app.conta.entrar'))}</button></div></div></section>`;
-  const pet = `<section class="cartao aj-cx"><div class="aj-cab"><span class="ico">${icone('console', '#c9c2ff')}</span><p class="rot">${esc(t('app.ajustes.pet'))}</p><span class="st ${petSt[0]}">${esc(t(petSt[1]))}</span></div>
+  const pet = semPilhas(E) ? cartaoPetSemPilhas(especie(c.especie).nome[E.pessoa.lingua] || especie(c.especie).nome.pt, { esc, t }) : `<section class="cartao aj-cx"><div class="aj-cab"><span class="ico">${icone('console', '#c9c2ff')}</span><p class="rot">${esc(t('app.ajustes.pet'))}</p><span class="st ${petSt[0]}">${esc(t(petSt[1]))}</span></div>
       <p class="fraco">${esc(t(petSt[2]))}</p>
       <div class="aj-botoes"><button class="btn sm" data-acao="ir" data-arg="console">${esc(t('app.ajustes.abrir_console'))}</button>${c.pilhas ? `<button class="btn destrutivo sm" data-acao="tirar">${esc(t('app.ajustes.tirar_pilhas'))}</button>` : ''}</div></section>`;
   const meta = `<section class="cartao aj-cx"><div class="aj-cab"><span class="ico">${icone('alvo', '#ffd23f')}</span><p class="rot">${esc(t('app.ajustes.meta'))}</p></div>

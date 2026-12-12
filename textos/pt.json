@@ -730,7 +730,9 @@
       "guardado": "GUARDADO",
       "chave_usando": "Console em uso. Toque para guardar.",
       "chave_guardado": "Console guardado. Toque para usar.",
-      "retrospectiva": "RETROSPECTIVA"
+      "retrospectiva": "RETROSPECTIVA",
+      "sem_pilhas": "Sem pilhas",
+      "console_sem_pilhas": "Console, sem pilhas"
     },
     "so_web": {
       "rot": "SÓ NA WEB",
@@ -1341,7 +1343,9 @@
       "diag_texto": "Copia o registro técnico do app (som, microfone e tempos da voz) para você colar no chat. Não leva endereço nem senha.",
       "diag_copiado": "Copiado ✓ · cole no chat",
       "diag_manual": "Selecione e copie o texto abaixo",
-      "diag_caixa": "Texto do diagnóstico"
+      "diag_caixa": "Texto do diagnóstico",
+      "pet_aviso": "Sem pilhas: toque para pôr",
+      "pet_aviso_aria": "{nome}, sem pilhas. Abrir o console"
     },
     "registro": {
       "botao": "LI HOJE",
@@ -2411,7 +2415,7 @@
         },
         "j_pet": {
           "t": "Pet",
-          "d": "Abre o console e mostra se o pet está com pilhas. Tirar as pilhas deixa o pet hibernando, sem avisos e sem comer, até você ligar de novo."
+          "d": "Abre o console e mostra se o pet está com pilhas. Sem pilhas, o cartão fica laranja, com o aviso \"Sem pilhas\": toque nele para pôr as pilhas. Tirar as pilhas deixa o pet hibernando, sem avisos e sem comer, até você ligar de novo."
         },
         "j_meta": {
           "t": "Meta diária",

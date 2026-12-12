@@ -730,7 +730,9 @@
       "guardado": "STORED",
       "chave_usando": "Console in use. Tap to put it away.",
       "chave_guardado": "Console put away. Tap to use it.",
-      "retrospectiva": "REVIEW"
+      "retrospectiva": "REVIEW",
+      "sem_pilhas": "No batteries",
+      "console_sem_pilhas": "Console, no batteries"
     },
     "so_web": {
       "rot": "WEB ONLY",
@@ -1341,7 +1343,9 @@
       "diag_texto": "Copies the app’s technical log (sound, microphone and voice timings) so you can paste it in the chat. It carries no address or password.",
       "diag_copiado": "Copied ✓ · paste in the chat",
       "diag_manual": "Select and copy the text below",
-      "diag_caixa": "Diagnostics text"
+      "diag_caixa": "Diagnostics text",
+      "pet_aviso": "No batteries: tap to insert",
+      "pet_aviso_aria": "{nome}, no batteries. Open the console"
     },
     "registro": {
       "botao": "READ TODAY",
@@ -2411,7 +2415,7 @@
         },
         "j_pet": {
           "t": "Pet",
-          "d": "Opens the console and shows whether the pet has batteries. Taking them out puts the pet in hibernation, with no notices and no eating, until you switch it on again."
+          "d": "Opens the console and shows whether the pet has batteries. With no batteries, the card turns orange with a \"No batteries\" notice: tap it to insert them. Taking them out puts the pet in hibernation, with no notices and no eating, until you switch it on again."
         },
         "j_meta": {
           "t": "Daily goal",
