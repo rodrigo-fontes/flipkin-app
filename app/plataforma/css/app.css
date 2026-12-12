@@ -1270,6 +1270,30 @@ blockquote.citacao p{margin:0}
 .resumo-livro{margin:4px 0 0;display:flex;gap:6px;flex-wrap:wrap}
 .erro-campo{color:#ff9d8a}
 .novo-rodape{padding:12px max(var(--margem),env(safe-area-inset-right,0px)) 12px max(var(--margem),env(safe-area-inset-left,0px))}
+.tipos-roteiro{gap:8px}
+@media (min-width:768px){
+  #tela:has(>.novo-wizard){--wizard-largura:640px;--wizard-margem:clamp(16px,3vw,24px);--wizard-controle:48px}
+  #tela:has(>.novo-wizard)>:is(.topo,.novo-faixa,.novo-wizard,.novo-rodape){
+    align-self:center;width:min(100%,var(--wizard-largura));max-width:var(--wizard-largura);
+    margin-inline:auto;padding-inline:var(--wizard-margem);box-sizing:border-box
+  }
+  #tela:has(>.novo-wizard)>.topo{padding-top:24px;padding-bottom:12px}
+  #tela:has(>.novo-wizard)>.novo-faixa{padding-block:0 18px}
+  #tela>.novo-wizard{gap:16px;padding-block:0 20px}
+  #tela:has(>.novo-wizard)>.novo-rodape{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  #tela .novo-wizard .campo{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin:0}
+  #tela .novo-wizard .tipos-roteiro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  #tela .novo-wizard .rot{font:600 13px/1.3 var(--corpo);text-transform:none;letter-spacing:normal}
+  #tela :is(.novo-wizard,.novo-rodape) :is(.lcdin,.btn,[data-acao="novo_tipo"]){
+    min-height:var(--wizard-controle);height:auto;min-width:0;box-sizing:border-box;
+    padding:10px 12px;font:600 14px/1.3 var(--corpo);letter-spacing:normal;text-transform:none
+  }
+  #tela .novo-wizard .lcdin{display:block;width:100%;font-size:16px}
+  #tela .novo-wizard [data-acao="novo_tipo"]{display:flex;width:100%;align-items:center;justify-content:center}
+  #tela .novo-wizard [data-acao="passo"].cheio,#tela>.novo-rodape .btn{
+    display:flex;align-items:center;justify-content:center;width:100%;text-align:center;white-space:normal
+  }
+}
 /* #1399: com rodape fixo a tela nao reserva o vao do Registrar: o rodape encosta na barra de baixo e a lista termina antes dele */
 main#tela:has(>.novo-rodape){padding-bottom:0;display:flex;flex-direction:column}
 main#tela:has(>.novo-rodape)>*{flex-shrink:0}

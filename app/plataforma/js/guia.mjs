@@ -2,7 +2,7 @@
 // dica retrô do passeio da tela inicial. Os passos saem dos itens de ajuda.mjs: o alvo de um item é o primeiro destes seletores que
 // esteja na tela (ALVOS) ou, sem seletor, o primeiro botão com uma das ações do item. Item sem alvo visível fica só no texto da ajuda.
 // REGRA (docs/PRINCIPIOS.md): mudou um elemento de tela? Revise o item de ajuda e, se o lugar mudou, o seletor aqui.
-import { itensDaTela, ITENS } from './ajuda.mjs?v=3dde2ac';
+import { itensDaTela, ITENS } from './ajuda.mjs?v=ef9aadf';
 
 export const ALVOS = {
   // painel
@@ -12,7 +12,7 @@ export const ALVOS = {
   // roteiro
   r_resumo: ['#tela .miolo .linha:has(.caixinha)'], r_livros: ['#tela .secoes'], c_capinha: ['#tela .capinha'], c_acoes: ['#tela .cp-col'], c_livros: ['#tela .secoes'], r_lixeira: ['#tela .btn.perigo', '#tela .lixeira-btn'],
   // novo roteiro
-  n_nome: ['#tela input'],
+  n_nome: ['#tela .novo-wizard .campo'],
   // mapa
   m_pontos: ['#tela .mundo-cartao'], m_legenda: ['#tela .mundo-leg'], m_passaporte: ['#tela .paises'],
   // números

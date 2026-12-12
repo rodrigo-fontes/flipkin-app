@@ -2328,7 +2328,7 @@
         },
         "n_nome": {
           "t": "Paso 1 · Nombre",
-          "d": "Dale un nombre al plan, como Vuelta al mundo. Es lo que verás en el panel y el menú."
+          "d": "Dale un nombre al plan, como Vuelta al mundo. Aparece en el panel y el menú. Si tienes un plazo, indica la fecha. Si aparecen las opciones Lectura y Estudio, elige el tipo antes de seleccionar los libros. Estudio también permite indicar asignatura, curso y semestre."
         },
         "n_escolher": {
           "t": "Paso 2 · Libros",

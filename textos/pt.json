@@ -2328,7 +2328,7 @@
         },
         "n_nome": {
           "t": "Passo 1 · Nome",
-          "d": "Dê um nome ao roteiro, como Volta ao mundo. É o que você vai ver no painel e no menu."
+          "d": "Dê um nome ao roteiro, como Volta ao mundo. Ele aparece no painel e no menu. Se houver prazo, indique a data. Se as opções Leitura e Estudo estiverem disponíveis, escolha o tipo antes de selecionar os livros. Estudo também permite indicar matéria, curso e semestre."
         },
         "n_escolher": {
           "t": "Passo 2 · Livros",

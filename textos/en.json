@@ -2328,7 +2328,7 @@
         },
         "n_nome": {
           "t": "Step 1 · Name",
-          "d": "Give the plan a name, like Around the world. It is what you will see on the dashboard and menu."
+          "d": "Give the plan a name, like Around the world. It appears on the dashboard and menu. Set a deadline if you have one. If the Reading and Study options are available, choose the type before selecting books. Study also lets you enter a subject, course, and term."
         },
         "n_escolher": {
           "t": "Step 2 · Books",
