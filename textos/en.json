@@ -816,8 +816,8 @@
       "comecar": "LET’S GO!",
       "painel_t": "YOUR HOME",
       "painel": "How much of your plan you have read, when you will finish and this week’s pace.",
-      "registrar_t": "TELL US WHAT YOU READ",
-      "registrar": "From any screen: tell us the page you stopped at. Takes five seconds.",
+      "registrar_t": "LOG READING",
+      "registrar": "The Log reading button stays near the tabs, on the everyday screens (Home, Library, Shelf, Map and More). It doesn't show in the console, on the sign-in or waiting screens, or, on a phone, in New plan or the cartridge plan. Tap it and tell us the page you stopped at. Takes five seconds.",
       "estante_t": "LIBRARY",
       "estante": "All your books: read, reading, to read, shelved and wishlist.",
       "roteiro_t": "SHELF",
@@ -1356,7 +1356,7 @@
       "pet_aviso_aria": "{nome}, no batteries. Open the console"
     },
     "registro": {
-      "botao": "READ TODAY",
+      "botao": "Log reading",
       "titulo": "Log reading",
       "sem_livro": "No book in progress. Pick one on your Library.",
       "outro": "OTHER…",
@@ -2459,7 +2459,7 @@
         },
         "g_registrar": {
           "t": "Log reading",
-          "d": "Pick the book, then type the page or the percentage: one field follows the other (35% of a 100-page book is page 35). Only 0 to 100% works, and never below the page you were already on. The − and + buttons move one page, +10 sets ten pages past where you were, and END OF BOOK jumps to the last one. A book with no page total only takes the page. Mark today, yesterday or another day, and save. The timer measures your reading time."
+          "d": "Stays near the tabs, on the everyday screens (Home, Library, Shelf, Map and More). Pick the book, then type the page or the percentage: one field follows the other (35% of a 100-page book is page 35). Only 0 to 100% works, and never below the page you were already on. The − and + buttons move one page, +10 sets ten pages past where you were, and END OF BOOK jumps to the last one. A book with no page total only takes the page. Mark today, yesterday or another day, and save. The timer measures your reading time."
         },
         "g_menu": {
           "t": "Menu",
@@ -2612,6 +2612,10 @@
         "e_revisao": {
           "t": "Ask for a review",
           "d": "If the author's country or the cover is wrong, tap the button: the request goes to moderation and the page shows \"under review\" until the administrator decides. Meanwhile the automatic data stays."
+        },
+        "ad_moderacao": {
+          "t": "Review moderation",
+          "d": "Requests from people about the author's country or the cover. Keep leaves the current data as it is and closes the request. Changed marks the data as corrected and also closes the request; to change the country, use the book search and then mark Changed. The cover is swapped in the catalog. The date in the Requested on column is when the person asked, and the decision does not change it. Other pending requests for the same book and type close together."
         }
       },
       "abrir_admin": "Help on panel tabs",

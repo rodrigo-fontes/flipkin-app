@@ -80,7 +80,7 @@ nav.abas{flex:none;height:72px;display:flex;justify-content:space-around;align-i
 nav.abas button{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;font:9px var(--pixel);letter-spacing:.06em;color:var(--apagado);padding:0 4px}
 nav.abas button svg{width:20px;height:20px;shape-rendering:crispEdges}
 nav.abas button[aria-selected=true]{color:var(--am)}
-.registrar{position:absolute;right:14px;bottom:80px;z-index:8;display:flex;align-items:center;gap:6px;height:42px;padding:0 13px;border:0;border-radius:12px;background:rgba(143,130,255,.88);color:#0f0e22;font:10px var(--pixel);letter-spacing:.05em;box-shadow:3px 3px 0 var(--coral)}
+.registrar{position:absolute;left:0;right:0;margin:0 auto;width:max-content;bottom:80px;z-index:8;display:flex;align-items:center;gap:6px;height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--am);color:var(--noite);font:10px var(--pixel);letter-spacing:.05em;box-shadow:3px 3px 0 var(--coral)}
 .registrar:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--coral)}
 /* folha (registro, livro, nova citação) */
 .veu{position:absolute;inset:0;background:rgba(15,14,34,.6);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
@@ -356,7 +356,7 @@ textarea.lcdin{height:auto;padding:10px 12px;resize:vertical}
   nav.abas button:hover{background:rgba(255,255,255,.05);color:#e2deff}
   nav.abas button[aria-selected=true]{background:rgba(255,210,63,.1)}
   nav.abas .chave{order:99;margin-top:auto;min-width:0;flex-direction:row}
-  .registrar{left:14px;bottom:22px;right:auto;width:208px;justify-content:center}
+  .registrar{left:14px;bottom:22px;right:auto;margin:0;width:208px;justify-content:center}
   main#tela{grid-column:2;grid-row:1}
   iframe.console:not(.fora){position:fixed;right:0;top:0;z-index:20;width:400px;background:#2e2b6e;border-left:2px solid rgba(201,194,255,.55);box-shadow:none;transition:transform .35s cubic-bezier(.45,.05,.25,1)}
   body.console-recolhido iframe.console:not(.fora){transform:translateX(100%);box-shadow:none;pointer-events:none}
@@ -1246,6 +1246,10 @@ main#tela:has(>.novo-rodape)>*{flex-shrink:0}
 main#tela>.novo-rodape{margin-top:auto}
 /* #1399: o rodape reserva o vão do "Li hoje" quando o JS o mostra (app.js o oculta nas telas do roteiro novo no celular); o rodape reserva o vão dele (80 px da base + 42 de altura + 8 de folga, menos os 72 da barra) */
 @media (max-width:1099px){#app:has(#registrar:not(.oculto)) main#tela>.novo-rodape{padding-bottom:58px}}
+/* Registrar leitura (#1391): no celular o botão fica centrado 8 px acima da barra de abas (base 80 + altura 44 + folga); o conteúdo de Painel, Roteiro e Mais reserva esse vão */
+@media (max-width:1099px){#app:has(#registrar:not(.oculto)) main#tela{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))}}
+/* #1391 (fumaça): o Painel é uma tela que cabe na janela; o botão fica 52 px acima do fim de #tela, então o vão do Painel é 52 px (não 132), senão ele ganha rolagem */
+@media (max-width:1099px){#app:has(#registrar:not(.oculto)) main#tela:has(>.painel){padding-bottom:calc(52px + env(safe-area-inset-bottom,0px))}}
 /* A IA na citação por foto (#812, 2b): o botão diz, em letra menor, que conta no limite do dia */
 .cf-ia-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.2;min-height:44px;text-align:center}
 .cf-ia-btn small{font:400 11px/1.2 var(--corpo);text-transform:none;letter-spacing:0;opacity:.9}

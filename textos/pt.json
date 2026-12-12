@@ -816,8 +816,8 @@
       "comecar": "COMEÇAR!",
       "painel_t": "SEU PAINEL",
       "painel": "Quanto do roteiro você já leu, quando termina e o ritmo da semana.",
-      "registrar_t": "CONTE O QUE LEU",
-      "registrar": "De qualquer tela: diga em que página parou. Leva cinco segundos.",
+      "registrar_t": "REGISTRAR LEITURA",
+      "registrar": "O botão Registrar leitura fica perto das abas, nas telas do dia a dia (Painel, Biblioteca, Estante, Mapa e Mais). Não aparece no console, na entrada nem na espera e, no celular, em Novo roteiro ou no roteiro de cartucho. Toque e diga em que página parou. Leva cinco segundos.",
       "estante_t": "BIBLIOTECA",
       "estante": "Todos os seus livros: lidos, lendo, a ler, parados e desejos.",
       "roteiro_t": "ESTANTE",
@@ -1356,7 +1356,7 @@
       "pet_aviso_aria": "{nome}, sem pilhas. Abrir o console"
     },
     "registro": {
-      "botao": "LI HOJE",
+      "botao": "Registrar leitura",
       "titulo": "Registrar leitura",
       "sem_livro": "Nenhum livro em leitura. Escolha um na Biblioteca.",
       "outro": "OUTRO…",
@@ -2459,7 +2459,7 @@
         },
         "g_registrar": {
           "t": "Registrar leitura",
-          "d": "Escolha o livro, depois digite a página ou a porcentagem: um campo acompanha o outro (35% de um livro de 100 páginas é a página 35). Só vale de 0 a 100%, e nunca abaixo da página em que você já estava. Os botões − e + mudam uma página, +10 marca dez páginas depois de onde você estava, e FIM DO LIVRO vai à última. Livro sem total de páginas só aceita a página. Marque hoje, ontem ou outro dia, e salve. O cronômetro mede o tempo da leitura."
+          "d": "Fica perto das abas, nas telas do dia a dia (Painel, Biblioteca, Estante, Mapa e Mais). Escolha o livro, depois digite a página ou a porcentagem: um campo acompanha o outro (35% de um livro de 100 páginas é a página 35). Só vale de 0 a 100%, e nunca abaixo da página em que você já estava. Os botões − e + mudam uma página, +10 marca dez páginas depois de onde você estava, e FIM DO LIVRO vai à última. Livro sem total de páginas só aceita a página. Marque hoje, ontem ou outro dia, e salve. O cronômetro mede o tempo da leitura."
         },
         "g_menu": {
           "t": "Menu",
@@ -2612,6 +2612,10 @@
         "e_revisao": {
           "t": "Pedir revisão",
           "d": "Se o país do autor ou a capa estiverem errados, toque no botão: o pedido vai para a moderação e a ficha mostra \"em revisão\" até o administrador decidir. Enquanto isso, o dado automático continua valendo."
+        },
+        "ad_moderacao": {
+          "t": "Moderação de revisões",
+          "d": "Pedidos das pessoas sobre o país do autor ou a capa. Manter deixa o dado atual como está e fecha o pedido. Mudei marca que o dado foi corrigido e também fecha o pedido; para mudar o país, use a busca de obras e depois marque Mudei. A capa se troca no catálogo. A data da coluna Pedido em é quando a pessoa pediu, e a decisão não a altera. Os outros pedidos pendentes da mesma obra e do mesmo tipo fecham junto."
         }
       },
       "abrir_admin": "Ajuda sobre as abas do painel",
