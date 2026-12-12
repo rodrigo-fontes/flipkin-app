@@ -1,45 +1,47 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import * as D from './dados.js?v=89dd907';
-import * as T from './telas.js?v=89dd907';
-import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=89dd907';
-import { logoHtml } from '../marca/logo.mjs?v=89dd907';
-import { esperaTela } from './espera_tela.mjs?v=89dd907';
-import { cartuchosLiberados } from './recursos.mjs?v=89dd907';
-import { apelidoValido } from './apelido.mjs?v=89dd907';
-import { linguaDoNavegador, faltaSobreVoce, conferirApelidoNoBanco, apelidoSemResposta, apelidoVermelho } from './sobre_voce.mjs?v=89dd907';
-import { codigoDeFalha, lugarDoErro, marcar as marcarPonto } from './falha_codigo.mjs?v=89dd907';
-import { abrirCaixa } from './caixa.mjs?v=89dd907';
-import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=89dd907';
-import { nivelDoVolume, alturas } from './ondas.mjs?v=89dd907';
-import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=89dd907';
-import * as RR from './roteiro_rascunho.mjs?v=89dd907';
-import { rotaDe, lerRota } from './rotas.mjs?v=89dd907';
-import { $, esc, abrirFolha, fecharFolha as fecharFolhaUi, folhaAberta, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=89dd907';
-import { usarAdmin as usarAdminConsole, usarGuardado, iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, trocaNoConsole, relerEstadoDoConsole, quadro, LARGURA } from './console.js?v=89dd907';
-import { ESPECIES } from '../../pets/especies.mjs?v=89dd907';
-import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=89dd907';
-import { emTutorial, iniciarTutorial, jaViu } from './tutorial.js?v=89dd907';
-import * as Estojo from './estojo.js?v=89dd907';
-import * as C from './conta.js?v=89dd907';
-import * as SN from './senha.mjs?v=89dd907';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=89dd907';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=89dd907';
-import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=89dd907';
-import { paginaDePct, paginaForaDoLimite, pctDePagina, pctValido, temTotal } from './registro_pct.mjs?v=89dd907';
-import { telaDaAjuda } from './ajuda.mjs?v=89dd907';
-import { retangulosDoQuadro } from './mini.mjs?v=89dd907';
-import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=89dd907';
-import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=89dd907';
-import { textoDiagnostico, copiarTexto } from './diagnostico.mjs?v=89dd907';
-import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=89dd907';
-import { passosDaTela } from './guia.mjs?v=89dd907';
-import * as GF from './guia_foto.mjs?v=89dd907';
-import { montarAlcas } from './citacao_foto_alcas.mjs?v=89dd907';
-import * as AS from './assistente.js?v=89dd907';
-import * as CC from './cad_carregando.mjs?v=89dd907';
-import { normalizarCor, corValida } from './cor_citacao.mjs?v=89dd907';
-import { pintarSeletor } from './cor_citacao_tela.mjs?v=89dd907';
-import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, adiarPetDados, transcreverNota, lerFotoIA, editarNota, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, apagarNotaNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=89dd907';
+import * as D from './dados.js?v=fc2f20b';
+import * as T from './telas.js?v=fc2f20b';
+import { carregarTextos, catalogoAtual, t, linguaAtual, num } from './textos.js?v=fc2f20b';
+import { logoHtml } from '../marca/logo.mjs?v=fc2f20b';
+import { esperaTela } from './espera_tela.mjs?v=fc2f20b';
+import { cartuchosLiberados } from './recursos.mjs?v=fc2f20b';
+import { apelidoValido } from './apelido.mjs?v=fc2f20b';
+import { linguaDoNavegador, faltaSobreVoce, conferirApelidoNoBanco, apelidoSemResposta, apelidoVermelho } from './sobre_voce.mjs?v=fc2f20b';
+import { codigoDeFalha, lugarDoErro, marcar as marcarPonto } from './falha_codigo.mjs?v=fc2f20b';
+import { abrirCaixa } from './caixa.mjs?v=fc2f20b';
+import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=fc2f20b';
+import { nivelDoVolume, alturas } from './ondas.mjs?v=fc2f20b';
+import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=fc2f20b';
+import * as RR from './roteiro_rascunho.mjs?v=fc2f20b';
+import { rotaDe, lerRota } from './rotas.mjs?v=fc2f20b';
+import { $, esc, abrirFolha, fecharFolha as fecharFolhaUi, folhaAberta, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=fc2f20b';
+import { usarAdmin as usarAdminConsole, usarGuardado, iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, trocaNoConsole, relerEstadoDoConsole, quadro, LARGURA } from './console.js?v=fc2f20b';
+import { ESPECIES } from '../../pets/especies.mjs?v=fc2f20b';
+import { cartucho, rotulo } from '../../cartucho/rotulo.mjs?v=fc2f20b';
+import { emTutorial, iniciarTutorial, jaViu } from './tutorial.js?v=fc2f20b';
+import * as Estojo from './estojo.js?v=fc2f20b';
+import * as C from './conta.js?v=fc2f20b';
+import * as SN from './senha.mjs?v=fc2f20b';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=fc2f20b';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=fc2f20b';
+import { lerPlanilha, previa, emLotes, chave as chaveTitulo, LIMITE_BYTES } from './importar.js?v=fc2f20b';
+import { paginaDePct, paginaForaDoLimite, pctDePagina, pctValido, temTotal } from './registro_pct.mjs?v=fc2f20b';
+import { telaDaAjuda } from './ajuda.mjs?v=fc2f20b';
+import { retangulosDoQuadro } from './mini.mjs?v=fc2f20b';
+import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=fc2f20b';
+import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=fc2f20b';
+import { textoDiagnostico, copiarTexto } from './diagnostico.mjs?v=fc2f20b';
+import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=fc2f20b';
+import { passosDaTela } from './guia.mjs?v=fc2f20b';
+import * as GF from './guia_foto.mjs?v=fc2f20b';
+import { montarAlcas } from './citacao_foto_alcas.mjs?v=fc2f20b';
+import * as AS from './assistente.js?v=fc2f20b';
+import * as CC from './cad_carregando.mjs?v=fc2f20b';
+import { normalizarCor, corValida } from './cor_citacao.mjs?v=fc2f20b';
+import { pintarSeletor } from './cor_citacao_tela.mjs?v=fc2f20b';
+import { criarSalvador, statusCorHtml } from './cor_salvar.mjs?v=fc2f20b';
+import { abrirPainel, fecharPainel, usarPainel, escolherPronta, ligarPainel } from './cor_painel.mjs?v=fc2f20b';
+import { trocarEncarte, lerChave, esquecerChave, buscarEstado, estadoMudou, mudarConsole, registrarLeitura, mudarLivro, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, adiarPetDados, transcreverNota, lerFotoIA, editarNota, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, apagarNotaNoBanco, moverLivro, mudarDesejo, mudarMetaAno, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=fc2f20b';
 
 let E = D.carregar(); E.especies = ESPECIES.map((e) => e.id);
 const V = { ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } };
@@ -1515,7 +1517,22 @@ function poseDaCapinha(pose) {
 // ---------- cliques ----------
 // "Buscando o país…" (#905) some quando a IA responde ou falha.
 const tirarEsperaPais = () => document.querySelectorAll('[data-pais-espera]').forEach((x) => x.remove());
-const nomeCorAviso = (c) => { const n = normalizarCor(c); return n.nome ? t('app.mural.cor_nome.' + n.nome) : n.cor; };
+// Um salvador por citação aberta (#1469): pinta na hora e grava em segundo plano; erro volta à cor anterior e avisa.
+const SALVADORES = new Map();
+function salvadorCor(id) {
+  if (SALVADORES.has(id)) return SALVADORES.get(id);
+  const achar = () => E.citacoes.find((x) => x.id === id); let redesenho = 0;
+  const s = criarSalvador({
+    lerCor: () => (achar() || {}).cor,
+    aplicar: (cor) => {
+      D.mudarCorCitacao(E, id, cor); pintarSeletor(document.getElementById('folha'), cor);
+      clearTimeout(redesenho); redesenho = setTimeout(() => desenhar(true), 0);   // o mural de trás acompanha, sem refazer a folha
+    },
+    gravar: async (cor) => { if (!comBanco()) { salvar(); return {}; } const r = await corCitacao(acesso, { citacao: id, cor }); return r && r.erro ? { erro: true } : {}; },
+    status: (estado, extra) => { const el = document.querySelector('#folha [data-cor-st]'); if (el) el.innerHTML = statusCorHtml(estado, extra); },
+  });
+  SALVADORES.set(id, s); return s;
+}
 const ACOES = {
   sinopse_abrir: () => { const c = document.querySelector('.sinopse-caixa'), b = c?.querySelector('.sinopse-mais'); if (!c || !b) return; const abrir = c.classList.contains('recolhida'); c.classList.toggle('recolhida', !abrir); b.setAttribute('aria-expanded', String(abrir)); b.setAttribute('aria-label', abrir ? b.dataset.ariaFechar : b.dataset.ariaAbrir); },
   // "Não é essa capa" (#628): a escolha vale só para esta pessoa; nada sobe, só se escolhe entre capas das duas fontes.
@@ -2086,13 +2103,14 @@ const ACOES = {
     return gravarCompartilhavel(tipo, id, true);
   },
   // Citação de texto fixo (#810): opções = cor e apagar; não há caminho para editar o texto (para corrigir: apagar e guardar de novo).
-  cit_opcoes: (a) => { V.cit = { id: a }; abrirFolha(T.citacaoFolha(E, V.cit)); },
-  cit_cor: async (a) => {
-    a = normalizarCor(a).cor; const c = V.cit && E.citacoes.find((x) => x.id === V.cit.id); if (!c || c.cor === a) return;
-    if (!comBanco()) { D.mudarCorCitacao(E, c.id, a); salvar(); desenhar(); abrirFolha(T.citacaoFolha(E, V.cit)); return aviso(t('app.mural.cor_mudou', { cor: nomeCorAviso(a) }), 'ok'); }
-    if (gravando) return; gravando = true;
-    try { const r = await corCitacao(acesso, { citacao: c.id, cor: a }); if (r.erro) return aviso(t('app.banco.registro_falhou'), 'erro'); await reler(); if (V.cit) abrirFolha(T.citacaoFolha(E, V.cit)); aviso(t('app.mural.cor_mudou', { cor: nomeCorAviso(a) }), 'ok'); } catch (e) { falhou(e); } finally { gravando = false; }
+  cit_opcoes: (a) => { V.cit = { id: a }; SALVADORES.delete(a); abrirFolha(T.citacaoFolha(E, V.cit)); },
+  // Cor instantânea (#1469): a fita, a amostra e o aria-pressed mudam na hora; a rede roda em segundo plano (cor_salvar.mjs).
+  cit_cor: (a) => {
+    if (!corValida(a) || !V.cit) return; const c = E.citacoes.find((x) => x.id === V.cit.id); if (!c) return;
+    return salvadorCor(c.id).escolher(normalizarCor(a).cor);
   },
+  cor_desfazer: () => { const s = V.cit && SALVADORES.get(V.cit.id); if (s) s.desfazer(); },
+  cor_tentar: (a) => { if (V.cit) ACOES.cit_cor(a); },
   // Confirmação com espera: o botão de apagar só acende depois de ESPERA_APAGAR (o aviso fica pelo menos esse tempo na tela).
   cit_apagar_abrir: () => {
     if (!V.cit) return; const id = V.cit.id; const cit = V.cit; cit.apagar = { desde: Date.now() }; abrirConfirmacaoFolha(T.citacaoApagarFolha(E, cit, ESPERA_APAGAR / 1000), () => { cit.apagar = null; });
@@ -2234,8 +2252,11 @@ const ACOES = {
     const n = V.nova; if (!n || !n.foto || !corValida(a)) return; n.cor = normalizarCor(a).cor;
     pintarSeletor(document.getElementById('folha'), n.cor);   // sem redesenhar: o foco fica no botão
   },
-  // "Outra cor" (#1441): abre o seletor nativo do aparelho; o valor volta pelo input/change do seletor de cor (input do tipo color) (mais abaixo).
-  cit_outra: (a, el) => { const i = el && el.parentNode && el.parentNode.querySelector('.cit-input'); if (i && i.showPicker) { try { i.showPicker(); return; } catch (e) { /* cai no click */ } } if (i) i.click(); },
+  // "Outra cor" (#1470): painel próprio no lugar da fileira (sem o seletor nativo, que não abre no iPhone).
+  cit_outra: (a, el) => abrirPainel(document.getElementById('folha'), a, el),
+  cor_voltar: () => fecharPainel(), cor_cancelar: () => fecharPainel(),
+  cor_pronta: (a) => escolherPronta(a),
+  cor_usar: () => { const r = usarPainel(); if (!r) return; ACOES[r.acao](r.cor); fecharPainel(); },
   cf_concluir: () => concluirCitacao(),
   salvar_nova: async () => {
     const n = V.nova;
@@ -2379,7 +2400,7 @@ document.addEventListener('change', (ev) => {
   const l = V.reg && D.livro(E, V.reg.livro), pag = $('#pagReg');
   if (l && pag && pctValido(ev.target.value) !== null) { const c = pctDePagina(pag.value, l.paginas); if (c !== null) ev.target.value = c; }
 });
-document.addEventListener('change', (ev) => { if (ev.target.dataset && ev.target.dataset.corIn === 'cit_cor') ACOES.cit_cor(ev.target.value); });
+ligarPainel(document);
 document.addEventListener('change', async (ev) => {
   if (ev.target.id !== 'arquivoImportar' || !V.imp) return;
   const arq = ev.target.files && ev.target.files[0]; if (!arq) return;
@@ -2436,8 +2457,6 @@ document.addEventListener('compositionend', ({ target }) => {
   }, 0);
 });
 document.addEventListener('input', (ev) => {
-  const ci = ev.target.dataset && ev.target.dataset.corIn;   // seletor nativo de cor: a fita muda na hora; a citação guardada só no fim (change)
-  if (ci) { const c = normalizarCor(ev.target.value).cor; if (ci === 'cf_cor') return ACOES.cf_cor(c); return pintarSeletor(document.getElementById('folha'), c); }
   const el = ev.target.closest('[data-campo]'); if (!el) return;
   if (el.classList.contains('ed-campo')) return sincronizarNota(el);
   const v = el.type === 'checkbox' ? el.checked : el.value, c = el.dataset.campo;

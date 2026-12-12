@@ -1197,7 +1197,46 @@
       "outra_cor": "Outra cor",
       "outra_cor_hex": "Outra cor: {hex}",
       "cor_dica": "Toque em Outra cor para escolher qualquer cor. Cores muito claras ou escuras são ajustadas para continuar visíveis.",
-      "mural_bloco": "Mural"
+      "mural_bloco": "Mural",
+      "cor_painel": {
+        "voltar": "Voltar",
+        "titulo": "Outra cor",
+        "usar": "Usar esta cor",
+        "cancelar": "Cancelar",
+        "hex_rotulo": "Código da cor",
+        "hex_invalido": "Cor inválida. Use 6 letras ou números, como #7a5cff.",
+        "prontas": "Cores prontas",
+        "quadrado": "Saturação e brilho",
+        "quadrado_texto": "Saturação {s}%, brilho {v}%",
+        "matiz_rotulo": "Matiz",
+        "matiz_texto": "Matiz {h} graus",
+        "ajustada_aviso": "ⓘ Ajustada para ficar legível",
+        "escolhida": "Escolhida",
+        "ajustada": "Ajustada",
+        "tom": "{matiz} {tom}",
+        "tom_claro": "claro",
+        "tom_escuro": "escuro",
+        "matiz": {
+          "vermelho": "Vermelho",
+          "laranja": "Laranja",
+          "ambar": "Âmbar",
+          "lima": "Lima",
+          "verde": "Verde",
+          "turquesa": "Turquesa",
+          "ciano": "Ciano",
+          "azul": "Azul",
+          "indigo": "Índigo",
+          "roxo": "Roxo",
+          "magenta": "Magenta",
+          "rosa": "Rosa"
+        },
+        "salvando": "Salvando…",
+        "salva": "Cor salva ✓",
+        "desfazer": "Desfazer",
+        "erro": "Não deu para salvar a cor.",
+        "tentar": "Tentar de novo",
+        "previa": "Prévia da cor"
+      }
     },
     "notas": {
       "titulo": "Notas",
@@ -2448,7 +2487,7 @@
         },
         "u_opcoes": {
           "t": "Opções: cor",
-          "d": "Toque em ⋯ numa citação para ver o texto e escolher a cor da fita: amarelo, verde, rosa, azul ou Outra cor, que abre o seletor de cores do aparelho. Cores muito claras ou escuras são ajustadas para continuar visíveis. O botão Excluir citação fica sempre visível no pé da folha."
+          "d": "Toque em ⋯ numa citação para ver o texto e escolher a cor da fita: amarelo, verde, rosa, azul ou Outra cor. A cor muda na hora e é guardada em segundo plano: aparece Salvando… e depois Cor salva, com Desfazer por 5 segundos; se não der para salvar, a cor volta e você pode Tentar de novo. Em Outra cor, escolha uma das 24 cores prontas, arraste no quadrado e na barra de matiz (ou use as setas do teclado) ou digite o código, como #7a5cff; a fita mostra a prévia ao vivo e nada é guardado até tocar em Usar esta cor. Cancelar ou Voltar descartam, e Esc também. Cores muito claras ou escuras são ajustadas para continuar legíveis, e o aviso mostra a escolhida e a ajustada lado a lado. O botão Excluir citação fica sempre visível no pé da folha."
         },
         "u_apagar": {
           "t": "Excluir",

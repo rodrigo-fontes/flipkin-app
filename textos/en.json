@@ -1197,7 +1197,46 @@
       "outra_cor": "Other color",
       "outra_cor_hex": "Other color: {hex}",
       "cor_dica": "Tap Other color to pick any color. Very light or dark colors are adjusted so they stay visible.",
-      "mural_bloco": "Wall"
+      "mural_bloco": "Wall",
+      "cor_painel": {
+        "voltar": "Back",
+        "titulo": "Other color",
+        "usar": "Use this color",
+        "cancelar": "Cancel",
+        "hex_rotulo": "Color code",
+        "hex_invalido": "Invalid color. Use 6 letters or numbers, like #7a5cff.",
+        "prontas": "Ready-made colors",
+        "quadrado": "Saturation and brightness",
+        "quadrado_texto": "Saturation {s}%, brightness {v}%",
+        "matiz_rotulo": "Hue",
+        "matiz_texto": "Hue {h} degrees",
+        "ajustada_aviso": "ⓘ Adjusted to stay readable",
+        "escolhida": "Chosen",
+        "ajustada": "Adjusted",
+        "tom": "{tom} {matiz}",
+        "tom_claro": "light",
+        "tom_escuro": "dark",
+        "matiz": {
+          "vermelho": "Red",
+          "laranja": "Orange",
+          "ambar": "Amber",
+          "lima": "Lime",
+          "verde": "Green",
+          "turquesa": "Turquoise",
+          "ciano": "Cyan",
+          "azul": "Blue",
+          "indigo": "Indigo",
+          "roxo": "Purple",
+          "magenta": "Magenta",
+          "rosa": "Pink"
+        },
+        "salvando": "Saving…",
+        "salva": "Color saved ✓",
+        "desfazer": "Undo",
+        "erro": "Could not save the color.",
+        "tentar": "Try again",
+        "previa": "Color preview"
+      }
     },
     "notas": {
       "titulo": "Notes",
@@ -2448,7 +2487,7 @@
         },
         "u_opcoes": {
           "t": "Options: color",
-          "d": "Tap ⋯ on a quote to see the text and pick the tape color: yellow, green, pink, blue or Other color, which opens the device color picker. Very light or dark colors are adjusted so they stay visible. The Delete quote button always stays visible at the bottom of the sheet."
+          "d": "Tap ⋯ on a quote to see its text and pick the tape color: yellow, green, pink, blue or Other color. The color changes right away and is saved in the background: Saving… appears, then Color saved with Undo for 5 seconds; if saving fails, the color goes back and you can Try again. In Other color, pick one of the 24 ready-made colors, drag on the square and the hue bar (or use the arrow keys) or type the code, like #7a5cff; the tape shows a live preview and nothing is saved until you tap Use this color. Cancel or Back discard it, and so does Esc. Colors that are too light or too dark are adjusted to stay readable, and the notice shows the chosen and the adjusted color side by side. The Delete quote button is always visible at the bottom of the sheet."
         },
         "u_apagar": {
           "t": "Delete",

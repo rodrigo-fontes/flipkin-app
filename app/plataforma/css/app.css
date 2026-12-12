@@ -1565,7 +1565,6 @@ main#tela:has(>.painel) .topo .cons-estado{font-size:11px}
 .cit-grade .cit-outra[aria-pressed="true"] .cit-sw{border-radius:3px;width:30px;height:16px}
 .cit-grade .cit-cor[aria-pressed="true"]{outline:3px solid #ffd23f;outline-offset:1px;border-color:#ffd23f;font-weight:700}
 .cit-grade .cit-cor:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.cit-input{position:absolute;right:0;bottom:0;width:44px;height:44px;opacity:0;pointer-events:none;border:0;padding:0}
 .cit-dica{margin:6px 0 0}
 .cf-mural{margin-top:12px;padding-top:4px;border-top:1px solid rgba(201,194,255,.3)}
 .cf-mural .cf-previa{margin:12px 0 6px}
@@ -1573,3 +1572,40 @@ main#tela:has(>.painel) .topo .cons-estado{font-size:11px}
 .cf-mural-t{margin-top:10px}
 @media (prefers-reduced-motion:reduce){.cit-grade .cit-cor{transition:none}}
 .papel .fita{opacity:1;border:1px solid rgba(0,0,0,.5);box-shadow:0 0 0 1px rgba(255,255,255,.6)}
+
+/* Painel "Outra cor" (#1470) e estado de salvar (#1469): alvos de 44 px, letra de 11 px ou mais, sem depender só da cor */
+[data-cor-fileira][hidden],.cp[hidden],.cp-par[hidden]{display:none}
+.cp{container-type:inline-size;display:flex;flex-direction:column;gap:10px}
+.cp-topo{display:flex;align-items:center;gap:8px}
+.cp-topo h4{margin:0;font:16px var(--titulo,inherit);color:var(--tx)}
+.cp-voltar{min-height:44px;min-width:44px;background:none;border:0;color:var(--lc);font:13px var(--corpo,inherit);cursor:pointer;padding:0 8px 0 0}
+.cp-cols{display:grid;gap:12px}
+@container (min-width:440px){.cp-cols{grid-template-columns:1fr 1fr;align-items:start}}
+.cp-linha{display:flex;gap:10px;align-items:flex-end}
+.cp-amo{flex:none;width:64px;height:64px;border-radius:10px;border:2px solid var(--tx);box-shadow:0 0 0 1px rgba(0,0,0,.55)}
+.cp-campo{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.cp-campo label{font:12px var(--corpo,inherit);color:var(--lc)}
+.cp-hex{min-height:44px;min-width:0;width:100%;box-sizing:border-box;background:var(--tinta);color:var(--tx);border:1px solid var(--lc);border-radius:8px;padding:0 10px;font-size:16px;font-family:ui-monospace,monospace}
+.cp-hex[aria-invalid="true"]{border-color:#ff8fa3}
+.cp-msg{margin:0;min-height:0;font:12px var(--corpo,inherit);color:#ff8fa3}
+.cp-ajtxt{margin:0;font:12px var(--corpo,inherit);color:var(--am)}
+.cp-ajtxt:empty{display:none}
+.cp-par{display:flex;gap:10px;border:1px solid var(--am);border-radius:8px;padding:8px;margin-top:2px}
+.cp-par span{flex:1;display:flex;align-items:center;gap:6px;font:11px var(--corpo,inherit);color:var(--tx)}
+.cp-par b{flex:none;width:28px;height:28px;border-radius:6px;border:2px solid var(--tx)}
+.cp .rot{font-size:11px;margin:6px 0 0}
+.cp-grade{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+@container (max-width:340px){.cp-grade{grid-template-columns:repeat(4,1fr)}}
+.cp-pr{min-height:44px;min-width:44px;border-radius:8px;border:2px solid var(--tx);cursor:pointer;color:#fff;font:700 16px var(--corpo,inherit);text-shadow:0 0 3px #000,0 0 3px #000}
+.cp-pr[aria-pressed="true"]{outline:3px solid var(--am);outline-offset:1px}
+.cp-sv{position:relative;width:100%;height:150px;border-radius:8px;border:1px solid var(--lc);touch-action:none;cursor:crosshair;background:linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,hsl(var(--h,0) 100% 50%))}
+.cp-hu{position:relative;width:100%;height:20px;margin:26px 0;border-radius:10px;border:1px solid var(--lc);touch-action:none;cursor:pointer;background:linear-gradient(to right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)}
+.cp-alca{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #000;pointer-events:none}
+.cp-hu .cp-alca{top:50%}
+.cp-sv:focus-visible,.cp-hu:focus-visible,.cp-hex:focus-visible,.cp-pr:focus-visible,.cp-voltar:focus-visible,.cit-st-b:focus-visible{outline:3px solid var(--am);outline-offset:2px}
+.cp-acoes{display:flex;gap:10px;flex-wrap:wrap}
+.cp-acoes .btn{flex:1;min-width:120px}
+.cit-st{min-height:0;display:flex;align-items:center;gap:10px;font:12px var(--corpo,inherit);color:var(--tx)}
+.cit-st:empty{display:none}
+.cit-st-b{min-height:44px;min-width:44px;background:none;border:1px solid var(--lc);color:var(--tx);border-radius:6px;padding:0 12px;font:12px var(--corpo,inherit);cursor:pointer}
+@media (prefers-reduced-motion:reduce){.cp,.cp *,.cit-st,.cit-st *{animation:none!important;transition:none!important}}
