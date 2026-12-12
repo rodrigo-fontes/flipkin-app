@@ -2284,7 +2284,7 @@
         },
         "r_editar": {
           "t": "Editar roteiro",
-          "d": "Muda o nome, dá nome às unidades (capítulo, tópico) com o intervalo de páginas, inclui livros avulsos e tira os que você ainda não começou. Toque em Salvar para valer."
+          "d": "Em um roteiro em andamento, toque em Adicionar livro na ficha ou em Editar roteiro. Escolha um livro avulso da estante ou, em um roteiro de leitura, busque na internet ou preencha os dados. A inclusão é imediata. Use Salvar para gravar mudanças no nome, na data ou nas unidades."
         },
         "r_revisao": {
           "t": "Revisão",

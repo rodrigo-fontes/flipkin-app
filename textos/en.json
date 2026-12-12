@@ -2284,7 +2284,7 @@
         },
         "r_editar": {
           "t": "Edit plan",
-          "d": "Change the name, name the units (chapter, topic) with their page range, add loose books and remove those you have not started. Tap Save to apply."
+          "d": "In an active plan, tap Add book in the plan details or in Edit plan. Choose an unassigned book from your shelf or, in a reading plan, search online or enter the details. The book is added immediately. Tap Save to keep changes to the name, date, or units."
         },
         "r_revisao": {
           "t": "Review",

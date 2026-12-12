@@ -2284,7 +2284,7 @@
         },
         "r_editar": {
           "t": "Editar plan",
-          "d": "Cambia el nombre, nombra las unidades (capítulo, tema) con su rango de páginas, incluye libros sueltos y quita los que aún no empezaste. Toca Guardar para aplicar."
+          "d": "En un plan activo, toca Añadir libro en la ficha o en Editar plan. Elige un libro suelto de la estantería o, en un plan de lectura, busca en internet o escribe los datos. El libro se añade de inmediato. Toca Guardar para conservar los cambios de nombre, fecha o unidades."
         },
         "r_revisao": {
           "t": "Revisión",
