@@ -1153,11 +1153,18 @@
       "leg_casa": "VOCÊ",
       "abrir_pais": "{pais}: ver os livros",
       "pais_lidos": {
-        "um": "{n} livro lido de autor deste país.",
-        "outros": "{n} livros lidos de autores deste país."
+        "um": "{n} lido",
+        "outros": "{n} lidos"
       },
       "pais_casa": "É o seu país (pelo fuso horário): o pino VOCÊ mostra onde você está, não é leitura.",
-      "pais_vazio": "Nenhum livro de autor deste país ainda."
+      "pais_vazio": "Nenhum livro de autor deste país ainda.",
+      "pais_resumo": "{lidos} · {aler}",
+      "pais_aler": "{n} a ler",
+      "pais_no_roteiro": "{n} no roteiro",
+      "sec_lidos": "Lidos",
+      "sec_roteiro": "No roteiro",
+      "pais_nota": "País do autor do livro",
+      "pais_fechar": "Fechar"
     },
     "mais": {
       "titulo": "Mais",
@@ -2341,7 +2348,7 @@
         },
         "m_passaporte": {
           "t": "Passaporte",
-          "d": "Lista dos países com livros lidos e dos que estão no roteiro. Toque num país para ver os livros que o marcaram e abrir cada um. Livro sem país do autor não conta: preencha o país na ficha do livro, na Biblioteca."
+          "d": "Os países de livros lidos têm borda contínua. Os países de livros no roteiro têm borda tracejada. Toque num país para ver as quantidades e os livros separados em Lidos e No roteiro. Toque num livro para abrir a ficha. Para sair da folha, use o X, arraste a alça para baixo ou pressione Esc. Livro sem país do autor não aparece no Passaporte. Preencha esse dado na ficha do livro, na Biblioteca."
         },
         "s_cartoes": {
           "t": "Totais",

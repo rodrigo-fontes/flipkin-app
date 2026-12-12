@@ -1153,11 +1153,18 @@
       "leg_casa": "YOU",
       "abrir_pais": "{pais}: see the books",
       "pais_lidos": {
-        "um": "{n} book read by an author from this country.",
-        "outros": "{n} books read by authors from this country."
+        "um": "{n} read",
+        "outros": "{n} read"
       },
       "pais_casa": "This is your country (from your time zone): the YOU pin shows where you are, it is not a reading.",
-      "pais_vazio": "No book by an author from this country yet."
+      "pais_vazio": "No book by an author from this country yet.",
+      "pais_resumo": "{lidos} · {aler}",
+      "pais_aler": "{n} to read",
+      "pais_no_roteiro": "{n} in the reading plan",
+      "sec_lidos": "Read",
+      "sec_roteiro": "In the reading plan",
+      "pais_nota": "Country of the book’s author",
+      "pais_fechar": "Close"
     },
     "mais": {
       "titulo": "More",
@@ -2341,7 +2348,7 @@
         },
         "m_passaporte": {
           "t": "Passport",
-          "d": "The countries of books you have read and of those on your plan. Tap a country to see the books that marked it and open each one. A book with no author country does not count: fill in the country on the book card, in the Library."
+          "d": "Countries with finished books have a solid border. Countries with books in the reading plan have a dashed border. Tap a country to see the counts and the books grouped into Read and In the reading plan. Tap a book to open its details. To close the sheet, use the X, drag the handle down, or press Esc. Books with no author country are left out of the Passport. Add it in the book details in the Library."
         },
         "s_cartoes": {
           "t": "Totals",

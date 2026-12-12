@@ -1153,11 +1153,18 @@
       "leg_casa": "TÚ",
       "abrir_pais": "{pais}: ver los libros",
       "pais_lidos": {
-        "um": "{n} libro leído de un autor de este país.",
-        "outros": "{n} libros leídos de autores de este país."
+        "um": "{n} leído",
+        "outros": "{n} leídos"
       },
       "pais_casa": "Es tu país (según tu zona horaria): el pin TÚ muestra dónde estás, no es una lectura.",
-      "pais_vazio": "Todavía ningún libro de un autor de este país."
+      "pais_vazio": "Todavía ningún libro de un autor de este país.",
+      "pais_resumo": "{lidos} · {aler}",
+      "pais_aler": "{n} por leer",
+      "pais_no_roteiro": "{n} en el itinerario",
+      "sec_lidos": "Leídos",
+      "sec_roteiro": "En el itinerario",
+      "pais_nota": "País del autor del libro",
+      "pais_fechar": "Cerrar"
     },
     "mais": {
       "titulo": "Más",
@@ -2341,7 +2348,7 @@
         },
         "m_passaporte": {
           "t": "Pasaporte",
-          "d": "Los países de los libros leídos y de los que están en el plan. Toca un país para ver los libros que lo marcaron y abrir cada uno. Un libro sin país del autor no cuenta: completa el país en la ficha del libro, en la Biblioteca."
+          "d": "Los países con libros leídos tienen un borde continuo. Los países con libros en el itinerario tienen un borde discontinuo. Toca un país para ver las cantidades y los libros separados en Leídos y En el itinerario. Toca un libro para abrir su ficha. Para cerrar la hoja, usa la X, arrastra el tirador hacia abajo o pulsa Esc. Los libros sin país del autor no aparecen en el Pasaporte. Añade este dato en la ficha del libro, en la Biblioteca."
         },
         "s_cartoes": {
           "t": "Totales",

@@ -4,8 +4,69 @@ export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&a
 export const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Folha que sobe de baixo (registro, ficha do livro, nova citação, confirmações).
-export function abrirFolha(html) { const f = $('#folha'); f.innerHTML = '<div class="pega"></div>' + html; f.classList.add('on'); $('#veu').classList.add('on'); document.body.classList.add('folha-aberta'); f.focus(); document.dispatchEvent(new Event('flipkin:folha')); }
-export function fecharFolha() { $('#folha').classList.remove('on'); $('#veu').classList.remove('on'); document.body.classList.remove('folha-aberta'); }
+let soltarFolhaPais;
+export function abrirFolha(html, { pais } = {}) {
+  const f = $('#folha');
+  soltarFolhaPais?.(false);
+  f.innerHTML = pais ? html : '<div class="pega"></div>' + html;
+  f.classList.add('on');
+  $('#veu').classList.add('on');
+  document.body.classList.add('folha-aberta');
+  if (pais) prepararFolhaPais(f, pais);
+  else f.focus();
+  document.dispatchEvent(new Event('flipkin:folha'));
+}
+export function fecharFolha() {
+  $('#folha').classList.remove('on');
+  $('#veu').classList.remove('on');
+  document.body.classList.remove('folha-aberta');
+  soltarFolhaPais?.(true);
+}
+function prepararFolhaPais(f, origem) {
+  const titulo = $('#mapaPaisTitulo', f);
+  const alca = $('.mapa-folha-alca', f);
+  const fechar = $('.mapa-folha-fechar', f);
+  const inertes = [...f.parentElement.children].filter(el => el !== f && el.id !== 'veu' && !el.inert);
+  for (const el of inertes) el.inert = true;
+  f.classList.add('folha-pais');
+  f.setAttribute('aria-labelledby', titulo.id);
+  titulo.focus({ preventScroll: true });
+  const controle = new AbortController(), { signal } = controle;
+  f.addEventListener('keydown', e => {
+    if (e.key !== 'Tab') return;
+    const botoes = [...f.querySelectorAll('button:not([disabled])')];
+    const primeiro = botoes[0], ultimo = botoes.at(-1);
+    if (e.shiftKey ? [titulo, primeiro].includes(e.target) : e.target === ultimo) {
+      e.preventDefault();
+      (e.shiftKey ? ultimo : primeiro).focus();
+    }
+  }, { signal });
+  let gesto;
+  alca.addEventListener('pointerdown', e => {
+    if (!e.isPrimary || e.button !== 0) return;
+    gesto = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    alca.setPointerCapture(e.pointerId);
+  }, { signal });
+  alca.addEventListener('pointerup', e => {
+    if (gesto?.id !== e.pointerId) return;
+    const dx = Math.abs(e.clientX - gesto.x), dy = e.clientY - gesto.y;
+    gesto = null;
+    if (dy >= 45 && dy > dx) fechar.click();
+  }, { signal });
+  alca.addEventListener('lostpointercapture', () => { gesto = null; }, { signal });
+  soltarFolhaPais = voltar => {
+    controle.abort();
+    for (const el of inertes) el.inert = false;
+    f.classList.remove('folha-pais');
+    f.removeAttribute('aria-labelledby');
+    soltarFolhaPais = undefined;
+    if (voltar) {
+      f.replaceChildren();
+      const alvo = origem.isConnected ? origem : [...document.querySelectorAll('[data-acao="mapa_pais"]')].find(el => el.dataset.arg === origem.dataset.arg);
+      alvo?.focus({ preventScroll: true });
+    }
+  };
+}
 export const folhaAberta = () => $('#folha').classList.contains('on');
 
 // Aviso curto, no mesmo estilo retrô das dicas.

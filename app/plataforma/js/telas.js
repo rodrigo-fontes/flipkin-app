@@ -1,25 +1,25 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=dd172af';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=dd172af';
-import * as D from './dados.js?v=dd172af';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=dd172af';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=dd172af';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=dd172af';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=dd172af';
-import { animacoesLigadas } from './animacoes.mjs?v=dd172af';
-import { sonsLigados } from './sons.mjs?v=dd172af';
-import { esc } from './ui.js?v=dd172af';
-import { revisaoBloco } from './revisao.js?v=dd172af';
-import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=dd172af';
-export { cfFinoAberto } from './citacao_foto_tela.mjs?v=dd172af';
-import { avisoIaHtml, cfCabecalho, guiaHtml } from './citacao_foto_passos.mjs?v=dd172af';
-import { logoHtml } from '../marca/logo.mjs?v=dd172af';
-import { esperaTela } from './espera_tela.mjs?v=dd172af';
-import { menuMais } from './mais_menu.mjs?v=dd172af';
-import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=dd172af';
-import { normalizarCor } from './cor_citacao.mjs?v=dd172af';
-import { seletorCorHtml } from './cor_citacao_tela.mjs?v=dd172af';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=0dc56dd';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=0dc56dd';
+import * as D from './dados.js?v=0dc56dd';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=0dc56dd';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=0dc56dd';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=0dc56dd';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=0dc56dd';
+import { animacoesLigadas } from './animacoes.mjs?v=0dc56dd';
+import { sonsLigados } from './sons.mjs?v=0dc56dd';
+import { esc } from './ui.js?v=0dc56dd';
+import { revisaoBloco } from './revisao.js?v=0dc56dd';
+import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=0dc56dd';
+export { cfFinoAberto } from './citacao_foto_tela.mjs?v=0dc56dd';
+import { avisoIaHtml, cfCabecalho, guiaHtml } from './citacao_foto_passos.mjs?v=0dc56dd';
+import { logoHtml } from '../marca/logo.mjs?v=0dc56dd';
+import { esperaTela } from './espera_tela.mjs?v=0dc56dd';
+import { menuMais } from './mais_menu.mjs?v=0dc56dd';
+import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=0dc56dd';
+import { normalizarCor } from './cor_citacao.mjs?v=0dc56dd';
+import { seletorCorHtml } from './cor_citacao_tela.mjs?v=0dc56dd';
 
 // #1324: o campo de data (ex.: "Quero terminar até") abre o seletor ao clique ou toque em qualquer ponto dele.
 // showPicker() pede o seletor nativo; sem ele (ou se o navegador recusar), o campo só ganha o foco, como antes. Rótulo e teclado não mudam.
@@ -33,14 +33,14 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const c = e.target && e.target.closest ? e.target.closest('input[type="date"].lcdin') : null;
   if (c && !c.disabled && !c.readOnly) abrirSeletorData(c);
 });
-import * as R from './roteiro_rascunho.mjs?v=dd172af';
-import { LUGAR_OK } from './falha_codigo.mjs?v=dd172af';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=dd172af';
-import { ESPECIES } from '../../pets/especies.mjs?v=dd172af';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=dd172af';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=dd172af';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=dd172af';
-import { VERSAO_APP } from './versoes.mjs?v=dd172af';
+import * as R from './roteiro_rascunho.mjs?v=0dc56dd';
+import { LUGAR_OK } from './falha_codigo.mjs?v=0dc56dd';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=0dc56dd';
+import { ESPECIES } from '../../pets/especies.mjs?v=0dc56dd';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=0dc56dd';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=0dc56dd';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=0dc56dd';
+import { VERSAO_APP } from './versoes.mjs?v=0dc56dd';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -1124,11 +1124,11 @@ export function novoRascunhoFolha(r) {
 
 // ---------- MAPA ----------
 export function mapa(E) {
-  const { vistos, planejados } = D.passaporte(E), semPais = D.todosLivros(E).filter((l) => l.status === 'lido' && !D.paisDoMapa(l)).length, cores = ['#ffd23f', '#e85a3c', '#3aa6e8', '#fdfaf0', '#4fae32'];
+  const { vistos, planejados } = D.passaporte(E), semPais = D.todosLivros(E).filter((l) => l.status === 'lido' && !D.paisDoMapa(l)).length;
   const nomePais = (c) => { try { return new Intl.DisplayNames([E.pessoa.lingua], { type: 'region' }).of(c); } catch (e) { return c; } };
   const total = vistos.length + planejados.length, pct = total ? Math.round((vistos.length / total) * 100) : 0;
   // Cada país do passaporte é um botão (#865): abre a folha com os livros que o marcaram.
-  const pais = (p, i, visto) => `<button class="pais${visto ? '' : ' nao'}" data-acao="mapa_pais" data-arg="${esc(p)}" aria-label="${esc(t('app.mapa.abrir_pais', { pais: nomePais(p) }))}" style="--cor:${visto ? cores[i % 5] : '#c9c2ff'}"><span class="bandeira" aria-hidden="true">${bandeira(p) || esc(p)}</span><b>${esc(nomePais(p))}</b><small>${esc(visto ? t('app.estante.selo.lido') : t('app.mapa.no_roteiro'))}</small></button>`;
+  const pais = (p, visto) => `<button class="pais${visto ? '' : ' nao'}" data-acao="mapa_pais" data-arg="${esc(p)}" aria-haspopup="dialog"><span class="bandeira" aria-hidden="true">${bandeira(p) || esc(p)}</span><b>${esc(nomePais(p))}</b><small>${esc(visto ? t('app.estante.selo.lido') : t('app.mapa.no_roteiro'))}</small></button>`;
   return topo(E, t('app.mapa.titulo'), t('app.mapa.sub')) + `<div class="miolo">
     <section class="cartao heroi linha" style="gap:16px">${ico('mapa', '#ffd23f')}<div style="flex:1"><p class="rot">${esc(t('app.mapa.paises'))}</p><b class="grande">${vistos.length}/${total}</b>
       <div class="barra" role="img" aria-label="${pct}%"><i style="width:${pct}%"></i></div></div></section>
@@ -1136,20 +1136,43 @@ export function mapa(E) {
     <section class="cartao mundo-cartao">${mundoSvg(vistos, planejados, paisDoFuso(E.pessoa.fuso), t('app.mapa.mundo_alt', { lidos: num(vistos.length), total: num(total) }))}
       <p class="mundo-leg"><span><i class="l"></i>${esc(t('app.mapa.leg_lido'))}</span><span><i class="r"></i>${esc(t('app.mapa.leg_roteiro'))}</span><span><i class="o"></i>${esc(t('app.mapa.leg_outro'))}</span>${paisDoFuso(E.pessoa.fuso) ? `<span><i class="c"></i>${esc(t('app.mapa.leg_casa'))}</span>` : ''}</p></section>
     <p class="rot">${esc(t('app.mapa.passaporte'))}</p>
-    <div class="paises">${vistos.map((p, i) => pais(p, i, true)).join('')}${planejados.map((p, i) => pais(p, i, false)).join('')}</div>
+    <p class="mundo-leg passaporte-leg"><span><i class="passaporte-lido" aria-hidden="true"></i>${esc(t('app.mapa.leg_lido'))}</span><span><i class="passaporte-roteiro" aria-hidden="true"></i>${esc(t('app.mapa.leg_roteiro'))}</span></p>
+    <div class="paises">${vistos.map(p => pais(p, true)).join('')}${planejados.map(p => pais(p, false)).join('')}</div>
   </div>`;
 }
 
 // A folha de um país do Mapa (#865): os livros cujo AUTOR é de lá, lidos primeiro. Cada um abre a ficha. O pino "VOCÊ" (o seu país,
 // pelo fuso) não é leitura: só aparece aqui como aviso, quando o país é o seu e ainda não há livro dele.
 export function mapaPais(E, c) {
-  const cod = String(c || '').toUpperCase(), ls = D.livrosDoPais(E, cod), lidos = ls.filter((l) => l.status === 'lido').length;
-  let nome = cod; try { nome = new Intl.DisplayNames([E.pessoa.lingua], { type: 'region' }).of(cod) || cod; } catch (e) { /* código cru */ }
+  const cod = String(c || '').toUpperCase(), ls = D.livrosDoPais(E, cod);
+  const lidos = ls.filter(l => l.status === 'lido'), roteiro = ls.filter(l => l.status !== 'lido');
+  let nome = cod;
+  try { nome = new Intl.DisplayNames([E.pessoa.lingua], { type: 'region' }).of(cod) || cod; } catch (e) { /* código cru */ }
   const casa = paisDoFuso(E.pessoa.fuso) === cod;
-  return `<h2><span aria-hidden="true">${bandeira(cod)}</span> ${esc(nome)}</h2>
-    <p class="fraco">${esc(t('app.mapa.pais_lidos', { n: num(lidos) }, lidos))}</p>
-    ${casa && !lidos ? `<p class="fraco">${esc(t('app.mapa.pais_casa'))}</p>` : ''}
-    ${ls.length ? `<div class="mapa-livros">${ls.map((l) => `<button class="btn sec mapa-livro" data-acao="livro" data-arg="${esc(l.livro_id)}"><b>${esc(l.titulo)}</b>${l.autor ? `<small>${esc(l.autor)}</small>` : ''}<small>${esc(t('app.estante.selo.' + (l.status === 'lido' ? 'lido' : l.status === 'lendo' ? 'lendo' : l.status === 'abandonado' ? 'abandonado' : 'a_ler')))}</small></button>`).join('')}</div>` : `<p class="fraco">${esc(t('app.mapa.pais_vazio'))}</p>`}`;
+  const grupo = (livros, titulo) => livros.length ? `<section><h3>${esc(t(titulo))}</h3>
+    <div class="mapa-livros">${livros.map(l => {
+      const status = ['lido', 'lendo', 'abandonado'].includes(l.status) ? l.status : 'a_ler';
+      return `<button type="button" class="livro-linha" data-acao="livro" data-arg="${esc(l.livro_id)}">
+        ${capaMini(l.livro_id, 40, 56, l)}
+        <span class="mapa-livro-texto"><b>${esc(l.titulo)}</b>${l.autor ? `<small>${esc(l.autor)}</small>` : ''}</span>
+        <span class="mapa-livro-selo ${status}"><span aria-hidden="true">${status === 'lido' ? '✓' : '▸'}</span> ${esc(t('app.estante.selo.' + status))}</span>
+      </button>`;
+    }).join('')}</div></section>` : '';
+  const resumo = t('app.mapa.pais_resumo', {
+    lidos: t('app.mapa.pais_lidos', { n: num(lidos.length) }, lidos.length),
+    aler: t(roteiro.every(l => l.status === 'a_ler') ? 'app.mapa.pais_aler' : 'app.mapa.pais_no_roteiro', { n: num(roteiro.length) }),
+  });
+  return `<header class="mapa-folha-cab">
+      <div class="mapa-folha-alca" aria-hidden="true"></div>
+      <div class="mapa-folha-titulo"><h2 id="mapaPaisTitulo" tabindex="-1"><span aria-hidden="true">${bandeira(cod)}</span> ${esc(nome)}</h2>
+        <button type="button" class="mapa-folha-fechar" data-acao="fechar" aria-label="${esc(t('app.mapa.pais_fechar'))}">×</button></div>
+    </header>
+    <div class="mapa-folha-corpo">
+      <p class="mapa-pais-resumo"><b>${esc(resumo)}</b></p>
+      <p class="fraco mapa-pais-nota">${esc(t('app.mapa.pais_nota'))}</p>
+      ${casa && !lidos.length ? `<p class="fraco">${esc(t('app.mapa.pais_casa'))}</p>` : ''}
+      ${ls.length ? grupo(lidos, 'app.mapa.sec_lidos') + grupo(roteiro, 'app.mapa.sec_roteiro') : `<p class="fraco">${esc(t('app.mapa.pais_vazio'))}</p>`}
+    </div>`;
 }
 
 // Nome e descrição de uma conquista do banco: os textos do bot (conquistas.itens.<chave>), na língua da pessoa.
