@@ -2,7 +2,7 @@
 // dica retrô do passeio da tela inicial. Os passos saem dos itens de ajuda.mjs: o alvo de um item é o primeiro destes seletores que
 // esteja na tela (ALVOS) ou, sem seletor, o primeiro botão com uma das ações do item. Item sem alvo visível fica só no texto da ajuda.
 // REGRA (docs/PRINCIPIOS.md): mudou um elemento de tela? Revise o item de ajuda e, se o lugar mudou, o seletor aqui.
-import { TELAS, ITENS } from './ajuda.mjs?v=85ae327';
+import { itensDaTela, ITENS } from './ajuda.mjs?v=c6172b0';
 
 export const ALVOS = {
   // painel
@@ -50,7 +50,7 @@ export function passosDaTela(tela, t, doc = document) {
   const passos = [], usados = new Set();
   const cabeca = doc.querySelector('#tela header.topo h1') || doc.querySelector('#tela header.topo');
   if (visivel(cabeca)) { usados.add(cabeca); passos.push({ alvo: () => cabeca, titulo: t(`app.ajuda.tela.${tela}.t`), texto: t(`app.ajuda.tela.${tela}.intro`), lado: 'baixo' }); }
-  for (const item of TELAS[tela] || []) {
+  for (const item of itensDaTela(tela)) {
     const el = alvoDoItem(item, doc); if (!el || usados.has(el)) continue;
     usados.add(el);
     passos.push({ alvo: () => el, titulo: t(`app.ajuda.item.${item}.t`), texto: t(`app.ajuda.item.${item}.d`), get lado() { return ladoDe(el, doc); } });
