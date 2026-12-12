@@ -972,7 +972,7 @@
       "apagar_de_vez": "Delete for good",
       "restaurado": "Done! Cartridge {nome} is back on the shelf.",
       "apagar_titulo": "Delete for good?",
-      "apagar_texto": "The cartridge and its plan will be deleted and can't be brought back. The books and what you read stay in your library, as standalone books.",
+      "apagar_texto": "The plan and its cartridge will be permanently deleted. Your books and reading entries stay on the shelf. To delete a test reading, open Reading history in the book details.",
       "apagar_instrucao": "To confirm, type {palavra}.",
       "palavra": "DELETE",
       "palavra_errada": "Type the word exactly to confirm.",
@@ -2252,7 +2252,7 @@
         },
         "e_ficha": {
           "t": "Book sheet",
-          "d": "Tap a book to open its sheet: synopsis, year, pages and its plan. Author and pages show only when known; for a wish added by title alone, the page count comes from the AI and is marked as an estimate. There you change the status (reading, to read, read, abandoned), log a reading or remove the book from the wishlist."
+          "d": "Tap a book to open its sheet: synopsis, year, pages and its plan. Author and pages show only when known; for a wish added by title alone, the page count comes from the AI and is marked as an estimate. There you change the status (reading, to read, read, abandoned), log a reading or remove the book from the wishlist. In Reading history, you can review and undo a test cycle. The shelf returns to the latest valid cycle or To read."
         },
         "e_sinopse": {
           "t": "Collapsed synopsis",
@@ -2300,7 +2300,7 @@
         },
         "r_lixeira": {
           "t": "Trash",
-          "d": "The Trash button, with an icon and a label, sits just below your cartridges and opens the deleted ones. They stay saved for {dias} days and any of them can be restored (it goes back to the shelf); after that they are gone for good. To throw a cartridge away, use the red Throw away button on the cartridge. You can also delete one for good earlier, from the trash itself. The button only shows when there is a cartridge or something in the trash."
+          "d": "The Trash button, with an icon and a label, sits just below your cartridges and opens the deleted ones. They stay saved for {dias} days and any of them can be restored (it goes back to the shelf); after that they are gone for good. To throw a cartridge away, use the red Throw away button on the cartridge. You can also delete one for good earlier, from the trash itself. The button only shows when there is a cartridge or something in the trash. To correct a test reading, select its cycle in Reading history on the book details."
         },
         "r_enviar": {
           "t": "Send this cartridge",
@@ -2878,6 +2878,21 @@
       "rem_erro_ultimo_livro": "It is the only book in the plan. Delete the plan to remove the book.",
       "rem_erro_roteiro_concluido": "Its plan is already complete; the book stays as part of that achievement.",
       "rem_erro_falha": "That did not work. Try again."
+    },
+    "ciclos": {
+      "titulo": "Reading history",
+      "sem_data": "No date",
+      "periodo": "{inicio} to {fim}",
+      "registros": "Sessions: {sessoes} · Pages: {paginas}",
+      "carregando": "Loading reading history",
+      "falhou": "Could not update the history. Check the entries and try again.",
+      "tentar": "Try again",
+      "vazio": "This book has no reading cycles yet.",
+      "desfazer": "Delete this reading cycle",
+      "aviso": "This cycle and its sessions will be permanently deleted. The book status and reading totals will be recalculated. Other cycles, notes, quotes and earned badges will be kept.",
+      "confirmar": "Delete permanently",
+      "feito": "Reading cycle undone",
+      "desde": "Since {inicio}"
     }
   },
   "avulso": {

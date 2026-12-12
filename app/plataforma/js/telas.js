@@ -1,25 +1,25 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=ea20099';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=ea20099';
-import * as D from './dados.js?v=ea20099';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=ea20099';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=ea20099';
-import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=ea20099';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=ea20099';
-import { animacoesLigadas } from './animacoes.mjs?v=ea20099';
-import { sonsLigados } from './sons.mjs?v=ea20099';
-import { esc } from './ui.js?v=ea20099';
-import { revisaoBloco } from './revisao.js?v=ea20099';
-import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=ea20099';
-export { cfFinoAberto } from './citacao_foto_tela.mjs?v=ea20099';
-import { avisoIaHtml, cfCabecalho, guiaHtml } from './citacao_foto_passos.mjs?v=ea20099';
-import { logoHtml } from '../marca/logo.mjs?v=ea20099';
-import { esperaTela } from './espera_tela.mjs?v=ea20099';
-import { menuMais } from './mais_menu.mjs?v=ea20099';
-import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=ea20099';
-import { normalizarCor } from './cor_citacao.mjs?v=ea20099';
-import { seletorCorHtml } from './cor_citacao_tela.mjs?v=ea20099';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=043dc5c';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=043dc5c';
+import * as D from './dados.js?v=043dc5c';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=043dc5c';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=043dc5c';
+import { TELAS as AJUDA_TELAS, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=043dc5c';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=043dc5c';
+import { animacoesLigadas } from './animacoes.mjs?v=043dc5c';
+import { sonsLigados } from './sons.mjs?v=043dc5c';
+import { esc } from './ui.js?v=043dc5c';
+import { revisaoBloco } from './revisao.js?v=043dc5c';
+import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=043dc5c';
+export { cfFinoAberto } from './citacao_foto_tela.mjs?v=043dc5c';
+import { avisoIaHtml, cfCabecalho, guiaHtml } from './citacao_foto_passos.mjs?v=043dc5c';
+import { logoHtml } from '../marca/logo.mjs?v=043dc5c';
+import { esperaTela } from './espera_tela.mjs?v=043dc5c';
+import { menuMais } from './mais_menu.mjs?v=043dc5c';
+import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=043dc5c';
+import { normalizarCor } from './cor_citacao.mjs?v=043dc5c';
+import { seletorCorHtml } from './cor_citacao_tela.mjs?v=043dc5c';
 
 // #1324: o campo de data (ex.: "Quero terminar até") abre o seletor ao clique ou toque em qualquer ponto dele.
 // showPicker() pede o seletor nativo; sem ele (ou se o navegador recusar), o campo só ganha o foco, como antes. Rótulo e teclado não mudam.
@@ -33,14 +33,14 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const c = e.target && e.target.closest ? e.target.closest('input[type="date"].lcdin') : null;
   if (c && !c.disabled && !c.readOnly) abrirSeletorData(c);
 });
-import * as R from './roteiro_rascunho.mjs?v=ea20099';
-import { LUGAR_OK } from './falha_codigo.mjs?v=ea20099';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=ea20099';
-import { ESPECIES } from '../../pets/especies.mjs?v=ea20099';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=ea20099';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=ea20099';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=ea20099';
-import { VERSAO_APP } from './versoes.mjs?v=ea20099';
+import * as R from './roteiro_rascunho.mjs?v=043dc5c';
+import { LUGAR_OK } from './falha_codigo.mjs?v=043dc5c';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=043dc5c';
+import { ESPECIES } from '../../pets/especies.mjs?v=043dc5c';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=043dc5c';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=043dc5c';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=043dc5c';
+import { VERSAO_APP } from './versoes.mjs?v=043dc5c';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -671,9 +671,37 @@ export function fichaLivro(E, id) {
     <button class="btn cheio" data-acao="registrar" data-arg="${id}">${ico('adicionar', 'currentColor')}${esc(t('app.livro.registrar'))}</button>` : ''}
     <p class="fraco">${esc(t('app.livro.notas', { n: num(n) }, n))}</p>
     ${paisAutorCampo(E, l)}
+    ${E.fonte === 'banco' && l.status ? `<button class="btn sec cheio" data-acao="ciclos_abrir" data-arg="${esc(id)}">${esc(t('app.ciclos.titulo'))}</button>` : ''}
     ${E.fonte === 'banco' && l.status ? revisaoBloco(l, !!l.pais_autor) : ''}
     ${E.fonte === 'banco' && l.status ? `<button class="btn destrutivo cheio" data-acao="bib_remover_abrir" data-arg="${esc(id)}">${esc(t('app.biblioteca.remover'))}</button>` : ''}
     ${E.fonte === 'banco' && E.desejos.some((x) => x.livro_id === id) ? `<button class="btn destrutivo cheio" data-acao="desejo_tirar" data-arg="${id}">${esc(t('app.desejos.tirar'))}</button>` : ''}`;
+}
+
+function resumoCiclo(ciclo) {
+  const data = (iso) => iso ? new Date(iso + 'T00:00:00Z').toLocaleDateString(localeAtual(), { timeZone: 'UTC' }) : t('app.ciclos.sem_data');
+  const resultado = ciclo.resultado === 'pausado' ? 'abandonado' : ciclo.resultado;
+  const periodo = ciclo.inicio && !ciclo.fim
+    ? t('app.ciclos.desde', { inicio: data(ciclo.inicio) })
+    : t('app.ciclos.periodo', { inicio: data(ciclo.inicio), fim: data(ciclo.fim) });
+  return `<p class="forte">${esc(t('app.estante.selo.' + resultado))}</p>
+    <p class="fraco">${esc(periodo)}</p>
+    <p class="fraco">${esc(t('app.ciclos.registros', { sessoes: num(ciclo.sessoes), paginas: num(ciclo.paginas) }))}</p>`;
+}
+export function ciclosFolha(livro, estado) {
+  return `<h2>${esc(t('app.ciclos.titulo'))}</h2><p class="forte">${esc(livro.titulo)}</p>
+    <div data-historico-ciclos aria-busy="${estado.carregando}">
+      ${estado.carregando ? esperaFk(t('app.ciclos.carregando')) : estado.erro
+        ? `<p role="alert">${esc(t('app.ciclos.falhou'))}</p><button class="btn sec cheio" data-acao="ciclos_abrir" data-arg="${esc(livro.livro_id)}">${esc(t('app.ciclos.tentar'))}</button>`
+        : estado.ciclos.map((c) => `<section class="cartao"><div id="ciclo-${esc(c.id)}">${resumoCiclo(c)}</div><button class="btn destrutivo cheio" data-acao="ciclo_escolher" data-arg="${esc(c.id)}" aria-describedby="ciclo-${esc(c.id)}">${esc(t('app.ciclos.desfazer'))}</button></section>`).join('') || `<p class="fraco">${esc(t('app.ciclos.vazio'))}</p>`}
+    </div>
+    <button class="btn discreto cheio" data-acao="livro" data-arg="${esc(livro.livro_id)}">${esc(t('app.geral.voltar'))}</button>`;
+}
+export function cicloConfirmarFolha(livro, ciclo) {
+  return `<h2>${esc(t('app.ciclos.desfazer'))}</h2><p class="forte">${esc(livro.titulo)}</p>
+    <div class="cartao">${resumoCiclo(ciclo)}</div>
+    <p>${esc(t('app.ciclos.aviso'))}</p>
+    <button class="btn perigo cheio" data-acao="ciclo_desfazer">${esc(t('app.ciclos.confirmar'))}</button>
+    <button class="btn discreto cheio" data-acao="fechar">${esc(t('app.geral.cancelar'))}</button>`;
 }
 
 // ---------- AJUDA DA TELA (#588): o [?] abre a ajuda da tela em que a pessoa está; "Em todas as telas" fecha com o que vale em qualquer uma ----------

@@ -972,7 +972,7 @@
       "apagar_de_vez": "Borrar para siempre",
       "restaurado": "¡Listo! Cartucho {nome} de vuelta en la estantería.",
       "apagar_titulo": "¿Borrar para siempre?",
-      "apagar_texto": "El cartucho y su plan se borrarán y no se puede volver atrás. Los libros y lo que leíste quedan en tu biblioteca, como sueltos.",
+      "apagar_texto": "El plan y su cartucho se borrarán definitivamente. Los libros y las lecturas quedan en la estantería. Para borrar una lectura de prueba, abre el Historial de lectura en la ficha del libro.",
       "apagar_instrucao": "Para confirmar, escribe {palavra}.",
       "palavra": "BORRAR",
       "palavra_errada": "Escribe la palabra exactamente para confirmar.",
@@ -2252,7 +2252,7 @@
         },
         "e_ficha": {
           "t": "Ficha del libro",
-          "d": "Toca un libro para abrir su ficha: sinopsis, año, páginas y su plan. Autor y páginas solo aparecen cuando se conocen; en un deseo con solo el título, las páginas las estima la IA y se marcan como estimación. Allí cambias la situación (leyendo, por leer, leído, parado), registras una lectura o quitas el libro de los deseos."
+          "d": "Toca un libro para abrir su ficha: sinopsis, año, páginas y su plan. Autor y páginas solo aparecen cuando se conocen; en un deseo con solo el título, las páginas las estima la IA y se marcan como estimación. Allí cambias la situación (leyendo, por leer, leído, parado), registras una lectura o quitas el libro de los deseos. En el Historial de lectura puedes revisar y deshacer un ciclo de prueba. La estantería vuelve al último ciclo válido o a Quiero leer."
         },
         "e_sinopse": {
           "t": "Sinopsis contraída",
@@ -2300,7 +2300,7 @@
         },
         "r_lixeira": {
           "t": "Papelera",
-          "d": "El botón Papelera, con icono y nombre, justo debajo de tus cartuchos, abre los cartuchos borrados. Se quedan guardados {dias} días y cualquiera se puede restaurar (vuelve a la estantería); después desaparecen del todo. Para tirar un cartucho, usa el botón rojo Tirar a la basura del cartucho. También puedes borrarlo antes del todo desde la propia papelera. El botón solo aparece cuando hay un cartucho o algo en la papelera."
+          "d": "El botón Papelera, con icono y nombre, justo debajo de tus cartuchos, abre los cartuchos borrados. Se quedan guardados {dias} días y cualquiera se puede restaurar (vuelve a la estantería); después desaparecen del todo. Para tirar un cartucho, usa el botón rojo Tirar a la basura del cartucho. También puedes borrarlo antes del todo desde la propia papelera. El botón solo aparece cuando hay un cartucho o algo en la papelera. Para corregir una lectura de prueba, elige el ciclo en el Historial de lectura de la ficha del libro."
         },
         "r_enviar": {
           "t": "Enviar este cartucho",
@@ -2878,6 +2878,21 @@
       "rem_erro_ultimo_livro": "Es el único libro del plan. Borra el plan para quitar el libro.",
       "rem_erro_roteiro_concluido": "Su plan ya está completo; el libro queda como parte del logro.",
       "rem_erro_falha": "No funcionó ahora. Inténtalo de nuevo."
+    },
+    "ciclos": {
+      "titulo": "Historial de lectura",
+      "sem_data": "Sin fecha",
+      "periodo": "{inicio} a {fim}",
+      "registros": "Sesiones: {sessoes} · Páginas: {paginas}",
+      "carregando": "Cargando historial",
+      "falhou": "No se pudo actualizar el historial. Revisa los registros e inténtalo otra vez.",
+      "tentar": "Volver a intentar",
+      "vazio": "Este libro aún no tiene ciclos de lectura.",
+      "desfazer": "Borrar este ciclo",
+      "aviso": "El ciclo y sus sesiones se borrarán definitivamente. Se recalcularán el estado del libro y los totales de lectura. Se conservarán los demás ciclos, las notas, las citas y los sellos ganados.",
+      "confirmar": "Borrar definitivamente",
+      "feito": "Ciclo de lectura deshecho",
+      "desde": "Desde {inicio}"
     }
   },
   "avulso": {

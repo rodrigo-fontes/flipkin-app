@@ -2,9 +2,9 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link do app de hoje),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=ea20099';
-import { codigoDePais } from './paises.mjs?v=ea20099';
-import { codigoDeFalha } from './falha_codigo.mjs?v=ea20099';
+import { PAGINA_FOTO } from './exemplo.mjs?v=043dc5c';
+import { codigoDePais } from './paises.mjs?v=043dc5c';
+import { codigoDeFalha } from './falha_codigo.mjs?v=043dc5c';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -162,6 +162,8 @@ export const corCitacao = gravar('citacao_cor');     // { citacao, cor: amarelo 
 export const marcarCompartilhavel = gravar('trecho_compartilhavel');   // { tipo: 'nota' | 'citacao', id, valor: boolean } → { ok } ou { erro: trecho_sem_obra | trecho_longo | nao_encontrado } (#831)
 export const apagarNotaNoBanco = gravar('nota_apagar');   // { nota }: apaga de verdade, sem desfazer → { ok } ou { erro: nota_nao_encontrada } (#937)
 export const apagarCitacaoNoBanco = gravar('citacao_apagar');   // { citacao }: apaga de verdade; o texto da citação nunca muda
+export const listarCiclos = gravar('ciclo_listar');       // { livro } → { ciclos }
+export const desfazerCiclo = gravar('ciclo_desfazer');    // { livro, ciclo, versao } → { ok } ou { erro }
 export const moverLivro = gravar('mover');           // { livro, delta: -1 | 1 }
 export const mudarMetaAno = gravar('meta_ano');       // { tipo: 'livros' | 'paginas', valor } | { tipo: null, valor: null } → { ok } ou { erro }
 export const mudarDesejo = gravar('desejo');         // { acao: 'adicionar', titulo } | { acao: 'tirar', livro } → { ok } ou { erro }

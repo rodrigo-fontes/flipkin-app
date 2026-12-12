@@ -5,9 +5,9 @@
 //   3. Se a foto já traz um trecho marcado (Kindle, marca-texto) e a leitura dele ficou ruim, lê de novo com o fundo
 //      uniformizado (seleção cinza vira branco) e fica com a melhor das duas, medida só nas palavras marcadas.
 // A foto não é guardada: tudo fica na memória desta chamada.
-import { linhasDoResultado, palavrasEmOrdem } from './leitura_foto.mjs?v=ea20099';
-import { trechoJaMarcado } from './citacao_foto.mjs?v=ea20099';
-import { acharCalha, ampliar, prepararParaLeitura } from './preparo_foto.mjs?v=ea20099';
+import { linhasDoResultado, palavrasEmOrdem } from './leitura_foto.mjs?v=043dc5c';
+import { trechoJaMarcado } from './citacao_foto.mjs?v=043dc5c';
+import { acharCalha, ampliar, prepararParaLeitura } from './preparo_foto.mjs?v=043dc5c';
 
 // Regra: ampliar até o maior lado chegar a 2400 px, mas no máximo 3x. Foto de 600 px sobe 3x e chega a 1800 (o teto vence o alvo).
 export const LADO_ALVO = 2400, AMPLIACAO_MAX = 3;

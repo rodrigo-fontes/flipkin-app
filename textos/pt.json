@@ -972,7 +972,7 @@
       "apagar_de_vez": "Apagar de vez",
       "restaurado": "Pronto! Cartucho {nome} de volta na estante.",
       "apagar_titulo": "Apagar de vez?",
-      "apagar_texto": "O cartucho e o roteiro dele serão apagados e não dá para voltar. Os livros e o que você leu ficam na biblioteca, como avulsos.",
+      "apagar_texto": "O roteiro e seu cartucho serão apagados definitivamente. Os livros e as leituras ficam na Estante. Para apagar uma leitura de teste, abra o Histórico de leitura na ficha do livro.",
       "apagar_instrucao": "Para confirmar, digite {palavra}.",
       "palavra": "APAGAR",
       "palavra_errada": "Digite a palavra exatamente para confirmar.",
@@ -2252,7 +2252,7 @@
         },
         "e_ficha": {
           "t": "Ficha do livro",
-          "d": "Toque num livro para abrir a ficha: sinopse, ano, páginas e o roteiro dele. Autor e páginas só aparecem quando se sabem; num desejo só com título, a estimativa de páginas vem da IA e é marcada como estimativa. Ali você muda a situação (lendo, a ler, lido, parado), registra uma leitura ou tira o livro dos desejos."
+          "d": "Toque num livro para abrir a ficha: sinopse, ano, páginas e o roteiro dele. Autor e páginas só aparecem quando se sabem; num desejo só com título, a estimativa de páginas vem da IA e é marcada como estimativa. Ali você muda a situação (lendo, a ler, lido, parado), registra uma leitura ou tira o livro dos desejos. No Histórico de leitura, você pode conferir e desfazer um ciclo de teste. A Estante volta ao último ciclo válido ou a Quero ler."
         },
         "e_sinopse": {
           "t": "Sinopse recolhida",
@@ -2300,7 +2300,7 @@
         },
         "r_lixeira": {
           "t": "Lixeira",
-          "d": "O botão Lixeira, com ícone e nome, logo abaixo dos cartuchos, abre os cartuchos apagados. Eles ficam guardados por {dias} dias e dá para restaurar qualquer um (ele volta para a estante); depois somem de vez. Para jogar um cartucho fora, use o botão vermelho Jogar no lixo do cartucho. Dá também para apagar de vez antes, na própria lixeira. O botão só aparece quando há um cartucho ou algo na lixeira."
+          "d": "O botão Lixeira, com ícone e nome, logo abaixo dos cartuchos, abre os cartuchos apagados. Eles ficam guardados por {dias} dias e dá para restaurar qualquer um (ele volta para a estante); depois somem de vez. Para jogar um cartucho fora, use o botão vermelho Jogar no lixo do cartucho. Dá também para apagar de vez antes, na própria lixeira. O botão só aparece quando há um cartucho ou algo na lixeira. Para corrigir uma leitura de teste, escolha o ciclo no Histórico de leitura da ficha do livro."
         },
         "r_enviar": {
           "t": "Enviar este cartucho",
@@ -2878,6 +2878,21 @@
       "rem_erro_ultimo_livro": "É o único livro do roteiro. Apague o roteiro para tirar o livro.",
       "rem_erro_roteiro_concluido": "O roteiro dele já foi concluído; o livro fica como parte da conquista.",
       "rem_erro_falha": "Não deu certo agora. Tente de novo."
+    },
+    "ciclos": {
+      "titulo": "Histórico de leitura",
+      "sem_data": "Sem data",
+      "periodo": "{inicio} a {fim}",
+      "registros": "Sessões: {sessoes} · Páginas: {paginas}",
+      "carregando": "Carregando histórico",
+      "falhou": "Não foi possível atualizar o histórico. Confira os registros e tente novamente.",
+      "tentar": "Tentar novamente",
+      "vazio": "Ainda não há ciclos neste livro.",
+      "desfazer": "Apagar este ciclo",
+      "aviso": "O ciclo e suas sessões serão apagados definitivamente. O estado do livro e os totais de leitura serão recalculados. Outros ciclos, notas, citações e selos já ganhos serão preservados.",
+      "confirmar": "Apagar definitivamente",
+      "feito": "Ciclo desfeito",
+      "desde": "Desde {inicio}"
     }
   },
   "avulso": {
