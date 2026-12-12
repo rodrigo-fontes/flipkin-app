@@ -52,6 +52,7 @@ main::-webkit-scrollbar{display:none}
 .busca svg{width:18px;height:18px;flex:none;shape-rendering:crispEdges}
 .busca input{flex:1;border:0;background:none;color:#fff;font:16px var(--corpo);outline:0}
 .busca input::placeholder{color:var(--lc)}
+.busca-livros-resultados{display:contents}
 .busca:focus-within{outline:3px solid var(--am);outline-offset:2px}
 /* capas (como na Estante da landing) */
 .capas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px;justify-items:center}

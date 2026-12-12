@@ -2106,7 +2106,7 @@
         },
         "roteiro_novo": {
           "t": "Novo roteiro",
-          "intro": "Montar um roteiro leva três passos: nome, livros (com seções, se quiser) e revisão. Nada é criado antes do último."
+          "intro": "Monte seu roteiro em três passos: nome, livros (com seções, se quiser) e revisão. Você pode buscar os livros da estante com ou sem acentos. O roteiro só é criado depois da revisão."
         },
         "mapa": {
           "t": "Mapa",
@@ -2188,7 +2188,7 @@
         },
         "e_busca": {
           "t": "Buscar",
-          "d": "Digite parte do título ou do autor para achar um livro na hora."
+          "d": "Digite parte do título ou do autor. A busca encontra o livro com ou sem acentos."
         },
         "e_filtros": {
           "t": "Filtros, vistas e ordem",

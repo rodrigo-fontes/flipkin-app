@@ -2106,7 +2106,7 @@
         },
         "roteiro_novo": {
           "t": "New plan",
-          "intro": "Building a plan takes three steps: name, books (with sections, if you want) and review. Nothing is created before the last one."
+          "intro": "Build your plan in three steps: name, books (with sections if you like), and review. You can search your library with or without accents. The plan is created after review."
         },
         "mapa": {
           "t": "Map",
@@ -2188,7 +2188,7 @@
         },
         "e_busca": {
           "t": "Search",
-          "d": "Type part of the title or author to find a book right away."
+          "d": "Type part of the title or author. Search finds the book with or without accents."
         },
         "e_filtros": {
           "t": "Filters, views and order",

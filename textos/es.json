@@ -2106,7 +2106,7 @@
         },
         "roteiro_novo": {
           "t": "Nuevo plan",
-          "intro": "Armar un plan lleva tres pasos: nombre, libros (con secciones, si quieres) y revisión. No se crea nada antes del último."
+          "intro": "Arma tu plan en tres pasos: nombre, libros (con secciones si quieres) y revisión. Puedes buscar los libros de tu biblioteca con o sin tildes. El plan se crea después de la revisión."
         },
         "mapa": {
           "t": "Mapa",
@@ -2188,7 +2188,7 @@
         },
         "e_busca": {
           "t": "Buscar",
-          "d": "Escribe parte del título o del autor para encontrar un libro al instante."
+          "d": "Escribe parte del título o del autor. La búsqueda encuentra el libro con o sin tildes."
         },
         "e_filtros": {
           "t": "Filtros, vistas y orden",
