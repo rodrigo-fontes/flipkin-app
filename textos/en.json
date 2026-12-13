@@ -2715,6 +2715,168 @@
             "t": "Import",
             "d": "Confirms the import; you can undo it later."
           }
+        },
+        "ficha_livro": {
+          "status": {
+            "t": "Status",
+            "d": "Switch between Reading, To read, Read and Abandoned."
+          },
+          "registrar": {
+            "t": "Log reading",
+            "d": "Note here the page where you stopped."
+          },
+          "ciclos": {
+            "t": "Past readings",
+            "d": "See the times you have read this book."
+          },
+          "remover": {
+            "t": "Remove from library",
+            "d": "Takes the book out of your library; asks for confirmation first."
+          }
+        },
+        "lixeira": {
+          "lista": {
+            "t": "Roadmaps in the trash",
+            "d": "Each roadmap shows how many days are left before it is gone for good."
+          },
+          "restaurar": {
+            "t": "Restore",
+            "d": "Brings the roadmap back as it was."
+          },
+          "apagar": {
+            "t": "Delete for good",
+            "d": "Removes the roadmap forever; asks for a confirmation word first."
+          }
+        },
+        "lixeira_apagar": {
+          "palavra": {
+            "t": "Confirmation word",
+            "d": "Type the requested word to show it is on purpose."
+          },
+          "apagar": {
+            "t": "Delete for good",
+            "d": "Only active with the right word. There is no undo."
+          },
+          "cancelar": {
+            "t": "Cancel",
+            "d": "Goes back to the trash without deleting anything."
+          }
+        },
+        "biblioteca_adicionar": {
+          "busca": {
+            "t": "Search the book",
+            "d": "Type the title or author and tap Search."
+          },
+          "manual": {
+            "t": "Type it in",
+            "d": "Not found? Fill in the book yourself."
+          },
+          "adicionar": {
+            "t": "Add",
+            "d": "Puts the chosen book in your library."
+          }
+        },
+        "biblioteca_remover": {
+          "aviso": {
+            "t": "What happens",
+            "d": "See what is lost along with the book. It cannot be undone."
+          },
+          "remover": {
+            "t": "Remove",
+            "d": "Confirms and takes the book out of the library."
+          },
+          "cancelar": {
+            "t": "Cancel",
+            "d": "Closes without removing anything."
+          }
+        },
+        "meta_ano": {
+          "tipo": {
+            "t": "Books or pages",
+            "d": "Choose whether the yearly goal counts books or pages."
+          },
+          "valor": {
+            "t": "How many",
+            "d": "Type the number you want to read this year."
+          },
+          "salvar": {
+            "t": "Save",
+            "d": "Saves the goal; the dashboard shows your progress."
+          },
+          "apagar": {
+            "t": "Delete the goal",
+            "d": "Removes the yearly goal, if you have one."
+          }
+        },
+        "tirar": {
+          "aviso": {
+            "t": "Take out the batteries",
+            "d": "The cartridge leaves the console and the app goes back to just the shelf."
+          },
+          "tirar": {
+            "t": "Take out",
+            "d": "Confirms and takes the batteries out."
+          },
+          "manter": {
+            "t": "Cancel",
+            "d": "Closes without changing anything."
+          }
+        },
+        "licencas": {
+          "fontes": {
+            "t": "Fonts",
+            "d": "The typefaces used in the app and the licence of each."
+          },
+          "bibliotecas": {
+            "t": "Libraries",
+            "d": "The third-party code the app uses."
+          },
+          "leitura": {
+            "t": "Photo reading",
+            "d": "How text is read from photos and where it comes from."
+          }
+        },
+        "privacidade": {
+          "onde": {
+            "t": "Where your data lives",
+            "d": "Says where FlipKin keeps what you write."
+          },
+          "prazo": {
+            "t": "For how long",
+            "d": "The retention period of each service that keeps data."
+          },
+          "pedir": {
+            "t": "View or delete",
+            "d": "How to ask for a copy or delete everything."
+          }
+        },
+        "aceite": {
+          "texto": {
+            "t": "What changes",
+            "d": "Read what leaves the app when this feature is on."
+          },
+          "confirmar": {
+            "t": "Confirm",
+            "d": "Turns the feature on or off; you can change your mind later in Settings."
+          },
+          "agora_nao": {
+            "t": "Not now",
+            "d": "Closes without changing anything."
+          }
+        },
+        "instalar": {
+          "aviso": {
+            "t": "Swap the cartridge",
+            "d": "The chosen roadmap goes into the console in place of the current one."
+          },
+          "nao_avisar": {
+            "t": "Do not warn again",
+            "d": "Tick to install straight away next time."
+          },
+          "confirmar": {
+            "t": "Install",
+            "d": "Confirms the swap."
+          }
         }
       }
     },

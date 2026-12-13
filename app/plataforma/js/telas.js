@@ -1,26 +1,26 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=f76f180';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=f76f180';
-import * as D from './dados.js?v=f76f180';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=f76f180';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=f76f180';
-import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=f76f180';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=f76f180';
-import { animacoesLigadas } from './animacoes.mjs?v=f76f180';
-import { sonsLigados } from './sons.mjs?v=f76f180';
-import { esc } from './ui.js?v=f76f180';
-import { revisaoBloco } from './revisao.js?v=f76f180';
-import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=f76f180';
-export { cfFinoAberto } from './citacao_foto_tela.mjs?v=f76f180';
-import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=f76f180';
-import { avisoIaHtml, cfCabecalho, guiaHtml } from './citacao_foto_passos.mjs?v=f76f180';
-import { logoHtml } from '../marca/logo.mjs?v=f76f180';
-import { esperaTela } from './espera_tela.mjs?v=f76f180';
-import { menuMais } from './mais_menu.mjs?v=f76f180';
-import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=f76f180';
-import { normalizarCor } from './cor_citacao.mjs?v=f76f180';
-import { seletorCorHtml } from './cor_citacao_tela.mjs?v=f76f180';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=7f7ebda';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=7f7ebda';
+import * as D from './dados.js?v=7f7ebda';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=7f7ebda';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=7f7ebda';
+import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=7f7ebda';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=7f7ebda';
+import { animacoesLigadas } from './animacoes.mjs?v=7f7ebda';
+import { sonsLigados } from './sons.mjs?v=7f7ebda';
+import { esc } from './ui.js?v=7f7ebda';
+import { revisaoBloco } from './revisao.js?v=7f7ebda';
+import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=7f7ebda';
+export { cfFinoAberto } from './citacao_foto_tela.mjs?v=7f7ebda';
+import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=7f7ebda';
+import { avisoIaHtml, cfCabecalho, guiaHtml } from './citacao_foto_passos.mjs?v=7f7ebda';
+import { logoHtml } from '../marca/logo.mjs?v=7f7ebda';
+import { esperaTela } from './espera_tela.mjs?v=7f7ebda';
+import { menuMais } from './mais_menu.mjs?v=7f7ebda';
+import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=7f7ebda';
+import { normalizarCor } from './cor_citacao.mjs?v=7f7ebda';
+import { seletorCorHtml } from './cor_citacao_tela.mjs?v=7f7ebda';
 
 // #1324: o campo de data (ex.: "Quero terminar até") abre o seletor ao clique ou toque em qualquer ponto dele.
 // showPicker() pede o seletor nativo; sem ele (ou se o navegador recusar), o campo só ganha o foco, como antes. Rótulo e teclado não mudam.
@@ -34,14 +34,14 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const c = e.target && e.target.closest ? e.target.closest('input[type="date"].lcdin') : null;
   if (c && !c.disabled && !c.readOnly) abrirSeletorData(c);
 });
-import * as R from './roteiro_rascunho.mjs?v=f76f180';
-import { LUGAR_OK } from './falha_codigo.mjs?v=f76f180';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=f76f180';
-import { ESPECIES } from '../../pets/especies.mjs?v=f76f180';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=f76f180';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=f76f180';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=f76f180';
-import { VERSAO_APP } from './versoes.mjs?v=f76f180';
+import * as R from './roteiro_rascunho.mjs?v=7f7ebda';
+import { LUGAR_OK } from './falha_codigo.mjs?v=7f7ebda';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=7f7ebda';
+import { ESPECIES } from '../../pets/especies.mjs?v=7f7ebda';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=7f7ebda';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=7f7ebda';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=7f7ebda';
+import { VERSAO_APP } from './versoes.mjs?v=7f7ebda';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -278,7 +278,7 @@ export const botaoEstojo = () => `<button class="estojo" data-acao="tirar_consol
 // Folha de licenças (#309): as fontes e bibliotecas que o app usa, com a licença de cada uma. Lista em docs/LICENCAS.md.
 export const FONTES_LICENCA = ['Inter', 'Russo One', 'Silkscreen', 'Press Start 2P', 'Bangers', 'Nunito', 'Kalam', 'Crimson Pro'];
 export function licencas() {
-  return `<h2>${esc(t('app.licencas.titulo'))}</h2><p class="fraco">${esc(t('app.licencas.texto'))}</p>
+  return `<h2 data-janela="licencas">${esc(t('app.licencas.titulo'))}</h2><p class="fraco">${esc(t('app.licencas.texto'))}</p>
     <section class="cartao"><p class="rot">${esc(t('app.licencas.fontes'))}</p><p class="fraco">${FONTES_LICENCA.map(esc).join(', ')}</p><p class="fraco">${esc(t('app.licencas.ofl'))}</p></section>
     <section class="cartao"><p class="rot">${esc(t('app.licencas.bibliotecas'))}</p><p class="fraco">${esc(t('app.licencas.telegram'))}</p></section>
     <section class="cartao"><p class="rot">${esc(t('app.licencas.leitura.titulo'))}</p><p class="fraco">${esc(t('app.licencas.leitura.texto'))}</p>${t('app.licencas.leitura.itens').split('\n').map((l) => `<p class="fraco">${esc(l)}</p>`).join('')}</section>
@@ -289,7 +289,7 @@ export function licencas() {
 // (consultados em 05/12/2026). Marcada como versão de teste enquanto o texto jurídico não é revisado (#310).
 export function privacidadeFolha(E) {
   const lingua = ['pt', 'en', 'es'].includes(E && E.pessoa && E.pessoa.lingua) ? E.pessoa.lingua : 'pt';
-  return `<h2>${esc(t('app.privacidade.titulo'))}</h2><p class="fraco">${esc(t('app.privacidade.selo'))}</p>
+  return `<h2 data-janela="privacidade">${esc(t('app.privacidade.titulo'))}</h2><p class="fraco">${esc(t('app.privacidade.selo'))}</p>
     <section class="cartao"><p class="rot">${esc(t('app.privacidade.onde_t'))}</p><p class="fraco">${esc(t('app.privacidade.onde'))}</p></section>
     <section class="cartao"><p class="rot">${esc(t('app.privacidade.quem_t'))}</p><p class="fraco">${esc(t('app.privacidade.quem'))}</p></section>
     <section class="cartao"><p class="rot">${esc(t('app.privacidade.prazo_t'))}</p>${['supabase', 'lixeira', 'gemini', 'telegram', 'resend'].map((k) => `<p class="fraco">${esc(t('app.privacidade.p_' + k))}</p>`).join('')}<p class="fraco">${esc(t('app.privacidade.prazo_nota'))}</p></section>
@@ -865,7 +865,7 @@ export function lixeiraConfirmar(E, rotId) {
 }
 export function lixeiraFolha(E) {
   const l = D.naLixeira(E);
-  return `<h2>${esc(t('app.lixeira.titulo'))}</h2><p class="fraco">${esc(t('app.lixeira.explica', { dias: num(D.DIAS_NA_LIXEIRA) }))}</p>
+  return `<h2 data-janela="lixeira">${esc(t('app.lixeira.titulo'))}</h2><p class="fraco">${esc(t('app.lixeira.explica', { dias: num(D.DIAS_NA_LIXEIRA) }))}</p>
     ${l.length ? l.map((r) => `<section class="cartao"><p class="forte">${esc(nomeRoteiro(r))}</p><p class="fraco">${esc(t('app.lixeira.restam', { n: num(D.diasRestantes(r, E.hoje)) }))}</p>
       <div class="linha" style="gap:8px"><button class="btn sm" data-acao="lixeira_restaurar" data-arg="${esc(r.id)}" style="flex:1">${esc(t('app.lixeira.restaurar'))}</button>
       <button class="btn sm destrutivo" data-acao="lixeira_apagar_abrir" data-arg="${esc(r.id)}" style="flex:1">${esc(t('app.lixeira.apagar_de_vez'))}</button></div></section>`).join('') : `<p class="fraco">${esc(t('app.lixeira.vazia'))}</p>`}

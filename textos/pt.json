@@ -2715,6 +2715,168 @@
             "t": "Importar",
             "d": "Confirma a importação; dá para desfazer depois."
           }
+        },
+        "ficha_livro": {
+          "status": {
+            "t": "Situação",
+            "d": "Mude entre Lendo, A ler, Lido e Abandonado."
+          },
+          "registrar": {
+            "t": "Registrar leitura",
+            "d": "Anote aqui a página em que você parou."
+          },
+          "ciclos": {
+            "t": "Leituras anteriores",
+            "d": "Veja as vezes em que você leu este livro."
+          },
+          "remover": {
+            "t": "Remover da biblioteca",
+            "d": "Tira o livro da sua biblioteca; pede confirmação antes."
+          }
+        },
+        "lixeira": {
+          "lista": {
+            "t": "Roteiros na lixeira",
+            "d": "Cada roteiro mostra quantos dias faltam para sumir de vez."
+          },
+          "restaurar": {
+            "t": "Restaurar",
+            "d": "Traz o roteiro de volta, do jeito que estava."
+          },
+          "apagar": {
+            "t": "Apagar de vez",
+            "d": "Remove o roteiro para sempre; antes pede uma palavra de confirmação."
+          }
+        },
+        "lixeira_apagar": {
+          "palavra": {
+            "t": "Palavra de confirmação",
+            "d": "Digite a palavra pedida para mostrar que é de propósito."
+          },
+          "apagar": {
+            "t": "Apagar de vez",
+            "d": "Só fica ativo com a palavra certa. Não tem volta."
+          },
+          "cancelar": {
+            "t": "Cancelar",
+            "d": "Volta para a lixeira sem apagar nada."
+          }
+        },
+        "biblioteca_adicionar": {
+          "busca": {
+            "t": "Buscar o livro",
+            "d": "Digite o título ou o autor e toque em Buscar."
+          },
+          "manual": {
+            "t": "Digitar à mão",
+            "d": "Não achou? Preencha o livro você mesmo."
+          },
+          "adicionar": {
+            "t": "Adicionar",
+            "d": "Põe o livro escolhido na sua biblioteca."
+          }
+        },
+        "biblioteca_remover": {
+          "aviso": {
+            "t": "O que acontece",
+            "d": "Veja o que será perdido junto com o livro. Não dá para desfazer."
+          },
+          "remover": {
+            "t": "Remover",
+            "d": "Confirma e tira o livro da biblioteca."
+          },
+          "cancelar": {
+            "t": "Cancelar",
+            "d": "Fecha sem remover nada."
+          }
+        },
+        "meta_ano": {
+          "tipo": {
+            "t": "Livros ou páginas",
+            "d": "Escolha se a meta do ano conta livros ou páginas."
+          },
+          "valor": {
+            "t": "Quanto",
+            "d": "Digite o número que você quer ler neste ano."
+          },
+          "salvar": {
+            "t": "Salvar",
+            "d": "Guarda a meta; o painel mostra seu andamento."
+          },
+          "apagar": {
+            "t": "Apagar a meta",
+            "d": "Tira a meta do ano, se você já tem uma."
+          }
+        },
+        "tirar": {
+          "aviso": {
+            "t": "Tirar as pilhas",
+            "d": "O cartucho sai do console e o app volta a mostrar só a estante."
+          },
+          "tirar": {
+            "t": "Tirar",
+            "d": "Confirma e tira as pilhas."
+          },
+          "manter": {
+            "t": "Cancelar",
+            "d": "Fecha sem mudar nada."
+          }
+        },
+        "licencas": {
+          "fontes": {
+            "t": "Fontes",
+            "d": "As fontes de letra usadas no app e a licença de cada uma."
+          },
+          "bibliotecas": {
+            "t": "Bibliotecas",
+            "d": "Os códigos de terceiros que o app usa."
+          },
+          "leitura": {
+            "t": "Leitura de fotos",
+            "d": "Como a leitura do texto das fotos é feita e de onde vem."
+          }
+        },
+        "privacidade": {
+          "onde": {
+            "t": "Onde ficam seus dados",
+            "d": "Diz onde o FlipKin guarda o que você escreve."
+          },
+          "prazo": {
+            "t": "Por quanto tempo",
+            "d": "Os prazos de cada serviço que guarda dados."
+          },
+          "pedir": {
+            "t": "Ver ou apagar",
+            "d": "Como pedir uma cópia ou apagar tudo."
+          }
+        },
+        "aceite": {
+          "texto": {
+            "t": "O que muda",
+            "d": "Leia o que sai do app quando este recurso fica ligado."
+          },
+          "confirmar": {
+            "t": "Confirmar",
+            "d": "Liga ou desliga o recurso; você pode mudar de ideia depois nos Ajustes."
+          },
+          "agora_nao": {
+            "t": "Agora não",
+            "d": "Fecha sem mudar nada."
+          }
+        },
+        "instalar": {
+          "aviso": {
+            "t": "Trocar o cartucho",
+            "d": "O roteiro escolhido entra no console no lugar do atual."
+          },
+          "nao_avisar": {
+            "t": "Não avisar de novo",
+            "d": "Marque para instalar direto da próxima vez."
+          },
+          "confirmar": {
+            "t": "Instalar",
+            "d": "Confirma a troca."
+          }
         }
       }
     },

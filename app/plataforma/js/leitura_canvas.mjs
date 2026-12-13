@@ -1,8 +1,8 @@
 // FlipKin · liga a leitura em partes (leitura_melhor.mjs) ao canvas do navegador (Issue #1437). Só o que toca o canvas fica aqui.
 // Qualquer falha no caminho novo (sem contexto 2d, falta de memória, erro numa das leituras) cai na leitura direta, como antes.
-import { paraCinza, linhasDoResultado } from './leitura_foto.mjs?v=f76f180';
-import { lerMelhor } from './leitura_melhor.mjs?v=f76f180';
-import { nivelar } from './preparo_foto.mjs?v=f76f180';
+import { paraCinza, linhasDoResultado } from './leitura_foto.mjs?v=7f7ebda';
+import { lerMelhor } from './leitura_melhor.mjs?v=7f7ebda';
+import { nivelar } from './preparo_foto.mjs?v=7f7ebda';
 
 export async function lerNoCanvas(canvas, reconhecerCanvas, doc = globalThis.document) {
   const auxiliares = [];
