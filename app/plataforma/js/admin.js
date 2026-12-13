@@ -1,16 +1,16 @@
 // FlipKin · painel do administrador (#652). Página só do dono: o servidor confere o e-mail (ação `admin`); aqui só desenha.
 // Usa a mesma sessão do app (entrar no app primeiro). Atualiza sozinho: ping a cada 10 s, o painel a cada 60 s.
-import * as C from './conta.js?v=b7c586d';
-import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=b7c586d';
-import { carregarTextos, t } from './textos.js?v=b7c586d';
-import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=b7c586d';
-import { dataCurta } from './convites_vis.mjs?v=b7c586d';
-import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=b7c586d';
-import { CODIGOS_PAIS } from './paises.mjs?v=b7c586d';
-import { TELAS } from './ajuda.mjs?v=b7c586d';
-import { carregarRevisoes } from './admin_revisao.js?v=b7c586d';
-import { logoHtml } from '../marca/logo.mjs?v=b7c586d';
-import { secaoMarcaAdmin, baixarSvg, baixarPngDeSvg, copiarTexto, copiarHtmlRico, gerarPostCitacaoSvg, gerarPostNovidadeSvg, gerarPostStorySvg, gerarCartaoFrenteSvg, gerarCartaoVersoSvg, gerarAssinaturaHtml } from './admin_presskit.mjs?v=b7c586d';
+import * as C from './conta.js?v=d4e94fa';
+import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=d4e94fa';
+import { carregarTextos, t } from './textos.js?v=d4e94fa';
+import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=d4e94fa';
+import { dataCurta } from './convites_vis.mjs?v=d4e94fa';
+import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=d4e94fa';
+import { CODIGOS_PAIS } from './paises.mjs?v=d4e94fa';
+import { TELAS } from './ajuda.mjs?v=d4e94fa';
+import { carregarRevisoes } from './admin_revisao.js?v=d4e94fa';
+import { logoHtml } from '../marca/logo.mjs?v=d4e94fa';
+import { secaoMarcaAdmin, baixarSvg, baixarPngDeSvg, copiarTexto, copiarHtmlRico, gerarPostCitacaoSvg, gerarPostNovidadeSvg, gerarPostStorySvg, gerarCartaoFrenteSvg, gerarCartaoVersoSvg, gerarAssinaturaHtml } from './admin_presskit.mjs?v=d4e94fa';
 
 const $ = (s) => document.querySelector(s);
 $('#marca-logo').innerHTML = logoHtml('sem_lema', { lado: true });   // a mesma logo do app (#1066): nome inclinado e quatro barras
@@ -171,6 +171,16 @@ async function carregarConvites(mais) {
   } catch (e) { if (e && e.codigo === 'acao') { cv.semPermissao = true; return naoDono(); } cv.erro = true; }
   cv.carregando = false; desenharConvites();
 }
+// #1609: a fila também se atualiza sozinha junto com os convites (a cada 25 s e ao voltar à aba); antes só ao abrir o painel ou em Atualizar,
+// e quem entrou na fila depois disso não aparecia. Sem redesenhar aqui (quem chama redesenha uma vez); no meio de Liberar/Recusar não mexe.
+async function recarregarFila() {
+  if (fl.agindoId) return;
+  try {
+    const r = await convitesAdmin(acesso, { secao: 'aguardando', limite: Math.max(POR_PAGINA_CONVITES, fl.itens.length), desloc: 0 });
+    if (fl.agindoId) return;
+    fl.itens = r.itens || []; fl.total = r.total || 0; fl.erro = false; fl.carregando = false;
+  } catch (e) { /* a lista fica como estava */ }
+}
 // Fila "aguardando liberação" (#1254): erro aqui não derruba os convites.
 async function carregarFila(mais, quieto) {
   if (!quieto) { fl.carregando = true; fl.erro = false; if (!mais) fl.itens = []; desenharConvites(); }
@@ -280,7 +290,7 @@ function agendarAtualizacaoConvites(atraso = 25000) {
   timerConvites = setTimeout(async () => {
     if (parou || document.hidden || abaAtual !== 'painel') return;
     try {
-      await recarregarConvites(true);
+      await Promise.all([recarregarConvites(true), recarregarFila()]);
       desenharConvites();
       agendarAtualizacaoConvites(25000);
     } catch {
@@ -594,7 +604,7 @@ function ligarAjudaAdmin() {
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { clearTimeout(timerConvites); return; }
     if (!parou && abaAtual === 'painel') {
-      recarregarConvites(true).then(() => { desenharConvites(); agendarAtualizacaoConvites(25000); }).catch(() => { agendarAtualizacaoConvites(45000); });
+      Promise.all([recarregarConvites(true), recarregarFila()]).then(() => { desenharConvites(); agendarAtualizacaoConvites(25000); }).catch(() => { agendarAtualizacaoConvites(45000); });
     }
   });
   const hInicial = (window.location.hash || '').toLowerCase();

@@ -2,7 +2,7 @@
 // token de uso único no fragmento do endereço (#entrar=…), o app o troca por uma sessão (função `conta`) e a guarda só neste
 // aparelho. O bot e o app se ligam por um botão: o app pede um código curto (função `vinculo`) e abre o Telegram com ele.
 // Tudo aqui é puro: o `fetch` e o armazenamento entram como argumento, para testar sem rede.
-import { BANCOS } from './banco.js?v=b7c586d';
+import { BANCOS } from './banco.js?v=d4e94fa';
 
 const SESSAO = 'flipkin.sessao', QUAL = 'flipkin.banco', VINCULAR = 'flipkin.vincular';
 const LINGUAS = ['pt', 'en', 'es'];
@@ -156,6 +156,25 @@ export const VERSAO_TERMOS = '2026-12-08';
 // Portão (#1254): vai junto o código do convite guardado no aparelho; sem convite nem liberação o servidor responde o erro 'fila'.
 export const criarPessoa = (acesso, { nome, lingua, maior }, buscar = globalThis.fetch, armazem = globalThis.localStorage) => { const convite = lerConvite(armazem); return comSessao(acesso, 'conta', { acao: 'criar', nome, lingua, maior: maior === true, politica: VERSAO_POLITICA, termos: VERSAO_TERMOS, ...(convite ? { convite } : {}) }, buscar, armazem); };
 export const filaSair = (acesso, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'conta', { acao: 'fila_sair' }, buscar, armazem);
+// Fila do beta (#1609): quem caiu na fila não refaz o cadastro neste aparelho; ao reabrir o app volta direto à tela "Você está na fila".
+// Fica só o que o próprio cadastro pediu (nome, apelido, língua, pet), preso à conta da sessão (sub) e às versões de política e termos aceitas.
+// Some ao criar a conta, ao sair da fila e ao sair da conta; outra conta ou versão nova da política não reaproveita nada.
+const FILA = 'flipkin.fila';
+export function contaDaSessao(acesso) {
+  try { const p = String(acesso.sessao.access_token).split('.')[1].replace(/-/g, '+').replace(/_/g, '/'); const s = JSON.parse(atob(p)).sub; return typeof s === 'string' && s ? s : null; } catch (e) { return null; }
+}
+export function guardarFila(acesso, d, armazem = globalThis.localStorage) {
+  const sub = contaDaSessao(acesso); if (!sub || !d) return;
+  try { armazem.setItem(FILA, JSON.stringify({ sub, politica: VERSAO_POLITICA, termos: VERSAO_TERMOS, nome: String(d.nome || '').slice(0, 200), apelido: String(d.apelido || '').slice(0, 20), lingua: ['pt', 'en', 'es'].includes(d.lingua) ? d.lingua : 'pt', pet: d.pet === true })); } catch (e) { /* sem armazenamento: só nesta visita */ }
+}
+export function lerFila(acesso, armazem = globalThis.localStorage) {
+  try {
+    const f = JSON.parse(armazem.getItem(FILA) || 'null'), sub = contaDaSessao(acesso);
+    if (!f || !sub || f.sub !== sub || f.politica !== VERSAO_POLITICA || f.termos !== VERSAO_TERMOS || typeof f.nome !== 'string' || !f.nome.trim()) return null;
+    return { nome: f.nome, apelido: typeof f.apelido === 'string' ? f.apelido : '', lingua: ['pt', 'en', 'es'].includes(f.lingua) ? f.lingua : 'pt', pet: f.pet === true };
+  } catch (e) { return null; }
+}
+export function esquecerFila(armazem = globalThis.localStorage) { try { armazem.removeItem(FILA); } catch (e) { /* */ } }
 
 // Conta antiga (criada antes do aceite): o app lê qual versão da política a conta aceitou e, se faltar ou for mais velha, pede o aceite (#356).
 // Quem é a conta (#525): { email, entrada: 'google' | 'email' | 'telegram' } ou null.
