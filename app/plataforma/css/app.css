@@ -518,7 +518,6 @@ button.cartao:hover{border-color:rgba(201,194,255,.6)}
 .faltam{margin-top:6px;font:10px var(--pixel);letter-spacing:.08em;color:var(--am)}
 .heroi .anel{flex:none;width:80px;height:80px}
 .heroi{padding:10px 12px}
-.lendo-agora .capa-mini{width:64px;height:90px}
 .lendo-agora .forte{font:18px var(--titulo)}
 .convite-meta{display:flex;align-items:center;gap:12px}
 .convite-meta>div{flex:1}
@@ -1317,7 +1316,6 @@ main#tela>.novo-rodape{margin-top:auto}
 .tile.com-icone{padding:7px 9px}
 .cartao{padding:10px 12px}
 .heroi .grande{font-size:26px}
-.lendo-agora .capa-mini{width:46px!important;height:64px!important}
 .miolo>.cartao,.miolo>.heroi{margin:0}
 .barras{height:60px}
 @media (min-width:1100px){.barras{height:84px}}
@@ -1529,7 +1527,6 @@ main#tela:has(>.painel) .topo .cons-estado{font-size:11px}
   .miolo.painel .heroi.linha{gap:8px!important}
   .miolo.painel .heroi .anel{width:68px;height:68px;flex:none}
   .miolo.painel .lendo-agora{gap:8px;padding-inline:9px;min-height:44px}
-  .miolo.painel .lendo-agora .capa-mini{width:36px!important;height:50px!important}
   .miolo.painel :is(.heroi,.lendo-agora){padding-block:5px}
   .miolo.painel :is(.heroi,.lendo-agora) p{line-height:1.2}
   .miolo.painel .rot{margin-bottom:3px}
@@ -1711,3 +1708,40 @@ details>summary{min-height:44px;box-sizing:border-box;display:flex;align-items:c
 .voz-aceite{display:flex;flex-direction:column;gap:8px;padding:10px 0;border-top:1px dashed var(--borda,rgba(255,255,255,.2))}
 .voz-aceite p{margin:0;line-height:1.45}
 .voz-aceite .btn{min-height:44px;align-self:flex-start}
+
+/* Painel (#1622): o livro em leitura é o destaque; o Roteiro vira cartão secundário. Capa 180x260; só em tela estreita ela encolhe. */
+.miolo.painel .lendo-agora{align-items:center;gap:18px;padding:16px;text-align:left;min-height:44px;background:linear-gradient(135deg,rgba(255,210,63,.16),rgba(143,130,255,.22));border:2px solid var(--am);box-shadow:0 0 0 4px rgba(255,210,63,.12)}
+.miolo.painel .lendo-agora.em-leitura .etiqueta-lendo{display:inline-block;padding:3px 9px;border-radius:6px;background:var(--am);color:var(--noite);font-weight:700;letter-spacing:.1em}
+.miolo.painel .lendo-agora .lendo-txt{flex:1;min-width:0}
+.miolo.painel .lendo-agora .forte{font-size:22px;line-height:1.15;margin-top:8px}
+.miolo.painel .lendo-agora .capa-mini{height:clamp(64px,calc(100dvh - 800px),260px);width:auto;aspect-ratio:180/260}
+.miolo.painel .lendo-agora .barra{margin-top:10px;height:10px}
+.miolo.painel .roteiro-sec{background:rgba(255,255,255,.04);border-color:rgba(201,194,255,.18)}
+.miolo.painel .roteiro-sec .anel{width:68px;height:68px}
+@media (max-width:380px) and (max-height:480px){.miolo.painel .roteiro-sec .faltam{display:none}}
+@media (min-height:900px){.miolo.painel .roteiro-sec .anel{width:84px;height:84px}}
+.miolo.painel .btn,.miolo.painel .btn.sm{min-height:44px}
+.miolo.painel .tile .meta-atrasada{color:var(--coral-claro)}
+.miolo.painel .tile:has(.meta-atrasada){border-color:var(--coral);background:rgba(232,90,60,.14)}
+.miolo.painel .par-baixo{align-items:stretch}
+.miolo.painel .par-baixo>.cartao{display:flex;flex-direction:column;gap:8px}
+.miolo.painel .par-baixo .barras{flex:1}
+@media (min-height:900px){.miolo.painel .par-baixo .barras{min-height:104px}}
+@media (min-width:1100px){
+  .miolo.painel .par-topo{grid-template-columns:1fr}
+}
+@media (min-width:1500px){
+  .miolo.painel .par-topo{grid-template-columns:1.5fr 1fr}
+}
+@media (max-width:380px), (max-width:1099px) and (max-height:840px), (min-width:1100px) and (max-height:760px){
+  .miolo.painel .lendo-agora{gap:12px;padding:5px 10px}
+  .miolo.painel .lendo-agora .forte{font-size:18px;margin-top:3px}
+  .miolo.painel .lendo-agora .barra{margin-top:4px;height:8px}
+  .miolo.painel .lendo-agora.em-leitura .etiqueta-lendo{padding:1px 6px;margin:0}
+  .miolo.painel .lendo-agora .capa-mini{height:56px}
+  .miolo.painel .roteiro-sec .anel{width:56px;height:56px}
+}
+@media (max-width:519px){
+  .miolo.painel .lendo-agora{gap:12px;padding:12px}
+  .miolo.painel .lendo-agora .forte{font-size:18px}
+}

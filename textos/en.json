@@ -2246,11 +2246,11 @@
       "item": {
         "p_roteiro": {
           "t": "Your plan",
-          "d": "Shows how much of the plan you have read, how many books and pages are left and when you finish at your pace. Tap the current book to open its sheet."
+          "d": "The book you are reading stands out at the top, with a large cover and its progress; tap it to open its sheet. Next to it, the Plan card shows how much of the plan you have read, how many books and pages are left and when you finish at your pace."
         },
         "p_ritmo": {
           "t": "Streak, today and pace",
-          "d": "On narrow or short screens, the Dashboard prioritizes route progress and your current book. When there is room, it also shows your reading streak, pages read today, daily pace, and the This week chart with days and page counts. Today and This week include standalone reading. Go to More › Statistics for reading totals and monthly history."
+          "d": "Four blocks sum up your moment: Streak, Today, Pace and Goal. If the goal is Behind, the block turns coral. On narrow or short screens, the Dashboard prioritizes the current book and the Plan. When there is room, it also shows the This week chart, with the days and pages read. Today and This week include standalone readings. In More › Statistics you will find totals and the monthly history."
         },
         "p_meta": {
           "t": "Yearly goal",

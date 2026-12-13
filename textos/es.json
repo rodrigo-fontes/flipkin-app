@@ -2246,11 +2246,11 @@
       "item": {
         "p_roteiro": {
           "t": "Tu plan",
-          "d": "Muestra cuánto del plan ya leíste, cuántos libros y páginas faltan y cuándo terminas a tu ritmo. Toca el libro actual para abrir su ficha."
+          "d": "El libro que estás leyendo destaca arriba, con la portada grande y su progreso; tócalo para abrir su ficha. Al lado, la tarjeta del Plan muestra cuánto del plan ya leíste, cuántos libros y páginas faltan y cuándo terminas a tu ritmo."
         },
         "p_ritmo": {
           "t": "Racha, hoy y ritmo",
-          "d": "En pantallas estrechas o bajas, el Panel da prioridad al progreso del itinerario y al libro actual. Cuando hay espacio, también muestra la racha de lectura, las páginas de hoy, el ritmo diario y el gráfico Esta semana con los días y las páginas leídas. Hoy y Esta semana incluyen lecturas sueltas. En Más › Estadísticas puedes consultar los totales de lectura y el historial mensual."
+          "d": "Cuatro bloques resumen tu momento: Racha, Hoy, Ritmo y Meta. Si la meta está Atrasado, el bloque se pone en coral. En pantallas estrechas o bajas, el Panel prioriza el libro actual y el Plan. Cuando hay espacio, muestra también el gráfico Esta semana, con los días y las páginas leídas. Hoy y Esta semana incluyen lecturas sueltas. En Más › Estadísticas encontrarás los totales y el historial por mes."
         },
         "p_meta": {
           "t": "Meta del año",

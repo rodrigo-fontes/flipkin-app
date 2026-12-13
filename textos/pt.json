@@ -2246,11 +2246,11 @@
       "item": {
         "p_roteiro": {
           "t": "Seu roteiro",
-          "d": "Mostra quanto do roteiro você já leu, quantos livros e páginas faltam e quando termina no seu ritmo. Toque no livro atual para abrir a ficha dele."
+          "d": "O livro que você está lendo fica em destaque no alto, com a capa grande e o progresso; toque nele para abrir a ficha. Ao lado, o cartão do Roteiro mostra quanto do roteiro você já leu, quantos livros e páginas faltam e quando termina no seu ritmo."
         },
         "p_ritmo": {
           "t": "Sequência, hoje e ritmo",
-          "d": "Em telas estreitas ou baixas, o Painel prioriza o progresso do roteiro e o livro atual. Quando há espaço, mostra também a sequência de leitura, as páginas de hoje, o ritmo diário e o gráfico Esta semana, com os dias e a quantidade de páginas lidas. Hoje e Esta semana incluem leituras avulsas. Em Mais › Estatísticas, você encontra os totais de leitura e o histórico por mês."
+          "d": "Quatro blocos resumem seu momento: Sequência, Hoje, Ritmo e Meta. Se a meta está Atrasado, o bloco fica em coral. Em telas estreitas ou baixas, o Painel prioriza o livro atual e o Roteiro. Quando há espaço, mostra também o gráfico Esta semana, com os dias e as páginas lidas. Hoje e Esta semana incluem leituras avulsas. Em Mais › Estatísticas, você encontra os totais e o histórico por mês."
         },
         "p_meta": {
           "t": "Meta do ano",
