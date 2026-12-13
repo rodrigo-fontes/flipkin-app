@@ -389,11 +389,9 @@
       "humor": "mood",
       "sabedoria": "wisdom"
     },
-    "comeu_hoje": "🍽 {nome} ate {paginas} today.",
     "metamorfose": "🦋 <b>METAMORPHOSIS!</b> {nome} became <b>{fase}</b>.",
     "listra_nova": "New stripe! {faltam} to go until the next stage.",
     "desligado": "💤 <b>{nome} is in focus mode.</b> Your reading still counts as usual. To bring it back: <code>/pet on</code>",
-    "acordou": "{nome} is back! Meanwhile, you read {paginas}.",
     "comando": {
       "uso": "Use <code>/pet on</code>, <code>/pet off</code>, <code>/pet batteries</code>, <code>/pet no batteries</code> or <code>/pet name Fulano</code>.",
       "ligou": "🐾 <b>{nome} woke up!</b> It is back living alongside your reading.",
@@ -1232,7 +1230,6 @@
       "texto_fixo": "The text stays as it was saved: these are the author's words. To fix a wrong reading, delete it and save it again.",
       "cor": "COLOR",
       "cor_rotulo": "{cor} color",
-      "cor_mudou": "Color: {cor}",
       "cor_nome": {
         "amarelo": "yellow",
         "verde": "green",
@@ -1348,7 +1345,6 @@
       "tirar_pilhas": "Remove batteries",
       "lingua": "LANGUAGE",
       "telegram": "TELEGRAM",
-      "telegram_texto": "Optional: log reading by chatting with the bot.",
       "meta": "DAILY GOAL",
       "meta_texto": "{min} minutes a day · reminder at {hora}",
       "sem_meta": "No daily goal set.",
@@ -2069,9 +2065,9 @@
     },
     "conta": {
       "titulo": "ACCOUNT",
-      "dentro": "You are signed in as {nome}. Disconnect only applies to this device; your data stays in your account.",
+      "dentro": "You are signed in as {nome}. Signing out only applies to this device; your data stays in your account.",
       "exemplo": "You are looking at example data, without an account.",
-      "sair": "Disconnect",
+      "sair": "Sign out",
       "entrar": "Sign in or create an account",
       "saiu": "You signed out. Sign in again whenever you like."
     },
@@ -2134,8 +2130,6 @@
     "aviso": {
       "titulo": "Notices",
       "instalar_texto": "When you install a cartridge, the app warns you that its plan becomes the current one.",
-      "instalar_ligar": "Warn me again",
-      "instalar_desligar": "Stop warning me",
       "falhou": "Couldn't save that choice right now."
     },
     "receber": {
@@ -2478,7 +2472,7 @@
         },
         "j_conta": {
           "t": "Account",
-          "d": "At the top: your name, level and points, with the Open my profile button. Disconnect only applies to this device and takes you to the sign-in screen; your data stays in your account. Without an account you see sample data and can restart with it from scratch."
+          "d": "At the top: your name, level and points, with the Open my profile button. Signing out only applies to this device and takes you to the sign-in screen; your data stays in your account. Without an account you see sample data and can restart with it from scratch."
         },
         "j_lingua": {
           "t": "Language",
@@ -2530,7 +2524,7 @@
         },
         "g_conta": {
           "t": "Your account",
-          "d": "Tap your level and name to open the account menu: the XP bar (points in this level and how many are left), the day streak, total points and next level, and the My profile, Settings and Disconnect buttons."
+          "d": "Tap your level and name to open the account menu: the XP bar (points in this level and how many are left), the day streak, total points and next level, and the My profile, Settings and Sign out buttons."
         },
         "g_estojo": {
           "t": "Console and case",
@@ -2686,7 +2680,7 @@
         }
       },
       "abrir_admin": "Help on panel tabs",
-      "sair": "Exit",
+      "sair": "Close",
       "janela": {
         "registro": {
           "livro": {

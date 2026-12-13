@@ -389,11 +389,9 @@
       "humor": "ánimo",
       "sabedoria": "sabiduría"
     },
-    "comeu_hoje": "🍽 {nome} comió {paginas} hoy.",
     "metamorfose": "🦋 <b>¡METAMORFOSIS!</b> {nome} se convirtió en <b>{fase}</b>.",
     "listra_nova": "¡Raya nueva! Faltan {faltam} para la próxima fase.",
     "desligado": "💤 <b>{nome} está en modo foco.</b> Tu lectura sigue contando como siempre. Para volver: <code>/pet on</code>",
-    "acordou": "¡{nome} volvió! Mientras tanto, leíste {paginas}.",
     "comando": {
       "uso": "Usa <code>/pet on</code>, <code>/pet off</code>, <code>/pet pilas</code>, <code>/pet sin pilas</code> o <code>/pet nombre Fulano</code>.",
       "ligou": "🐾 <b>¡{nome} despertó!</b> Vuelve a vivir junto con tu lectura.",
@@ -887,7 +885,7 @@
       "estado_guardado": "Consola en su estuche",
       "ajuda": {
         "titulo": "Cómo usar la consola",
-        "sair": "Salir",
+        "sair": "Cerrar",
         "controles": "En el dispositivo\nON/OFF enciende o apaga a Traça. En la confirmación, A · Apagar confirma y B · Cancelar la mantiene encendida. Tu lectura sigue contando cuando Traça está apagada.\n↑ y ↓ cambian de fila. ← y → recorren los iconos de la fila. En el Medidor, ↑ y ← retroceden una página, y ↓ y → avanzan.\nA abre el icono seleccionado. En Luz, A enciende o apaga la luz. B vuelve a la pantalla inicial del dispositivo o borra la selección.\nSONIDO activa o silencia los efectos de sonido del dispositivo.\nRESET vuelve a la pantalla inicial y vuelve a cargar los datos de Traça.\nDurante la apertura, toca la pantalla o pulsa A para saltarla. B cierra la apertura. Si falla la carga, toca Intentar de nuevo.\nEn la pantalla inicial, toca a Traça para acariciarla.\nPara dar la vuelta al dispositivo, pulsa A A B B A B A B. Toca el cartucho en la parte de atrás para sacarlo. Tócalo otra vez para insertarlo y volver al frente.\nEn el ordenador, usa las flechas, Intro o Espacio para A, y Esc o Retroceso para B.",
         "voz": "Conversación por voz\nPara conversar con MIC, activa los permisos de voz e IA en los ajustes de la app. Mantén pulsado para grabar y suelta para enviar. Con un toque rápido, la grabación sigue hasta que vuelvas a tocar MIC o pulses Enviar. Arrastra hacia un lado para cancelar.\nPermitir micrófono abre la solicitud de permiso del dispositivo. Ahora no cierra el aviso.\nSi la grabación está en pausa, Reanudar sigue grabando y MIC envía lo que ya grabaste. Intentar de nuevo reenvía el audio guardado si falla el primer envío.",
         "audios": "Audios\n▶ en la fila Tú reproduce tu último audio. ▶ en la fila de Traça reproduce su última respuesta. Toca de nuevo para detener la reproducción.\nDetalles (⌄) muestra o recoge los textos de los audios. Ocultar (×) oculta el panel de audio. Audios lo vuelve a mostrar.",
@@ -1001,9 +999,9 @@
       "restam": "{n} días restantes",
       "vazia": "La papelera está vacía.",
       "restaurar": "Restaurar",
-      "apagar_de_vez": "Borrar para siempre",
+      "apagar_de_vez": "Eliminar para siempre",
       "restaurado": "¡Listo! Cartucho {nome} de vuelta en la estantería.",
-      "apagar_titulo": "¿Borrar para siempre?",
+      "apagar_titulo": "¿Eliminar para siempre?",
       "apagar_texto": "El plan y su cartucho se borrarán definitivamente. Los libros y las lecturas quedan en la Biblioteca. Para borrar una lectura de prueba, abre el Historial de lectura en la ficha del libro.",
       "apagar_instrucao": "Para confirmar, escribe {palavra}.",
       "palavra": "BORRAR",
@@ -1232,7 +1230,6 @@
       "texto_fixo": "El texto queda como se guardó: es la palabra del autor. Para corregir una lectura equivocada, bórrala y guárdala de nuevo.",
       "cor": "COLOR",
       "cor_rotulo": "color {cor}",
-      "cor_mudou": "Color: {cor}",
       "cor_nome": {
         "amarelo": "amarillo",
         "verde": "verde",
@@ -1348,7 +1345,6 @@
       "tirar_pilhas": "Quitar las pilas",
       "lingua": "IDIOMA",
       "telegram": "TELEGRAM",
-      "telegram_texto": "Opcional: registra lecturas hablando con el bot.",
       "meta": "META DIARIA",
       "meta_texto": "{min} minutos al día · recordatorio a las {hora}",
       "sem_meta": "Sin meta diaria definida.",
@@ -1551,7 +1547,7 @@
       "tipo_paginas": "PÁGINAS",
       "valor": "¿Cuánto?",
       "salvar": "Guardar meta",
-      "apagar": "Borrar meta",
+      "apagar": "Eliminar meta",
       "salvou": "Meta del año guardada.",
       "apagou": "Meta del año borrada.",
       "recusou": "No se pudo guardar la meta.",
@@ -1654,7 +1650,7 @@
       "titulo": "Términos de uso y política de privacidad",
       "texto": "Antes de continuar, lee los términos de uso y la política y confirma que estás de acuerdo. Es un solo toque.",
       "botao": "Continuar",
-      "sair": "Salir",
+      "sair": "Cerrar sesión",
       "apoio": "Si prefieres, sal ahora. Podrás volver y aceptar después."
     },
     "assistente": {
@@ -2042,13 +2038,13 @@
       "google_nao": "No vinculado"
     },
     "apagar": {
-      "botao": "Borrar mi cuenta",
-      "titulo": "Borrar mi cuenta",
+      "botao": "Eliminar mi cuenta",
+      "titulo": "Eliminar mi cuenta",
       "aviso": "Esto borra tu cuenta y todo lo tuyo: planes, lecturas, notas, citas, mascota y el vínculo con Telegram. No se puede deshacer.",
       "exporte": "Si quieres guardar una copia, usa Exportar mis datos, en Ajustes, antes de borrar.",
       "palavra": "BORRAR",
       "instrucao": "Para confirmar, escribe {palavra}",
-      "confirmar": "Borrar para siempre",
+      "confirmar": "Eliminar para siempre",
       "cancelar": "Cancelar",
       "palavra_errada": "La palabra no coincide. No se borró nada.",
       "feito": "Cuenta borrada.",
@@ -2069,9 +2065,9 @@
     },
     "conta": {
       "titulo": "CUENTA",
-      "dentro": "Entraste como {nome}. Desconectar solo vale en este aparato; tus datos siguen en tu cuenta.",
+      "dentro": "Entraste como {nome}. Cerrar sesión solo vale en este aparato; tus datos siguen en tu cuenta.",
       "exemplo": "Estás viendo datos de ejemplo, sin cuenta.",
-      "sair": "Desconectar",
+      "sair": "Cerrar sesión",
       "entrar": "Entrar o crear cuenta",
       "saiu": "Saliste. Entra de nuevo cuando quieras."
     },
@@ -2134,8 +2130,6 @@
     "aviso": {
       "titulo": "Avisos",
       "instalar_texto": "Al instalar un cartucho, la app avisa que su plan pasa a ser el actual.",
-      "instalar_ligar": "Volver a avisar",
-      "instalar_desligar": "No avisar más",
       "falhou": "No pude guardar esa elección ahora."
     },
     "receber": {
@@ -2478,7 +2472,7 @@
         },
         "j_conta": {
           "t": "Cuenta",
-          "d": "Arriba: tu nombre, nivel y puntos, con el botón Abrir mi perfil. Desconectar solo vale en este aparato y te lleva a la pantalla de entrada; tus datos siguen en tu cuenta. Sin cuenta ves datos de ejemplo y puedes recomenzar con ellos desde cero."
+          "d": "Arriba: tu nombre, nivel y puntos, con el botón Abrir mi perfil. Cerrar sesión solo vale en este aparato y te lleva a la pantalla de entrada; tus datos siguen en tu cuenta. Sin cuenta ves datos de ejemplo y puedes recomenzar con ellos desde cero."
         },
         "j_lingua": {
           "t": "Idioma",
@@ -2530,7 +2524,7 @@
         },
         "g_conta": {
           "t": "Tu cuenta",
-          "d": "Toca tu nivel y nombre para abrir el menú de la cuenta: la barra de XP (puntos de este nivel y cuántos faltan), la racha de días, los puntos totales y el siguiente nivel, y los botones Mi perfil, Ajustes y Desconectar."
+          "d": "Toca tu nivel y nombre para abrir el menú de la cuenta: la barra de XP (puntos de este nivel y cuántos faltan), la racha de días, los puntos totales y el siguiente nivel, y los botones Mi perfil, Ajustes y Cerrar sesión."
         },
         "g_estojo": {
           "t": "Consola y estuche",
@@ -2686,7 +2680,7 @@
         }
       },
       "abrir_admin": "Ayuda sobre las pestañas del panel",
-      "sair": "Salir",
+      "sair": "Cerrar",
       "janela": {
         "registro": {
           "livro": {
@@ -2794,7 +2788,7 @@
             "d": "Trae la ruta de vuelta, como estaba."
           },
           "apagar": {
-            "t": "Borrar del todo",
+            "t": "Eliminar para siempre",
             "d": "Elimina la ruta para siempre; antes pide una palabra de confirmación."
           }
         },
@@ -2804,7 +2798,7 @@
             "d": "Escribe la palabra pedida para mostrar que es a propósito."
           },
           "apagar": {
-            "t": "Borrar del todo",
+            "t": "Eliminar para siempre",
             "d": "Solo se activa con la palabra correcta. No hay vuelta atrás."
           },
           "cancelar": {
@@ -2854,7 +2848,7 @@
             "d": "Guarda la meta; el panel muestra tu avance."
           },
           "apagar": {
-            "t": "Borrar la meta",
+            "t": "Eliminar la meta",
             "d": "Quita la meta del año, si ya tienes una."
           }
         },
@@ -3211,9 +3205,9 @@
       "falhou": "No se pudo actualizar el historial. Revisa los registros e inténtalo otra vez.",
       "tentar": "Volver a intentar",
       "vazio": "Este libro aún no tiene ciclos de lectura.",
-      "desfazer": "Borrar este ciclo",
+      "desfazer": "Eliminar este ciclo",
       "aviso": "El ciclo y sus sesiones se borrarán definitivamente. Se recalcularán el estado del libro y los totales de lectura. Se conservarán los demás ciclos, las notas, las citas y los sellos ganados.",
-      "confirmar": "Borrar definitivamente",
+      "confirmar": "Eliminar definitivamente",
       "feito": "Ciclo de lectura deshecho",
       "desde": "Desde {inicio}"
     },
