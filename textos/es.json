@@ -724,7 +724,7 @@
       "artigo": "ARTÍCULO"
     },
     "abas": {
-      "estatisticas": "NÚMEROS",
+      "estatisticas": "ESTADÍSTICAS",
       "mural": "MURAL",
       "notas": "NOTAS",
       "conquistas": "LOGROS",
@@ -789,7 +789,7 @@
       "lote_feito": "{n} actualizados, {p} sin cambio"
     },
     "estatisticas": {
-      "titulo": "Números",
+      "titulo": "Estadísticas",
       "sub": "Todo tu historial de lectura, con los libros del pasado",
       "so_web": "Gráficos de tu lectura (en la web)",
       "lidos": "LIBROS LEÍDOS",
@@ -824,7 +824,7 @@
       "roteiro": "Aquí están tus cartuchos. Cada uno trae un plan: una lista de libros con plazo. FlipKin calcula el ritmo para llegar.",
       "mapa_t": "MAPA",
       "mapa": "Cada libro leído sella el país del autor en tu pasaporte.",
-      "numeros_t": "NÚMEROS",
+      "numeros_t": "ESTADÍSTICAS",
       "numeros": "Gráficos de toda tu lectura: meses, países y autores.",
       "mais_t": "MÁS",
       "mais": "Mural de citas, notas, logros y ajustes.",
@@ -2181,7 +2181,7 @@
           "intro": "Cada libro leído sella el país del autor en tu pasaporte."
         },
         "estatisticas": {
-          "t": "Números",
+          "t": "Estadísticas",
           "intro": "Toda tu lectura en gráficos. Disponible en el ordenador."
         },
         "retrospectiva": {
@@ -2228,7 +2228,7 @@
         },
         "p_ritmo": {
           "t": "Racha, hoy y ritmo",
-          "d": "En pantallas estrechas o bajas, el Panel da prioridad al progreso del itinerario y al libro actual. Cuando hay espacio, también muestra la racha de lectura, las páginas de hoy, el ritmo diario y el gráfico Esta semana con los días y las páginas leídas. Hoy y Esta semana incluyen lecturas sueltas. En Más › Números puedes consultar los totales de lectura y el historial mensual."
+          "d": "En pantallas estrechas o bajas, el Panel da prioridad al progreso del itinerario y al libro actual. Cuando hay espacio, también muestra la racha de lectura, las páginas de hoy, el ritmo diario y el gráfico Esta semana con los días y las páginas leídas. Hoy y Esta semana incluyen lecturas sueltas. En Más › Estadísticas puedes consultar los totales de lectura y el historial mensual."
         },
         "p_meta": {
           "t": "Meta del año",
@@ -2384,7 +2384,7 @@
         },
         "x_menu": {
           "t": "Mural, Notas, Logros, Ajustes",
-          "d": "Cada tarjeta abre una parte de la app. En el móvil, Retrospectiva y Números aparecen aquí solo para avisar que están en el ordenador."
+          "d": "Cada tarjeta abre una parte de la app. En el móvil, Retrospectiva y Estadísticas aparecen aquí solo para avisar que están en el ordenador."
         },
         "u_filtros": {
           "t": "Todas y Favoritas",
@@ -2615,7 +2615,7 @@
           "d": "Consulta los libros y los momentos destacados de un año de lectura. El contenido completo está en la versión web para ordenador."
         },
         "x_estatisticas": {
-          "t": "Números",
+          "t": "Estadísticas",
           "d": "Consulta las páginas, las horas y otras cifras de lectura. El panel completo está en la versión web para ordenador."
         },
         "x_ajustes": {

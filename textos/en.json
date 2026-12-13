@@ -724,7 +724,7 @@
       "artigo": "ARTICLE"
     },
     "abas": {
-      "estatisticas": "STATS",
+      "estatisticas": "STATISTICS",
       "mural": "QUOTES",
       "notas": "NOTES",
       "conquistas": "ACHIEVEMENTS",
@@ -789,7 +789,7 @@
       "lote_feito": "{n} updated, {p} unchanged"
     },
     "estatisticas": {
-      "titulo": "Stats",
+      "titulo": "Statistics",
       "sub": "Your whole reading history, including past books",
       "so_web": "Charts of your reading (on the web)",
       "lidos": "BOOKS READ",
@@ -824,7 +824,7 @@
       "roteiro": "Your cartridges live here. Each one holds a plan: a list of books with a deadline. FlipKin works out the pace to get you there.",
       "mapa_t": "MAP",
       "mapa": "Every book you finish stamps the author’s country in your passport.",
-      "numeros_t": "STATS",
+      "numeros_t": "STATISTICS",
       "numeros": "Charts of all your reading: months, countries and authors.",
       "mais_t": "MORE",
       "mais": "Quote wall, notes, achievements and settings.",
@@ -2181,7 +2181,7 @@
           "intro": "Each book you read stamps the author’s country in your passport."
         },
         "estatisticas": {
-          "t": "Numbers",
+          "t": "Statistics",
           "intro": "All your reading in charts. Available on the computer."
         },
         "retrospectiva": {
@@ -2228,7 +2228,7 @@
         },
         "p_ritmo": {
           "t": "Streak, today and pace",
-          "d": "On narrow or short screens, the Dashboard prioritizes route progress and your current book. When there is room, it also shows your reading streak, pages read today, daily pace, and the This week chart with days and page counts. Today and This week include standalone reading. Go to More › Numbers for reading totals and monthly history."
+          "d": "On narrow or short screens, the Dashboard prioritizes route progress and your current book. When there is room, it also shows your reading streak, pages read today, daily pace, and the This week chart with days and page counts. Today and This week include standalone reading. Go to More › Statistics for reading totals and monthly history."
         },
         "p_meta": {
           "t": "Yearly goal",
@@ -2384,7 +2384,7 @@
         },
         "x_menu": {
           "t": "Wall, Notes, Achievements, Settings",
-          "d": "Each card opens a part of the app. On the phone, Year in review and Numbers appear here only to say they are on the computer."
+          "d": "Each card opens a part of the app. On the phone, Year in review and Statistics appear here only to say they are on the computer."
         },
         "u_filtros": {
           "t": "All and Favorites",
@@ -2615,7 +2615,7 @@
           "d": "See the books and highlights from a year of reading. The full review is available in the desktop web app."
         },
         "x_estatisticas": {
-          "t": "Stats",
+          "t": "Statistics",
           "d": "Track pages, hours, and other reading stats. The full dashboard is available in the desktop web app."
         },
         "x_ajustes": {

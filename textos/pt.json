@@ -724,7 +724,7 @@
       "artigo": "ARTIGO"
     },
     "abas": {
-      "estatisticas": "NÚMEROS",
+      "estatisticas": "ESTATÍSTICAS",
       "mural": "MURAL",
       "notas": "NOTAS",
       "conquistas": "CONQUISTAS",
@@ -789,7 +789,7 @@
       "lote_feito": "{n} atualizados, {p} sem mudança"
     },
     "estatisticas": {
-      "titulo": "Números",
+      "titulo": "Estatísticas",
       "sub": "Histórico de toda a sua leitura, com os livros do passado",
       "so_web": "Gráficos da sua leitura (na web)",
       "lidos": "LIVROS LIDOS",
@@ -824,7 +824,7 @@
       "roteiro": "Aqui ficam os seus cartuchos. Cada um traz um roteiro: uma lista de livros com prazo. O FlipKin calcula o ritmo para você chegar lá.",
       "mapa_t": "MAPA",
       "mapa": "Cada livro lido carimba o país do autor no seu passaporte.",
-      "numeros_t": "NÚMEROS",
+      "numeros_t": "ESTATÍSTICAS",
       "numeros": "Gráficos de toda a sua leitura: meses, países e autores.",
       "mais_t": "MAIS",
       "mais": "Mural de citações, notas, conquistas e ajustes.",
@@ -2181,7 +2181,7 @@
           "intro": "Cada livro lido carimba o país do autor no seu passaporte."
         },
         "estatisticas": {
-          "t": "Números",
+          "t": "Estatísticas",
           "intro": "Toda a sua leitura em gráficos. Disponível no computador."
         },
         "retrospectiva": {
@@ -2228,7 +2228,7 @@
         },
         "p_ritmo": {
           "t": "Sequência, hoje e ritmo",
-          "d": "Em telas estreitas ou baixas, o Painel prioriza o progresso do roteiro e o livro atual. Quando há espaço, mostra também a sequência de leitura, as páginas de hoje, o ritmo diário e o gráfico Esta semana, com os dias e a quantidade de páginas lidas. Hoje e Esta semana incluem leituras avulsas. Em Mais › Números, você encontra os totais de leitura e o histórico por mês."
+          "d": "Em telas estreitas ou baixas, o Painel prioriza o progresso do roteiro e o livro atual. Quando há espaço, mostra também a sequência de leitura, as páginas de hoje, o ritmo diário e o gráfico Esta semana, com os dias e a quantidade de páginas lidas. Hoje e Esta semana incluem leituras avulsas. Em Mais › Estatísticas, você encontra os totais de leitura e o histórico por mês."
         },
         "p_meta": {
           "t": "Meta do ano",
@@ -2384,7 +2384,7 @@
         },
         "x_menu": {
           "t": "Mural, Notas, Conquistas, Ajustes",
-          "d": "Cada cartão abre uma parte do app. No celular, Retrospectiva e Números aparecem aqui só para avisar que estão no computador."
+          "d": "Cada cartão abre uma parte do app. No celular, Retrospectiva e Estatísticas aparecem aqui só para avisar que estão no computador."
         },
         "u_filtros": {
           "t": "Todas e Favoritas",
@@ -2615,7 +2615,7 @@
           "d": "Veja os livros e os destaques de um ano de leitura. O conteúdo completo fica na versão web para computador."
         },
         "x_estatisticas": {
-          "t": "Números",
+          "t": "Estatísticas",
           "d": "Acompanhe páginas, horas e outros números da sua leitura. O painel completo fica na versão web para computador."
         },
         "x_ajustes": {
