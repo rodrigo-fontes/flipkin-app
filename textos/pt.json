@@ -818,10 +818,7 @@
         "um": "{n} livro",
         "outros": "{n} livros"
       },
-      "nota_passado": {
-        "um": "{n} dos seus lidos é uma leitura do passado: conta como lido, mas fica fora de páginas, dias e meses ({no} concluídos no FlipKin).",
-        "outros": "{n} dos seus lidos são leituras do passado: contam como lidos, mas ficam fora de páginas, dias e meses ({no} concluídos no FlipKin)."
-      }
+      "divisao": "{no} lidos no app · {antes} lidos antes do app. Total: {total}."
     },
     "tutorial": {
       "abrir": "Ajuda desta tela",
@@ -840,7 +837,7 @@
       "mapa_t": "MAPA",
       "mapa": "Cada livro lido carimba o país do autor no seu passaporte.",
       "numeros_t": "ESTATÍSTICAS",
-      "numeros": "Gráficos de toda a sua leitura: meses, países e autores.",
+      "numeros": "Gráficos de toda a sua leitura: meses, países e autores. Só no computador.",
       "mais_t": "MAIS",
       "mais": "Mural de citações, notas, conquistas e ajustes.",
       "chave_t": "O PET É OPCIONAL",
@@ -987,7 +984,7 @@
       "apagar_de_vez": "Apagar de vez",
       "restaurado": "Pronto! Cartucho {nome} de volta na estante.",
       "apagar_titulo": "Apagar de vez?",
-      "apagar_texto": "O roteiro e seu cartucho serão apagados definitivamente. Os livros e as leituras ficam na Estante. Para apagar uma leitura de teste, abra o Histórico de leitura na ficha do livro.",
+      "apagar_texto": "O roteiro e seu cartucho serão apagados definitivamente. Os livros e as leituras ficam na Biblioteca. Para apagar uma leitura de teste, abra o Histórico de leitura na ficha do livro.",
       "apagar_instrucao": "Para confirmar, digite {palavra}.",
       "palavra": "APAGAR",
       "palavra_errada": "Digite a palavra exatamente para confirmar.",
@@ -1159,8 +1156,8 @@
       "no_roteiro": "NO ROTEIRO",
       "mundo_alt": "Mapa-múndi de pontos: {lidos} de {total} países com leitura",
       "sem_pais": {
-        "um": "{n} livro lido ainda sem país do autor: ele não aparece no mapa.",
-        "outros": "{n} livros lidos ainda sem país do autor: eles não aparecem no mapa."
+        "um": "{n} livro lido ainda sem país do autor: ele não aparece no mapa. Preencha o país do autor na ficha.",
+        "outros": "{n} livros lidos ainda sem país do autor: eles não aparecem no mapa. Preencha o país do autor na ficha."
       },
       "leg_lido": "LIDO",
       "leg_roteiro": "NO ROTEIRO",
@@ -1192,7 +1189,7 @@
       "mural": "Mural",
       "retro": "Seu ano em livros",
       "numeros": "Páginas e horas",
-      "so_web": "Só na web",
+      "so_web": "Só no computador",
       "aviso_web": "Os itens com selo mostram um aviso aqui. Para ver o conteúdo completo, abra o FlipKin no computador."
     },
     "mural": {
@@ -1419,7 +1416,8 @@
       "salvo_pet": "+{paginas} · {pet} comeu!",
       "meta_ano_50": "🎯 Metade da meta do ano!",
       "meta_ano_75": "🎯 75% da meta do ano!",
-      "meta_ano_100": "🎉 Meta do ano batida!"
+      "meta_ano_100": "🎉 Meta do ano batida!",
+      "ir_biblioteca": "Ir à Biblioteca"
     },
     "nova": {
       "citacao": "Nova citação",
@@ -1616,7 +1614,7 @@
       "trechos_explica": "Escolha uma a uma o que vai junto, se quiser. Só texto, nunca foto, e no máximo {max} caracteres cada. Vai o trecho com o livro e o autor; nada de data, hora ou lugar.",
       "trechos_n": "{n} de {max} escolhidas",
       "trechos_so_marcados": "Só aparecem as notas e citações que você marcou como compartilháveis; o resto fica só com você.",
-      "trechos_nenhum_marcado": "Ainda não há trechos para enviar. Para escolher, marque uma nota (em Mais › Notas) ou uma citação (em Mais › Mural, toque em ⋯) como \"Pode compartilhar\": só os marcados aparecem aqui.",
+      "trechos_nenhum_marcado": "Ainda não há trechos para enviar. Para escolher, marque uma nota (em Notas) ou uma citação (em Mural, toque em ⋯) como \"Pode compartilhar\": só os marcados aparecem aqui.",
       "trecho_nota": "Nota",
       "trecho_citacao": "Citação",
       "trecho_longo": "(longa demais: acima de {max} caracteres, não vai)",
@@ -1885,7 +1883,8 @@
       },
       "informados": "LIDOS ANTES DO FLIPKIN, INFORMADOS PARA O ANO",
       "informados_nota": "Leituras do passado contam como lidas, mas não entram nas páginas, nos dias nem no melhor mês.",
-      "informado": "informado"
+      "informado": "informado",
+      "divisao": "Terminados em {ano}: {no} lidos no app · {antes} lidos antes do app."
     },
     "importar": {
       "botao": "Importar livros",
@@ -2184,7 +2183,7 @@
         },
         "estante": {
           "t": "Biblioteca",
-          "intro": "Todos os seus livros num só lugar: os que você leu, está lendo, quer ler e os que pausou."
+          "intro": "Todos os seus livros num só lugar: os que você leu, está lendo, quer ler (A ler), os desejos e os parados."
         },
         "roteiro": {
           "t": "Estante",
@@ -2196,7 +2195,7 @@
         },
         "roteiro_novo": {
           "t": "Novo roteiro",
-          "intro": "Monte seu roteiro em três passos: nome, livros (com seções, se quiser) e revisão. Você pode buscar os livros da estante com ou sem acentos. O roteiro só é criado depois da revisão."
+          "intro": "Monte seu roteiro em três passos: nome, livros (com seções, se quiser) e revisão. Você pode buscar os livros da Biblioteca com ou sem acentos. O roteiro só é criado depois da revisão."
         },
         "mapa": {
           "t": "Mapa",
@@ -2212,7 +2211,7 @@
         },
         "mais": {
           "t": "Mais",
-          "intro": "Abra suas citações, notas, conquistas, estatísticas de leitura e ajustes."
+          "intro": "Abra suas citações, notas, conquistas, Estatísticas (no computador) e ajustes."
         },
         "mural": {
           "t": "Mural de citações",
@@ -2250,7 +2249,7 @@
         },
         "p_ritmo": {
           "t": "Sequência, hoje e ritmo",
-          "d": "Quatro blocos resumem seu momento: Sequência, Hoje, Ritmo e Meta. Se a meta está Atrasado, o bloco fica em coral. Em telas estreitas ou baixas, o Painel prioriza o livro atual e o Roteiro. Quando há espaço, mostra também o gráfico Esta semana, com os dias e as páginas lidas. Hoje e Esta semana incluem leituras avulsas. Em Mais › Estatísticas, você encontra os totais e o histórico por mês."
+          "d": "Quatro blocos resumem seu momento: Sequência, Hoje, Ritmo e Meta. Se a meta está Atrasado, o bloco fica em coral. Em telas estreitas ou baixas, o Painel prioriza o livro atual e o Roteiro. Quando há espaço, mostra também o gráfico Esta semana, com os dias e as páginas lidas. Hoje e Esta semana incluem leituras avulsas. No computador, em Estatísticas, você encontra os totais e o histórico por mês."
         },
         "p_meta": {
           "t": "Meta do ano",
@@ -2290,7 +2289,7 @@
         },
         "e_ficha": {
           "t": "Ficha do livro",
-          "d": "Toque num livro para abrir a ficha: sinopse, ano, páginas e o roteiro dele. Autor e páginas só aparecem quando se sabem; num desejo só com título, a estimativa de páginas vem da IA e é marcada como estimativa. Ali você muda a situação (lendo, a ler, lido, parado), registra uma leitura ou tira o livro dos desejos. No Histórico de leitura, você pode conferir e desfazer um ciclo de teste. A Estante volta ao último ciclo válido ou a Quero ler."
+          "d": "Toque num livro para abrir a ficha: sinopse, ano, páginas e o roteiro dele. Autor e páginas só aparecem quando se sabem; num desejo só com título, a estimativa de páginas vem da IA e é marcada como estimativa. Ali você muda a situação (lendo, a ler, lido, parado), registra uma leitura ou tira o livro dos desejos. No Histórico de leitura, você pode conferir e desfazer um ciclo de teste. A Biblioteca volta ao último ciclo válido ou a A ler."
         },
         "e_sinopse": {
           "t": "Sinopse recolhida",
@@ -2322,7 +2321,7 @@
         },
         "r_editar": {
           "t": "Editar roteiro",
-          "d": "Em um roteiro em andamento, toque em Adicionar livro na ficha ou em Editar roteiro. Escolha um livro avulso da estante ou, em um roteiro de leitura, busque na internet ou preencha os dados. A inclusão é imediata. Use Salvar para gravar mudanças no nome, na data ou nas unidades."
+          "d": "Em um roteiro em andamento, toque em Adicionar livro na ficha ou em Editar roteiro. Escolha um livro avulso da Biblioteca ou, em um roteiro de leitura, busque na internet ou preencha os dados. A inclusão é imediata. Use Salvar para gravar mudanças no nome, na data ou nas unidades."
         },
         "r_revisao": {
           "t": "Revisão",
@@ -2366,7 +2365,7 @@
         },
         "m_pontos": {
           "t": "Mapa-múndi de pontos",
-          "d": "Só acende o país de um livro LIDO, pelo país do AUTOR (não pelo lugar onde a história se passa). O contador mostra quantos países você já visitou lendo."
+          "d": "Só acende o país de um livro LIDO, pelo país do AUTOR (não pelo lugar onde a história se passa). Livro lido sem país do autor fica fora do mapa e um aviso pede para preencher o país na ficha. O contador mostra quantos países você já visitou lendo."
         },
         "m_legenda": {
           "t": "Cores da legenda",
@@ -2378,7 +2377,7 @@
         },
         "s_cartoes": {
           "t": "Totais",
-          "d": "Livros lidos (histórico, com as leituras do passado), páginas registradas, países e dias com leitura. Páginas e dias vêm só do que você registrou aqui."
+          "d": "Livros lidos (no app + antes do app, com o total), páginas registradas, países e dias com leitura. Páginas e dias vêm só do que você registrou aqui."
         },
         "s_mes": {
           "t": "Páginas por mês",
@@ -2398,7 +2397,7 @@
         },
         "t_destaques": {
           "t": "Destaques do ano",
-          "d": "Livros concluídos no ano, páginas, dias com leitura, países, o melhor mês, o maior livro concluído e o autor mais lido. Leituras do passado entram numa lista à parte e não contam páginas nem dias."
+          "d": "Livros concluídos no ano, páginas, dias com leitura, países, o melhor mês, o maior livro concluído e o autor mais lido. O total de terminados soma o que foi lido no app e antes do app (separados numa linha); as leituras de antes do app entram numa lista à parte e não contam páginas nem dias."
         },
         "t_lista": {
           "t": "Livros do ano e o que ficou guardado",
@@ -2406,7 +2405,7 @@
         },
         "x_menu": {
           "t": "Mural, Notas, Conquistas, Ajustes",
-          "d": "Cada cartão abre uma parte do app. No celular, Retrospectiva e Estatísticas aparecem aqui só para avisar que estão no computador."
+          "d": "Cada cartão abre uma parte do app. No celular, Retrospectiva e Estatísticas aparecem aqui com o selo \"Só no computador\", só para avisar que estão no computador."
         },
         "u_filtros": {
           "t": "Todas e Favoritas",
@@ -2498,7 +2497,7 @@
         },
         "g_registrar": {
           "t": "Registrar leitura",
-          "d": "Fica perto das abas, nas telas do dia a dia (Painel, Biblioteca, Estante, Mapa e Mais). Escolha o livro, depois digite a página ou a porcentagem: um campo acompanha o outro (35% de um livro de 100 páginas é a página 35). Só vale de 0 a 100%. Para corrigir o último registro da sua conta, digite a página menor, salve e confirme a correção. Os botões − e + mudam uma página, +10 marca dez páginas depois de onde você estava, e FIM DO LIVRO vai à última. Livro sem total de páginas só aceita a página. Marque hoje, ontem ou outro dia, e salve. O cronômetro mede o tempo da leitura."
+          "d": "Fica perto das abas, nas telas do dia a dia (Painel, Biblioteca, Estante, Mapa e Mais). Se não houver livro em leitura, a tela traz o botão Ir à Biblioteca. Escolha o livro, depois digite a página ou a porcentagem: um campo acompanha o outro (35% de um livro de 100 páginas é a página 35). Só vale de 0 a 100%. Para corrigir o último registro da sua conta, digite a página menor, salve e confirme a correção. Os botões − e + mudam uma página, +10 marca dez páginas depois de onde você estava, e FIM DO LIVRO vai à última. Livro sem total de páginas só aceita a página. Marque hoje, ontem ou outro dia, e salve. O cronômetro mede o tempo da leitura."
         },
         "g_menu": {
           "t": "Menu",

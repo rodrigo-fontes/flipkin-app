@@ -1,26 +1,26 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=752400f';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=752400f';
-import * as D from './dados.js?v=752400f';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=752400f';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=752400f';
-import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=752400f';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=752400f';
-import { animacoesLigadas } from './animacoes.mjs?v=752400f';
-import { sonsLigados } from './sons.mjs?v=752400f';
-import { esc } from './ui.js?v=752400f';
-import { revisaoBloco } from './revisao.js?v=752400f';
-import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=752400f';
-export { cfFinoAberto } from './citacao_foto_tela.mjs?v=752400f';
-import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=752400f';
-import { avisoIaHtml, cfCabecalho, guiaHtml } from './citacao_foto_passos.mjs?v=752400f';
-import { logoHtml } from '../marca/logo.mjs?v=752400f';
-import { esperaTela } from './espera_tela.mjs?v=752400f';
-import { menuMais } from './mais_menu.mjs?v=752400f';
-import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=752400f';
-import { normalizarCor } from './cor_citacao.mjs?v=752400f';
-import { seletorCorHtml } from './cor_citacao_tela.mjs?v=752400f';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=b167494';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=b167494';
+import * as D from './dados.js?v=b167494';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=b167494';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=b167494';
+import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=b167494';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=b167494';
+import { animacoesLigadas } from './animacoes.mjs?v=b167494';
+import { sonsLigados } from './sons.mjs?v=b167494';
+import { esc } from './ui.js?v=b167494';
+import { revisaoBloco } from './revisao.js?v=b167494';
+import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=b167494';
+export { cfFinoAberto } from './citacao_foto_tela.mjs?v=b167494';
+import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=b167494';
+import { avisoIaHtml, cfCabecalho, guiaHtml } from './citacao_foto_passos.mjs?v=b167494';
+import { logoHtml } from '../marca/logo.mjs?v=b167494';
+import { esperaTela } from './espera_tela.mjs?v=b167494';
+import { menuMais } from './mais_menu.mjs?v=b167494';
+import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=b167494';
+import { normalizarCor } from './cor_citacao.mjs?v=b167494';
+import { seletorCorHtml } from './cor_citacao_tela.mjs?v=b167494';
 
 // #1324: o campo de data (ex.: "Quero terminar até") abre o seletor ao clique ou toque em qualquer ponto dele.
 // showPicker() pede o seletor nativo; sem ele (ou se o navegador recusar), o campo só ganha o foco, como antes. Rótulo e teclado não mudam.
@@ -34,14 +34,14 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const c = e.target && e.target.closest ? e.target.closest('input[type="date"].lcdin') : null;
   if (c && !c.disabled && !c.readOnly) abrirSeletorData(c);
 });
-import * as R from './roteiro_rascunho.mjs?v=752400f';
-import { LUGAR_OK } from './falha_codigo.mjs?v=752400f';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=752400f';
-import { ESPECIES } from '../../pets/especies.mjs?v=752400f';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=752400f';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=752400f';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=752400f';
-import { VERSAO_APP } from './versoes.mjs?v=752400f';
+import * as R from './roteiro_rascunho.mjs?v=b167494';
+import { LUGAR_OK } from './falha_codigo.mjs?v=b167494';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=b167494';
+import { ESPECIES } from '../../pets/especies.mjs?v=b167494';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=b167494';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=b167494';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=b167494';
+import { VERSAO_APP } from './versoes.mjs?v=b167494';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -480,7 +480,8 @@ export function retrospectiva(E, anoEscolhido) {
   return topo(E, t('app.retro.titulo'), t('app.retro.sub', { ano })) + `<div class="miolo estat">
     <div class="chips" role="group" aria-label="${esc(t('app.retro.ano'))}">${anos.map((a) => `<button class="chip" aria-pressed="${a === ano}" data-acao="ano" data-arg="${a}">${esc(a)}</button>`).join('')}</div>
     ${semAno ? vazio('retrospectiva', '#8f82ff', t('app.retro.vazio', { ano })) : `
-    <section class="cartao heroi hero-ano"><span class="ano-grande">${esc(ano)}</span><div class="grade4">${tile(t('app.retro.terminados'), num(lidos.length), 'estante', '#ffd23f')}${tile(t('app.estatisticas.paginas'), num(paginas), 'pagina', '#8f82ff')}${tile(t('app.estatisticas.dias'), num(dias), 'calendario', '#4fae32')}${tile(t('app.estatisticas.paises'), num(paises.length), 'mapa', '#3aa6e8')}</div></section>
+    <section class="cartao heroi hero-ano"><span class="ano-grande">${esc(ano)}</span><div class="grade4">${tile(t('app.retro.terminados'), num(doAno.length), 'estante', '#ffd23f')}${tile(t('app.estatisticas.paginas'), num(paginas), 'pagina', '#8f82ff')}${tile(t('app.estatisticas.dias'), num(dias), 'calendario', '#4fae32')}${tile(t('app.estatisticas.paises'), num(paises.length), 'mapa', '#3aa6e8')}</div></section>
+    <p class="fraco">${esc(t('app.retro.divisao', { ano, no: num(lidos.length), antes: num(informados.length) }))}</p>
     <div class="par">
       ${melhor ? destaque(t('app.retro.melhor_mes'), data(`${ano}-${melhor[0]}-15`, 'mesano'), t('unidades.paginas', { n: num(melhor[1]) }, melhor[1])) : ''}
       ${maior ? destaque(t('app.retro.maior'), maior.titulo, t('unidades.paginas', { n: num(maior.paginas) }, maior.paginas)) : ''}
@@ -1399,7 +1400,7 @@ function ajustes(E) {
 // ---------- REGISTRAR (sem pet e sem Telegram) ----------
 export function registro(E, reg) {
   const opcoes = D.paraRegistrar(E); if (reg.livro && !opcoes.some((o) => o.livro_id === reg.livro)) { const l = D.livro(E, reg.livro); if (l) opcoes.unshift(l); }
-  const l = D.livro(E, reg.livro); if (!l) return `<h2>${esc(t('app.registro.titulo'))}</h2><p class="fraco">${esc(t('app.registro.sem_livro'))}</p>`;
+  const l = D.livro(E, reg.livro); if (!l) return `<h2>${esc(t('app.registro.titulo'))}</h2><p class="fraco">${esc(t('app.registro.sem_livro'))}</p><button type="button" class="btn" data-acao="ir" data-arg="estante">${esc(t('app.registro.ir_biblioteca'))}</button>`;
   return `<h2>${esc(t('app.registro.titulo'))}</h2>
     <div class="chips reg-livros">${opcoes.map((x) => `<button class="chip" aria-pressed="${x.livro_id === reg.livro}" data-acao="reglivro" data-arg="${x.livro_id}" aria-label="${esc(x.titulo)}"><span class="reg-titulo">${esc(x.titulo.toUpperCase())}</span></button>`).join('')}<button class="chip" data-acao="ir" data-arg="estante">${esc(t('app.registro.outro'))}</button></div>
     <p class="fraco">${esc(t('app.registro.estava', { pagina: num(l.pagina_atual || 0), total: num(l.paginas) }))}</p>
@@ -1572,7 +1573,7 @@ export function estatisticas(E) {
   const max = Math.max(1, ...Object.values(porMes)), tile = (rot, v, k, cor) => tileIco(k, cor, rot, v);
   const horizontais = (pares, nome) => `<div class="hbarras">${pares.map(([k, v]) => `<div class="hb" data-valor="${esc(t('app.estatisticas.livros_n', { n: num(v) }, v))}"><span>${bandeira(k) ? `<em class="bandeira">${bandeira(k)}</em> ` : ''}${esc(nome(k))}</span><i style="width:${Math.round((v / pares[0][1]) * 100)}%"></i><b>${num(v)}</b></div>`).join('')}</div>`;
   return topo(E, t('app.estatisticas.titulo'), t('app.estatisticas.sub')) + `<div class="miolo estat">
-    ${passados ? `<p class="fraco">${esc(t('app.estatisticas.nota_passado', { n: num(passados), no: num(lidos.length - passados) }, passados))}</p>` : ''}
+    <p class="fraco">${esc(t('app.estatisticas.divisao', { no: num(lidos.length - passados), antes: num(passados), total: num(lidos.length) }))}</p>
     <div class="grade4">${tile(t('app.estatisticas.lidos'), num(lidos.length), 'estante', '#ffd23f')}${tile(t('app.estatisticas.paginas'), num(paginas), 'pagina', '#8f82ff')}${tile(t('app.estatisticas.paises'), num(paises.length), 'mapa', '#3aa6e8')}${tile(t('app.estatisticas.dias'), num(dias), 'calendario', '#4fae32')}</div>
     <section class="cartao"><p class="rot">${esc(t('app.estatisticas.por_mes'))}</p>
       <div class="colunas" role="img" aria-label="${esc(t('app.estatisticas.por_mes'))}">${meses.map((m) => `<div class="col" data-valor="${esc(data(m + '-15', 'mesano'))}: ${esc(t('unidades.paginas', { n: num(porMes[m]) }, porMes[m]))}"><b class="v">${porMes[m] ? num(porMes[m]) : ''}</b><span style="height:${porMes[m] ? Math.max(3, Math.round((porMes[m] / max) * 120)) : 2}px"></span><small>${esc(data(m + '-15', 'mes').replace('.', ''))}</small></div>`).join('')}</div></section>

@@ -818,10 +818,7 @@
         "um": "{n} book",
         "outros": "{n} books"
       },
-      "nota_passado": {
-        "um": "{n} of your read books is a past reading: it counts as read, but stays out of pages, days and months ({no} finished in FlipKin).",
-        "outros": "{n} of your read books are past readings: they count as read, but stay out of pages, days and months ({no} finished in FlipKin)."
-      }
+      "divisao": "{no} read in the app · {antes} read before the app. Total: {total}."
     },
     "tutorial": {
       "abrir": "Help for this screen",
@@ -840,7 +837,7 @@
       "mapa_t": "MAP",
       "mapa": "Every book you finish stamps the author’s country in your passport.",
       "numeros_t": "STATISTICS",
-      "numeros": "Charts of all your reading: months, countries and authors.",
+      "numeros": "Charts of all your reading: months, countries and authors. Computer only.",
       "mais_t": "MORE",
       "mais": "Quote wall, notes, achievements and settings.",
       "chave_t": "THE PET IS OPTIONAL",
@@ -987,7 +984,7 @@
       "apagar_de_vez": "Delete for good",
       "restaurado": "Done! Cartridge {nome} is back on the shelf.",
       "apagar_titulo": "Delete for good?",
-      "apagar_texto": "The plan and its cartridge will be permanently deleted. Your books and reading entries stay on the shelf. To delete a test reading, open Reading history in the book details.",
+      "apagar_texto": "The plan and its cartridge will be permanently deleted. Your books and reading entries stay in the Library. To delete a test reading, open Reading history in the book details.",
       "apagar_instrucao": "To confirm, type {palavra}.",
       "palavra": "DELETE",
       "palavra_errada": "Type the word exactly to confirm.",
@@ -1159,8 +1156,8 @@
       "no_roteiro": "PLANNED",
       "mundo_alt": "Dot world map: {lidos} of {total} countries with reading",
       "sem_pais": {
-        "um": "{n} read book still has no author country, so it is not on the map.",
-        "outros": "{n} read books still have no author country, so they are not on the map."
+        "um": "{n} read book still has no author country, so it is not on the map. Fill in the author country on the book sheet.",
+        "outros": "{n} read books still have no author country, so they are not on the map. Fill in the author country on the book sheet."
       },
       "leg_lido": "READ",
       "leg_roteiro": "IN THE PLAN",
@@ -1192,7 +1189,7 @@
       "mural": "Quote wall",
       "retro": "Your year in books",
       "numeros": "Pages and hours",
-      "so_web": "Web only",
+      "so_web": "Computer only",
       "aviso_web": "Badged items show a notice here. Open FlipKin on your computer to see the full content."
     },
     "mural": {
@@ -1419,7 +1416,8 @@
       "salvo_pet": "+{paginas} · {pet} ate!",
       "meta_ano_50": "🎯 Halfway to your yearly goal!",
       "meta_ano_75": "🎯 75% of your yearly goal!",
-      "meta_ano_100": "🎉 Yearly goal reached!"
+      "meta_ano_100": "🎉 Yearly goal reached!",
+      "ir_biblioteca": "Go to Library"
     },
     "nova": {
       "citacao": "New quote",
@@ -1616,7 +1614,7 @@
       "trechos_explica": "Pick, one by one, what goes along, if you like. Text only, never photos, and at most {max} characters each. The excerpt goes with the book and author; no date, time or place.",
       "trechos_n": "{n} of {max} chosen",
       "trechos_so_marcados": "Only notes and quotes you marked as shareable appear here; the rest stays with you.",
-      "trechos_nenhum_marcado": "There are no excerpts to send yet. To pick some, mark a note (More › Notes) or a quote (More › Wall, tap ⋯) as \"Can be shared\": only the marked ones show up here.",
+      "trechos_nenhum_marcado": "There are no excerpts to send yet. To pick some, mark a note (in Notes) or a quote (in Wall, tap ⋯) as \"Can be shared\": only the marked ones show up here.",
       "trecho_nota": "Note",
       "trecho_citacao": "Quote",
       "trecho_longo": "(too long: over {max} characters, will not go)",
@@ -1885,7 +1883,8 @@
       },
       "informados": "READ BEFORE FLIPKIN, REPORTED FOR THE YEAR",
       "informados_nota": "Past readings count as read, but not toward pages, days or the best month.",
-      "informado": "reported"
+      "informado": "reported",
+      "divisao": "Finished in {ano}: {no} read in the app · {antes} read before the app."
     },
     "importar": {
       "botao": "Import books",
@@ -2184,7 +2183,7 @@
         },
         "estante": {
           "t": "Library",
-          "intro": "All your books in one place: the ones you read, are reading, want to read or paused."
+          "intro": "All your books in one place: the ones you read, are reading, want to read (To read), your wishes and the ones on hold."
         },
         "roteiro": {
           "t": "Shelf",
@@ -2196,7 +2195,7 @@
         },
         "roteiro_novo": {
           "t": "New plan",
-          "intro": "Build your plan in three steps: name, books (with sections if you like), and review. You can search your library with or without accents. The plan is created after review."
+          "intro": "Build your plan in three steps: name, books (with sections if you like), and review. You can search your Library with or without accents. The plan is created after review."
         },
         "mapa": {
           "t": "Map",
@@ -2212,7 +2211,7 @@
         },
         "mais": {
           "t": "More",
-          "intro": "Open your quotes, notes, achievements, reading stats, and settings."
+          "intro": "Open your quotes, notes, achievements, Statistics (on the computer), and settings."
         },
         "mural": {
           "t": "Quote wall",
@@ -2250,7 +2249,7 @@
         },
         "p_ritmo": {
           "t": "Streak, today and pace",
-          "d": "Four blocks sum up your moment: Streak, Today, Pace and Goal. If the goal is Behind, the block turns coral. On narrow or short screens, the Dashboard prioritizes the current book and the Plan. When there is room, it also shows the This week chart, with the days and pages read. Today and This week include standalone readings. In More › Statistics you will find totals and the monthly history."
+          "d": "Four blocks sum up your moment: Streak, Today, Pace and Goal. If the goal is Behind, the block turns coral. On narrow or short screens, the Dashboard prioritizes the current book and the Plan. When there is room, it also shows the This week chart, with the days and pages read. Today and This week include standalone readings. On the computer, in Statistics, you will find totals and the monthly history."
         },
         "p_meta": {
           "t": "Yearly goal",
@@ -2290,7 +2289,7 @@
         },
         "e_ficha": {
           "t": "Book sheet",
-          "d": "Tap a book to open its sheet: synopsis, year, pages and its plan. Author and pages show only when known; for a wish added by title alone, the page count comes from the AI and is marked as an estimate. There you change the status (reading, to read, read, abandoned), log a reading or remove the book from the wishlist. In Reading history, you can review and undo a test cycle. The shelf returns to the latest valid cycle or To read."
+          "d": "Tap a book to open its sheet: synopsis, year, pages and its plan. Author and pages show only when known; for a wish added by title alone, the page count comes from the AI and is marked as an estimate. There you change the status (reading, to read, read, abandoned), log a reading or remove the book from the wishlist. In Reading history, you can review and undo a test cycle. The Library returns to the latest valid cycle or To read."
         },
         "e_sinopse": {
           "t": "Collapsed synopsis",
@@ -2366,7 +2365,7 @@
         },
         "m_pontos": {
           "t": "Dot world map",
-          "d": "A country lights up only for a book you have READ, by the AUTHOR's country (not where the story takes place). The counter shows how many countries you have visited by reading."
+          "d": "A country lights up only for a book you have READ, by the AUTHOR's country (not where the story takes place). A read book with no author country stays off the map and a notice asks you to fill it in on the book sheet. The counter shows how many countries you have visited by reading."
         },
         "m_legenda": {
           "t": "Legend colors",
@@ -2378,7 +2377,7 @@
         },
         "s_cartoes": {
           "t": "Totals",
-          "d": "Books read (history, including past readings), pages logged, countries and days with reading. Pages and days come only from what you logged here."
+          "d": "Books read (in the app + before the app, with the total), pages logged, countries and days with reading. Pages and days come only from what you logged here."
         },
         "s_mes": {
           "t": "Pages per month",
@@ -2398,7 +2397,7 @@
         },
         "t_destaques": {
           "t": "Year highlights",
-          "d": "Books finished in the year, pages, days with reading, countries, the best month, the longest book finished and the most-read author. Past readings go in a separate list and do not count pages or days."
+          "d": "Books finished in the year, pages, days with reading, countries, the best month, the longest book finished and the most-read author. The finished total adds books read in the app and before the app (split on one line); those read before the app go in a separate list and do not count pages or days."
         },
         "t_lista": {
           "t": "Books of the year and what you kept",
@@ -2406,7 +2405,7 @@
         },
         "x_menu": {
           "t": "Wall, Notes, Achievements, Settings",
-          "d": "Each card opens a part of the app. On the phone, Year in review and Statistics appear here only to say they are on the computer."
+          "d": "Each card opens a part of the app. On the phone, Year in review and Statistics appear here with a \"Computer only\" badge, just to say they are on the computer."
         },
         "u_filtros": {
           "t": "All and Favorites",
@@ -2498,7 +2497,7 @@
         },
         "g_registrar": {
           "t": "Log reading",
-          "d": "Stays near the tabs, on the everyday screens (Home, Library, Shelf, Map and More). Pick the book, then type the page or the percentage: one field follows the other (35% of a 100-page book is page 35). Only 0 to 100% works. To correct the last entry in your account, enter the lower page, save, and confirm the correction. The − and + buttons move one page, +10 sets ten pages past where you were, and END OF BOOK jumps to the last one. A book with no page total only takes the page. Mark today, yesterday or another day, and save. The timer measures your reading time."
+          "d": "Stays near the tabs, on the everyday screens (Home, Library, Shelf, Map and More). If no book is in progress, the screen shows a Go to Library button. Pick the book, then type the page or the percentage: one field follows the other (35% of a 100-page book is page 35). Only 0 to 100% works. To correct the last entry in your account, enter the lower page, save, and confirm the correction. The − and + buttons move one page, +10 sets ten pages past where you were, and END OF BOOK jumps to the last one. A book with no page total only takes the page. Mark today, yesterday or another day, and save. The timer measures your reading time."
         },
         "g_menu": {
           "t": "Menu",
