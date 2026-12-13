@@ -1,26 +1,26 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=7f7ebda';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=7f7ebda';
-import * as D from './dados.js?v=7f7ebda';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=7f7ebda';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=7f7ebda';
-import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=7f7ebda';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=7f7ebda';
-import { animacoesLigadas } from './animacoes.mjs?v=7f7ebda';
-import { sonsLigados } from './sons.mjs?v=7f7ebda';
-import { esc } from './ui.js?v=7f7ebda';
-import { revisaoBloco } from './revisao.js?v=7f7ebda';
-import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=7f7ebda';
-export { cfFinoAberto } from './citacao_foto_tela.mjs?v=7f7ebda';
-import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=7f7ebda';
-import { avisoIaHtml, cfCabecalho, guiaHtml } from './citacao_foto_passos.mjs?v=7f7ebda';
-import { logoHtml } from '../marca/logo.mjs?v=7f7ebda';
-import { esperaTela } from './espera_tela.mjs?v=7f7ebda';
-import { menuMais } from './mais_menu.mjs?v=7f7ebda';
-import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=7f7ebda';
-import { normalizarCor } from './cor_citacao.mjs?v=7f7ebda';
-import { seletorCorHtml } from './cor_citacao_tela.mjs?v=7f7ebda';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=086265e';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=086265e';
+import * as D from './dados.js?v=086265e';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=086265e';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=086265e';
+import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=086265e';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=086265e';
+import { animacoesLigadas } from './animacoes.mjs?v=086265e';
+import { sonsLigados } from './sons.mjs?v=086265e';
+import { esc } from './ui.js?v=086265e';
+import { revisaoBloco } from './revisao.js?v=086265e';
+import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=086265e';
+export { cfFinoAberto } from './citacao_foto_tela.mjs?v=086265e';
+import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=086265e';
+import { avisoIaHtml, cfCabecalho, guiaHtml } from './citacao_foto_passos.mjs?v=086265e';
+import { logoHtml } from '../marca/logo.mjs?v=086265e';
+import { esperaTela } from './espera_tela.mjs?v=086265e';
+import { menuMais } from './mais_menu.mjs?v=086265e';
+import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=086265e';
+import { normalizarCor } from './cor_citacao.mjs?v=086265e';
+import { seletorCorHtml } from './cor_citacao_tela.mjs?v=086265e';
 
 // #1324: o campo de data (ex.: "Quero terminar até") abre o seletor ao clique ou toque em qualquer ponto dele.
 // showPicker() pede o seletor nativo; sem ele (ou se o navegador recusar), o campo só ganha o foco, como antes. Rótulo e teclado não mudam.
@@ -34,14 +34,14 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const c = e.target && e.target.closest ? e.target.closest('input[type="date"].lcdin') : null;
   if (c && !c.disabled && !c.readOnly) abrirSeletorData(c);
 });
-import * as R from './roteiro_rascunho.mjs?v=7f7ebda';
-import { LUGAR_OK } from './falha_codigo.mjs?v=7f7ebda';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=7f7ebda';
-import { ESPECIES } from '../../pets/especies.mjs?v=7f7ebda';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=7f7ebda';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=7f7ebda';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=7f7ebda';
-import { VERSAO_APP } from './versoes.mjs?v=7f7ebda';
+import * as R from './roteiro_rascunho.mjs?v=086265e';
+import { LUGAR_OK } from './falha_codigo.mjs?v=086265e';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=086265e';
+import { ESPECIES } from '../../pets/especies.mjs?v=086265e';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=086265e';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=086265e';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=086265e';
+import { VERSAO_APP } from './versoes.mjs?v=086265e';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -1347,6 +1347,11 @@ function ajustes(E) {
   const pct = n ? (n.ate == null ? 100 : Math.max(0, Math.min(100, Math.round(((n.pontos - n.de) / Math.max(1, n.ate - n.de)) * 100)))) : 0;
   const assistente = asPendente ? `<section class="cartao aj-cx" id="cartaoAssistente"><div class="aj-cab"><p class="rot">${esc(t('app.ajustes.assistente.t'))}</p></div><p class="fraco">${esc(t('app.ajustes.assistente.d'))}</p>
       <div class="aj-botoes"><button class="btn sm" data-acao="assistente_continuar">${esc(t('app.ajustes.assistente.continuar'))}</button><button class="btn discreto sm" data-acao="assistente_concluir">${esc(t('app.ajustes.assistente.concluir'))}</button></div></section>` : '';
+  const maioridade = banco && typeof aceiteBruto()?.maior_declarado === 'boolean' ? `
+      <label class="aj-linha" style="min-height:44px"><input type="checkbox" id="declaracaoMaioridade" aria-describedby="declaracaoMaioridadeAjuda"
+        ${aceiteBruto().maior_declarado ? 'checked' : ''} ${aceiteMenor() ? 'disabled' : ''}>
+        <span class="aj-txt"><b>${esc(t('app.maioridade.declarar'))}</b></span></label>
+      <p class="fraco" id="declaracaoMaioridadeAjuda">${esc(t('app.maioridade.ajuda'))}</p>` : '';
   const heroi = `<section class="cartao aj-heroi">${seloNivel(n ? n.nivel : 1, 76)}<div class="aj-quem"><h2>${esc(nome)}</h2>
       <p class="fraco">${esc(banco ? (n ? t('app.nivel.valor', { n: n.nivel }) + ' · ' + t('app.nivel.faixa.' + faixaDoNivel(n.nivel)[1]) : '') : t('app.conta.exemplo'))}</p>
       ${n && banco ? `<div class="barra-nivel" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${esc(t('app.nivel.titulo'))}"><i style="width:${pct}%"></i></div><p class="fraco">${esc(n.ate == null ? t('app.nivel.maximo') : t('app.nivel.falta', { falta: n.ate - n.pontos, prox: n.nivel + 1 }))}</p>` : ''}
@@ -1374,6 +1379,7 @@ function ajustes(E) {
       <details class="aj-instalar"><summary>${ico('baixar', '#c9c2ff')}<span class="aj-txt"><b>${esc(t('app.instalar.titulo'))}</b></span>${chevron}</summary><p class="fraco">${esc(t('app.instalar.texto'))}</p></details></section>`;
   return topo(E, t('app.ajustes.titulo'), nome, 'mais', true) + `<div class="miolo aj">
     ${heroi}
+    ${maioridade ? `<section class="cartao aj-lista">${maioridade}</section>` : ''}
     ${assistente}
     <div class="aj-grade">
       <section class="cartao aj-cx"><div class="aj-cab"><span class="ico">${icone('globo', '#c9c2ff')}</span><p class="rot">${esc(t('app.ajustes.lingua'))}</p></div>${escolhaLingua(E.pessoa.lingua, 'lingua')}</section>
@@ -1445,7 +1451,7 @@ export function iaTela(cf) {
   if (ia.estado === 'enviando') return `<div class="cf cf-passo-ia">${cab}<div class="cf-meio"><div class="voz-caixa transcrevendo" aria-busy="true"><p class="voz-estado" role="status" aria-live="polite"><span class="roda" aria-hidden="true"></span><span class="pontos" aria-hidden="true"><i></i><i></i><i></i></span><span>${esc(t('app.cfoto.ia_enviando'))}</span></p></div></div>
     <div class="cf-botoes cf-rodape"><button class="btn discreto sm" data-acao="cf_ia_cancelar">${esc(t('app.geral.cancelar'))}</button></div></div>`;
   if (ia.estado === 'erro') {
-    const c = ['desligada', 'menor', 'consentimento', 'limite', 'teto', 'vazio', 'longa', 'leitura', 'rede', 'sessao'].includes(ia.codigo) ? ia.codigo : 'leitura';
+    const c = ['desligada', 'menor', 'declaracao', 'consentimento', 'limite', 'teto', 'vazio', 'longa', 'leitura', 'rede', 'sessao'].includes(ia.codigo) ? ia.codigo : 'leitura';
     const de_novo = ['consentimento', 'leitura', 'rede'].includes(c), outra = ['vazio', 'longa', 'leitura', 'limite', 'teto', 'desligada', 'menor'].includes(c);
     return `<div class="cf cf-passo-ia">${cab}<div class="cf-meio"><div class="voz-caixa erro cf-erro" role="alert"><p>${esc(t('app.cfoto.ia_erro.' + c, { max: num(ia.max || (c === 'longa' ? 1000 : IA_FOTOS_POR_DIA)) }))}</p></div></div>
       <div class="cf-botoes cf-rodape"><button class="btn discreto sm" data-acao="cf_ia_cancelar">${esc(t('app.cfoto.ia_voltar'))}</button>${outra ? `<button class="btn sec sm" data-acao="cf_outra">${esc(t('app.cfoto.outra_foto'))}</button>` : ''}${de_novo ? `<button class="btn sm" data-acao="cf_ia_aviso">${esc(t('app.voz.tentar'))}</button>` : ''}</div></div>`;

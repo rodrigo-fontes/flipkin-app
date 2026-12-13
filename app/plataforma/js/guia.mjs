@@ -2,9 +2,10 @@
 // dica retrô do passeio da tela inicial. Os passos saem dos itens de ajuda.mjs: o alvo de um item é o primeiro destes seletores que
 // esteja na tela (ALVOS) ou, sem seletor, o primeiro botão com uma das ações do item. Item sem alvo visível fica só no texto da ajuda.
 // REGRA (docs/PRINCIPIOS.md): mudou um elemento de tela? Revise o item de ajuda e, se o lugar mudou, o seletor aqui.
-import { itensDaTela, ITENS } from './ajuda.mjs?v=7f7ebda';
+import { itensDaTela, ITENS } from './ajuda.mjs?v=086265e';
 
 export const ALVOS = {
+  j_maioridade: ['#tela #declaracaoMaioridade'],
   // painel
   p_roteiro: ['#tela .heroi'], p_ritmo: ['#tela .grade2'], p_pet: ['#tela .convite'],
   // estante

@@ -2633,6 +2633,10 @@
         "ad_moderacao": {
           "t": "Review moderation",
           "d": "Requests from people about the author's country or the cover. Keep leaves the current data as it is and closes the request. Changed marks the data as corrected and also closes the request; to change the country, use the book search and then mark Changed. The cover is swapped in the catalog. The date in the Requested on column is when the person asked, and the decision does not change it. Other pending requests for the same book and type close together."
+        },
+        "j_maioridade": {
+          "t": "Age declaration",
+          "d": "Check the box in Settings to confirm your age before using AI reading. Unchecking blocks access to the feature and keeps your declaration date on record."
         }
       },
       "abrir_admin": "Help on panel tabs",
@@ -3009,7 +3013,8 @@
         "longa": "The passage is over {max} characters, the quote maximum. Photograph a smaller piece.",
         "leitura": "The AI could not read it now. Try again or take another photo. If it failed, the photo was not counted in the limit.",
         "rede": "No connection right now. The photo is still here: try again.",
-        "sessao": "Your login expired. Sign in again and try once more."
+        "sessao": "Your login expired. Sign in again and try once more.",
+        "declaracao": "Confirm your age in Settings to use AI reading."
       },
       "limpar": "Clear marking",
       "titulo": "Quote from a photo",
@@ -3060,7 +3065,8 @@
       "ia_local": "On device only",
       "ia_fallback_limite": "The AI reading limit is over for today; using the device reading.",
       "ia_fallback_geral": "The AI could not read right now; using the device reading.",
-      "ia_fallback_menor": "AI reading is only for people 18 or older; using the device reading."
+      "ia_fallback_menor": "AI reading is only for people 18 or older; using the device reading.",
+      "ia_fallback_declaracao": "Confirm your age in Settings to use AI. Using on-device reading for now."
     },
     "conexao": {
       "sim": "Connected",
@@ -3173,6 +3179,12 @@
       "aceitar_voz": "Accept voice",
       "aceitar_ia": "Accept AI",
       "agora_nao": "Not now"
+    },
+    "maioridade": {
+      "declarar": "I declare that I am 18 or older",
+      "ajuda": "For AI reading, you need to declare your age. Unchecking blocks access and keeps the date of your declaration on record.",
+      "falhou": "Could not update your declaration.",
+      "salvo": "Declaration updated"
     }
   },
   "avulso": {
@@ -3758,7 +3770,8 @@
     "capa_cancelada": "OK, nothing was saved.",
     "capa_ja_roteiro": "📌 This one is already no. {num} in your reading plan.",
     "capa_ja_avulso": "📌 This one is already in your standalone books.",
-    "capa_ja_desejo": "📌 This one is already on your wish list."
+    "capa_ja_desejo": "📌 This one is already on your wish list.",
+    "confirmar_idade": "To use AI reading, confirm your age in your FlipKin profile.\n{url}"
   },
   "conversa": {
     "quem_chave": "The key doesn't match.",

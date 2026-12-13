@@ -4,7 +4,7 @@
 // o trecho que a foto já traz marcado (grifo ou seleção do Kindle) e as palavras em dúvida no texto conferido.
 //
 // A FOTO NÃO É GUARDADA: nada aqui escreve em cache, service worker, IndexedDB ou localStorage, nem em log.
-import { aplicarArrasto, intervalo, moverPonta, palavrasEmOrdem, textoDoTrecho, TETO } from './leitura_foto.mjs?v=7f7ebda';
+import { aplicarArrasto, intervalo, moverPonta, palavrasEmOrdem, textoDoTrecho, TETO } from './leitura_foto.mjs?v=086265e';
 
 // ---------- Passos ----------
 export const PASSOS = Object.freeze(['foto', 'marcar', 'conferir']);
@@ -232,7 +232,7 @@ export function recorteDoTexto(linhas, largura, altura, margem = 0.04) {
 // O que vai à IA é o recorte da foto em volta do trecho marcado (com uma linha de margem), nunca a página inteira; sem marcação,
 // o texto lido; sem texto lido, a foto toda. Lado maior limitado, para o recorte ser leve (JPEG de poucas centenas de KB).
 export const IA_LADO_MAX = 1600;
-export const IA_ERROS = Object.freeze(['desligada', 'menor', 'consentimento', 'limite', 'teto', 'vazio', 'longa', 'leitura', 'rede', 'sessao']);
+export const IA_ERROS = Object.freeze(['desligada', 'menor', 'declaracao', 'consentimento', 'limite', 'teto', 'vazio', 'longa', 'leitura', 'rede', 'sessao']);
 export function recorteParaIA(linhas, marcadas, largura, altura) {
   const todas = palavrasEmOrdem(linhas || []).filter((p) => p.caixa);
   const alvo = todas.filter((p) => marcadas && marcadas.has(p.id));

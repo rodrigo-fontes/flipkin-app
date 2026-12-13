@@ -2633,6 +2633,10 @@
         "ad_moderacao": {
           "t": "Moderación de revisiones",
           "d": "Pedidos de las personas sobre el país del autor o la portada. Mantener deja el dato actual como está y cierra el pedido. Cambié marca el dato como corregido y también cierra el pedido; para cambiar el país, usa la búsqueda de obras y luego marca Cambié. La portada se cambia en el catálogo. La fecha de la columna Pedido en es cuando la persona lo pidió, y la decisión no la cambia. Los otros pedidos pendientes de la misma obra y del mismo tipo se cierran juntos."
+        },
+        "j_maioridade": {
+          "t": "Declaración de mayoría de edad",
+          "d": "Marca la casilla en Ajustes para confirmar tu edad antes de usar la lectura con IA. Al desmarcarla, se bloquea el acceso y se conserva la fecha de tu declaración."
         }
       },
       "abrir_admin": "Ayuda sobre las pestañas del panel",
@@ -3009,7 +3013,8 @@
         "longa": "El pasaje pasa de {max} caracteres, el máximo de la cita. Fotografía un trozo menor.",
         "leitura": "La IA no pudo leer ahora. Inténtalo de nuevo o haz otra foto. Si falló, la foto no se contó en el límite.",
         "rede": "Sin conexión ahora. La foto sigue aquí: inténtalo de nuevo.",
-        "sessao": "Tu sesión venció. Entra de nuevo e inténtalo otra vez."
+        "sessao": "Tu sesión venció. Entra de nuevo e inténtalo otra vez.",
+        "declaracao": "Confirma tu edad en Ajustes para usar la lectura con IA."
       },
       "limpar": "Borrar marcado",
       "titulo": "Cita por foto",
@@ -3060,7 +3065,8 @@
       "ia_local": "Solo en el aparato",
       "ia_fallback_limite": "El límite de lecturas por IA se acabó por hoy; usando la lectura del aparato.",
       "ia_fallback_geral": "La IA no pudo leer ahora; usando la lectura del aparato.",
-      "ia_fallback_menor": "La lectura por IA es solo para mayores de 18 años; usando la lectura del aparato."
+      "ia_fallback_menor": "La lectura por IA es solo para mayores de 18 años; usando la lectura del aparato.",
+      "ia_fallback_declaracao": "Confirma tu edad en Ajustes para usar la IA. Por ahora se usa la lectura del dispositivo."
     },
     "conexao": {
       "sim": "Conectado",
@@ -3173,6 +3179,12 @@
       "aceitar_voz": "Aceptar la voz",
       "aceitar_ia": "Aceptar la IA",
       "agora_nao": "Ahora no"
+    },
+    "maioridade": {
+      "declarar": "Declaro que tengo 18 años o más",
+      "ajuda": "Debes declarar tu edad para usar la lectura con IA. Al desmarcar la casilla, se bloquea el acceso y se conserva la fecha de la declaración.",
+      "falhou": "No se pudo actualizar tu declaración.",
+      "salvo": "Declaración actualizada"
     }
   },
   "avulso": {
@@ -3758,7 +3770,8 @@
     "capa_cancelada": "Listo, no guardé nada.",
     "capa_ja_roteiro": "📌 Este ya es el n.º {num} de tu plan de lectura.",
     "capa_ja_avulso": "📌 Este ya está en tus libros sueltos.",
-    "capa_ja_desejo": "📌 Este ya está en tu lista de deseos."
+    "capa_ja_desejo": "📌 Este ya está en tu lista de deseos.",
+    "confirmar_idade": "Para usar la lectura con IA, confirma tu edad en tu perfil de FlipKin.\n{url}"
   },
   "conversa": {
     "quem_chave": "La clave no coincide.",

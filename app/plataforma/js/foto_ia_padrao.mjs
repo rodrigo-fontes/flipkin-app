@@ -9,11 +9,17 @@ export function lembrarLocal(sim, armazem = globalThis.localStorage) { try { if 
 
 // r: a resposta de consentimentosDoBanco. Sem a declaração de maioridade (maior_declarado) não há IA, mesmo sem data de nascimento.
 export const ofereceIA = (r) => !!r && r.menor !== true && r.maior_declarado === true;
+export function motivoIaNaoOferecida(r) {
+  if (r?.menor === true) return 'menor';
+  if (r?.maior_declarado === false) return 'declaracao';
+  return 'rede';
+}
 export const aceitouIA = (r) => !!(r && r.recursos && r.recursos[RECURSO_FOTO_IA] && r.recursos[RECURSO_FOTO_IA].ativo === true);
 
 // A chave do aviso de "usando a leitura do aparelho" para o motivo da queda.
 export function chaveFallback(codigo) {
   if (codigo === 'limite' || codigo === 'teto') return 'app.cfoto.ia_fallback_limite';
+  if (codigo === 'declaracao') return 'app.cfoto.ia_fallback_declaracao';
   if (codigo === 'menor') return 'app.cfoto.ia_fallback_menor';
   return 'app.cfoto.ia_fallback_geral';
 }
