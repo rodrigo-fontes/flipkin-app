@@ -1822,6 +1822,8 @@
       "salto": "Son {paginas} páginas de una vez. Toca guardar otra vez para confirmar.",
       "registro_falhou": "No pude guardar en tu cuenta. Inténtalo de nuevo.",
       "status_nao": "Eso aún no se puede hacer desde aquí. Usa el bot o registra una lectura.",
+      "ja_a_ler": "Este libro ya está en Por leer.",
+      "volta_a_ler": "Un libro que ya empezaste no vuelve a Por leer desde aquí. Para deshacer el inicio, abre el Historial de lectura en la ficha del libro.",
       "prazo_passado": "Esa fecha ya pasó. Elige hoy o una fecha posterior.",
       "somente_leitura": "Por ahora la app solo lee producción. Guardar aquí valdrá después del cambio de bot, porque el bot actual aún rehace estos datos cada mañana."
     },

@@ -1822,6 +1822,8 @@
       "salto": "São {paginas} páginas de uma vez. Toque em salvar de novo para confirmar.",
       "registro_falhou": "Não consegui gravar na sua conta. Tente de novo.",
       "status_nao": "Isso ainda não dá para fazer por aqui. Use o bot ou registre uma leitura.",
+      "ja_a_ler": "Este livro já está em A ler.",
+      "volta_a_ler": "Um livro que já começou não volta para A ler por aqui. Para desfazer o início, abra o Histórico de leitura na ficha do livro.",
       "prazo_passado": "O prazo já passou. Escolha uma data de hoje em diante.",
       "somente_leitura": "Por enquanto o app só lê a produção. Gravar aqui vale depois da troca de bot, porque o bot atual ainda refaz estes dados toda manhã."
     },

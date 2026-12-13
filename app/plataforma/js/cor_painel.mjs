@@ -1,10 +1,10 @@
 // Painel "Outra cor" (#1470): seletor de cor próprio, no lugar do input type=color (que não abre no iPhone).
 // Hex editável, grade de 24 cores, quadrado de saturação/brilho e barra de matiz (role=slider), tudo em português claro.
 // Enquanto aberto, a prévia é LOCAL (só a fita e a amostra); nada é gravado até "OK" (e "Cancelar" descarta a prévia).
-import { t } from './textos.js?v=85b63fd';
-import { esc } from './ui.js?v=85b63fd';
-import { normalizarCor } from './cor_citacao.mjs?v=85b63fd';
-import { GRADE, hsvParaHex, hexParaHsv, teclaQuadrado, teclaMatiz, pontoQuadrado, pontoMatiz } from './cor_hsv.mjs?v=85b63fd';
+import { t } from './textos.js?v=b7c586d';
+import { esc } from './ui.js?v=b7c586d';
+import { normalizarCor } from './cor_citacao.mjs?v=b7c586d';
+import { GRADE, hsvParaHex, hexParaHsv, teclaQuadrado, teclaMatiz, pontoQuadrado, pontoMatiz } from './cor_hsv.mjs?v=b7c586d';
 
 const K = 'app.mural.cor_painel.';
 const HEX = /^#[0-9a-f]{6}$/i;

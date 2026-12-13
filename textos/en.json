@@ -1822,6 +1822,8 @@
       "salto": "That's {paginas} pages at once. Tap save again to confirm.",
       "registro_falhou": "I couldn’t save to your account. Try again.",
       "status_nao": "That can’t be done from here yet. Use the bot or log a reading.",
+      "ja_a_ler": "This book is already in To read.",
+      "volta_a_ler": "A book you've started can't go back to To read from here. To undo the start, open Reading history on the book's page.",
       "prazo_passado": "That deadline has already passed. Pick today or a later date.",
       "somente_leitura": "For now the app only reads production. Saving here will work after the bot switch, because the current bot still rebuilds this data every morning."
     },
