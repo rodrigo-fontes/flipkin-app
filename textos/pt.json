@@ -799,7 +799,8 @@
       },
       "lote_marcar": "MARCAR COMO",
       "lote_limpar": "Limpar",
-      "lote_feito": "{n} atualizados, {p} sem mudança"
+      "lote_feito": "{n} atualizados, {p} sem mudança",
+      "filtrar": "Filtrar por situação"
     },
     "estatisticas": {
       "titulo": "Estatísticas",
@@ -2296,11 +2297,11 @@
         },
         "e_busca": {
           "t": "Buscar",
-          "d": "Digite parte do título ou do autor. A busca encontra o livro com ou sem acentos."
+          "d": "Digite parte do título ou do autor. A busca encontra o livro com ou sem acentos. No celular, o botão + ao lado da busca adiciona um livro."
         },
         "e_filtros": {
           "t": "Filtros, vistas e ordem",
-          "d": "Os botões do alto filtram por situação: lendo, a ler, lidos, parados ou desejos. Você alterna entre capas e tabela e, na tabela, toca no título da coluna para ordenar."
+          "d": "No computador, os botões do alto filtram por situação. No celular, um seletor de uma linha (começa em Todos, com a contagem) abre a lista: lendo, a ler, lidos, parados ou desejos. No computador você alterna entre capas e tabela e, na tabela, toca no título da coluna para ordenar."
         },
         "e_desejo": {
           "t": "Lista de desejos",

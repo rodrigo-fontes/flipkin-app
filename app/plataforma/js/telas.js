@@ -1,28 +1,29 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=8102743';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=8102743';
-import * as D from './dados.js?v=8102743';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=8102743';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=8102743';
-import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=8102743';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=8102743';
-import { animacoesLigadas } from './animacoes.mjs?v=8102743';
-import { sonsLigados } from './sons.mjs?v=8102743';
-import { esc } from './ui.js?v=8102743';
-import { revisaoBloco } from './revisao.js?v=8102743';
-import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=8102743';
-export { cfFinoAberto } from './citacao_foto_tela.mjs?v=8102743';
-import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=8102743';
-import { avisoIaHtml, cfCabecalho, guiaHtml } from './citacao_foto_passos.mjs?v=8102743';
-import { logoHtml } from '../marca/logo.mjs?v=8102743';
-import { esperaTela } from './espera_tela.mjs?v=8102743';
-import { corpoEstatisticas } from './estatisticas_tela.mjs?v=8102743';
-import { resumoEstatisticas, resumoRetrospectiva } from './resumo_celular.mjs?v=8102743';
-import { menuMais } from './mais_menu.mjs?v=8102743';
-import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=8102743';
-import { normalizarCor } from './cor_citacao.mjs?v=8102743';
-import { seletorCorHtml } from './cor_citacao_tela.mjs?v=8102743';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=c2a1a9c';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=c2a1a9c';
+import * as D from './dados.js?v=c2a1a9c';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=c2a1a9c';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=c2a1a9c';
+import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=c2a1a9c';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=c2a1a9c';
+import { animacoesLigadas } from './animacoes.mjs?v=c2a1a9c';
+import { sonsLigados } from './sons.mjs?v=c2a1a9c';
+import { esc } from './ui.js?v=c2a1a9c';
+import { revisaoBloco } from './revisao.js?v=c2a1a9c';
+import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=c2a1a9c';
+export { cfFinoAberto } from './citacao_foto_tela.mjs?v=c2a1a9c';
+import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=c2a1a9c';
+import { avisoIaHtml, cfCabecalho, guiaHtml } from './citacao_foto_passos.mjs?v=c2a1a9c';
+import { logoHtml } from '../marca/logo.mjs?v=c2a1a9c';
+import { esperaTela } from './espera_tela.mjs?v=c2a1a9c';
+import { corpoEstatisticas } from './estatisticas_tela.mjs?v=c2a1a9c';
+import { resumoEstatisticas, resumoRetrospectiva } from './resumo_celular.mjs?v=c2a1a9c';
+import { menuMais } from './mais_menu.mjs?v=c2a1a9c';
+import { buscaComMais, seletorFiltro, legendaCapa } from './estante_celular.mjs?v=c2a1a9c';
+import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=c2a1a9c';
+import { normalizarCor } from './cor_citacao.mjs?v=c2a1a9c';
+import { seletorCorHtml } from './cor_citacao_tela.mjs?v=c2a1a9c';
 
 // #1324: o campo de data (ex.: "Quero terminar até") abre o seletor ao clique ou toque em qualquer ponto dele.
 // showPicker() pede o seletor nativo; sem ele (ou se o navegador recusar), o campo só ganha o foco, como antes. Rótulo e teclado não mudam.
@@ -36,14 +37,14 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const c = e.target && e.target.closest ? e.target.closest('input[type="date"].lcdin') : null;
   if (c && !c.disabled && !c.readOnly) abrirSeletorData(c);
 });
-import * as R from './roteiro_rascunho.mjs?v=8102743';
-import { LUGAR_OK } from './falha_codigo.mjs?v=8102743';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=8102743';
-import { ESPECIES } from '../../pets/especies.mjs?v=8102743';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=8102743';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=8102743';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=8102743';
-import { VERSAO_APP } from './versoes.mjs?v=8102743';
+import * as R from './roteiro_rascunho.mjs?v=c2a1a9c';
+import { LUGAR_OK } from './falha_codigo.mjs?v=c2a1a9c';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=c2a1a9c';
+import { ESPECIES } from '../../pets/especies.mjs?v=c2a1a9c';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=c2a1a9c';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=c2a1a9c';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=c2a1a9c';
+import { VERSAO_APP } from './versoes.mjs?v=c2a1a9c';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -576,17 +577,17 @@ export function painel(E, recebidos = 0) {
 const normalizarBuscaLivro = (texto) => texto.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 export function estante(E, { filtro = 'todos', busca = '', vista = 'capas', ordem = 'titulo', dir = 1, sel = [] } = {}) {
   const ls = D.todosLivros(E), c = D.contagem(E), q = normalizarBuscaLivro(busca);
-  const chips = ['todos', 'lido', 'lendo', 'a_ler', 'abandonado', 'desejo'];
+  const chips = ['todos', 'lido', 'lendo', 'a_ler', 'abandonado', 'desejo'], cel = forma !== 'web';
   const mostrar = (filtro === 'desejo' ? E.desejos.map((l) => ({ ...l, status: 'desejo' })) : ls.filter((l) => filtro === 'todos' || l.status === filtro)).filter((l) => !q || normalizarBuscaLivro(l.titulo + ' ' + l.autor).includes(q));
   return topo(E, t('app.estante.titulo'), t('app.estante.sub', { n: num(c.todos), lidos: num(c.lido) })) + `<div class="miolo">
-    ${E.fonte === 'banco' ? `<button class="btn sm sec" data-acao="bib_abrir">${ico('adicionar', 'currentColor')}${esc(t('app.biblioteca.adicionar'))}</button>` : ''}
-    <label class="busca">${icone('estante', '#c9c2ff')}<input data-campo="busca" placeholder="${esc(t('app.estante.buscar'))}" value="${esc(busca)}" autocomplete="off"></label>
+    ${cel ? buscaComMais({ busca, iconeBusca: icone('estante', '#c9c2ff'), iconeMais: icone('adicionar', 'currentColor'), comConta: E.fonte === 'banco' }) : `${E.fonte === 'banco' ? `<button class="btn sm sec" data-acao="bib_abrir">${ico('adicionar', 'currentColor')}${esc(t('app.biblioteca.adicionar'))}</button>` : ''}
+    <label class="busca">${icone('estante', '#c9c2ff')}<input data-campo="busca" placeholder="${esc(t('app.estante.buscar'))}" value="${esc(busca)}" autocomplete="off"></label>`}
     <div class="busca-livros-resultados">
-    <div class="filtros"><div class="chips">${chips.map((k) => `<button class="chip" aria-pressed="${filtro === k}" data-acao="filtro" data-arg="${k}">${esc(t('app.estante.filtro.' + k))} ${num(c[k])}</button>`).join('')}</div>
-    ${forma === 'web' ? `<div class="seg vistas">${['capas', 'tabela'].map((k) => `<button aria-pressed="${vista === k}" data-acao="vista" data-arg="${k}">${esc(t('app.estante.vista_' + k))}</button>`).join('')}</div>` : ''}</div>
+    ${cel ? seletorFiltro(filtro, c) : `<div class="filtros"><div class="chips">${chips.map((k) => `<button class="chip" aria-pressed="${filtro === k}" data-acao="filtro" data-arg="${k}">${esc(t('app.estante.filtro.' + k))} ${num(c[k])}</button>`).join('')}</div>
+    ${forma === 'web' ? `<div class="seg vistas">${['capas', 'tabela'].map((k) => `<button aria-pressed="${vista === k}" data-acao="vista" data-arg="${k}">${esc(t('app.estante.vista_' + k))}</button>`).join('')}</div>` : ''}</div>`}
     ${filtro === 'desejo' && E.fonte === 'banco' ? `<div class="linha" style="gap:8px;margin:8px 0"><input class="lcdin" data-campo="desejo_titulo" aria-label="${esc(t('app.desejos.placeholder'))}" maxlength="200" style="flex:1" placeholder="${esc(t('app.desejos.placeholder'))}" autocomplete="off"><button class="btn sm" data-acao="desejo_add">${esc(t('app.desejos.adicionar'))}</button></div>` : ''}
     ${!mostrar.length ? vazio('estante', '#8f82ff', t('app.estante.vazio')) : forma === 'web' && vista === 'tabela' ? tabelaEstante(E, mostrar, ordem, dir, sel)
-      : `<div class="capas">${mostrar.map((l) => `<button class="capa" data-acao="livro" data-arg="${l.livro_id}" aria-label="${esc(l.titulo + (l.autor ? ' — ' + l.autor : ''))}"><div class="c${capaReal(l) ? ' com-foto' : ''}" style="background:${corDe(l.livro_id)}">${capaImg(l)}${capaTexto(l)}${l.status === 'lendo' ? `<i class="prog" style="width:${Math.round((l.progresso || 0) * 100)}%"></i>` : ''}</div>${selo(l)}<span class="dica" aria-hidden="true"><b>${esc(l.titulo.toUpperCase())}</b>${l.autor ? `<i>${esc(l.autor)}</i>` : ''}</span></button>`).join('')}</div>${mostrar.some(capaReal) ? `<p class="fraco credito-capas">${esc(t('app.capas.credito'))} <a href="https://openlibrary.org" target="_blank" rel="noopener noreferrer">Open Library</a></p>` : ''}`}
+      : `<div class="capas${cel ? ' capas-cel' : ''}">${mostrar.map((l) => `<button class="capa" data-acao="livro" data-arg="${l.livro_id}" aria-label="${esc(l.titulo + (l.autor ? ' — ' + l.autor : ''))}"><div class="c${capaReal(l) ? ' com-foto' : ''}" style="background:${corDe(l.livro_id)}">${capaImg(l)}${capaTexto(l)}${l.status === 'lendo' ? `<i class="prog" style="width:${Math.round((l.progresso || 0) * 100)}%"></i>` : ''}</div>${cel ? legendaCapa(l, selo(l)) : selo(l)}<span class="dica" aria-hidden="true"><b>${esc(l.titulo.toUpperCase())}</b>${l.autor ? `<i>${esc(l.autor)}</i>` : ''}</span></button>`).join('')}</div>${mostrar.some(capaReal) ? `<p class="fraco credito-capas">${esc(t('app.capas.credito'))} <a href="https://openlibrary.org" target="_blank" rel="noopener noreferrer">Open Library</a></p>` : ''}`}
     </div>
   </div>`;
 }

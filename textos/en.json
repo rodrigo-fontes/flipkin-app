@@ -799,7 +799,8 @@
       },
       "lote_marcar": "MARK AS",
       "lote_limpar": "Clear",
-      "lote_feito": "{n} updated, {p} unchanged"
+      "lote_feito": "{n} updated, {p} unchanged",
+      "filtrar": "Filter by status"
     },
     "estatisticas": {
       "titulo": "Statistics",
@@ -2296,11 +2297,11 @@
         },
         "e_busca": {
           "t": "Search",
-          "d": "Type part of the title or author. Search finds the book with or without accents."
+          "d": "Type part of the title or author. Search finds the book with or without accents. On a phone, the + button next to the search adds a book."
         },
         "e_filtros": {
           "t": "Filters, views and order",
-          "d": "The buttons at the top filter by status: reading, to read, read, abandoned or wishlist. You switch between covers and table and, in the table, tap a column title to sort."
+          "d": "On a computer, the buttons at the top filter by status. On a phone, a one-line selector (it starts at All, with the count) opens the list: reading, to read, read, abandoned or wishlist. On a computer you switch between covers and table and, in the table, tap a column title to sort."
         },
         "e_desejo": {
           "t": "Wishlist",

@@ -1798,6 +1798,24 @@ details>summary{min-height:44px;box-sizing:border-box;display:flex;align-items:c
   .miolo.painel .lendo-agora .forte{font-size:18px}
 }
 
+/* Estante no celular (#1631): busca com "+", seletor de filtro e capas com legenda embaixo; o computador não muda */
+.est-busca-linha{display:flex;align-items:center;gap:8px}
+.est-busca-linha .busca{flex:1 1 auto;min-width:0}
+.est-mais{flex:none;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:0;border-radius:12px;background:var(--am);color:var(--noite);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.est-mais svg{width:20px;height:20px;shape-rendering:crispEdges}
+.est-mais:focus-visible,.est-filtro select:focus-visible{outline:3px solid var(--am);outline-offset:2px}
+.est-filtro{display:block}
+.est-filtro select{width:100%;height:44px;min-height:44px;box-sizing:border-box;padding:0 12px;border:0;border-radius:12px;background:rgba(255,255,255,.08);color:#fff;font:600 15px var(--corpo)}
+.est-filtro select option{color:#1d1b3a;background:#fff}
+.capas-cel{gap:14px 10px;align-items:start}
+.capas-cel .capa{max-width:none;text-align:left}
+.capas-cel .capa .capa-texto{font-size:11px;padding:3px 4px}.capas-cel .capa-texto em{font-size:11px}
+.capas-cel .capa-leg{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:6px;min-width:0}
+.capas-cel .capa-leg b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;font:600 12px/1.25 var(--corpo);color:#fff}
+.capas-cel .capa-leg .selo{position:static;font-size:11px;padding:2px 6px;max-width:100%;box-sizing:border-box}
+.capas-cel .capa .c{max-width:none}
+.capas-cel{margin-top:6px}
+
 /* Resumo de Números e Retrospectiva no celular (#1633) */
 .cel-heroi{padding:18px 16px;gap:6px}
 .cel-heroi .est-grande{font-size:56px;overflow-wrap:anywhere}
