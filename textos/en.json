@@ -2104,7 +2104,10 @@
       "foto_ia_gratuita_t": "Photo quotes read by AI",
       "foto_ia_gratuita_d": "AI reads the crop of the quote photo, up to 5 a day. Only for people 18 or older.",
       "foto_ia_gratuita_texto": "Only the crop of the photo around the passage is sent to Google (Gemini, free service) to read the quote. In that service Google may use the content to improve its products, including human review. FlipKin does not keep the photo. It is only for people 18 or older and is separate from the voice consent. Without it, reading happens on your device only.",
-      "apaga_foto_ia_gratuita": "AI stops reading photos; reading happens on your device only. Voice does not change. FlipKin did not keep the photo, so there is nothing to delete."
+      "apaga_foto_ia_gratuita": "AI stops reading photos; reading happens on your device only. Voice does not change. FlipKin did not keep the photo, so there is nothing to delete.",
+      "maior_motivo": "To turn this on, declare that you are over 18.",
+      "maior_ir": "Go to the declaration",
+      "sem_dados": "Your consents are still loading. Try again in a moment."
     },
     "aviso": {
       "titulo": "Notices",
@@ -2469,7 +2472,7 @@
         },
         "j_recursos": {
           "t": "Optional features",
-          "d": "Each switch turns a feature on or off: AI questions, voice chat, pet memory and a pet that knows your reading. Tapping opens a text saying what leaves the app and to whom; it only turns on after your consent. Turning off takes effect at once and, where the feature had saved something, deletes it."
+          "d": "Each switch turns a feature on or off: AI questions, voice chat, pet memory and a pet that knows your reading. Tapping opens a text saying what leaves the app and to whom; it only turns on after your consent. Turning off takes effect at once and, where the feature had saved something, deletes it. The photo-quote AI switch only turns on after you declare you are over 18; without that, the reason appears just below, with a Go to the declaration button."
         },
         "j_animacoes": {
           "t": "Animations",
@@ -2569,7 +2572,7 @@
         },
         "u_foto": {
           "t": "Step 1: the photo",
-          "d": "The first time, three cards show the steps (Photo, Mark the passage, Check); tap Got it to start. The [?] at the top of the step reopens the guide. Tap Take photo or Gallery: the photo is not kept anywhere. If the page already has a highlighted passage or a Kindle selection, it comes marked. If the reading is poor, a notice appears: tap New photo (page straight, close up, no glare) or Try with AI. The AI reads the marked passage by default, up to 5 quotes a day, only for people 18 or older. The first time, the Read the quote with AI? screen explains: only the crop of the passage goes to Google (a free service that may use the content to improve its products, including human review); keep fingers, background and names out. Without consent, tap Accept AI (consent is a separate step; then you send the crop) or Not now (reads only on your device, sending nothing, and the question does not come back by itself). You can withdraw the consent in Settings, without affecting voice. If the AI fails or the daily limit is over, the app uses the device reading and tells you."
+          "d": "The first time, three cards show the steps (Photo, Mark the passage, Check); tap Got it to start. The [?] at the top of the step reopens the guide. Tap Take photo or Gallery: the photo is not kept anywhere. If the page already has a highlighted passage or a Kindle selection, it comes marked. If the reading is poor, a notice appears: tap New photo (page straight, close up, no glare) or Try with AI. Reading on the device is the default; when you tap Check, the notice always asks whether you want the AI (up to 5 quotes a day, only for people 18 or older), and nothing leaves without your tap: Use AI or On the device only. The first time, the Read the quote with AI? screen explains: only the crop of the passage goes to Google (a free service that may use the content to improve its products, including human review); keep fingers, background and names out. Without consent, tap Accept AI (consent is a separate step; then tap Use AI to send the crop) or On the device only (reads only on your device, sending nothing). You can withdraw the consent in Settings, without affecting voice. If the AI fails or the daily limit is over, the app uses the device reading and tells you. While the photo is read, a wait indicator shows the step as text (Preparing image, Interpreting text, Done), with no percentage. If something fails, the wait ends at once and the Try again button lets you pick the photo again."
         },
         "u_marcar": {
           "t": "Step 2: mark",
@@ -2974,8 +2977,6 @@
       "grifo_dica": "If the passage is already highlighted or selected on the Kindle, it comes marked.",
       "tirar": "Take photo",
       "galeria": "Gallery",
-      "carregando": "Getting the reader ready…",
-      "lendo": "Reading the photo on your device… {pct}%",
       "foto_alt": "Photo with the words that were read. To mark without dragging, use the word list.",
       "marcar_dica": "Press and hold a word, then drag.",
       "lista": "Prefer tapping the words?",
@@ -3087,7 +3088,15 @@
       "ia_fallback_limite": "The AI reading limit is over for today; using the device reading.",
       "ia_fallback_geral": "The AI could not read right now; using the device reading.",
       "ia_fallback_menor": "AI reading is only for people 18 or older; using the device reading.",
-      "ia_fallback_declaracao": "Confirm your age in Settings to use AI. Using on-device reading for now."
+      "ia_fallback_declaracao": "Confirm your age in Settings to use AI. Using on-device reading for now.",
+      "etapa": {
+        "preparando": "Preparing image…",
+        "interpretando": "Interpreting text…",
+        "concluido": "Done"
+      },
+      "tentar_de_novo": "Try again",
+      "ia_usar": "Use AI",
+      "ia_so_aparelho": "On the device only"
     },
     "conexao": {
       "sim": "Connected",

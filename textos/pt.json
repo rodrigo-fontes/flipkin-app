@@ -2104,7 +2104,10 @@
       "foto_ia_gratuita_t": "Citação por foto com IA",
       "foto_ia_gratuita_d": "A IA lê o recorte da foto da citação, até 5 por dia. Só para maiores de 18 anos.",
       "foto_ia_gratuita_texto": "É enviado ao Google (Gemini, serviço gratuito) só o recorte da foto em volta do trecho, para ler a citação. Nesse serviço o Google pode usar o conteúdo para melhorar seus produtos, inclusive com revisão humana. O FlipKin não guarda a foto. Vale só para maiores de 18 anos e é separado do aceite da voz. Sem este aceite, a leitura é só no aparelho.",
-      "apaga_foto_ia_gratuita": "A IA deixa de ler fotos; a leitura passa a ser só no aparelho. A voz não muda. O FlipKin não guardava a foto, então não há o que apagar."
+      "apaga_foto_ia_gratuita": "A IA deixa de ler fotos; a leitura passa a ser só no aparelho. A voz não muda. O FlipKin não guardava a foto, então não há o que apagar.",
+      "maior_motivo": "Para ligar, declare que tem mais de 18 anos.",
+      "maior_ir": "Ir para a declaração",
+      "sem_dados": "Seus aceites ainda estão carregando. Tente de novo em instantes."
     },
     "aviso": {
       "titulo": "Avisos",
@@ -2469,7 +2472,7 @@
         },
         "j_recursos": {
           "t": "Recursos opcionais",
-          "d": "Cada interruptor liga ou desliga um recurso: perguntas com IA, conversa por voz, memória do pet e pet que conhece suas leituras. Tocar abre um texto que diz o que sai do app e para quem; só liga depois do seu aceite. Desligar vale na hora e, onde o recurso guardava algo, apaga o que tinha guardado."
+          "d": "Cada interruptor liga ou desliga um recurso: perguntas com IA, conversa por voz, memória do pet e pet que conhece suas leituras. Tocar abre um texto que diz o que sai do app e para quem; só liga depois do seu aceite. Desligar vale na hora e, onde o recurso guardava algo, apaga o que tinha guardado. O interruptor da citação por foto com IA só liga depois de você declarar que tem mais de 18 anos; sem isso, o motivo aparece logo abaixo, com o botão Ir para a declaração."
         },
         "j_animacoes": {
           "t": "Animações",
@@ -2569,7 +2572,7 @@
         },
         "u_foto": {
           "t": "Passo 1: a foto",
-          "d": "Na primeira vez, três cartões mostram os passos (Foto, Marque o trecho, Confira); toque em Entendi para começar. O [?] no alto do passo reabre o guia. Toque em Tirar foto ou Galeria: a foto não fica guardada em lugar nenhum. Se a página já tiver um trecho grifado ou selecionado no Kindle, ele já vem marcado. Se a leitura ficar ruim, aparece um aviso: toque em Nova foto (página reta, de perto, sem reflexo) ou em Tentar com a IA. A IA lê o trecho marcado por padrão, até 5 citações por dia, só para maiores de 18 anos. Na primeira vez, a tela Ler a citação com IA? explica: vai só o recorte do trecho ao Google (serviço gratuito, que pode usar o conteúdo para melhorar seus produtos, inclusive com revisão humana); evite dedos, fundo e nomes. Sem o aceite, toque em Aceitar a IA (o aceite é um passo à parte; depois você envia o recorte) ou em Agora não (lê só no aparelho, sem enviar nada, e a pergunta não volta sozinha). Você pode retirar o aceite em Ajustes, sem afetar a voz. Se a IA falhar ou o limite do dia acabar, o app usa a leitura do aparelho e avisa."
+          "d": "Na primeira vez, três cartões mostram os passos (Foto, Marque o trecho, Confira); toque em Entendi para começar. O [?] no alto do passo reabre o guia. Toque em Tirar foto ou Galeria: a foto não fica guardada em lugar nenhum. Se a página já tiver um trecho grifado ou selecionado no Kindle, ele já vem marcado. Se a leitura ficar ruim, aparece um aviso: toque em Nova foto (página reta, de perto, sem reflexo) ou em Tentar com a IA. A leitura no aparelho é o padrão; ao tocar em Conferir, o aviso pergunta sempre se você quer a IA (até 5 citações por dia, só para maiores de 18 anos), e nada sai sem o seu toque: Usar a IA ou Só no aparelho. Na primeira vez, a tela Ler a citação com IA? explica: vai só o recorte do trecho ao Google (serviço gratuito, que pode usar o conteúdo para melhorar seus produtos, inclusive com revisão humana); evite dedos, fundo e nomes. Sem o aceite, toque em Aceitar a IA (o aceite é um passo à parte; depois você toca em Usar a IA para enviar o recorte) ou em Só no aparelho (lê só no aparelho, sem enviar nada). Você pode retirar o aceite em Ajustes, sem afetar a voz. Se a IA falhar ou o limite do dia acabar, o app usa a leitura do aparelho e avisa. Enquanto a foto é lida, aparece a espera com a etapa em texto (Preparando imagem, Interpretando texto, Concluído), sem porcentagem. Se der erro, a espera some na hora e o botão Tentar de novo deixa escolher a foto outra vez."
         },
         "u_marcar": {
           "t": "Passo 2: marcar",
@@ -2974,8 +2977,6 @@
       "grifo_dica": "Se o trecho já estiver grifado ou selecionado no Kindle, ele já vem marcado.",
       "tirar": "Tirar foto",
       "galeria": "Galeria",
-      "carregando": "Preparando a leitura…",
-      "lendo": "Lendo a foto no aparelho… {pct}%",
       "foto_alt": "Foto com as palavras lidas. Para marcar sem arrastar, use a lista de palavras.",
       "marcar_dica": "Segure numa palavra e arraste.",
       "lista": "Prefere tocar nas palavras?",
@@ -3087,7 +3088,15 @@
       "ia_fallback_limite": "O limite de leituras por IA acabou por hoje; usando a leitura do aparelho.",
       "ia_fallback_geral": "A IA não conseguiu ler agora; usando a leitura do aparelho.",
       "ia_fallback_menor": "A leitura por IA é só para maiores de 18 anos; usando a leitura do aparelho.",
-      "ia_fallback_declaracao": "Confirme sua idade em Ajustes para usar a IA. Usando a leitura do aparelho por enquanto."
+      "ia_fallback_declaracao": "Confirme sua idade em Ajustes para usar a IA. Usando a leitura do aparelho por enquanto.",
+      "etapa": {
+        "preparando": "Preparando imagem…",
+        "interpretando": "Interpretando texto…",
+        "concluido": "Concluído"
+      },
+      "tentar_de_novo": "Tentar de novo",
+      "ia_usar": "Usar a IA",
+      "ia_so_aparelho": "Só no aparelho"
     },
     "conexao": {
       "sim": "Conectado",

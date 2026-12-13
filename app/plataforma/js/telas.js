@@ -1,26 +1,26 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=b167494';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=b167494';
-import * as D from './dados.js?v=b167494';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=b167494';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=b167494';
-import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=b167494';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=b167494';
-import { animacoesLigadas } from './animacoes.mjs?v=b167494';
-import { sonsLigados } from './sons.mjs?v=b167494';
-import { esc } from './ui.js?v=b167494';
-import { revisaoBloco } from './revisao.js?v=b167494';
-import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=b167494';
-export { cfFinoAberto } from './citacao_foto_tela.mjs?v=b167494';
-import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=b167494';
-import { avisoIaHtml, cfCabecalho, guiaHtml } from './citacao_foto_passos.mjs?v=b167494';
-import { logoHtml } from '../marca/logo.mjs?v=b167494';
-import { esperaTela } from './espera_tela.mjs?v=b167494';
-import { menuMais } from './mais_menu.mjs?v=b167494';
-import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=b167494';
-import { normalizarCor } from './cor_citacao.mjs?v=b167494';
-import { seletorCorHtml } from './cor_citacao_tela.mjs?v=b167494';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=3e4ac52';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=3e4ac52';
+import * as D from './dados.js?v=3e4ac52';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=3e4ac52';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=3e4ac52';
+import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=3e4ac52';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=3e4ac52';
+import { animacoesLigadas } from './animacoes.mjs?v=3e4ac52';
+import { sonsLigados } from './sons.mjs?v=3e4ac52';
+import { esc } from './ui.js?v=3e4ac52';
+import { revisaoBloco } from './revisao.js?v=3e4ac52';
+import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=3e4ac52';
+export { cfFinoAberto } from './citacao_foto_tela.mjs?v=3e4ac52';
+import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=3e4ac52';
+import { avisoIaHtml, cfCabecalho, guiaHtml } from './citacao_foto_passos.mjs?v=3e4ac52';
+import { logoHtml } from '../marca/logo.mjs?v=3e4ac52';
+import { esperaTela } from './espera_tela.mjs?v=3e4ac52';
+import { menuMais } from './mais_menu.mjs?v=3e4ac52';
+import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=3e4ac52';
+import { normalizarCor } from './cor_citacao.mjs?v=3e4ac52';
+import { seletorCorHtml } from './cor_citacao_tela.mjs?v=3e4ac52';
 
 // #1324: o campo de data (ex.: "Quero terminar até") abre o seletor ao clique ou toque em qualquer ponto dele.
 // showPicker() pede o seletor nativo; sem ele (ou se o navegador recusar), o campo só ganha o foco, como antes. Rótulo e teclado não mudam.
@@ -34,14 +34,14 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const c = e.target && e.target.closest ? e.target.closest('input[type="date"].lcdin') : null;
   if (c && !c.disabled && !c.readOnly) abrirSeletorData(c);
 });
-import * as R from './roteiro_rascunho.mjs?v=b167494';
-import { LUGAR_OK } from './falha_codigo.mjs?v=b167494';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=b167494';
-import { ESPECIES } from '../../pets/especies.mjs?v=b167494';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=b167494';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=b167494';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=b167494';
-import { VERSAO_APP } from './versoes.mjs?v=b167494';
+import * as R from './roteiro_rascunho.mjs?v=3e4ac52';
+import { LUGAR_OK } from './falha_codigo.mjs?v=3e4ac52';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=3e4ac52';
+import { ESPECIES } from '../../pets/especies.mjs?v=3e4ac52';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=3e4ac52';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=3e4ac52';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=3e4ac52';
+import { VERSAO_APP } from './versoes.mjs?v=3e4ac52';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -98,8 +98,10 @@ function cartaoRecursos() {
     : !aceites ? `<p class="fraco">${esc(t('app.recursos.carregando'))}</p>`
     : RECURSOS_OPCIONAIS.map((k) => {
       const r = aceites.recursos[k] || {}, ativo = r.ativo === true, trava = aceites.menor === true && !ativo || (k === 'foto_ia_gratuita' && aceites.maior_declarado === false && !ativo);
+      const semMaior = k === 'foto_ia_gratuita' && aceites.maior_declarado === false && !ativo && aceites.menor !== true;
       const estado = ativo ? t('app.recursos.ligado_desde', { data: dataCurta(r.dado_em) }) : r.precisa_renovar ? t('app.recursos.renovar') : t('app.recursos.desligado');
-      return `<button class="aj-linha${destaqueAceite === k ? ' aj-destaque' : ''}" id="aceite_${k}" role="switch" aria-checked="${ativo}" data-acao="aceite_abrir" data-arg="${k}"${destaqueAceite === k ? ` data-ligue="${esc(t('app.recursos.ligue_aqui'))}"` : ''}${trava ? ' disabled' : ''}>${ico(ICONE_RECURSO[k], '#c9c2ff')}<span class="aj-txt"><b>${esc(t('app.recursos.' + k + '_t'))}</b><small>${esc(t('app.recursos.' + k + '_d'))}</small><small>${esc(estado)}</small></span><span class="sw" aria-hidden="true"><i></i></span></button>`;
+      return `<button class="aj-linha${destaqueAceite === k ? ' aj-destaque' : ''}" id="aceite_${k}" role="switch" aria-checked="${ativo}" data-acao="aceite_abrir" data-arg="${k}"${destaqueAceite === k ? ` data-ligue="${esc(t('app.recursos.ligue_aqui'))}"` : ''}${trava ? ' disabled' : ''}${semMaior ? ' aria-describedby="aceiteMaiorMotivo"' : ''}>${ico(ICONE_RECURSO[k], '#c9c2ff')}<span class="aj-txt"><b>${esc(t('app.recursos.' + k + '_t'))}</b><small>${esc(t('app.recursos.' + k + '_d'))}</small><small>${esc(estado)}</small></span><span class="sw" aria-hidden="true"><i></i></span></button>`
+        + (semMaior ? `<p class="fraco" id="aceiteMaiorMotivo" role="status">${esc(t('app.recursos.maior_motivo'))} <button type="button" class="btn discreto sm" data-acao="maior_ir">${esc(t('app.recursos.maior_ir'))}</button></p>` : '');
     }).join('') + (aceites.menor ? `<p class="fraco">${esc(t('app.recursos.menor'))}</p>` : '');
   return `<section class="cartao aj-lista" id="cartaoRecursos">${destaqueAceite ? `<p class="so-leitor" aria-live="polite">${esc(t('app.recursos.ligue_aviso'))}</p>` : ''}<p class="rot">${esc(t('app.recursos.titulo'))}</p><p class="fraco">${esc(t('app.recursos.intro'))}</p>${corpo}<p class="fraco">${esc(t('app.recursos.rodape_telegram'))}</p></section>`;
 }
@@ -1472,11 +1474,11 @@ export function citacaoFoto(E, nova, livros) {
   const seletor = `<label class="campo"><span class="rot">${esc(t('app.nova.livro'))}</span><select class="lcdin" data-campo="nova_livro">${livros.map((l) => `<option value="${l.livro_id}" ${l.livro_id === nova.livro ? 'selected' : ''}>${esc(l.titulo)}</option>`).join('')}</select></label>`;
   const comIA = cf.temFoto && ['ruim', 'vazia', 'leitor'].includes(cf.erro);   // a foto ainda está na memória: a IA pode tentar
   const msg = cf.erro ? t('app.cfoto.erro_' + (['ruim', 'vazia', 'leitor', 'imagem', 'grande'].includes(cf.erro) ? cf.erro : 'leitor')) : '';
-  const erro = cf.erro ? `<div class="voz-caixa erro cf-erro" role="alert"><p>${esc(msg)}</p>${cf.passo === 'foto' && comIA ? `<div class="voz-botoes">${iaBotao()}</div>` : ''}</div>` : '';
+  const erro = cf.erro ? `<div class="voz-caixa erro cf-erro" role="alert"><p>${esc(msg)}</p>${cf.passo === 'foto' ? `<div class="voz-botoes"><label class="btn sm cf-arquivo"><input type="file" accept="image/*" data-campo="cf_arquivo">${esc(t('app.cfoto.tentar_de_novo'))}</label>${comIA ? iaBotao() : ''}</div>` : ''}</div>` : '';
   if (cf.ia) return iaTela(cf);
   if (cf.guia != null) return guiaHtml(cf.guia, t('app.ajuda.item.' + ['u_foto', 'u_marcar', 'u_conferir'][cf.guia] + '.d', varsAjuda()));   // o guia da primeira visita (#1443); o [?] o reabre
   if (cf.passo === 'foto') {
-    const lendo = cf.lendo ? `<p class="cf-lendo" role="status" aria-live="polite"><span class="voz-ponto" aria-hidden="true"></span>${esc(cf.progresso > 0 ? t('app.cfoto.lendo', { pct: num(Math.round(cf.progresso * 100)) }) : t('app.cfoto.carregando'))}</p>` : '';
+    const lendo = cf.lendo ? `<div class="cf-lendo" aria-live="polite">${esperaFk(t('app.cfoto.etapa.' + (['interpretando', 'concluido'].includes(cf.etapa) ? cf.etapa : 'preparando')))}</div>` : '';
     return `<div class="cf cf-passo-foto">${passoCf(1, 'titulo')}<div class="cf-meio">${seletor}
       <p class="fraco">${esc(t('app.cfoto.foto_texto'))}</p><p class="fraco">${esc(t('app.cfoto.grifo_dica'))}</p>
       ${erro}${lendo}</div>

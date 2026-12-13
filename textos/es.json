@@ -2104,7 +2104,10 @@
       "foto_ia_gratuita_t": "Cita por foto con IA",
       "foto_ia_gratuita_d": "La IA lee el recorte de la foto de la cita, hasta 5 por día. Solo para mayores de 18 años.",
       "foto_ia_gratuita_texto": "Solo se envía a Google (Gemini, servicio gratuito) el recorte de la foto alrededor del pasaje, para leer la cita. En ese servicio Google puede usar el contenido para mejorar sus productos, incluida la revisión humana. FlipKin no guarda la foto. Es solo para mayores de 18 años y es independiente de la aceptación de la voz. Sin ella, la lectura es solo en tu aparato.",
-      "apaga_foto_ia_gratuita": "La IA deja de leer fotos; la lectura pasa a ser solo en el aparato. La voz no cambia. FlipKin no guardaba la foto, así que no hay nada que borrar."
+      "apaga_foto_ia_gratuita": "La IA deja de leer fotos; la lectura pasa a ser solo en el aparato. La voz no cambia. FlipKin no guardaba la foto, así que no hay nada que borrar.",
+      "maior_motivo": "Para activarlo, declara que tienes más de 18 años.",
+      "maior_ir": "Ir a la declaración",
+      "sem_dados": "Tus consentimientos aún se están cargando. Inténtalo de nuevo en un momento."
     },
     "aviso": {
       "titulo": "Avisos",
@@ -2469,7 +2472,7 @@
         },
         "j_recursos": {
           "t": "Funciones opcionales",
-          "d": "Cada interruptor activa o apaga una función: preguntas con IA, conversación por voz, memoria de la mascota y mascota que conoce tus lecturas. Al tocar se abre un texto que dice qué sale de la app y a dónde va; solo se activa después de tu consentimiento. Apagar vale al instante y, donde la función guardaba algo, lo borra."
+          "d": "Cada interruptor activa o apaga una función: preguntas con IA, conversación por voz, memoria de la mascota y mascota que conoce tus lecturas. Al tocar se abre un texto que dice qué sale de la app y a dónde va; solo se activa después de tu consentimiento. Apagar vale al instante y, donde la función guardaba algo, lo borra. El interruptor de la cita por foto con IA solo se activa después de declarar que tienes más de 18 años; si no, el motivo aparece justo debajo, con el botón Ir a la declaración."
         },
         "j_animacoes": {
           "t": "Animaciones",
@@ -2569,7 +2572,7 @@
         },
         "u_foto": {
           "t": "Paso 1: la foto",
-          "d": "La primera vez, tres tarjetas muestran los pasos (Foto, Marca el pasaje, Revisa); toca Entendido para empezar. El [?] arriba del paso reabre la guía. Toca Hacer foto o Galería: la foto no se guarda en ningún lugar. Si la página ya tiene un pasaje subrayado o una selección de Kindle, ya viene marcado. Si la lectura queda mala, aparece un aviso: toca Nueva foto (página recta, de cerca, sin reflejo) o Probar con la IA. La IA lee el pasaje marcado por defecto, hasta 5 citas por día, solo para mayores de 18 años. La primera vez, la pantalla ¿Leer la cita con IA? explica: solo va a Google el recorte del pasaje (servicio gratuito que puede usar el contenido para mejorar sus productos, incluida la revisión humana); evita dedos, fondo y nombres. Sin la aceptación, toca Aceptar la IA (la aceptación es un paso aparte; luego envías el recorte) o Ahora no (lee solo en tu aparato, sin enviar nada, y la pregunta no vuelve sola). Puedes retirar la aceptación en Ajustes, sin afectar la voz. Si la IA falla o el límite del día se acaba, la app usa la lectura del aparato y te avisa."
+          "d": "La primera vez, tres tarjetas muestran los pasos (Foto, Marca el pasaje, Revisa); toca Entendido para empezar. El [?] arriba del paso reabre la guía. Toca Hacer foto o Galería: la foto no se guarda en ningún lugar. Si la página ya tiene un pasaje subrayado o una selección de Kindle, ya viene marcado. Si la lectura queda mala, aparece un aviso: toca Nueva foto (página recta, de cerca, sin reflejo) o Probar con la IA. La lectura en el aparato es la predeterminada; al tocar Revisar, el aviso siempre pregunta si quieres la IA (hasta 5 citas por día, solo para mayores de 18 años), y nada sale sin tu toque: Usar la IA o Solo en el aparato. La primera vez, la pantalla ¿Leer la cita con IA? explica: solo va a Google el recorte del pasaje (servicio gratuito que puede usar el contenido para mejorar sus productos, incluida la revisión humana); evita dedos, fondo y nombres. Sin la aceptación, toca Aceptar la IA (la aceptación es un paso aparte; luego tocas Usar la IA para enviar el recorte) o Solo en el aparato (lee solo en tu aparato, sin enviar nada). Puedes retirar la aceptación en Ajustes, sin afectar la voz. Si la IA falla o el límite del día se acaba, la app usa la lectura del aparato y te avisa. Mientras se lee la foto, aparece la espera con la etapa en texto (Preparando imagen, Interpretando texto, Listo), sin porcentaje. Si falla, la espera termina al instante y el botón Intentar de nuevo permite elegir la foto otra vez."
         },
         "u_marcar": {
           "t": "Paso 2: marcar",
@@ -2974,8 +2977,6 @@
       "grifo_dica": "Si el fragmento ya está subrayado o seleccionado en el Kindle, ya viene marcado.",
       "tirar": "Hacer foto",
       "galeria": "Galería",
-      "carregando": "Preparando la lectura…",
-      "lendo": "Leyendo la foto en el dispositivo… {pct}%",
       "foto_alt": "Foto con las palabras leídas. Para marcar sin arrastrar, usa la lista de palabras.",
       "marcar_dica": "Mantén pulsada una palabra y arrastra.",
       "lista": "¿Prefieres tocar las palabras?",
@@ -3087,7 +3088,15 @@
       "ia_fallback_limite": "El límite de lecturas por IA se acabó por hoy; usando la lectura del aparato.",
       "ia_fallback_geral": "La IA no pudo leer ahora; usando la lectura del aparato.",
       "ia_fallback_menor": "La lectura por IA es solo para mayores de 18 años; usando la lectura del aparato.",
-      "ia_fallback_declaracao": "Confirma tu edad en Ajustes para usar la IA. Por ahora se usa la lectura del dispositivo."
+      "ia_fallback_declaracao": "Confirma tu edad en Ajustes para usar la IA. Por ahora se usa la lectura del dispositivo.",
+      "etapa": {
+        "preparando": "Preparando imagen…",
+        "interpretando": "Interpretando texto…",
+        "concluido": "Listo"
+      },
+      "tentar_de_novo": "Intentar de nuevo",
+      "ia_usar": "Usar la IA",
+      "ia_so_aparelho": "Solo en el aparato"
     },
     "conexao": {
       "sim": "Conectado",

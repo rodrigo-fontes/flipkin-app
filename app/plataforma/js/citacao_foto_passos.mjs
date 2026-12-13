@@ -1,8 +1,8 @@
 // FlipKin · citação por foto: a faixa de passo, o guia da primeira visita e o aviso da IA (Issue #1443, prévia docs/previas/1443-fluxo-da-foto.html).
 // Só monta HTML. Telas de passo: cabeçalho (título + faixa "Passo X de 3" com 3 pontos e o [?] de 44 px), miolo, rodapé fixo.
-import { t, num } from './textos.js?v=b167494';
-import { esc } from './ui.js?v=b167494';
-import { ofertaHtml } from './aceite_oferta.mjs?v=b167494';
+import { t, num } from './textos.js?v=3e4ac52';
+import { esc } from './ui.js?v=3e4ac52';
+import { ofertaHtml } from './aceite_oferta.mjs?v=3e4ac52';
 
 const SVG = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const ICO = {
@@ -44,6 +44,6 @@ export function avisoIaHtml(ia, max) {
       <details class="cf-guia-mais"><summary>${esc(t('app.cfoto.ia_saiba_mais'))}</summary><p>${esc(t('app.cfoto.ia_aviso_texto'))}</p></details></div>
     <div class="cf-botoes cf-rodape">${aceita
       // #1446: o aceite é um passo à parte do envio; "Agora não" lê só no aparelho e não volta sozinho.
-      ? `<button class="btn sec sm" data-acao="cf_ia_aceitar"${ia.ocupado ? ' disabled aria-busy="true"' : ''}>${esc(t('app.oferta.aceitar_ia'))}</button><button class="btn sec sm" data-acao="cf_ia_local"${ia.ocupado ? ' disabled' : ''}>${esc(t('app.oferta.agora_nao'))}</button>`
-      : `<button class="btn discreto sm" data-acao="cf_ia_cancelar">${esc(t('app.geral.cancelar'))}</button><button class="btn sm" data-acao="cf_ia_enviar"${ia.ocupado ? ' disabled aria-busy="true"' : ''}>${esc(t('app.cfoto.ia_enviar'))}</button>`}</div></div>`;
+      ? `<button class="btn sec sm" data-acao="cf_ia_aceitar"${ia.ocupado ? ' disabled aria-busy="true"' : ''}>${esc(t('app.oferta.aceitar_ia'))}</button><button class="btn sec sm" data-acao="cf_ia_local"${ia.ocupado ? ' disabled' : ''}>${esc(t('app.cfoto.ia_so_aparelho'))}</button>`
+      : `<button class="btn sec sm" data-acao="cf_ia_local">${esc(t('app.cfoto.ia_so_aparelho'))}</button><button class="btn sm" data-acao="cf_ia_enviar"${ia.ocupado ? ' disabled aria-busy="true"' : ''}>${esc(t('app.cfoto.ia_usar'))}</button>`}</div></div>`;
 }
