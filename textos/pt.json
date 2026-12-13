@@ -833,7 +833,12 @@
       "comp_igual": "Igual a {mes}",
       "pais_destaque": "País mais lido",
       "autor_destaque": "Autor mais lido",
-      "maior_mes": "Maior mês: {mes} — {n}"
+      "maior_mes": "Maior mês: {mes} — {n}",
+      "cel_rot": "PÁGINAS LIDAS EM {mes}",
+      "cel_apoio": "registradas neste mês",
+      "cel_lidos": "{no} lidos no app · {antes} lidos antes do app",
+      "cel_dias": "{dias} com leitura",
+      "cel_nota": "Quadros, países e gráficos completos estão no computador."
     },
     "tutorial": {
       "abrir": "Ajuda desta tela",
@@ -1205,7 +1210,7 @@
       "retro": "Seu ano em livros",
       "numeros": "Páginas e horas",
       "so_web": "Só no computador",
-      "aviso_web": "Os itens com selo mostram um aviso aqui. Para ver o conteúdo completo, abra o FlipKin no computador."
+      "aviso_web": "Os itens com selo mostram só um resumo aqui. Para ver o conteúdo completo, abra o FlipKin no computador."
     },
     "mural": {
       "titulo": "Mural de citações",
@@ -1899,7 +1904,9 @@
       "informados": "LIDOS ANTES DO FLIPKIN, INFORMADOS PARA O ANO",
       "informados_nota": "Leituras do passado contam como lidas, mas não entram nas páginas, nos dias nem no melhor mês.",
       "informado": "informado",
-      "divisao": "Terminados em {ano}: {no} lidos no app · {antes} lidos antes do app."
+      "divisao": "Terminados em {ano}: {no} lidos no app · {antes} lidos antes do app.",
+      "cel_divisao": "{no} no app · {antes} antes do app",
+      "cel_nota": "A retrospectiva completa fica no computador."
     },
     "importar": {
       "botao": "Importar livros",
@@ -2395,7 +2402,7 @@
         },
         "s_cartoes": {
           "t": "Totais",
-          "d": "O cartão grande mostra as páginas que você registrou, com os dias de leitura, a comparação com o mês anterior e os dias seguidos lendo. Abaixo, livros lidos (histórico, com as leituras do passado), países e dias com leitura. Páginas e dias vêm só do que você registrou aqui. Sem nenhuma leitura, a tela mostra um convite e o botão Registrar leitura."
+          "d": "No computador, o cartão grande mostra as páginas que você registrou, com os dias de leitura, a comparação com o mês anterior e os dias seguidos lendo. Abaixo, livros lidos (histórico, com as leituras do passado), países e dias com leitura. Páginas e dias vêm só do que você registrou aqui. No celular, a tela mostra um resumo: as páginas lidas no mês, os livros lidos no app e antes do app e os dias com leitura; quadros, países e gráficos completos ficam no computador. Sem nenhuma leitura, a tela mostra um convite e o botão Registrar leitura."
         },
         "s_mes": {
           "t": "Páginas por mês",
@@ -2415,7 +2422,7 @@
         },
         "t_destaques": {
           "t": "Destaques do ano",
-          "d": "Livros concluídos no ano, páginas, dias com leitura, países, o melhor mês, o maior livro concluído e o autor mais lido. O total de terminados soma o que foi lido no app e antes do app (separados numa linha); as leituras de antes do app entram numa lista à parte e não contam páginas nem dias."
+          "d": "No computador: livros concluídos no ano, páginas, dias com leitura, países, o melhor mês, o maior livro concluído e o autor mais lido. O total de terminados soma o que foi lido no app e antes do app (separados numa linha); as leituras de antes do app entram numa lista à parte e não contam páginas nem dias. No celular, a tela mostra só o ano em livros terminados, dividido entre no app e antes do app; a retrospectiva completa fica no computador."
         },
         "t_lista": {
           "t": "Livros do ano e o que ficou guardado",
@@ -2651,11 +2658,11 @@
         },
         "x_retrospectiva": {
           "t": "Retrospectiva",
-          "d": "Veja os livros e os destaques de um ano de leitura. O conteúdo completo fica na versão web para computador."
+          "d": "Veja os livros terminados em um ano de leitura. No celular aparece um resumo; a retrospectiva completa fica no computador."
         },
         "x_estatisticas": {
           "t": "Estatísticas",
-          "d": "Acompanhe páginas, horas e outros números da sua leitura. O painel completo fica na versão web para computador."
+          "d": "Acompanhe as páginas do mês e os totais da sua leitura. No celular aparece um resumo; quadros, países e gráficos completos ficam no computador."
         },
         "x_ajustes": {
           "t": "Ajustes",

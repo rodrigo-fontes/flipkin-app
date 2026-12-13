@@ -833,7 +833,12 @@
       "comp_igual": "Same as {mes}",
       "pais_destaque": "Most read country",
       "autor_destaque": "Most read author",
-      "maior_mes": "Busiest month: {mes} — {n}"
+      "maior_mes": "Busiest month: {mes} — {n}",
+      "cel_rot": "PAGES READ IN {mes}",
+      "cel_apoio": "logged this month",
+      "cel_lidos": "{no} read in the app · {antes} read before the app",
+      "cel_dias": "{dias} with reading",
+      "cel_nota": "Full tables, countries and charts are on the computer."
     },
     "tutorial": {
       "abrir": "Help for this screen",
@@ -1205,7 +1210,7 @@
       "retro": "Your year in books",
       "numeros": "Pages and hours",
       "so_web": "Computer only",
-      "aviso_web": "Badged items show a notice here. Open FlipKin on your computer to see the full content."
+      "aviso_web": "Badged items show only a summary here. Open FlipKin on your computer to see the full content."
     },
     "mural": {
       "titulo": "Quote wall",
@@ -1899,7 +1904,9 @@
       "informados": "READ BEFORE FLIPKIN, REPORTED FOR THE YEAR",
       "informados_nota": "Past readings count as read, but not toward pages, days or the best month.",
       "informado": "reported",
-      "divisao": "Finished in {ano}: {no} read in the app · {antes} read before the app."
+      "divisao": "Finished in {ano}: {no} read in the app · {antes} read before the app.",
+      "cel_divisao": "{no} in the app · {antes} before the app",
+      "cel_nota": "The full retrospective is on the computer."
     },
     "importar": {
       "botao": "Import books",
@@ -2395,7 +2402,7 @@
         },
         "s_cartoes": {
           "t": "Totals",
-          "d": "The big card shows the pages you logged, with reading days, the comparison with the previous month and the days in a row reading. Below: books read (history, including past readings), countries and days with reading. Pages and days come only from what you logged here. With no reading yet, the screen shows an invitation and the Log reading button."
+          "d": "On the computer, the big card shows the pages you logged, with reading days, the comparison with last month and the days in a row reading. Below, books read (history, with past reads), countries and reading days. Pages and days come only from what you logged here. On the phone, the screen shows a summary: pages read this month, books read in the app and before the app, and reading days; full tables, countries and charts stay on the computer. With no reading at all, the screen shows an invitation and the Log reading button."
         },
         "s_mes": {
           "t": "Pages per month",
@@ -2415,7 +2422,7 @@
         },
         "t_destaques": {
           "t": "Year highlights",
-          "d": "Books finished in the year, pages, days with reading, countries, the best month, the longest book finished and the most-read author. The finished total adds books read in the app and before the app (split on one line); those read before the app go in a separate list and do not count pages or days."
+          "d": "On the computer: books finished in the year, pages, reading days, countries, the best month, the biggest book finished and the most-read author. The finished total adds what was read in the app and before the app (split on one line); reads from before the app go in a separate list and do not count pages or days. On the phone, the screen shows only the year in finished books, split between in the app and before the app; the full retrospective is on the computer."
         },
         "t_lista": {
           "t": "Books of the year and what you kept",
@@ -2651,11 +2658,11 @@
         },
         "x_retrospectiva": {
           "t": "Year in review",
-          "d": "See the books and highlights from a year of reading. The full review is available in the desktop web app."
+          "d": "See the books finished in a year of reading. On the phone you get a summary; the full retrospective is on the computer."
         },
         "x_estatisticas": {
           "t": "Statistics",
-          "d": "Track pages, hours, and other reading stats. The full dashboard is available in the desktop web app."
+          "d": "Follow this month's pages and your reading totals. On the phone you get a summary; full tables, countries and charts stay on the computer."
         },
         "x_ajustes": {
           "t": "Settings",

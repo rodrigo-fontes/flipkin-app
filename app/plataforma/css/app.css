@@ -1797,3 +1797,13 @@ details>summary{min-height:44px;box-sizing:border-box;display:flex;align-items:c
   .miolo.painel .lendo-agora{gap:12px;padding:12px}
   .miolo.painel .lendo-agora .forte{font-size:18px}
 }
+
+/* Resumo de Números e Retrospectiva no celular (#1633) */
+.cel-heroi{padding:18px 16px;gap:6px}
+.cel-heroi .est-grande{font-size:56px;overflow-wrap:anywhere}
+.cel-heroi .fraco,.cel-nota,.cel-totais .forte{font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.cel-totais{display:grid;gap:10px}
+.cel-totais .forte{margin:0}
+.cel-nota{margin:0;font-size:12px}
+@media (max-width:360px){.cel-heroi .est-grande{font-size:44px}}
+@media (max-width:520px){.estat .chips .chip{font-size:11px}}

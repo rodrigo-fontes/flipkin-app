@@ -1,27 +1,28 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=43bfd42';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=43bfd42';
-import * as D from './dados.js?v=43bfd42';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=43bfd42';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=43bfd42';
-import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=43bfd42';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=43bfd42';
-import { animacoesLigadas } from './animacoes.mjs?v=43bfd42';
-import { sonsLigados } from './sons.mjs?v=43bfd42';
-import { esc } from './ui.js?v=43bfd42';
-import { revisaoBloco } from './revisao.js?v=43bfd42';
-import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=43bfd42';
-export { cfFinoAberto } from './citacao_foto_tela.mjs?v=43bfd42';
-import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=43bfd42';
-import { avisoIaHtml, cfCabecalho, guiaHtml } from './citacao_foto_passos.mjs?v=43bfd42';
-import { logoHtml } from '../marca/logo.mjs?v=43bfd42';
-import { esperaTela } from './espera_tela.mjs?v=43bfd42';
-import { corpoEstatisticas } from './estatisticas_tela.mjs?v=43bfd42';
-import { menuMais } from './mais_menu.mjs?v=43bfd42';
-import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=43bfd42';
-import { normalizarCor } from './cor_citacao.mjs?v=43bfd42';
-import { seletorCorHtml } from './cor_citacao_tela.mjs?v=43bfd42';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=672ad54';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=672ad54';
+import * as D from './dados.js?v=672ad54';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=672ad54';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=672ad54';
+import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=672ad54';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=672ad54';
+import { animacoesLigadas } from './animacoes.mjs?v=672ad54';
+import { sonsLigados } from './sons.mjs?v=672ad54';
+import { esc } from './ui.js?v=672ad54';
+import { revisaoBloco } from './revisao.js?v=672ad54';
+import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=672ad54';
+export { cfFinoAberto } from './citacao_foto_tela.mjs?v=672ad54';
+import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=672ad54';
+import { avisoIaHtml, cfCabecalho, guiaHtml } from './citacao_foto_passos.mjs?v=672ad54';
+import { logoHtml } from '../marca/logo.mjs?v=672ad54';
+import { esperaTela } from './espera_tela.mjs?v=672ad54';
+import { corpoEstatisticas } from './estatisticas_tela.mjs?v=672ad54';
+import { resumoEstatisticas, resumoRetrospectiva } from './resumo_celular.mjs?v=672ad54';
+import { menuMais } from './mais_menu.mjs?v=672ad54';
+import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=672ad54';
+import { normalizarCor } from './cor_citacao.mjs?v=672ad54';
+import { seletorCorHtml } from './cor_citacao_tela.mjs?v=672ad54';
 
 // #1324: o campo de data (ex.: "Quero terminar até") abre o seletor ao clique ou toque em qualquer ponto dele.
 // showPicker() pede o seletor nativo; sem ele (ou se o navegador recusar), o campo só ganha o foco, como antes. Rótulo e teclado não mudam.
@@ -35,14 +36,14 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const c = e.target && e.target.closest ? e.target.closest('input[type="date"].lcdin') : null;
   if (c && !c.disabled && !c.readOnly) abrirSeletorData(c);
 });
-import * as R from './roteiro_rascunho.mjs?v=43bfd42';
-import { LUGAR_OK } from './falha_codigo.mjs?v=43bfd42';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=43bfd42';
-import { ESPECIES } from '../../pets/especies.mjs?v=43bfd42';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=43bfd42';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=43bfd42';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=43bfd42';
-import { VERSAO_APP } from './versoes.mjs?v=43bfd42';
+import * as R from './roteiro_rascunho.mjs?v=672ad54';
+import { LUGAR_OK } from './falha_codigo.mjs?v=672ad54';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=672ad54';
+import { ESPECIES } from '../../pets/especies.mjs?v=672ad54';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=672ad54';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=672ad54';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=672ad54';
+import { VERSAO_APP } from './versoes.mjs?v=672ad54';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -464,7 +465,7 @@ export function anosDaRetrospectiva(E) {
   E.citacoes.concat(E.notas).forEach((x) => x.dia && anos.add(x.dia.slice(0, 4)));
   return [...anos].sort().reverse();
 }
-export function retrospectiva(E, anoEscolhido) {
+export function retrospectiva(E, anoEscolhido, celular = false) {
   const anos = anosDaRetrospectiva(E), ano = anos.includes(String(anoEscolhido)) ? String(anoEscolhido) : anos[0];
   const doAno = D.todosLivros(E).filter((l) => l.status === 'lido' && l.fim && l.fim.startsWith(ano));
   const lidos = doAno.filter((l) => !D.doPassado(E, l)), informados = doAno.filter((l) => D.doPassado(E, l));   // concluídos na plataforma × leituras do passado
@@ -480,6 +481,7 @@ export function retrospectiva(E, anoEscolhido) {
   const tile = (rot, v, k, cor) => tileIco(k, cor, rot, v);
   const semAno = !doAno.length && !paginas && !citacoes.length && !notas.length;
   const destaque = (rot, texto, sub) => `<section class="cartao"><p class="rot">${esc(rot)}</p><p class="forte">${esc(texto)}</p>${sub ? `<p class="fraco">${esc(sub)}</p>` : ''}</section>`;
+  if (celular) return topo(E, t('app.retro.titulo'), t('app.retro.sub', { ano }), 'mais') + `<div class="miolo estat">${resumoRetrospectiva({ ano, anos, terminados: doAno.length, no: lidos.length, antes: informados.length, vazio: semAno }, vazio('retrospectiva', '#8f82ff', t('app.retro.vazio', { ano })))}</div>`;
   return topo(E, t('app.retro.titulo'), t('app.retro.sub', { ano })) + `<div class="miolo estat">
     <div class="chips" role="group" aria-label="${esc(t('app.retro.ano'))}">${anos.map((a) => `<button class="chip" aria-pressed="${a === ano}" data-acao="ano" data-arg="${a}">${esc(a)}</button>`).join('')}</div>
     ${semAno ? vazio('retrospectiva', '#8f82ff', t('app.retro.vazio', { ano })) : `
@@ -1276,8 +1278,8 @@ export function mais(E, sub, estado = {}) {
     <div class="conq">${E.conquistas.map(medalhaConquista).join('')}</div>`
       : vazio('conquistas', '#ffd23f', t('app.conquistas.vazio'))}</div>`; }
   if (sub === 'ajustes') return ajustes(E);
-  if (sub === 'retrospectiva') return forma === 'web' ? retrospectiva(E, estado.ano) : soWeb(E, t('app.retro.titulo'));
-  if (sub === 'estatisticas') return forma === 'web' ? estatisticas(E) : soWeb(E, t('app.estatisticas.titulo'));
+  if (sub === 'retrospectiva') return retrospectiva(E, estado.ano, forma !== 'web');
+  if (sub === 'estatisticas') return estatisticas(E, forma !== 'web');
   return topo(E, t('app.mais.titulo'), E.pessoa.nome) + menuMais(E, forma === 'web', icone);
 }
 // Mural (#810): a citação tem texto fixo (palavra do autor). No cartão: favoritar (estrela) e "opções" (cor e apagar); a cor
@@ -1563,7 +1565,7 @@ export function confirmarTirar() {
 // ---------- ESTATÍSTICAS (só web) ----------
 // Números de toda a leitura: páginas por mês (as leituras registradas; um livro lido sem registros conta no mês em que
 // terminou), países e autores. Cartão principal, estado vazio e gráficos: o desenho está em estatisticas_tela.mjs (#1623).
-export function estatisticas(E) {
+export function estatisticas(E, celular = false) {
   const ls = D.todosLivros(E), lidos = ls.filter((l) => l.status === 'lido'), hoje = E.hoje, passados = D.lidosDoPassado(E).length;
   const leituras = D.sessoes(E);
   const meses = [...Array(12)].map((_, i) => { const d = new Date(hoje.slice(0, 7) + '-15T12:00:00Z'); d.setUTCMonth(d.getUTCMonth() - (11 - i)); return d.toISOString().slice(0, 7); });
@@ -1574,5 +1576,6 @@ export function estatisticas(E) {
   const nomePais = (c) => { try { return new Intl.DisplayNames([E.pessoa.lingua], { type: 'region' }).of(c); } catch (e) { return c; } };
   const paginas = leituras.reduce((s, l) => s + Math.max(0, l.sessao || 0), 0), dias = new Set(leituras.map((l) => l.dia)).size;
   const seq = D.vivos(E).length ? (D.noConsole(E).estado_app.painel.sequencia || 0) : 0;
-  return topo(E, t('app.estatisticas.titulo'), t('app.estatisticas.sub')) + `<div class="miolo estat">${corpoEstatisticas({ lidos: lidos.length, paginas, dias, paises, autores, porMes, meses, hoje, passados, seq }, { tile: (rot, v, k, cor) => tileIco(k, cor, rot, v), icone, bandeira, nomePais })}</div>`;
+  const corpo = celular ? resumoEstatisticas : corpoEstatisticas;
+  return topo(E, t('app.estatisticas.titulo'), t('app.estatisticas.sub'), celular ? 'mais' : '') + `<div class="miolo estat">${corpo({ lidos: lidos.length, paginas, dias, paises, autores, porMes, meses, hoje, passados, seq }, { tile: (rot, v, k, cor) => tileIco(k, cor, rot, v), icone, bandeira, nomePais })}</div>`;
 }

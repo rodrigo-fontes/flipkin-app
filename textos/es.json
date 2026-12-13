@@ -833,7 +833,12 @@
       "comp_igual": "Igual que en {mes}",
       "pais_destaque": "País más leído",
       "autor_destaque": "Autor más leído",
-      "maior_mes": "Mes con más lectura: {mes} — {n}"
+      "maior_mes": "Mes con más lectura: {mes} — {n}",
+      "cel_rot": "PÁGINAS LEÍDAS EN {mes}",
+      "cel_apoio": "registradas este mes",
+      "cel_lidos": "{no} leídos en la app · {antes} leídos antes de la app",
+      "cel_dias": "{dias} con lectura",
+      "cel_nota": "Los cuadros, países y gráficos completos están en el ordenador."
     },
     "tutorial": {
       "abrir": "Ayuda de esta pantalla",
@@ -1205,7 +1210,7 @@
       "retro": "Tu año en libros",
       "numeros": "Páginas y horas",
       "so_web": "Solo en el ordenador",
-      "aviso_web": "Los elementos con sello muestran un aviso aquí. Abre FlipKin en el ordenador para ver el contenido completo."
+      "aviso_web": "Los elementos con sello muestran solo un resumen aquí. Abre FlipKin en el ordenador para ver el contenido completo."
     },
     "mural": {
       "titulo": "Mural de citas",
@@ -1899,7 +1904,9 @@
       "informados": "LEÍDOS ANTES DE FLIPKIN, INFORMADOS PARA EL AÑO",
       "informados_nota": "Las lecturas del pasado cuentan como leídas, pero no suman páginas, días ni mejor mes.",
       "informado": "informado",
-      "divisao": "Terminados en {ano}: {no} leídos en la app · {antes} leídos antes de la app."
+      "divisao": "Terminados en {ano}: {no} leídos en la app · {antes} leídos antes de la app.",
+      "cel_divisao": "{no} en la app · {antes} antes de la app",
+      "cel_nota": "La retrospectiva completa está en el ordenador."
     },
     "importar": {
       "botao": "Importar libros",
@@ -2395,7 +2402,7 @@
         },
         "s_cartoes": {
           "t": "Totales",
-          "d": "La tarjeta grande muestra las páginas que registraste, con los días de lectura, la comparación con el mes anterior y los días seguidos leyendo. Debajo: libros leídos (historial, con las lecturas del pasado), países y días con lectura. Las páginas y los días salen solo de lo que registraste aquí. Sin ninguna lectura, la pantalla muestra una invitación y el botón Registrar lectura."
+          "d": "En el ordenador, la tarjeta grande muestra las páginas que registraste, con los días de lectura, la comparación con el mes anterior y los días seguidos leyendo. Debajo, libros leídos (historial, con las lecturas del pasado), países y días con lectura. Las páginas y los días vienen solo de lo que registraste aquí. En el móvil, la pantalla muestra un resumen: las páginas leídas en el mes, los libros leídos en la app y antes de la app, y los días con lectura; los cuadros, países y gráficos completos quedan en el ordenador. Sin ninguna lectura, la pantalla muestra una invitación y el botón Registrar lectura."
         },
         "s_mes": {
           "t": "Páginas por mes",
@@ -2415,7 +2422,7 @@
         },
         "t_destaques": {
           "t": "Destacados del año",
-          "d": "Libros terminados en el año, páginas, días con lectura, países, el mejor mes, el libro más largo terminado y el autor más leído. El total de terminados suma lo leído en la app y antes de la app (separado en una línea); lo leído antes de la app va en una lista aparte y no suma páginas ni días."
+          "d": "En el ordenador: libros terminados en el año, páginas, días con lectura, países, el mejor mes, el libro más grande terminado y el autor más leído. El total de terminados suma lo leído en la app y antes de la app (separados en una línea); las lecturas de antes de la app van en una lista aparte y no cuentan páginas ni días. En el móvil, la pantalla muestra solo el año en libros terminados, dividido entre en la app y antes de la app; la retrospectiva completa está en el ordenador."
         },
         "t_lista": {
           "t": "Libros del año y lo que guardaste",
@@ -2651,11 +2658,11 @@
         },
         "x_retrospectiva": {
           "t": "Retrospectiva",
-          "d": "Consulta los libros y los momentos destacados de un año de lectura. El contenido completo está en la versión web para ordenador."
+          "d": "Mira los libros terminados en un año de lectura. En el móvil aparece un resumen; la retrospectiva completa está en el ordenador."
         },
         "x_estatisticas": {
           "t": "Estadísticas",
-          "d": "Consulta las páginas, las horas y otras cifras de lectura. El panel completo está en la versión web para ordenador."
+          "d": "Sigue las páginas del mes y los totales de tu lectura. En el móvil aparece un resumen; los cuadros, países y gráficos completos quedan en el ordenador."
         },
         "x_ajustes": {
           "t": "Ajustes",
