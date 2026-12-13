@@ -1,9 +1,9 @@
 // FlipKin · a Estante é da pessoa e não depende de roteiro (Issue #1434): "Adicionar livro" na própria Estante (busca, ISBN ou na mão, com autor e
 // páginas) e "Remover da biblioteca" na ficha do livro, com a confirmação do que some. Só com conta (banco). O livro adicionado aqui é avulso.
-import { t, num } from './textos.js?v=2ebfedc';
-import { esc } from './ui.js?v=2ebfedc';
-import { corDe } from './telas.js?v=2ebfedc';
-import * as D from './dados.js?v=2ebfedc';
+import { t, num } from './textos.js?v=6553f52';
+import { esc } from './ui.js?v=6553f52';
+import { corDe } from './telas.js?v=6553f52';
+import * as D from './dados.js?v=6553f52';
 
 const PAG_MAX = 20000;
 const campo = (c, rot, v, extra = '') => `<label class="campo"><span class="rot">${esc(t('app.novo.' + rot))}</span><input class="lcdin" data-campo="bib_${c}" ${extra} value="${esc(v || '')}"></label>`;
@@ -48,9 +48,9 @@ export function criarBiblioteca(x) {
   };
   async function gravar(d) {
     const b = x.V.bib; if (!b || ocupado || !x.comBanco()) return;
-    const paginas = String(d.paginas ?? '').trim() === '' ? 0 : +d.paginas;   // vazio = sem total (0), como o bot
+    const paginas = +d.paginas;
     if (!String(d.titulo || '').trim()) return x.marcarErro('[data-campo="bib_titulo"]', t('app.novo.item_invalido'));
-    if (!Number.isInteger(paginas) || paginas < 0 || paginas > PAG_MAX) return x.marcarErro('[data-campo="bib_paginas"]', t('app.novo.item_invalido'));
+    if (!Number.isInteger(paginas) || paginas < 1 || paginas > PAG_MAX) return x.marcarErro('[data-campo="bib_paginas"]', t('app.novo.item_invalido'));
     ocupado = true;
     try {
       const r = await x.criarLivro(x.acesso(), { titulo: d.titulo.trim(), autor: String(d.autor || '').trim() || null, paginas, isbn13: d.isbn13 || null });
@@ -74,7 +74,7 @@ export function criarBiblioteca(x) {
     bib_add: (a) => {
       const b = x.V.bib, c = b && b.achar && b.achar.lista && b.achar.lista[+a]; if (!c) return;
       const autor = String(c.autor || '').trim(), paginas = c.paginas;
-      if (autor && (!(paginas > 0) || (Number.isInteger(paginas) && paginas <= PAG_MAX))) return gravar({ titulo: c.titulo, autor, paginas: paginas > 0 ? paginas : 0, isbn13: c.isbn13 });
+      if (autor && Number.isInteger(paginas) && paginas > 0 && paginas <= PAG_MAX) return gravar({ titulo: c.titulo, autor, paginas, isbn13: c.isbn13 });
       b.achar.manual = { titulo: c.titulo, autor, paginas: paginas > 0 && paginas <= PAG_MAX ? paginas : '', isbn13: '', avisarDadosFaltantes: true };   // dado à mão é da pessoa, sem gravar no catálogo do ISBN
       mostrar();
     },
