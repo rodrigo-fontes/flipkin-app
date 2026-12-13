@@ -328,7 +328,7 @@
     "tempo_desligada": "⏱ Meta de tempo desligada. A meta de páginas continua.",
     "tempo_invalido": "Escolha entre 5 e 480 minutos por dia.",
     "data_passada": "A meta precisa ser uma data futura.",
-    "sem_roteiro": "Você ainda não tem um roteiro para ter data-alvo. Monte um na plataforma."
+    "sem_roteiro": "Você ainda não tem um roteiro para ter data-alvo. Monte um no app, em Roteiro."
   },
   "folgas": {
     "ganhou": "🛟 <b>Você ganhou um dia de folga!</b> {dias} seguidos lendo. Saldo: {saldo}.",
@@ -3275,7 +3275,7 @@
     "est_paginas": "📄 {paginas} lidas",
     "est_livros": "📚 {lidos} de {total} livros terminados · {lendo} em andamento",
     "est_marcados": "⏸ Pausados: {pausados} · 🚪 Abandonados: {abandonados}",
-    "est_sem_roteiro": "Você ainda não tem roteiro. Monte um na plataforma.",
+    "est_sem_roteiro": "Você ainda não tem roteiro. Monte um no app, em Roteiro.",
     "est_ritmo": "<b>Ritmo</b>",
     "est_media": "⏱ {ritmo} (últimos 30 dias)",
     "est_mes": "🗓 {paginas} neste mês",
@@ -3317,7 +3317,7 @@
     "fase_lista": "<i>Fases: Larvinha 0% · Lagarta leitora 20% · Casulo 40% · Mariposa 60% · Mariposa sábia 80% · Mariposa-atlas 100%</i>",
     "fase_nota": "<i>Cada listra vale 4% do roteiro (cerca de {paginas}).</i>",
     "fase_desligada": "📚 <b>{pct} do roteiro</b>\n\n💤 O pet está em modo foco. Para voltar: <code>/pet liga</code>",
-    "sem_roteiro": "Você ainda não tem roteiro. Monte um na plataforma.",
+    "sem_roteiro": "Você ainda não tem roteiro. Monte um no app, em Roteiro.",
     "mapa_titulo": "🛂 <b>Passaporte</b>",
     "mapa_paises": "🛂 {n} de {total} países",
     "mapa_continentes": "🌎 {n} de {total} continentes",
@@ -3791,6 +3791,11 @@
     }
   },
   "foto": {
+    "pergunta_ia": "Quer que a IA confira este trecho? A foto vai para o Google (Gemini) só se você escolher.",
+    "botao_ia": "Usar a IA",
+    "botao_local": "Só na leitura local",
+    "ia_passo": "📷 Certo, lendo sua foto com a IA…",
+    "local_feito": "Combinado: a foto <b>não foi enviada</b> a ninguém. Para uma citação, digite o trecho: <code>/citacao texto</code>.",
     "olhando": "🔎 Dando uma olhada na foto…",
     "nao_reconheci": "Não reconheci a foto. Eu entendo:\n📱 a <b>tela do Kindle com um trecho destacado</b>: vira citação\n🔖 a <b>página ou a porcentagem</b>: registra a leitura\n📚 a <b>capa de um livro</b>: ofereço guardar na lista de desejos\nPara uma citação, também dá para digitar: <code>/citacao texto</code>.",
     "so_posicao": "Vi a tela do Kindle, mas só com a posição (Loc), que não dá para virar página. Toque no rodapé até aparecer \"Página\" ou a porcentagem, ou mande o número da página.",

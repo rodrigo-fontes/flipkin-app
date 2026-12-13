@@ -328,7 +328,7 @@
     "tempo_desligada": "⏱ Time goal turned off. The page goal continues.",
     "tempo_invalido": "Choose between 5 and 480 minutes a day.",
     "data_passada": "The goal must be a future date.",
-    "sem_roteiro": "You don't have a reading plan yet, so there is no target date. Build one on the platform."
+    "sem_roteiro": "You don't have a reading plan yet, so there is no target date. Build one in the app, under Roteiro."
   },
   "folgas": {
     "ganhou": "🛟 <b>You earned a rest day!</b> {dias} in a row of reading. Balance: {saldo}.",
@@ -3275,7 +3275,7 @@
     "est_paginas": "📄 {paginas} read",
     "est_livros": "📚 {lidos} of {total} books finished · {lendo} in progress",
     "est_marcados": "⏸ Paused: {pausados} · 🚪 Abandoned: {abandonados}",
-    "est_sem_roteiro": "You don't have a reading plan yet. Build one on the platform.",
+    "est_sem_roteiro": "You don't have a reading plan yet. Build one in the app, under Roteiro.",
     "est_ritmo": "<b>Pace</b>",
     "est_media": "⏱ {ritmo} (last 30 days)",
     "est_mes": "🗓 {paginas} this month",
@@ -3317,7 +3317,7 @@
     "fase_lista": "<i>Stages: Little larva 0% · Reading caterpillar 20% · Cocoon 40% · Moth 60% · Wise moth 80% · Atlas moth 100%</i>",
     "fase_nota": "<i>Each stripe is worth 4% of the plan (about {paginas}).</i>",
     "fase_desligada": "📚 <b>{pct} of the plan</b>\n\n💤 Your pet is in focus mode. To bring it back: <code>/pet liga</code>",
-    "sem_roteiro": "You don't have a reading plan yet. Build one on the platform.",
+    "sem_roteiro": "You don't have a reading plan yet. Build one in the app, under Roteiro.",
     "mapa_titulo": "🛂 <b>Passport</b>",
     "mapa_paises": "🛂 {n} of {total} countries",
     "mapa_continentes": "🌎 {n} of {total} continents",
@@ -3791,6 +3791,11 @@
     }
   },
   "foto": {
+    "pergunta_ia": "Want the AI to check this passage? The photo goes to Google (Gemini) only if you choose.",
+    "botao_ia": "Use the AI",
+    "botao_local": "Local reading only",
+    "ia_passo": "📷 OK, reading your photo with the AI…",
+    "local_feito": "Done: the photo was <b>not sent</b> to anyone. For a quote, type the passage: <code>/quote text</code>.",
     "olhando": "🔎 Taking a look at the photo…",
     "nao_reconheci": "I did not recognize the photo. I can read:\n📱 a <b>Kindle screen with a highlighted passage</b>: it becomes a quote\n🔖 the <b>page or percentage</b>: logs your reading\n📚 a <b>book cover</b>: I offer to save it to your wish list\nFor a quote, you can also type: <code>/quote text</code>.",
     "so_posicao": "I can see the Kindle screen, but only the position (Loc), which can't become a page. Tap the footer until it shows \"Page\" or the percentage, or send the page number.",

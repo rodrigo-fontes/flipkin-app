@@ -328,7 +328,7 @@
     "tempo_desligada": "⏱ Meta de tiempo apagada. La meta de páginas continúa.",
     "tempo_invalido": "Elige entre 5 y 480 minutos al día.",
     "data_passada": "La meta debe ser una fecha futura.",
-    "sem_roteiro": "Aún no tienes un plan de lectura, así que no hay fecha objetivo. Arma uno en la plataforma."
+    "sem_roteiro": "Aún no tienes un plan de lectura, así que no hay fecha objetivo. Crea uno en la app, en Roteiro."
   },
   "folgas": {
     "ganhou": "🛟 <b>¡Ganaste un día libre!</b> {dias} seguidos leyendo. Saldo: {saldo}.",
@@ -3275,7 +3275,7 @@
     "est_paginas": "📄 {paginas} leídas",
     "est_livros": "📚 {lidos} de {total} libros terminados · {lendo} en curso",
     "est_marcados": "⏸ En pausa: {pausados} · 🚪 Abandonados: {abandonados}",
-    "est_sem_roteiro": "Aún no tienes un plan de lectura. Arma uno en la plataforma.",
+    "est_sem_roteiro": "Aún no tienes un plan de lectura. Crea uno en la app, en Roteiro.",
     "est_ritmo": "<b>Ritmo</b>",
     "est_media": "⏱ {ritmo} (últimos 30 días)",
     "est_mes": "🗓 {paginas} este mes",
@@ -3317,7 +3317,7 @@
     "fase_lista": "<i>Fases: Larvita 0% · Oruga lectora 20% · Capullo 40% · Polilla 60% · Polilla sabia 80% · Polilla atlas 100%</i>",
     "fase_nota": "<i>Cada raya vale 4% del plan (unas {paginas}).</i>",
     "fase_desligada": "📚 <b>{pct} del plan</b>\n\n💤 Tu mascota está en modo foco. Para volver: <code>/pet liga</code>",
-    "sem_roteiro": "Aún no tienes un plan de lectura. Arma uno en la plataforma.",
+    "sem_roteiro": "Aún no tienes un plan de lectura. Crea uno en la app, en Roteiro.",
     "mapa_titulo": "🛂 <b>Pasaporte</b>",
     "mapa_paises": "🛂 {n} de {total} países",
     "mapa_continentes": "🌎 {n} de {total} continentes",
@@ -3791,6 +3791,11 @@
     }
   },
   "foto": {
+    "pergunta_ia": "¿Quieres que la IA revise este pasaje? La foto va a Google (Gemini) solo si tú lo eliges.",
+    "botao_ia": "Usar la IA",
+    "botao_local": "Solo lectura local",
+    "ia_passo": "📷 Listo, leyendo tu foto con la IA…",
+    "local_feito": "Hecho: la foto <b>no se envió</b> a nadie. Para una cita, escribe el pasaje: <code>/citacao texto</code>.",
     "olhando": "🔎 Echando un vistazo a la foto…",
     "nao_reconheci": "No reconocí la foto. Entiendo:\n📱 la <b>pantalla del Kindle con un pasaje subrayado</b>: se vuelve cita\n🔖 la <b>página o el porcentaje</b>: registra la lectura\n📚 la <b>portada de un libro</b>: te ofrezco guardarlo en tu lista de deseos\nPara una cita, también puedes escribir: <code>/citacao texto</code>.",
     "so_posicao": "Veo la pantalla del Kindle, pero solo con la posición (Loc), que no puede volverse página. Toca el pie hasta que aparezca \"Página\" o el porcentaje, o envía el número de la página.",
