@@ -1389,6 +1389,11 @@
       "resumo": "{paginas} · {pct}% of the book",
       "termina": "finishes the book!",
       "igual": "Same page as before",
+      "corrigir_pergunta": "Correct the last entry from page {atual} to {pagina}?",
+      "corrigir_acao": "Correct",
+      "correcao_feita": "Last reading entry corrected.",
+      "correcao_invalida": "The corrected page must be at least {pagina}, the page before the last entry.",
+      "correcao_mudou": "The entry changed. Open Log reading again.",
       "menor": "That page is before the last one",
       "nada_novo": "Nothing new to log",
       "cronometro": "Timer",
@@ -2476,7 +2481,7 @@
         },
         "g_registrar": {
           "t": "Log reading",
-          "d": "Stays near the tabs, on the everyday screens (Home, Library, Shelf, Map and More). Pick the book, then type the page or the percentage: one field follows the other (35% of a 100-page book is page 35). Only 0 to 100% works, and never below the page you were already on. The − and + buttons move one page, +10 sets ten pages past where you were, and END OF BOOK jumps to the last one. A book with no page total only takes the page. Mark today, yesterday or another day, and save. The timer measures your reading time."
+          "d": "Stays near the tabs, on the everyday screens (Home, Library, Shelf, Map and More). Pick the book, then type the page or the percentage: one field follows the other (35% of a 100-page book is page 35). Only 0 to 100% works. To correct the last entry in your account, enter the lower page, save, and confirm the correction. The − and + buttons move one page, +10 sets ten pages past where you were, and END OF BOOK jumps to the last one. A book with no page total only takes the page. Mark today, yesterday or another day, and save. The timer measures your reading time."
         },
         "g_menu": {
           "t": "Menu",

@@ -2,9 +2,9 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link do app de hoje),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=4226d3a';
-import { codigoDePais } from './paises.mjs?v=4226d3a';
-import { codigoDeFalha } from './falha_codigo.mjs?v=4226d3a';
+import { PAGINA_FOTO } from './exemplo.mjs?v=85b63fd';
+import { codigoDePais } from './paises.mjs?v=85b63fd';
+import { codigoDeFalha } from './falha_codigo.mjs?v=85b63fd';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -103,6 +103,7 @@ export async function estadoMudou(acesso, hashAntes, buscar = globalThis.fetch) 
 export const mudarConsole = (acesso, acao, valor, buscar = globalThis.fetch) => pedir(acesso, { acao, valor }, buscar).then((d) => d.console);
 // Leitura (#135): as regras são as do bot, no banco. Devolvem o resultado como o banco deu: { ok: true, ... } ou { erro: ... }.
 export const registrarLeitura = (acesso, valor, buscar = globalThis.fetch) => pedir(acesso, { acao: 'registrar', valor }, buscar).then((d) => d.resultado);
+export const corrigirLeitura = (acesso, valor, buscar = globalThis.fetch) => pedir(acesso, { acao: 'corrigir_leitura', valor }, buscar).then((d) => d.resultado);
 // Ficha do livro (#537): { ano, sinopse, fonte, link } ou { erro }. A sinopse vem na hora do Google Books ou do Open Library e não é guardada.
 // Guardada só na memória desta página (nada em disco nem no servidor): abrir a mesma ficha de novo, depois de uma ação ou de voltar à tela, não refaz a
 // consulta. Vale até recarregar, sair da conta ou o livro mudar (capa escolhida); a ficha que veio com erro não entra, para tentar de novo (#745), nem a que veio com a IA pendente (falha ou teto do mês: `ia_pendente`, #867); "a IA não conhece o livro" é resposta e fica guardada.

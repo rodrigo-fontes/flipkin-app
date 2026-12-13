@@ -1389,6 +1389,11 @@
       "resumo": "{paginas} · {pct}% do livro",
       "termina": "termina o livro!",
       "igual": "Mesma página de antes",
+      "corrigir_pergunta": "Corrigir o último registro da página {atual} para {pagina}?",
+      "corrigir_acao": "Corrigir",
+      "correcao_feita": "Último registro corrigido.",
+      "correcao_invalida": "A página corrigida precisa ser pelo menos {pagina}, a página anterior ao último registro.",
+      "correcao_mudou": "O registro mudou. Abra Registrar leitura novamente.",
       "menor": "A página é menor que a anterior",
       "nada_novo": "Nada novo para registrar",
       "cronometro": "Cronômetro",
@@ -2476,7 +2481,7 @@
         },
         "g_registrar": {
           "t": "Registrar leitura",
-          "d": "Fica perto das abas, nas telas do dia a dia (Painel, Biblioteca, Estante, Mapa e Mais). Escolha o livro, depois digite a página ou a porcentagem: um campo acompanha o outro (35% de um livro de 100 páginas é a página 35). Só vale de 0 a 100%, e nunca abaixo da página em que você já estava. Os botões − e + mudam uma página, +10 marca dez páginas depois de onde você estava, e FIM DO LIVRO vai à última. Livro sem total de páginas só aceita a página. Marque hoje, ontem ou outro dia, e salve. O cronômetro mede o tempo da leitura."
+          "d": "Fica perto das abas, nas telas do dia a dia (Painel, Biblioteca, Estante, Mapa e Mais). Escolha o livro, depois digite a página ou a porcentagem: um campo acompanha o outro (35% de um livro de 100 páginas é a página 35). Só vale de 0 a 100%. Para corrigir o último registro da sua conta, digite a página menor, salve e confirme a correção. Os botões − e + mudam uma página, +10 marca dez páginas depois de onde você estava, e FIM DO LIVRO vai à última. Livro sem total de páginas só aceita a página. Marque hoje, ontem ou outro dia, e salve. O cronômetro mede o tempo da leitura."
         },
         "g_menu": {
           "t": "Menu",

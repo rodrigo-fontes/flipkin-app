@@ -1,26 +1,26 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=4226d3a';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=4226d3a';
-import * as D from './dados.js?v=4226d3a';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=4226d3a';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=4226d3a';
-import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=4226d3a';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=4226d3a';
-import { animacoesLigadas } from './animacoes.mjs?v=4226d3a';
-import { sonsLigados } from './sons.mjs?v=4226d3a';
-import { esc } from './ui.js?v=4226d3a';
-import { revisaoBloco } from './revisao.js?v=4226d3a';
-import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=4226d3a';
-export { cfFinoAberto } from './citacao_foto_tela.mjs?v=4226d3a';
-import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=4226d3a';
-import { avisoIaHtml, cfCabecalho, guiaHtml } from './citacao_foto_passos.mjs?v=4226d3a';
-import { logoHtml } from '../marca/logo.mjs?v=4226d3a';
-import { esperaTela } from './espera_tela.mjs?v=4226d3a';
-import { menuMais } from './mais_menu.mjs?v=4226d3a';
-import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=4226d3a';
-import { normalizarCor } from './cor_citacao.mjs?v=4226d3a';
-import { seletorCorHtml } from './cor_citacao_tela.mjs?v=4226d3a';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=85b63fd';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=85b63fd';
+import * as D from './dados.js?v=85b63fd';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=85b63fd';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=85b63fd';
+import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=85b63fd';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=85b63fd';
+import { animacoesLigadas } from './animacoes.mjs?v=85b63fd';
+import { sonsLigados } from './sons.mjs?v=85b63fd';
+import { esc } from './ui.js?v=85b63fd';
+import { revisaoBloco } from './revisao.js?v=85b63fd';
+import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=85b63fd';
+export { cfFinoAberto } from './citacao_foto_tela.mjs?v=85b63fd';
+import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=85b63fd';
+import { avisoIaHtml, cfCabecalho, guiaHtml } from './citacao_foto_passos.mjs?v=85b63fd';
+import { logoHtml } from '../marca/logo.mjs?v=85b63fd';
+import { esperaTela } from './espera_tela.mjs?v=85b63fd';
+import { menuMais } from './mais_menu.mjs?v=85b63fd';
+import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=85b63fd';
+import { normalizarCor } from './cor_citacao.mjs?v=85b63fd';
+import { seletorCorHtml } from './cor_citacao_tela.mjs?v=85b63fd';
 
 // #1324: o campo de data (ex.: "Quero terminar até") abre o seletor ao clique ou toque em qualquer ponto dele.
 // showPicker() pede o seletor nativo; sem ele (ou se o navegador recusar), o campo só ganha o foco, como antes. Rótulo e teclado não mudam.
@@ -34,14 +34,14 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const c = e.target && e.target.closest ? e.target.closest('input[type="date"].lcdin') : null;
   if (c && !c.disabled && !c.readOnly) abrirSeletorData(c);
 });
-import * as R from './roteiro_rascunho.mjs?v=4226d3a';
-import { LUGAR_OK } from './falha_codigo.mjs?v=4226d3a';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=4226d3a';
-import { ESPECIES } from '../../pets/especies.mjs?v=4226d3a';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=4226d3a';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=4226d3a';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=4226d3a';
-import { VERSAO_APP } from './versoes.mjs?v=4226d3a';
+import * as R from './roteiro_rascunho.mjs?v=85b63fd';
+import { LUGAR_OK } from './falha_codigo.mjs?v=85b63fd';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=85b63fd';
+import { ESPECIES } from '../../pets/especies.mjs?v=85b63fd';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=85b63fd';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=85b63fd';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=85b63fd';
+import { VERSAO_APP } from './versoes.mjs?v=85b63fd';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -1411,10 +1411,17 @@ export function registro(E, reg) {
     <p class="fraco centro" id="regResumo" aria-live="polite"></p>
     <div class="linha reg-acoes" style="gap:10px"><button class="btn sec sm" data-acao="crono" style="flex:1">${esc(t(reg.crono ? 'app.registro.parar' : 'app.registro.cronometro'))}</button><button class="btn" data-acao="salvar" style="flex:1.4">${esc(t('app.geral.salvar'))}</button></div>`;
 }
-export function resumoRegistro(E, reg, pagina) {
+export function registroCorrecao(atual, pagina) {
+  return `<h2>${esc(t('app.registro.corrigir_acao'))}</h2>
+    <p>${esc(t('app.registro.corrigir_pergunta', { atual: num(atual), pagina: num(pagina) }))}</p>
+    <button class="btn cheio" data-acao="reg_corrigir">${esc(t('app.registro.corrigir_acao'))}</button>
+    <button class="btn discreto cheio" data-acao="fechar">${esc(t('app.geral.cancelar'))}</button>`;
+}
+export function resumoRegistro(E, reg, pagina, permiteCorrecao = false) {
   const l = D.livro(E, reg.livro); if (!l) return '';
   const n = pagina - (l.pagina_atual || 0), tem = temTotal(l.paginas);
   if (n > 0) return tem ? t('app.registro.resumo', { paginas: t('unidades.paginas', { n: num(n) }, n), pct: pctDePagina(pagina, l.paginas) }) + (pagina >= l.paginas ? ' · ' + t('app.registro.termina') : '') : t('unidades.paginas', { n: num(n) }, n);
+  if (n < 0 && permiteCorrecao) return t('app.registro.corrigir_pergunta', { atual: num(l.pagina_atual), pagina: num(pagina) });
   return t(n === 0 ? 'app.registro.igual' : 'app.registro.menor');
 }
 
