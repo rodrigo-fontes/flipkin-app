@@ -95,11 +95,26 @@
     "metas_uso": "▪️ <code>/goal 30/06/2028</code> · finish date for the plan\n▪️ <code>/goal time 40</code> · minutes a day\n▪️ <code>/goal year 12</code> · books this year\n▪️ /rest · streak rest days\n▪️ <code>/reminder 20</code> · reminder time · <code>/reminder off</code>\n▪️ The reminder brings streak, rest days and (Thu) time goal",
     "idioma": "🌐 <b>LANGUAGE</b>",
     "idioma_uso": "▪️ <code>/language en</code> · English\n▪️ <code>/language pt</code> · português\n▪️ <code>/language es</code> · español",
-    "menu": "🔘 /menu · shows the buttons below",
+    "menu": "🔘 /menu · opens the command categories",
     "dica": "💡 <i>Tip: send the page you stopped at, not how many pages you read.</i>",
     "versao": "🔖 Version {versao}"
   },
   "menu": {
+    "raiz": "🔘 Menu",
+    "cat": {
+      "ler": "📖 Read now",
+      "registrar": "✍️ Log reading",
+      "livros": "📚 Books and routes",
+      "estante": "📊 Shelf and goals",
+      "pet": "🐾 Pet and console",
+      "conta": "⚙️ Account and help"
+    },
+    "inicio": "🏠 Home",
+    "fechar": "✖ Close",
+    "voltar": "‹ Back",
+    "digitar": "Type /{comando} followed by what you want to enter.",
+    "fechado": "Menu closed.",
+    "pagina": "{atual}/{total}",
     "texto": "🔘 <b>Menu</b>\nTap a button below, or just write your way. To see everything I can do: /help.",
     "mais": "➕ <b>More options</b>\nTap to use, no commands to type.",
     "abrindo": "Opening {comando}…",

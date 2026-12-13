@@ -95,11 +95,26 @@
     "metas_uso": "▪️ <code>/meta 30/06/2028</code> · data para terminar o roteiro\n▪️ <code>/meta tempo 40</code> · minutos por dia\n▪️ <code>/meta ano 12</code> · livros no ano\n▪️ /folga · dias de folga da sequência\n▪️ <code>/lembrete 20</code> · hora do lembrete · <code>/lembrete desliga</code>\n▪️ O lembrete traz sequência, folga e (quinta) meta de tempo",
     "idioma": "🌐 <b>IDIOMA</b>",
     "idioma_uso": "▪️ <code>/lingua en</code> · English\n▪️ <code>/lingua pt</code> · português\n▪️ <code>/lingua es</code> · español",
-    "menu": "🔘 /menu · mostra os botões aqui embaixo",
+    "menu": "🔘 /menu · abre as categorias de comandos",
     "dica": "💡 <i>Dica: informe a página em que parou, não quantas páginas leu.</i>",
     "versao": "🔖 Versão {versao}"
   },
   "menu": {
+    "raiz": "🔘 Menu",
+    "cat": {
+      "ler": "📖 Ler agora",
+      "registrar": "✍️ Registrar",
+      "livros": "📚 Livros e roteiros",
+      "estante": "📊 Estante e metas",
+      "pet": "🐾 Pet e console",
+      "conta": "⚙️ Conta e ajuda"
+    },
+    "inicio": "🏠 Início",
+    "fechar": "✖ Fechar",
+    "voltar": "‹ Voltar",
+    "digitar": "Digite /{comando} com o que deseja informar.",
+    "fechado": "Menu fechado.",
+    "pagina": "{atual}/{total}",
     "texto": "🔘 <b>Menu</b>\nToque num botão aqui embaixo, ou escreva do seu jeito. Para ver tudo o que eu faço: /ajuda.",
     "mais": "➕ <b>Mais opções</b>\nToque para usar, sem digitar comando.",
     "abrindo": "Abrindo {comando}…",
