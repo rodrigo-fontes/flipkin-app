@@ -818,7 +818,22 @@
         "um": "{n} book",
         "outros": "{n} books"
       },
-      "divisao": "{no} read in the app · {antes} read before the app. Total: {total}."
+      "divisao": "{no} read in the app · {antes} read before the app. Total: {total}.",
+      "nota_passado": {
+        "um": "{n} of your read books is a past reading: it counts as read, but stays out of pages, days and months ({no} finished in FlipKin).",
+        "outros": "{n} of your read books are past readings: they count as read, but stay out of pages, days and months ({no} finished in FlipKin)."
+      },
+      "vazio_titulo": "Your reading starts here",
+      "vazio_frase": "Log the pages you read and this screen shows your progress month by month.",
+      "vazio_botao": "Log reading",
+      "apoio": "logged over {dias} with reading",
+      "seguidos": "{dias} in a row reading",
+      "comp_mais": "{n} more than in {mes}",
+      "comp_menos": "{n} fewer than in {mes}",
+      "comp_igual": "Same as {mes}",
+      "pais_destaque": "Most read country",
+      "autor_destaque": "Most read author",
+      "maior_mes": "Busiest month: {mes} — {n}"
     },
     "tutorial": {
       "abrir": "Help for this screen",
@@ -2380,19 +2395,19 @@
         },
         "s_cartoes": {
           "t": "Totals",
-          "d": "Books read (in the app + before the app, with the total), pages logged, countries and days with reading. Pages and days come only from what you logged here."
+          "d": "The big card shows the pages you logged, with reading days, the comparison with the previous month and the days in a row reading. Below: books read (history, including past readings), countries and days with reading. Pages and days come only from what you logged here. With no reading yet, the screen shows an invitation and the Log reading button."
         },
         "s_mes": {
           "t": "Pages per month",
-          "d": "Bars with the pages read in each of the last 12 months."
+          "d": "Bars with the pages read in each of the last 12 months; each month's value shows above its bar."
         },
         "s_paises": {
           "t": "Books per country",
-          "d": "How many books you read by authors from each country."
+          "d": "How many books you read by authors from each country. With only one or two countries, the most read is highlighted."
         },
         "s_autores": {
           "t": "Most-read authors",
-          "d": "The authors you read the most."
+          "d": "The authors you read the most. With only one or two authors, the most read is highlighted."
         },
         "t_ano": {
           "t": "Choose the year",

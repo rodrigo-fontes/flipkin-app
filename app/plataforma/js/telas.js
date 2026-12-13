@@ -1,26 +1,27 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=3e4ac52';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=3e4ac52';
-import * as D from './dados.js?v=3e4ac52';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=3e4ac52';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=3e4ac52';
-import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=3e4ac52';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=3e4ac52';
-import { animacoesLigadas } from './animacoes.mjs?v=3e4ac52';
-import { sonsLigados } from './sons.mjs?v=3e4ac52';
-import { esc } from './ui.js?v=3e4ac52';
-import { revisaoBloco } from './revisao.js?v=3e4ac52';
-import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=3e4ac52';
-export { cfFinoAberto } from './citacao_foto_tela.mjs?v=3e4ac52';
-import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=3e4ac52';
-import { avisoIaHtml, cfCabecalho, guiaHtml } from './citacao_foto_passos.mjs?v=3e4ac52';
-import { logoHtml } from '../marca/logo.mjs?v=3e4ac52';
-import { esperaTela } from './espera_tela.mjs?v=3e4ac52';
-import { menuMais } from './mais_menu.mjs?v=3e4ac52';
-import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=3e4ac52';
-import { normalizarCor } from './cor_citacao.mjs?v=3e4ac52';
-import { seletorCorHtml } from './cor_citacao_tela.mjs?v=3e4ac52';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=43bfd42';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=43bfd42';
+import * as D from './dados.js?v=43bfd42';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=43bfd42';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=43bfd42';
+import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=43bfd42';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=43bfd42';
+import { animacoesLigadas } from './animacoes.mjs?v=43bfd42';
+import { sonsLigados } from './sons.mjs?v=43bfd42';
+import { esc } from './ui.js?v=43bfd42';
+import { revisaoBloco } from './revisao.js?v=43bfd42';
+import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=43bfd42';
+export { cfFinoAberto } from './citacao_foto_tela.mjs?v=43bfd42';
+import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=43bfd42';
+import { avisoIaHtml, cfCabecalho, guiaHtml } from './citacao_foto_passos.mjs?v=43bfd42';
+import { logoHtml } from '../marca/logo.mjs?v=43bfd42';
+import { esperaTela } from './espera_tela.mjs?v=43bfd42';
+import { corpoEstatisticas } from './estatisticas_tela.mjs?v=43bfd42';
+import { menuMais } from './mais_menu.mjs?v=43bfd42';
+import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=43bfd42';
+import { normalizarCor } from './cor_citacao.mjs?v=43bfd42';
+import { seletorCorHtml } from './cor_citacao_tela.mjs?v=43bfd42';
 
 // #1324: o campo de data (ex.: "Quero terminar até") abre o seletor ao clique ou toque em qualquer ponto dele.
 // showPicker() pede o seletor nativo; sem ele (ou se o navegador recusar), o campo só ganha o foco, como antes. Rótulo e teclado não mudam.
@@ -34,14 +35,14 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const c = e.target && e.target.closest ? e.target.closest('input[type="date"].lcdin') : null;
   if (c && !c.disabled && !c.readOnly) abrirSeletorData(c);
 });
-import * as R from './roteiro_rascunho.mjs?v=3e4ac52';
-import { LUGAR_OK } from './falha_codigo.mjs?v=3e4ac52';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=3e4ac52';
-import { ESPECIES } from '../../pets/especies.mjs?v=3e4ac52';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=3e4ac52';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=3e4ac52';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=3e4ac52';
-import { VERSAO_APP } from './versoes.mjs?v=3e4ac52';
+import * as R from './roteiro_rascunho.mjs?v=43bfd42';
+import { LUGAR_OK } from './falha_codigo.mjs?v=43bfd42';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=43bfd42';
+import { ESPECIES } from '../../pets/especies.mjs?v=43bfd42';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=43bfd42';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=43bfd42';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=43bfd42';
+import { VERSAO_APP } from './versoes.mjs?v=43bfd42';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -1561,7 +1562,7 @@ export function confirmarTirar() {
 
 // ---------- ESTATÍSTICAS (só web) ----------
 // Números de toda a leitura: páginas por mês (as leituras registradas; um livro lido sem registros conta no mês em que
-// terminou), países e autores. Uma série por gráfico, na cor da marca; o valor aparece ao passar o mouse.
+// terminou), países e autores. Cartão principal, estado vazio e gráficos: o desenho está em estatisticas_tela.mjs (#1623).
 export function estatisticas(E) {
   const ls = D.todosLivros(E), lidos = ls.filter((l) => l.status === 'lido'), hoje = E.hoje, passados = D.lidosDoPassado(E).length;
   const leituras = D.sessoes(E);
@@ -1572,14 +1573,6 @@ export function estatisticas(E) {
   const paises = conta(D.paisDoMapa), autores = conta((l) => l.autor).slice(0, 6);
   const nomePais = (c) => { try { return new Intl.DisplayNames([E.pessoa.lingua], { type: 'region' }).of(c); } catch (e) { return c; } };
   const paginas = leituras.reduce((s, l) => s + Math.max(0, l.sessao || 0), 0), dias = new Set(leituras.map((l) => l.dia)).size;
-  const max = Math.max(1, ...Object.values(porMes)), tile = (rot, v, k, cor) => tileIco(k, cor, rot, v);
-  const horizontais = (pares, nome) => `<div class="hbarras">${pares.map(([k, v]) => `<div class="hb" data-valor="${esc(t('app.estatisticas.livros_n', { n: num(v) }, v))}"><span>${bandeira(k) ? `<em class="bandeira">${bandeira(k)}</em> ` : ''}${esc(nome(k))}</span><i style="width:${Math.round((v / pares[0][1]) * 100)}%"></i><b>${num(v)}</b></div>`).join('')}</div>`;
-  return topo(E, t('app.estatisticas.titulo'), t('app.estatisticas.sub')) + `<div class="miolo estat">
-    <p class="fraco">${esc(t('app.estatisticas.divisao', { no: num(lidos.length - passados), antes: num(passados), total: num(lidos.length) }))}</p>
-    <div class="grade4">${tile(t('app.estatisticas.lidos'), num(lidos.length), 'estante', '#ffd23f')}${tile(t('app.estatisticas.paginas'), num(paginas), 'pagina', '#8f82ff')}${tile(t('app.estatisticas.paises'), num(paises.length), 'mapa', '#3aa6e8')}${tile(t('app.estatisticas.dias'), num(dias), 'calendario', '#4fae32')}</div>
-    <section class="cartao"><p class="rot">${esc(t('app.estatisticas.por_mes'))}</p>
-      <div class="colunas" role="img" aria-label="${esc(t('app.estatisticas.por_mes'))}">${meses.map((m) => `<div class="col" data-valor="${esc(data(m + '-15', 'mesano'))}: ${esc(t('unidades.paginas', { n: num(porMes[m]) }, porMes[m]))}"><b class="v">${porMes[m] ? num(porMes[m]) : ''}</b><span style="height:${porMes[m] ? Math.max(3, Math.round((porMes[m] / max) * 120)) : 2}px"></span><small>${esc(data(m + '-15', 'mes').replace('.', ''))}</small></div>`).join('')}</div></section>
-    <div class="par"><section class="cartao"><p class="rot">${esc(t('app.estatisticas.por_pais'))}</p>${paises.length ? horizontais(paises.slice(0, 8), nomePais) : `<p class="fraco">—</p>`}</section>
-      <section class="cartao"><p class="rot">${esc(t('app.estatisticas.autores'))}</p>${autores.length ? horizontais(autores, (k) => k) : `<p class="fraco">—</p>`}</section></div>
-  </div>`;
+  const seq = D.vivos(E).length ? (D.noConsole(E).estado_app.painel.sequencia || 0) : 0;
+  return topo(E, t('app.estatisticas.titulo'), t('app.estatisticas.sub')) + `<div class="miolo estat">${corpoEstatisticas({ lidos: lidos.length, paginas, dias, paises, autores, porMes, meses, hoje, passados, seq }, { tile: (rot, v, k, cor) => tileIco(k, cor, rot, v), icone, bandeira, nomePais })}</div>`;
 }

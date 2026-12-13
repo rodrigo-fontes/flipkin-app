@@ -818,7 +818,22 @@
         "um": "{n} libro",
         "outros": "{n} libros"
       },
-      "divisao": "{no} leídos en la app · {antes} leídos antes de la app. Total: {total}."
+      "divisao": "{no} leídos en la app · {antes} leídos antes de la app. Total: {total}.",
+      "nota_passado": {
+        "um": "{n} de tus leídos es una lectura del pasado: cuenta como leído, pero queda fuera de páginas, días y meses ({no} terminados en FlipKin).",
+        "outros": "{n} de tus leídos son lecturas del pasado: cuentan como leídos, pero quedan fuera de páginas, días y meses ({no} terminados en FlipKin)."
+      },
+      "vazio_titulo": "Tu lectura empieza aquí",
+      "vazio_frase": "Registra las páginas que lees y esta pantalla muestra tu progreso mes a mes.",
+      "vazio_botao": "Registrar lectura",
+      "apoio": "registradas en {dias} con lectura",
+      "seguidos": "{dias} seguidos leyendo",
+      "comp_mais": "{n} más que en {mes}",
+      "comp_menos": "{n} menos que en {mes}",
+      "comp_igual": "Igual que en {mes}",
+      "pais_destaque": "País más leído",
+      "autor_destaque": "Autor más leído",
+      "maior_mes": "Mes con más lectura: {mes} — {n}"
     },
     "tutorial": {
       "abrir": "Ayuda de esta pantalla",
@@ -2380,19 +2395,19 @@
         },
         "s_cartoes": {
           "t": "Totales",
-          "d": "Libros leídos (en la app + antes de la app, con el total), páginas registradas, países y días con lectura. Las páginas y los días salen solo de lo que registraste aquí."
+          "d": "La tarjeta grande muestra las páginas que registraste, con los días de lectura, la comparación con el mes anterior y los días seguidos leyendo. Debajo: libros leídos (historial, con las lecturas del pasado), países y días con lectura. Las páginas y los días salen solo de lo que registraste aquí. Sin ninguna lectura, la pantalla muestra una invitación y el botón Registrar lectura."
         },
         "s_mes": {
           "t": "Páginas por mes",
-          "d": "Barras con las páginas leídas en cada uno de los últimos 12 meses."
+          "d": "Barras con las páginas leídas en cada uno de los últimos 12 meses; el valor de cada mes aparece sobre la barra."
         },
         "s_paises": {
           "t": "Libros por país",
-          "d": "Cuántos libros leíste de autores de cada país."
+          "d": "Cuántos libros leíste de autores de cada país. Con solo uno o dos países, el más leído aparece destacado."
         },
         "s_autores": {
           "t": "Autores más leídos",
-          "d": "Los autores que más leíste."
+          "d": "Los autores que más leíste. Con solo uno o dos autores, el más leído aparece destacado."
         },
         "t_ano": {
           "t": "Elegir el año",

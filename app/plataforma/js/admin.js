@@ -1,16 +1,16 @@
 // FlipKin · painel do administrador (#652). Página só do dono: o servidor confere o e-mail (ação `admin`); aqui só desenha.
 // Usa a mesma sessão do app (entrar no app primeiro). Atualiza sozinho: ping a cada 10 s, o painel a cada 60 s.
-import * as C from './conta.js?v=3e4ac52';
-import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=3e4ac52';
-import { carregarTextos, t } from './textos.js?v=3e4ac52';
-import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=3e4ac52';
-import { dataCurta } from './convites_vis.mjs?v=3e4ac52';
-import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=3e4ac52';
-import { CODIGOS_PAIS } from './paises.mjs?v=3e4ac52';
-import { TELAS } from './ajuda.mjs?v=3e4ac52';
-import { carregarRevisoes } from './admin_revisao.js?v=3e4ac52';
-import { logoHtml } from '../marca/logo.mjs?v=3e4ac52';
-import { secaoMarcaAdmin, baixarSvg, baixarPngDeSvg, copiarTexto, copiarHtmlRico, gerarPostCitacaoSvg, gerarPostNovidadeSvg, gerarPostStorySvg, gerarCartaoFrenteSvg, gerarCartaoVersoSvg, gerarAssinaturaHtml } from './admin_presskit.mjs?v=3e4ac52';
+import * as C from './conta.js?v=43bfd42';
+import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=43bfd42';
+import { carregarTextos, t } from './textos.js?v=43bfd42';
+import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=43bfd42';
+import { dataCurta } from './convites_vis.mjs?v=43bfd42';
+import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=43bfd42';
+import { CODIGOS_PAIS } from './paises.mjs?v=43bfd42';
+import { TELAS } from './ajuda.mjs?v=43bfd42';
+import { carregarRevisoes } from './admin_revisao.js?v=43bfd42';
+import { logoHtml } from '../marca/logo.mjs?v=43bfd42';
+import { secaoMarcaAdmin, baixarSvg, baixarPngDeSvg, copiarTexto, copiarHtmlRico, gerarPostCitacaoSvg, gerarPostNovidadeSvg, gerarPostStorySvg, gerarCartaoFrenteSvg, gerarCartaoVersoSvg, gerarAssinaturaHtml } from './admin_presskit.mjs?v=43bfd42';
 
 const $ = (s) => document.querySelector(s);
 $('#marca-logo').innerHTML = logoHtml('sem_lema', { lado: true });   // a mesma logo do app (#1066): nome inclinado e quatro barras
