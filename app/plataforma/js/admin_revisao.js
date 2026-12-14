@@ -1,7 +1,7 @@
 // FlipKin · moderação: fila de pedidos de revisão do país do autor e da capa (Issue #907). Bloco próprio (#revisao-raiz), fora do redesenho do painel.
-import { painelAdmin } from './banco.js?v=5140c22';
-import { esc, dataHora } from './admin_vis.mjs?v=5140c22';
-import { t } from './textos.js?v=5140c22';
+import { painelAdmin } from './banco.js?v=23c9286';
+import { esc, dataHora } from './admin_vis.mjs?v=23c9286';
+import { t } from './textos.js?v=23c9286';
 
 const R = { itens: null, erro: '', aviso: '' };
 const TIPO = { get pais() { return t('app.adm.pa_titulo'); }, get capa() { return t('app.adm.r_tipo_capa'); } };

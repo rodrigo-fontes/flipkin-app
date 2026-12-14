@@ -1,6 +1,6 @@
 // FlipKin · Estante no celular (#1631): busca com "+", seletor de filtro de uma linha e legenda das capas. No computador a tela não muda.
-import { t, num } from './textos.js?v=5140c22';
-import { esc } from './ui.js?v=5140c22';
+import { t, num } from './textos.js?v=23c9286';
+import { esc } from './ui.js?v=23c9286';
 
 export const FILTROS_ESTANTE = ['todos', 'lido', 'lendo', 'a_ler', 'abandonado', 'desejo'];
 

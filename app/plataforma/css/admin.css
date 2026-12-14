@@ -33,7 +33,7 @@ h2{margin:0 0 10px;font:11px var(--pixel);letter-spacing:.16em;color:var(--lc);t
 .grade{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
 .grade.larga{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
 .bloco-raiz{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;min-width:0}.bloco-raiz[hidden]{display:none}
-@media (min-width:1000px){.bloco-par{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+@media (min-width:1400px){.bloco-par{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}}
 .cartao{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid var(--linha);border-radius:14px;padding:14px 16px;min-width:0}
 .kpi .rot{margin:0;font:9px var(--pixel);letter-spacing:.12em;color:var(--lc);text-transform:uppercase}
 .kpi .n{margin:4px 0 2px;font:30px/1.05 var(--titulo);font-variant-numeric:tabular-nums}.kpi .sub{margin:0;color:var(--apagado);font-size:12px}
