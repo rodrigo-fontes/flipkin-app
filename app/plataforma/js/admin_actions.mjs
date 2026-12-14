@@ -1,6 +1,7 @@
 // Bloco "GitHub Actions" do painel do administrador (#1644): mesma forma do bloco de IA. `dados` vem de { secao: 'gasto_actions' }:
 // [{ mes, minutos, liquido_usd, armazenamento_usd, por_sku: [{ sku, usd, qtd }], atualizado_em }], mês atual primeiro.
-import { esc, num, hbarras } from './admin_vis.mjs?v=331e92b';
+import { icoSecao } from './admin_icones.mjs?v=4184fb9';
+import { esc, num, hbarras } from './admin_vis.mjs?v=4184fb9';
 
 const usd = (x) => Number(x || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -8,7 +9,7 @@ export function usoActions(dados, t, kpi, agora = new Date(), erro = false) {
   const lista = Array.isArray(dados) ? dados : [];
   const mesAtual = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit' }).format(agora) + '-01';
   const a = lista.find((x) => x.mes === mesAtual), ant = lista.find((x) => x.mes !== mesAtual);
-  const titulo = `<h2>${esc(t('app.adm.a_titulo'))}</h2>`;
+  const titulo = `<h2>${icoSecao('actions')}${esc(t('app.adm.a_titulo'))}</h2>`;
   if (erro && !a) return `<section id="actions">${titulo}<p class="aviso">${esc(t('app.adm.a_erro'))}</p></section>`;
   if (!a) return `<section id="actions">${titulo}<p class="fraco">${esc(t('app.adm.a_vazio'))}</p></section>`;
   const hora = a.atualizado_em ? new Intl.DateTimeFormat(undefined, { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Sao_Paulo' }).format(new Date(a.atualizado_em)) : '—';

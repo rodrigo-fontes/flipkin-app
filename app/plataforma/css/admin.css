@@ -117,3 +117,5 @@ input[aria-invalid=true]{border-color:var(--coral)}
 details.mais>summary{list-style:none;width:fit-content;margin-bottom:12px;min-height:48px}details.mais>summary::-webkit-details-marker{display:none}
 .bloco-par .cv-cab{display:none}.bloco-par .cv-acoes{flex-wrap:wrap;min-height:0}.bloco-par .cv-acoes:empty{display:none}.bloco-par .cv{grid-template-columns:1fr;gap:6px;margin-bottom:10px;border:1px solid var(--linha);border-radius:12px;padding:12px}
 .bloco-par .cv-c[data-rot]::before{content:attr(data-rot) ": ";font:9px var(--pixel);letter-spacing:.08em;color:var(--lc);text-transform:uppercase}   /* #1641: lado a lado, cada coluna é estreita: convites viram cartões */
+/* #1648: ícone de traço fino no título da seção (decorativo; mesmo tamanho e cor do texto) */
+.ico-sec{width:16px;height:16px;margin-right:8px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}

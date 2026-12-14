@@ -1,6 +1,7 @@
 // FlipKin · tela de Convites do painel do dono (#1048): só as peças puras (HTML e datas), com t() injetado para testar sem a página.
 // O servidor manda as datas em UTC ("2026-12-08T17:02:00Z"); aqui saem em dd/mm hh:mm no horário de São Paulo.
-import { esc } from './admin_vis.mjs?v=331e92b';
+import { icoSecao } from './admin_icones.mjs?v=4184fb9';
+import { esc } from './admin_vis.mjs?v=4184fb9';
 
 export const POR_PAGINA_CONVITES = 10;
 export const EMAIL_OK = (s) => typeof s === 'string' && s.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(s.trim());
@@ -84,7 +85,7 @@ export function secaoFila(est, t) {
     <div class="cv-c cv-acoes"><button type="button" class="btn peq" id="fl-lib-${esc(x.id)}" data-liberar="${esc(x.id)}" ${est.agindoId ? 'disabled' : ''} aria-label="${esc(t('convites_admin.aria_liberar', { email: x.email }))}">${ag ? '…' : esc(t('convites_admin.liberar'))}</button>
     <button type="button" class="btn ghost peq" id="fl-fora-${esc(x.id)}" data-fora="${esc(x.id)}" ${est.agindoId ? 'disabled' : ''} aria-label="${esc(t('convites_admin.aria_recusar', { email: x.email }))}">${esc(t('convites_admin.recusar'))}</button></div></li>`;
   }).join('')}</ul>${est.itens.length < est.total ? `<div class="pag"><button type="button" class="btn ghost" id="fl-mais">${esc(t('convites_admin.ver_mais'))}</button></div>` : ''}`;
-  return `<section id="fila"><h2>${esc(t('convites_admin.fila_titulo'))}${contador(est)}</h2><div class="cartao"><div id="fl-msg" tabindex="-1" aria-live="polite">${msg}</div>${corpo}</div></section>`;
+  return `<section id="fila"><h2>${icoSecao('fila')}${esc(t('convites_admin.fila_titulo'))}${contador(est)}</h2><div class="cartao"><div id="fl-msg" tabindex="-1" aria-live="polite">${msg}</div>${corpo}</div></section>`;
 }
 
 export function dialogoConvite(d, t) {
@@ -100,7 +101,7 @@ export function dialogoConvite(d, t) {
 
 export function secaoConvites(est, t) {
   const msg = est.msg ? `<p class="${est.msg.erro ? 'erro' : 'ok-msg'}">${esc(est.msg.texto)}</p>` : '';
-  return `<section id="convites"><h2>${esc(t('convites_admin.titulo'))}${contador(est)}</h2>
+  return `<section id="convites"><h2>${icoSecao('convites')}${esc(t('convites_admin.titulo'))}${contador(est)}</h2>
   <div class="cartao"><h3>${esc(t('convites_admin.form_titulo'))}</h3><form id="cv-form" novalidate class="cv-form">
     <label>${esc(t('convites_admin.email'))}<input type="email" id="cv-email" autocomplete="off" value="${esc(est.email)}" ${est.msg && est.msg.erro && est.msg.campo ? 'aria-invalid="true"' : ''}></label>
     <label>${esc(t('convites_admin.nome'))}<input type="text" id="cv-nome" autocomplete="off" maxlength="60" value="${esc(est.nome)}" aria-describedby="cv-dica"><span id="cv-dica" class="fraco">${esc(t('convites_admin.nome_dica'))}</span></label>

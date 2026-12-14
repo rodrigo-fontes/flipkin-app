@@ -1,17 +1,18 @@
 // FlipKin · painel do administrador (#652). Página só do dono: o servidor confere o e-mail (ação `admin`); aqui só desenha.
 // Usa a mesma sessão do app (entrar no app primeiro). Atualiza sozinho: ping a cada 10 s, o painel a cada 60 s.
-import * as C from './conta.js?v=331e92b';
-import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=331e92b';
-import { carregarTextos, t } from './textos.js?v=331e92b';
-import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=331e92b';
-import { dataCurta } from './convites_vis.mjs?v=331e92b';
-import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=331e92b';
-import { CODIGOS_PAIS } from './paises.mjs?v=331e92b';
-import { TELAS } from './ajuda.mjs?v=331e92b';
-import { carregarRevisoes } from './admin_revisao.js?v=331e92b';
-import { usoActions } from './admin_actions.mjs?v=331e92b';
-import { logoHtml } from '../marca/logo.mjs?v=331e92b';
-import { secaoMarcaAdmin, baixarSvg, baixarPngDeSvg, copiarTexto, copiarHtmlRico, gerarPostCitacaoSvg, gerarPostNovidadeSvg, gerarPostStorySvg, gerarCartaoFrenteSvg, gerarCartaoVersoSvg, gerarAssinaturaHtml } from './admin_presskit.mjs?v=331e92b';
+import { icoSecao } from './admin_icones.mjs?v=4184fb9';
+import * as C from './conta.js?v=4184fb9';
+import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=4184fb9';
+import { carregarTextos, t } from './textos.js?v=4184fb9';
+import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=4184fb9';
+import { dataCurta } from './convites_vis.mjs?v=4184fb9';
+import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=4184fb9';
+import { CODIGOS_PAIS } from './paises.mjs?v=4184fb9';
+import { TELAS } from './ajuda.mjs?v=4184fb9';
+import { carregarRevisoes } from './admin_revisao.js?v=4184fb9';
+import { usoActions } from './admin_actions.mjs?v=4184fb9';
+import { logoHtml } from '../marca/logo.mjs?v=4184fb9';
+import { secaoMarcaAdmin, baixarSvg, baixarPngDeSvg, copiarTexto, copiarHtmlRico, gerarPostCitacaoSvg, gerarPostNovidadeSvg, gerarPostStorySvg, gerarCartaoFrenteSvg, gerarCartaoVersoSvg, gerarAssinaturaHtml } from './admin_presskit.mjs?v=4184fb9';
 
 const $ = (s) => document.querySelector(s);
 $('#marca-logo').innerHTML = logoHtml('sem_lema', { lado: true });   // a mesma logo do app (#1066): nome inclinado e quatro barras
@@ -42,7 +43,7 @@ function saude() {   // só o miolo: o ping redesenha este bloco sem mexer no re
   const u = cauda(estado.pings), bn = cauda(estado.servidorMs), rd = cauda(estado.redeMs), au = cauda(estado.authMs);
   const st = estadoPing(u, bn), p = estado.painel && estado.painel.banco;
   const f = (x) => (x == null || !Number.isFinite(x) ? '—' : `${num(Math.round(x))} ms`);
-  return `<h2>${esc(t('app.adm.s_titulo'))}</h2><div class="grade">
+  return `<h2>${icoSecao('saude')}${esc(t('app.adm.s_titulo'))}</h2><div class="grade">
     <div class="cartao kpi"><p class="rot">${esc(t('app.adm.s_servidor'))}</p><p class="n"><span class="estado ${st}">${ROTULO_ESTADO[st]}</span></p><p class="sub">${estado.erro ? esc(estado.erro) : esc(t('app.adm.s_medido'))}</p></div>
     ${kpi(t('app.adm.s_total'), f(u), resumo(estatPing(estado.pings)))}
     ${kpi(t('app.adm.s_rede'), f(rd), resumo(estatPing(estado.redeMs)) || t('app.adm.s_rede_sub'))}
@@ -53,7 +54,7 @@ function saude() {   // só o miolo: o ping redesenha este bloco sem mexer no re
 }
 function visaoGeral(p) {
   const pe = p.pessoas, at = p.atividade;
-  return `<section><h2>${esc(t('app.adm.v_pessoas'))}</h2><div class="grade">
+  return `<section><h2>${icoSecao('visao')}${esc(t('app.adm.v_pessoas'))}</h2><div class="grade">
     ${kpi(t('app.adm.k_cadastradas'), num(pe.total), t('app.adm.k_cadastradas_sub', { hoje: num(pe.novas_hoje), d7: num(pe.novas_7d), d30: num(pe.novas_30d) }))}
     ${kpi(t('app.adm.k_leram_hoje'), num(at.leu_hoje), t('app.adm.k_leram_hoje_sub', { d7: num(at.leu_7d), d30: num(at.leu_30d) }))}
     ${kpi(t('app.adm.k_entraram'), num(at.entrou_24h), t('app.adm.k_entraram_sub', { d7: num(at.entrou_7d), d30: num(at.entrou_30d) }))}
@@ -73,7 +74,7 @@ function visaoGeral(p) {
 function uso(p) {
   const c = p.conteudo, o = p.origem_leituras_30d || {}, cs = p.consentimentos || {}, pe = p.pessoas;
   const lista = Object.entries(o).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ rotulo: k, valor: v }));
-  return `<section><h2>${esc(t('app.adm.u_titulo'))}</h2><div class="grade">
+  return `<section><h2>${icoSecao('uso')}${esc(t('app.adm.u_titulo'))}</h2><div class="grade">
     ${kpi(t('app.adm.k_livros'), num(c.livros), t('app.adm.k_livros_sub', { n: num(c.obras) }))}${kpi(t('app.adm.k_roteiros'), num(c.roteiros), t('app.adm.k_roteiros_sub', { n: num(c.cartuchos_com_encarte) }))}
     ${kpi(t('app.adm.k_registros'), num(c.leituras))}${kpi(t('app.adm.k_notas'), num(c.notas + c.citacoes), t('app.adm.k_notas_sub', { notas: num(c.notas), cit: num(c.citacoes), voz: num(c.notas_voz) }))}
     ${kpi(t('app.adm.k_conquistas'), num(c.conquistas))}${kpi(t('app.adm.k_cartuchos'), num(c.cartuchos_enviados), t('app.adm.k_cartuchos_sub', { n: num(c.cartuchos_aceitos) }))}
@@ -84,19 +85,19 @@ function uso(p) {
 }
 function usoIa(p) {
   const ia = p.ia;
-  return `<section><h2>${esc(t('app.adm.i_titulo'))}</h2><div class="grade larga"><div class="grade">${kpi(t('app.adm.i_custo'), reais(ia.custo_mes_centavos))}${kpi(t('app.adm.i_audios'), num(ia.audios_7d))}${kpi(t('app.adm.i_fotos'), num(ia.fotos_7d))}</div>
+  return `<section><h2>${icoSecao('ia')}${esc(t('app.adm.i_titulo'))}</h2><div class="grade larga"><div class="grade">${kpi(t('app.adm.i_custo'), reais(ia.custo_mes_centavos))}${kpi(t('app.adm.i_audios'), num(ia.audios_7d))}${kpi(t('app.adm.i_fotos'), num(ia.fotos_7d))}</div>
     <div class="cartao"><p class="fraco" style="margin:0">${esc(t('app.adm.i_custo_dia'))}</p>${barras(ia.serie_14d, 'centavos', { cor: 'var(--coral)', rotulo: t('app.adm.u_centavos'), altura: 120 })}</div></div></section>`;
 }
 function usoBanco(p) {
   const bc = p.banco;
-  return `  <section><h2>${esc(t('app.adm.s_bd'))}</h2><div class="grade">
+  return `  <section><h2>${icoSecao('banco')}${esc(t('app.adm.s_bd'))}</h2><div class="grade">
     ${kpi(t('app.adm.b_tamanho'), bytes(bc.tamanho_bytes))}${kpi(t('app.adm.b_conexoes'), `${num(bc.conexoes)} / ${num(bc.conexoes_max)}`, t('app.adm.b_do_limite', { pct: pct(bc.conexoes, bc.conexoes_max) }))}${kpi(t('app.adm.b_cache'), bc.cache_hit == null ? '—' : String(bc.cache_hit).replace('.', ',') + '%', t('app.adm.b_cache_sub'))}${kpi(t('app.adm.b_ligado_desde'), dataHora(bc.ligado_desde), haQuanto(bc.ligado_desde))}</div>
     <div class="cartao" style="margin-top:12px"><p class="fraco" style="margin:0 0 6px">${esc(t('app.adm.b_tabelas'))}</p>${hbarras(bc.maiores_tabelas.map((tb) => ({ rotulo: tb.tabela, valor: tb.bytes, texto: t('app.adm.b_linhas', { tam: bytes(tb.bytes), n: num(tb.linhas) }) })), { cor: 'var(--az)' })}</div></section>`;
 }
 function hoje() {   // só junta o que já existe: fila, convites, cadastros de 7 dias e o estado do banco
   const p = estado.painel, st = estadoPing(cauda(estado.pings), cauda(estado.servidorMs));
   const n = (x, ok) => (ok ? num(x) : '—');
-  return `<section id="hoje"><h2>${esc(t('app.adm.h_titulo'))}</h2><div class="grade">
+  return `<section id="hoje"><h2>${icoSecao('hoje')}${esc(t('app.adm.h_titulo'))}</h2><div class="grade">
     ${kpi(t('app.adm.h_fila'), n(fl.total, !fl.carregando && !fl.erro))}${kpi(t('app.adm.h_convites'), n(cv.total, !cv.carregando && !cv.erro))}
     ${kpi(t('app.adm.h_cadastros'), p ? num(p.pessoas.novas_7d) : '—')}
     <div class="cartao kpi"><p class="rot">${esc(t('app.adm.h_banco'))}</p><p class="n"><span class="estado ${st}">${ROTULO_ESTADO[st]}</span></p><p class="sub"></p></div>
@@ -110,8 +111,8 @@ function pessoas() {
     <td><span class="chip">${esc(String(x.lingua || '').toUpperCase())}</span></td><td class="num">${num(x.livros)}</td><td class="num">${num(x.roteiros)}</td><td class="num">${num(x.leituras)}</td><td>${esc(x.ultima_leitura || '—')}</td><td>${x.telegram ? esc(t('app.adm.p_sim')) : '—'}</td></tr>`).join('');
   const aberta = estado.pessoasAberta;
   const botao = `<button type="button" class="btn sec" id="pessoas-abrir" aria-expanded="${aberta ? 'true' : 'false'}" aria-controls="pessoas-lista">${esc(t(aberta ? 'app.adm.p_fechar' : 'app.adm.p_abrir', { n: num(total) }))}</button>`;
-  if (!aberta) return `<section id="pessoas-sec"><h2>${esc(t('app.adm.p_titulo'))}</h2>${botao}</section>`;
-  return `<section id="pessoas-sec"><h2>${esc(t('app.adm.p_titulo'))}</h2><p>${botao}</p><div class="cartao" id="pessoas-lista"><div class="busca"><input type="search" id="busca" placeholder="${esc(t('app.adm.p_busca'))}" value="${esc(estado.busca)}" aria-label="${esc(t('app.adm.p_busca_aria'))}"><button class="btn sec" id="baixar">${esc(t('app.adm.p_baixar'))}</button></div>
+  if (!aberta) return `<section id="pessoas-sec"><h2>${icoSecao('pessoas')}${esc(t('app.adm.p_titulo'))}</h2>${botao}</section>`;
+  return `<section id="pessoas-sec"><h2>${icoSecao('pessoas')}${esc(t('app.adm.p_titulo'))}</h2><p>${botao}</p><div class="cartao" id="pessoas-lista"><div class="busca"><input type="search" id="busca" placeholder="${esc(t('app.adm.p_busca'))}" value="${esc(estado.busca)}" aria-label="${esc(t('app.adm.p_busca_aria'))}"><button class="btn sec" id="baixar">${esc(t('app.adm.p_baixar'))}</button></div>
     <div class="rolagem"><table><thead><tr>${['pessoa', 'email', 'cadastro', 'acesso', 'lingua', 'livros', 'roteiros', 'leituras', 'ultima', 'telegram'].map((k) => `<th${['livros', 'roteiros', 'leituras'].includes(k) ? ' class="num"' : ''}>${esc(t('app.adm.p_h_' + k))}</th>`).join('')}</tr></thead>
     <tbody>${linhas || `<tr><td colspan="10" class="fraco">${esc(d ? t('app.adm.p_ninguem') : t('app.adm.carregando'))}</td></tr>`}</tbody></table></div>
     <div class="pag"><span class="fraco">${total ? esc(t('app.adm.p_faixa', { de: num(de), ate: num(ate), total: num(total) })) : ''}</span><button class="btn discreto" id="ant" ${estado.pag ? '' : 'disabled'}>${esc(t('app.adm.p_ant'))}</button><button class="btn discreto" id="prox" ${ate < total ? '' : 'disabled'}>${esc(t('app.adm.p_prox'))}</button></div></div></section>`;

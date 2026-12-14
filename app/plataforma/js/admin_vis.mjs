@@ -1,5 +1,6 @@
 // FlipKin · peças puras do painel do administrador (#652): formatação, estatística do ping e os gráficos em SVG. Sem DOM, para testar.
-import { t } from './textos.js?v=331e92b';
+import { icoSecao } from './admin_icones.mjs?v=4184fb9';
+import { t } from './textos.js?v=4184fb9';
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export const num = (n) => (n == null || Number.isNaN(Number(n)) ? '—' : Number(n).toLocaleString('pt-BR'));
 export const pct = (a, b, casas = 0) => (b > 0 ? (100 * a / b).toFixed(casas).replace('.', ',') + '%' : '—');
@@ -88,7 +89,7 @@ export function paisAutorSecao({ busca = '', obras = null, escolha = {}, aviso =
     <td><select data-obra="${esc(o.obra)}" aria-label="${esc(t('app.adm.pa_novo_de', { titulo: o.titulo || t('app.adm.pa_obra') }))}">${opcoesPais(codigos, o.pais_autor, escolha[o.obra])}</select></td>
     <td><button class="btn sec" data-trocar="${esc(o.obra)}">${esc(t('app.adm.pa_trocar'))}</button></td></tr>`).join('');
   const vazio = carregando ? t('app.adm.pa_buscando') : obras ? t('app.adm.pa_nenhuma') : t('app.adm.pa_digite');
-  return `<section><h2>${esc(t('app.adm.pa_titulo'))}</h2><div class="cartao"><p class="fraco" style="margin:0 0 8px">${esc(t('app.adm.pa_intro'))}</p>
+  return `<section><h2>${icoSecao('paises')}${esc(t('app.adm.pa_titulo'))}</h2><div class="cartao"><p class="fraco" style="margin:0 0 8px">${esc(t('app.adm.pa_intro'))}</p>
     <div class="busca"><input type="search" id="buscaObra" placeholder="${esc(t('app.adm.pa_busca'))}" maxlength="80" value="${esc(busca)}" aria-label="${esc(t('app.adm.pa_busca'))}"></div>
     ${aviso ? `<p class="aviso" role="status">${esc(aviso)}</p>` : ''}
     <div class="rolagem"><table><thead><tr><th>${esc(t('app.adm.pa_h_obra'))}</th><th>${esc(t('app.adm.pa_h_autor'))}</th><th class="num">${esc(t('app.adm.pa_h_leitores'))}</th><th>${esc(t('app.adm.pa_h_agora'))}</th><th>${esc(t('app.adm.pa_h_novo'))}</th><th></th></tr></thead>
