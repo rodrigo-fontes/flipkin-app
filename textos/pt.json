@@ -2634,7 +2634,7 @@
         },
         "ad_painel": {
           "t": "Aba Painel",
-          "d": "Do alto para baixo: Hoje (fila do beta, convites pendentes, cadastros de 7 dias e estado do banco); Aguardando liberação e Convites lado a lado; pedidos de revisão; saúde e uso do servidor; e, por último, o botão que abre a lista de pessoas (25 por página). Carrega os dados só quando a aba está aberta. Em Aguardando liberação, Liberar manda o e-mail de acesso e Recusar tira da fila sem avisar."
+          "d": "Do alto para baixo: Hoje (fila do beta, convites pendentes, cadastros de 7 dias e estado do banco); Aguardando liberação e Convites lado a lado; pedidos de revisão; saúde e uso do servidor; custo do GitHub Actions (mês atual e anterior, atualizado uma vez por dia); e, por último, o botão que abre a lista de pessoas (25 por página). Carrega os dados só quando a aba está aberta. Em Aguardando liberação, Liberar manda o e-mail de acesso e Recusar tira da fila sem avisar."
         },
         "ad_marca": {
           "t": "Aba Marca & Press Kit",
@@ -3439,7 +3439,17 @@
       "h_cadastros": "Cadastros em 7 dias",
       "h_banco": "Estado do banco",
       "p_abrir": "Ver as pessoas ({n})",
-      "p_fechar": "Esconder as pessoas"
+      "p_fechar": "Esconder as pessoas",
+      "a_titulo": "GitHub Actions",
+      "a_custo": "Custo do mês",
+      "a_custo_sub": "líquido, em dólares (atualizado {hora})",
+      "a_minutos": "Minutos no mês",
+      "a_armaz": "Armazenamento",
+      "a_armaz_sub": "custo do mês, em dólares",
+      "a_sku": "Custo por tipo de máquina (dólares)",
+      "a_ant": "Mês anterior: US$ {valor}",
+      "a_vazio": "Ainda sem dados: o relatório diário ainda não rodou.",
+      "a_erro": "Não deu para ler o custo do GitHub Actions agora. Tente de novo mais tarde."
     }
   },
   "avulso": {

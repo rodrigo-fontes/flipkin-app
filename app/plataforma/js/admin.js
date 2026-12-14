@@ -1,22 +1,23 @@
 // FlipKin · painel do administrador (#652). Página só do dono: o servidor confere o e-mail (ação `admin`); aqui só desenha.
 // Usa a mesma sessão do app (entrar no app primeiro). Atualiza sozinho: ping a cada 10 s, o painel a cada 60 s.
-import * as C from './conta.js?v=e3eec31';
-import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=e3eec31';
-import { carregarTextos, t } from './textos.js?v=e3eec31';
-import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=e3eec31';
-import { dataCurta } from './convites_vis.mjs?v=e3eec31';
-import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=e3eec31';
-import { CODIGOS_PAIS } from './paises.mjs?v=e3eec31';
-import { TELAS } from './ajuda.mjs?v=e3eec31';
-import { carregarRevisoes } from './admin_revisao.js?v=e3eec31';
-import { logoHtml } from '../marca/logo.mjs?v=e3eec31';
-import { secaoMarcaAdmin, baixarSvg, baixarPngDeSvg, copiarTexto, copiarHtmlRico, gerarPostCitacaoSvg, gerarPostNovidadeSvg, gerarPostStorySvg, gerarCartaoFrenteSvg, gerarCartaoVersoSvg, gerarAssinaturaHtml } from './admin_presskit.mjs?v=e3eec31';
+import * as C from './conta.js?v=e1145cf';
+import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=e1145cf';
+import { carregarTextos, t } from './textos.js?v=e1145cf';
+import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=e1145cf';
+import { dataCurta } from './convites_vis.mjs?v=e1145cf';
+import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=e1145cf';
+import { CODIGOS_PAIS } from './paises.mjs?v=e1145cf';
+import { TELAS } from './ajuda.mjs?v=e1145cf';
+import { carregarRevisoes } from './admin_revisao.js?v=e1145cf';
+import { usoActions } from './admin_actions.mjs?v=e1145cf';
+import { logoHtml } from '../marca/logo.mjs?v=e1145cf';
+import { secaoMarcaAdmin, baixarSvg, baixarPngDeSvg, copiarTexto, copiarHtmlRico, gerarPostCitacaoSvg, gerarPostNovidadeSvg, gerarPostStorySvg, gerarCartaoFrenteSvg, gerarCartaoVersoSvg, gerarAssinaturaHtml } from './admin_presskit.mjs?v=e1145cf';
 
 const $ = (s) => document.querySelector(s);
 $('#marca-logo').innerHTML = logoHtml('sem_lema', { lado: true });   // a mesma logo do app (#1066): nome inclinado e quatro barras
 const acesso = lerChave() || C.lerSessao();   // a mesma entrada do app: a chave do Telegram ou a sessão de e-mail
 if (acesso && acesso.sessao) acesso.renovar = () => C.renovar(acesso);
-const estado = { pessoasAberta: false, painel: null, pings: [], servidorMs: [], redeMs: [], authMs: [], pessoas: null, busca: '', pag: 0, erro: null,
+const estado = { pessoasAberta: false, painel: null, gasto: null, pings: [], servidorMs: [], redeMs: [], authMs: [], pessoas: null, busca: '', pag: 0, erro: null,
   pais: { busca: '', obras: null, escolha: {}, aviso: '', carregando: false } };   // país do autor (#816)
 const POR_PAGINA = 25;
 const cv = { itens: [], total: 0, carregando: true, erro: false, semPermissao: false, email: '', nome: '', enviando: false, confirmar: false, msg: null, dialogo: null, agindoId: null, ajuda: false };   // convites (#1048)
@@ -118,7 +119,7 @@ function pessoas() {
 function desenhar() {
   const alvo = $('#conteudo'), foco = document.activeElement && document.activeElement.id, pos = document.activeElement && document.activeElement.selectionStart;
   const p = estado.painel;
-  alvo.innerHTML = '<section id="saude"></section>' + (p ? usoBanco(p) + uso(p) + visaoGeral(p) + paisAutorSecao({ ...estado.pais, codigos: CODIGOS_PAIS }) + usoIa(p) : `<p class="aviso">${esc(t('app.adm.carregando_numeros'))}</p>`);
+  alvo.innerHTML = '<section id="saude"></section>' + (p ? usoBanco(p) + uso(p) + visaoGeral(p) + paisAutorSecao({ ...estado.pais, codigos: CODIGOS_PAIS }) + usoIa(p) + usoActions(estado.gasto, t, kpi, new Date(), estado.gastoErro) : `<p class="aviso">${esc(t('app.adm.carregando_numeros'))}</p>`);
   const pr = $('#pessoas-raiz'); if (pr) pr.innerHTML = p ? pessoas() : '';
   if ($('#pessoas-abrir')) $('#pessoas-abrir').onclick = () => { estado.pessoasAberta = !estado.pessoasAberta; desenhar(); const b = $('#pessoas-abrir'); if (b) b.focus(); };
   if (typeof desenharHoje === 'function') desenharHoje();   // #1641: o bloco Hoje acompanha os contadores
@@ -349,6 +350,8 @@ async function ping(aquecimento = false) {   // aquecimento: a primeira medida p
 async function carregarPainel() {
   try { const r = await chamar({ secao: 'painel' }); estado.painel = r.dados; $('#atualizado').textContent = t('app.adm.s_atualizado', { hora: new Intl.DateTimeFormat('pt-BR', { timeStyle: 'medium', timeZone: 'America/Sao_Paulo' }).format(new Date()) }); }
   catch (e) { if (e && e.codigo === 'acao') return naoDono(); estado.erro = t('app.adm.s_erro_painel'); }
+  estado.gastoErro = false;
+  try { estado.gasto = (await chamar({ secao: 'gasto_actions' })).dados; } catch { estado.gastoErro = true; /* o resto do painel segue */ }
   desenhar();
 }
 async function carregarPessoas() {

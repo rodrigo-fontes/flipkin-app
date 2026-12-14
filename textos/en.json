@@ -2634,7 +2634,7 @@
         },
         "ad_painel": {
           "t": "Panel tab",
-          "d": "From top to bottom: Today (beta queue, pending invitations, 7-day sign-ups and database status); Waiting for access and Invitations side by side; review requests; server health and usage; and, last, the button that opens the people list (25 per page). Loads its data only while the tab is open. In Waiting for access, Grant access sends the access email and Decline removes the person from the queue without notice."
+          "d": "From top to bottom: Today (beta queue, pending invitations, 7-day sign-ups and database status); Waiting for access and Invitations side by side; review requests; server health and usage; GitHub Actions cost (current and previous month, updated once a day); and, last, the button that opens the people list (25 per page). Loads its data only while the tab is open. In Waiting for access, Grant access sends the access email and Decline removes the person from the queue without notice."
         },
         "ad_marca": {
           "t": "Brand & Press Kit tab",
@@ -3439,7 +3439,17 @@
       "h_cadastros": "Sign-ups in 7 days",
       "h_banco": "Database status",
       "p_abrir": "Show people ({n})",
-      "p_fechar": "Hide people"
+      "p_fechar": "Hide people",
+      "a_titulo": "GitHub Actions",
+      "a_custo": "Cost this month",
+      "a_custo_sub": "net, in US dollars (updated {hora})",
+      "a_minutos": "Minutes this month",
+      "a_armaz": "Storage",
+      "a_armaz_sub": "cost this month, in US dollars",
+      "a_sku": "Cost by runner type (US dollars)",
+      "a_ant": "Previous month: US$ {valor}",
+      "a_vazio": "No data yet: the daily report has not run yet.",
+      "a_erro": "Could not read the GitHub Actions cost right now. Please try again later."
     }
   },
   "avulso": {

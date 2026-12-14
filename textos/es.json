@@ -2634,7 +2634,7 @@
         },
         "ad_painel": {
           "t": "Pestaña Panel",
-          "d": "De arriba abajo: Hoy (fila del beta, invitaciones pendientes, registros de 7 días y estado de la base); Esperando acceso e Invitaciones lado a lado; pedidos de revisión; salud y uso del servidor; y, al final, el botón que abre la lista de personas (25 por página). Carga los datos solo mientras la pestaña está abierta. En Esperando acceso, Liberar envía el correo de acceso y Rechazar saca de la fila sin avisar."
+          "d": "De arriba abajo: Hoy (fila del beta, invitaciones pendientes, registros de 7 días y estado de la base); Esperando acceso e Invitaciones lado a lado; pedidos de revisión; salud y uso del servidor; costo de GitHub Actions (mes actual y anterior, actualizado una vez al día); y, al final, el botón que abre la lista de personas (25 por página). Carga los datos solo mientras la pestaña está abierta. En Esperando acceso, Liberar envía el correo de acceso y Rechazar saca de la fila sin avisar."
         },
         "ad_marca": {
           "t": "Pestaña Marca y Press Kit",
@@ -3439,7 +3439,17 @@
       "h_cadastros": "Registros en 7 días",
       "h_banco": "Estado de la base",
       "p_abrir": "Ver las personas ({n})",
-      "p_fechar": "Ocultar las personas"
+      "p_fechar": "Ocultar las personas",
+      "a_titulo": "GitHub Actions",
+      "a_custo": "Costo del mes",
+      "a_custo_sub": "neto, en dólares (actualizado {hora})",
+      "a_minutos": "Minutos del mes",
+      "a_armaz": "Almacenamiento",
+      "a_armaz_sub": "costo del mes, en dólares",
+      "a_sku": "Costo por tipo de máquina (dólares)",
+      "a_ant": "Mes anterior: US$ {valor}",
+      "a_vazio": "Aún sin datos: el informe diario todavía no se ejecutó.",
+      "a_erro": "No se pudo leer el costo de GitHub Actions ahora. Inténtalo de nuevo más tarde."
     }
   },
   "avulso": {
