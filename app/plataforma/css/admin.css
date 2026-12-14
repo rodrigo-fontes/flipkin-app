@@ -13,7 +13,7 @@ body{margin:0;background:var(--noite);color:var(--tx);font:14px/1.45 var(--corpo
 .topo-marca .bars{display:flex;gap:3px;height:24px;align-self:center}
 .topo-marca .bars i{display:block;width:5px;height:100%}
 .topo-marca .bars i:nth-child(1){background:var(--am)}.topo-marca .bars i:nth-child(2){background:var(--vd)}.topo-marca .bars i:nth-child(3){background:var(--az)}.topo-marca .bars i:nth-child(4){background:var(--coral)}
-.topo-marca .rotulo{font:10px var(--pixel);letter-spacing:.14em;color:var(--lc);text-transform:uppercase}
+.topo-marca .rotulo{font:11px var(--pixel);letter-spacing:.14em;color:var(--lc);text-transform:uppercase}
 .barra-acoes{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 16px;border:0;border-radius:12px;background:var(--am);color:var(--noite);font:12px/1.35 var(--pixel);letter-spacing:.04em;box-shadow:3px 3px 0 #e85a3c;text-transform:uppercase;text-decoration:none;cursor:pointer;white-space:nowrap}
 .btn.sec{background:rgba(143,130,255,.24);color:var(--tx);border:2px solid var(--lilas);box-shadow:none}
@@ -78,7 +78,7 @@ input[aria-invalid=true]{border-color:var(--coral)}
   .cv-c[data-rot]::before{content:attr(data-rot) ": ";font:9px var(--pixel);letter-spacing:.08em;color:var(--lc);text-transform:uppercase}}
 /* Abas de navegação da administração e Press Kit (#1178) */
 .abas-admin{display:flex;gap:6px;align-items:center}
-.btn-aba{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 14px;border:2px solid transparent;border-radius:10px;background:transparent;color:var(--lc);font:10px var(--pixel);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.btn-aba{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:2px solid transparent;border-radius:10px;background:transparent;color:var(--lc);font:11px var(--pixel);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
 .btn-aba:hover{background:rgba(255,255,255,.05);color:var(--tx)}
 .btn-aba.ativa{background:var(--am);color:var(--noite);border-color:var(--am);font-weight:700}
 .marca-painel{display:grid;gap:20px}
