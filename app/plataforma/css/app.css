@@ -1900,3 +1900,6 @@ details>summary{min-height:44px;box-sizing:border-box;display:flex;align-items:c
 .maior-caixa{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
 .maior-caixa input{width:24px;height:24px;flex:none;accent-color:#ffd23f}
 @media (prefers-reduced-motion:reduce){.maior-cartao,.maior-cartao *{transition:none!important;animation:none!important}}
+/* #1660: na web o convite entra no Painel sem passar 1 px da altura (1100x768). */
+body.web .miolo.painel>.convite{margin-top:0;padding-block:6px}
+body.web .miolo.painel>.convite .mini-lcd{width:66px;height:48px}
