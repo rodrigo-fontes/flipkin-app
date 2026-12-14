@@ -1,29 +1,30 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=73c89a1';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=73c89a1';
-import * as D from './dados.js?v=73c89a1';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=73c89a1';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=73c89a1';
-import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=73c89a1';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=73c89a1';
-import { animacoesLigadas } from './animacoes.mjs?v=73c89a1';
-import { sonsLigados } from './sons.mjs?v=73c89a1';
-import { esc } from './ui.js?v=73c89a1';
-import { revisaoBloco } from './revisao.js?v=73c89a1';
-import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=73c89a1';
-export { cfFinoAberto } from './citacao_foto_tela.mjs?v=73c89a1';
-import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=73c89a1';
-import { avisoIaHtml, cfCabecalho, guiaHtml } from './citacao_foto_passos.mjs?v=73c89a1';
-import { logoHtml } from '../marca/logo.mjs?v=73c89a1';
-import { esperaTela } from './espera_tela.mjs?v=73c89a1';
-import { corpoEstatisticas } from './estatisticas_tela.mjs?v=73c89a1';
-import { resumoEstatisticas, resumoRetrospectiva } from './resumo_celular.mjs?v=73c89a1';
-import { menuMais } from './mais_menu.mjs?v=73c89a1';
-import { buscaComMais, seletorFiltro, legendaCapa } from './estante_celular.mjs?v=73c89a1';
-import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=73c89a1';
-import { normalizarCor } from './cor_citacao.mjs?v=73c89a1';
-import { seletorCorHtml } from './cor_citacao_tela.mjs?v=73c89a1';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=331e92b';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=331e92b';
+import * as D from './dados.js?v=331e92b';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=331e92b';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=331e92b';
+import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=331e92b';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=331e92b';
+import { animacoesLigadas } from './animacoes.mjs?v=331e92b';
+import { sonsLigados } from './sons.mjs?v=331e92b';
+import { esc } from './ui.js?v=331e92b';
+import { revisaoBloco } from './revisao.js?v=331e92b';
+import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=331e92b';
+export { cfFinoAberto } from './citacao_foto_tela.mjs?v=331e92b';
+import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=331e92b';
+import { avisoIaHtml, cfCabecalho, guiaHtml } from './citacao_foto_passos.mjs?v=331e92b';
+import { logoHtml } from '../marca/logo.mjs?v=331e92b';
+import { esperaTela } from './espera_tela.mjs?v=331e92b';
+import { corpoEstatisticas } from './estatisticas_tela.mjs?v=331e92b';
+import { cartaoMaioridade, caixaMaioridade } from './maioridade_perfil.mjs?v=331e92b';
+import { resumoEstatisticas, resumoRetrospectiva } from './resumo_celular.mjs?v=331e92b';
+import { menuMais } from './mais_menu.mjs?v=331e92b';
+import { buscaComMais, seletorFiltro, legendaCapa } from './estante_celular.mjs?v=331e92b';
+import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=331e92b';
+import { normalizarCor } from './cor_citacao.mjs?v=331e92b';
+import { seletorCorHtml } from './cor_citacao_tela.mjs?v=331e92b';
 
 // #1324: o campo de data (ex.: "Quero terminar até") abre o seletor ao clique ou toque em qualquer ponto dele.
 // showPicker() pede o seletor nativo; sem ele (ou se o navegador recusar), o campo só ganha o foco, como antes. Rótulo e teclado não mudam.
@@ -37,14 +38,14 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const c = e.target && e.target.closest ? e.target.closest('input[type="date"].lcdin') : null;
   if (c && !c.disabled && !c.readOnly) abrirSeletorData(c);
 });
-import * as R from './roteiro_rascunho.mjs?v=73c89a1';
-import { LUGAR_OK } from './falha_codigo.mjs?v=73c89a1';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=73c89a1';
-import { ESPECIES } from '../../pets/especies.mjs?v=73c89a1';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=73c89a1';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=73c89a1';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=73c89a1';
-import { VERSAO_APP } from './versoes.mjs?v=73c89a1';
+import * as R from './roteiro_rascunho.mjs?v=331e92b';
+import { LUGAR_OK } from './falha_codigo.mjs?v=331e92b';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=331e92b';
+import { ESPECIES } from '../../pets/especies.mjs?v=331e92b';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=331e92b';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=331e92b';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=331e92b';
+import { VERSAO_APP } from './versoes.mjs?v=331e92b';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -380,6 +381,7 @@ export function perfilTela(E, conta, banco = 'teste') {
   const quem = conta ? (conta.email || t('app.conta_menu.entrada_telegram')) : '—';
   const cad = p.criado_em ? data(String(p.criado_em).slice(0, 10)) : '—';
   const pct = n ? (n.ate == null ? 100 : Math.max(0, Math.min(100, Math.round(((n.pontos - n.de) / Math.max(1, n.ate - n.de)) * 100)))) : 0;
+  // Cartão de maioridade (maioridade_perfil.mjs): data-acao="maior_declarar" e data-acao="maior_retirar".
   const heroi = `<section class="cartao aj-heroi perfil-heroi">${seloNivel(n ? n.nivel : 1, 88)}<div class="aj-quem"><h2>${esc(nome)}</h2>
       ${p.nome && p.apelido && p.nome !== p.apelido ? `<p class="fraco">${esc(p.nome)}</p>` : ''}
       ${n ? `<p class="fraco">${esc(t('app.nivel.valor', { n: n.nivel }))} · ${esc(t('app.nivel.faixa.' + faixaDoNivel(n.nivel)[1]))} · ${esc(t('app.perfil.pontos', { n: num(n.pontos) }))}</p>
@@ -397,7 +399,7 @@ export function perfilTela(E, conta, banco = 'teste') {
       ${p.pais || p.cidade ? dado('mapa', t('app.perfil.cidade') + ' · ' + t('app.perfil.pais'), [p.cidade, p.pais].filter(Boolean).join(', ')) : ''}
       ${marca('tg-ico', ICONE_TG, t('app.perfil.telegram'), `<span class="st ${tgOk ? 'on' : 'off'}">${esc(t(tgOk ? 'app.perfil.telegram_sim' : 'app.perfil.telegram_nao'))}</span>`)}
       ${logado && gg.logado && conta ? marca('gg-ico', ICONE_GOOGLE, t('app.perfil.google'), conta.google ? `<span class="st on">${esc(t('app.perfil.google_sim'))}</span>` : conta.email ? `<button class="btn sm btn-g" data-acao="google_juntar" aria-label="${esc(t('app.google.entrar'))}" title="${esc(t('app.google.entrar'))}">${ICONE_GOOGLE}Google</button>` : `<span class="st off">${esc(t('app.perfil.google_nao'))}</span>`) : ''}</section>`;
-  return topo(E, t('app.perfil.titulo'), nome, 'mais') + `<div class="miolo aj">${heroi}${numeros}
+  return topo(E, t('app.perfil.titulo'), nome, 'mais') + `<div class="miolo aj">${heroi}${cartaoMaioridade(aceiteBruto(), aceiteMenor(), { t, esc, data })}${numeros}
     ${conta_}
     <details class="cartao aj-instalar"><summary><span class="aj-txt"><b>${esc(t('app.perfil.como_pontos'))}</b></span>${chevron}</summary><p class="fraco">${esc(t('app.nivel.regra'))}</p></details>
     <button class="btn cheio sec" data-acao="sub" data-arg="ajustes">${ico('ajustes', '#fff')}${esc(t('app.conta_menu.ajustes'))}</button></div>`;
@@ -427,6 +429,7 @@ export function perfilFolha(E, pf) {
     <div class="pf-abas" role="tablist" aria-label="${esc(t('app.perfil.titulo'))}">${abas.map(([k, cor, rot], i) => `<button role="tab" id="pfa${i}" aria-controls="pfp${i}" aria-selected="${i === aba}" data-acao="pf_aba" data-arg="${i}"><span class="pf-n">${ico(k, cor)}</span><b>${esc(t(rot))}</b></button>`).join('')}</div>
     ${painel(0, 'app.perfil.dica_voce', campo(t('app.perfil.nome'), `<input class="lcdin" data-campo="pf_nome" aria-label="${esc(t('app.perfil.nome'))}" maxlength="60" value="${esc(pf.nome)}">`, !banco)
       + (banco ? campo(t('app.perfil.nascimento'), `<input class="lcdin" data-campo="pf_nascimento" aria-label="${esc(t('app.perfil.nascimento'))}" type="date" min="1900-01-01" autocomplete="bday" value="${esc(pf.nascimento || '')}">`) : '')
+      + (banco ? caixaMaioridade(aceiteBruto(), aceiteMenor(), { t, esc }) : '')
       + (banco ? `<label class="campo largo"><span class="rot">${esc(t('app.perfil.apelido'))}</span><input class="lcdin" data-campo="pf_apelido" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="pf_apelido_msg" value="${esc(pf.apelido || '')}"><small id="pf_apelido_msg" class="fraco" role="status">${esc(t('app.perfil.apelido_dica'))}</small></label>` : '')
       + `<div class="campo largo"><span class="rot">${esc(t('app.ajustes.lingua'))}</span>${escolhaLingua(pf.lingua, 'pf_lingua')}</div>`)}
     ${painel(1, 'app.perfil.dica_lugar', (banco ? campo(t('app.perfil.cidade'), `<input class="lcdin" data-campo="pf_cidade" aria-label="${esc(t('app.perfil.cidade'))}" maxlength="80" autocomplete="address-level2" value="${esc(pf.cidade || '')}">`)

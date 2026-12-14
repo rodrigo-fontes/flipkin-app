@@ -1863,3 +1863,17 @@ details>summary{min-height:44px;box-sizing:border-box;display:flex;align-items:c
 .cf-rodape-conferir{flex-direction:column-reverse;align-items:stretch}.cf-rodape-conferir .btn{min-height:44px;width:100%;margin-left:0}
 .cf-dicas p{margin:0}.cf-dicas{display:flex;flex-direction:column;gap:8px}
 @media(max-height:560px){.cf-dicas{display:block}.cf-dicas p{display:inline}.cf-mural .cf-previa blockquote{-webkit-line-clamp:2}.cf-mural .cf-previa{margin:8px 0 4px}}
+
+/* Maioridade no perfil (#1652): status em texto e ícone, nunca só cor; alvos de 44 px. */
+.maior-cartao{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:start}
+.maior-cartao .maior-ico{display:grid;place-items:center;width:40px;height:40px;border-radius:50%}
+.maior-cartao.pend{border-color:#ffd23f}
+.maior-cartao.pend .maior-ico{color:#ffd23f;background:#ffd23f24}
+.maior-cartao.ok .maior-ico{color:#7be0a4;background:rgba(123,224,164,.14)}
+.maior-cartao .maior-txt p{margin:0}
+.maior-cartao .maior-btn{grid-column:1 / -1;min-height:44px;width:100%}
+.maior-cartao.ok .maior-btn{width:auto;justify-self:start}
+.maior-cartao .maior-btn:focus-visible,.maior-caixa input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.maior-caixa{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.maior-caixa input{width:24px;height:24px;flex:none;accent-color:#ffd23f}
+@media (prefers-reduced-motion:reduce){.maior-cartao,.maior-cartao *{transition:none!important;animation:none!important}}

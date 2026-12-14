@@ -2041,7 +2041,15 @@
       "recusado": "The profile couldn't be changed",
       "google": "Google",
       "google_sim": "Linked",
-      "google_nao": "Not linked"
+      "google_nao": "Not linked",
+      "maior_titulo": "Age confirmation",
+      "maior_pendente": "18+ declaration needed",
+      "maior_pendente_d": "Tap Declare to unlock the AI features.",
+      "maior_declarar": "Declare",
+      "maior_declarado": "Declared: 18 or older",
+      "maior_data": "Declared on {data}",
+      "maior_retirar": "Withdraw declaration",
+      "maior_caixa": "I confirm I am 18 or older"
     },
     "apagar": {
       "botao": "Delete my account",
@@ -2683,6 +2691,10 @@
         "j_maioridade": {
           "t": "Age declaration",
           "d": "Check the box in Settings to confirm your age before using AI reading. Unchecking blocks access to the feature and keeps your declaration date on record."
+        },
+        "f_maioridade": {
+          "t": "Age confirmation",
+          "d": "The card at the top shows whether you declared being 18 or older. Tap Declare to unlock the AI features, or Withdraw declaration to undo it. In Edit profile, the checkbox on the You tab does the same."
         }
       },
       "abrir_admin": "Help on panel tabs",

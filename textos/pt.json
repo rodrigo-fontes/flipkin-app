@@ -2041,7 +2041,15 @@
       "recusado": "Não foi possível mudar o perfil",
       "google": "Google",
       "google_sim": "Vinculado",
-      "google_nao": "Não vinculado"
+      "google_nao": "Não vinculado",
+      "maior_titulo": "Maioridade",
+      "maior_pendente": "Falta declarar 18 anos",
+      "maior_pendente_d": "Toque em Declarar para liberar os recursos de IA.",
+      "maior_declarar": "Declarar",
+      "maior_declarado": "Declarado: 18 anos ou mais",
+      "maior_data": "Declarado em {data}",
+      "maior_retirar": "Retirar declaração",
+      "maior_caixa": "Declaro que tenho 18 anos ou mais"
     },
     "apagar": {
       "botao": "Excluir minha conta",
@@ -2683,6 +2691,10 @@
         "j_maioridade": {
           "t": "Declaração de maioridade",
           "d": "Marque a caixa em Ajustes para confirmar sua idade antes de usar a leitura com IA. Ao desmarcar, você bloqueia o acesso ao recurso. A data da declaração permanece no histórico."
+        },
+        "f_maioridade": {
+          "t": "Maioridade",
+          "d": "O cartão no topo mostra se você declarou ter 18 anos ou mais. Toque em Declarar para liberar os recursos de IA, ou em Retirar declaração para desfazer. Em Editar perfil, a caixa na aba Você faz o mesmo."
         }
       },
       "abrir_admin": "Ajuda sobre as abas do painel",
