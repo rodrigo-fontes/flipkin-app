@@ -1839,3 +1839,20 @@ details>summary{min-height:44px;box-sizing:border-box;display:flex;align-items:c
 @keyframes aviso-chegar{0%{transform:translateY(-6px);opacity:.4}60%{transform:translateY(2px);opacity:1}100%{transform:translateY(0)}}
 @keyframes aviso-pousar{0%{transform:scale(1.35)}60%{transform:scale(.92)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.aviso-chegou,.aviso-chegou .selo{animation:none}}
+
+/* Telas 2/5 (#1428): Estante e Roteiro com alvo de toque de 44 px, letra de 11 px e campos com teto de 600 px */
+.miolo.estante .busca{box-sizing:border-box;min-height:44px;height:auto;max-width:600px;margin-left:auto;margin-right:auto;padding:0 0 0 12px}
+.miolo.estante .busca input{align-self:stretch;height:auto;min-height:44px;padding:0 12px 0 0}
+.miolo.estante .chip,.miolo.estante .seg button,.miolo.roteiro .chip{font-size:11px;min-height:44px}
+.miolo.estante .tabela th button{font-size:11px;min-height:44px}
+.miolo.estante .btn.sm,.miolo.roteiro .btn.sm{font-size:11px}
+.miolo.roteiro .chips{scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.miolo.roteiro .chips .chip{scroll-snap-align:start}
+.miolo.roteiro .chip[aria-current=true]{box-shadow:inset 0 0 0 2px var(--am)}
+.miolo.roteiro .rot,.miolo.roteiro .pct,.miolo.roteiro .caixinha span,.miolo.roteiro .barras small{font-size:11px}
+.miolo.roteiro .titulo-livro{min-height:44px;box-sizing:border-box;display:flex;align-items:center}
+.miolo.roteiro .item .seta{width:44px;height:44px;min-width:44px;min-height:44px;font-size:12px}
+.novo-roteiro-primario{max-width:360px;margin-left:auto;margin-right:auto}
+.novo-roteiro-primario .btn{min-width:min(280px,100%)}
+.miolo.estante .linha:has(>.lcdin){max-width:600px;margin-left:auto;margin-right:auto}
+.miolo.estante .linha>.lcdin{min-width:0;max-width:600px}
