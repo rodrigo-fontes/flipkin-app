@@ -2629,7 +2629,7 @@
         },
         "ad_painel": {
           "t": "Panel tab",
-          "d": "Shows invitations, sign-ups, server health and usage. Loads its data only while the tab is open. In Waiting for access, Grant access sends the access email and Decline removes the person from the queue without notice."
+          "d": "From top to bottom: Today (beta queue, pending invitations, 7-day sign-ups and database status); Waiting for access and Invitations side by side; review requests; server health and usage; and, last, the button that opens the people list (25 per page). Loads its data only while the tab is open. In Waiting for access, Grant access sends the access email and Decline removes the person from the queue without notice."
         },
         "ad_marca": {
           "t": "Brand & Press Kit tab",
@@ -3427,7 +3427,14 @@
       "r_nenhum": "No pending requests.",
       "r_erro_decidir": "I could not decide right now.",
       "r_decidido": "Decided.",
-      "r_erro_carregar": "I could not load the requests right now."
+      "r_erro_carregar": "I could not load the requests right now.",
+      "h_titulo": "Today",
+      "h_fila": "Waiting in the beta queue",
+      "h_convites": "Pending invitations",
+      "h_cadastros": "Sign-ups in 7 days",
+      "h_banco": "Database status",
+      "p_abrir": "Show people ({n})",
+      "p_fechar": "Hide people"
     }
   },
   "avulso": {

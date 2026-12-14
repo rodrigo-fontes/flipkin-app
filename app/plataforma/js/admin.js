@@ -1,22 +1,22 @@
 // FlipKin · painel do administrador (#652). Página só do dono: o servidor confere o e-mail (ação `admin`); aqui só desenha.
 // Usa a mesma sessão do app (entrar no app primeiro). Atualiza sozinho: ping a cada 10 s, o painel a cada 60 s.
-import * as C from './conta.js?v=1f68611';
-import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=1f68611';
-import { carregarTextos, t } from './textos.js?v=1f68611';
-import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=1f68611';
-import { dataCurta } from './convites_vis.mjs?v=1f68611';
-import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=1f68611';
-import { CODIGOS_PAIS } from './paises.mjs?v=1f68611';
-import { TELAS } from './ajuda.mjs?v=1f68611';
-import { carregarRevisoes } from './admin_revisao.js?v=1f68611';
-import { logoHtml } from '../marca/logo.mjs?v=1f68611';
-import { secaoMarcaAdmin, baixarSvg, baixarPngDeSvg, copiarTexto, copiarHtmlRico, gerarPostCitacaoSvg, gerarPostNovidadeSvg, gerarPostStorySvg, gerarCartaoFrenteSvg, gerarCartaoVersoSvg, gerarAssinaturaHtml } from './admin_presskit.mjs?v=1f68611';
+import * as C from './conta.js?v=0034d3d';
+import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=0034d3d';
+import { carregarTextos, t } from './textos.js?v=0034d3d';
+import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=0034d3d';
+import { dataCurta } from './convites_vis.mjs?v=0034d3d';
+import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=0034d3d';
+import { CODIGOS_PAIS } from './paises.mjs?v=0034d3d';
+import { TELAS } from './ajuda.mjs?v=0034d3d';
+import { carregarRevisoes } from './admin_revisao.js?v=0034d3d';
+import { logoHtml } from '../marca/logo.mjs?v=0034d3d';
+import { secaoMarcaAdmin, baixarSvg, baixarPngDeSvg, copiarTexto, copiarHtmlRico, gerarPostCitacaoSvg, gerarPostNovidadeSvg, gerarPostStorySvg, gerarCartaoFrenteSvg, gerarCartaoVersoSvg, gerarAssinaturaHtml } from './admin_presskit.mjs?v=0034d3d';
 
 const $ = (s) => document.querySelector(s);
 $('#marca-logo').innerHTML = logoHtml('sem_lema', { lado: true });   // a mesma logo do app (#1066): nome inclinado e quatro barras
 const acesso = lerChave() || C.lerSessao();   // a mesma entrada do app: a chave do Telegram ou a sessão de e-mail
 if (acesso && acesso.sessao) acesso.renovar = () => C.renovar(acesso);
-const estado = { painel: null, pings: [], servidorMs: [], redeMs: [], authMs: [], pessoas: null, busca: '', pag: 0, erro: null,
+const estado = { pessoasAberta: false, painel: null, pings: [], servidorMs: [], redeMs: [], authMs: [], pessoas: null, busca: '', pag: 0, erro: null,
   pais: { busca: '', obras: null, escolha: {}, aviso: '', carregando: false } };   // país do autor (#816)
 const POR_PAGINA = 25;
 const cv = { itens: [], total: 0, carregando: true, erro: false, semPermissao: false, email: '', nome: '', enviando: false, confirmar: false, msg: null, dialogo: null, agindoId: null, ajuda: false };   // convites (#1048)
@@ -62,15 +62,15 @@ function visaoGeral(p) {
     ${kpi(t('app.adm.k_telegram'), pct(pe.com_telegram, pe.total), t('app.adm.k_telegram_sub', { n: num(pe.com_telegram) }))}
     ${kpi(t('app.adm.k_menores'), num(pe.menores), t('app.adm.k_menores_sub'))}
   </div></section>
-  <section><h2>${esc(t('app.adm.v_30'))}</h2><div class="grade larga">
+  <section><h2>${esc(t('app.adm.v_30'))}</h2><details class="mais"><summary class="btn sec">${esc(t('convites_admin.ver_mais'))}</summary><div class="grade larga">
     <div class="cartao"><p class="fraco" style="margin:0">${esc(t('app.adm.g_cadastros_dia'))}</p>${barras(p.serie_30d, 'cadastros', { rotulo: t('app.adm.u_cadastros') })}${tabelaSerie(p.serie_30d, [['cadastros', t('app.adm.c_cadastros')], ['leram', t('app.adm.c_leram')], ['leituras', t('app.adm.c_registros')], ['paginas', t('app.adm.c_paginas')]])}</div>
     <div class="cartao"><p class="fraco" style="margin:0">${esc(t('app.adm.g_leram_dia'))}</p>${barras(p.serie_30d, 'leram', { cor: 'var(--lc)', rotulo: t('app.adm.u_pessoas') })}</div>
-    <div class="cartao"><p class="fraco" style="margin:0">${esc(t('app.adm.g_paginas_dia'))}</p>${barras(p.serie_30d, 'paginas', { cor: 'var(--az)', rotulo: t('app.adm.u_paginas') })}</div></div></section>
+    <div class="cartao"><p class="fraco" style="margin:0">${esc(t('app.adm.g_paginas_dia'))}</p>${barras(p.serie_30d, 'paginas', { cor: 'var(--az)', rotulo: t('app.adm.u_paginas') })}</div></div></details></section>
   <section><h2>${esc(t('app.adm.v_habito'))}</h2><div class="grade larga"><div class="cartao"><p class="fraco" style="margin:0 0 6px">${esc(t('app.adm.v_funil_leg'))}</p>${funil(p.funil)}</div>
     <div class="cartao"><p class="fraco" style="margin:0 0 6px">${esc(t('app.adm.v_ret_leg'))}</p>${coortes(p.coortes)}</div></div></section>`;
 }
 function uso(p) {
-  const c = p.conteudo, o = p.origem_leituras_30d || {}, cs = p.consentimentos || {}, pe = p.pessoas, ia = p.ia, bc = p.banco;
+  const c = p.conteudo, o = p.origem_leituras_30d || {}, cs = p.consentimentos || {}, pe = p.pessoas;
   const lista = Object.entries(o).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ rotulo: k, valor: v }));
   return `<section><h2>${esc(t('app.adm.u_titulo'))}</h2><div class="grade">
     ${kpi(t('app.adm.k_livros'), num(c.livros), t('app.adm.k_livros_sub', { n: num(c.obras) }))}${kpi(t('app.adm.k_roteiros'), num(c.roteiros), t('app.adm.k_roteiros_sub', { n: num(c.cartuchos_com_encarte) }))}
@@ -79,19 +79,38 @@ function uso(p) {
     ${kpi(t('app.adm.k_espera'), num(p.lista_espera.total), t('app.adm.k_espera_sub', { n: num(p.lista_espera.novos_7d) }))}
   </div><div class="grade larga" style="margin-top:12px">
     <div class="cartao"><p class="fraco" style="margin:0 0 6px">${esc(t('app.adm.u_origem'))}</p>${lista.length ? hbarras(lista) : `<p class="fraco">${esc(t('app.adm.u_sem_reg'))}</p>`}</div>
-    <div class="cartao"><p class="fraco" style="margin:0 0 6px">${esc(t('app.adm.u_linguas'))}</p>${hbarras([{ rotulo: 'Português', valor: pe.pt }, { rotulo: 'English', valor: pe.en }, { rotulo: 'Español', valor: pe.es }, { rotulo: t('app.adm.u_voz'), valor: cs.voz || 0 }, { rotulo: t('app.adm.u_ia'), valor: cs.ia || 0 }, { rotulo: t('app.adm.u_memoria'), valor: cs.memoria || 0 }], { cor: 'var(--lc)' })}</div></div></section>
-  <section><h2>${esc(t('app.adm.i_titulo'))}</h2><div class="grade larga"><div class="grade">${kpi(t('app.adm.i_custo'), reais(ia.custo_mes_centavos))}${kpi(t('app.adm.i_audios'), num(ia.audios_7d))}${kpi(t('app.adm.i_fotos'), num(ia.fotos_7d))}</div>
-    <div class="cartao"><p class="fraco" style="margin:0">${esc(t('app.adm.i_custo_dia'))}</p>${barras(ia.serie_14d, 'centavos', { cor: 'var(--coral)', rotulo: t('app.adm.u_centavos'), altura: 120 })}</div></div></section>
-  <section><h2>${esc(t('app.adm.s_bd'))}</h2><div class="grade">
+    <div class="cartao"><p class="fraco" style="margin:0 0 6px">${esc(t('app.adm.u_linguas'))}</p>${hbarras([{ rotulo: 'Português', valor: pe.pt }, { rotulo: 'English', valor: pe.en }, { rotulo: 'Español', valor: pe.es }, { rotulo: t('app.adm.u_voz'), valor: cs.voz || 0 }, { rotulo: t('app.adm.u_ia'), valor: cs.ia || 0 }, { rotulo: t('app.adm.u_memoria'), valor: cs.memoria || 0 }], { cor: 'var(--lc)' })}</div></div></section>`;
+}
+function usoIa(p) {
+  const ia = p.ia;
+  return `<section><h2>${esc(t('app.adm.i_titulo'))}</h2><div class="grade larga"><div class="grade">${kpi(t('app.adm.i_custo'), reais(ia.custo_mes_centavos))}${kpi(t('app.adm.i_audios'), num(ia.audios_7d))}${kpi(t('app.adm.i_fotos'), num(ia.fotos_7d))}</div>
+    <div class="cartao"><p class="fraco" style="margin:0">${esc(t('app.adm.i_custo_dia'))}</p>${barras(ia.serie_14d, 'centavos', { cor: 'var(--coral)', rotulo: t('app.adm.u_centavos'), altura: 120 })}</div></div></section>`;
+}
+function usoBanco(p) {
+  const bc = p.banco;
+  return `  <section><h2>${esc(t('app.adm.s_bd'))}</h2><div class="grade">
     ${kpi(t('app.adm.b_tamanho'), bytes(bc.tamanho_bytes))}${kpi(t('app.adm.b_conexoes'), `${num(bc.conexoes)} / ${num(bc.conexoes_max)}`, t('app.adm.b_do_limite', { pct: pct(bc.conexoes, bc.conexoes_max) }))}${kpi(t('app.adm.b_cache'), bc.cache_hit == null ? '—' : String(bc.cache_hit).replace('.', ',') + '%', t('app.adm.b_cache_sub'))}${kpi(t('app.adm.b_ligado_desde'), dataHora(bc.ligado_desde), haQuanto(bc.ligado_desde))}</div>
     <div class="cartao" style="margin-top:12px"><p class="fraco" style="margin:0 0 6px">${esc(t('app.adm.b_tabelas'))}</p>${hbarras(bc.maiores_tabelas.map((tb) => ({ rotulo: tb.tabela, valor: tb.bytes, texto: t('app.adm.b_linhas', { tam: bytes(tb.bytes), n: num(tb.linhas) }) })), { cor: 'var(--az)' })}</div></section>`;
 }
+function hoje() {   // só junta o que já existe: fila, convites, cadastros de 7 dias e o estado do banco
+  const p = estado.painel, st = estadoPing(cauda(estado.pings), cauda(estado.servidorMs));
+  const n = (x, ok) => (ok ? num(x) : '—');
+  return `<section id="hoje"><h2>${esc(t('app.adm.h_titulo'))}</h2><div class="grade">
+    ${kpi(t('app.adm.h_fila'), n(fl.total, !fl.carregando && !fl.erro))}${kpi(t('app.adm.h_convites'), n(cv.total, !cv.carregando && !cv.erro))}
+    ${kpi(t('app.adm.h_cadastros'), p ? num(p.pessoas.novas_7d) : '—')}
+    <div class="cartao kpi"><p class="rot">${esc(t('app.adm.h_banco'))}</p><p class="n"><span class="estado ${st}">${ROTULO_ESTADO[st]}</span></p><p class="sub"></p></div>
+  </div></section>`;
+}
+function desenharHoje() { const e = $('#hoje-raiz'); if (e) e.innerHTML = hoje(); }
 function pessoas() {
   const d = estado.pessoas, total = d ? d.total : 0, de = total ? estado.pag * POR_PAGINA + 1 : 0, ate = Math.min(total, (estado.pag + 1) * POR_PAGINA);
   const linhas = (d ? d.itens : []).map((x) => `<tr><td><b>${esc(x.nome || t('app.adm.p_sem_nome'))}</b>${x.apelido ? `<br><span class="fraco">@${esc(x.apelido)}</span>` : ''}</td><td>${esc(x.email || '—')}<br><span class="fraco">${esc(x.provedor || '')}</span></td>
     <td>${esc(dataHora(x.criado_em))}<br><span class="fraco">${esc(haQuanto(x.criado_em))}</span></td><td>${esc(dataHora(x.ultimo_acesso))}<br><span class="fraco">${esc(haQuanto(x.ultimo_acesso))}</span></td>
     <td><span class="chip">${esc(String(x.lingua || '').toUpperCase())}</span></td><td class="num">${num(x.livros)}</td><td class="num">${num(x.roteiros)}</td><td class="num">${num(x.leituras)}</td><td>${esc(x.ultima_leitura || '—')}</td><td>${x.telegram ? esc(t('app.adm.p_sim')) : '—'}</td></tr>`).join('');
-  return `<section><h2>${esc(t('app.adm.p_titulo'))}</h2><div class="cartao"><div class="busca"><input type="search" id="busca" placeholder="${esc(t('app.adm.p_busca'))}" value="${esc(estado.busca)}" aria-label="${esc(t('app.adm.p_busca_aria'))}"><button class="btn sec" id="baixar">${esc(t('app.adm.p_baixar'))}</button></div>
+  const aberta = estado.pessoasAberta;
+  const botao = `<button type="button" class="btn sec" id="pessoas-abrir" aria-expanded="${aberta ? 'true' : 'false'}" aria-controls="pessoas-lista">${esc(t(aberta ? 'app.adm.p_fechar' : 'app.adm.p_abrir', { n: num(total) }))}</button>`;
+  if (!aberta) return `<section id="pessoas-sec"><h2>${esc(t('app.adm.p_titulo'))}</h2>${botao}</section>`;
+  return `<section id="pessoas-sec"><h2>${esc(t('app.adm.p_titulo'))}</h2><p>${botao}</p><div class="cartao" id="pessoas-lista"><div class="busca"><input type="search" id="busca" placeholder="${esc(t('app.adm.p_busca'))}" value="${esc(estado.busca)}" aria-label="${esc(t('app.adm.p_busca_aria'))}"><button class="btn sec" id="baixar">${esc(t('app.adm.p_baixar'))}</button></div>
     <div class="rolagem"><table><thead><tr>${['pessoa', 'email', 'cadastro', 'acesso', 'lingua', 'livros', 'roteiros', 'leituras', 'ultima', 'telegram'].map((k) => `<th${['livros', 'roteiros', 'leituras'].includes(k) ? ' class="num"' : ''}>${esc(t('app.adm.p_h_' + k))}</th>`).join('')}</tr></thead>
     <tbody>${linhas || `<tr><td colspan="10" class="fraco">${esc(d ? t('app.adm.p_ninguem') : t('app.adm.carregando'))}</td></tr>`}</tbody></table></div>
     <div class="pag"><span class="fraco">${total ? esc(t('app.adm.p_faixa', { de: num(de), ate: num(ate), total: num(total) })) : ''}</span><button class="btn discreto" id="ant" ${estado.pag ? '' : 'disabled'}>${esc(t('app.adm.p_ant'))}</button><button class="btn discreto" id="prox" ${ate < total ? '' : 'disabled'}>${esc(t('app.adm.p_prox'))}</button></div></div></section>`;
@@ -99,7 +118,10 @@ function pessoas() {
 function desenhar() {
   const alvo = $('#conteudo'), foco = document.activeElement && document.activeElement.id, pos = document.activeElement && document.activeElement.selectionStart;
   const p = estado.painel;
-  alvo.innerHTML = (p ? pessoas() : '') + '<section id="saude"></section>' + (p ? visaoGeral(p) + paisAutorSecao({ ...estado.pais, codigos: CODIGOS_PAIS }) + uso(p) : `<p class="aviso">${esc(t('app.adm.carregando_numeros'))}</p>`);
+  alvo.innerHTML = '<section id="saude"></section>' + (p ? usoBanco(p) + uso(p) + visaoGeral(p) + paisAutorSecao({ ...estado.pais, codigos: CODIGOS_PAIS }) + usoIa(p) : `<p class="aviso">${esc(t('app.adm.carregando_numeros'))}</p>`);
+  const pr = $('#pessoas-raiz'); if (pr) pr.innerHTML = p ? pessoas() : '';
+  if ($('#pessoas-abrir')) $('#pessoas-abrir').onclick = () => { estado.pessoasAberta = !estado.pessoasAberta; desenhar(); const b = $('#pessoas-abrir'); if (b) b.focus(); };
+  if (typeof desenharHoje === 'function') desenharHoje();   // #1641: o bloco Hoje acompanha os contadores
   desenharSaude();
   if (foco === 'busca' || foco === 'buscaObra') { const b = $('#' + foco); b.focus(); try { b.setSelectionRange(pos, pos); } catch (e) { /* */ } }
   if ($('#busca')) { $('#busca').oninput = (e) => { clearTimeout(desenhar.t); desenhar.t = setTimeout(() => { estado.busca = e.target.value; estado.pag = 0; carregarPessoas(); }, 300); }; }
@@ -140,7 +162,8 @@ function desenharConvites() {
   const raiz = $('#convites-raiz'); if (!raiz) return;
   const foco = document.activeElement && document.activeElement.id;
   if (cv.semPermissao) { raiz.innerHTML = `<section><h2>${esc(t('convites_admin.titulo'))}</h2><p class="aviso">${esc(t('convites_admin.sem_permissao'))}</p></section>`; return; }
-  raiz.innerHTML = secaoConvites(cv, t) + secaoFila(fl, t);
+  raiz.innerHTML = secaoFila(fl, t) + secaoConvites(cv, t);
+  if (typeof desenharHoje === 'function') desenharHoje();   // #1641: o bloco Hoje acompanha os contadores
   if ($('#fl-atualizar')) $('#fl-atualizar').onclick = () => carregarFila(false);
   if ($('#fl-mais')) $('#fl-mais').onclick = () => carregarFila(true);
   for (const b of raiz.querySelectorAll('button[data-liberar]')) b.onclick = () => agirFila('liberar', Number(b.dataset.liberar));
@@ -299,7 +322,7 @@ function agendarAtualizacaoConvites(atraso = 25000) {
     }
   }, atraso);
 }
-function desenharSaude() { const e = $('#saude'); if (e) e.innerHTML = saude(); }
+function desenharSaude() { const e = $('#saude'); if (e) e.innerHTML = saude(); desenharHoje(); }
 function baixar() {
   const d = estado.pessoas; if (!d) return;
   const texto = csv([['nome', 'apelido', 'email', 'cadastro', 'ultimo_acesso', 'lingua', 'livros', 'roteiros', 'leituras', 'ultima_leitura', 'telegram']].concat(d.itens.map((x) => [x.nome, x.apelido, x.email, x.criado_em, x.ultimo_acesso, x.lingua, x.livros, x.roteiros, x.leituras, x.ultima_leitura, x.telegram ? 'sim' : 'nao'])));
@@ -547,6 +570,7 @@ function trocarAba(aba) {
   const atualizar = $('#atualizar');
   const atualizado = $('#atualizado');
   if (conteudo) conteudo.hidden = !painelAtivo;
+  for (const id of ['#hoje-raiz', '#pessoas-raiz']) { const e = $(id); if (e) e.hidden = !painelAtivo; }
   if (convites) convites.hidden = !painelAtivo;
   const revisoes = $('#revisao-raiz'); if (revisoes) revisoes.hidden = !painelAtivo;
   if (marca) marca.hidden = painelAtivo;

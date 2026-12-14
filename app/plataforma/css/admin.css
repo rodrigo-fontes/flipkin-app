@@ -26,12 +26,14 @@ body{margin:0;background:var(--noite);color:var(--tx);font:14px/1.45 var(--corpo
 .btn:active:not(:disabled):not([disabled]){transform:translate(2px,2px);box-shadow:1px 1px 0 #e85a3c}
 .btn:focus-visible,input:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--am);outline-offset:2px}
 .selo{font:9px var(--pixel);letter-spacing:.1em;padding:5px 9px;border-radius:6px;background:var(--tinta);color:var(--lc);text-transform:uppercase}.selo.prod{background:var(--coral);color:#1d1b3a}
-main{padding:clamp(12px,3vw,28px);max-width:1400px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:22px}main>section{min-width:0}main[hidden],.btn[hidden],[hidden]{display:none}
+main{padding:clamp(12px,3vw,28px);max-width:1400px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:22px}main section{min-width:0}main[hidden],.btn[hidden],[hidden]{display:none}
 .ajuda-box{max-width:1400px;margin:12px auto 0;padding:12px clamp(12px,3vw,28px);border-radius:12px;background:rgba(143,130,255,.12);border:1px solid var(--linha);color:var(--tx2);font-size:13px}.ajuda-box p{margin:0}
 h2{margin:0 0 10px;font:11px var(--pixel);letter-spacing:.16em;color:var(--lc);text-transform:uppercase}
 .fraco{color:var(--apagado);font-size:12px}.aviso{padding:24px;text-align:center;color:var(--tx2)}
 .grade{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
-.grade.larga{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.grade.larga{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+.bloco-raiz{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;min-width:0}.bloco-raiz[hidden]{display:none}
+@media (min-width:1000px){.bloco-par{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
 .cartao{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid var(--linha);border-radius:14px;padding:14px 16px;min-width:0}
 .kpi .rot{margin:0;font:9px var(--pixel);letter-spacing:.12em;color:var(--lc);text-transform:uppercase}
 .kpi .n{margin:4px 0 2px;font:30px/1.05 var(--titulo);font-variant-numeric:tabular-nums}.kpi .sub{margin:0;color:var(--apagado);font-size:12px}
@@ -112,3 +114,6 @@ input[aria-invalid=true]{border-color:var(--coral)}
 .preview-moldura svg{max-width:100%;max-height:480px;height:auto;display:block}
 .preview-acoes{display:flex;flex-wrap:wrap;gap:8px}
 .cartao.mini{background:rgba(255,255,255,.04);border:1px solid var(--linha);border-radius:10px;padding:12px}
+details.mais>summary{list-style:none;width:fit-content;margin-bottom:12px;min-height:48px}details.mais>summary::-webkit-details-marker{display:none}
+.bloco-par .cv-cab{display:none}.bloco-par .cv-acoes{flex-wrap:wrap;min-height:0}.bloco-par .cv-acoes:empty{display:none}.bloco-par .cv{grid-template-columns:1fr;gap:6px;margin-bottom:10px;border:1px solid var(--linha);border-radius:12px;padding:12px}
+.bloco-par .cv-c[data-rot]::before{content:attr(data-rot) ": ";font:9px var(--pixel);letter-spacing:.08em;color:var(--lc);text-transform:uppercase}   /* #1641: lado a lado, cada coluna é estreita: convites viram cartões */

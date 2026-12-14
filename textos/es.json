@@ -2629,7 +2629,7 @@
         },
         "ad_painel": {
           "t": "Pestaña Panel",
-          "d": "Muestra invitaciones, registros, salud y uso del servidor. Carga los datos solo mientras la pestaña está abierta. En Esperando acceso, Liberar envía el correo de acceso y Rechazar saca de la fila sin avisar."
+          "d": "De arriba abajo: Hoy (fila del beta, invitaciones pendientes, registros de 7 días y estado de la base); Esperando acceso e Invitaciones lado a lado; pedidos de revisión; salud y uso del servidor; y, al final, el botón que abre la lista de personas (25 por página). Carga los datos solo mientras la pestaña está abierta. En Esperando acceso, Liberar envía el correo de acceso y Rechazar saca de la fila sin avisar."
         },
         "ad_marca": {
           "t": "Pestaña Marca y Press Kit",
@@ -3427,7 +3427,14 @@
       "r_nenhum": "Ninguna solicitud pendiente.",
       "r_erro_decidir": "No pude decidir ahora.",
       "r_decidido": "Decidido.",
-      "r_erro_carregar": "No pude cargar las solicitudes ahora."
+      "r_erro_carregar": "No pude cargar las solicitudes ahora.",
+      "h_titulo": "Hoy",
+      "h_fila": "Esperando en la fila del beta",
+      "h_convites": "Invitaciones pendientes",
+      "h_cadastros": "Registros en 7 días",
+      "h_banco": "Estado de la base",
+      "p_abrir": "Ver las personas ({n})",
+      "p_fechar": "Ocultar las personas"
     }
   },
   "avulso": {

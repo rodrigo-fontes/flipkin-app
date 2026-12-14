@@ -2629,7 +2629,7 @@
         },
         "ad_painel": {
           "t": "Aba Painel",
-          "d": "Mostra convites, quem se cadastrou, saúde e uso do servidor. Carrega os dados só quando a aba está aberta. Em Aguardando liberação, Liberar manda o e-mail de acesso e Recusar tira da fila sem avisar."
+          "d": "Do alto para baixo: Hoje (fila do beta, convites pendentes, cadastros de 7 dias e estado do banco); Aguardando liberação e Convites lado a lado; pedidos de revisão; saúde e uso do servidor; e, por último, o botão que abre a lista de pessoas (25 por página). Carrega os dados só quando a aba está aberta. Em Aguardando liberação, Liberar manda o e-mail de acesso e Recusar tira da fila sem avisar."
         },
         "ad_marca": {
           "t": "Aba Marca & Press Kit",
@@ -3427,7 +3427,14 @@
       "r_nenhum": "Nenhum pedido pendente.",
       "r_erro_decidir": "Não consegui decidir agora.",
       "r_decidido": "Decidido.",
-      "r_erro_carregar": "Não consegui carregar os pedidos agora."
+      "r_erro_carregar": "Não consegui carregar os pedidos agora.",
+      "h_titulo": "Hoje",
+      "h_fila": "Aguardando na fila do beta",
+      "h_convites": "Convites pendentes",
+      "h_cadastros": "Cadastros em 7 dias",
+      "h_banco": "Estado do banco",
+      "p_abrir": "Ver as pessoas ({n})",
+      "p_fechar": "Esconder as pessoas"
     }
   },
   "avulso": {
