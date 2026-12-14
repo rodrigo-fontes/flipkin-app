@@ -1522,8 +1522,25 @@ main#tela:has(>.painel) .topo .cons-estado{font-size:11px}
        (min-width:520px) and (max-width:1099px) and (max-height:767px),
        (min-width:1100px) and (max-width:1399px) and (max-height:660px),
        (min-width:1400px) and (max-height:540px){
-  .miolo.painel>#cartaoPetDados,.miolo.painel>.grade2,.miolo.painel>.par~.par,.miolo.painel>.convite,.miolo.painel>.lcdtira{display:none}
+  .miolo.painel>#cartaoPetDados,.miolo.painel>.par~.par,.miolo.painel>.convite,.miolo.painel>.lcdtira{display:none}
+  /* #1659: em vez de sumir, a grade vira 4 tiles só com rótulo e número. */
+  .miolo.painel>.grade2{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  /* #1659: sem rolagem em altura curta (300x420, 520x420): o cartão do roteiro perde a previsão e o "faltam" e o anel encolhe. */
+  main#tela .miolo.painel .heroi.linha .anel{width:40px;height:40px}
+  main#tela .miolo.painel{gap:4px}
+  main#tela .miolo.painel :is(.heroi,.lendo-agora).cartao{padding-block:3px}
+  main#tela:has(>.painel)>.topo.topo{padding-block:2px}
+  main#tela .miolo.painel .heroi.linha>div:not(.anel){display:flex;flex-wrap:wrap;column-gap:10px;row-gap:0;align-items:baseline}
+  main#tela .miolo.painel .heroi.linha>div>:is(.rot,.forte,.faltam){flex-basis:100%;margin:0}
+  main#tela .miolo.painel :is(.heroi,.lendo-agora) p{line-height:1.05}
+  .miolo.painel>.grade2 .tile.com-icone{padding-block:3px}
+  main#tela:has(>.painel)>.topo :is(h1,small){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .miolo.painel>.grade2 .tile.com-icone{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;padding:3px 2px;min-height:44px}
+  .miolo.painel>.grade2 .tile .ico{display:none}
+  .miolo.painel>.grade2 .tile .rot{font-size:11px;line-height:1.15;letter-spacing:0;margin:0;overflow-wrap:break-word;hyphens:auto;max-width:100%}
+  .miolo.painel>.grade2 .tile.com-icone b{font-size:14px;line-height:1.15;overflow-wrap:break-word;hyphens:auto}
 }
+@media (max-width:340px){.miolo.painel>.grade2 .tile.com-icone b{font-size:12px}.miolo.painel .heroi :is(.fraco,.faltam),.miolo.painel .lendo-agora .lendo-txt .fraco{display:none}}
 @media (max-width:380px), (max-width:1099px) and (max-height:840px), (min-width:1100px) and (max-height:760px){
   .miolo.painel{gap:6px;padding-bottom:6px}
   .miolo.painel .heroi.linha{gap:8px!important}
@@ -1772,7 +1789,7 @@ details>summary{min-height:44px;box-sizing:border-box;display:flex;align-items:c
 .miolo.painel .lendo-agora .barra{margin-top:10px;height:10px}
 .miolo.painel .roteiro-sec{background:rgba(255,255,255,.04);border-color:rgba(201,194,255,.18)}
 .miolo.painel .roteiro-sec .anel{width:68px;height:68px}
-@media (max-width:380px) and (max-height:480px){.miolo.painel .roteiro-sec .faltam{display:none}}
+@media (max-width:340px) and (max-height:480px){.miolo.painel .roteiro-sec .faltam{display:none}}
 @media (min-height:900px){.miolo.painel .roteiro-sec .anel{width:84px;height:84px}}
 .miolo.painel .btn,.miolo.painel .btn.sm{min-height:44px}
 .miolo.painel .tile .meta-atrasada{color:var(--coral-claro)}
