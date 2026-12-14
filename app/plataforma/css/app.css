@@ -1899,6 +1899,9 @@ details>summary{min-height:44px;box-sizing:border-box;display:flex;align-items:c
 body.web .miolo.painel>.convite{margin-top:0;padding-block:6px}
 body.web .miolo.painel>.convite .mini-lcd{width:66px;height:48px}
 .item>button.mv{flex:none}
+/* #1692: no Roteiro a seta fica pequena (24x22, como a .seta antes da #1661) e centrada; os 44 px são só área de toque (borda transparente fora do fundo) */
+.miolo.roteiro .item>button.mv{box-sizing:border-box;width:44px;min-width:44px;height:44px;min-height:44px;border:11px solid transparent;border-inline-width:10px;background-clip:padding-box;font-size:11px;line-height:1;display:inline-flex;align-items:center;justify-content:center;margin:0}
+.miolo.roteiro .item>button.mv+button.mv{margin-left:0}
 
 /* Estante na web (#1690): busca e botão na mesma linha; o celular não muda */
 .est-topo-web{display:flex;flex-wrap:wrap;align-items:center;gap:12px;max-width:600px;margin-left:auto;margin-right:auto}
