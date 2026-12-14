@@ -54,7 +54,7 @@ main::-webkit-scrollbar{display:none}
 .busca input{flex:1;border:0;background:none;color:#fff;font:16px var(--corpo);outline:0}
 .busca input::placeholder{color:var(--lc)}
 .busca-livros-resultados{display:contents}
-.busca:focus-within{outline:3px solid var(--am);outline-offset:2px}
+:root[data-teclado] .busca:has(input:focus-visible){outline:3px solid var(--am);outline-offset:2px}   /* #1690: contorno só com teclado; com clique, só a borda muda de cor */
 /* capas (como na Estante da landing) */
 .capas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px;justify-items:center}
 .capa{position:relative;border:0;padding:0;background:none}
@@ -1899,3 +1899,12 @@ details>summary{min-height:44px;box-sizing:border-box;display:flex;align-items:c
 body.web .miolo.painel>.convite{margin-top:0;padding-block:6px}
 body.web .miolo.painel>.convite .mini-lcd{width:66px;height:48px}
 .item>button.mv{flex:none}
+
+/* Estante na web (#1690): busca e botão na mesma linha; o celular não muda */
+.est-topo-web{display:flex;flex-wrap:wrap;align-items:center;gap:12px;max-width:600px;margin-left:auto;margin-right:auto}
+.miolo.estante .est-topo-web>.busca{flex:1 1 240px;height:44px;min-height:0;box-sizing:border-box;background:#2a2645;border:2px solid #8f82ff;max-width:480px;margin:0;min-width:0}
+.miolo.estante .est-topo-web>.busca input{min-height:0;height:100%;align-self:auto}
+.est-topo-web>.busca input::placeholder{color:#c9c3ea}
+.miolo.estante .est-topo-web>.busca:focus-within{border-color:#ffd23f}
+.est-topo-web>.btn.sec{height:44px;flex:none;width:auto;background:#ffd23f;color:#1d1b3a;border:0;box-shadow:3px 3px 0 #e85a3c;white-space:nowrap}
+@media (max-width:480px){.miolo.estante .est-topo-web>.busca{flex-basis:100%;max-width:none}}
