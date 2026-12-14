@@ -3060,7 +3060,7 @@
       "ia_lido": "Texto leído por la IA. Compáralo con el libro antes de terminar: ella también puede equivocarse.",
       "ia_voltar_leitura": "Usar la lectura del aparato",
       "ia_erro": {
-        "desligada": "La lectura por IA está apagada por ahora. Puedes volver y seguir sin ella.",
+        "desligada": "La IA no está disponible ahora. No depende de tu cuenta. Inténtalo de nuevo más tarde.",
         "menor": "La lectura por IA es solo para mayores de edad. Puedes volver y seguir sin ella.",
         "consentimento": "Falta tu aceptación de la IA. Toca Intentar de nuevo y acepta para enviar.",
         "limite": "Llegaste al límite de {max} fotos por IA hoy. Mañana hay más; por hoy, sigue sin la IA.",
@@ -3130,7 +3130,12 @@
       },
       "tentar_de_novo": "Intentar de nuevo",
       "ia_usar": "Usar la IA",
-      "ia_so_aparelho": "Solo en el aparato"
+      "ia_so_aparelho": "Solo en el aparato",
+      "ia_conta_titulo": "IA desactivada para tu cuenta",
+      "ia_conta_texto": "Para leer la foto con la IA, falta tu aceptación. Puedes darla aquí mismo, sin perder la foto ni la marcación.",
+      "ia_abrir_aceite": "Abrir la aceptación de la IA",
+      "ia_ligada": "IA activada. La foto y la marcación siguen aquí.",
+      "voltar_citacao": "Volver a la cita"
     },
     "conexao": {
       "sim": "Conectado",

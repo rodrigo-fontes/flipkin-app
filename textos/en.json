@@ -3060,7 +3060,7 @@
       "ia_lido": "Text read by the AI. Compare it with the book before finishing: it can make mistakes too.",
       "ia_voltar_leitura": "Use the on-device reading",
       "ia_erro": {
-        "desligada": "AI reading is switched off for now. You can go back and carry on without it.",
+        "desligada": "AI is unavailable right now. It does not depend on your account. Try again later.",
         "menor": "AI reading is only for adults. You can go back and carry on without it.",
         "consentimento": "Your consent for AI is missing. Tap Try again and accept to send.",
         "limite": "You reached the limit of {max} AI photos today. There are more tomorrow; for today, carry on without AI.",
@@ -3130,7 +3130,12 @@
       },
       "tentar_de_novo": "Try again",
       "ia_usar": "Use AI",
-      "ia_so_aparelho": "On the device only"
+      "ia_so_aparelho": "On the device only",
+      "ia_conta_titulo": "AI is off for your account",
+      "ia_conta_texto": "To read the photo with AI, your consent is missing. You can give it right here without losing the photo or your marking.",
+      "ia_abrir_aceite": "Open the AI consent",
+      "ia_ligada": "AI is on. Your photo and marking are still here.",
+      "voltar_citacao": "Back to the quote"
     },
     "conexao": {
       "sim": "Connected",

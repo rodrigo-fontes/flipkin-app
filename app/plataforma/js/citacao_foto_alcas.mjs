@@ -28,6 +28,7 @@ export function montarAlcas(ctx) {
     palco.append(b); alcas[lado] = b; return b;
   };
   const baloes = {};
+  let ativo = null;   // #1651: o balão Início/Fim aparece só durante o arrasto da alça, e só o da ponta arrastada
   for (const lado of ['inicio', 'fim']) {
     const bl = palco.ownerDocument.createElement('span');
     bl.className = 'cf-balao'; bl.dataset.lado = lado; bl.setAttribute('aria-hidden', 'true'); bl.textContent = ctx.t('app.cfoto.aj_' + lado);
@@ -47,7 +48,7 @@ export function montarAlcas(ctx) {
     const caixas = cf.linhas.flatMap((l) => l.palavras.map((w) => w.caixa));
     const livre = (x, y, w, h) => x >= 0 && y >= 0 && x + w <= pr.width && !caixas.some((k) => x < ox + (k.x + k.w) * kx - 1 && ox + k.x * kx < x + w - 1 && y < oy + (k.y + k.h) * ky - 1 && oy + k.y * ky < y + h - 1);
     for (const [lado, c] of [['inicio', p.caixaInicio], ['fim', p.caixaFim]]) {
-      const bl = baloes[lado]; bl.hidden = false;
+      const bl = baloes[lado]; bl.hidden = ativo !== lado; if (bl.hidden) continue;
       const w = bl.offsetWidth || 64, h = bl.offsetHeight || 22, esq = ox + c.x * kx, dir = ox + (c.x + c.w) * kx, topo = oy + c.y * ky, meio = topo + c.h * ky / 2 - h / 2;
       const ini = lado === 'inicio', cand = ini
         ? [[esq - 8, topo - h - 4], [esq - w - 4, meio], [esq + 8, topo - h - 4], [esq - 8, oy + (c.y + c.h) * ky + 4]]
@@ -72,7 +73,7 @@ export function montarAlcas(ctx) {
       ev.preventDefault(); ev.stopPropagation(); b.setPointerCapture(ev.pointerId);
       // a palavra segue o círculo, não o dedo: guarda a distância entre o toque e a quina da palavra (na imagem)
       const r = quadro.getBoundingClientRect(), [px, py] = ctx.ponto(ev, r), c = lado === 'inicio' ? p.caixaInicio : p.caixaFim;
-      arrasto = { fixo: lado === 'inicio' ? p.fim : p.inicio, set: cf.marcadas, dx: px - (lado === 'inicio' ? c.x : c.x + c.w), dy: py - (c.y + c.h / 2) };
+      ativo = lado; arrasto = { fixo: lado === 'inicio' ? p.fim : p.inicio, set: cf.marcadas, dx: px - (lado === 'inicio' ? c.x : c.x + c.w), dy: py - (c.y + c.h / 2) };
     };
     b.onpointermove = (ev) => {
       if (!arrasto) return;
@@ -82,9 +83,9 @@ export function montarAlcas(ctx) {
       arrasto.set = LF.intervalo(cf.linhas, arrasto.fixo, id);
       ctx.previa(arrasto.set, ev, x0, y0); posicionar(arrasto.set);
     };
-    const soltar = () => { if (!arrasto) return; const { set } = arrasto; arrasto = null; ctx.fim(); ctx.commit(set, lado); };
+    const soltar = () => { if (!arrasto) return; const { set } = arrasto; arrasto = null; ativo = null; baloes[lado].hidden = true; ctx.fim(); ctx.commit(set, lado); };
     b.onpointerup = soltar;
-    b.onpointercancel = () => { if (!arrasto) return; arrasto = null; ctx.fim(); ctx.previa(null); posicionar(); };
+    b.onpointercancel = () => { if (!arrasto) return; arrasto = null; ativo = null; ctx.fim(); ctx.previa(null); posicionar(); };
     b.onkeydown = (ev) => {
       const passo = { ArrowLeft: lado === 'inicio' ? 1 : -1, ArrowUp: lado === 'inicio' ? 1 : -1, ArrowRight: lado === 'inicio' ? -1 : 1, ArrowDown: lado === 'inicio' ? -1 : 1 }[ev.key];
       if (!passo) return;

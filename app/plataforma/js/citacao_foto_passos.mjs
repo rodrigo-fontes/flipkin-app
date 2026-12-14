@@ -1,8 +1,8 @@
 // FlipKin · citação por foto: a faixa de passo, o guia da primeira visita e o aviso da IA (Issue #1443, prévia docs/previas/1443-fluxo-da-foto.html).
 // Só monta HTML. Telas de passo: cabeçalho (título + faixa "Passo X de 3" com 3 pontos e o [?] de 44 px), miolo, rodapé fixo.
-import { t, num } from './textos.js?v=4184fb9';
-import { esc } from './ui.js?v=4184fb9';
-import { ofertaHtml } from './aceite_oferta.mjs?v=4184fb9';
+import { t, num } from './textos.js?v=5140c22';
+import { esc } from './ui.js?v=5140c22';
+import { ofertaHtml } from './aceite_oferta.mjs?v=5140c22';
 
 const SVG = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const ICO = {
@@ -39,6 +39,7 @@ export function guiaHtml(i, ajudaD) {
 export function avisoIaHtml(ia, max) {
   const linha = (ic, rot, txt) => `<div class="cf-av"><span class="cf-av-ic">${SVG(ICO[ic])}</span><div><b>${esc(t('app.cfoto.ia_rot_' + rot))}</b><span>${esc(txt)}</span></div></div>`;
   const aceita = ia.aceitou !== true;
+  if (aceita && ia.destaque) return aceiteNaFolhaHtml(ia, linha, max);
   return `<div class="cf cf-passo-ia cf-aviso"><div class="cf-cab"><h2 class="cf-titulo" id="cfTitulo" tabindex="-1">${esc(t('app.cfoto.ia_aviso_titulo'))}</h2></div>
     <div class="cf-meio">${aceita ? `<div class="cf-oferta">${ofertaHtml('foto')}</div>` : ''}${linha('recorte', 'recorte', t('app.cfoto.ia_aviso_recorte'))}${linha('google', 'google', t('app.cfoto.ia_aviso_google'))}${linha('limite', 'limite', t('app.cfoto.ia_aviso_limite', { max: num(max) }))}
       <details class="cf-guia-mais"><summary>${esc(t('app.cfoto.ia_saiba_mais'))}</summary><p>${esc(t('app.cfoto.ia_aviso_texto'))}</p></details></div>
@@ -46,4 +47,25 @@ export function avisoIaHtml(ia, max) {
       // #1446: o aceite é um passo à parte do envio; "Agora não" lê só no aparelho e não volta sozinho.
       ? `<button class="btn sec sm" data-acao="cf_ia_aceitar"${ia.ocupado ? ' disabled aria-busy="true"' : ''}>${esc(t('app.oferta.aceitar_ia'))}</button><button class="btn sec sm" data-acao="cf_ia_local"${ia.ocupado ? ' disabled' : ''}>${esc(t('app.cfoto.ia_so_aparelho'))}</button>`
       : `<button class="btn sec sm" data-acao="cf_ia_local">${esc(t('app.cfoto.ia_so_aparelho'))}</button><button class="btn sm" data-acao="cf_ia_enviar"${ia.ocupado ? ' disabled aria-busy="true"' : ''}>${esc(t('app.cfoto.ia_usar'))}</button>`}</div></div>`;
+}
+
+// #1651: a IA sem o aceite da conta, dentro da própria folha da citação (a foto e a marcação ficam na memória).
+// Estado 'conta': aviso em vermelho com o foco; 'aviso' + destaque: o interruptor do aceite em destaque; 'ligada': volta à citação.
+const ALERTA = '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>';
+const swHtml = (ligado, extra) => `<button type="button" class="aj-linha aj-destaque cf-ia-sw" id="cfIaSw" role="switch" aria-checked="${ligado}"${extra}><span class="aj-txt"><b>${esc(t('app.recursos.foto_ia_gratuita_t'))}</b></span><span class="sw" aria-hidden="true"><i></i></span></button>`;
+export function iaContaHtml(ia) {
+  const cab = `<div class="cf-cab"><h2 class="cf-titulo" id="cfTitulo" tabindex="-1">${esc(t('app.cfoto.t_ia'))}</h2></div>`;
+  if (ia.estado === 'ligada') return `<div class="cf cf-passo-ia">${cab}<div class="cf-meio">${swHtml(true, ' aria-disabled="true"')}
+    <p class="cf-ia-ok" id="cfIaAviso" tabindex="-1" role="status" data-foco-cf>${esc(t('app.cfoto.ia_ligada'))}</p></div>
+    <div class="cf-botoes cf-rodape cf-rodape-conferir"><button class="btn sm" data-acao="cf_ia_voltar_citacao">${esc(t('app.cfoto.voltar_citacao'))}</button></div></div>`;
+  return `<div class="cf cf-passo-ia">${cab}<div class="cf-meio">${iaAlertaHtml(t('app.cfoto.ia_conta_titulo'), t('app.cfoto.ia_conta_texto'))}</div>
+    <div class="cf-botoes cf-rodape cf-rodape-conferir"><button class="btn sm" data-acao="cf_ia_abrir_aceite">${esc(t('app.cfoto.ia_abrir_aceite'))}</button><button class="btn sec sm" data-acao="cf_ia_local">${esc(t('app.cfoto.ia_so_aparelho'))}</button></div></div>`;
+}
+// O aviso em vermelho: ícone, título e texto (não depende só da cor); recebe o foco ao abrir.
+export const iaAlertaHtml = (titulo, texto) => `<div class="cf-ia-alerta" id="cfIaAviso" role="alert" tabindex="-1" data-foco-cf><span class="cf-ia-alerta-ic">${SVG(ALERTA)}</span><div>${titulo ? `<b>${esc(titulo)}</b>` : ''}<p>${esc(texto)}</p></div></div>`;
+function aceiteNaFolhaHtml(ia, linha, max) {
+  return `<div class="cf cf-passo-ia cf-aviso"><div class="cf-cab"><h2 class="cf-titulo" id="cfTitulo" tabindex="-1">${esc(t('app.cfoto.ia_aviso_titulo'))}</h2></div>
+    <div class="cf-meio"><div class="cf-oferta">${ofertaHtml('foto')}</div>${swHtml(false, ` data-acao="cf_ia_aceitar" data-ligue="${esc(t('app.recursos.ligue_aqui'))}" data-foco-cf${ia.ocupado ? ' disabled aria-busy="true"' : ''}`)}
+      ${linha('recorte', 'recorte', t('app.cfoto.ia_aviso_recorte'))}${linha('google', 'google', t('app.cfoto.ia_aviso_google'))}${linha('limite', 'limite', t('app.cfoto.ia_aviso_limite', { max: num(max) }))}</div>
+    <div class="cf-botoes cf-rodape cf-rodape-conferir"><button class="btn sec sm" data-acao="cf_ia_local">${esc(t('app.cfoto.ia_so_aparelho'))}</button></div></div>`;
 }
