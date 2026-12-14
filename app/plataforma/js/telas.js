@@ -1,29 +1,29 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=0034d3d';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=0034d3d';
-import * as D from './dados.js?v=0034d3d';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=0034d3d';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=0034d3d';
-import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=0034d3d';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=0034d3d';
-import { animacoesLigadas } from './animacoes.mjs?v=0034d3d';
-import { sonsLigados } from './sons.mjs?v=0034d3d';
-import { esc } from './ui.js?v=0034d3d';
-import { revisaoBloco } from './revisao.js?v=0034d3d';
-import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=0034d3d';
-export { cfFinoAberto } from './citacao_foto_tela.mjs?v=0034d3d';
-import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=0034d3d';
-import { avisoIaHtml, cfCabecalho, guiaHtml } from './citacao_foto_passos.mjs?v=0034d3d';
-import { logoHtml } from '../marca/logo.mjs?v=0034d3d';
-import { esperaTela } from './espera_tela.mjs?v=0034d3d';
-import { corpoEstatisticas } from './estatisticas_tela.mjs?v=0034d3d';
-import { resumoEstatisticas, resumoRetrospectiva } from './resumo_celular.mjs?v=0034d3d';
-import { menuMais } from './mais_menu.mjs?v=0034d3d';
-import { buscaComMais, seletorFiltro, legendaCapa } from './estante_celular.mjs?v=0034d3d';
-import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=0034d3d';
-import { normalizarCor } from './cor_citacao.mjs?v=0034d3d';
-import { seletorCorHtml } from './cor_citacao_tela.mjs?v=0034d3d';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=e3eec31';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=e3eec31';
+import * as D from './dados.js?v=e3eec31';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=e3eec31';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=e3eec31';
+import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=e3eec31';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=e3eec31';
+import { animacoesLigadas } from './animacoes.mjs?v=e3eec31';
+import { sonsLigados } from './sons.mjs?v=e3eec31';
+import { esc } from './ui.js?v=e3eec31';
+import { revisaoBloco } from './revisao.js?v=e3eec31';
+import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=e3eec31';
+export { cfFinoAberto } from './citacao_foto_tela.mjs?v=e3eec31';
+import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=e3eec31';
+import { avisoIaHtml, cfCabecalho, guiaHtml } from './citacao_foto_passos.mjs?v=e3eec31';
+import { logoHtml } from '../marca/logo.mjs?v=e3eec31';
+import { esperaTela } from './espera_tela.mjs?v=e3eec31';
+import { corpoEstatisticas } from './estatisticas_tela.mjs?v=e3eec31';
+import { resumoEstatisticas, resumoRetrospectiva } from './resumo_celular.mjs?v=e3eec31';
+import { menuMais } from './mais_menu.mjs?v=e3eec31';
+import { buscaComMais, seletorFiltro, legendaCapa } from './estante_celular.mjs?v=e3eec31';
+import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=e3eec31';
+import { normalizarCor } from './cor_citacao.mjs?v=e3eec31';
+import { seletorCorHtml } from './cor_citacao_tela.mjs?v=e3eec31';
 
 // #1324: o campo de data (ex.: "Quero terminar até") abre o seletor ao clique ou toque em qualquer ponto dele.
 // showPicker() pede o seletor nativo; sem ele (ou se o navegador recusar), o campo só ganha o foco, como antes. Rótulo e teclado não mudam.
@@ -37,14 +37,14 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const c = e.target && e.target.closest ? e.target.closest('input[type="date"].lcdin') : null;
   if (c && !c.disabled && !c.readOnly) abrirSeletorData(c);
 });
-import * as R from './roteiro_rascunho.mjs?v=0034d3d';
-import { LUGAR_OK } from './falha_codigo.mjs?v=0034d3d';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=0034d3d';
-import { ESPECIES } from '../../pets/especies.mjs?v=0034d3d';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=0034d3d';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=0034d3d';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=0034d3d';
-import { VERSAO_APP } from './versoes.mjs?v=0034d3d';
+import * as R from './roteiro_rascunho.mjs?v=e3eec31';
+import { LUGAR_OK } from './falha_codigo.mjs?v=e3eec31';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=e3eec31';
+import { ESPECIES } from '../../pets/especies.mjs?v=e3eec31';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=e3eec31';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=e3eec31';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=e3eec31';
+import { VERSAO_APP } from './versoes.mjs?v=e3eec31';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -517,7 +517,7 @@ export function abas(E, aba, sub) {
 }
 
 // ---------- PAINEL ----------
-const semRoteiro = (E, titulo) => topo(E, titulo, '') + `<div class="miolo"><section class="cartao"><p class="forte">${esc(t('app.painel.sem_roteiro'))}</p><p class="fraco">${esc(t('app.painel.sem_roteiro_texto'))}</p></section><button class="btn cheio" data-acao="novo">${esc(t('app.roteiro.novo'))}</button>${E.fonte === 'banco' && E.cartuchos ? `<button class="btn cheio sec" data-acao="receber_abrir">${esc(t('app.receber.botao'))}</button>` : ''}</div>`;
+const semRoteiro = (E, titulo, recebidos = 0) => topo(E, titulo, '') + `<div class="miolo">${cartuchoAviso(E, recebidos)}<section class="cartao"><p class="forte">${esc(t('app.painel.sem_roteiro'))}</p><p class="fraco">${esc(t('app.painel.sem_roteiro_texto'))}</p></section><button class="btn cheio" data-acao="novo">${esc(t('app.roteiro.novo'))}</button>${E.fonte === 'banco' && E.cartuchos ? `<button class="btn cheio sec" data-acao="receber_abrir">${esc(t('app.receber.botao'))}</button>` : ''}</div>`;
 
 // Meta do ano (#363): só com os dados do banco. Sem meta, um convite; com meta, o progresso, a situação e o ritmo que falta.
 const unidadeMeta = (tipo, n) => t(tipo === 'livros' ? 'unidades.livros' : 'unidades.paginas', { n: num(n) }, n);
@@ -541,7 +541,7 @@ export function metaAnoFolha(ma, existe) {
     ${existe ? `<button class="btn destrutivo cheio" data-acao="ma_apagar">${esc(t('app.meta_ano.apagar'))}</button>` : ''}`;
 }
 export function painel(E, recebidos = 0) {
-  if (!D.vivos(E).length) return semRoteiro(E, t('app.painel.titulo'));
+  if (!D.vivos(E).length) return semRoteiro(E, t('app.painel.titulo'), recebidos);
   const r = D.noConsole(E), e = r.estado_app, p = e.painel, lendo = e.livros.find((l) => l.status === 'lendo') || e.livros.find((l) => l.status === 'a_ler');
   const metaAtrasada = p.situacao === 'Atrasado';
   const pct = Math.round((p.pct || 0) * 100), av = D.avulsosNoPresente(E), sem = (p.semana || [0, 0, 0, 0, 0, 0, 0]).map((v, i) => v + av.semana[i]), hojePag = (p.hojePaginas || 0) + av.hoje, max = Math.max(1, ...sem), dias = diasDaSemana(E.hoje);
@@ -575,11 +575,12 @@ export function painel(E, recebidos = 0) {
 
 // ---------- ESTANTE ----------
 const normalizarBuscaLivro = (texto) => texto.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
-export function estante(E, { filtro = 'todos', busca = '', vista = 'capas', ordem = 'titulo', dir = 1, sel = [] } = {}) {
+export function estante(E, { filtro = 'todos', busca = '', vista = 'capas', ordem = 'titulo', dir = 1, sel = [], recebidos = 0 } = {}) {
   const ls = D.todosLivros(E), c = D.contagem(E), q = normalizarBuscaLivro(busca);
   const chips = ['todos', 'lido', 'lendo', 'a_ler', 'abandonado', 'desejo'], cel = forma !== 'web';
   const mostrar = (filtro === 'desejo' ? E.desejos.map((l) => ({ ...l, status: 'desejo' })) : ls.filter((l) => filtro === 'todos' || l.status === filtro)).filter((l) => !q || normalizarBuscaLivro(l.titulo + ' ' + l.autor).includes(q));
   return topo(E, t('app.estante.titulo'), t('app.estante.sub', { n: num(c.todos), lidos: num(c.lido) })) + `<div class="miolo">
+    ${cartuchoAviso(E, recebidos)}
     ${cel ? buscaComMais({ busca, iconeBusca: icone('estante', '#c9c2ff'), iconeMais: icone('adicionar', 'currentColor'), comConta: E.fonte === 'banco' }) : `${E.fonte === 'banco' ? `<button class="btn sm sec" data-acao="bib_abrir">${ico('adicionar', 'currentColor')}${esc(t('app.biblioteca.adicionar'))}</button>` : ''}
     <label class="busca">${icone('estante', '#c9c2ff')}<input data-campo="busca" placeholder="${esc(t('app.estante.buscar'))}" value="${esc(busca)}" autocomplete="off"></label>`}
     <div class="busca-livros-resultados">
@@ -782,7 +783,11 @@ export const cartuchosCartao = (E, rotId, recebidos) => (E.fonte !== 'banco' || 
   <button class="btn sm sec" data-acao="cart_recebidos">${esc(t('app.cartucho.recebidos'))}${recebidos ? ` (${num(recebidos)})` : ''}</button>
   <button class="btn sm sec" data-acao="cart_codigo">${esc(t('app.cartucho.codigo_botao'))}</button></div></section>`);
 // Aviso no painel: só aparece quando há cartucho esperando.
-export const cartuchoAviso = (E, recebidos) => (E.fonte !== 'banco' || !E.cartuchos || !recebidos ? '' : `<button class="cartao linha largo" data-acao="cart_recebidos"><span class="forte">${esc(t('app.cartucho.recebidos_n', { n: num(recebidos) }))}</span></button>`);
+const ENVELOPE = '<svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><g class="corpo"><rect x="6" y="20" width="44" height="30" rx="4"/><path d="M6 24l22 14 22-14"/></g><rect class="cartuchinho" x="16" y="8" width="18" height="16" rx="2"/><path class="cartuchinho" d="M20 14h10"/></svg>';
+// O aviso de cartucho recebido (#1635): envelope com cartuchinho e selo com a contagem; leva aos Recebidos. A animação (css .aviso-chegou) roda uma vez por desenho.
+let avisoAnimadoPara = 0;   // a animação roda uma vez para cada contagem; redesenhar a tela não a repete
+const chegou = (n) => { const novo = n !== avisoAnimadoPara; avisoAnimadoPara = n; return novo ? ' aviso-chegou' : ''; };
+export const cartuchoAviso = (E, recebidos) => (E.fonte !== 'banco' || !E.cartuchos || !recebidos ? '' : `<button class="cartao linha largo aviso-recebido${chegou(recebidos)}" data-acao="cart_recebidos" aria-label="${esc(t('app.cartucho.recebidos_aria', { n: num(recebidos) }))}"><span class="envelope" aria-hidden="true">${ENVELOPE}<span class="selo">${esc(num(recebidos))}</span></span><span class="texto"><span class="forte">${esc(t('app.cartucho.recebidos_n', { n: num(recebidos) }, recebidos))}</span><span class="fraco">${esc(t('app.cartucho.recebidos_toque'))}</span></span></button>`);
 const dataCurta = (iso) => { const d = new Date(iso); return Number.isNaN(+d) ? '' : d.toLocaleDateString(localeAtual(), { day: '2-digit', month: '2-digit' }); };
 export function enviarCartucho(E, c) {
   const r = D.roteiro(E, c.rot); if (!r) return '';
@@ -837,7 +842,7 @@ export function caixaFolha(E, c, textos, aberta) {
 // ---------- ROTEIRO ----------
 export function roteiroTela(E, rotId, textos, recebidos = 0) {
   // Sem roteiro vivo, a lixeira só aparece se houver apagados (#934): vazia, ela some.
-  if (!D.vivos(E).length) return semRoteiro(E, t('app.roteiro.titulo')).replace(/<\/div>$/, (D.naLixeira(E).length ? lixeiraLink(E) : '') + '</div>');
+  if (!D.vivos(E).length) return semRoteiro(E, t('app.roteiro.titulo'), recebidos).replace(/<\/div>$/, (D.naLixeira(E).length ? lixeiraLink(E) : '') + '</div>');
   const sel = D.roteiro(E, rotId), r = (sel && !sel.lixeira_em ? sel : null) || D.noConsole(E), e = r.estado_app, p = e.painel, pilhas = E.console.pilhas;
   const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI'];
   const caixa = (rot, valor, amarela) => `<span class="caixinha${amarela ? ' amarela' : ''}"><span>${esc(rot)}</span><b>${esc(valor)}</b></span>`;

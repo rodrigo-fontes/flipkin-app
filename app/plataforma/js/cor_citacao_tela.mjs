@@ -1,9 +1,9 @@
 // Seletor da cor da citação (#1441, #1470): 4 fitas de atalho (44 px, com nome) e o 5º botão "Outra cor", que abre o painel próprio
 // (cor_painel.mjs) no lugar da fileira. Usado na folha da citação (acao "cit_cor") e no passo Conferir da foto (acao "cf_cor").
-import { t } from './textos.js?v=0034d3d';
-import { esc } from './ui.js?v=0034d3d';
-import { CORES_NOMES, normalizarCor } from './cor_citacao.mjs?v=0034d3d';
-import { painelHtml, pintarFitas } from './cor_painel.mjs?v=0034d3d';
+import { t } from './textos.js?v=e3eec31';
+import { esc } from './ui.js?v=e3eec31';
+import { CORES_NOMES, normalizarCor } from './cor_citacao.mjs?v=e3eec31';
+import { painelHtml, pintarFitas } from './cor_painel.mjs?v=e3eec31';
 
 const GIRO = 'conic-gradient(#ff5555,#ffff55,#55ff55,#55ffff,#5555ff,#ff55ff,#ff5555)';
 

@@ -1590,7 +1590,6 @@
         "link_falhou": "No pude abrir este enlace ahora. No se perdió nada; inténtalo de nuevo en un momento."
       },
       "recebidos": "Recibidos",
-      "recebidos_n": "Cartuchos esperándote: {n}",
       "recebidos_vazio": "Nada te espera.",
       "de": "de: {nome}",
       "anonimo": "Alguien",
@@ -1635,7 +1634,13 @@
       "trecho_nota": "Nota",
       "trecho_citacao": "Cita",
       "trecho_longo": "(demasiado larga: más de {max} caracteres, no va)",
-      "trechos_recebidos": "NOTAS Y CITAS QUE LLEGARON"
+      "trechos_recebidos": "NOTAS Y CITAS QUE LLEGARON",
+      "recebidos_n": {
+        "um": "Llegó {n} cartucho para ti",
+        "outros": "Llegaron {n} cartuchos para ti"
+      },
+      "recebidos_toque": "Toca para abrir",
+      "recebidos_aria": "Cartuchos recibidos: {n}. Toca para abrir."
     },
     "compartilhar": {
       "botao": "Compartir mi progreso",
@@ -2284,8 +2289,8 @@
           "d": "Cuando aún no tienes plan, el panel te invita a crear uno o a recibir un cartucho que te envió un amigo."
         },
         "p_caixa": {
-          "t": "Llegó una caja",
-          "d": "Si alguien te envió un cartucho, aparece un aviso aquí. Tócalo para abrir la caja y decidir qué hacer."
+          "t": "Llegó un cartucho",
+          "d": "Si alguien te envió un cartucho, aparece un sobre con el número de cartuchos recibidos en el Panel, la Biblioteca y el Plan. Tócalo para abrir la caja y decidir qué hacer. El sobre da un pequeño rebote al llegar, solo si tu dispositivo permite movimiento."
         },
         "p_pet": {
           "t": "La mascota es opcional",

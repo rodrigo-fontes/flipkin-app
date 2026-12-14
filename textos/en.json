@@ -1590,7 +1590,6 @@
         "link_falhou": "Couldn't open this link right now. Nothing was lost; try again in a moment."
       },
       "recebidos": "Received",
-      "recebidos_n": "Cartridges waiting for you: {n}",
       "recebidos_vazio": "Nothing waiting for you.",
       "de": "from: {nome}",
       "anonimo": "Someone",
@@ -1635,7 +1634,13 @@
       "trecho_nota": "Note",
       "trecho_citacao": "Quote",
       "trecho_longo": "(too long: over {max} characters, will not go)",
-      "trechos_recebidos": "NOTES AND QUOTES THAT CAME ALONG"
+      "trechos_recebidos": "NOTES AND QUOTES THAT CAME ALONG",
+      "recebidos_n": {
+        "um": "{n} cartridge arrived for you",
+        "outros": "{n} cartridges arrived for you"
+      },
+      "recebidos_toque": "Tap to open",
+      "recebidos_aria": "Cartridges received: {n}. Tap to open."
     },
     "compartilhar": {
       "botao": "Share my progress",
@@ -2284,8 +2289,8 @@
           "d": "When you have no plan yet, the dashboard invites you to create one or to receive a cartridge a friend sent."
         },
         "p_caixa": {
-          "t": "A box is waiting",
-          "d": "If someone sent you a cartridge, a notice appears here. Tap it to open the box and decide what to do."
+          "t": "A cartridge is arriving",
+          "d": "If someone sent you a cartridge, an envelope with the number of received cartridges appears on Home, the Library and the Plan. Tap it to open the box and decide what to do. The envelope gives a small bounce when it shows up, only if your device allows motion."
         },
         "p_pet": {
           "t": "The pet is optional",

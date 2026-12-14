@@ -1590,7 +1590,6 @@
         "link_falhou": "Não consegui abrir este link agora. Nada foi perdido; tente de novo em instantes."
       },
       "recebidos": "Recebidos",
-      "recebidos_n": "Cartuchos esperando por você: {n}",
       "recebidos_vazio": "Nada esperando por você.",
       "de": "de: {nome}",
       "anonimo": "Alguém",
@@ -1635,7 +1634,13 @@
       "trecho_nota": "Nota",
       "trecho_citacao": "Citação",
       "trecho_longo": "(longa demais: acima de {max} caracteres, não vai)",
-      "trechos_recebidos": "NOTAS E CITAÇÕES QUE VIERAM"
+      "trechos_recebidos": "NOTAS E CITAÇÕES QUE VIERAM",
+      "recebidos_n": {
+        "um": "Chegou {n} cartucho pra você",
+        "outros": "Chegaram {n} cartuchos pra você"
+      },
+      "recebidos_toque": "Toque para abrir",
+      "recebidos_aria": "Cartuchos recebidos: {n}. Toque para abrir."
     },
     "compartilhar": {
       "botao": "Compartilhar meu progresso",
@@ -2284,8 +2289,8 @@
           "d": "Quando você ainda não tem roteiro, o painel convida a criar um novo ou a receber um cartucho que um amigo mandou."
         },
         "p_caixa": {
-          "t": "Caixa chegando",
-          "d": "Se alguém te enviou um cartucho, um aviso aparece aqui. Toque nele para abrir a caixa e decidir o que fazer."
+          "t": "Cartucho chegando",
+          "d": "Se alguém te enviou um cartucho, aparece um envelope com o número de cartuchos recebidos no Painel, na Biblioteca e no Roteiro. Toque nele para abrir a caixa e decidir o que fazer. O envelope dá uma pequena balançada ao chegar, só se o aparelho permitir movimento."
         },
         "p_pet": {
           "t": "O pet é opcional",
