@@ -546,7 +546,6 @@ button.cartao:hover{border-color:rgba(201,194,255,.6)}
 /* roteiro */
 .secoes{display:flex;flex-direction:column;gap:11px}
 .item.lido .titulo-livro{opacity:.6}
-.item .seta{width:22px;height:20px;font-size:10px}
 /* mapa */
 .paises{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(120px,100%),1fr));gap:10px}
 .pais{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:10px;border-radius:14px;border:2px solid #7be0a4;background:rgba(255,255,255,.07)}
@@ -623,8 +622,6 @@ blockquote.citacao p{margin:0}
   .lista-2{grid-template-columns:1fr 1fr}
   .secoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:16px;align-items:stretch}
   .secoes .secao{margin-bottom:8px}
-  .item .seta{opacity:0;transition:opacity .12s}
-  .item:hover .seta,.item:focus-within .seta{opacity:1}
   .notas-grade{grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
   .mural-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px 24px;align-items:start;padding-top:8px}
   .mural-grade .papel{margin:0}
@@ -1722,7 +1719,6 @@ details>summary{min-height:44px;box-sizing:border-box;display:flex;align-items:c
 .cad .seg button,#cadApelidoSug .seg button,#folha .reg-dia button,#folha .reg-acoes .btn,.ed-barra button{min-height:45px}
 .capa-aviso{width:44px;height:44px;top:-11px;right:-11px;border:14px solid transparent;background-clip:padding-box;box-sizing:border-box}
 [data-aceite-inert]{visibility:hidden}   /* o que fica atrás do diálogo de aceite não aparece nem se mede: a tela atrás não compete com os botões do aceite (#1552) */
-.item>button.seta{flex:none;width:45px;min-width:45px;justify-content:center}
 /* #1446: oferta de aceite (foto e voz): um bloco por recurso, cada um com o seu botão */
 .cf-oferta p{margin:0 0 8px;font-size:15px;line-height:1.45}
 .voz-aceite{display:flex;flex-direction:column;gap:8px;padding:10px 0;border-top:1px dashed var(--borda,rgba(255,255,255,.2))}
@@ -1870,7 +1866,6 @@ details>summary{min-height:44px;box-sizing:border-box;display:flex;align-items:c
 .miolo.roteiro .chip[aria-current=true]{box-shadow:inset 0 0 0 2px var(--am)}
 .miolo.roteiro .rot,.miolo.roteiro .pct,.miolo.roteiro .caixinha span,.miolo.roteiro .barras small{font-size:11px}
 .miolo.roteiro .titulo-livro{min-height:44px;box-sizing:border-box;display:flex;align-items:center}
-.miolo.roteiro .item .seta{width:44px;height:44px;min-width:44px;min-height:44px;font-size:12px}
 .novo-roteiro-primario{max-width:360px;margin-left:auto;margin-right:auto}
 .novo-roteiro-primario .btn{min-width:min(280px,100%)}
 .miolo.estante .linha:has(>.lcdin){max-width:600px;margin-left:auto;margin-right:auto}
@@ -1903,3 +1898,4 @@ details>summary{min-height:44px;box-sizing:border-box;display:flex;align-items:c
 /* #1660: na web o convite entra no Painel sem passar 1 px da altura (1100x768). */
 body.web .miolo.painel>.convite{margin-top:0;padding-block:6px}
 body.web .miolo.painel>.convite .mini-lcd{width:66px;height:48px}
+.item>button.mv{flex:none}
