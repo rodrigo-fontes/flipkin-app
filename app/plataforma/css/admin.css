@@ -15,6 +15,8 @@ body{margin:0;background:var(--noite);color:var(--tx);font:14px/1.45 var(--corpo
 .topo-marca .bars i:nth-child(1){background:var(--am)}.topo-marca .bars i:nth-child(2){background:var(--vd)}.topo-marca .bars i:nth-child(3){background:var(--az)}.topo-marca .bars i:nth-child(4){background:var(--coral)}
 .topo-marca .rotulo{font:11px var(--pixel);letter-spacing:.14em;color:var(--lc);text-transform:uppercase}
 .barra-acoes{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+/* #1663: abaixo de 600 px o topo rola com a página (não fica fixo) e vira três linhas: logo e ?; abas; Atualizar e "Atualizado" */
+@media (max-width:599px){.topo{position:static}.barra-acoes{display:contents}.topo-marca{order:1;flex:1 1 0;min-width:0}#ajuda-btn{order:2}.abas-admin{order:3;flex:1 1 100%}#atualizar{order:4}#atualizado{order:5}#banco{order:6}.barra-acoes>a.btn{order:7}}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 16px;border:0;border-radius:12px;background:var(--am);color:var(--noite);font:12px/1.35 var(--pixel);letter-spacing:.04em;box-shadow:3px 3px 0 #e85a3c;text-transform:uppercase;text-decoration:none;cursor:pointer;white-space:nowrap}
 .btn.sec{background:rgba(143,130,255,.24);color:var(--tx);border:2px solid var(--lilas);box-shadow:none}
 .btn.ghost{background:rgba(143,130,255,.24);color:var(--tx);border:2px solid var(--lilas);box-shadow:none} /* compatibilidade: Press Kit e demais módulos ainda emitem .ghost */
