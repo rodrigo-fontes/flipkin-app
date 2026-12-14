@@ -6,20 +6,20 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#1d1b3a">
 <link rel="icon" type="image/png" sizes="192x192" href="icones/icone-192.png">
-<link rel="stylesheet" href="css/fontes.css?v=c2a1a9c">
-<link rel="stylesheet" href="css/admin.css?v=c2a1a9c">
+<link rel="stylesheet" href="css/fontes.css?v=0921865">
+<link rel="stylesheet" href="css/admin.css?v=0921865">
 </head><body>
-<header class="topo"><div class="topo-marca"><a id="marca-logo" href="./"></a><span class="rotulo">Administração</span></div>
-  <nav class="abas-admin" role="tablist" aria-label="Navegação da administração">
-    <button type="button" id="aba-painel" class="btn-aba ativa" role="tab" aria-selected="true" aria-controls="conteudo">Painel</button>
-    <button type="button" id="aba-marca" class="btn-aba" role="tab" aria-selected="false" aria-controls="marca-raiz">Marca &amp; Press Kit</button>
+<header class="topo"><div class="topo-marca"><a id="marca-logo" href="./"></a><span class="rotulo" data-adm="rotulo"></span></div>
+  <nav class="abas-admin" role="tablist">
+    <button type="button" id="aba-painel" class="btn-aba ativa" role="tab" aria-selected="true" aria-controls="conteudo" data-adm="aba_painel"></button>
+    <button type="button" id="aba-marca" class="btn-aba" role="tab" aria-selected="false" aria-controls="marca-raiz" data-adm="aba_marca"></button>
   </nav>
   <div class="barra-acoes"><span id="banco" class="selo" hidden></span><span id="atualizado" class="fraco" aria-live="polite"></span>
-    <button id="atualizar" class="btn">Atualizar</button><button type="button" id="ajuda-btn" class="cv-ajuda-btn" aria-expanded="false" aria-controls="ajuda-box" aria-label="Ajuda sobre as abas do painel" title="Ajuda sobre as abas do painel">?</button><a class="btn discreto" href="./">Voltar ao app</a></div></header>
+    <button id="atualizar" class="btn" data-adm="atualizar"></button><button type="button" id="ajuda-btn" class="cv-ajuda-btn" aria-expanded="false" aria-controls="ajuda-box">?</button><a class="btn discreto" href="./" data-adm="voltar"></a></div></header>
 <aside id="ajuda-box" class="ajuda-box" hidden></aside>
 <main id="convites-raiz" role="tabpanel" aria-labelledby="aba-painel"></main>
 <main id="revisao-raiz" role="tabpanel" aria-labelledby="aba-painel"></main>
-<main id="conteudo" role="tabpanel" aria-labelledby="aba-painel" aria-live="polite"><p class="aviso">Carregando…</p></main>
+<main id="conteudo" role="tabpanel" aria-labelledby="aba-painel" aria-live="polite"><p class="aviso" data-adm="carregando"></p></main>
 <main id="marca-raiz" role="tabpanel" aria-labelledby="aba-marca" hidden></main>
-<script type="module" src="js/admin.js?v=c2a1a9c"></script>
+<script type="module" src="js/admin.js?v=0921865"></script>
 </body></html>

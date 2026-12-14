@@ -1,5 +1,5 @@
 // Conversão HSV <-> #rrggbb e a grade de 24 cores prontas do seletor próprio (#1470). Sem DOM: dá para testar solto.
-import { ajustarContraste, razaoContraste, luminancia, PAPEL_CLARO, FUNDO_ESCURO, CONTRASTE_MIN } from './cor_citacao.mjs?v=c2a1a9c';
+import { ajustarContraste, razaoContraste, luminancia, PAPEL_CLARO, FUNDO_ESCURO, CONTRASTE_MIN } from './cor_citacao.mjs?v=0921865';
 
 export const limitar = (x, a, b) => Math.max(a, Math.min(b, x));
 // h em graus (0 a 360), s e v em % (0 a 100).
