@@ -1,8 +1,8 @@
 // Corpo da tela Estatísticas (#1623): cartão principal, estado vazio, comparação com o mês anterior, valores sempre
 // visíveis e destaque quando há só um ou dois países/autores. Só usa o que o app já tem; telas.js passa os dados e os
 // pedaços visuais (para não haver import circular).
-import { t, num, data, localeAtual } from './textos.js?v=f973d53';
-import { esc } from './ui.js?v=f973d53';
+import { t, num, data, localeAtual } from './textos.js?v=73c89a1';
+import { esc } from './ui.js?v=73c89a1';
 
 const compacto = (n) => { try { return new Intl.NumberFormat(localeAtual(), { notation: 'compact', maximumFractionDigits: 1 }).format(n); } catch (e) { return String(n); } };
 const mesAnterior = (m) => { const d = new Date(m + '-15T12:00:00Z'); d.setUTCMonth(d.getUTCMonth() - 1); return d.toISOString().slice(0, 7); };

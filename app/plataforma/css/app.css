@@ -1187,7 +1187,8 @@ blockquote.citacao p{margin:0}
 .cf-botoes .btn{flex:0 1 auto;white-space:normal;text-align:center}
 .cf-passo-foto .cf-botoes{flex-direction:column;align-items:stretch}.cf-passo-foto .cf-botoes .btn:last-child{margin-left:0}
 .cf-arquivo{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;cursor:pointer}
-.cf-arquivo input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+/* #1651: o campo do navegador fica fora do alcance do dedo e do cursor (sem o "No file chosen" por cima); o rótulo abre o seletor e o foco continua no campo */
+.cf-arquivo input{position:absolute;left:0;top:0;width:1px;height:1px;margin:0;padding:0;border:0;opacity:0;overflow:hidden;clip-path:inset(50%);pointer-events:none}
 .cf-arquivo:focus-within{outline:3px solid var(--am);outline-offset:2px}
 .cf-arquivo.desl{opacity:.5;pointer-events:none}
 /* Importar livros (#1258): o botão do app abre o seletor; o input fica transparente por cima (teclado e foco continuam nele). */
@@ -1221,7 +1222,7 @@ blockquote.citacao p{margin:0}
 .cf-pal:focus-visible{outline:3px solid var(--tinta);outline-offset:1px}
 .cf-caixa{margin:0;background:var(--papel);color:#222;border-radius:8px;padding:12px 14px;font:19px/1.45 var(--nota);max-height:34vh;max-height:34dvh;min-height:3em;overflow-y:auto;white-space:pre-wrap}
 .cf-duvida{background:#ffd9c7;color:#1d1b3a;font-weight:700;text-decoration:underline wavy #b8361c;text-decoration-thickness:2px;text-underline-offset:3px}
-.cf-ajustes{font-size:13px}.cf-ajustes summary{cursor:pointer;min-height:32px;display:flex;align-items:center}.cf-ajustes ul{margin:4px 0 0;padding-left:18px;max-height:5.5em;overflow-y:auto}
+.cf-ajustes{font-size:13px}.cf-ajustes summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.cf-ajustes ul{margin:4px 0 0;padding-left:18px;max-height:5.5em;overflow-y:auto}
 .cf-titulo:focus{outline:0}
 /* #1424: a marcação ocupa a tela toda. Celular: foto em cima e texto lido embaixo; PC: texto lido ao lado da foto. */
 .cf-corpo{flex-direction:column;gap:8px;overflow:hidden}
@@ -1566,7 +1567,7 @@ main#tela:has(>.painel) .topo .cons-estado{font-size:11px}
 .cf-link{align-self:center;background:none;border:0;padding:0 4px;min-height:44px;color:var(--lc);font:12px var(--corpo);text-decoration:underline;cursor:pointer}
 .cf-lado-foto > .cf-palco{min-height:70px}
 .cf-palco{position:relative}
-.cf-lado-foto > .cf-palco{padding-top:24px}/* faixa livre onde o balão Início/Fim fica quando a palavra está na 1ª linha (#1480) */
+.cf-lado-foto > .cf-palco{padding-top:24px;overflow:hidden;box-sizing:border-box}/* faixa livre onde o balão Início/Fim fica quando a palavra está na 1ª linha (#1480) */
 .cf-alca{position:absolute;z-index:2;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:transparent;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
 .cf-alca::before{content:"";position:absolute;left:50%;top:0;width:3px;height:14px;margin-left:-1.5px;background:var(--am)}
 .cf-alca::after{content:"";position:absolute;left:50%;top:13px;width:18px;height:18px;margin-left:-9px;box-sizing:border-box;border-radius:50%;border:3px solid var(--am);background:rgba(255,210,63,.35);box-shadow:0 0 0 1.5px rgba(0,0,0,.55)}
@@ -1578,7 +1579,7 @@ main#tela:has(>.painel) .topo .cons-estado{font-size:11px}
 .cf-passo-ind{margin-left:auto;flex:none;font:700 12px var(--corpo);background:rgba(255,210,63,.16);border:1.5px solid var(--am);color:var(--am);border-radius:999px;padding:2px 10px;min-height:26px;display:inline-flex;align-items:center}
 .cf-caixas{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 @media(max-width:520px){.cf-caixas{grid-template-columns:1fr;gap:6px}}
-@media(max-width:360px){.cf-caixas{grid-template-columns:1fr 1fr;gap:6px}.cf-cx{padding:6px 8px;gap:6px}.cf-cx>.cf-ico{display:none}.cf-cx b{font-size:13px}.cf-fila .btn{padding-left:6px;padding-right:6px}}
+@media(max-width:360px){.cf-cx{padding:6px 10px;gap:8px}.cf-cx b{font-size:14px}.cf-fila .btn{padding-left:6px;padding-right:6px}}
 .cf-cx{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 12px;text-align:left;border-radius:12px;border:2px solid rgba(201,194,255,.4);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;font-family:var(--corpo)}
 .cf-cx[aria-pressed="true"]{border-color:var(--am);background:rgba(255,210,63,.15)}.cf-cx>.cf-ico{color:var(--am)}
 .cf-cx-t{display:flex;flex-direction:column;min-width:0}.cf-cx small{font:600 12px var(--corpo);color:var(--lc,#c9c2ff)}.cf-cx b{font:700 15px/1.25 var(--corpo);overflow-wrap:anywhere}.cf-cx b i{font-weight:500;opacity:.8}
@@ -1591,10 +1592,11 @@ main#tela:has(>.painel) .topo .cons-estado{font-size:11px}
 .cf-fino [hidden]{display:none}
 .cf-balao{position:absolute;z-index:3;pointer-events:none;background:var(--noite);color:var(--lc);border:1.5px solid var(--lilas);border-radius:8px;padding:1px 8px;font:700 12px/18px var(--corpo);white-space:nowrap}
 .cf-balao[hidden]{display:none}
-@media(max-width:899px){.cf-lado-foto{overflow-y:auto;overscroll-behavior:contain}.cf-lado-foto > .cf-palco{flex:none;min-height:170px}}
-@media(max-width:899px) and (max-height:700px){.cf-lado-foto > .cf-palco{min-height:124px}.cf-lado-foto{gap:4px}}
+/* #1651: no celular o palco tem altura fixa (com teto); a foto cabe nele e não cobre as caixas embaixo */
+@media(max-width:899px){.cf-lado-foto{overflow-y:auto;overscroll-behavior:contain}.cf-lado-foto > .cf-palco{flex:none;min-height:0;height:clamp(150px,36vh,340px);height:clamp(150px,36dvh,340px)}}
+@media(max-width:899px) and (max-height:700px){.cf-lado-foto > .cf-palco{height:clamp(150px,42vh,300px);height:clamp(150px,42dvh,300px)}.cf-lado-foto{gap:6px}.cf-instr{font-size:15px}}
 .cf-rodape-marcar{display:flex;flex-direction:column;gap:6px;padding-top:8px;border-top:1px solid rgba(201,194,255,.15)}
-.cf-fila{display:flex;gap:8px;align-items:center}.cf-fila .btn{flex:1;min-width:0}.cf-fila .cf-link{flex:none;padding:0 6px}
+.cf-fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.cf-fila .btn{flex:1 1 0;min-width:0;min-height:44px;white-space:normal}.cf-fila .cf-link{flex:1 0 100%;padding:0 6px}
 .cf-principal{min-height:44px;width:100%}
 .cf-precisa{margin:0;font-size:12px;color:var(--tx2);text-align:center}
 .cf-rodape-marcar .cf-ia-btn{width:100%}
@@ -1856,3 +1858,8 @@ details>summary{min-height:44px;box-sizing:border-box;display:flex;align-items:c
 .novo-roteiro-primario .btn{min-width:min(280px,100%)}
 .miolo.estante .linha:has(>.lcdin){max-width:600px;margin-left:auto;margin-right:auto}
 .miolo.estante .linha>.lcdin{min-width:0;max-width:600px}
+
+/* #1651: passo 3 com rodapé em coluna (Salvar na largura toda, 44 px); passo 1 com as dicas num parágrafo só em tela baixa */
+.cf-rodape-conferir{flex-direction:column-reverse;align-items:stretch}.cf-rodape-conferir .btn{min-height:44px;width:100%;margin-left:0}
+.cf-dicas p{margin:0}.cf-dicas{display:flex;flex-direction:column;gap:8px}
+@media(max-height:560px){.cf-dicas{display:block}.cf-dicas p{display:inline}.cf-mural .cf-previa blockquote{-webkit-line-clamp:2}.cf-mural .cf-previa{margin:8px 0 4px}}
