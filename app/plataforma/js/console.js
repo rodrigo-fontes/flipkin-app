@@ -2,10 +2,10 @@
 // no git deste repositório desde a #254; nasceu do roteiro-de-leitura-bot) carregada dentro do app.
 // Sem pilhas, ele abre de costas, com as 4 pilhas AA na mesa; tocar nelas põe uma de cada vez, a tampa fecha devagar e ele
 // desvira (virarConsole, a animação dele), desligado. O switch OFF/ON dele liga (acorda) e desliga (hiberna) o pet.
-import * as D from './dados.js?v=1a6891c';
-import { animacaoPilhas } from './animacao_pilhas.mjs?v=1a6891c';
-import { t } from './textos.js?v=1a6891c';
-import { $, esc, espera, dica, tirarDica, som } from './ui.js?v=1a6891c';
+import * as D from './dados.js?v=0c6a088';
+import { animacaoPilhas } from './animacao_pilhas.mjs?v=0c6a088';
+import { t } from './textos.js?v=0c6a088';
+import { $, esc, espera, dica, tirarDica, som } from './ui.js?v=0c6a088';
 
 const CSS_PILHAS = `
 .game .costas .tampa{transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity .6s}
@@ -30,8 +30,8 @@ const CSS_PILHAS = `
 .compart .aa.invertida{transform:rotate(180deg)}`;
 const pilhaHTML = () => `<div class="aa" role="button" tabindex="0" aria-label="${esc(t('app.pilhas.pilha'))}"><span class="rot"><b>AA</b><i></i><span>FLIPKIN 1.5V</span></span><span class="base"></span></div>`;
 
-import { esperaTela } from './espera_tela.mjs?v=1a6891c';
-import { situacaoConsole, definirSituacao, aoCarregar } from './console_carga.mjs?v=1a6891c';
+import { esperaTela } from './espera_tela.mjs?v=0c6a088';
+import { situacaoConsole, definirSituacao, aoCarregar } from './console_carga.mjs?v=0c6a088';
 let f = null, cena = null, ctx = null;   // ctx: { E, salvar, mudou, voltar }
 export function iniciarConsole(contexto) {
   ctx = contexto;
@@ -43,7 +43,7 @@ let consoleRecarregando = () => {};
 let linguaEnviada = '', enviarLingua = () => {};
 function criarConsole() {
   if (f || !ctx) return;
-  f = document.createElement('iframe'); f.className = 'console carregando'; f.title = t('app.abas.console'); f.src = new URL('../console/index.html?v=1a6891c', import.meta.url);
+  f = document.createElement('iframe'); f.className = 'console carregando'; f.title = t('app.abas.console'); f.src = new URL('../console/index.html?v=0c6a088', import.meta.url);
   // #1138: pronto só depois do load e com a página do console rodando; falha (ou demora demais) mostra mensagem.
   const marcar = (sit) => { if (situacaoConsole() === sit) return; definirSituacao(sit); document.body.classList.toggle('console-pronto', sit === 'pronto'); document.body.classList.toggle('console-falhou', sit === 'falhou'); pintarEspera(); if (ctx) ctx.mudou(sit === 'falhou' ? 'falhou' : 'carga'); };
   definirSituacao('carregando'); document.body.classList.remove('console-pronto', 'console-falhou');
@@ -280,32 +280,50 @@ export async function tirarPilhas() {
   montar(false); ctx.mudou('tirou');
   dica(mesa, `<b>${esc(t('app.pilhas.sem_pilhas'))}</b>${esc(t('app.pilhas.dica_guardado'))}`, 'cima');
 }
-// O cartucho de trás do console (o que se vê quando ele vira de costas) é o roteiro instalado: a arte do rótulo dele, a mesma da estante.
-let rotuloAtual = '', trocando = false;
+// O cartucho de trás do console (o que se vê quando ele vira de costas) é o roteiro instalado (ou o polvo padrão quando ligado sem roteiro, #1720).
+let rotuloAtual = '', visivelAtual = true, ariaAtual = '', trocando = false;
 const chaveDe = (s) => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return String(h); };
-function pintarCartucho(svg) {
-  let r = null; try { r = f && f.contentDocument && f.contentDocument.querySelector('#cartucho .rotulo'); } catch (e) { /* ainda carregando */ }
+function pintarCartucho(svg, opts = {}) {
+  let d = null, r = null, costas = null, btn = null;
+  try {
+    d = f && f.contentDocument;
+    r = d && d.querySelector('#cartucho .rotulo');
+    costas = d && d.getElementById('costas');
+    btn = d && d.getElementById('cartucho');
+  } catch (e) { /* ainda carregando */ }
   if (!r) return false;
-  const k = chaveDe(svg); if (r.dataset.k !== k) { r.innerHTML = svg; r.dataset.k = k; }
+  const visivel = opts.visivel !== false;
+  if (costas) costas.classList.toggle('sem-cartucho', !visivel);
+  if (btn) {
+    if (!visivel) btn.setAttribute('aria-hidden', 'true');
+    else btn.removeAttribute('aria-hidden');
+    if (opts.rotuloAria) btn.setAttribute('aria-label', opts.rotuloAria);
+  }
+  if (visivel && svg) {
+    const k = chaveDe(svg); if (r.dataset.k !== k) { r.innerHTML = svg; r.dataset.k = k; }
+  }
   return true;
 }
 // Sem animar: ao desenhar, ao conectar, ao recarregar. Não mexe enquanto a troca está sendo animada.
-export function sincronizarCartucho(svg) { rotuloAtual = svg; if (!trocando) pintarCartucho(svg); }
+export function sincronizarCartucho(svg, opts = {}) {
+  rotuloAtual = svg || ''; visivelAtual = opts.visivel !== false; ariaAtual = opts.rotuloAria || '';
+  if (!trocando) pintarCartucho(rotuloAtual, { visivel: visivelAtual, rotuloAria: ariaAtual });
+}
 // Instalar: o console faz a troca que já tem. Vira de costas, o cartucho sai do encaixe, o novo vem para a mão e encaixa (clic-clac), e ele desvira.
 // Sem pilhas ou com o console fora de vista (celular, outra aba), só troca o rótulo: quem abrir o console já o encontra instalado.
-export async function trocarCartucho(svg) {
-  rotuloAtual = svg;
+export async function trocarCartucho(svg, opts = {}) {
+  rotuloAtual = svg || ''; visivelAtual = opts.visivel !== false; ariaAtual = opts.rotuloAria || '';
   if (!f || !ctx) return;
-  if (!ctx.E.console.pilhas || f.classList.contains('fora') || trocando) { if (!trocando) pintarCartucho(svg); return; }
+  if (!ctx.E.console.pilhas || f.classList.contains('fora') || trocando) { if (!trocando) pintarCartucho(rotuloAtual, { visivel: visivelAtual, rotuloAria: ariaAtual }); return; }
   trocando = true;   // antes de qualquer await: o desenhar() logo depois não pode trocar o rótulo antes da hora
   try {
     await carregado();
     const w = f.contentWindow, d = f.contentDocument, jogo = d.querySelector('.game'), costas = d.getElementById('costas');
     if (!jogo.classList.contains('verso')) { w.virarConsole(); await espera(1100); }
     if (!costas.classList.contains('solto')) { w.tocarCartucho(); await espera(900); }   // sai do encaixe e vem para a mão
-    pintarCartucho(rotuloAtual); await espera(500);                                        // o novo na mão
+    pintarCartucho(rotuloAtual, { visivel: visivelAtual, rotuloAria: ariaAtual }); await espera(500);   // o novo na mão
     w.tocarCartucho(); await espera(1950);                                                 // encaixa e o console desvira sozinho
-  } catch (e) { /* sem animação: o rótulo novo entra do mesmo jeito */ } finally { trocando = false; pintarCartucho(rotuloAtual); }
+  } catch (e) { /* sem animação: o rótulo novo entra do mesmo jeito */ } finally { trocando = false; pintarCartucho(rotuloAtual, { visivel: visivelAtual, rotuloAria: ariaAtual }); }
 }
 // #1209: o pet do console vem do estado do banco (o cartucho encaixado decide espécie e fase). Depois que o `encaixar` foi gravado,
 // o app avisa o iframe para reler só o estado (sem recarregar a página). O console responde 'flipkin-estado-relido' quando terminou.
@@ -346,4 +364,4 @@ export function relerEstadoDoConsole(motivo) {
   }
 }
 // O pet pequeno na tira de LCD do Painel usa o mesmo motor da tela de pontos.
-export { quadro, LARGURA } from '../../pets/motor.mjs?v=1a6891c';
+export { quadro, LARGURA } from '../../pets/motor.mjs?v=0c6a088';

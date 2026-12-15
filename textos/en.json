@@ -650,7 +650,10 @@
         "um": "+ {n} book",
         "outros": "+ {n} books"
       }
-    }
+    },
+    "polvo_nome": "Octopus",
+    "polvo_legenda": "Companion",
+    "polvo_alt": "Default cartridge label: the companion octopus under the sea"
   },
   "status": {
     "titulo": "📊 <b>Status</b>",
@@ -891,7 +894,9 @@
         "voz": "Voice chat\nTo chat with MIC, enable voice and AI in the app settings. Hold to record and release to send. After a quick tap, recording continues until you tap MIC again or tap Send. Drag sideways to cancel.\nAllow microphone opens the device’s permission prompt. Not now dismisses the prompt.\nWhen recording is paused, Resume continues recording and MIC sends what you’ve already recorded. Try again resends the saved audio after a failed attempt.",
         "audios": "Audio\n▶ on the You row plays your last recording. ▶ on Traça’s row plays her last reply. Tap again to stop playback.\nDetails (⌄) expands or collapses the audio transcripts. Hide (×) hides the audio panel. Audios brings it back.",
         "ajustes": "Help, updates and extras\n(?) opens this guide. Close returns you to the console.\nThe New pet version notice reloads the page. Try again in the connection notice fetches your data again.\nWhen tabs are available, FlipKin returns to the device, Card shows Traça’s profile, Map opens the passport, and Panel shows your reading stats. On a computer, keys 1 to 4 open these tabs.\nUnder Card, Settings expands or collapses the options. Refresh now fetches account data. Copy diagnostics copies device information to share with support.\nUnder Try other states, Hungry, Sick and Hibernating show those states. Eating plays a meal animation. Clean plate and move simulates a feast and moving to another country. Next stage shows an evolution. Visited countries simulates visits on the map. Back to real data ends the simulation."
-      }
+      },
+      "cartucho_polvo_aria": "Default companion Octopus cartridge: tap to remove; tap again to insert and flip the console back",
+      "cartucho_roteiro_aria": "Plan cartridge {nome}: tap to remove; tap again to insert and flip the console back"
     },
     "estojo": {
       "guardar": "PUT IN THE CASE",
@@ -2331,7 +2336,7 @@
         },
         "p_pet": {
           "t": "The pet is optional",
-          "d": "Pixel is optional. When the console is not on, a strip on the Dashboard shows its state: hibernating (Wake Pixel), in its case (Take out of the case) or out of batteries, in orange (Insert batteries, which opens the console). When on, the Dashboard shows Pixel on the phone. You can also manage the pet in Settings."
+          "d": "Pixel is optional. When the console is not on, a strip on the Dashboard shows its state: hibernating (Wake Pixel), in its case (Take out of the case) or out of batteries, in orange (Insert batteries, which opens the console). When on with no active plan cartridge, the default companion Octopus cartridge sits in the back. You can also manage the pet in Settings."
         },
         "p_pet_dados": {
           "t": "A pet that knows your reading",

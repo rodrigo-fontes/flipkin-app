@@ -650,7 +650,10 @@
         "um": "+ {n} livro",
         "outros": "+ {n} livros"
       }
-    }
+    },
+    "polvo_nome": "Polvo",
+    "polvo_legenda": "Companheiro",
+    "polvo_alt": "Rótulo do cartucho padrão: o polvo companheiro no fundo do mar"
   },
   "status": {
     "titulo": "📊 <b>Status</b>",
@@ -891,7 +894,9 @@
         "voz": "Conversa por voz\nPara conversar pelo MIC, ative os aceites de voz e IA nos Ajustes do app. Segure para gravar e solte para enviar. Com um toque rápido, a gravação continua até você tocar de novo no MIC ou em Enviar. Arraste para o lado para cancelar.\nPermitir microfone abre o pedido de permissão do aparelho. Agora não fecha o aviso.\nSe a gravação estiver pausada, Retomar continua a gravação e MIC envia o que já foi gravado. Tentar de novo reenvia o áudio guardado quando o primeiro envio falha.",
         "audios": "Áudios\n▶ na linha Você toca seu último áudio. ▶ na linha da Traça toca a última resposta dela. Toque de novo para interromper.\nDetalhes (⌄) mostra ou recolhe os textos dos áudios. Esconder (×) oculta a fita. Áudios traz a fita de volta.",
         "ajustes": "Ajuda, atualizações e extras\n(?) abre este guia. Sair volta ao console.\nO aviso Versão nova do pet recarrega a página. Tentar de novo no aviso de conexão busca seus dados de novo.\nQuando as abas estão disponíveis, FlipKin volta ao aparelho, Card mostra a ficha da Traça, Mapa abre o passaporte e Painel mostra as estatísticas de leitura. No computador, as teclas 1 a 4 abrem essas abas.\nEm Card, Ajustes abre ou recolhe as opções. Atualizar agora busca os dados da conta. Copiar diagnóstico copia informações do aparelho para compartilhar com o suporte.\nEm Experimentar outros estados, Com fome, Doente e Hibernando mostram esses estados. Comendo anima uma refeição. Prato limpo e mudança simula um banquete e uma mudança de país. Próxima fase mostra a evolução. Países visitados simula visitas no mapa. Voltar aos dados reais encerra a simulação."
-      }
+      },
+      "cartucho_polvo_aria": "Cartucho padrão do Polvo companheiro: toque para tirar; toque de novo para encaixar e desvirar o console",
+      "cartucho_roteiro_aria": "Cartucho do roteiro {nome}: toque para tirar; toque de novo para encaixar e desvirar o console"
     },
     "estojo": {
       "guardar": "GUARDAR NO ESTOJO",
@@ -2331,7 +2336,7 @@
         },
         "p_pet": {
           "t": "O pet é opcional",
-          "d": "O Pixel é opcional. Quando o console não está ligado, uma faixa no Painel mostra o estado dele: hibernando (Acordar Pixel), no estojo (Tirar do estojo) ou sem pilhas, em laranja (Pôr pilhas, que abre o console). Ligado, o Painel mostra o Pixel no celular. Você também gerencia o pet em Ajustes."
+          "d": "O Pixel é opcional. Quando o console não está ligado, uma faixa no Painel mostra o estado dele: hibernando (Acordar Pixel), no estojo (Tirar do estojo) ou sem pilhas, em laranja (Pôr pilhas, que abre o console). Ligado e sem cartucho de roteiro ativo, o cartucho padrão do Polvo companheiro fica encaixado no verso. Você também gerencia o pet em Ajustes."
         },
         "p_pet_dados": {
           "t": "Pet que conhece suas leituras",

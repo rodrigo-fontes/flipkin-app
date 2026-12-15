@@ -8,7 +8,7 @@
 // Textos vêm do catálogo (textos/<lingua>.json, seções `cartucho` e `unidades`), passado por quem chama.
 // Fonte das letras de gibi: Bangers (quem mostra o SVG carrega a fonte; sem ela, cai em Impact).
 
-import { ilustrar, tomDaEspecie } from './ilustracoes.mjs?v=1a6891c';
+import { ilustrar, tomDaEspecie } from './ilustracoes.mjs?v=0c6a088';
 
 export const LARGURA_ROTULO = 200, ALTURA_ROTULO = 190;
 export const CENARIOS = ['raios', 'ceu', 'mar', 'montanhas', 'cidade', 'floresta', 'espaco'];
@@ -291,6 +291,47 @@ export function rotulo(dados) {
   const direita = (estado === 'concluido' && dados.data ? caber(dados.data, 10) : caber(texto(cat, 'cartucho.feito_para_ler'), 16)).toUpperCase();
   out.push(`<text x="8" y="182" font-family="${PIXEL}" font-size="8" fill="#123"${ajustar(dono, 8, 104, 0.78)}>${esc(dono)}</text>`);
   out.push(`<text x="192" y="182" text-anchor="end" font-family="${PIXEL}" font-size="7.5" fill="#123"${ajustar(direita, 7.5, 70, 0.78)}>${esc(direita)}</text>`);
+  out.push('</svg>');
+  return out.join('');
+}
+
+// Rótulo padrão do polvo companheiro (#1720): fora da estante/coleção, estático, contraste AA.
+export function rotuloPolvo(cat = {}) {
+  const nome = caber(texto(cat, 'cartucho.polvo_nome'), 20).toUpperCase();
+  const legenda = caber(texto(cat, 'cartucho.polvo_legenda'), 24).toUpperCase();
+  const alt = caber(texto(cat, 'cartucho.polvo_alt'), 120);
+  const out = [];
+  out.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 190" width="200" height="190" role="img" aria-label="${esc(alt)}">`);
+  out.push('<defs><clipPath id="rpolvoc"><rect x="0" y="34" width="200" height="132"/></clipPath></defs>');
+  out.push('<rect width="200" height="190" fill="#fdfaf0"/>');
+  out.push('<g clip-path="url(#rpolvoc)">');
+  // fundo oceano no estilo gibi (estático)
+  out.push('<rect x="0" y="34" width="200" height="132" fill="#1f6ea8"/>');
+  out.push('<path d="M0 124 Q35 114 70 124 T140 124 T200 124 V166 H0 Z" fill="#154d7a"/>');
+  out.push('<path d="M0 144 Q45 136 90 144 T180 144 T200 144 V166 H0 Z" fill="#0f3859"/>');
+  out.push('<circle cx="28" cy="58" r="5" fill="#7be0ff" opacity=".7"/><circle cx="38" cy="72" r="3" fill="#7be0ff" opacity=".7"/>');
+  out.push('<circle cx="170" cy="54" r="6" fill="#7be0ff" opacity=".7"/><circle cx="158" cy="68" r="3.5" fill="#7be0ff" opacity=".7"/>');
+  // polvo companheiro centrado: silhueta única (manto + tentáculos conectados, sem vãos)
+  out.push('<ellipse cx="100" cy="149" rx="46" ry="6" fill="rgba(0,0,0,.28)"/>');
+  out.push('<g stroke="#111" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">');
+  // tentáculos traseiros saindo direto da base do corpo
+  out.push('<path d="M76 110 C60 116 48 128 52 138 C56 146 68 140 76 126 Z" fill="#d9482b"/>');
+  out.push('<path d="M124 110 C140 116 152 128 148 138 C144 146 132 140 124 126 Z" fill="#d9482b"/>');
+  // corpo + tentáculos frontais numa forma contínua
+  out.push('<path d="M68 92 C68 68 82 56 100 56 C118 56 132 68 132 92 C132 104 128 112 125 117 C132 126 138 138 131 146 C124 151 116 140 114 126 C111 128 109 128 107 129 C108 140 106 150 100 150 C94 150 92 140 93 129 C91 128 89 128 86 126 C84 140 76 151 69 146 C62 138 68 126 75 117 C72 112 68 104 68 92 Z" fill="#ff7a5c"/>');
+  out.push('</g>');
+  out.push('<ellipse cx="86" cy="70" rx="8" ry="4" transform="rotate(-20 86 70)" fill="#ffb4a3" opacity=".85"/>');
+  out.push('<circle cx="88" cy="89" r="6.5" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="112" cy="89" r="6.5" fill="#fff" stroke="#111" stroke-width="2"/>');
+  out.push('<circle cx="89" cy="89" r="3.2" fill="#111"/><circle cx="111" cy="89" r="3.2" fill="#111"/>');
+  out.push('<circle cx="90.2" cy="87.6" r="1.1" fill="#fff"/><circle cx="112.2" cy="87.6" r="1.1" fill="#fff"/>');
+  out.push('<path d="M93 102 Q100 108 107 102" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round"/>');
+  out.push('</g>');
+  out.push('<path d="M0 34 H200 M0 166 H200" stroke="#111" stroke-width="2.4"/>');
+  // faixa noite (#1d1b3a) + título amarelo (#ffd23f): contraste 9,3:1 (AA)
+  out.push('<rect x="0" y="0" width="200" height="34" fill="#1d1b3a"/>');
+  out.push(`<text x="100" y="25" text-anchor="middle" font-family="${LETRA}" font-size="22" letter-spacing="1" fill="#ffd23f"${ajustar(nome, 22, 184, 0.72)}>${esc(nome)}</text>`);
+  // tira creme (#fdfaf0) + legenda #123: contraste 11,9:1 (AA)
+  out.push(`<text x="100" y="182" text-anchor="middle" font-family="${PIXEL}" font-size="8.5" letter-spacing=".8" fill="#123"${ajustar(legenda, 8.5, 180, 0.78)}>${esc(legenda)}</text>`);
   out.push('</svg>');
   return out.join('');
 }
