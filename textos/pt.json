@@ -1857,7 +1857,9 @@
         "erro_sessao": "A sua sessão acabou antes do fim. Recarregue a página e entre de novo.",
         "tentar": "Tentar de novo",
         "recarregar": "Recarregar a página"
-      }
+      },
+      "google_sem_verificar": "O Google não confirmou este e-mail, então não entramos na conta nem criamos uma nova com ele.",
+      "google_sem_verificar_ajuda": "Por segurança, o Google só entra na conta do mesmo e-mail quando o próprio Google confirma que o e-mail é seu. Peça o link por e-mail aqui embaixo: ele entra na sua conta, ou cria uma, sem senha."
     },
     "banco": {
       "falhou": "Não consegui ler a sua conta agora. Mostrando os últimos dados deste aparelho.",

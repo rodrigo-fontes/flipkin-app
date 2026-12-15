@@ -1857,7 +1857,9 @@
         "erro_sessao": "Tu sesión terminó antes de acabar. Recarga la página y vuelve a entrar.",
         "tentar": "Intentar de nuevo",
         "recarregar": "Recargar la página"
-      }
+      },
+      "google_sem_verificar": "Google no confirmó este correo, así que no entramos en la cuenta ni creamos una nueva con él.",
+      "google_sem_verificar_ajuda": "Por seguridad, Google solo entra en la cuenta del mismo correo cuando el propio Google confirma que el correo es tuyo. Pide el enlace por correo aquí abajo: entra en tu cuenta, o crea una, sin contraseña."
     },
     "banco": {
       "falhou": "No pude leer tu cuenta ahora. Mostrando los últimos datos de este dispositivo.",

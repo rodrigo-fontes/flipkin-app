@@ -2,7 +2,7 @@
 // token de uso único no fragmento do endereço (#entrar=…), o app o troca por uma sessão (função `conta`) e a guarda só neste
 // aparelho. O bot e o app se ligam por um botão: o app pede um código curto (função `vinculo`) e abre o Telegram com ele.
 // Tudo aqui é puro: o `fetch` e o armazenamento entram como argumento, para testar sem rede.
-import { BANCOS } from './banco.js?v=a345c29';
+import { BANCOS } from './banco.js?v=81a3421';
 
 const SESSAO = 'flipkin.sessao', QUAL = 'flipkin.banco', VINCULAR = 'flipkin.vincular';
 const LINGUAS = ['pt', 'en', 'es'];
@@ -143,10 +143,14 @@ export const urlGoogle = (banco = 'teste', voltar = '') => {
   return `${baseDe(b).replace(/\/functions\/v1$/, "")}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(volta)}`;
 };
 // Voltou do Google com a sessão: guarda e pergunta à função se a conta já tem cadastro. Devolve { acesso, pessoa } (pessoa null = falta o cadastro).
+// #1726: mesmo e-mail de uma conta que já existe → a função devolve a sessão dessa conta (juntou), que é a guardada. Google sem e-mail
+// confirmado → { acesso: null, pessoa: null, bloqueio: 'google_sem_verificar' }: nada é guardado e não há cadastro.
 export async function entrarComSessao({ sessao, banco }, buscar = globalThis.fetch, armazem = globalThis.localStorage) {
   const b = banco || 'teste';
   const d = await chamar(b, 'conta', { acao: 'eu' }, sessao, buscar);
-  return { acesso: guardarSessao(sessao, b, armazem), pessoa: d.pessoa };
+  if (d.bloqueio === 'google_sem_verificar') return { acesso: null, pessoa: null, bloqueio: d.bloqueio };
+  const s = d.juntou === true && d.sessao && typeof d.sessao.access_token === 'string' ? d.sessao : sessao;
+  return { acesso: guardarSessao(s, b, armazem), pessoa: d.pessoa, juntou: d.juntou === true };
 }
 // 3. Primeiro acesso: cria a pessoa do app com o nome e o idioma do cadastro.
 // Versão da política de privacidade que o cadastro mostra (a data da política em flipkin.com.br/privacidade.html). Mudou o texto: muda aqui.

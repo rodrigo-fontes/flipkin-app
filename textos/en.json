@@ -1857,7 +1857,9 @@
         "erro_sessao": "Your session ended before we finished. Reload the page and sign in again.",
         "tentar": "Try again",
         "recarregar": "Reload the page"
-      }
+      },
+      "google_sem_verificar": "Google didn't confirm this email, so we didn't sign you in or create a new account with it.",
+      "google_sem_verificar_ajuda": "For your safety, Google only signs in to the account with the same email when Google itself confirms the email is yours. Ask for the email link below: it signs you in, or creates an account, without a password."
     },
     "banco": {
       "falhou": "Could not reach your account. Showing the last data on this device.",
