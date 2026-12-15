@@ -2037,3 +2037,30 @@ body.web .miolo.painel>.convite .mini-lcd{width:66px;height:48px}
 .pixel-faixa.pf-sem_pilhas .pf-ico{background:#1d1b3a;color:#ff8a4c}
 .pixel-faixa.pf-sem_pilhas .pf-botao{background:#1d1b3a;border-color:#1d1b3a;color:#fff}
 @media (prefers-reduced-motion:no-preference){.pixel-faixa .pf-botao{transition:transform .12s}.pixel-faixa .pf-botao:active{transform:translateY(1px)}}
+
+/* Mapa, Números e Mural (#1698): rótulos pixel de 11 px ou mais, contraste AA, sem corte em 390 px */
+.chip{font-size:11px}
+.mundo-leg{font-size:11px;color:#e2deff}
+.mapa-filtro{flex-wrap:wrap;overflow:visible;margin-bottom:4px}
+.mapa-vazio{margin-top:4px}
+.papel figcaption{font-size:11px;line-height:1.35;color:#5a5498}
+.papel-mais-rotulo{font-size:11px;color:#5a5498}
+.papel blockquote{overflow-wrap:anywhere}
+.papel .estrela{color:#d9402a;font-size:22px}
+.papel .estrela[aria-pressed=true]{color:#c93a24}
+.papel .estrela:focus-visible,.papel-mais:focus-visible{outline:0}
+:root[data-teclado] .papel .estrela:focus-visible,:root[data-teclado] .papel-mais:focus-visible{outline:2px solid #2a2566;outline-offset:-4px}
+.colunas .col small,.barras small{font-size:11px}
+.colunas .col .v,.barras em{font-size:11px}
+.col[data-valor]:hover::after,.hb[data-valor]:hover::after{font-size:11px}
+.hb span{overflow-wrap:anywhere;white-space:normal;min-width:0}
+.hb{min-width:0}
+.estat,.mural-grade,.paises{min-width:0;max-width:100%}
+@media (max-width:599px){
+  .colunas{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .colunas .col:nth-child(-n+6){display:none}
+  .est-apoio{grid-template-columns:1fr}
+  .estat .par{display:grid;grid-template-columns:1fr;gap:16px}
+  .papel{transform:none}
+}
+@media (prefers-reduced-motion:reduce){.papel,.chip,.estrela{transition:none;animation:none}}

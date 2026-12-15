@@ -1217,7 +1217,15 @@
       "viagens": "Completed trips",
       "dias_com_leitura": "Days with logged reading",
       "cidades_das_obras": "Cities in the books",
-      "cidades_vazias": "No cities have been recorded for the books you finished."
+      "cidades_vazias": "No cities have been recorded for the books you finished.",
+      "filtro": "Show on the map",
+      "f_todos": "ALL TIME",
+      "f_todos_aria": "All time: everything you have read, standalone books included",
+      "f_roteiro": "IN THE PLAN",
+      "f_roteiro_aria": "In the plan: only the countries of the books in your plans",
+      "vazio_titulo": "No plan yet",
+      "vazio_roteiro": "You do not have a plan yet. Create one to see its countries here. Standalone books stay under All time.",
+      "vazio_botao": "Create plan"
     },
     "mais": {
       "titulo": "More",
@@ -2724,6 +2732,10 @@
         "e_recuo": {
           "t": "E-reader position",
           "d": "If your e-reader sends a position earlier than the one you marked, the bookshelf and the book sheet show both: Keep leaves your percentage and deletes nothing; Go back uses the e-reader position. If the e-reader passes your position, the question goes away on its own. A book marked as read stays at 100%, and a reread starts from zero, with no question."
+        },
+        "m_filtro": {
+          "t": "Map filter",
+          "d": "ALL TIME (the default) shows everything you have read and planned, standalone books included. IN THE PLAN shows only the countries of the books in your plans. With no plan, an invitation with the Create plan button appears."
         }
       },
       "abrir_admin": "Help on panel tabs",

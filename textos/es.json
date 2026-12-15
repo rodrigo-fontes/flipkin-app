@@ -1217,7 +1217,15 @@
       "viagens": "Viajes completados",
       "dias_com_leitura": "Días con lectura registrada",
       "cidades_das_obras": "Ciudades de las obras",
-      "cidades_vazias": "Todavía no hay ciudades registradas en las obras leídas."
+      "cidades_vazias": "Todavía no hay ciudades registradas en las obras leídas.",
+      "filtro": "Mostrar en el mapa",
+      "f_todos": "TODOS LOS TIEMPOS",
+      "f_todos_aria": "Todos los tiempos: todo lo que has leído, con los libros sueltos",
+      "f_roteiro": "EN EL PLAN",
+      "f_roteiro_aria": "En el plan: solo los países de los libros de tus planes",
+      "vazio_titulo": "Aún sin plan",
+      "vazio_roteiro": "Todavía no tienes un plan. Crea uno para ver aquí sus países. Los libros sueltos siguen en Todos los tiempos.",
+      "vazio_botao": "Crear plan"
     },
     "mais": {
       "titulo": "Más",
@@ -2724,6 +2732,10 @@
         "e_recuo": {
           "t": "Posición del lector digital",
           "d": "Si tu lector digital envía una posición anterior a la que marcaste, la estantería y la ficha muestran las dos: Mantener deja tu porcentaje y no borra nada; Volver usa la posición del lector. Si el lector pasa tu posición, la pregunta desaparece sola. Un libro marcado como leído queda en el 100% y una relectura empieza de cero, sin pregunta."
+        },
+        "m_filtro": {
+          "t": "Filtro del mapa",
+          "d": "TODOS LOS TIEMPOS (lo normal) muestra todo lo que has leído y planeado, con los libros sueltos. EN EL PLAN muestra solo los países de los libros de tus planes. Sin ningún plan, aparece una invitación con el botón Crear plan."
         }
       },
       "abrir_admin": "Ayuda sobre las pestañas del panel",

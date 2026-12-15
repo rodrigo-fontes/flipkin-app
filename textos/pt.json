@@ -1217,7 +1217,15 @@
       "viagens": "Viagens concluídas",
       "dias_com_leitura": "Dias com leitura registrada",
       "cidades_das_obras": "Cidades das obras",
-      "cidades_vazias": "Ainda não há cidades registradas nas obras lidas."
+      "cidades_vazias": "Ainda não há cidades registradas nas obras lidas.",
+      "filtro": "Mostrar no mapa",
+      "f_todos": "TODOS OS TEMPOS",
+      "f_todos_aria": "Todos os tempos: tudo o que você já leu e os livros avulsos",
+      "f_roteiro": "NO ROTEIRO",
+      "f_roteiro_aria": "No roteiro: só os países dos livros dos seus roteiros",
+      "vazio_titulo": "Sem roteiro ainda",
+      "vazio_roteiro": "Você ainda não tem um roteiro. Crie um para ver aqui os países dele. Os livros avulsos continuam em Todos os tempos.",
+      "vazio_botao": "Criar roteiro"
     },
     "mais": {
       "titulo": "Mais",
@@ -2724,6 +2732,10 @@
         "e_recuo": {
           "t": "Posição do leitor digital",
           "d": "Se o leitor digital enviar uma posição anterior à que você marcou, a estante e a ficha mostram as duas: Manter deixa a sua porcentagem e não apaga nada; Voltar usa a posição do leitor. Se o leitor passar da sua posição, a pergunta some sozinha. Livro marcado como lido fica em 100% e releitura começa do zero, sem pergunta."
+        },
+        "m_filtro": {
+          "t": "Filtro do mapa",
+          "d": "TODOS OS TEMPOS (o padrão) mostra tudo o que você já leu e planejou, com os livros avulsos. NO ROTEIRO mostra só os países dos livros dos seus roteiros. Sem nenhum roteiro, aparece um convite com o botão Criar roteiro."
         }
       },
       "abrir_admin": "Ajuda sobre as abas do painel",
