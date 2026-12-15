@@ -1557,7 +1557,7 @@ main#tela:has(>.painel) .topo .cons-estado{font-size:11px}
 @media (min-width:520px) and (max-width:1099px) and (max-height:500px){
   #app:has(.miolo.painel){height:100dvh;margin-block:0}
 }
-@media (max-width:1099px) and (max-height:840px), (min-width:520px) and (max-width:1099px){
+@media (max-width:1099px) and (max-height:900px), (min-width:520px) and (max-width:1099px){
   .miolo.painel>.convite,.miolo.painel>.lcdtira{display:none}
 }
 @media (min-width:1100px){
@@ -1912,6 +1912,78 @@ body.web .miolo.painel>.convite .mini-lcd{width:66px;height:48px}
 .est-topo-web>.btn.sec{height:44px;flex:none;width:auto;background:#ffd23f;color:#1d1b3a;border:0;box-shadow:3px 3px 0 #e85a3c;white-space:nowrap}
 @media (max-width:480px){.miolo.estante .est-topo-web>.busca{flex-basis:100%;max-width:none}}
 
+/* Painel de placar de fliperama (#1695): cartões de números coloridos com frase curta, rodapé de coleção e três colunas na web. Só cores que o app já usa. */
+.miolo.painel .tile.com-icone[style*="--cartao"]{box-shadow:inset 0 3px 0 var(--cartao);background:color-mix(in srgb,var(--cartao) 12%,transparent)}
+.miolo.painel .tile .frase{display:block;margin-top:2px;font-size:12px;line-height:1.25;opacity:.8}
+.miolo.painel .tile.com-icone b{font-family:var(--titulo)}
+.pn-colecao{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-top:8px;border-top:2px dashed rgba(201,194,255,.25)}
+.pn-colecao button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(201,194,255,.18);color:inherit;font:inherit;cursor:pointer}
+.pn-colecao button:focus-visible{outline:3px solid var(--am);outline-offset:2px}
+.pn-colecao b{font-size:16px}
+.pn-colecao span{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+@media (min-width:1100px){
+  body:not(.com-console) .miolo.painel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+  body:not(.com-console) .miolo.painel>:not(.par-topo,.grade2,.par-baixo){grid-column:1/-1}
+  body:not(.com-console) .miolo.painel>.par-topo,body:not(.com-console) .miolo.painel>.par-baixo{display:flex;flex-direction:column;gap:16px}
+  body:not(.com-console) .miolo.painel>.grade2{grid-template-columns:1fr;gap:12px;align-self:stretch}
+  body:not(.com-console) .miolo.painel .barras{min-height:150px}
+}
+@media (max-width:1099px){main#tela>.miolo.painel{margin-bottom:6px}}   /* folga sob o rodapé de coleção: o Registrar leitura não cobre o fim */
+/* Compacta o Painel para caber sem rolagem vertical com frases e rodapé de coleção (#1695): padding, gap e altura menores; fonte nunca abaixo de 11 px. */
+@media (max-width:1099px){
+  .miolo.painel .tile .frase{font-size:11px;line-height:1.15;margin-top:1px}
+  .pn-colecao{gap:4px;padding-top:4px}
+  .pn-colecao button{min-height:44px;padding:2px 4px;gap:4px}
+  .pn-colecao b{font-size:14px}
+  .pn-colecao svg{width:22px;height:22px;flex:none}
+  .pn-colecao :is(b,span){line-height:1.2}
+  main#tela .miolo.painel{padding-bottom:2px}
+}
+@media (max-width:380px),(max-height:700px){
+  .miolo.painel>.grade2 .tile.com-icone{padding:3px 1px}
+  .miolo.painel>.grade2{gap:3px}
+}
+/* #1695: em telas baixas o cartão do roteiro perde só as linhas de apoio (páginas, previsão e "faltam"); frases e rodapé de coleção ficam. */
+@media (max-height:900px){
+  .miolo.painel .roteiro-sec :is(.fraco,.faltam){display:none}
+  .miolo.painel>.convite .fraco{display:none}
+  .miolo.painel>.convite{min-height:0}
+  .miolo.painel .barras{height:52px}
+  .miolo.painel .barras div{gap:2px}
+  .miolo.painel .grade2 .tile .rot{line-height:1.1}
+  .miolo.painel .tile.com-icone{padding-block:4px}
+}
+@media (max-width:1099px) and (max-height:900px){
+  main#tela:has(>.painel)>.topo .cons-estado{max-width:none;justify-content:center;width:36px;height:36px;padding:0;border-radius:10px}
+  main#tela:has(>.painel)>.topo .cons-estado span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  main#tela:has(>.painel)>.topo :is(h1,small){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media (min-width:1100px) and (max-height:800px){.miolo.painel>.convite{display:none}}
+@media (max-height:480px){
+  .miolo.painel .lendo-agora .capa-mini{width:30px!important;height:42px!important}
+  .miolo.painel .lendo-agora{min-height:0}
+  .miolo.painel .lendo-agora .forte{font-size:15px;line-height:1.1}
+  .miolo.painel .lendo-agora .barra{margin-top:2px}
+  main#tela:has(>.painel)>.topo{padding-top:2px;padding-bottom:0}
+  main#tela:has(>.painel)>.topo h1{font-size:17px;line-height:1.1}
+  .miolo.painel .heroi.linha .anel{width:34px!important;height:34px!important}
+  .pn-colecao{padding-top:2px}
+  .pn-colecao button{min-height:44px}
+}
+@media (max-height:480px){
+  .miolo.painel .lendo-agora .lendo-txt{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:0}
+  .miolo.painel .lendo-agora .lendo-txt>.barra{flex-basis:100%}
+  .miolo.painel .lendo-agora .lendo-txt>p{margin:0}
+  .miolo.painel .tile .frase{line-height:1.05}
+  .miolo.painel>.grade2 .tile.com-icone{padding-block:1px;gap:0}
+}
+@media (max-height:480px){
+  main#tela .miolo.painel{gap:2px}
+  .pn-colecao button{min-height:44px;padding-block:0}
+  .miolo.painel>.grade2{gap:0}
+  .miolo.painel>.grade2 .tile.com-icone{padding-block:0}
+  .pn-colecao{padding-top:0;gap:2px}
+}
 /* Notas, Conquistas e Retrospectiva no layout de fliperama (#1697): rótulos pixel de 11 px ou mais, alvos de 44 px, sem rolagem lateral */
 .fliper{overflow-x:clip}
 .nota-nova{min-height:44px;margin:0 0 12px;font-family:var(--pixel);font-size:12px;letter-spacing:.08em}

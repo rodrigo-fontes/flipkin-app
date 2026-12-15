@@ -937,6 +937,13 @@
       "abrir_console": "Abrir la consola",
       "sem_roteiro": "Ningún plan todavía",
       "sem_roteiro_texto": "Arma el primero: elige los libros y un plazo.",
+      "frase_seq": "No dejes apagar la llama",
+      "frase_seq0": "Lee hoy y enciende la llama",
+      "frase_hoje": "Páginas leídas hoy",
+      "frase_ritmo": "Promedio de páginas por día",
+      "frase_meta": "Vas por buen camino",
+      "frase_meta_atraso": "Aún puedes recuperarte",
+      "colecao": "Tu colección",
       "pagina_estimada": "Página {pagina} de {total} (total estimado)"
     },
     "livro": {
@@ -2284,7 +2291,7 @@
         },
         "p_ritmo": {
           "t": "Racha, hoy y ritmo",
-          "d": "Cuatro bloques resumen tu momento: Racha, Hoy, Ritmo y Meta. Si la meta está Atrasado, el bloque se pone en coral. En pantallas estrechas o bajas, el Panel prioriza el libro actual y el Plan. Cuando hay espacio, muestra también el gráfico Esta semana, con los días y las páginas leídas. Hoy y Esta semana incluyen lecturas sueltas. En el ordenador, en Estadísticas, encontrarás los totales y el historial por mes."
+          "d": "Cuatro tarjetas de colores resumen tu momento, cada una con una frase corta: Racha, Hoy, Ritmo y Meta. Si la meta está Atrasado, la tarjeta se vuelve coral. En el computador el Panel tiene tres columnas (libro y plan, números, semana y meta del año); en el celular todo va en una columna en el mismo orden, y en pantallas muy pequeñas solo lo esencial. Hoy y Esta semana incluyen lecturas sueltas. En el computador, en Estadísticas, están los totales y el historial por mes."
         },
         "p_meta": {
           "t": "Meta del año",
@@ -2697,6 +2704,10 @@
         "f_maioridade": {
           "t": "Mayoría de edad",
           "d": "La tarjeta de arriba muestra si declaraste tener 18 años o más. Toca Declarar para activar los recursos de IA, o Retirar declaración para deshacerlo. En Editar perfil, la casilla de la pestaña Tú hace lo mismo."
+        },
+        "p_colecao": {
+          "t": "Tu colección",
+          "d": "Al pie del Panel, tres atajos muestran cuántos logros, notas y citas tienes. Toca uno para abrir su lista."
         },
         "e_recuo": {
           "t": "Posición del lector digital",

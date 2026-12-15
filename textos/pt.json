@@ -937,6 +937,13 @@
       "abrir_console": "Abrir o console",
       "sem_roteiro": "Nenhum roteiro ainda",
       "sem_roteiro_texto": "Monte o primeiro: escolha os livros e um prazo.",
+      "frase_seq": "Não deixe a chama apagar",
+      "frase_seq0": "Leia hoje e acenda a chama",
+      "frase_hoje": "Páginas lidas hoje",
+      "frase_ritmo": "Média de páginas por dia",
+      "frase_meta": "No caminho certo",
+      "frase_meta_atraso": "Dá para recuperar",
+      "colecao": "Sua coleção",
       "pagina_estimada": "Página {pagina} de {total} (total estimado)"
     },
     "livro": {
@@ -2284,7 +2291,7 @@
         },
         "p_ritmo": {
           "t": "Sequência, hoje e ritmo",
-          "d": "Quatro blocos resumem seu momento: Sequência, Hoje, Ritmo e Meta. Se a meta está Atrasado, o bloco fica em coral. Em telas estreitas ou baixas, o Painel prioriza o livro atual e o Roteiro. Quando há espaço, mostra também o gráfico Esta semana, com os dias e as páginas lidas. Hoje e Esta semana incluem leituras avulsas. No computador, em Estatísticas, você encontra os totais e o histórico por mês."
+          "d": "Quatro cartões coloridos resumem seu momento, cada um com uma frase curta: Sequência, Hoje, Ritmo e Meta. Se a meta está Atrasado, o cartão fica em coral. No computador, o Painel tem três colunas (livro e roteiro, números, semana e meta do ano); no celular, tudo vem em uma coluna na mesma ordem, e em telas muito pequenas só o essencial. Hoje e Esta semana incluem leituras avulsas. No computador, em Estatísticas, você encontra os totais e o histórico por mês."
         },
         "p_meta": {
           "t": "Meta do ano",
@@ -2697,6 +2704,10 @@
         "f_maioridade": {
           "t": "Maioridade",
           "d": "O cartão no topo mostra se você declarou ter 18 anos ou mais. Toque em Declarar para liberar os recursos de IA, ou em Retirar declaração para desfazer. Em Editar perfil, a caixa na aba Você faz o mesmo."
+        },
+        "p_colecao": {
+          "t": "Sua coleção",
+          "d": "No rodapé do Painel, três atalhos mostram quantas conquistas, notas e citações você tem. Toque em um deles para abrir a lista."
         },
         "e_recuo": {
           "t": "Posição do leitor digital",

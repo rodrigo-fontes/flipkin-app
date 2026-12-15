@@ -1,31 +1,31 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=6fe5a45';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=6fe5a45';
-import * as D from './dados.js?v=6fe5a45';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=6fe5a45';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=6fe5a45';
-import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=6fe5a45';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=6fe5a45';
-import { animacoesLigadas } from './animacoes.mjs?v=6fe5a45';
-import { sonsLigados } from './sons.mjs?v=6fe5a45';
-import { esc } from './ui.js?v=6fe5a45';
-import { revisaoBloco } from './revisao.js?v=6fe5a45';
-import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=6fe5a45';
-export { cfFinoAberto } from './citacao_foto_tela.mjs?v=6fe5a45';
-import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=6fe5a45';
-import { avisoIaHtml, cfCabecalho, guiaHtml, iaContaHtml, iaAlertaHtml } from './citacao_foto_passos.mjs?v=6fe5a45';
-import { logoHtml } from '../marca/logo.mjs?v=6fe5a45';
-import { esperaTela } from './espera_tela.mjs?v=6fe5a45';
-import { corpoEstatisticas } from './estatisticas_tela.mjs?v=6fe5a45';
-import { cartaoMaioridade, caixaMaioridade } from './maioridade_perfil.mjs?v=6fe5a45';
-import { resumoEstatisticas } from './resumo_celular.mjs?v=6fe5a45';
-import { corpoNotas, corpoConquistas, corpoRetro } from './fliperama_tela.mjs?v=6fe5a45';
-import { menuMais } from './mais_menu.mjs?v=6fe5a45';
-import { buscaComMais, seletorFiltro, legendaCapa } from './estante_celular.mjs?v=6fe5a45';
-import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=6fe5a45';
-import { normalizarCor } from './cor_citacao.mjs?v=6fe5a45';
-import { seletorCorHtml } from './cor_citacao_tela.mjs?v=6fe5a45';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=7166eda';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=7166eda';
+import * as D from './dados.js?v=7166eda';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=7166eda';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=7166eda';
+import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=7166eda';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=7166eda';
+import { animacoesLigadas } from './animacoes.mjs?v=7166eda';
+import { sonsLigados } from './sons.mjs?v=7166eda';
+import { esc } from './ui.js?v=7166eda';
+import { revisaoBloco } from './revisao.js?v=7166eda';
+import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=7166eda';
+export { cfFinoAberto } from './citacao_foto_tela.mjs?v=7166eda';
+import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=7166eda';
+import { avisoIaHtml, cfCabecalho, guiaHtml, iaContaHtml, iaAlertaHtml } from './citacao_foto_passos.mjs?v=7166eda';
+import { logoHtml } from '../marca/logo.mjs?v=7166eda';
+import { esperaTela } from './espera_tela.mjs?v=7166eda';
+import { corpoEstatisticas } from './estatisticas_tela.mjs?v=7166eda';
+import { cartaoMaioridade, caixaMaioridade } from './maioridade_perfil.mjs?v=7166eda';
+import { resumoEstatisticas } from './resumo_celular.mjs?v=7166eda';
+import { corpoNotas, corpoConquistas, corpoRetro } from './fliperama_tela.mjs?v=7166eda';
+import { menuMais } from './mais_menu.mjs?v=7166eda';
+import { buscaComMais, seletorFiltro, legendaCapa } from './estante_celular.mjs?v=7166eda';
+import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=7166eda';
+import { normalizarCor } from './cor_citacao.mjs?v=7166eda';
+import { seletorCorHtml } from './cor_citacao_tela.mjs?v=7166eda';
 
 // #1324: o campo de data (ex.: "Quero terminar até") abre o seletor ao clique ou toque em qualquer ponto dele.
 // showPicker() pede o seletor nativo; sem ele (ou se o navegador recusar), o campo só ganha o foco, como antes. Rótulo e teclado não mudam.
@@ -39,14 +39,14 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const c = e.target && e.target.closest ? e.target.closest('input[type="date"].lcdin') : null;
   if (c && !c.disabled && !c.readOnly) abrirSeletorData(c);
 });
-import * as R from './roteiro_rascunho.mjs?v=6fe5a45';
-import { LUGAR_OK } from './falha_codigo.mjs?v=6fe5a45';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=6fe5a45';
-import { ESPECIES } from '../../pets/especies.mjs?v=6fe5a45';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=6fe5a45';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=6fe5a45';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=6fe5a45';
-import { VERSAO_APP } from './versoes.mjs?v=6fe5a45';
+import * as R from './roteiro_rascunho.mjs?v=7166eda';
+import { LUGAR_OK } from './falha_codigo.mjs?v=7166eda';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=7166eda';
+import { ESPECIES } from '../../pets/especies.mjs?v=7166eda';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=7166eda';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=7166eda';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=7166eda';
+import { VERSAO_APP } from './versoes.mjs?v=7166eda';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -245,7 +245,7 @@ const nomeRoteiro = (r) => r.nome || t('app.roteiro.sem_nome');
 const ico = (k, cor) => `<span class="ico">${icone(k, cor)}</span>`;
 const vazio = (k, cor, texto) => `<div class="vazio">${icone(k, cor)}<p class="fraco">${esc(texto)}</p></div>`;
 const bandeira = (c) => (/^[A-Za-z]{2}$/.test(c || '') ? String.fromCodePoint(...[...c.toUpperCase()].map((x) => 127397 + x.charCodeAt(0))) : '');
-const tileIco = (k, cor, rot, v, cls = '') => `<div class="tile com-icone">${ico(k, cor)}<div><p class="rot">${esc(rot)}</p><b${cls ? ` class="${cls}"` : ''}>${esc(v)}</b></div></div>`;
+const tileIco = (k, cor, rot, v, cls = '', frase = '') => `<div class="tile com-icone"${frase ? ` style="--cartao:${cor}"` : ''}>${ico(k, cor)}<div><p class="rot">${esc(rot)}</p><b${cls ? ` class="${cls}"` : ''}>${esc(v)}</b>${frase ? `<small class="frase">${esc(frase)}</small>` : ''}</div></div>`;
 // Capa real (exceção à regra #150, Issue #506): só a imagem do Open Library, só pelo endereço dele, que o banco já filtrou (capa_para_mostrar).
 // "?default=false" faz o Open Library responder 404 em vez de uma imagem vazia: aí a imagem cai (app.js) e vale a capa gerada.
 const URL_CAPA = /^https:\/\/covers\.openlibrary\.org\/[\w\-./]+(\?default=false)?$/;   // o endereço guardado pode já vir com ?default=false (#740)
@@ -575,10 +575,10 @@ export function painel(E, recebidos = 0) {
       ${faltaLiv || faltaPag ? `<p class="faltam">${esc(t('app.painel.faltam', { paginas: t('unidades.paginas', { n: num(faltaPag) }, faltaPag), livros: t('unidades.livros', { n: num(faltaLiv) }, faltaLiv) }))}</p>` : ''}</div></section>
 </div>
     <div class="grade2">
-      ${tileIco('chama', '#e85a3c', t('app.painel.sequencia'), t('unidades.dias', { n: num(p.sequencia || 0) }, p.sequencia || 0), 'amarelo')}
-      ${tileIco('pagina', '#8f82ff', t('app.painel.hoje'), t('unidades.paginas', { n: num(hojePag) }, hojePag))}
-      ${tileIco('relogio', '#3aa6e8', t('app.painel.ritmo'), t('unidades.paginas_por_dia', { n: num(Math.round(p.media || 0)) }))}
-      ${tileIco('calendario', metaAtrasada ? '#ff9277' : '#4fae32', t(r.tipo === 'estudo' ? 'app.painel.prova' : 'app.painel.meta') + (p.meta ? ' · ' + data(p.meta, 'curta') : ''), p.situacao || '—', metaAtrasada ? 'meta-atrasada' : 'verde')}
+      ${tileIco('chama', '#e85a3c', t('app.painel.sequencia'), t('unidades.dias', { n: num(p.sequencia || 0) }, p.sequencia || 0), 'amarelo', t(p.sequencia ? 'app.painel.frase_seq' : 'app.painel.frase_seq0'))}
+      ${tileIco('pagina', '#8f82ff', t('app.painel.hoje'), t('unidades.paginas', { n: num(hojePag) }, hojePag), '', t('app.painel.frase_hoje'))}
+      ${tileIco('relogio', '#3aa6e8', t('app.painel.ritmo'), t('unidades.paginas_por_dia', { n: num(Math.round(p.media || 0)) }), '', t('app.painel.frase_ritmo'))}
+      ${tileIco('calendario', metaAtrasada ? '#ff9277' : '#4fae32', t(r.tipo === 'estudo' ? 'app.painel.prova' : 'app.painel.meta') + (p.meta ? ' · ' + data(p.meta, 'curta') : ''), p.situacao || '—', metaAtrasada ? 'meta-atrasada' : 'verde', t(metaAtrasada ? 'app.painel.frase_meta_atraso' : 'app.painel.frase_meta'))}
     </div>
     ${cartuchoAviso(E, recebidos)}
     <div class="par par-baixo">
@@ -587,6 +587,7 @@ export function painel(E, recebidos = 0) {
     </div>
     ${E.console.usar && !E.console.pilhas ? `<button class="convite" data-acao="ir" data-arg="console"><canvas class="mini-lcd" width="88" height="64"></canvas><span><b>${esc(t('app.painel.convite_titulo'))}</b><span class="fraco">${esc(t('app.painel.convite_texto'))}</span></span></button>` : ''}
     ${E.console.usar && pet && forma !== 'web' ? `<button class="lcdtira" data-acao="ir" data-arg="console"><canvas class="mini-lcd" width="88" height="64"></canvas><span><b>${esc(esp.nome[E.pessoa.lingua] || esp.nome.pt)} · ${esc((esp.fases[e.pet.nFase || 0].nome[E.pessoa.lingua] || esp.fases[e.pet.nFase || 0].nome.pt))}</b><span>${esc(t('app.painel.abrir_console'))}</span></span></button>` : ''}
+    <nav class="pn-colecao" aria-label="${esc(t('app.painel.colecao'))}">${[['conquistas', '#ffd23f', E.conquistas.filter((c) => c.ganha).length, 'app.perfil.conquistas', 'conquistas'], ['notas', '#9ad0ff', E.notas.length, 'app.perfil.notas', 'notas'], ['mural', '#ff9bb0', E.citacoes.length, 'app.perfil.citacoes', 'mural']].map(([k, cor, v, rot, arg]) => `<button data-acao="sub" data-arg="${arg}">${ico(k, cor)}<b>${esc(num(v))}</b><span>${esc(t(rot))}</span></button>`).join('')}</nav>
   </div>`;
 }
 

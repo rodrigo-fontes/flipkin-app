@@ -937,6 +937,13 @@
       "abrir_console": "Open the console",
       "sem_roteiro": "No plan yet",
       "sem_roteiro_texto": "Build your first one: pick the books and a deadline.",
+      "frase_seq": "Keep the flame lit",
+      "frase_seq0": "Read today to light the flame",
+      "frase_hoje": "Pages read today",
+      "frase_ritmo": "Average pages per day",
+      "frase_meta": "On track",
+      "frase_meta_atraso": "You can catch up",
+      "colecao": "Your collection",
       "pagina_estimada": "Page {pagina} of {total} (estimated total)"
     },
     "livro": {
@@ -2284,7 +2291,7 @@
         },
         "p_ritmo": {
           "t": "Streak, today and pace",
-          "d": "Four blocks sum up your moment: Streak, Today, Pace and Goal. If the goal is Behind, the block turns coral. On narrow or short screens, the Dashboard prioritizes the current book and the Plan. When there is room, it also shows the This week chart, with the days and pages read. Today and This week include standalone readings. On the computer, in Statistics, you will find totals and the monthly history."
+          "d": "Four colored cards sum up your moment, each with a short line: Streak, Today, Pace and Goal. If the goal is Behind, the card turns coral. On a computer the Dashboard has three columns (book and plan, numbers, week and yearly goal); on a phone everything comes in one column in the same order, and on very small screens only the essentials. Today and This week include loose readings. On a computer, Statistics has the totals and the monthly history."
         },
         "p_meta": {
           "t": "Yearly goal",
@@ -2697,6 +2704,10 @@
         "f_maioridade": {
           "t": "Age confirmation",
           "d": "The card at the top shows whether you declared being 18 or older. Tap Declare to unlock the AI features, or Withdraw declaration to undo it. In Edit profile, the checkbox on the You tab does the same."
+        },
+        "p_colecao": {
+          "t": "Your collection",
+          "d": "At the bottom of the Dashboard, three shortcuts show how many achievements, notes and quotes you have. Tap one to open its list."
         },
         "e_recuo": {
           "t": "E-reader position",
