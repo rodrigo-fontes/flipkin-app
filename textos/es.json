@@ -936,7 +936,8 @@
       "convite_texto": "Opcional. Crece con tus lecturas. Toca para ver la consola.",
       "abrir_console": "Abrir la consola",
       "sem_roteiro": "Ningún plan todavía",
-      "sem_roteiro_texto": "Arma el primero: elige los libros y un plazo."
+      "sem_roteiro_texto": "Arma el primero: elige los libros y un plazo.",
+      "pagina_estimada": "Página {pagina} de {total} (total estimado)"
     },
     "livro": {
       "autor_paginas": "{autor} · {n} páginas",

@@ -936,7 +936,8 @@
       "convite_texto": "Opcional. Cresce com as suas leituras. Toque para ver o console.",
       "abrir_console": "Abrir o console",
       "sem_roteiro": "Nenhum roteiro ainda",
-      "sem_roteiro_texto": "Monte o primeiro: escolha os livros e um prazo."
+      "sem_roteiro_texto": "Monte o primeiro: escolha os livros e um prazo.",
+      "pagina_estimada": "Página {pagina} de {total} (total estimado)"
     },
     "livro": {
       "autor_paginas": "{autor} · {n} páginas",

@@ -1,30 +1,30 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=f6e4345';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=f6e4345';
-import * as D from './dados.js?v=f6e4345';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=f6e4345';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=f6e4345';
-import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=f6e4345';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=f6e4345';
-import { animacoesLigadas } from './animacoes.mjs?v=f6e4345';
-import { sonsLigados } from './sons.mjs?v=f6e4345';
-import { esc } from './ui.js?v=f6e4345';
-import { revisaoBloco } from './revisao.js?v=f6e4345';
-import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=f6e4345';
-export { cfFinoAberto } from './citacao_foto_tela.mjs?v=f6e4345';
-import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=f6e4345';
-import { avisoIaHtml, cfCabecalho, guiaHtml, iaContaHtml, iaAlertaHtml } from './citacao_foto_passos.mjs?v=f6e4345';
-import { logoHtml } from '../marca/logo.mjs?v=f6e4345';
-import { esperaTela } from './espera_tela.mjs?v=f6e4345';
-import { corpoEstatisticas } from './estatisticas_tela.mjs?v=f6e4345';
-import { cartaoMaioridade, caixaMaioridade } from './maioridade_perfil.mjs?v=f6e4345';
-import { resumoEstatisticas, resumoRetrospectiva } from './resumo_celular.mjs?v=f6e4345';
-import { menuMais } from './mais_menu.mjs?v=f6e4345';
-import { buscaComMais, seletorFiltro, legendaCapa } from './estante_celular.mjs?v=f6e4345';
-import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=f6e4345';
-import { normalizarCor } from './cor_citacao.mjs?v=f6e4345';
-import { seletorCorHtml } from './cor_citacao_tela.mjs?v=f6e4345';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=132c5e2';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=132c5e2';
+import * as D from './dados.js?v=132c5e2';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=132c5e2';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=132c5e2';
+import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=132c5e2';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=132c5e2';
+import { animacoesLigadas } from './animacoes.mjs?v=132c5e2';
+import { sonsLigados } from './sons.mjs?v=132c5e2';
+import { esc } from './ui.js?v=132c5e2';
+import { revisaoBloco } from './revisao.js?v=132c5e2';
+import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=132c5e2';
+export { cfFinoAberto } from './citacao_foto_tela.mjs?v=132c5e2';
+import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=132c5e2';
+import { avisoIaHtml, cfCabecalho, guiaHtml, iaContaHtml, iaAlertaHtml } from './citacao_foto_passos.mjs?v=132c5e2';
+import { logoHtml } from '../marca/logo.mjs?v=132c5e2';
+import { esperaTela } from './espera_tela.mjs?v=132c5e2';
+import { corpoEstatisticas } from './estatisticas_tela.mjs?v=132c5e2';
+import { cartaoMaioridade, caixaMaioridade } from './maioridade_perfil.mjs?v=132c5e2';
+import { resumoEstatisticas, resumoRetrospectiva } from './resumo_celular.mjs?v=132c5e2';
+import { menuMais } from './mais_menu.mjs?v=132c5e2';
+import { buscaComMais, seletorFiltro, legendaCapa } from './estante_celular.mjs?v=132c5e2';
+import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=132c5e2';
+import { normalizarCor } from './cor_citacao.mjs?v=132c5e2';
+import { seletorCorHtml } from './cor_citacao_tela.mjs?v=132c5e2';
 
 // #1324: o campo de data (ex.: "Quero terminar até") abre o seletor ao clique ou toque em qualquer ponto dele.
 // showPicker() pede o seletor nativo; sem ele (ou se o navegador recusar), o campo só ganha o foco, como antes. Rótulo e teclado não mudam.
@@ -38,14 +38,14 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const c = e.target && e.target.closest ? e.target.closest('input[type="date"].lcdin') : null;
   if (c && !c.disabled && !c.readOnly) abrirSeletorData(c);
 });
-import * as R from './roteiro_rascunho.mjs?v=f6e4345';
-import { LUGAR_OK } from './falha_codigo.mjs?v=f6e4345';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=f6e4345';
-import { ESPECIES } from '../../pets/especies.mjs?v=f6e4345';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=f6e4345';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=f6e4345';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=f6e4345';
-import { VERSAO_APP } from './versoes.mjs?v=f6e4345';
+import * as R from './roteiro_rascunho.mjs?v=132c5e2';
+import { LUGAR_OK } from './falha_codigo.mjs?v=132c5e2';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=132c5e2';
+import { ESPECIES } from '../../pets/especies.mjs?v=132c5e2';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=132c5e2';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=132c5e2';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=132c5e2';
+import { VERSAO_APP } from './versoes.mjs?v=132c5e2';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -543,6 +543,12 @@ export function metaAnoFolha(ma, existe) {
     <button class="btn cheio" data-acao="ma_salvar">${esc(t('app.meta_ano.salvar'))}</button>
     ${existe ? `<button class="btn destrutivo cheio" data-acao="ma_apagar">${esc(t('app.meta_ano.apagar'))}</button>` : ''}`;
 }
+function paginaDeLivro(livro) {
+  const p = livro.paginas_aparelho;
+  return esc(t(p?.total_estimado ? 'app.painel.pagina_estimada' : 'app.painel.pagina_de', {
+    pagina: num(p?.pagina_atual ?? livro.pagina_atual ?? 0), total: num(p?.total_paginas ?? livro.paginas),
+  }));
+}
 export function painel(E, recebidos = 0) {
   if (!D.vivos(E).length) return semRoteiro(E, t('app.painel.titulo'), recebidos);
   const r = D.noConsole(E), e = r.estado_app, p = e.painel, lendo = e.livros.find((l) => l.status === 'lendo') || e.livros.find((l) => l.status === 'a_ler');
@@ -553,7 +559,7 @@ export function painel(E, recebidos = 0) {
   return topo(E, t('app.painel.titulo'), nomeRoteiro(r)) + `<div class="miolo painel">${cartaoPetDados()}<div class="par par-topo">
     ${lendo ? `<button class="cartao linha largo lendo-agora${lendo.status === 'lendo' ? ' em-leitura' : ''}" data-acao="livro" data-arg="${lendo.livro_id}">${capaMini(lendo.livro_id, 0, 0, lendo)}
       <div class="lendo-txt"><p class="rot etiqueta-lendo">${esc(t(lendo.status === 'lendo' ? 'app.painel.lendo_agora' : 'app.painel.proximo'))}</p><p class="forte">${esc(lendo.titulo)}</p>
-      <p class="fraco">${esc(t('app.painel.pagina_de', { pagina: num(lendo.pagina_atual || 0), total: num(lendo.paginas) }))}</p><div class="barra"><i style="width:${Math.round((lendo.progresso || 0) * 100)}%"></i></div></div></button>` : ''}
+      <p class="fraco">${paginaDeLivro(lendo)}</p><div class="barra"><i style="width:${Math.round((lendo.progresso || 0) * 100)}%"></i></div></div></button>` : ''}
     <section class="cartao heroi linha roteiro-sec" style="gap:16px"><svg class="anel" width="112" height="112" viewBox="0 0 92 92" role="img" aria-label="${esc(t('app.painel.pct_roteiro', { pct }))}"><circle cx="46" cy="46" r="38" stroke="rgba(255,255,255,0.12)" stroke-width="11" fill="none"/><circle cx="46" cy="46" r="38" stroke="#ffd23f" stroke-width="11" fill="none" stroke-dasharray="${(2.388 * pct).toFixed(1)} 999" transform="rotate(-90 46 46)"/><text x="46" y="53" text-anchor="middle" font-family="Russo One" font-size="21" fill="#fff">${pct}%</text></svg>
       <div><p class="rot">${esc(t('app.painel.roteiro'))}</p><p class="forte">${esc(t('app.painel.livros_de', { lidos: num(p.livrosLidos), total: num(p.livrosTotal) }))}</p>
       <p class="fraco">${esc(t('app.painel.paginas_de', { lidas: num(p.lidas), total: num(p.paginasRoteiro) }))}</p>
@@ -668,7 +674,7 @@ function paisAutorCampo(E, l) {
 // Autor e páginas no alto da ficha (#890): só o que existe. Sem autor não sobra o ponto; sem páginas (0 ou ausente, como no desejo só com título)
 // não aparece "0 páginas" (a estimativa da IA, quando vem, entra abaixo, com o rótulo de estimativa).
 export function cabecalhoLivro(l) {
-  const autor = String(l.autor || '').trim(), n = +l.paginas > 0 ? +l.paginas : 0;
+  const autor = String(l.autor || '').trim(), n = !l.paginas_aparelho?.total_estimado && +l.paginas > 0 ? +l.paginas : 0;
   if (autor && n) return `<p class="fraco">${esc(t('app.livro.autor_paginas', { autor, n: num(n) }))}</p>`;
   if (autor) return `<p class="fraco">${esc(autor)}</p>`;
   return n ? `<p class="fraco">${esc(t('unidades.paginas', { n: num(n) }, n))}</p>` : '';
@@ -680,7 +686,7 @@ export function fichaLivro(E, id) {
     <div><h2>${esc(l.titulo)}</h2>${cabecalhoLivro(l)}
     <div data-ficha="${esc(id)}">${E.fonte === 'banco' ? esperaFk(t('app.livro.sinopse_carregando')) : ''}</div>
     <p class="fraco">${r ? esc(t('app.livro.no_roteiro', { nome: nomeRoteiro(r) })) : esc(t('app.livro.avulso'))}</p>
-    ${l.pagina_atual != null && l.paginas > 0 ? `<div class="barra" style="margin-top:8px"><i style="width:${Math.round((l.progresso || 0) * 100)}%"></i></div><p class="fraco">${esc(t('app.painel.pagina_de', { pagina: num(l.pagina_atual), total: num(l.paginas) }))}</p>` : ''}</div></div>
+    ${l.paginas_aparelho || (l.pagina_atual != null && l.paginas > 0) ? `<div class="barra" style="margin-top:8px"><i style="width:${Math.round((l.progresso || 0) * 100)}%"></i></div><p class="fraco">${paginaDeLivro(l)}</p>` : ''}</div></div>
     ${l.status ? `<div class="seg">${['lendo', 'a_ler', 'lido', 'abandonado'].map((k) => `<button aria-pressed="${l.status === k}" data-acao="status" data-arg="${id}:${k}">${ico({ lendo: 'play', a_ler: 'marcador', lido: 'ok', abandonado: 'pausa' }[k], 'currentColor')}<span>${esc(t('app.estante.filtro.' + k))}</span></button>`).join('')}</div>
     <button class="btn cheio" data-acao="registrar" data-arg="${id}">${ico('adicionar', 'currentColor')}${esc(t('app.livro.registrar'))}</button>` : ''}
     <p class="fraco">${esc(t('app.livro.notas', { n: num(n) }, n))}</p>

@@ -2,9 +2,9 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link do app de hoje),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=f6e4345';
-import { codigoDePais } from './paises.mjs?v=f6e4345';
-import { codigoDeFalha } from './falha_codigo.mjs?v=f6e4345';
+import { PAGINA_FOTO } from './exemplo.mjs?v=132c5e2';
+import { codigoDePais } from './paises.mjs?v=132c5e2';
+import { codigoDeFalha } from './falha_codigo.mjs?v=132c5e2';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -224,11 +224,16 @@ function livroDoBanco(l) {
 export function doBanco(b) {
   if (!b || b.versao !== 2) throw Object.assign(new Error('banco'), { codigo: 'versao' });
   const c = b.console || {}, pilhas = !!c.pilhas;
+  // PED-07: projeção apenas para a tela. Registro, cronômetro e estatísticas conservam a escala do app.
+  const comPaginas = (item) => {
+    const livro = livroDoBanco(item), paginas = b.paginas_aparelho?.[item.livro_id];
+    return paginas?.total_paginas ? { ...livro, paginas_aparelho: paginas } : livro;
+  };
   const roteiros = (b.roteiros || []).map((r) => {
     const e = r.estado_app || {}, leituras = e.leituras || [];
     const porLivro = new Map((r.unidades || []).map((u) => [u.livro, u]));   // intervalo de páginas por livro do roteiro (#473)
     const formas = r.formas || {};
-    const livros = (e.livros || []).map(livroDoBanco).map((l) => ({ ...l, forma: formas[l.livro_id] || 'livro', capa: (r.capas || {})[l.livro_id] || null })).map((l) => { const u = porLivro.get(l.livro_id); return u ? { ...l, pag_de: u.de, pag_ate: u.ate, lidas_int: u.lidas, total_int: u.total } : l; });
+    const livros = (e.livros || []).map(comPaginas).map((l) => ({ ...l, forma: formas[l.livro_id] || 'livro', capa: (r.capas || {})[l.livro_id] || null })).map((l) => { const u = porLivro.get(l.livro_id); return u ? { ...l, pag_de: u.de, pag_ate: u.ate, lidas_int: u.lidas, total_int: u.total } : l; });
     const sem = semana(leituras, b.hoje), p = e.painel || {};
     const cart = r.cartucho || {};
     const pet = pilhas && e.pet ? { ...e.pet, nFase: Math.min(4, Math.max(0, FASES.indexOf(e.pet.fase))) } : { fase: 'ovo', nFase: 0, estado: 'dormindo' };
@@ -241,7 +246,7 @@ export function doBanco(b) {
           semana: sem, hojePaginas: sem[6], meta: p.meta || r.meta_data || null } },
     };
   });
-  const avulsosDoBanco = (b.avulsos || []).map(livroDoBanco);
+  const avulsosDoBanco = (b.avulsos || []).map(comPaginas);
   return {
     versao: 1, fonte: 'banco', hoje: b.hoje,
     pessoa: { ...b.pessoa, lembrete_n: b.pessoa && b.pessoa.lembrete_hora != null ? Number(b.pessoa.lembrete_hora) : null, lembrete_hora: b.pessoa && b.pessoa.lembrete_hora != null ? String(b.pessoa.lembrete_hora).padStart(2, '0') + ':00' : '—', cadastrado: true, avisos_dispensados: Array.isArray(b.pessoa && b.pessoa.avisos_dispensados) ? b.pessoa.avisos_dispensados : [] },
