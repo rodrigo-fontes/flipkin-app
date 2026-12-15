@@ -2697,6 +2697,10 @@
         "f_maioridade": {
           "t": "Age confirmation",
           "d": "The card at the top shows whether you declared being 18 or older. Tap Declare to unlock the AI features, or Withdraw declaration to undo it. In Edit profile, the checkbox on the You tab does the same."
+        },
+        "e_recuo": {
+          "t": "E-reader position",
+          "d": "If your e-reader sends a position earlier than the one you marked, the bookshelf and the book sheet show both: Keep leaves your percentage and deletes nothing; Go back uses the e-reader position. If the e-reader passes your position, the question goes away on its own. A book marked as read stays at 100%, and a reread starts from zero, with no question."
         }
       },
       "abrir_admin": "Help on panel tabs",
@@ -3469,6 +3473,15 @@
       "a_ant": "Previous month: US$ {valor}",
       "a_vazio": "No data yet: the daily report has not run yet.",
       "a_erro": "Could not read the GitHub Actions cost right now. Please try again later."
+    },
+    "recuo": {
+      "pergunta": "Your e-reader is at {aparelho}%, but you marked {servidor}% in “{titulo}”. Keep {servidor}% or go back to {aparelho}%? Keeping deletes nothing; going back uses the e-reader position.",
+      "servidor": "Keep {pct}%",
+      "aparelho": "Go back to {pct}%",
+      "mudou": "Your position changed. Check your bookshelf before choosing.",
+      "entrar": "Sign in to choose your position.",
+      "servidor_rotulo": "Keep {pct}% in “{titulo}”, as you marked, without deleting any entry",
+      "aparelho_rotulo": "Move “{titulo}” back to {pct}%, your e-reader position"
     }
   },
   "avulso": {

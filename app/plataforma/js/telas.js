@@ -1,31 +1,31 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=cae8ba7';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=cae8ba7';
-import * as D from './dados.js?v=cae8ba7';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=cae8ba7';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=cae8ba7';
-import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=cae8ba7';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=cae8ba7';
-import { animacoesLigadas } from './animacoes.mjs?v=cae8ba7';
-import { sonsLigados } from './sons.mjs?v=cae8ba7';
-import { esc } from './ui.js?v=cae8ba7';
-import { revisaoBloco } from './revisao.js?v=cae8ba7';
-import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=cae8ba7';
-export { cfFinoAberto } from './citacao_foto_tela.mjs?v=cae8ba7';
-import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=cae8ba7';
-import { avisoIaHtml, cfCabecalho, guiaHtml, iaContaHtml, iaAlertaHtml } from './citacao_foto_passos.mjs?v=cae8ba7';
-import { logoHtml } from '../marca/logo.mjs?v=cae8ba7';
-import { esperaTela } from './espera_tela.mjs?v=cae8ba7';
-import { corpoEstatisticas } from './estatisticas_tela.mjs?v=cae8ba7';
-import { cartaoMaioridade, caixaMaioridade } from './maioridade_perfil.mjs?v=cae8ba7';
-import { resumoEstatisticas } from './resumo_celular.mjs?v=cae8ba7';
-import { corpoNotas, corpoConquistas, corpoRetro } from './fliperama_tela.mjs?v=cae8ba7';
-import { menuMais } from './mais_menu.mjs?v=cae8ba7';
-import { buscaComMais, seletorFiltro, legendaCapa } from './estante_celular.mjs?v=cae8ba7';
-import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=cae8ba7';
-import { normalizarCor } from './cor_citacao.mjs?v=cae8ba7';
-import { seletorCorHtml } from './cor_citacao_tela.mjs?v=cae8ba7';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=6fe5a45';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=6fe5a45';
+import * as D from './dados.js?v=6fe5a45';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=6fe5a45';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=6fe5a45';
+import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=6fe5a45';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=6fe5a45';
+import { animacoesLigadas } from './animacoes.mjs?v=6fe5a45';
+import { sonsLigados } from './sons.mjs?v=6fe5a45';
+import { esc } from './ui.js?v=6fe5a45';
+import { revisaoBloco } from './revisao.js?v=6fe5a45';
+import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=6fe5a45';
+export { cfFinoAberto } from './citacao_foto_tela.mjs?v=6fe5a45';
+import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=6fe5a45';
+import { avisoIaHtml, cfCabecalho, guiaHtml, iaContaHtml, iaAlertaHtml } from './citacao_foto_passos.mjs?v=6fe5a45';
+import { logoHtml } from '../marca/logo.mjs?v=6fe5a45';
+import { esperaTela } from './espera_tela.mjs?v=6fe5a45';
+import { corpoEstatisticas } from './estatisticas_tela.mjs?v=6fe5a45';
+import { cartaoMaioridade, caixaMaioridade } from './maioridade_perfil.mjs?v=6fe5a45';
+import { resumoEstatisticas } from './resumo_celular.mjs?v=6fe5a45';
+import { corpoNotas, corpoConquistas, corpoRetro } from './fliperama_tela.mjs?v=6fe5a45';
+import { menuMais } from './mais_menu.mjs?v=6fe5a45';
+import { buscaComMais, seletorFiltro, legendaCapa } from './estante_celular.mjs?v=6fe5a45';
+import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=6fe5a45';
+import { normalizarCor } from './cor_citacao.mjs?v=6fe5a45';
+import { seletorCorHtml } from './cor_citacao_tela.mjs?v=6fe5a45';
 
 // #1324: o campo de data (ex.: "Quero terminar até") abre o seletor ao clique ou toque em qualquer ponto dele.
 // showPicker() pede o seletor nativo; sem ele (ou se o navegador recusar), o campo só ganha o foco, como antes. Rótulo e teclado não mudam.
@@ -39,14 +39,14 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const c = e.target && e.target.closest ? e.target.closest('input[type="date"].lcdin') : null;
   if (c && !c.disabled && !c.readOnly) abrirSeletorData(c);
 });
-import * as R from './roteiro_rascunho.mjs?v=cae8ba7';
-import { LUGAR_OK } from './falha_codigo.mjs?v=cae8ba7';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=cae8ba7';
-import { ESPECIES } from '../../pets/especies.mjs?v=cae8ba7';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=cae8ba7';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=cae8ba7';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=cae8ba7';
-import { VERSAO_APP } from './versoes.mjs?v=cae8ba7';
+import * as R from './roteiro_rascunho.mjs?v=6fe5a45';
+import { LUGAR_OK } from './falha_codigo.mjs?v=6fe5a45';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=6fe5a45';
+import { ESPECIES } from '../../pets/especies.mjs?v=6fe5a45';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=6fe5a45';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=6fe5a45';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=6fe5a45';
+import { VERSAO_APP } from './versoes.mjs?v=6fe5a45';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -538,8 +538,21 @@ export function metaAnoFolha(ma, existe) {
     <button class="btn cheio" data-acao="ma_salvar">${esc(t('app.meta_ano.salvar'))}</button>
     ${existe ? `<button class="btn destrutivo cheio" data-acao="ma_apagar">${esc(t('app.meta_ano.apagar'))}</button>` : ''}`;
 }
+function perguntaRecuo(livro) {
+  const p = livro.paginas_aparelho;
+  // Livro lido fica em 100% sem pergunta; o servidor já some com ela quando o aparelho passa da posição.
+  if (!p?.confirmacao_pendente || livro.status === 'lido' || !(p.pos_bp_aparelho < p.pos_bp)) return '';
+  const pct = (bp) => num(bp / 100), titulo = livro.titulo;
+  const escolha = (lado, bp) => `<button class="btn cheio sec" data-acao="resolver_recuo" data-arg="${esc(livro.livro_id + ':' + p.versao + ':' + lado)}" aria-label="${esc(t('app.recuo.' + lado + '_rotulo', { pct: pct(bp), titulo }))}">${esc(t('app.recuo.' + lado, { pct: pct(bp) }))}</button>`;
+  return `<section class="cartao" role="status" aria-live="polite"><p>${esc(t('app.recuo.pergunta', { titulo, servidor: pct(p.pos_bp), aparelho: pct(p.pos_bp_aparelho) }))}</p>
+    ${escolha('servidor', p.pos_bp)}${escolha('aparelho', p.pos_bp_aparelho)}</section>`;
+}
+function percentualLivro(l) {
+  return l.paginas_aparelho?.pos_bp != null ? l.paginas_aparelho.pos_bp / 100 : Math.round((l.progresso || 0) * 100);
+}
 function paginaDeLivro(livro) {
   const p = livro.paginas_aparelho;
+  if (p?.pos_bp != null && !p.total_paginas) return esc(num(p.pos_bp / 100) + '%');
   return esc(t(p?.total_estimado ? 'app.painel.pagina_estimada' : 'app.painel.pagina_de', {
     pagina: num(p?.pagina_atual ?? livro.pagina_atual ?? 0), total: num(p?.total_paginas ?? livro.paginas),
   }));
@@ -554,7 +567,7 @@ export function painel(E, recebidos = 0) {
   return topo(E, t('app.painel.titulo'), nomeRoteiro(r)) + `<div class="miolo painel">${cartaoPetDados()}<div class="par par-topo">
     ${lendo ? `<button class="cartao linha largo lendo-agora${lendo.status === 'lendo' ? ' em-leitura' : ''}" data-acao="livro" data-arg="${lendo.livro_id}">${capaMini(lendo.livro_id, 0, 0, lendo)}
       <div class="lendo-txt"><p class="rot etiqueta-lendo">${esc(t(lendo.status === 'lendo' ? 'app.painel.lendo_agora' : 'app.painel.proximo'))}</p><p class="forte">${esc(lendo.titulo)}</p>
-      <p class="fraco">${paginaDeLivro(lendo)}</p><div class="barra"><i style="width:${Math.round((lendo.progresso || 0) * 100)}%"></i></div></div></button>` : ''}
+      <p class="fraco">${paginaDeLivro(lendo)}</p><div class="barra"><i style="width:${percentualLivro(lendo)}%"></i></div></div></button>` : ''}
     <section class="cartao heroi linha roteiro-sec" style="gap:16px"><svg class="anel" width="112" height="112" viewBox="0 0 92 92" role="img" aria-label="${esc(t('app.painel.pct_roteiro', { pct }))}"><circle cx="46" cy="46" r="38" stroke="rgba(255,255,255,0.12)" stroke-width="11" fill="none"/><circle cx="46" cy="46" r="38" stroke="#ffd23f" stroke-width="11" fill="none" stroke-dasharray="${(2.388 * pct).toFixed(1)} 999" transform="rotate(-90 46 46)"/><text x="46" y="53" text-anchor="middle" font-family="Russo One" font-size="21" fill="#fff">${pct}%</text></svg>
       <div><p class="rot">${esc(t('app.painel.roteiro'))}</p><p class="forte">${esc(t('app.painel.livros_de', { lidos: num(p.livrosLidos), total: num(p.livrosTotal) }))}</p>
       <p class="fraco">${esc(t('app.painel.paginas_de', { lidas: num(p.lidas), total: num(p.paginasRoteiro) }))}</p>
@@ -584,6 +597,7 @@ export function estante(E, { filtro = 'todos', busca = '', vista = 'capas', orde
   const chips = ['todos', 'lido', 'lendo', 'a_ler', 'abandonado', 'desejo'], cel = forma !== 'web';
   const mostrar = (filtro === 'desejo' ? E.desejos.map((l) => ({ ...l, status: 'desejo' })) : ls.filter((l) => filtro === 'todos' || l.status === filtro)).filter((l) => !q || normalizarBuscaLivro(l.titulo + ' ' + l.autor).includes(q));
   return topo(E, t('app.estante.titulo'), t('app.estante.sub', { n: num(c.todos), lidos: num(c.lido) })) + `<div class="miolo estante">
+    ${[...ls, ...E.desejos].map(perguntaRecuo).join('')}
     ${cartuchoAviso(E, recebidos)}
     ${cel ? buscaComMais({ busca, iconeBusca: icone('estante', '#c9c2ff'), iconeMais: icone('adicionar', 'currentColor'), comConta: E.fonte === 'banco' }) : `<div class="est-topo-web"><label class="busca">${icone('estante', '#c9c2ff')}<input data-campo="busca" aria-label="${esc(t('app.estante.buscar'))}" placeholder="${esc(t('app.estante.buscar'))}" value="${esc(busca)}" autocomplete="off"></label>
     ${E.fonte === 'banco' ? `<button class="btn sm sec" data-acao="bib_abrir">${ico('adicionar', 'currentColor')}${esc(t('app.biblioteca.adicionar'))}</button>` : ''}</div>`}
@@ -592,7 +606,7 @@ export function estante(E, { filtro = 'todos', busca = '', vista = 'capas', orde
     ${forma === 'web' ? `<div class="seg vistas">${['capas', 'tabela'].map((k) => `<button aria-pressed="${vista === k}" data-acao="vista" data-arg="${k}">${esc(t('app.estante.vista_' + k))}</button>`).join('')}</div>` : ''}</div>`}
     ${filtro === 'desejo' && E.fonte === 'banco' ? `<div class="linha" style="gap:8px;margin:8px 0"><input class="lcdin" data-campo="desejo_titulo" aria-label="${esc(t('app.desejos.placeholder'))}" maxlength="200" style="flex:1" placeholder="${esc(t('app.desejos.placeholder'))}" autocomplete="off"><button class="btn sm" data-acao="desejo_add">${esc(t('app.desejos.adicionar'))}</button></div>` : ''}
     ${!mostrar.length ? vazio('estante', '#8f82ff', t('app.estante.vazio')) : forma === 'web' && vista === 'tabela' ? tabelaEstante(E, mostrar, ordem, dir, sel)
-      : `<div class="capas${cel ? ' capas-cel' : ''}">${mostrar.map((l) => `<button class="capa" data-acao="livro" data-arg="${l.livro_id}" aria-label="${esc(l.titulo + (l.autor ? ' — ' + l.autor : ''))}"><div class="c${capaReal(l) ? ' com-foto' : ''}" style="background:${corDe(l.livro_id)}">${capaImg(l)}${capaTexto(l)}${l.status === 'lendo' ? `<i class="prog" style="width:${Math.round((l.progresso || 0) * 100)}%"></i>` : ''}</div>${cel ? legendaCapa(l, selo(l)) : selo(l)}<span class="dica" aria-hidden="true"><b>${esc(l.titulo.toUpperCase())}</b>${l.autor ? `<i>${esc(l.autor)}</i>` : ''}</span></button>`).join('')}</div>${mostrar.some(capaReal) ? `<p class="fraco credito-capas">${esc(t('app.capas.credito'))} <a href="https://openlibrary.org" target="_blank" rel="noopener noreferrer">Open Library</a></p>` : ''}`}
+      : `<div class="capas${cel ? ' capas-cel' : ''}">${mostrar.map((l) => `<button class="capa" data-acao="livro" data-arg="${l.livro_id}" aria-label="${esc(l.titulo + (l.autor ? ' — ' + l.autor : ''))}"><div class="c${capaReal(l) ? ' com-foto' : ''}" style="background:${corDe(l.livro_id)}">${capaImg(l)}${capaTexto(l)}${l.status === 'lendo' ? `<i class="prog" style="width:${percentualLivro(l)}%"></i>` : ''}</div>${cel ? legendaCapa(l, selo(l)) : selo(l)}<span class="dica" aria-hidden="true"><b>${esc(l.titulo.toUpperCase())}</b>${l.autor ? `<i>${esc(l.autor)}</i>` : ''}</span></button>`).join('')}</div>${mostrar.some(capaReal) ? `<p class="fraco credito-capas">${esc(t('app.capas.credito'))} <a href="https://openlibrary.org" target="_blank" rel="noopener noreferrer">Open Library</a></p>` : ''}`}
     </div>
   </div>`;
 }
@@ -601,17 +615,17 @@ const COLUNAS = ['titulo', 'autor', 'status', 'paginas', 'progresso', 'pais', 'r
 function tabelaEstante(E, ls, ordem, dir, sel = []) {
   const rot = (l) => (l.rot ? nomeRoteiro(D.roteiro(E, l.rot)) : '—');
   const val = { titulo: (l) => l.titulo, autor: (l) => l.autor, status: (l) => t('app.estante.selo.' + (l.status === 'lendo' ? 'lendo' : l.status)), paginas: (l) => l.paginas || 0,
-    progresso: (l) => l.progresso || 0, pais: (l) => D.paisDoMapa(l) || '', roteiro: rot };
+    progresso: (l) => l.paginas_aparelho?.pos_bp ?? ((l.progresso || 0) * 10000), pais: (l) => D.paisDoMapa(l) || '', roteiro: rot };
   const linhas = ls.slice().sort((a, b) => { const x = val[ordem](a), y = val[ordem](b); return (typeof x === 'number' ? x - y : String(x).localeCompare(String(y))) * dir; });
   const ids = linhas.filter((l) => l.status !== 'desejo').map((l) => l.livro_id);
   const lote = sel.length ? `<div class="lote" role="region" aria-label="${esc(t('app.estante.lote_n', { n: num(sel.length) }, sel.length))}"><b>${esc(t('app.estante.lote_n', { n: num(sel.length) }, sel.length))}</b><span class="rot">${esc(t('app.estante.lote_marcar'))}</span>${['lendo', 'lido', 'a_ler', 'abandonado'].map((k) => `<button class="chip" data-acao="lote" data-arg="${k}">${esc(t('app.estante.filtro.' + k))}</button>`).join('')}<button class="btn sec sm" data-acao="sel_limpar">${esc(t('app.estante.lote_limpar'))}</button></div>` : '';
   return lote + `<div class="tabela"><table><thead><tr><th class="sel"><input type="checkbox" data-acao="sel_todos" data-arg="${esc(ids.join(','))}" ${ids.length && ids.every((i) => sel.includes(i)) ? 'checked' : ''} aria-label="${esc(t('app.estante.selecionar_todos'))}"></th>${COLUNAS.map((k) => `<th aria-sort="${ordem === k ? (dir > 0 ? 'ascending' : 'descending') : 'none'}"><button data-acao="ordenar" data-arg="${k}">${esc(t('app.estante.col_' + k))}${ordem === k ? (dir > 0 ? ' ▲' : ' ▼') : ''}</button></th>`).join('')}</tr></thead>
     <tbody>${linhas.map((l) => `<tr data-acao="livro" data-arg="${l.livro_id}" tabindex="0"${sel.includes(l.livro_id) ? ' class="marcada"' : ''}><td class="sel">${l.status === 'desejo' ? '' : `<input type="checkbox" data-acao="sel" data-arg="${l.livro_id}" ${sel.includes(l.livro_id) ? 'checked' : ''} aria-label="${esc(t('app.estante.selecionar', { titulo: l.titulo }))}">`}</td><td class="tit"><span class="lombada" style="background:${corDe(l.livro_id)}"></span>${esc(l.titulo)}</td><td>${esc(l.autor)}</td><td>${selo(l)}</td>
-      <td class="num">${num(l.paginas || 0)}</td><td><div class="barra fina"><i style="width:${Math.round((l.progresso || 0) * 100)}%"></i></div></td><td>${esc(D.paisDoMapa(l) || '—')}${D.paisDoMapa(l) ? marcaPaisIA(l) : ''}</td><td>${esc(rot(l))}</td></tr>`).join('')}</tbody></table></div>`;
+      <td class="num">${num(l.paginas || 0)}</td><td><div class="barra fina"><i style="width:${percentualLivro(l)}%"></i></div></td><td>${esc(D.paisDoMapa(l) || '—')}${D.paisDoMapa(l) ? marcaPaisIA(l) : ''}</td><td>${esc(rot(l))}</td></tr>`).join('')}</tbody></table></div>`;
 }
 function selo(l) {
   const cor = { lido: '#4fae32', lendo: '#ffd23f', a_ler: '#1d1b3a', abandonado: '#5a5878', desejo: '#e85a3c' }[l.status];
-  const txt = l.status === 'lendo' ? `▶ ${Math.round((l.progresso || 0) * 100)}%` : t('app.estante.selo.' + l.status);
+  const txt = l.status === 'lendo' ? `▶ ${num(percentualLivro(l))}%` : t('app.estante.selo.' + l.status);
   return cor ? `<span class="selo" style="background:${cor};${['lendo', 'lido', 'desejo'].includes(l.status) ? 'color:#14122e' : ''}">${esc(txt)}</span>` : '';
 }
 // Sinopse (#628): inteira, mas recolhida num trecho com degradê e um botão V para abrir; texto curto aparece todo, sem botão.
@@ -681,7 +695,8 @@ export function fichaLivro(E, id) {
     <div><h2>${esc(l.titulo)}</h2>${cabecalhoLivro(l)}
     <div data-ficha="${esc(id)}">${E.fonte === 'banco' ? esperaFk(t('app.livro.sinopse_carregando')) : ''}</div>
     <p class="fraco">${r ? esc(t('app.livro.no_roteiro', { nome: nomeRoteiro(r) })) : esc(t('app.livro.avulso'))}</p>
-    ${l.paginas_aparelho || (l.pagina_atual != null && l.paginas > 0) ? `<div class="barra" style="margin-top:8px"><i style="width:${Math.round((l.progresso || 0) * 100)}%"></i></div><p class="fraco">${paginaDeLivro(l)}</p>` : ''}</div></div>
+    ${l.paginas_aparelho || (l.pagina_atual != null && l.paginas > 0) ? `<div class="barra" style="margin-top:8px"><i style="width:${percentualLivro(l)}%"></i></div><p class="fraco">${paginaDeLivro(l)}</p>` : ''}</div></div>
+    ${perguntaRecuo(l)}
     ${l.status ? `<div class="seg">${['lendo', 'a_ler', 'lido', 'abandonado'].map((k) => `<button aria-pressed="${l.status === k}" data-acao="status" data-arg="${id}:${k}">${ico({ lendo: 'play', a_ler: 'marcador', lido: 'ok', abandonado: 'pausa' }[k], 'currentColor')}<span>${esc(t('app.estante.filtro.' + k))}</span></button>`).join('')}</div>
     <button class="btn cheio" data-acao="registrar" data-arg="${id}">${ico('adicionar', 'currentColor')}${esc(t('app.livro.registrar'))}</button>` : ''}
     <p class="fraco">${esc(t('app.livro.notas', { n: num(n) }, n))}</p>

@@ -2,9 +2,9 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link do app de hoje),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=cae8ba7';
-import { codigoDePais } from './paises.mjs?v=cae8ba7';
-import { codigoDeFalha } from './falha_codigo.mjs?v=cae8ba7';
+import { PAGINA_FOTO } from './exemplo.mjs?v=6fe5a45';
+import { codigoDePais } from './paises.mjs?v=6fe5a45';
+import { codigoDeFalha } from './falha_codigo.mjs?v=6fe5a45';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -93,6 +93,8 @@ async function pedir(acesso, corpo, buscar, jaRenovou = false, hashAntes = null,
   if (!r.ok || !dados || dados.erro) throw Object.assign(new Error('banco'), { codigo: (dados && dados.erro) || 'rede', status: r.status, motivo: dados && typeof dados.motivo === 'string' ? dados.motivo : undefined });
   return dados;
 }
+export const resolverRecuo = (acesso, valor, buscar = globalThis.fetch) =>
+  pedir(acesso, { acao: 'aparelho_resolver_recuo', valor }, buscar);
 export const buscarEstado = (acesso, buscar = globalThis.fetch, saida = null) => pedir(acesso, null, buscar, false, null, saida).then(doBanco);
 // Sincronia (#848): manda o hash da vez anterior; { igual: true, hash } se nada mudou (304, sem corpo), senão { igual: false, hash }.
 export async function estadoMudou(acesso, hashAntes, buscar = globalThis.fetch) {
@@ -227,7 +229,7 @@ export function doBanco(b) {
   // PED-07: projeção apenas para a tela. Registro, cronômetro e estatísticas conservam a escala do app.
   const comPaginas = (item) => {
     const livro = livroDoBanco(item), paginas = b.paginas_aparelho?.[item.livro_id];
-    return paginas?.total_paginas ? { ...livro, paginas_aparelho: paginas } : livro;
+    return paginas?.total_paginas || paginas?.pos_bp != null ? { ...livro, paginas_aparelho: paginas } : livro;
   };
   const roteiros = (b.roteiros || []).map((r) => {
     const e = r.estado_app || {}, leituras = e.leituras || [];

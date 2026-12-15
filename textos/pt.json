@@ -2697,6 +2697,10 @@
         "f_maioridade": {
           "t": "Maioridade",
           "d": "O cartão no topo mostra se você declarou ter 18 anos ou mais. Toque em Declarar para liberar os recursos de IA, ou em Retirar declaração para desfazer. Em Editar perfil, a caixa na aba Você faz o mesmo."
+        },
+        "e_recuo": {
+          "t": "Posição do leitor digital",
+          "d": "Se o leitor digital enviar uma posição anterior à que você marcou, a estante e a ficha mostram as duas: Manter deixa a sua porcentagem e não apaga nada; Voltar usa a posição do leitor. Se o leitor passar da sua posição, a pergunta some sozinha. Livro marcado como lido fica em 100% e releitura começa do zero, sem pergunta."
         }
       },
       "abrir_admin": "Ajuda sobre as abas do painel",
@@ -3469,6 +3473,15 @@
       "a_ant": "Mês anterior: US$ {valor}",
       "a_vazio": "Ainda sem dados: o relatório diário ainda não rodou.",
       "a_erro": "Não deu para ler o custo do GitHub Actions agora. Tente de novo mais tarde."
+    },
+    "recuo": {
+      "pergunta": "O leitor digital está em {aparelho}%, mas você marcou {servidor}% em “{titulo}”. Manter {servidor}% ou voltar a {aparelho}%? Manter não apaga nada; voltar usa a posição do leitor.",
+      "servidor": "Manter {pct}%",
+      "aparelho": "Voltar a {pct}%",
+      "mudou": "A posição mudou. Confira a estante antes de escolher.",
+      "entrar": "Entre na sua conta para escolher a posição.",
+      "servidor_rotulo": "Manter {pct}% em “{titulo}”, como você marcou, sem apagar nenhum registro",
+      "aparelho_rotulo": "Voltar “{titulo}” a {pct}%, a posição do leitor digital"
     }
   },
   "avulso": {

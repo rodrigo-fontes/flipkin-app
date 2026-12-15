@@ -2697,6 +2697,10 @@
         "f_maioridade": {
           "t": "Mayoría de edad",
           "d": "La tarjeta de arriba muestra si declaraste tener 18 años o más. Toca Declarar para activar los recursos de IA, o Retirar declaración para deshacerlo. En Editar perfil, la casilla de la pestaña Tú hace lo mismo."
+        },
+        "e_recuo": {
+          "t": "Posición del lector digital",
+          "d": "Si tu lector digital envía una posición anterior a la que marcaste, la estantería y la ficha muestran las dos: Mantener deja tu porcentaje y no borra nada; Volver usa la posición del lector. Si el lector pasa tu posición, la pregunta desaparece sola. Un libro marcado como leído queda en el 100% y una relectura empieza de cero, sin pregunta."
         }
       },
       "abrir_admin": "Ayuda sobre las pestañas del panel",
@@ -3469,6 +3473,15 @@
       "a_ant": "Mes anterior: US$ {valor}",
       "a_vazio": "Aún sin datos: el informe diario todavía no se ejecutó.",
       "a_erro": "No se pudo leer el costo de GitHub Actions ahora. Inténtalo de nuevo más tarde."
+    },
+    "recuo": {
+      "pergunta": "Tu lector digital está en el {aparelho}%, pero marcaste el {servidor}% en «{titulo}». ¿Mantener el {servidor}% o volver al {aparelho}%? Mantener no borra nada; volver usa la posición del lector.",
+      "servidor": "Mantener el {pct}%",
+      "aparelho": "Volver al {pct}%",
+      "mudou": "La posición cambió. Consulta tu estantería antes de elegir.",
+      "entrar": "Inicia sesión para elegir la posición.",
+      "servidor_rotulo": "Mantener el {pct}% en «{titulo}», como marcaste, sin borrar ningún registro",
+      "aparelho_rotulo": "Volver «{titulo}» al {pct}%, la posición del lector digital"
     }
   },
   "avulso": {
