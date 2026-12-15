@@ -1,6 +1,6 @@
 // FlipKin · peças puras do painel do administrador (#652): formatação, estatística do ping e os gráficos em SVG. Sem DOM, para testar.
-import { icoSecao } from './admin_icones.mjs?v=1787a75';
-import { t } from './textos.js?v=1787a75';
+import { icoSecao } from './admin_icones.mjs?v=e7f6f4d';
+import { t } from './textos.js?v=e7f6f4d';
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export const num = (n) => (n == null || Number.isNaN(Number(n)) ? '—' : Number(n).toLocaleString('pt-BR'));
 export const pct = (a, b, casas = 0) => (b > 0 ? (100 * a / b).toFixed(casas).replace('.', ',') + '%' : '—');

@@ -66,4 +66,4 @@ export function resumoSenha(av, senha) {
 }
 
 // Erros do servidor (função conta) para a chave de texto.
-export const chaveErroServidor = (codigo) => ({ curta: 'app.senha.erro_curta', longa: 'app.senha.erro_longa', igual_email: 'app.senha.erro_igual_email', igual_nome: 'app.senha.erro_igual_nome', comum: 'app.senha.erro_comum', vazada: 'app.senha.erro_vazada', limite: 'app.senha.erro_limite', rede: 'app.banco.falhou' }[codigo] || 'app.senha.erro_geral');
+export const chaveErroServidor = (codigo) => ({ curta: 'app.senha.erro_curta', longa: 'app.senha.erro_longa', igual_email: 'app.senha.erro_igual_email', igual_nome: 'app.senha.erro_igual_nome', comum: 'app.senha.erro_comum', vazada: 'app.senha.erro_vazada', limite: 'app.senha.erro_limite', senha_atual: 'app.senha.erro_atual_pedir', senha_atual_errada: 'app.senha.erro_atual_errada', rede: 'app.banco.falhou' }[codigo] || 'app.senha.erro_geral');

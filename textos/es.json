@@ -2659,7 +2659,7 @@
         },
         "f_senha": {
           "t": "Contraseña",
-          "d": "En Mi perfil, toca Definir contraseña (o Cambiar contraseña). La contraseña necesita 12 caracteres o más y el medidor debe llegar a Buena; mientras no llegue, Guardar queda apagado y el texto bajo el medidor dice qué falta (rojo: corta o rechazada; ámbar: aceptable, alarga la frase). Toca Mostrar, dentro del campo, para ver lo que escribiste. No hacen falta símbolos: una frase larga sirve. La app revisa en tu aparato; el servidor además comprueba si se filtró, sin guardar ni mostrar nunca la contraseña. La contraseña es opcional: el enlace por correo y Google siguen funcionando."
+          "d": "En Mi perfil, toca Definir contraseña (o Cambiar contraseña). La contraseña necesita 12 caracteres o más y el medidor debe llegar a Buena; mientras no llegue, Guardar queda apagado y el texto bajo el medidor dice qué falta (rojo: corta o rechazada; ámbar: aceptable, alarga la frase). Toca Mostrar, dentro del campo, para ver lo que escribiste. No hacen falta símbolos: una frase larga sirve. La app revisa en tu aparato; el servidor además comprueba si se filtró, sin guardar ni mostrar nunca la contraseña. La contraseña es opcional: el enlace por correo y Google siguen funcionando. Para cambiar una contraseña que ya existe, la app pide también la actual (no hace falta si entraste hace menos de 10 minutos)."
         },
         "ad_painel": {
           "t": "Pestaña Panel",
@@ -3203,7 +3203,10 @@
       "erro_limite": "Demasiados intentos. Espera un poco e inténtalo de nuevo.",
       "erro_curta": "Muy corta: usa 12 caracteres o más.",
       "erro_geral": "No se pudo guardar ahora. Inténtalo en un momento.",
-      "salvando": "Guardando…"
+      "salvando": "Guardando…",
+      "atual": "Contraseña actual",
+      "erro_atual_pedir": "Vuelve a entrar para cambiar la contraseña: sal y entra con el enlace del correo. Si recuerdas la actual, escríbela arriba.",
+      "erro_atual_errada": "La contraseña actual no es correcta."
     },
     "convite": {
       "aguardando_t": "Invitación esperando confirmación",

@@ -2659,7 +2659,7 @@
         },
         "f_senha": {
           "t": "Senha",
-          "d": "Em Meu perfil, toque em Definir senha (ou Trocar senha). A senha precisa ter 12 caracteres ou mais e o medidor precisa chegar em Boa; enquanto não chega, Salvar fica desligado e o texto abaixo do medidor diz o que falta (vermelho: curta ou recusada; âmbar: razoável, alongue a frase). Toque em Mostrar, dentro do campo, para ver o que digitou. Não precisa de símbolos: uma frase longa serve. O app verifica no próprio aparelho; o servidor ainda confere se ela já vazou, sem nunca guardar ou mostrar a senha. A senha é opcional: o link por e-mail e o Google continuam funcionando."
+          "d": "Em Meu perfil, toque em Definir senha (ou Trocar senha). A senha precisa ter 12 caracteres ou mais e o medidor precisa chegar em Boa; enquanto não chega, Salvar fica desligado e o texto abaixo do medidor diz o que falta (vermelho: curta ou recusada; âmbar: razoável, alongue a frase). Toque em Mostrar, dentro do campo, para ver o que digitou. Não precisa de símbolos: uma frase longa serve. O app verifica no próprio aparelho; o servidor ainda confere se ela já vazou, sem nunca guardar ou mostrar a senha. A senha é opcional: o link por e-mail e o Google continuam funcionando. Para trocar uma senha que já existe, o app pede também a senha atual (não pede se você entrou há menos de 10 minutos)."
         },
         "ad_painel": {
           "t": "Aba Painel",
@@ -3203,7 +3203,10 @@
       "erro_limite": "Muitas tentativas. Espere um pouco e tente de novo.",
       "erro_curta": "Muito curta: use 12 caracteres ou mais.",
       "erro_geral": "Não foi possível salvar agora. Tente de novo em instantes.",
-      "salvando": "Salvando…"
+      "salvando": "Salvando…",
+      "atual": "Senha atual",
+      "erro_atual_pedir": "Entre de novo para trocar a senha: saia e entre pelo link do e-mail. Se você lembra da senha atual, digite-a acima.",
+      "erro_atual_errada": "A senha atual não confere."
     },
     "convite": {
       "aguardando_t": "Convite aguardando confirmação",

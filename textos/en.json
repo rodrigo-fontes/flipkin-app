@@ -2659,7 +2659,7 @@
         },
         "f_senha": {
           "t": "Password",
-          "d": "In My profile, tap Set password (or Change password). The password needs 12 characters or more and the meter must reach Good; until then Save stays off and the text under the meter says what is missing (red: too short or refused; amber: fair, make the phrase longer). Tap Show, inside the field, to see what you typed. No symbols needed: a long phrase works. The app checks on your device; the server also checks whether it has leaked, and never stores or shows the password. The password is optional: the email link and Google keep working."
+          "d": "In My profile, tap Set password (or Change password). The password needs 12 characters or more and the meter must reach Good; until then Save stays off and the text under the meter says what is missing (red: too short or refused; amber: fair, make the phrase longer). Tap Show, inside the field, to see what you typed. No symbols needed: a long phrase works. The app checks on your device; the server also checks whether it has leaked, and never stores or shows the password. The password is optional: the email link and Google keep working. To change an existing password, the app also asks for the current one (not needed if you signed in less than 10 minutes ago)."
         },
         "ad_painel": {
           "t": "Panel tab",
@@ -3203,7 +3203,10 @@
       "erro_limite": "Too many tries. Wait a bit and try again.",
       "erro_curta": "Too short: use 12 characters or more.",
       "erro_geral": "Could not save now. Try again in a moment.",
-      "salvando": "Saving…"
+      "salvando": "Saving…",
+      "atual": "Current password",
+      "erro_atual_pedir": "Sign in again to change your password: sign out and use the email link. If you remember the current password, enter it above.",
+      "erro_atual_errada": "The current password is wrong."
     },
     "convite": {
       "aguardando_t": "Invite waiting for confirmation",
