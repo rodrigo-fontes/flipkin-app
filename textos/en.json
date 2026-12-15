@@ -1309,7 +1309,8 @@
       "de": "{n} of {total} achievements",
       "vazio": "Medals show up here as you read. Log your first reading to start.",
       "ganha": "Earned on {data}",
-      "bloqueada": "Locked"
+      "bloqueada": "Locked",
+      "hiscore": "HI-SCORE"
     },
     "tg": {
       "texto_entrar": "Sign in with your email to connect Telegram.",
@@ -1908,8 +1909,8 @@
       "informados_nota": "Past readings count as read, but not toward pages, days or the best month.",
       "informado": "reported",
       "divisao": "Finished in {ano}: {no} read in the app · {antes} read before the app.",
-      "cel_divisao": "{no} in the app · {antes} before the app",
-      "cel_nota": "The full retrospective is on the computer."
+      "fase": "STAGE {n}",
+      "placar": "YOUR YEAR"
     },
     "importar": {
       "botao": "Import books",
@@ -2431,7 +2432,7 @@
         },
         "t_destaques": {
           "t": "Year highlights",
-          "d": "On the computer: books finished in the year, pages, reading days, countries, the best month, the biggest book finished and the most-read author. The finished total adds what was read in the app and before the app (split on one line); reads from before the app go in a separate list and do not count pages or days. On the phone, the screen shows only the year in finished books, split between in the app and before the app; the full retrospective is on the computer."
+          "d": "The year stands out like a scoreboard, with four cards: books finished, pages, reading days and countries. Then come three stages: the best month, the biggest book finished and the most-read author. The finished total adds what was read in the app and before the app (split on one line); reads from before the app go in a separate list and do not count pages or days. On the phone it is the same screen, in one column."
         },
         "t_lista": {
           "t": "Books of the year and what you kept",
@@ -2455,7 +2456,7 @@
         },
         "o_lista": {
           "t": "Your notes",
-          "d": "Each note shows the book, the page and what you wrote. Tap a note to open, edit or delete it. The Can be shared switch makes the note available to go along in a cartridge sent to a friend."
+          "d": "The New note button is at the top. Each note is a card with a ribbon in the book's color, the title, the page and the text you wrote. Tap the card to open, edit or delete it. The Can be shared switch makes the note available to go along in a cartridge sent to a friend."
         },
         "o_nova": {
           "t": "New note",
@@ -2463,7 +2464,7 @@
         },
         "q_medalhas": {
           "t": "The medals",
-          "d": "Each achievement has its own icon. Colored badges show the date you earned them. Badges with a dashed border are still locked. The description explains how to earn each badge and stays visible after you earn it. Secret achievements only appear once earned. Only books finished in FlipKin count."
+          "d": "At the top, the HI-SCORE board shows how many achievements you have and a progress bar. Each achievement has its own icon: colored, glowing ones show the date you earned them; dashed-border ones are locked (screen readers say Locked). The description explains how to earn each badge. Secret achievements only appear once earned. Only books finished in FlipKin count."
         },
         "f_dados": {
           "t": "Your details",
@@ -2667,7 +2668,7 @@
         },
         "x_retrospectiva": {
           "t": "Year in review",
-          "d": "See the books finished in a year of reading. On the phone you get a summary; the full retrospective is on the computer."
+          "d": "See the books finished in a year of reading, shown like a scoreboard. On the phone it is the same screen, in one column."
         },
         "x_estatisticas": {
           "t": "Statistics",

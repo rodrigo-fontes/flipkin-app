@@ -1,30 +1,31 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=132c5e2';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=132c5e2';
-import * as D from './dados.js?v=132c5e2';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=132c5e2';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=132c5e2';
-import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=132c5e2';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=132c5e2';
-import { animacoesLigadas } from './animacoes.mjs?v=132c5e2';
-import { sonsLigados } from './sons.mjs?v=132c5e2';
-import { esc } from './ui.js?v=132c5e2';
-import { revisaoBloco } from './revisao.js?v=132c5e2';
-import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=132c5e2';
-export { cfFinoAberto } from './citacao_foto_tela.mjs?v=132c5e2';
-import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=132c5e2';
-import { avisoIaHtml, cfCabecalho, guiaHtml, iaContaHtml, iaAlertaHtml } from './citacao_foto_passos.mjs?v=132c5e2';
-import { logoHtml } from '../marca/logo.mjs?v=132c5e2';
-import { esperaTela } from './espera_tela.mjs?v=132c5e2';
-import { corpoEstatisticas } from './estatisticas_tela.mjs?v=132c5e2';
-import { cartaoMaioridade, caixaMaioridade } from './maioridade_perfil.mjs?v=132c5e2';
-import { resumoEstatisticas, resumoRetrospectiva } from './resumo_celular.mjs?v=132c5e2';
-import { menuMais } from './mais_menu.mjs?v=132c5e2';
-import { buscaComMais, seletorFiltro, legendaCapa } from './estante_celular.mjs?v=132c5e2';
-import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=132c5e2';
-import { normalizarCor } from './cor_citacao.mjs?v=132c5e2';
-import { seletorCorHtml } from './cor_citacao_tela.mjs?v=132c5e2';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=f3d8d82';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=f3d8d82';
+import * as D from './dados.js?v=f3d8d82';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=f3d8d82';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=f3d8d82';
+import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=f3d8d82';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=f3d8d82';
+import { animacoesLigadas } from './animacoes.mjs?v=f3d8d82';
+import { sonsLigados } from './sons.mjs?v=f3d8d82';
+import { esc } from './ui.js?v=f3d8d82';
+import { revisaoBloco } from './revisao.js?v=f3d8d82';
+import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=f3d8d82';
+export { cfFinoAberto } from './citacao_foto_tela.mjs?v=f3d8d82';
+import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=f3d8d82';
+import { avisoIaHtml, cfCabecalho, guiaHtml, iaContaHtml, iaAlertaHtml } from './citacao_foto_passos.mjs?v=f3d8d82';
+import { logoHtml } from '../marca/logo.mjs?v=f3d8d82';
+import { esperaTela } from './espera_tela.mjs?v=f3d8d82';
+import { corpoEstatisticas } from './estatisticas_tela.mjs?v=f3d8d82';
+import { cartaoMaioridade, caixaMaioridade } from './maioridade_perfil.mjs?v=f3d8d82';
+import { resumoEstatisticas } from './resumo_celular.mjs?v=f3d8d82';
+import { corpoNotas, corpoConquistas, corpoRetro } from './fliperama_tela.mjs?v=f3d8d82';
+import { menuMais } from './mais_menu.mjs?v=f3d8d82';
+import { buscaComMais, seletorFiltro, legendaCapa } from './estante_celular.mjs?v=f3d8d82';
+import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=f3d8d82';
+import { normalizarCor } from './cor_citacao.mjs?v=f3d8d82';
+import { seletorCorHtml } from './cor_citacao_tela.mjs?v=f3d8d82';
 
 // #1324: o campo de data (ex.: "Quero terminar até") abre o seletor ao clique ou toque em qualquer ponto dele.
 // showPicker() pede o seletor nativo; sem ele (ou se o navegador recusar), o campo só ganha o foco, como antes. Rótulo e teclado não mudam.
@@ -38,14 +39,14 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const c = e.target && e.target.closest ? e.target.closest('input[type="date"].lcdin') : null;
   if (c && !c.disabled && !c.readOnly) abrirSeletorData(c);
 });
-import * as R from './roteiro_rascunho.mjs?v=132c5e2';
-import { LUGAR_OK } from './falha_codigo.mjs?v=132c5e2';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=132c5e2';
-import { ESPECIES } from '../../pets/especies.mjs?v=132c5e2';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=132c5e2';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=132c5e2';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=132c5e2';
-import { VERSAO_APP } from './versoes.mjs?v=132c5e2';
+import * as R from './roteiro_rascunho.mjs?v=f3d8d82';
+import { LUGAR_OK } from './falha_codigo.mjs?v=f3d8d82';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=f3d8d82';
+import { ESPECIES } from '../../pets/especies.mjs?v=f3d8d82';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=f3d8d82';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=f3d8d82';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=f3d8d82';
+import { VERSAO_APP } from './versoes.mjs?v=f3d8d82';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -484,24 +485,18 @@ export function retrospectiva(E, anoEscolhido, celular = false) {
   const tit = (id) => (D.livro(E, id) || {}).titulo || '';
   const tile = (rot, v, k, cor) => tileIco(k, cor, rot, v);
   const semAno = !doAno.length && !paginas && !citacoes.length && !notas.length;
-  const destaque = (rot, texto, sub) => `<section class="cartao"><p class="rot">${esc(rot)}</p><p class="forte">${esc(texto)}</p>${sub ? `<p class="fraco">${esc(sub)}</p>` : ''}</section>`;
-  if (celular) return topo(E, t('app.retro.titulo'), t('app.retro.sub', { ano }), 'mais') + `<div class="miolo estat">${resumoRetrospectiva({ ano, anos, terminados: doAno.length, no: lidos.length, antes: informados.length, vazio: semAno }, vazio('retrospectiva', '#8f82ff', t('app.retro.vazio', { ano })))}</div>`;
-  return topo(E, t('app.retro.titulo'), t('app.retro.sub', { ano })) + `<div class="miolo estat">
-    <div class="chips" role="group" aria-label="${esc(t('app.retro.ano'))}">${anos.map((a) => `<button class="chip" aria-pressed="${a === ano}" data-acao="ano" data-arg="${a}">${esc(a)}</button>`).join('')}</div>
-    ${semAno ? vazio('retrospectiva', '#8f82ff', t('app.retro.vazio', { ano })) : `
-    <section class="cartao heroi hero-ano"><span class="ano-grande">${esc(ano)}</span><div class="grade4">${tile(t('app.retro.terminados'), num(doAno.length), 'estante', '#ffd23f')}${tile(t('app.estatisticas.paginas'), num(paginas), 'pagina', '#8f82ff')}${tile(t('app.estatisticas.dias'), num(dias), 'calendario', '#4fae32')}${tile(t('app.estatisticas.paises'), num(paises.length), 'mapa', '#3aa6e8')}</div></section>
-    <p class="fraco">${esc(t('app.retro.divisao', { ano, no: num(lidos.length), antes: num(informados.length) }))}</p>
-    <div class="par">
-      ${melhor ? destaque(t('app.retro.melhor_mes'), data(`${ano}-${melhor[0]}-15`, 'mesano'), t('unidades.paginas', { n: num(melhor[1]) }, melhor[1])) : ''}
-      ${maior ? destaque(t('app.retro.maior'), maior.titulo, t('unidades.paginas', { n: num(maior.paginas) }, maior.paginas)) : ''}
-      ${autor ? destaque(t('app.retro.autor'), autor[0], t('app.estatisticas.livros_n', { n: num(autor[1]) }, autor[1])) : ''}
-    </div>
-    ${informados.length ? `<section class="cartao"><p class="rot">${esc(t('app.retro.informados'))}</p><p class="fraco">${esc(t('app.retro.informados_nota'))}</p><div class="lista-2">${[...informados].sort((a, b) => a.fim.localeCompare(b.fim)).map((l) => `<div class="item"><span class="lombada" style="background:${corDe(l.livro_id)}"></span><span style="flex:1">${esc(l.titulo)}</span><span class="fraco">${esc(t('app.retro.informado'))}</span></div>`).join('')}</div></section>` : ''}
-    ${lidos.length ? `<section class="cartao"><p class="rot">${esc(t('app.retro.lista'))}</p><div class="lista-2">${[...lidos].sort((a, b) => a.fim.localeCompare(b.fim)).map((l) => `<div class="item"><span class="lombada" style="background:${corDe(l.livro_id)}"></span><span style="flex:1">${esc(l.titulo)}</span><span class="fraco">${esc(data(l.fim, 'curta'))}</span></div>`).join('')}</div></section>` : ''}
-    <section class="cartao"><p class="rot">${esc(t('app.retro.mural'))}</p>
-      <p class="fraco">${esc(t('app.retro.citacoes', { n: num(citacoes.length) }, citacoes.length) + ' · ' + t('app.retro.notas', { n: num(notas.length) }, notas.length))}</p>
-      ${citacoes.filter((c) => c.favorita).slice(0, 3).map((c) => `<blockquote class="citacao"><p>${esc(c.texto)}</p><p class="fraco">${esc(tit(c.livro_id))}</p></blockquote>`).join('')}</section>`}
-  </div>`;
+  const lista = (ls, rot, nota) => `<section class="cartao"><p class="rot">${esc(rot)}</p>${nota ? `<p class="fraco">${esc(nota)}</p>` : ''}<div class="lista-2">${ls.join('')}</div></section>`;
+  const linha = (l, fim) => `<div class="item"><span class="lombada" style="background:${corDe(l.livro_id)}"></span><span style="flex:1">${esc(l.titulo)}</span><span class="fraco">${esc(fim)}</span></div>`;
+  const porFim = (a, b) => a.fim.localeCompare(b.fim);
+  const r = { ano, anos, vazio: semAno, divisao: t('app.retro.divisao', { ano, no: num(lidos.length), antes: num(informados.length) }),
+    cartoes: [{ rot: t('app.retro.terminados'), valor: num(doAno.length), icone: 'estante', cor: '#ffd23f' }, { rot: t('app.estatisticas.paginas'), valor: num(paginas), icone: 'pagina', cor: '#8f82ff' }, { rot: t('app.estatisticas.dias'), valor: num(dias), icone: 'calendario', cor: '#4fae32' }, { rot: t('app.estatisticas.paises'), valor: num(paises.length), icone: 'mapa', cor: '#3aa6e8' }],
+    fases: [melhor && { rot: t('app.retro.melhor_mes'), texto: data(`${ano}-${melhor[0]}-15`, 'mesano'), sub: t('unidades.paginas', { n: num(melhor[1]) }, melhor[1]) },
+      maior && { rot: t('app.retro.maior'), texto: maior.titulo, sub: t('unidades.paginas', { n: num(maior.paginas) }, maior.paginas) },
+      autor && { rot: t('app.retro.autor'), texto: autor[0], sub: t('app.estatisticas.livros_n', { n: num(autor[1]) }, autor[1]) }].filter(Boolean),
+    informados: informados.length ? [...informados].sort(porFim).map((l) => linha(l, t('app.retro.informado'))) : null,
+    lidos: lidos.length ? [...lidos].sort(porFim).map((l) => linha(l, data(l.fim, 'curta'))) : null,
+    mural: { resumo: t('app.retro.citacoes', { n: num(citacoes.length) }, citacoes.length) + ' · ' + t('app.retro.notas', { n: num(notas.length) }, notas.length), citacoes: citacoes.filter((c) => c.favorita).slice(0, 3).map((c) => ({ texto: c.texto, livro: tit(c.livro_id) })) } };
+  return topo(E, t('app.retro.titulo'), t('app.retro.sub', { ano }), celular ? 'mais' : undefined) + `<div class="miolo estat fliper retro${celular ? ' retro-cel' : ''}">${corpoRetro(r, { vazio: (x) => vazio('retrospectiva', '#8f82ff', x), tile, lista })}</div>`;
 }
 // Estado do console, sempre à vista (pedido do Rodrigo, 06/12): no estojo, sem pilhas, desligado ou ligado.
 const estadoConsole = (E) => (!E.console.usar ? 'guardado' : !E.console.pilhas ? 'sem_pilhas' : E.console.ligado ? 'ligado' : 'desligado');
@@ -1284,14 +1279,8 @@ function medalhaConquista(c) {
 export function mais(E, sub, estado = {}) {
   if (sub === 'mural') return mural(E, estado.filtroMural || 'todas');
   if (sub === 'perfil') return perfilTela(E, estado.conta || null, estado.banco || 'teste');
-  if (sub === 'notas') return topo(E, t('app.notas.titulo'), t('app.notas.sub', { n: num(E.notas.length) }, E.notas.length), 'mais') + `<div class="miolo">
-    ${E.notas.length ? `<div class="notas-grade">${E.notas.map((n) => { const l = D.livro(E, n.livro_id) || { titulo: '' }; return `<section class="cartao nota"><span class="lombada" style="background:${corDe(n.livro_id)}"></span><div><p class="rot">${esc(l.titulo.toUpperCase())}${n.pagina ? ' · ' + esc(t('app.notas.pagina', { n: num(n.pagina) })) : ''}</p><div class="nota-ver">${notaHtml(n.texto)}</div>${interruptorCompartilhar(E, n, 'nota')}</div><button class="nota-abrir" data-acao="nota_abrir" data-arg="${esc(n.id)}" aria-label="${esc(t('app.nova.abrir', { livro: l.titulo }))}"></button></section>`; }).join('')}</div>` : vazio('notas', '#8f82ff', t('app.notas.vazio'))}
-    <button class="btn cheio" data-acao="nova" data-arg="nota">${esc(t('app.notas.nova'))}</button></div>`;
-  if (sub === 'conquistas') { const g = E.conquistas.filter((c) => c.ganha).length; return topo(E, t('app.conquistas.titulo'), t('app.conquistas.sub'), 'mais') + `<div class="miolo">
-    ${E.conquistas.length ? `<section class="cartao heroi linha" style="gap:14px">${ico('conquistas', '#ffd23f')}<div style="flex:1"><span class="forte">${esc(t('app.conquistas.de', { n: num(g), total: num(E.conquistas.length) }))}</span>
-      <div class="barra"><i style="width:${Math.round((g / E.conquistas.length) * 100)}%"></i></div></div></section>
-    <div class="conq">${E.conquistas.map(medalhaConquista).join('')}</div>`
-      : vazio('conquistas', '#ffd23f', t('app.conquistas.vazio'))}</div>`; }
+  if (sub === 'notas') return topo(E, t('app.notas.titulo'), t('app.notas.sub', { n: num(E.notas.length) }, E.notas.length), 'mais') + `<div class="miolo fliper">${corpoNotas(E, { livro: (id) => D.livro(E, id), cor: corDe, nota: notaHtml, comp: (n) => interruptorCompartilhar(E, n, 'nota'), vazio: (x) => vazio('notas', '#8f82ff', x) })}</div>`;
+  if (sub === 'conquistas') return topo(E, t('app.conquistas.titulo'), t('app.conquistas.sub'), 'mais') + `<div class="miolo fliper">${corpoConquistas(E, { medalha: medalhaConquista, vazio: (x) => vazio('conquistas', '#ffd23f', x) })}</div>`;
   if (sub === 'ajustes') return ajustes(E);
   if (sub === 'retrospectiva') return retrospectiva(E, estado.ano, forma !== 'web');
   if (sub === 'estatisticas') return estatisticas(E, forma !== 'web');

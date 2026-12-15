@@ -1309,7 +1309,8 @@
       "de": "{n} de {total} conquistas",
       "vazio": "As medalhas aparecem aqui conforme você lê. Registre a primeira leitura para começar.",
       "ganha": "Conquistada em {data}",
-      "bloqueada": "Bloqueada"
+      "bloqueada": "Bloqueada",
+      "hiscore": "HI-SCORE"
     },
     "tg": {
       "texto_entrar": "Entre com o seu e-mail para conectar o Telegram.",
@@ -1908,8 +1909,8 @@
       "informados_nota": "Leituras do passado contam como lidas, mas não entram nas páginas, nos dias nem no melhor mês.",
       "informado": "informado",
       "divisao": "Terminados em {ano}: {no} lidos no app · {antes} lidos antes do app.",
-      "cel_divisao": "{no} no app · {antes} antes do app",
-      "cel_nota": "A retrospectiva completa fica no computador."
+      "fase": "FASE {n}",
+      "placar": "SEU ANO"
     },
     "importar": {
       "botao": "Importar livros",
@@ -2431,7 +2432,7 @@
         },
         "t_destaques": {
           "t": "Destaques do ano",
-          "d": "No computador: livros concluídos no ano, páginas, dias com leitura, países, o melhor mês, o maior livro concluído e o autor mais lido. O total de terminados soma o que foi lido no app e antes do app (separados numa linha); as leituras de antes do app entram numa lista à parte e não contam páginas nem dias. No celular, a tela mostra só o ano em livros terminados, dividido entre no app e antes do app; a retrospectiva completa fica no computador."
+          "d": "O ano aparece em destaque, como um placar, com quatro cartões: livros concluídos, páginas, dias com leitura e países. Depois vêm três fases: o melhor mês, o maior livro concluído e o autor mais lido. O total de terminados soma o que foi lido no app e antes do app (separados numa linha); as leituras de antes do app entram numa lista à parte e não contam páginas nem dias. No celular é a mesma tela, em uma coluna."
         },
         "t_lista": {
           "t": "Livros do ano e o que ficou guardado",
@@ -2455,7 +2456,7 @@
         },
         "o_lista": {
           "t": "Suas notas",
-          "d": "Cada nota mostra o livro, a página e o que você escreveu. Toque na nota para abrir, editar ou excluir. A chave Pode compartilhar deixa a nota disponível para ir junto num cartucho enviado a um amigo."
+          "d": "O botão Nova nota fica no topo. Cada nota é uma ficha com fita da cor do livro, o título, a página e o trecho que você escreveu. Toque na ficha para abrir, editar ou excluir. A chave Pode compartilhar deixa a nota disponível para ir junto num cartucho enviado a um amigo."
         },
         "o_nova": {
           "t": "Nova nota",
@@ -2463,7 +2464,7 @@
         },
         "q_medalhas": {
           "t": "As medalhas",
-          "d": "Cada conquista tem seu próprio ícone. Os selos coloridos mostram a data em que você os ganhou. Os de borda tracejada ainda estão bloqueados. A descrição explica como ganhar cada selo e fica visível depois da conquista. As secretas só aparecem depois de ganhas. Só livros concluídos no FlipKin contam."
+          "d": "No topo, o placar HI-SCORE mostra quantas conquistas você tem e uma barra de progresso. Cada conquista tem seu próprio ícone: as coloridas e com brilho mostram a data em que você as ganhou; as de borda tracejada estão bloqueadas (o leitor de tela diz Bloqueada). A descrição explica como ganhar cada selo. As secretas só aparecem depois de ganhas. Só livros concluídos no FlipKin contam."
         },
         "f_dados": {
           "t": "Seus dados",
@@ -2667,7 +2668,7 @@
         },
         "x_retrospectiva": {
           "t": "Retrospectiva",
-          "d": "Veja os livros terminados em um ano de leitura. No celular aparece um resumo; a retrospectiva completa fica no computador."
+          "d": "Veja os livros terminados em um ano de leitura, em destaque como um placar. No celular é a mesma tela, em uma coluna."
         },
         "x_estatisticas": {
           "t": "Estatísticas",

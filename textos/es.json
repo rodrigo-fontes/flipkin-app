@@ -1309,7 +1309,8 @@
       "de": "{n} de {total} logros",
       "vazio": "Las medallas aparecen aquí a medida que lees. Registra tu primera lectura para empezar.",
       "ganha": "Conseguida el {data}",
-      "bloqueada": "Bloqueada"
+      "bloqueada": "Bloqueada",
+      "hiscore": "HI-SCORE"
     },
     "tg": {
       "texto_entrar": "Entra con tu correo para conectar Telegram.",
@@ -1908,8 +1909,8 @@
       "informados_nota": "Las lecturas del pasado cuentan como leídas, pero no suman páginas, días ni mejor mes.",
       "informado": "informado",
       "divisao": "Terminados en {ano}: {no} leídos en la app · {antes} leídos antes de la app.",
-      "cel_divisao": "{no} en la app · {antes} antes de la app",
-      "cel_nota": "La retrospectiva completa está en el ordenador."
+      "fase": "FASE {n}",
+      "placar": "TU AÑO"
     },
     "importar": {
       "botao": "Importar libros",
@@ -2431,7 +2432,7 @@
         },
         "t_destaques": {
           "t": "Destacados del año",
-          "d": "En el ordenador: libros terminados en el año, páginas, días con lectura, países, el mejor mes, el libro más grande terminado y el autor más leído. El total de terminados suma lo leído en la app y antes de la app (separados en una línea); las lecturas de antes de la app van en una lista aparte y no cuentan páginas ni días. En el móvil, la pantalla muestra solo el año en libros terminados, dividido entre en la app y antes de la app; la retrospectiva completa está en el ordenador."
+          "d": "El año destaca como un marcador, con cuatro tarjetas: libros terminados, páginas, días con lectura y países. Después vienen tres fases: el mejor mes, el libro más grande terminado y el autor más leído. El total de terminados suma lo leído en la app y antes de la app (separados en una línea); las lecturas de antes de la app van en una lista aparte y no cuentan páginas ni días. En el móvil es la misma pantalla, en una columna."
         },
         "t_lista": {
           "t": "Libros del año y lo que guardaste",
@@ -2455,7 +2456,7 @@
         },
         "o_lista": {
           "t": "Tus notas",
-          "d": "Cada nota muestra el libro, la página y lo que escribiste. Toca una nota para abrirla, editarla o eliminarla. El interruptor Se puede compartir deja la nota disponible para ir en un cartucho enviado a un amigo."
+          "d": "El botón Nueva nota está arriba. Cada nota es una ficha con una cinta del color del libro, el título, la página y el texto que escribiste. Toca la ficha para abrirla, editarla o eliminarla. El interruptor Se puede compartir deja la nota disponible para ir en un cartucho enviado a un amigo."
         },
         "o_nova": {
           "t": "Nueva nota",
@@ -2463,7 +2464,7 @@
         },
         "q_medalhas": {
           "t": "Las medallas",
-          "d": "Cada logro tiene su propio icono. Los sellos de color muestran la fecha en que los conseguiste. Los que tienen el borde discontinuo siguen bloqueados. La descripción explica cómo conseguir cada sello y sigue visible después de conseguirlo. Los logros secretos solo aparecen después de conseguirlos. Solo cuentan los libros terminados en FlipKin."
+          "d": "Arriba, el marcador HI-SCORE muestra cuántos logros tienes y una barra de progreso. Cada logro tiene su propio icono: los de color y con brillo muestran la fecha en que los conseguiste; los de borde discontinuo están bloqueados (el lector de pantalla dice Bloqueada). La descripción explica cómo conseguir cada sello. Los logros secretos solo aparecen después de conseguirlos. Solo cuentan los libros terminados en FlipKin."
         },
         "f_dados": {
           "t": "Tus datos",
@@ -2667,7 +2668,7 @@
         },
         "x_retrospectiva": {
           "t": "Retrospectiva",
-          "d": "Mira los libros terminados en un año de lectura. En el móvil aparece un resumen; la retrospectiva completa está en el ordenador."
+          "d": "Mira los libros terminados en un año de lectura, destacados como un marcador. En el móvil es la misma pantalla, en una columna."
         },
         "x_estatisticas": {
           "t": "Estadísticas",
