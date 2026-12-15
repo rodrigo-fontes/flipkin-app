@@ -944,7 +944,16 @@
       "frase_meta": "Vas por buen camino",
       "frase_meta_atraso": "Aún puedes recuperarte",
       "colecao": "Tu colección",
-      "pagina_estimada": "Página {pagina} de {total} (total estimado)"
+      "pagina_estimada": "Página {pagina} de {total} (total estimado)",
+      "pixel": {
+        "nome": "Pixel",
+        "hibernando": "Pixel está hibernando: tus lecturas no cuentan para él.",
+        "hibernando_botao": "Despertar a Pixel",
+        "guardado": "Consola en su estuche, en silencio.",
+        "guardado_botao": "Sacar del estuche",
+        "sem_pilhas": "Faltan 4 pilas para que Pixel nazca.",
+        "sem_pilhas_botao": "Poner pilas"
+      }
     },
     "livro": {
       "autor_paginas": "{autor} · {n} páginas",
@@ -2314,7 +2323,7 @@
         },
         "p_pet": {
           "t": "La mascota es opcional",
-          "d": "Abre la consola desde la invitación del Panel, cuando esté visible, o desde Ajustes para ver a tu mascota."
+          "d": "Pixel es opcional. Cuando la consola no está encendida, una franja en el Panel muestra su estado: hibernando (Despertar a Pixel), en el estuche (Sacar del estuche) o sin pilas, en naranja (Poner pilas, que abre la consola). Encendida, el Panel muestra a Pixel en el celular. También puedes gestionar la mascota en Ajustes."
         },
         "p_pet_dados": {
           "t": "Una mascota que conoce tus lecturas",

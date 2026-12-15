@@ -944,7 +944,16 @@
       "frase_meta": "On track",
       "frase_meta_atraso": "You can catch up",
       "colecao": "Your collection",
-      "pagina_estimada": "Page {pagina} of {total} (estimated total)"
+      "pagina_estimada": "Page {pagina} of {total} (estimated total)",
+      "pixel": {
+        "nome": "Pixel",
+        "hibernando": "Pixel is hibernating: your readings don't count for it.",
+        "hibernando_botao": "Wake Pixel",
+        "guardado": "Console in its case, quiet.",
+        "guardado_botao": "Take out of the case",
+        "sem_pilhas": "4 batteries missing for Pixel to be born.",
+        "sem_pilhas_botao": "Insert batteries"
+      }
     },
     "livro": {
       "autor_paginas": "{autor} · {n} pages",
@@ -2314,7 +2323,7 @@
         },
         "p_pet": {
           "t": "The pet is optional",
-          "d": "Open the console from the Dashboard invitation, when visible, or from Settings to see your pet."
+          "d": "Pixel is optional. When the console is not on, a strip on the Dashboard shows its state: hibernating (Wake Pixel), in its case (Take out of the case) or out of batteries, in orange (Insert batteries, which opens the console). When on, the Dashboard shows Pixel on the phone. You can also manage the pet in Settings."
         },
         "p_pet_dados": {
           "t": "A pet that knows your reading",

@@ -1963,7 +1963,8 @@ body.web .miolo.painel>.convite .mini-lcd{width:66px;height:48px}
   main#tela:has(>.painel)>.topo .cons-estado span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   main#tela:has(>.painel)>.topo :is(h1,small){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
-@media (min-width:1100px) and (max-height:800px){.miolo.painel>.convite{display:none}}
+@media (max-height:800px){.miolo.painel>.pixel-faixa{display:none}}
+@media (min-width:1100px) and (max-height:800px){.miolo.painel>.convite,.miolo.painel>.pixel-faixa{display:none}}
 @media (max-height:480px){
   .miolo.painel .lendo-agora .capa-mini{width:30px!important;height:42px!important}
   .miolo.painel .lendo-agora{min-height:0}
@@ -2024,3 +2025,15 @@ body.web .miolo.painel>.convite .mini-lcd{width:66px;height:48px}
 .retro-cel .hero-ano .grade4{min-width:0}
 .retro-cel .ano-grande{font-size:56px}
 @media(prefers-reduced-motion:no-preference){.conq .medalha.ganha .ic{animation:medalha-brilho 2.4s ease-in-out infinite alternate}}
+
+/* #1696: faixa do Pixel no Painel (hibernando, guardado, sem pilhas). Rótulo de 11 px ou mais, botão de 44 px. */
+.pixel-faixa{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-radius:14px;padding:10px 12px;border:1.5px dashed rgba(201,194,255,.45);color:inherit;margin-top:4px}
+.pixel-faixa .pf-ico{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none;background:rgba(201,194,255,.16)}
+.pixel-faixa .pf-ico svg{width:22px;height:22px}
+.pixel-faixa .pf-txt{flex:1 1 160px;min-width:0;margin:0;font:600 13px var(--corpo);overflow-wrap:anywhere}
+.pixel-faixa .pf-botao{min-height:44px;min-width:44px;padding:0 14px;border-radius:10px;border:2px solid currentColor;background:none;color:inherit;font:11px var(--pixel);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.pixel-faixa .pf-botao:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.pixel-faixa.pf-sem_pilhas{background:#ff8a4c;border:0;color:#1d1b3a}
+.pixel-faixa.pf-sem_pilhas .pf-ico{background:#1d1b3a;color:#ff8a4c}
+.pixel-faixa.pf-sem_pilhas .pf-botao{background:#1d1b3a;border-color:#1d1b3a;color:#fff}
+@media (prefers-reduced-motion:no-preference){.pixel-faixa .pf-botao{transition:transform .12s}.pixel-faixa .pf-botao:active{transform:translateY(1px)}}

@@ -944,7 +944,16 @@
       "frase_meta": "No caminho certo",
       "frase_meta_atraso": "Dá para recuperar",
       "colecao": "Sua coleção",
-      "pagina_estimada": "Página {pagina} de {total} (total estimado)"
+      "pagina_estimada": "Página {pagina} de {total} (total estimado)",
+      "pixel": {
+        "nome": "Pixel",
+        "hibernando": "Pixel está hibernando: suas leituras não contam para ele.",
+        "hibernando_botao": "Acordar Pixel",
+        "guardado": "Console no estojo, em silêncio.",
+        "guardado_botao": "Tirar do estojo",
+        "sem_pilhas": "Faltam 4 pilhas para Pixel nascer.",
+        "sem_pilhas_botao": "Pôr pilhas"
+      }
     },
     "livro": {
       "autor_paginas": "{autor} · {n} páginas",
@@ -2314,7 +2323,7 @@
         },
         "p_pet": {
           "t": "O pet é opcional",
-          "d": "Abra o console pelo convite do Painel, quando ele aparecer, ou pelos Ajustes para ver seu bichinho."
+          "d": "O Pixel é opcional. Quando o console não está ligado, uma faixa no Painel mostra o estado dele: hibernando (Acordar Pixel), no estojo (Tirar do estojo) ou sem pilhas, em laranja (Pôr pilhas, que abre o console). Ligado, o Painel mostra o Pixel no celular. Você também gerencia o pet em Ajustes."
         },
         "p_pet_dados": {
           "t": "Pet que conhece suas leituras",
