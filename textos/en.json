@@ -907,7 +907,7 @@
       "painel": "Home"
     },
     "geral": {
-      "voltar": "‹ Back",
+      "voltar": "Back",
       "continuar": "Continue",
       "salvar": "Save",
       "cancelar": "Cancel",
@@ -3276,7 +3276,21 @@
       "aviso": "This cycle and its sessions will be permanently deleted. The book status and reading totals will be recalculated. Other cycles, notes, quotes and earned badges will be kept.",
       "confirmar": "Delete permanently",
       "feito": "Reading cycle undone",
-      "desde": "Since {inicio}"
+      "desde": "Since {inicio}",
+      "ate": "Until {fim}",
+      "sem_datas": "Dates not recorded",
+      "em_andamento_desde": "In progress since {inicio}",
+      "comecou_em": "Started on {inicio}",
+      "terminou_em": "Finished on {fim}",
+      "sem_inicio_fim": "No start/end date",
+      "sem_inicio": "No start date",
+      "sem_fim": "No end date",
+      "apagar_curto": "Delete",
+      "confirma_some": "Delete this read? Its pages and dates will be removed, and this can't be undone.",
+      "confirma_fica": "Your notes, quotes and badges stay.",
+      "confirma_volta_ler": "The book goes back to To read.",
+      "confirma_apagar": "Delete read",
+      "apagando": "Deleting…"
     },
     "oferta": {
       "texto": "To use this feature we need your consent. {o_que} goes to Google (Gemini), which may process the data outside Brazil, only to generate the answer. Google handles this data under its own rules. There is a daily limit of uses. You can withdraw your consent whenever you want, in Settings.",

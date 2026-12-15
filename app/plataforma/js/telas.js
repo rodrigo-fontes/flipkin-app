@@ -1,33 +1,33 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=d3101db';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=d3101db';
-import { filtroMapaValido, passaporteDoFiltro, temRoteiro, chipsMapa, vazioRoteiro } from './mapa_filtro.mjs?v=d3101db';
-import * as D from './dados.js?v=d3101db';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=d3101db';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=d3101db';
-import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=d3101db';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=d3101db';
-import { animacoesLigadas } from './animacoes.mjs?v=d3101db';
-import { sonsLigados } from './sons.mjs?v=d3101db';
-import { esc } from './ui.js?v=d3101db';
-import { revisaoBloco } from './revisao.js?v=d3101db';
-import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=d3101db';
-export { cfFinoAberto } from './citacao_foto_tela.mjs?v=d3101db';
-import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=d3101db';
-import { avisoIaHtml, cfCabecalho, guiaHtml, iaContaHtml, iaAlertaHtml } from './citacao_foto_passos.mjs?v=d3101db';
-import { logoHtml } from '../marca/logo.mjs?v=d3101db';
-import { esperaTela } from './espera_tela.mjs?v=d3101db';
-import { corpoEstatisticas } from './estatisticas_tela.mjs?v=d3101db';
-import { cartaoMaioridade, caixaMaioridade } from './maioridade_perfil.mjs?v=d3101db';
-import { resumoEstatisticas } from './resumo_celular.mjs?v=d3101db';
-import { corpoNotas, corpoConquistas, corpoRetro } from './fliperama_tela.mjs?v=d3101db';
-import { menuMais } from './mais_menu.mjs?v=d3101db';
-import { buscaComMais, seletorFiltro, legendaCapa } from './estante_celular.mjs?v=d3101db';
-import { faixaPixel } from './pixel_faixa.mjs?v=d3101db';
-import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=d3101db';
-import { normalizarCor } from './cor_citacao.mjs?v=d3101db';
-import { seletorCorHtml } from './cor_citacao_tela.mjs?v=d3101db';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=1a6891c';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=1a6891c';
+import { filtroMapaValido, passaporteDoFiltro, temRoteiro, chipsMapa, vazioRoteiro } from './mapa_filtro.mjs?v=1a6891c';
+import * as D from './dados.js?v=1a6891c';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=1a6891c';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=1a6891c';
+import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=1a6891c';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=1a6891c';
+import { animacoesLigadas } from './animacoes.mjs?v=1a6891c';
+import { sonsLigados } from './sons.mjs?v=1a6891c';
+import { esc } from './ui.js?v=1a6891c';
+import { revisaoBloco } from './revisao.js?v=1a6891c';
+import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=1a6891c';
+export { cfFinoAberto } from './citacao_foto_tela.mjs?v=1a6891c';
+import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=1a6891c';
+import { avisoIaHtml, cfCabecalho, guiaHtml, iaContaHtml, iaAlertaHtml } from './citacao_foto_passos.mjs?v=1a6891c';
+import { logoHtml } from '../marca/logo.mjs?v=1a6891c';
+import { esperaTela } from './espera_tela.mjs?v=1a6891c';
+import { corpoEstatisticas } from './estatisticas_tela.mjs?v=1a6891c';
+import { cartaoMaioridade, caixaMaioridade } from './maioridade_perfil.mjs?v=1a6891c';
+import { resumoEstatisticas } from './resumo_celular.mjs?v=1a6891c';
+import { corpoNotas, corpoConquistas, corpoRetro } from './fliperama_tela.mjs?v=1a6891c';
+import { menuMais } from './mais_menu.mjs?v=1a6891c';
+import { buscaComMais, seletorFiltro, legendaCapa } from './estante_celular.mjs?v=1a6891c';
+import { faixaPixel } from './pixel_faixa.mjs?v=1a6891c';
+import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=1a6891c';
+import { normalizarCor } from './cor_citacao.mjs?v=1a6891c';
+import { seletorCorHtml } from './cor_citacao_tela.mjs?v=1a6891c';
 
 // #1324: o campo de data (ex.: "Quero terminar até") abre o seletor ao clique ou toque em qualquer ponto dele.
 // showPicker() pede o seletor nativo; sem ele (ou se o navegador recusar), o campo só ganha o foco, como antes. Rótulo e teclado não mudam.
@@ -41,14 +41,14 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const c = e.target && e.target.closest ? e.target.closest('input[type="date"].lcdin') : null;
   if (c && !c.disabled && !c.readOnly) abrirSeletorData(c);
 });
-import * as R from './roteiro_rascunho.mjs?v=d3101db';
-import { LUGAR_OK } from './falha_codigo.mjs?v=d3101db';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=d3101db';
-import { ESPECIES } from '../../pets/especies.mjs?v=d3101db';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=d3101db';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=d3101db';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=d3101db';
-import { VERSAO_APP } from './versoes.mjs?v=d3101db';
+import * as R from './roteiro_rascunho.mjs?v=1a6891c';
+import { LUGAR_OK } from './falha_codigo.mjs?v=1a6891c';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=1a6891c';
+import { ESPECIES } from '../../pets/especies.mjs?v=1a6891c';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=1a6891c';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=1a6891c';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=1a6891c';
+import { VERSAO_APP } from './versoes.mjs?v=1a6891c';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -711,30 +711,53 @@ export function fichaLivro(E, id) {
     ${E.fonte === 'banco' && E.desejos.some((x) => x.livro_id === id) ? `<button class="btn destrutivo cheio" data-acao="desejo_tirar" data-arg="${id}">${esc(t('app.desejos.tirar'))}</button>` : ''}`;
 }
 
-function resumoCiclo(ciclo) {
-  const data = (iso) => iso ? new Date(iso + 'T00:00:00Z').toLocaleDateString(localeAtual(), { timeZone: 'UTC' }) : t('app.ciclos.sem_data');
-  const resultado = ciclo.resultado === 'pausado' ? 'abandonado' : ciclo.resultado;
-  const periodo = ciclo.inicio && !ciclo.fim
-    ? t('app.ciclos.desde', { inicio: data(ciclo.inicio) })
-    : t('app.ciclos.periodo', { inicio: data(ciclo.inicio), fim: data(ciclo.fim) });
-  return `<p class="forte">${esc(t('app.estante.selo.' + resultado))}</p>
-    <p class="fraco">${esc(periodo)}</p>
-    <p class="fraco">${esc(t('app.ciclos.registros', { sessoes: num(ciclo.sessoes), paginas: num(ciclo.paginas) }))}</p>`;
+const ICO_CICLO = {
+  lido: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>',
+  lendo: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+  abandonado: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>',
+  inicio: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="10 8 16 12 10 16 10 8"/></svg>',
+  fim: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>',
+  andamento: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>',
+  sessoes: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+  lixo: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>',
+  escudo: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>',
+};
+function linhasDataCiclo(ciclo, resultado) {
+  const data = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString(localeAtual(), { timeZone: 'UTC' });
+  if (resultado === 'lendo' && ciclo.inicio && !ciclo.fim) {
+    return `<p class="ciclo-linha">${ICO_CICLO.andamento}<span>${esc(t('app.ciclos.em_andamento_desde', { inicio: data(ciclo.inicio) }))}</span></p>`;
+  }
+  if (!ciclo.inicio && !ciclo.fim) {
+    return `<p class="ciclo-linha">${ICO_CICLO.andamento}<span>${esc(t('app.ciclos.sem_inicio_fim'))}</span></p>`;
+  }
+  const pIni = ciclo.inicio ? t('app.ciclos.comecou_em', { inicio: data(ciclo.inicio) }) : t('app.ciclos.sem_inicio');
+  const pFim = ciclo.fim ? t('app.ciclos.terminou_em', { fim: data(ciclo.fim) }) : t('app.ciclos.sem_fim');
+  return `<p class="ciclo-linha">${ICO_CICLO.inicio}<span>${esc(pIni)}</span></p><p class="ciclo-linha">${ICO_CICLO.fim}<span>${esc(pFim)}</span></p>`;
+}
+function resumoCiclo(ciclo, comContagem = true) {
+  const resultado = ciclo.resultado === 'pausado' ? 'abandonado' : (ciclo.resultado || 'abandonado');
+  const estado = resultado === 'lido' ? 'lido' : resultado === 'lendo' ? 'lendo' : 'abandonado';
+  const chip = `<span class="ciclo-chip ${estado}">${ICO_CICLO[estado]}<span>${esc(t('app.estante.selo.' + resultado))}</span></span>`;
+  const datas = linhasDataCiclo(ciclo, resultado);
+  const cont = `<p class="ciclo-contagens">${ICO_CICLO.sessoes}<span>${esc(t('app.ciclos.registros', { sessoes: num(ciclo.sessoes), paginas: num(ciclo.paginas) }))}</span></p>`;
+  return comContagem ? `${chip}${datas}${cont}` : `${chip}${datas}`;
 }
 export function ciclosFolha(livro, estado) {
-  return `<h2>${esc(t('app.ciclos.titulo'))}</h2><p class="forte">${esc(livro.titulo)}</p>
-    <div data-historico-ciclos aria-busy="${estado.carregando}">
+  const voltar = `<button type="button" class="folha-voltar" data-acao="livro" data-arg="${esc(livro.livro_id)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>${esc(t('app.geral.voltar'))}</span></button>`;
+  return `${voltar}<h2>${esc(t('app.ciclos.titulo'))}</h2><p class="forte ciclo-livro">${esc(livro.titulo)}</p>
+    <div class="ciclos-lista" data-historico-ciclos aria-busy="${estado.carregando}">
       ${estado.carregando ? esperaFk(t('app.ciclos.carregando')) : estado.erro
         ? `<p role="alert">${esc(t('app.ciclos.falhou'))}</p><button class="btn sec cheio" data-acao="ciclos_abrir" data-arg="${esc(livro.livro_id)}">${esc(t('app.ciclos.tentar'))}</button>`
-        : estado.ciclos.map((c) => `<section class="cartao"><div id="ciclo-${esc(c.id)}">${resumoCiclo(c)}</div><button class="btn destrutivo cheio" data-acao="ciclo_escolher" data-arg="${esc(c.id)}" aria-describedby="ciclo-${esc(c.id)}">${esc(t('app.ciclos.desfazer'))}</button></section>`).join('') || `<p class="fraco">${esc(t('app.ciclos.vazio'))}</p>`}
-    </div>
-    <button class="btn discreto cheio" data-acao="livro" data-arg="${esc(livro.livro_id)}">${esc(t('app.geral.voltar'))}</button>`;
+        : estado.ciclos.map((c) => `<section class="cartao"><div id="ciclo-${esc(c.id)}">${resumoCiclo(c, false)}</div><div class="ciclo-rodape"><p class="ciclo-contagens">${ICO_CICLO.sessoes}<span>${esc(t('app.ciclos.registros', { sessoes: num(c.sessoes), paginas: num(c.paginas) }))}</span></p><button type="button" class="btn-ciclo-apagar" data-acao="ciclo_escolher" data-arg="${esc(c.id)}" aria-label="${esc(t('app.ciclos.desfazer'))}" aria-describedby="ciclo-${esc(c.id)}">${ICO_CICLO.lixo}<span>${esc(t('app.ciclos.apagar_curto'))}</span></button></div></section>`).join('') || `<p class="fraco">${esc(t('app.ciclos.vazio'))}</p>`}
+    </div>`;
 }
-export function cicloConfirmarFolha(livro, ciclo) {
-  return `<h2>${esc(t('app.ciclos.desfazer'))}</h2><p class="forte">${esc(livro.titulo)}</p>
-    <div class="cartao">${resumoCiclo(ciclo)}</div>
-    <p>${esc(t('app.ciclos.aviso'))}</p>
-    <button class="btn perigo cheio" data-acao="ciclo_desfazer">${esc(t('app.ciclos.confirmar'))}</button>
+export function cicloConfirmarFolha(livro, ciclo, ultimoLido = false) {
+  const some = t('app.ciclos.confirma_some') + (ultimoLido ? ' ' + t('app.ciclos.confirma_volta_ler') : '');
+  return `<h2>${esc(t('app.ciclos.desfazer'))}</h2><p class="forte ciclo-livro">${esc(livro.titulo)}</p>
+    <div class="cartao">${resumoCiclo(ciclo, true)}</div>
+    <p class="ciclo-aviso">${ICO_CICLO.lixo}<span>${esc(some)}</span></p>
+    <p class="ciclo-aviso fica">${ICO_CICLO.escudo}<span>${esc(t('app.ciclos.confirma_fica'))}</span></p>
+    <button class="btn perigo cheio" data-acao="ciclo_desfazer">${esc(t('app.ciclos.confirma_apagar'))}</button>
     <button class="btn discreto cheio" data-acao="fechar">${esc(t('app.geral.cancelar'))}</button>`;
 }
 

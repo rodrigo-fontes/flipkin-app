@@ -22,6 +22,18 @@ main::-webkit-scrollbar{display:none}
 .topo small{display:block;margin-top:2px;font-size:12.5px;color:var(--lc)}
 .av{width:36px;height:36px;border-radius:10px;background:var(--tinta);display:grid;place-items:center;font:11px var(--pixel);color:var(--lc);border:0}
 .voltar{border:0;background:none;color:var(--lc);font:22px var(--titulo);padding:0 4px 0 0;line-height:1}
+.folha-voltar{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 8px 0 0;border:0;background:none;color:var(--lc);font:15px var(--corpo);font-weight:600;cursor:pointer;justify-self:start}.folha-voltar:hover{color:var(--tx)}.folha-voltar svg{flex:none}
+.ciclo-livro{color:#f3f0ff;margin:0 0 4px}
+.ciclos-lista{display:flex;flex-direction:column;gap:12px}
+.ciclo-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font:11px var(--corpo);font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px}
+.ciclo-chip.lido{background:rgba(143,130,255,.2);color:#c9c2ff}
+.ciclo-chip.lendo{background:rgba(255,210,63,.18);color:#ffd23f}
+.ciclo-chip.abandonado{background:rgba(201,195,234,.14);color:#c9c3ea}
+.ciclo-linha{display:flex;align-items:center;gap:7px;margin:4px 0 0;font-size:13.5px;color:var(--tx)}
+.ciclo-rodape{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.ciclo-contagens{display:flex;align-items:center;gap:6px;margin:0;font-size:13px;color:#c9c3ea}
+.btn-ciclo-apagar{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--coral-claro);background:none;color:var(--coral-claro);font:13px var(--corpo);font-weight:600;cursor:pointer;flex:none}.btn-ciclo-apagar:hover{background:rgba(255,146,119,.12)}
+.ciclo-aviso{display:flex;align-items:flex-start;gap:8px;margin:8px 0 0;font-size:14px;color:var(--coral-claro)}.ciclo-aviso.fica{color:var(--tx2)}.ciclo-aviso svg{flex:none;margin-top:2px}
 .miolo{padding:4px max(var(--margem),env(safe-area-inset-right,0px)) 28px max(var(--margem),env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:8px}
 .cartao{background:rgba(255,255,255,.06);border:1.5px solid rgba(201,194,255,.18);border-radius:16px;padding:13px 14px}
 .rot{margin:0 0 6px;font:10px var(--pixel);letter-spacing:.14em;color:var(--lc)}

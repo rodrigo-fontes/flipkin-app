@@ -907,7 +907,7 @@
       "painel": "Painel"
     },
     "geral": {
-      "voltar": "‹ Voltar",
+      "voltar": "Voltar",
       "continuar": "Continuar",
       "salvar": "Salvar",
       "cancelar": "Cancelar",
@@ -3272,11 +3272,25 @@
       "falhou": "Não foi possível atualizar o histórico. Confira os registros e tente novamente.",
       "tentar": "Tentar novamente",
       "vazio": "Ainda não há ciclos neste livro.",
-      "desfazer": "Excluir este ciclo",
+      "desfazer": "Apagar este ciclo de leitura",
       "aviso": "O ciclo e suas sessões serão apagados definitivamente. O estado do livro e os totais de leitura serão recalculados. Outros ciclos, notas, citações e selos já ganhos serão preservados.",
       "confirmar": "Excluir definitivamente",
       "feito": "Ciclo desfeito",
-      "desde": "Desde {inicio}"
+      "desde": "Desde {inicio}",
+      "ate": "Até {fim}",
+      "sem_datas": "Datas não registradas",
+      "em_andamento_desde": "Em andamento desde {inicio}",
+      "comecou_em": "Começou em {inicio}",
+      "terminou_em": "Terminou em {fim}",
+      "sem_inicio_fim": "Sem data de início/fim",
+      "sem_inicio": "Sem data de início",
+      "sem_fim": "Sem data de fim",
+      "apagar_curto": "Apagar",
+      "confirma_some": "Apagar esta leitura? As páginas e datas dela somem e não dá para desfazer.",
+      "confirma_fica": "Suas notas, citações e selos ficam.",
+      "confirma_volta_ler": "O livro volta para A ler.",
+      "confirma_apagar": "Apagar leitura",
+      "apagando": "Apagando…"
     },
     "oferta": {
       "texto": "Para usar essa funcionalidade é preciso o seu aceite. {o_que} vai ao Google (Gemini), que pode processar os dados fora do Brasil, só para gerar a resposta. O Google trata esses dados conforme as regras dele. Há um limite de usos por dia. Você pode retirar o aceite quando quiser, em Ajustes.",

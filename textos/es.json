@@ -907,7 +907,7 @@
       "painel": "Inicio"
     },
     "geral": {
-      "voltar": "‹ Volver",
+      "voltar": "Volver",
       "continuar": "Continuar",
       "salvar": "Guardar",
       "cancelar": "Cancelar",
@@ -3272,11 +3272,25 @@
       "falhou": "No se pudo actualizar el historial. Revisa los registros e inténtalo otra vez.",
       "tentar": "Volver a intentar",
       "vazio": "Este libro aún no tiene ciclos de lectura.",
-      "desfazer": "Eliminar este ciclo",
+      "desfazer": "Eliminar este ciclo de lectura",
       "aviso": "El ciclo y sus sesiones se borrarán definitivamente. Se recalcularán el estado del libro y los totales de lectura. Se conservarán los demás ciclos, las notas, las citas y los sellos ganados.",
       "confirmar": "Eliminar definitivamente",
       "feito": "Ciclo de lectura deshecho",
-      "desde": "Desde {inicio}"
+      "desde": "Desde {inicio}",
+      "ate": "Hasta {fim}",
+      "sem_datas": "Fechas no registradas",
+      "em_andamento_desde": "En curso desde {inicio}",
+      "comecou_em": "Empezó el {inicio}",
+      "terminou_em": "Terminó el {fim}",
+      "sem_inicio_fim": "Sin fecha de inicio/fin",
+      "sem_inicio": "Sin fecha de inicio",
+      "sem_fim": "Sin fecha de fin",
+      "apagar_curto": "Borrar",
+      "confirma_some": "¿Borrar esta lectura? Sus páginas y fechas se eliminan y no se puede deshacer.",
+      "confirma_fica": "Tus notas, citas e insignias se quedan.",
+      "confirma_volta_ler": "El libro vuelve a Por leer.",
+      "confirma_apagar": "Borrar lectura",
+      "apagando": "Borrando…"
     },
     "oferta": {
       "texto": "Para usar esta función hace falta tu aceptación. {o_que} va a Google (Gemini), que puede procesar los datos fuera de Brasil, solo para generar la respuesta. Google trata esos datos según sus propias reglas. Hay un límite de usos por día. Puedes retirar tu aceptación cuando quieras, en Ajustes.",
