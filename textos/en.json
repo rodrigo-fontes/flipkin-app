@@ -3498,7 +3498,9 @@
       "a_sku": "Cost by runner type (US dollars)",
       "a_ant": "Previous month: US$ {valor}",
       "a_vazio": "No data yet: the daily report has not run yet.",
-      "a_erro": "Could not read the GitHub Actions cost right now. Please try again later."
+      "a_erro": "Could not read the GitHub Actions cost right now. Please try again later.",
+      "p_erro": "Could not load the people list. Check your connection and tap Try again.",
+      "p_tentar": "Try again"
     },
     "recuo": {
       "pergunta": "Your e-reader is at {aparelho}%, but you marked {servidor}% in “{titulo}”. Keep {servidor}% or go back to {aparelho}%? Keeping deletes nothing; going back uses the e-reader position.",

@@ -3498,7 +3498,9 @@
       "a_sku": "Costo por tipo de máquina (dólares)",
       "a_ant": "Mes anterior: US$ {valor}",
       "a_vazio": "Aún sin datos: el informe diario todavía no se ejecutó.",
-      "a_erro": "No se pudo leer el costo de GitHub Actions ahora. Inténtalo de nuevo más tarde."
+      "a_erro": "No se pudo leer el costo de GitHub Actions ahora. Inténtalo de nuevo más tarde.",
+      "p_erro": "No pude cargar la lista de personas. Verifica tu conexión y toca Intentar de nuevo.",
+      "p_tentar": "Intentar de nuevo"
     },
     "recuo": {
       "pergunta": "Tu lector digital está en el {aparelho}%, pero marcaste el {servidor}% en «{titulo}». ¿Mantener el {servidor}% o volver al {aparelho}%? Mantener no borra nada; volver usa la posición del lector.",

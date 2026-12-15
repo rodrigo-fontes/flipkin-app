@@ -3498,7 +3498,9 @@
       "a_sku": "Custo por tipo de máquina (dólares)",
       "a_ant": "Mês anterior: US$ {valor}",
       "a_vazio": "Ainda sem dados: o relatório diário ainda não rodou.",
-      "a_erro": "Não deu para ler o custo do GitHub Actions agora. Tente de novo mais tarde."
+      "a_erro": "Não deu para ler o custo do GitHub Actions agora. Tente de novo mais tarde.",
+      "p_erro": "Não consegui carregar a lista de pessoas. Verifique a conexão e toque em Tentar de novo.",
+      "p_tentar": "Tentar de novo"
     },
     "recuo": {
       "pergunta": "O leitor digital está em {aparelho}%, mas você marcou {servidor}% em “{titulo}”. Manter {servidor}% ou voltar a {aparelho}%? Manter não apaga nada; voltar usa a posição do leitor.",

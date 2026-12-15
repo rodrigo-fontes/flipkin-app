@@ -1,24 +1,24 @@
 // FlipKin · painel do administrador (#652). Página só do dono: o servidor confere o e-mail (ação `admin`); aqui só desenha.
 // Usa a mesma sessão do app (entrar no app primeiro). Atualiza sozinho: ping a cada 10 s, o painel a cada 60 s.
-import { icoSecao } from './admin_icones.mjs?v=e7f6f4d';
-import * as C from './conta.js?v=e7f6f4d';
-import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=e7f6f4d';
-import { carregarTextos, t } from './textos.js?v=e7f6f4d';
-import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=e7f6f4d';
-import { dataCurta } from './convites_vis.mjs?v=e7f6f4d';
-import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=e7f6f4d';
-import { CODIGOS_PAIS } from './paises.mjs?v=e7f6f4d';
-import { TELAS } from './ajuda.mjs?v=e7f6f4d';
-import { carregarRevisoes } from './admin_revisao.js?v=e7f6f4d';
-import { usoActions } from './admin_actions.mjs?v=e7f6f4d';
-import { logoHtml } from '../marca/logo.mjs?v=e7f6f4d';
-import { secaoMarcaAdmin, baixarSvg, baixarPngDeSvg, copiarTexto, copiarHtmlRico, gerarPostCitacaoSvg, gerarPostNovidadeSvg, gerarPostStorySvg, gerarCartaoFrenteSvg, gerarCartaoVersoSvg, gerarAssinaturaHtml } from './admin_presskit.mjs?v=e7f6f4d';
+import { icoSecao } from './admin_icones.mjs?v=a9c5ea1';
+import * as C from './conta.js?v=a9c5ea1';
+import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=a9c5ea1';
+import { carregarTextos, t } from './textos.js?v=a9c5ea1';
+import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=a9c5ea1';
+import { dataCurta } from './convites_vis.mjs?v=a9c5ea1';
+import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=a9c5ea1';
+import { CODIGOS_PAIS } from './paises.mjs?v=a9c5ea1';
+import { TELAS } from './ajuda.mjs?v=a9c5ea1';
+import { carregarRevisoes } from './admin_revisao.js?v=a9c5ea1';
+import { usoActions } from './admin_actions.mjs?v=a9c5ea1';
+import { logoHtml } from '../marca/logo.mjs?v=a9c5ea1';
+import { secaoMarcaAdmin, baixarSvg, baixarPngDeSvg, copiarTexto, copiarHtmlRico, gerarPostCitacaoSvg, gerarPostNovidadeSvg, gerarPostStorySvg, gerarCartaoFrenteSvg, gerarCartaoVersoSvg, gerarAssinaturaHtml } from './admin_presskit.mjs?v=a9c5ea1';
 
 const $ = (s) => document.querySelector(s);
 $('#marca-logo').innerHTML = logoHtml('sem_lema', { lado: true });   // a mesma logo do app (#1066): nome inclinado e quatro barras
 const acesso = lerChave() || C.lerSessao();   // a mesma entrada do app: a chave do Telegram ou a sessão de e-mail
 if (acesso && acesso.sessao) acesso.renovar = () => C.renovar(acesso);
-const estado = { pessoasAberta: false, painel: null, gasto: null, pings: [], servidorMs: [], redeMs: [], authMs: [], pessoas: null, busca: '', pag: 0, erro: null,
+const estado = { pessoasAberta: false, painel: null, gasto: null, pings: [], servidorMs: [], redeMs: [], authMs: [], pessoas: null, pessoasErro: false, busca: '', pag: 0, erro: null,
   pais: { busca: '', obras: null, escolha: {}, aviso: '', carregando: false } };   // país do autor (#816)
 const POR_PAGINA = 25;
 const cv = { itens: [], total: 0, carregando: true, erro: false, semPermissao: false, email: '', nome: '', enviando: false, confirmar: false, msg: null, dialogo: null, agindoId: null, ajuda: false };   // convites (#1048)
@@ -35,6 +35,7 @@ const estadoMarca = {
 };
 
 const chamar = (valor) => painelAdmin(acesso, valor);
+const semAcesso = (e) => !!(e && (e.codigo === 'acao' || e.status === 403));
 const kpi = (rot, n, sub = '') => `<div class="cartao kpi"><p class="rot">${esc(rot)}</p><p class="n">${esc(n)}</p><p class="sub">${esc(sub)}</p></div>`;
 
 const cauda = (v) => (v.length ? v[v.length - 1] : null);
@@ -112,10 +113,12 @@ function pessoas() {
   const aberta = estado.pessoasAberta;
   const botao = `<button type="button" class="btn sec" id="pessoas-abrir" aria-expanded="${aberta ? 'true' : 'false'}" aria-controls="pessoas-lista">${esc(t(aberta ? 'app.adm.p_fechar' : 'app.adm.p_abrir', { n: num(total) }))}</button>`;
   if (!aberta) return `<section id="pessoas-sec"><h2>${icoSecao('pessoas')}${esc(t('app.adm.p_titulo'))}</h2>${botao}</section>`;
-  return `<section id="pessoas-sec"><h2>${icoSecao('pessoas')}${esc(t('app.adm.p_titulo'))}</h2><p>${botao}</p><div class="cartao" id="pessoas-lista"><div class="busca"><input type="search" id="busca" placeholder="${esc(t('app.adm.p_busca'))}" value="${esc(estado.busca)}" aria-label="${esc(t('app.adm.p_busca_aria'))}"><button class="btn sec" id="baixar">${esc(t('app.adm.p_baixar'))}</button></div>
-    <div class="rolagem"><table><thead><tr>${['pessoa', 'email', 'cadastro', 'acesso', 'lingua', 'livros', 'roteiros', 'leituras', 'ultima', 'telegram'].map((k) => `<th${['livros', 'roteiros', 'leituras'].includes(k) ? ' class="num"' : ''}>${esc(t('app.adm.p_h_' + k))}</th>`).join('')}</tr></thead>
+  const corpo = estado.pessoasErro
+    ? `<div class="aviso erro" role="alert"><p>${esc(t('app.adm.p_erro'))}</p><button type="button" class="btn" id="pessoas-tentar">${esc(t('app.adm.p_tentar'))}</button></div>`
+    : `<div class="rolagem"><table><thead><tr>${['pessoa', 'email', 'cadastro', 'acesso', 'lingua', 'livros', 'roteiros', 'leituras', 'ultima', 'telegram'].map((k) => `<th${['livros', 'roteiros', 'leituras'].includes(k) ? ' class="num"' : ''}>${esc(t('app.adm.p_h_' + k))}</th>`).join('')}</tr></thead>
     <tbody>${linhas || `<tr><td colspan="10" class="fraco">${esc(d ? t('app.adm.p_ninguem') : t('app.adm.carregando'))}</td></tr>`}</tbody></table></div>
-    <div class="pag"><span class="fraco">${total ? esc(t('app.adm.p_faixa', { de: num(de), ate: num(ate), total: num(total) })) : ''}</span><button class="btn discreto" id="ant" ${estado.pag ? '' : 'disabled'}>${esc(t('app.adm.p_ant'))}</button><button class="btn discreto" id="prox" ${ate < total ? '' : 'disabled'}>${esc(t('app.adm.p_prox'))}</button></div></div></section>`;
+    <div class="pag"><span class="fraco">${total ? esc(t('app.adm.p_faixa', { de: num(de), ate: num(ate), total: num(total) })) : ''}</span><button class="btn discreto" id="ant" ${estado.pag ? '' : 'disabled'}>${esc(t('app.adm.p_ant'))}</button><button class="btn discreto" id="prox" ${ate < total ? '' : 'disabled'}>${esc(t('app.adm.p_prox'))}</button></div>`;
+  return `<section id="pessoas-sec"><h2>${icoSecao('pessoas')}${esc(t('app.adm.p_titulo'))}</h2><p>${botao}</p><div class="cartao" id="pessoas-lista"><div class="busca"><input type="search" id="busca" placeholder="${esc(t('app.adm.p_busca'))}" value="${esc(estado.busca)}" aria-label="${esc(t('app.adm.p_busca_aria'))}"><button class="btn sec" id="baixar">${esc(t('app.adm.p_baixar'))}</button></div>${corpo}</div></section>`;
 }
 function desenhar() {
   const alvo = $('#conteudo'), foco = document.activeElement && document.activeElement.id, pos = document.activeElement && document.activeElement.selectionStart;
@@ -130,6 +133,7 @@ function desenhar() {
   if ($('#ant')) $('#ant').onclick = () => { estado.pag = Math.max(0, estado.pag - 1); carregarPessoas(); };
   if ($('#prox')) $('#prox').onclick = () => { estado.pag += 1; carregarPessoas(); };
   if ($('#baixar')) $('#baixar').onclick = baixar;
+  if ($('#pessoas-tentar')) $('#pessoas-tentar').onclick = () => carregarPessoas();
   if ($('#buscaObra')) $('#buscaObra').oninput = (e) => { clearTimeout(buscarObras.t); buscarObras.t = setTimeout(() => { estado.pais.busca = e.target.value; buscarObras(); }, 350); };
   for (const s of document.querySelectorAll('select[data-obra]')) s.onchange = () => { estado.pais.escolha[s.dataset.obra] = s.value; };
   for (const b of document.querySelectorAll('button[data-trocar]')) b.onclick = () => trocarPais(b.dataset.trocar);
@@ -140,7 +144,7 @@ async function buscarObras() {
   if (busca.length < 2) { ps.obras = null; ps.carregando = false; return desenhar(); }
   ps.carregando = true; desenhar();
   try { const r = await chamar({ secao: 'obras', busca, limite: 30 }); if (ps.busca.trim() === busca) { ps.obras = r.dados || []; ps.aviso = ''; } }
-  catch (e) { if (e && e.codigo === 'acao') return naoDono(); ps.aviso = t('app.adm.pa_erro_busca'); }
+  catch (e) { if (semAcesso(e)) return naoDono(); ps.aviso = t('app.adm.pa_erro_busca'); }
   ps.carregando = false; desenhar();
 }
 async function trocarPais(obra) {
@@ -156,7 +160,7 @@ async function trocarPais(obra) {
       if (o) { o.pais_autor = nomePaisPt(pais); o.pais_autor_fonte = 'admin'; }
       delete ps.escolha[obra];
     }
-  } catch (e) { if (e && e.codigo === 'acao') return naoDono(); ps.aviso = t('app.adm.pa_erro_trocar'); }
+  } catch (e) { if (semAcesso(e)) return naoDono(); ps.aviso = t('app.adm.pa_erro_trocar'); }
   desenhar();
 }
 // Convites (#1048): bloco próprio, redesenhado só por suas ações (o painel redesenha a página a cada 60 s e não pode apagar o que se digita aqui).
@@ -194,7 +198,7 @@ async function carregarConvites(mais) {
   try {
     const r = await convitesAdmin(acesso, { secao: 'listar', limite: POR_PAGINA_CONVITES, desloc: mais ? cv.itens.length : 0 });
     cv.itens = mais ? cv.itens.concat(r.itens || []) : (r.itens || []); cv.total = r.total || 0;
-  } catch (e) { if (e && e.codigo === 'acao') { cv.semPermissao = true; return naoDono(); } cv.erro = true; }
+  } catch (e) { if (semAcesso(e)) { cv.semPermissao = true; return naoDono(); } cv.erro = true; }
   cv.carregando = false; desenharConvites();
 }
 // #1609: a fila também se atualiza sozinha junto com os convites (a cada 25 s e ao voltar à aba); antes só ao abrir o painel ou em Atualizar,
@@ -255,7 +259,7 @@ async function enviarConvite(confirmar) {
     else if (r.erro === 'ja_convidado') { cv.msg = { erro: true, texto: t('convites_admin.ja_form', { data: dataCurta(r.enviado_em) }) }; cv.confirmar = true; }
     else if (r.erro === 'email' || r.erro === 'nome') cv.msg = { erro: true, campo: true, texto: t('convites_admin.invalido') };
     else cv.msg = { erro: true, texto: t('convites_admin.falha') };
-  } catch (e) { if (e && e.codigo === 'acao') { cv.semPermissao = true; cv.enviando = false; return naoDono(); } cv.msg = { erro: true, texto: t('convites_admin.falha') }; }
+  } catch (e) { if (semAcesso(e)) { cv.semPermissao = true; cv.enviando = false; return naoDono(); } cv.msg = { erro: true, texto: t('convites_admin.falha') }; }
   cv.enviando = false; desenharConvites();
   if (cv.confirmar) { const b = $('#cv-enviar'); if (b) b.focus(); }
 }
@@ -265,7 +269,7 @@ async function recarregarConvites(propagarErro = false) {
     const r = await convitesAdmin(acesso, { secao: 'listar', limite: n, desloc: 0 });
     cv.itens = r.itens || []; cv.total = r.total || 0;
   } catch (e) {
-    if (e && e.codigo === 'acao') { cv.semPermissao = true; naoDono(); }
+    if (e && (e.codigo === 'acao' || e.status === 403)) { cv.semPermissao = true; naoDono(); }
     if (propagarErro) throw e;
     /* a lista fica como estava */
   }
@@ -281,7 +285,7 @@ async function agirConvite(d) {
     if (!r.ok && r.erro !== 'cancelado') voltar();
     if (r.ok) cv.msg = { texto: t(d.tipo === 'reenviar' ? 'convites_admin.reenviado' : 'convites_admin.cancelado_ok', { email: d.email }) };
     else cv.msg = { erro: true, texto: t(r.erro === 'ja_criou' ? 'convites_admin.ja_criou' : r.erro === 'cancelado' ? 'convites_admin.ja_cancelado' : 'convites_admin.falha') };
-  } catch (e) { if (e && e.codigo === 'acao') { cv.semPermissao = true; return naoDono(); } voltar(); cv.msg = { erro: true, texto: t('convites_admin.falha') }; }
+  } catch (e) { if (e && (e.codigo === 'acao' || e.status === 403)) { cv.semPermissao = true; return naoDono(); } voltar(); cv.msg = { erro: true, texto: t('convites_admin.falha') }; }
   await recarregarConvites(); desenharConvites();
 }
 async function confirmarOuRecusarConvite(id, aceitar) {
@@ -303,7 +307,7 @@ async function confirmarOuRecusarConvite(id, aceitar) {
       cv.msg = { erro: true, texto: t(chave) };
     }
   } catch (e) {
-    if (e && e.codigo === 'acao') { cv.semPermissao = true; return naoDono(); }
+    if (e && (e.codigo === 'acao' || e.status === 403)) { cv.semPermissao = true; return naoDono(); }
     cv.msg = { erro: true, texto: t('convites_admin.falha') };
   }
   cv.agindoId = null;
@@ -341,7 +345,7 @@ async function ping(aquecimento = false) {   // aquecimento: a primeira medida p
     estado.pings.push(total); estado.servidorMs.push(r.banco_ms); estado.authMs.push(r.auth_ms);
     estado.redeMs.push(Math.max(0, total - r.servidor_ms)); estado.erro = r.frio ? t('app.adm.s_frio') : null;
   } catch (e) {
-    if (e && e.codigo === 'acao') return naoDono();
+    if (semAcesso(e)) return naoDono();
     if (aquecimento) return;
     estado.pings.push(NaN); estado.servidorMs.push(NaN); estado.authMs.push(NaN); estado.redeMs.push(NaN); estado.erro = t('app.adm.s_sem_resp');
   }
@@ -350,14 +354,15 @@ async function ping(aquecimento = false) {   // aquecimento: a primeira medida p
 }
 async function carregarPainel() {
   try { const r = await chamar({ secao: 'painel' }); estado.painel = r.dados; $('#atualizado').textContent = t('app.adm.s_atualizado', { hora: new Intl.DateTimeFormat('pt-BR', { timeStyle: 'medium', timeZone: 'America/Sao_Paulo' }).format(new Date()) }); }
-  catch (e) { if (e && e.codigo === 'acao') return naoDono(); estado.erro = t('app.adm.s_erro_painel'); }
+  catch (e) { if (semAcesso(e)) return naoDono(); estado.erro = t('app.adm.s_erro_painel'); }
   estado.gastoErro = false;
   try { estado.gasto = (await chamar({ secao: 'gasto_actions' })).dados; } catch { estado.gastoErro = true; /* o resto do painel segue */ }
   desenhar();
 }
 async function carregarPessoas() {
-  try { const r = await chamar({ secao: 'pessoas', busca: estado.busca || undefined, limite: POR_PAGINA, desloc: estado.pag * POR_PAGINA }); estado.pessoas = r.dados; }
-  catch (e) { if (e && e.codigo === 'acao') return naoDono(); }
+  estado.pessoasErro = false;
+  try { const r = await chamar({ secao: 'pessoas', busca: estado.busca || undefined, limite: POR_PAGINA, desloc: estado.pag * POR_PAGINA }); estado.pessoas = r.dados; estado.pessoasErro = false; }
+  catch (e) { if (semAcesso(e)) return naoDono(); estado.pessoasErro = true; }
   desenhar();
 }
 let parou = false;
