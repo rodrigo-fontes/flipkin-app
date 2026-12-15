@@ -1054,7 +1054,8 @@
       "novo": "Nuevo plan",
       "no_console": "Cartucho en la consola",
       "edicao_especial": "Edición especial",
-      "voltar_a_este": "Volver a este cartucho"
+      "voltar_a_este": "Volver a este cartucho",
+      "mudou_posicao": "El libro {titulo} ahora es el {pos}.º de {total}"
     },
     "novo": {
       "titulo": "Nuevo plan",
@@ -2361,7 +2362,7 @@
         },
         "r_livros": {
           "t": "Libros del plan",
-          "d": "La lista en orden de lectura, con las páginas de cada unidad y cuándo terminaste. Toca un libro para abrir su ficha y usa las flechas para subirlo o bajarlo."
+          "d": "La lista en orden de lectura, con las páginas de cada unidad y cuándo terminaste. Toca un libro para abrir su ficha y usa las flechas para subirlo o bajarlo; el libro movido se resalta un instante y el lector de pantalla anuncia su nuevo lugar."
         },
         "r_editar": {
           "t": "Editar plan",

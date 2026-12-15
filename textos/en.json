@@ -1054,7 +1054,8 @@
       "novo": "New plan",
       "no_console": "Cartridge inserted",
       "edicao_especial": "Special edition",
-      "voltar_a_este": "Back to this cartridge"
+      "voltar_a_este": "Back to this cartridge",
+      "mudou_posicao": "Book {titulo} is now number {pos} of {total}"
     },
     "novo": {
       "titulo": "New plan",
@@ -2361,7 +2362,7 @@
         },
         "r_livros": {
           "t": "Plan books",
-          "d": "The list in reading order, with each unit’s pages and when you finished. Tap a book to open its sheet and use the arrows to move it up or down."
+          "d": "The list in reading order, with each unit’s pages and when you finished. Tap a book to open its sheet and use the arrows to move it up or down; the moved book is briefly outlined and screen readers announce its new place."
         },
         "r_editar": {
           "t": "Edit plan",

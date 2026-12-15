@@ -1054,7 +1054,8 @@
       "novo": "Novo roteiro",
       "no_console": "Cartucho no console",
       "edicao_especial": "Edição especial",
-      "voltar_a_este": "Voltar a este cartucho"
+      "voltar_a_este": "Voltar a este cartucho",
+      "mudou_posicao": "Livro {titulo} agora é o {pos}º de {total}"
     },
     "novo": {
       "titulo": "Novo roteiro",
@@ -2361,7 +2362,7 @@
         },
         "r_livros": {
           "t": "Livros do roteiro",
-          "d": "A lista na ordem de leitura, com as páginas de cada unidade e quando você terminou. Toque num livro para abrir a ficha e use as setas para subir ou descer na ordem."
+          "d": "A lista na ordem de leitura, com as páginas de cada unidade e quando você terminou. Toque num livro para abrir a ficha e use as setas para subir ou descer na ordem; o livro movido fica contornado por um instante e o leitor de tela anuncia o novo lugar."
         },
         "r_editar": {
           "t": "Editar roteiro",

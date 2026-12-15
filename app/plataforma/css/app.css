@@ -1267,6 +1267,11 @@ blockquote.citacao p{margin:0}
 .mv{flex:none;width:44px;height:44px;border:0;border-radius:8px;background:rgba(255,255,255,.14);color:var(--lc);font-size:13px;padding:0;margin:0}
 .mv+.mv{margin-left:8px}
 .mv:disabled{opacity:.3}
+.mv:active:not(:disabled){background:rgba(255,255,255,.36)}
+.mv:focus-visible{outline:2px solid var(--az);outline-offset:2px}
+.item.mudou{outline:3px solid var(--am);outline-offset:-3px;border-radius:8px;animation:mv-destaque 1.2s ease-out forwards}
+@keyframes mv-destaque{0%,25%{outline-color:var(--am)}100%{outline-color:transparent}}
+@media (prefers-reduced-motion:reduce){.item.mudou{animation-timing-function:steps(1,end)}}
 .resumo-livro{margin:4px 0 0;display:flex;gap:6px;flex-wrap:wrap}
 .erro-campo{color:#ff9d8a}
 .novo-rodape{padding:12px max(var(--margem),env(safe-area-inset-right,0px)) 12px max(var(--margem),env(safe-area-inset-left,0px))}

@@ -1,31 +1,31 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=81a3421';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=81a3421';
-import * as D from './dados.js?v=81a3421';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=81a3421';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=81a3421';
-import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=81a3421';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=81a3421';
-import { animacoesLigadas } from './animacoes.mjs?v=81a3421';
-import { sonsLigados } from './sons.mjs?v=81a3421';
-import { esc } from './ui.js?v=81a3421';
-import { revisaoBloco } from './revisao.js?v=81a3421';
-import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=81a3421';
-export { cfFinoAberto } from './citacao_foto_tela.mjs?v=81a3421';
-import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=81a3421';
-import { avisoIaHtml, cfCabecalho, guiaHtml, iaContaHtml, iaAlertaHtml } from './citacao_foto_passos.mjs?v=81a3421';
-import { logoHtml } from '../marca/logo.mjs?v=81a3421';
-import { esperaTela } from './espera_tela.mjs?v=81a3421';
-import { corpoEstatisticas } from './estatisticas_tela.mjs?v=81a3421';
-import { cartaoMaioridade, caixaMaioridade } from './maioridade_perfil.mjs?v=81a3421';
-import { resumoEstatisticas } from './resumo_celular.mjs?v=81a3421';
-import { corpoNotas, corpoConquistas, corpoRetro } from './fliperama_tela.mjs?v=81a3421';
-import { menuMais } from './mais_menu.mjs?v=81a3421';
-import { buscaComMais, seletorFiltro, legendaCapa } from './estante_celular.mjs?v=81a3421';
-import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=81a3421';
-import { normalizarCor } from './cor_citacao.mjs?v=81a3421';
-import { seletorCorHtml } from './cor_citacao_tela.mjs?v=81a3421';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=9da0e0d';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=9da0e0d';
+import * as D from './dados.js?v=9da0e0d';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=9da0e0d';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=9da0e0d';
+import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=9da0e0d';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=9da0e0d';
+import { animacoesLigadas } from './animacoes.mjs?v=9da0e0d';
+import { sonsLigados } from './sons.mjs?v=9da0e0d';
+import { esc } from './ui.js?v=9da0e0d';
+import { revisaoBloco } from './revisao.js?v=9da0e0d';
+import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=9da0e0d';
+export { cfFinoAberto } from './citacao_foto_tela.mjs?v=9da0e0d';
+import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=9da0e0d';
+import { avisoIaHtml, cfCabecalho, guiaHtml, iaContaHtml, iaAlertaHtml } from './citacao_foto_passos.mjs?v=9da0e0d';
+import { logoHtml } from '../marca/logo.mjs?v=9da0e0d';
+import { esperaTela } from './espera_tela.mjs?v=9da0e0d';
+import { corpoEstatisticas } from './estatisticas_tela.mjs?v=9da0e0d';
+import { cartaoMaioridade, caixaMaioridade } from './maioridade_perfil.mjs?v=9da0e0d';
+import { resumoEstatisticas } from './resumo_celular.mjs?v=9da0e0d';
+import { corpoNotas, corpoConquistas, corpoRetro } from './fliperama_tela.mjs?v=9da0e0d';
+import { menuMais } from './mais_menu.mjs?v=9da0e0d';
+import { buscaComMais, seletorFiltro, legendaCapa } from './estante_celular.mjs?v=9da0e0d';
+import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=9da0e0d';
+import { normalizarCor } from './cor_citacao.mjs?v=9da0e0d';
+import { seletorCorHtml } from './cor_citacao_tela.mjs?v=9da0e0d';
 
 // #1324: o campo de data (ex.: "Quero terminar até") abre o seletor ao clique ou toque em qualquer ponto dele.
 // showPicker() pede o seletor nativo; sem ele (ou se o navegador recusar), o campo só ganha o foco, como antes. Rótulo e teclado não mudam.
@@ -39,14 +39,14 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const c = e.target && e.target.closest ? e.target.closest('input[type="date"].lcdin') : null;
   if (c && !c.disabled && !c.readOnly) abrirSeletorData(c);
 });
-import * as R from './roteiro_rascunho.mjs?v=81a3421';
-import { LUGAR_OK } from './falha_codigo.mjs?v=81a3421';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=81a3421';
-import { ESPECIES } from '../../pets/especies.mjs?v=81a3421';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=81a3421';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=81a3421';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=81a3421';
-import { VERSAO_APP } from './versoes.mjs?v=81a3421';
+import * as R from './roteiro_rascunho.mjs?v=9da0e0d';
+import { LUGAR_OK } from './falha_codigo.mjs?v=9da0e0d';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=9da0e0d';
+import { ESPECIES } from '../../pets/especies.mjs?v=9da0e0d';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=9da0e0d';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=9da0e0d';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=9da0e0d';
+import { VERSAO_APP } from './versoes.mjs?v=9da0e0d';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -873,9 +873,9 @@ export function roteiroTela(E, rotId, textos, recebidos = 0) {
     <div class="linha" style="gap:8px">${caixa(t('app.roteiro.termina'), p.previsao ? data(p.previsao) : r.cartucho.estado === 'concluido' ? t('app.roteiro.concluido') : '—', true)}${caixa(t(r.tipo === 'estudo' ? 'app.roteiro.prova' : 'app.roteiro.meta'), p.meta ? data(p.meta) : '—')}${caixa(t('app.roteiro.precisa'), p.necessarias ? t('unidades.paginas_por_dia', { n: num(Math.ceil(p.necessarias)) }) : '—')}</div>
     <div class="secoes">${D.secoes(r).map((s, k) => `<section class="cartao"><div class="linha secao"><span class="romano">${romanos[k] || k + 1}</span><span class="forte">${esc(s.nome || t('app.roteiro.livros'))}</span><span class="pct">${Math.round((s.lidas / (s.total || 1)) * 100)}%</span></div>
       <div class="barra fina"><i style="width:${Math.round((s.lidas / (s.total || 1)) * 100)}%"></i></div>
-      ${s.livros.map(({ l, i }) => `<div class="item ${l.status}"><span class="lombada" style="background:${corDe(l.livro_id)}"></span><button class="titulo-livro" data-acao="livro" data-arg="${l.livro_id}">${esc(l.titulo)}</button>${l.forma && l.forma !== 'livro' ? `<span class="rot">${esc(t('app.forma.' + l.forma))}</span>` : ''}
+      ${s.livros.map(({ l, i }) => `<div class="item ${l.status}" data-lid="${esc(l.livro_id)}"><span class="lombada" style="background:${corDe(l.livro_id)}"></span><button class="titulo-livro" data-acao="livro" data-arg="${l.livro_id}">${esc(l.titulo)}</button>${l.forma && l.forma !== 'livro' ? `<span class="rot">${esc(t('app.forma.' + l.forma))}</span>` : ''}
         ${l.pag_de ? `<span class="fraco">${esc(t('app.roteiro.intervalo', { de: num(l.pag_de), ate: num(l.pag_ate), lidas: num(l.lidas_int), total: num(l.total_int) }))}</span>` : ''}<span class="fraco">${l.status === 'lido' && l.fim ? esc(t('app.roteiro.lido_em', { mes: data(l.fim, 'mes') })) : l.status === 'lendo' ? Math.round(l.progresso * 100) + '%' : ''}</span>
-        ${l.status === 'a_ler' && r.cartucho.estado !== 'concluido' ? `<button class="mv" data-acao="mover" data-arg="${r.id}:${i}:-1" aria-label="${esc(t('app.novo.sobe', { titulo: l.titulo }))}">▲</button><button class="mv" data-acao="mover" data-arg="${r.id}:${i}:1" aria-label="${esc(t('app.novo.desce', { titulo: l.titulo }))}">▼</button>` : ''}
+        ${l.status === 'a_ler' && r.cartucho.estado !== 'concluido' ? `<button class="mv" data-mv="-1" data-acao="mover" data-arg="${r.id}:${i}:-1" aria-label="${esc(t('app.novo.sobe', { titulo: l.titulo }))}">▲</button><button class="mv" data-mv="1" data-acao="mover" data-arg="${r.id}:${i}:1" aria-label="${esc(t('app.novo.desce', { titulo: l.titulo }))}">▼</button>` : ''}
         <span class="check ${l.status === 'lido' ? 'ok' : ''}">${l.status === 'lido' ? '✓' : l.status === 'lendo' ? '▶' : ''}</span></div>`).join('')}</section>`).join('')}</div>
     ${E.fonte === 'banco' && r.tipo === 'estudo' || forma === 'web' || !r.cartucho.no_console ? `<div class="linha" style="gap:10px">${E.fonte === 'banco' && r.tipo === 'estudo' ? `<button class="btn sm sec" data-acao="revisao" data-arg="${r.id}">${esc(t('app.revisao.abrir'))}</button>` : ''}${forma === 'web' ? `<button class="btn sm sec" data-acao="editar_roteiro" data-arg="${r.id}">${esc(t('app.editor.editar'))}</button>` : ''}${!r.cartucho.no_console ? `<button class="btn sm" data-acao="instalar" data-arg="${r.id}" style="flex:1">${esc(t('app.roteiro.instalar'))}</button>` : ''}</div>` : ''}
     <div class="novo-roteiro-primario"><button class="btn cheio${!r.cartucho.no_console ? ' sec' : ''}" data-acao="novo">${esc(t('app.roteiro.novo'))}</button></div>
@@ -1077,8 +1077,8 @@ const listaDoRoteiro = (E, novo) => {
     ${novo.livros.some((l) => setas(l.id)) ? `<p class="fraco">${esc(t('app.novo.dica_ordem'))}</p>` : ''}
     ${gs.map((g, i) => `<section class="cartao grupo" data-sec="${esc(g.id)}"><div class="linha esp grupo-topo"><span class="rot amarelo">${esc(nomeSecao(g))}</span><span class="rot">${esc(t('app.novo.n_livros', { n: num(g.livros.length) }, g.livros.length))}</span>
         <button class="btn sm discreto" data-acao="n_sec_renomear" data-arg="${esc(g.id)}" aria-label="${esc(t('app.novo.sec_folha_renomear') + ': ' + nomeSecao(g))}">${esc(t('app.novo.sec_renomear'))}</button></div>
-      ${g.livros.length ? g.livros.map((l) => `<div class="item novo-item"><span class="lombada" style="background:${corDe(l.id)}"></span><span class="novo-tit"><b>${esc(l.titulo)}</b>${esc(paginasDe(l))}<span class="novo-links">${multi ? `<button class="btn sm sec" data-acao="n_mover_abrir" data-arg="${esc(l.id)}">${esc(t('app.novo.mover_para'))}</button>` : ''}<button class="btn sm destrutivo" data-acao="n_remover" data-arg="${esc(l.id)}" aria-label="${esc(t('app.novo.remover_livro', { titulo: l.titulo }))}">${esc(t('app.novo.remover'))}</button></span></span>
-        ${setas(l.id) ? `<button class="mv" data-acao="nmover" data-arg="${esc(l.id)}:-1" aria-label="${esc(t('app.novo.sobe', { titulo: l.titulo }))}" ${R.podeMover(novo, l.id, -1) ? '' : 'disabled'}>▲</button><button class="mv" data-acao="nmover" data-arg="${esc(l.id)}:1" aria-label="${esc(t('app.novo.desce', { titulo: l.titulo }))}" ${R.podeMover(novo, l.id, 1) ? '' : 'disabled'}>▼</button>` : ''}</div>`).join('')
+      ${g.livros.length ? g.livros.map((l) => `<div class="item novo-item" data-lid="${esc(l.id)}"><span class="lombada" style="background:${corDe(l.id)}"></span><span class="novo-tit"><b>${esc(l.titulo)}</b>${esc(paginasDe(l))}<span class="novo-links">${multi ? `<button class="btn sm sec" data-acao="n_mover_abrir" data-arg="${esc(l.id)}">${esc(t('app.novo.mover_para'))}</button>` : ''}<button class="btn sm destrutivo" data-acao="n_remover" data-arg="${esc(l.id)}" aria-label="${esc(t('app.novo.remover_livro', { titulo: l.titulo }))}">${esc(t('app.novo.remover'))}</button></span></span>
+        ${setas(l.id) ? `<button class="mv" data-mv="-1" data-acao="nmover" data-arg="${esc(l.id)}:-1" aria-label="${esc(t('app.novo.sobe', { titulo: l.titulo }))}" ${R.podeMover(novo, l.id, -1) ? '' : 'disabled'}>▲</button><button class="mv" data-mv="1" data-acao="nmover" data-arg="${esc(l.id)}:1" aria-label="${esc(t('app.novo.desce', { titulo: l.titulo }))}" ${R.podeMover(novo, l.id, 1) ? '' : 'disabled'}>▼</button>` : ''}</div>`).join('')
         : `<p class="fraco">${esc(t(multi ? 'app.novo.sec_vazia' : 'app.novo.vazio_roteiro'))}</p>`}
       <div class="linha grupo-pe"><button class="btn sm ${novo.livros.length || i ? 'sec' : 'cheio'}" data-acao="n_add_abrir" data-arg="${esc(g.id)}">${esc(t('app.novo.add_livro'))}</button>${multi && !g.livros.length ? `<button class="btn sm destrutivo" data-acao="n_sec_remover" data-arg="${esc(g.id)}">${esc(t('app.novo.sec_remover'))}</button>` : ''}</div></section>`).join('')}
     <button class="btn cheio discreto" data-acao="n_sec_nova">${esc(t('app.novo.sec_nova'))}</button>`;
