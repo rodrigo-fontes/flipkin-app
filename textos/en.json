@@ -1230,7 +1230,11 @@
       "f_roteiro_aria": "In the plan: only the countries of the books in your plans",
       "vazio_titulo": "No plan yet",
       "vazio_roteiro": "You do not have a plan yet. Create one to see its countries here. Standalone books stay under All time.",
-      "vazio_botao": "Create plan"
+      "vazio_botao": "Create plan",
+      "marcas": "Show on the map and passport",
+      "marca_lido_aria": "Read: show only countries of books you read (can combine with In the plan)",
+      "marca_roteiro_aria": "In the plan: show only countries of plan books not read yet (can combine with Read)",
+      "marca_vazio": "Nothing matches this mark. Tap the chip again to clear it."
     },
     "mais": {
       "titulo": "More",
@@ -2442,7 +2446,7 @@
         },
         "m_passaporte": {
           "t": "Passport",
-          "d": "A solid border marks a country with a finished book and a dashed border marks a country in the reading plan. Tap a country to see trips, days with logged reading, cities, and books. Each completed read counts as a trip, including rereads. Sessions on the same day count once. The author’s country determines the stamp. Cities are book settings and may be in a different country. Tap a book to open its details. Close the sheet with the X, by dragging the handle down, or by pressing Esc. If the author’s country is missing, add it in the book details in the Library. The list shows each book’s current status, and the stamp remains during a reread."
+          "d": "A solid border marks a country with a finished book and a dashed border marks a country in the reading plan. Tap a country to see trips, days with logged reading, cities, and books. Each completed read counts as a trip, including rereads. Sessions on the same day count once. The author’s country determines the stamp. Cities are book settings and may be in a different country. Tap a book to open its details. Close the sheet with the X, by dragging the handle down, or by pressing Esc. If the author’s country is missing, add it in the book details in the Library. The list shows each book’s current status, and the stamp remains during a reread. The READ and IN THE PLAN chips above the passport are filters: tap one, the other or both to see only those countries on the map and in the passport; with none selected, everything shows. Loose books only appear in ALL TIME."
         },
         "s_cartoes": {
           "t": "Totals",

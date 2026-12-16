@@ -1230,7 +1230,11 @@
       "f_roteiro_aria": "No roteiro: só os países dos livros dos seus roteiros",
       "vazio_titulo": "Sem roteiro ainda",
       "vazio_roteiro": "Você ainda não tem um roteiro. Crie um para ver aqui os países dele. Os livros avulsos continuam em Todos os tempos.",
-      "vazio_botao": "Criar roteiro"
+      "vazio_botao": "Criar roteiro",
+      "marcas": "Mostrar no mapa e no passaporte",
+      "marca_lido_aria": "Lido: mostrar só os países de livros lidos (pode combinar com No roteiro)",
+      "marca_roteiro_aria": "No roteiro: mostrar só os países de livros ainda não lidos dos roteiros (pode combinar com Lido)",
+      "marca_vazio": "Nada com essa marcação. Toque de novo no chip para desmarcar."
     },
     "mais": {
       "titulo": "Mais",
@@ -2442,7 +2446,7 @@
         },
         "m_passaporte": {
           "t": "Passaporte",
-          "d": "A borda contínua indica país com livro lido e a tracejada, país no roteiro. Toque num país para ver viagens, dias com leitura registrada, cidades e livros. Cada leitura concluída conta como uma viagem, inclusive releituras. Sessões no mesmo dia contam uma vez. O país do autor define o carimbo. As cidades são locais das obras e podem ficar em outro país. Toque no livro para abrir a ficha. Para fechar a folha, use o X, arraste a alça para baixo ou pressione Esc. Se faltar o país do autor, preencha-o na ficha do livro, na Biblioteca. A lista mostra a situação atual dos livros, e o carimbo continua valendo durante uma releitura."
+          "d": "A borda contínua indica país com livro lido e a tracejada, país no roteiro. Toque num país para ver viagens, dias com leitura registrada, cidades e livros. Cada leitura concluída conta como uma viagem, inclusive releituras. Sessões no mesmo dia contam uma vez. O país do autor define o carimbo. As cidades são locais das obras e podem ficar em outro país. Toque no livro para abrir a ficha. Para fechar a folha, use o X, arraste a alça para baixo ou pressione Esc. Se faltar o país do autor, preencha-o na ficha do livro, na Biblioteca. A lista mostra a situação atual dos livros, e o carimbo continua valendo durante uma releitura. Os chips LIDO e NO ROTEIRO, acima do passaporte, são filtros: marque um, outro ou os dois para ver só esses países no mapa e no passaporte; sem marca, aparece tudo. Livros avulsos só entram em TODOS OS TEMPOS."
         },
         "s_cartoes": {
           "t": "Totais",

@@ -1230,7 +1230,11 @@
       "f_roteiro_aria": "En el plan: solo los países de los libros de tus planes",
       "vazio_titulo": "Aún sin plan",
       "vazio_roteiro": "Todavía no tienes un plan. Crea uno para ver aquí sus países. Los libros sueltos siguen en Todos los tiempos.",
-      "vazio_botao": "Crear plan"
+      "vazio_botao": "Crear plan",
+      "marcas": "Mostrar en el mapa y el pasaporte",
+      "marca_lido_aria": "Leído: mostrar solo los países de libros leídos (se puede combinar con En el plan)",
+      "marca_roteiro_aria": "En el plan: mostrar solo los países de libros del plan aún no leídos (se puede combinar con Leído)",
+      "marca_vazio": "Nada con esta marca. Toca el chip otra vez para quitarla."
     },
     "mais": {
       "titulo": "Más",
@@ -2442,7 +2446,7 @@
         },
         "m_passaporte": {
           "t": "Pasaporte",
-          "d": "El borde continuo marca un país con un libro leído y el discontinuo, un país en el itinerario. Toca un país para ver los viajes, los días con lectura registrada, las ciudades y los libros. Cada lectura completada cuenta como un viaje, incluidas las relecturas. Las sesiones del mismo día cuentan una vez. El país del autor determina el sello. Las ciudades son lugares de las obras y pueden estar en otro país. Toca un libro para abrir su ficha. Cierra la hoja con la X, arrastrando el tirador hacia abajo o pulsando Esc. Si falta el país del autor, añádelo en la ficha del libro en la Biblioteca. La lista muestra el estado actual de cada libro y el sello se mantiene durante una relectura."
+          "d": "El borde continuo marca un país con un libro leído y el discontinuo, un país en el itinerario. Toca un país para ver los viajes, los días con lectura registrada, las ciudades y los libros. Cada lectura completada cuenta como un viaje, incluidas las relecturas. Las sesiones del mismo día cuentan una vez. El país del autor determina el sello. Las ciudades son lugares de las obras y pueden estar en otro país. Toca un libro para abrir su ficha. Cierra la hoja con la X, arrastrando el tirador hacia abajo o pulsando Esc. Si falta el país del autor, añádelo en la ficha del libro en la Biblioteca. La lista muestra el estado actual de cada libro y el sello se mantiene durante una relectura. Los chips LEÍDO y EN EL PLAN, sobre el pasaporte, son filtros: marca uno, otro o los dos para ver solo esos países en el mapa y el pasaporte; sin marca se muestra todo. Los libros sueltos solo entran en TODOS LOS TIEMPOS."
         },
         "s_cartoes": {
           "t": "Totales",

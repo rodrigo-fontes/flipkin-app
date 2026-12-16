@@ -1,18 +1,18 @@
 // FlipKin · painel do administrador (#652). Página só do dono: o servidor confere o e-mail (ação `admin`); aqui só desenha.
 // Usa a mesma sessão do app (entrar no app primeiro). Atualiza sozinho: ping a cada 10 s, o painel a cada 60 s.
-import { icoSecao } from './admin_icones.mjs?v=f7d038f';
-import * as C from './conta.js?v=f7d038f';
-import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=f7d038f';
-import { carregarTextos, t } from './textos.js?v=f7d038f';
-import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=f7d038f';
-import { dataCurta } from './convites_vis.mjs?v=f7d038f';
-import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=f7d038f';
-import { CODIGOS_PAIS } from './paises.mjs?v=f7d038f';
-import { TELAS } from './ajuda.mjs?v=f7d038f';
-import { carregarRevisoes } from './admin_revisao.js?v=f7d038f';
-import { usoActions } from './admin_actions.mjs?v=f7d038f';
-import { logoHtml } from '../marca/logo.mjs?v=f7d038f';
-import { secaoMarcaAdmin, baixarSvg, baixarPngDeSvg, copiarTexto, copiarHtmlRico, gerarPostCitacaoSvg, gerarPostNovidadeSvg, gerarPostStorySvg, gerarCartaoFrenteSvg, gerarCartaoVersoSvg, gerarAssinaturaHtml } from './admin_presskit.mjs?v=f7d038f';
+import { icoSecao } from './admin_icones.mjs?v=cfe802c';
+import * as C from './conta.js?v=cfe802c';
+import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=cfe802c';
+import { carregarTextos, t } from './textos.js?v=cfe802c';
+import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=cfe802c';
+import { dataCurta } from './convites_vis.mjs?v=cfe802c';
+import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=cfe802c';
+import { CODIGOS_PAIS } from './paises.mjs?v=cfe802c';
+import { TELAS } from './ajuda.mjs?v=cfe802c';
+import { carregarRevisoes } from './admin_revisao.js?v=cfe802c';
+import { usoActions } from './admin_actions.mjs?v=cfe802c';
+import { logoHtml } from '../marca/logo.mjs?v=cfe802c';
+import { secaoMarcaAdmin, baixarSvg, baixarPngDeSvg, copiarTexto, copiarHtmlRico, gerarPostCitacaoSvg, gerarPostNovidadeSvg, gerarPostStorySvg, gerarCartaoFrenteSvg, gerarCartaoVersoSvg, gerarAssinaturaHtml } from './admin_presskit.mjs?v=cfe802c';
 
 const $ = (s) => document.querySelector(s);
 $('#marca-logo').innerHTML = logoHtml('sem_lema', { lado: true });   // a mesma logo do app (#1066): nome inclinado e quatro barras

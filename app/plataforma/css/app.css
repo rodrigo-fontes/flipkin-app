@@ -2081,3 +2081,11 @@ body.web .miolo.painel>.convite .mini-lcd{width:66px;height:48px}
   .papel{transform:none}
 }
 @media (prefers-reduced-motion:reduce){.papel,.chip,.estrela{transition:none;animation:none}}
+
+/* Mapa (#1734): LIDO e NO ROTEIRO como chips de filtro acima do passaporte */
+.mapa-marcas{margin:0 0 8px}
+.chip-marca{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;font-size:11px}
+.chip-marca i{box-sizing:border-box;width:12px;height:12px;border-radius:3px;border:2px solid #7be0a4;flex:none}
+.chip-marca-roteiro i{border:2px dashed var(--lc)}
+.chip-marca:focus-visible{outline:2px solid var(--am);outline-offset:2px}
+.mapa-nada{margin:0 0 8px}
