@@ -2,15 +2,15 @@
 // e depois, já com a conta, 5 primeiro roteiro, 6 meta do ano, 7 Telegram e 8 pronto. Cada passo pode ser pulado e o assistente retoma de onde parou.
 // A conta só nasce por e-mail ou Google; o Telegram nunca cria conta: é ligado aqui no passo 7 (ou depois, em Ajustes).
 // O [?] de cada passo acende, um a um, os elementos marcados com data-alvo, com a mesma dica retrô do passeio (tutorial.js).
-import { esc } from './ui.js?v=0c6a088';
-import { icone, ICONE_TG } from './telas.js?v=0c6a088';
+import { esc } from './ui.js?v=1ac7c41';
+import { icone, ICONE_TG } from './telas.js?v=1ac7c41';
 
 export const TOTAL = 8;
 const CHAVE = 'flipkin.assistente', DESTINO = 'flipkin.assistente_destino', CANCELADO = 'flipkin.assistente_cancelado';
 
 // Quais elementos (data-alvo) cada passo explica, na ordem em que acendem. Os textos: app.assistente.ajuda.<alvo>.t e .d
 export const ALVOS_DO_PASSO = {
-  1: ['entrar_google', 'entrar_modo', 'entrar_email'], 2: ['nome', 'apelido', 'sugestoes', 'lingua', 'idade', 'continuar'], 3: ['pet'], 4: ['termos'],
+  1: ['entrar_email', 'entrar_google', 'entrar_senha', 'entrar_criar', 'esqueci_email'], 2: ['nome', 'apelido', 'sugestoes', 'lingua', 'idade', 'continuar'], 3: ['pet'], 4: ['termos'],
   5: ['roteiro', 'importar'], 6: ['meta'], 7: ['telegram'], 8: ['pronto'],
 };
 

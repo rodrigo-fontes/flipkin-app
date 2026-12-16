@@ -2,7 +2,7 @@
 // token de uso único no fragmento do endereço (#entrar=…), o app o troca por uma sessão (função `conta`) e a guarda só neste
 // aparelho. O bot e o app se ligam por um botão: o app pede um código curto (função `vinculo`) e abre o Telegram com ele.
 // Tudo aqui é puro: o `fetch` e o armazenamento entram como argumento, para testar sem rede.
-import { BANCOS } from './banco.js?v=0c6a088';
+import { BANCOS } from './banco.js?v=1ac7c41';
 
 const SESSAO = 'flipkin.sessao', QUAL = 'flipkin.banco', VINCULAR = 'flipkin.vincular';
 const LINGUAS = ['pt', 'en', 'es'];
@@ -11,13 +11,19 @@ const erro = (codigo, status) => Object.assign(new Error('conta'), { codigo, sta
 
 // O que o endereço traz: o token do e-mail (#entrar=…&tipo=…&l=pt&b=teste) e o código do botão do bot (?vincular=…).
 export function lerLink(local = globalThis.location) {
-  const r = { entrar: null, vincularEmail: null, vincular: null, telegram: null, google: null, banco: null, cartucho: null };
+  const r = { entrar: null, naoFui: null, vincularEmail: null, vincular: null, telegram: null, google: null, banco: null, cartucho: null };
   try {
     const h = new URLSearchParams(String(local.hash || '').replace(/^#/, ''));
     const token = h.get('entrar'), tipo = h.get('tipo'), l = h.get('l'), b = h.get('b');
     if (token && /^[A-Za-z0-9_-]{16,200}$/.test(token) && ['magiclink', 'signup', 'email'].includes(tipo)) {
       r.entrar = { token, tipo, lingua: LINGUAS.includes(l) ? l : null, banco: BANCOS[b] ? b : null };
     }
+    // Link de nova senha (#1727): #recuperar=<token>; vira uma entrada com tipo 'recovery', e o app abre a folha de nova senha.
+    const rec = h.get('recuperar');
+    if (rec && /^[A-Za-z0-9_-]{16,200}$/.test(rec)) r.entrar = { token: rec, tipo: 'recovery', recuperar: true, lingua: LINGUAS.includes(l) ? l : null, banco: BANCOS[b] ? b : null };
+    // Botão "Não fui eu" do aviso de troca de senha (#1727): token assinado pelo servidor.
+    const nf = h.get('nao_fui');
+    if (nf && /^[A-Za-z0-9_-]{20,300}\.[A-Za-z0-9_-]{40,50}$/.test(nf)) r.naoFui = { token: nf, lingua: LINGUAS.includes(l) ? l : null, banco: BANCOS[b] ? b : null };
     const ve = h.get('vincular_email');                      // link de confirmação do e-mail novo (#626): token assinado pelo servidor
     if (ve && /^[A-Za-z0-9_-]{20,900}\.[A-Za-z0-9_-]{20,100}$/.test(ve)) r.vincularEmail = ve;
     // Voltou do login com Google: o Supabase devolve a sessão no fragmento (#access_token=…&refresh_token=…&expires_at=…).
@@ -93,7 +99,21 @@ export const conviteAbriu = (banco, codigo, buscar = globalThis.fetch) => chamar
 // Devolve o estado: 'ligado' (mesmo e-mail do convite), 'aguardando' (outro e-mail: o dono precisa confirmar no painel, #1254) ou 'nada' (convite vencido, usado ou cancelado).
 export const conviteLigar = (acesso, codigo, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'conta', { acao: 'convite_ligar', codigo }, buscar, armazem).then((d) => (d && (d.estado === 'ligado' || d.estado === 'aguardando') ? d.estado : 'nada'));
 // Definir ou trocar a senha (#1254): só com sessão. O servidor confere de novo a regra e a senha vazada (sem bloquear se o serviço cair). Resolve { ok, verificacao }; erros em e.codigo.
-export const senhaDefinir = (acesso, senha, atual, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'conta', { acao: 'senha_definir', senha, ...(atual ? { senha_atual: atual } : {}) }, buscar, armazem);
+// sairOutros (#1727): encerra as outras sessões da conta depois de trocar (marcado por padrão na recuperação; desmarcado em "Criar senha").
+// atual (#1728): a senha atual, quando a troca pede. sairOutros (#1727) vem depois de buscar e armazem.
+export const senhaDefinir = (acesso, senha, atual, buscar = globalThis.fetch, armazem = globalThis.localStorage, sairOutros = false) => comSessao(acesso, 'conta', { acao: 'senha_definir', senha, ...(atual ? { senha_atual: atual } : {}), sair_outros: sairOutros === true }, buscar, armazem);
+// Esqueci minha senha (#1727): o link vai por e-mail; a resposta é sempre a mesma, exista ou não a conta.
+export const pedirSenhaLink = (email, lingua, banco = 'teste', buscar = globalThis.fetch) => chamar(banco, 'conta', { acao: 'senha_pedir', email: String(email || '').trim(), lingua }, null, buscar).then(() => true);
+// Entrada com senha (#1727). Erros em e.codigo: 'senha' (e-mail ou senha errados, sem dizer qual) ou 'limite' (muitas tentativas).
+export async function entrarComSenha({ email, senha, banco }, buscar = globalThis.fetch, armazem = globalThis.localStorage) {
+  const d = await chamar(banco || 'teste', 'conta', { acao: 'entrar_senha', email: String(email || '').trim(), senha }, null, buscar);
+  return { acesso: guardarSessao(d.sessao, banco || 'teste', armazem), pessoa: d.pessoa };
+}
+// Criar conta com e-mail e senha (#1727). A resposta é sempre a mesma (não diz se o e-mail já tem conta); o link ou o aviso vai por e-mail.
+// Erros em e.codigo: a regra da senha ('curta', 'longa', 'igual_email', 'comum', 'vazada') ou 'limite'.
+export const cadastrarComSenha = ({ email, senha, lingua, banco }, buscar = globalThis.fetch) => chamar(banco || 'teste', 'conta', { acao: 'cadastrar_senha', email: String(email || '').trim(), senha, lingua: lingua || 'pt' }, null, buscar).then(() => true);
+// "Não fui eu" (#1727): encerra todas as sessões da conta e manda um link novo de senha ao e-mail dela.
+export const naoFuiEu = ({ token, banco, lingua }, buscar = globalThis.fetch) => chamar(banco || 'teste', 'conta', { acao: 'senha_nao_fui', token, lingua: lingua || 'pt' }, null, buscar).then(() => true);
 // 1. A pessoa digita o e-mail: o link vai por e-mail. A resposta é sempre a mesma (não diz se a conta existe).
 export const pedirLink = (email, lingua, banco = 'teste', buscar = globalThis.fetch) => chamar(banco, 'conta', { acao: 'entrar', email: String(email || '').trim(), lingua }, null, buscar).then(() => true);
 // 2. Ela toca no link: o app troca o token por uma sessão. Devolve { acesso, pessoa } (pessoa null = ainda falta o cadastro).

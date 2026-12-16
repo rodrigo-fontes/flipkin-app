@@ -1756,13 +1756,9 @@
           "t": "Entrar con Google",
           "d": "La forma más rápida: un toque y tu cuenta queda creada. Elige tu cuenta de Google y vuelve aquí."
         },
-        "entrar_modo": {
-          "t": "Entrar o crear cuenta",
-          "d": "¿Ya tienes cuenta? Entra con Google o con el enlace del correo. ¿Eres nuevo? Toca Crear cuenta: es el mismo camino y la cuenta se crea la primera vez. Vuelve a tocar para regresar a Entrar."
-        },
         "entrar_email": {
           "t": "Entrar con el e-mail",
-          "d": "Escribe tu e-mail y toca Enviar enlace. El enlace llega enseguida; al tocarlo se crea la cuenta, sin contraseña."
+          "d": "Escribe tu correo y toca Continuar. En la pantalla siguiente escribes la contraseña, o creas la cuenta si es la primera vez."
         },
         "nome": {
           "t": "Cómo llamarte",
@@ -1803,6 +1799,18 @@
         "pronto": {
           "t": "Lo que armaste",
           "d": "Un resumen de lo que quedó listo y de lo que quedó para después. Todo sigue disponible en el menú en cualquier momento."
+        },
+        "entrar_senha": {
+          "t": "Entrar con contraseña",
+          "d": "Escribe la contraseña de tu cuenta. ¿La olvidaste? Toca Olvidé mi contraseña y enviamos un enlace que vale 1 hora. Tras muchos intentos fallidos, la contraseña se pausa un tiempo: entra con Google o crea una contraseña nueva."
+        },
+        "esqueci_email": {
+          "t": "Enlace de nueva contraseña",
+          "d": "Escribe el correo de la cuenta. El enlace llega por correo, vale 1 hora y funciona una vez. Al tocarlo, la app pide la nueva contraseña y, por defecto, cierra la cuenta en los otros dispositivos. La respuesta es siempre la misma, para que nadie descubra quién tiene cuenta."
+        },
+        "entrar_criar": {
+          "t": "Crear cuenta",
+          "d": "¿Eres nueva aquí? Elige una contraseña de 12 caracteres o más y toca Crear cuenta. Enviamos un correo para confirmar; la cuenta solo vale después de tocar el enlace."
         }
       },
       "espera_aviso": "El asistente esperará (paso {n} de {total}). Para volver, toca el botón Asistente en la parte de abajo de la pantalla.",
@@ -1820,13 +1828,10 @@
       "chamada": "La app que te hace leer más.",
       "sub": "Biblioteca, planes, metas, mapamundi y mural de citas. ¿Quieres más? Enciende la mascota.",
       "email": "CORREO ELECTRÓNICO",
-      "receber_link": "Enviar enlace a mi correo",
       "google": "Continuar con Google",
-      "google_falhou": "No se pudo entrar con Google. Inténtalo de nuevo o usa el enlace por correo.",
+      "google_falhou": "No se pudo entrar con Google. Inténtalo de nuevo o entra con correo y contraseña.",
       "sessao_caiu": "Tu sesión terminó. Entra de nuevo: tu mascota y tus libros están guardados.",
       "ver_exemplo": "Solo mirar la app de ejemplo, sin cuenta",
-      "link_enviado": "Te enviamos un enlace al correo. Ábrelo en el móvil para entrar.",
-      "link_erro": "No pude enviar el enlace ahora. Revisa el correo e inténtalo de nuevo.",
       "link_velho": "Ese enlace venció o ya se usó. Pide uno nuevo con tu correo.",
       "entrando": "Entrando…",
       "entrou": "¡Listo, ya entraste!",
@@ -1861,13 +1866,9 @@
       "apelido_em_uso_depois": "El nombre {nome} ya está en uso. Elige otro en Mi perfil.",
       "comecar": "Crear mi cuenta",
       "ou": "o",
-      "email_ajuda": "Recibes un enlace por correo. Tócalo para entrar; si es la primera vez, la cuenta se crea al instante.",
       "entrar_titulo": "Entrar a FlipKin",
-      "entrar_sub": "Bienvenido de vuelta. Entra para seguir donde lo dejaste.",
+      "entrar_sub": "Escribe tu correo para entrar o crear tu cuenta.",
       "google_criar": "Crear cuenta con Google",
-      "criar_conta": "Crear cuenta",
-      "ja_tenho": "Ya tengo cuenta · Entrar",
-      "receber_link_criar": "Enviar enlace para crear mi cuenta",
       "carregando": {
         "rotulo": "Creando tu cuenta",
         "pet_t": "Tu consola está en camino",
@@ -1882,7 +1883,8 @@
         "recarregar": "Recargar la página"
       },
       "google_sem_verificar": "Google no confirmó este correo, así que no entramos en la cuenta ni creamos una nueva con él.",
-      "google_sem_verificar_ajuda": "Por seguridad, Google solo entra en la cuenta del mismo correo cuando el propio Google confirma que el correo es tuyo. Pide el enlace por correo aquí abajo: entra en tu cuenta, o crea una, sin contraseña."
+      "google_sem_verificar_ajuda": "Por seguridad, Google solo entra en la cuenta del mismo correo cuando el propio Google confirma que el correo es tuyo. Escribe el correo aquí abajo y entra con tu contraseña, o crea una cuenta con él.",
+      "continuar": "Continuar"
     },
     "banco": {
       "falhou": "No pude leer tu cuenta ahora. Mostrando los últimos datos de este dispositivo.",
@@ -2672,7 +2674,7 @@
         },
         "f_senha": {
           "t": "Contraseña",
-          "d": "En Mi perfil, toca Definir contraseña (o Cambiar contraseña). La contraseña necesita 12 caracteres o más y el medidor debe llegar a Buena; mientras no llegue, Guardar queda apagado y el texto bajo el medidor dice qué falta (rojo: corta o rechazada; ámbar: aceptable, alarga la frase). Toca Mostrar, dentro del campo, para ver lo que escribiste. No hacen falta símbolos: una frase larga sirve. La app revisa en tu aparato; el servidor además comprueba si se filtró, sin guardar ni mostrar nunca la contraseña. La contraseña es opcional: el enlace por correo y Google siguen funcionando. Para cambiar una contraseña que ya existe, la app pide también la actual (no hace falta si entraste hace menos de 10 minutos)."
+          "d": "En Mi perfil, toca Definir contraseña (o Cambiar contraseña). La contraseña necesita 12 caracteres o más y el medidor debe llegar a Buena; mientras no llegue, Guardar queda apagado y el texto bajo el medidor dice qué falta (rojo: corta o rechazada; ámbar: aceptable, alarga la frase). Toca Mostrar, dentro del campo, para ver lo que escribiste. No hacen falta símbolos: una frase larga sirve. La app revisa en tu aparato; el servidor además comprueba si se filtró, sin guardar ni mostrar nunca la contraseña. Si entras con Google, no necesitas contraseña. Cerrar sesión en otros dispositivos cierra la cuenta en los otros dispositivos al guardar (viene marcado cuando llegas por el enlace de nueva contraseña). Tras cada cambio, llega a tu correo un aviso con el botón No fui yo, que cierra todas las sesiones y envía un enlace nuevo. ¿Olvidaste la contraseña? En la entrada, toca Olvidé mi contraseña. Para cambiar una contraseña que ya existe, la app pide también la actual (no hace falta si entraste hace menos de 10 minutos)."
         },
         "ad_painel": {
           "t": "Pestaña Panel",
@@ -3221,9 +3223,43 @@
       "erro_curta": "Muy corta: usa 12 caracteres o más.",
       "erro_geral": "No se pudo guardar ahora. Inténtalo en un momento.",
       "salvando": "Guardando…",
+      "entrar_rotulo": "Contraseña",
+      "entrar": "Entrar",
+      "entrando": "Entrando…",
+      "entrar_vazia": "Escribe tu contraseña.",
+      "entrar_errada": "Correo o contraseña incorrectos. Inténtalo de nuevo o toca Olvidé mi contraseña.",
+      "limite_entrar": "Demasiados intentos con contraseña. Espera un poco, entra con Google o crea una contraseña nueva en Olvidé mi contraseña.",
+      "esqueci": "Olvidé mi contraseña",
+      "esqueci_titulo": "¿Olvidaste tu contraseña?",
+      "esqueci_sub": "Escribe el correo de tu cuenta. Te enviamos un enlace para crear una contraseña nueva.",
+      "esqueci_enviar": "Enviar enlace",
+      "esqueci_enviando": "Enviando…",
+      "esqueci_enviado": "Si este correo tiene una cuenta, enviamos un enlace. Revisa también el spam.",
+      "esqueci_validade": "El enlace vale 1 hora y funciona una sola vez. Si pides otro, el anterior deja de valer.",
+      "voltar_entrada": "Volver a la entrada",
+      "nova_titulo": "Crea una nueva contraseña",
+      "sair_outros": "Cerrar sesión en otros dispositivos",
+      "sair_outros_ajuda": "Marcado, quien tenga tu cuenta abierta en otro dispositivo sale en el acto. Este dispositivo sigue con la sesión abierta.",
+      "naofui_ok": "Listo: cerramos la sesión en todos los dispositivos y la contraseña que se cambió ya no vale. Te enviamos un enlace al correo para crear una contraseña nueva.",
+      "naofui_velho": "Este enlace de “No fui yo” venció o no vale. Entra y cambia la contraseña, o pide un enlace en Olvidé mi contraseña.",
+      "limite_google": "Entrar con Google",
+      "esqueci_erro": "No pudimos enviarlo ahora. Inténtalo de nuevo en un momento.",
+      "sair_outros_falhou": "Contraseña guardada, pero no pudimos cerrar la sesión en los otros dispositivos ahora. Inténtalo de nuevo en un momento.",
+      "digite_titulo": "Escribe tu contraseña",
+      "trocar_email": "Cambiar",
+      "criar_abrir": "¿Primera vez? Crear cuenta con este correo",
+      "criar_titulo": "Crea tu cuenta",
+      "criar_sub": "Elige una contraseña para entrar con este correo. Usa 12 caracteres o más; una frase larga vale más que los símbolos.",
+      "criar": "Crear cuenta",
+      "criando": "Creando…",
+      "criar_voltar": "Ya tengo contraseña · Entrar",
+      "verifique_titulo": "Revisa tu correo",
+      "verifique_texto": "Enviamos un mensaje a {email} con el siguiente paso. Si es una cuenta nueva, toca el enlace para confirmar (vale 1 hora) y después confirma la contraseña. ¿No llegó en unos minutos? Revisa el spam.",
       "atual": "Contraseña actual",
-      "erro_atual_pedir": "Vuelve a entrar para cambiar la contraseña: sal y entra con el enlace del correo. Si recuerdas la actual, escríbela arriba.",
-      "erro_atual_errada": "La contraseña actual no es correcta."
+      "erro_atual_pedir": "Vuelve a entrar para cambiar la contraseña: sal y entra otra vez (o usa Olvidé mi contraseña). Si recuerdas la contraseña actual, escríbela arriba.",
+      "erro_atual_errada": "La contraseña actual no es correcta.",
+      "cadastro_titulo": "Elige tu contraseña",
+      "cadastro_explica": "Correo confirmado. Ahora elige la contraseña de esta cuenta (puedes repetir la que escribiste al pedirla). Solo esta vale para entrar."
     },
     "convite": {
       "aguardando_t": "Invitación esperando confirmación",

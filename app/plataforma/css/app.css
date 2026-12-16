@@ -1452,6 +1452,7 @@ main#tela>.novo-rodape{margin-top:auto}
    passam a ser usados no JS no passo 2; .perigo (vermelho cheio) so na confirmacao. */
 .btn.sec{background:rgba(143,130,255,.24);color:#fff;border:2px solid var(--lilas);box-shadow:none}
 .btn.discreto{background:transparent;color:var(--lc);border:0;box-shadow:none;padding:0 10px}
+.btn.discreto.elo-am{color:var(--am);text-decoration:underline;text-decoration-color:var(--am);text-underline-offset:4px;min-height:44px}   /* #1727: links "Esqueci minha senha" e "Primeira vez? Criar conta" sublinhados em amarelo (--am) */
 .btn.destrutivo{background:transparent;color:var(--coral-claro);border:2px solid var(--coral-claro);box-shadow:none}
 .btn.partilhar{background:#0a6ea8;color:#fff;box-shadow:3px 3px 0 #064467;min-height:44px;min-width:44px;white-space:normal}
 .btn.partilhar.sm{font-size:11px}
@@ -1729,6 +1730,10 @@ nav.abas .selo-pilhas svg{width:10px;height:10px}
 .busca input{min-height:45px;box-sizing:border-box}
 label.linha input[type=checkbox]{width:22px;height:22px;margin:11px;transform:scale(2);flex:none}
 label.linha a{display:inline-block;min-height:44px;line-height:44px;box-sizing:border-box}
+/* "Sair dos outros aparelhos" (#1727): a linha inteira é a área de toque, com 44 px de altura */
+.campo-check{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.campo-check input[type=checkbox]{width:22px;height:22px;margin:11px;flex:none}
+[data-aviso-senha] .btn{margin-top:8px}
 details>summary{min-height:44px;box-sizing:border-box;display:flex;align-items:center}
 .item>button{min-height:44px;display:flex;align-items:center;text-align:left}
 .item>button[data-acao^="mover:"]{flex:none;min-width:45px;justify-content:center}

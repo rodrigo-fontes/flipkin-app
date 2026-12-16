@@ -1756,13 +1756,9 @@
           "t": "Sign in with Google",
           "d": "The fastest way: one tap and your account is created. Pick your Google account and come back here."
         },
-        "entrar_modo": {
-          "t": "Sign in or create account",
-          "d": "Already have an account? Sign in with Google or the email link. New here? Tap Create account: it is the same path, and the account is made the first time. Tap again to go back to Sign in."
-        },
         "entrar_email": {
           "t": "Sign in with e-mail",
-          "d": "Type your e-mail and tap Send link. The link arrives right away; tapping it creates your account, no password."
+          "d": "Write your email and tap Continue. On the next screen you type your password, or create the account if it’s your first time."
         },
         "nome": {
           "t": "What to call you",
@@ -1803,6 +1799,18 @@
         "pronto": {
           "t": "What you set up",
           "d": "A summary of what is ready and what was left for later. All of it stays available in the menu any time."
+        },
+        "entrar_senha": {
+          "t": "Sign in with password",
+          "d": "Type your account password. Forgot it? Tap Forgot my password and we send a link valid for 1 hour. After many wrong tries, the password pauses for a while: sign in with Google or create a new password."
+        },
+        "esqueci_email": {
+          "t": "New password link",
+          "d": "Type your account email. The link arrives by email, is valid for 1 hour and works once. When you tap it, the app asks for the new password and, by default, signs the account out of other devices. The answer is always the same, so nobody can find out who has an account."
+        },
+        "entrar_criar": {
+          "t": "Create an account",
+          "d": "New here? Choose a password of 12 characters or more and tap Create account. We send an email to confirm; the account only becomes active after you tap the link."
         }
       },
       "espera_aviso": "The assistant will wait (step {n} of {total}). To go back, tap the Assistant button at the bottom of the screen.",
@@ -1820,13 +1828,10 @@
       "chamada": "The app that gets you reading more.",
       "sub": "Library, plans, goals, world map and a quote wall. Want more? Switch on the little pet.",
       "email": "E-MAIL",
-      "receber_link": "Email me a sign-in link",
       "google": "Continue with Google",
-      "google_falhou": "Could not sign in with Google. Try again or use the e-mail link.",
+      "google_falhou": "Could not sign in with Google. Try again or sign in with email and password.",
       "sessao_caiu": "Your session ended. Sign in again: your pet and your books are safe.",
       "ver_exemplo": "Just look at the example app, no account",
-      "link_enviado": "We sent a link to your email. Open it on your phone to sign in.",
-      "link_erro": "I couldn’t send the link right now. Check your email and try again.",
       "link_velho": "That link has expired or was already used. Ask for a new one with your email.",
       "entrando": "Signing in…",
       "entrou": "Done, you’re in!",
@@ -1861,13 +1866,9 @@
       "apelido_em_uso_depois": "The name {nome} is already taken. Pick another in My profile.",
       "comecar": "Create my account",
       "ou": "or",
-      "email_ajuda": "You get a link by email. Tap it to sign in; if it is your first time, your account is created right away.",
       "entrar_titulo": "Sign in to FlipKin",
-      "entrar_sub": "Welcome back. Sign in to pick up where you left off.",
+      "entrar_sub": "Enter your email to sign in or create your account.",
       "google_criar": "Create account with Google",
-      "criar_conta": "Create account",
-      "ja_tenho": "I already have an account · Sign in",
-      "receber_link_criar": "Email me a link to create my account",
       "carregando": {
         "rotulo": "Creating your account",
         "pet_t": "Your console is on its way",
@@ -1882,7 +1883,8 @@
         "recarregar": "Reload the page"
       },
       "google_sem_verificar": "Google didn't confirm this email, so we didn't sign you in or create a new account with it.",
-      "google_sem_verificar_ajuda": "For your safety, Google only signs in to the account with the same email when Google itself confirms the email is yours. Ask for the email link below: it signs you in, or creates an account, without a password."
+      "google_sem_verificar_ajuda": "For your safety, Google only signs in to the account with the same email when Google itself confirms the email is yours. Type the email below and sign in with your password, or create an account with it.",
+      "continuar": "Continue"
     },
     "banco": {
       "falhou": "Could not reach your account. Showing the last data on this device.",
@@ -2672,7 +2674,7 @@
         },
         "f_senha": {
           "t": "Password",
-          "d": "In My profile, tap Set password (or Change password). The password needs 12 characters or more and the meter must reach Good; until then Save stays off and the text under the meter says what is missing (red: too short or refused; amber: fair, make the phrase longer). Tap Show, inside the field, to see what you typed. No symbols needed: a long phrase works. The app checks on your device; the server also checks whether it has leaked, and never stores or shows the password. The password is optional: the email link and Google keep working. To change an existing password, the app also asks for the current one (not needed if you signed in less than 10 minutes ago)."
+          "d": "In My profile, tap Set password (or Change password). The password needs 12 characters or more and the meter must reach Good; until then Save stays off and the text under the meter says what is missing (red: too short or refused; amber: fair, make the phrase longer). Tap Show, inside the field, to see what you typed. No symbols needed: a long phrase works. The app checks on your device; the server also checks whether it has leaked, and never stores or shows the password. If you sign in with Google, you don't need a password. Sign out of other devices ends the account on other devices after saving (it comes checked when you arrive from the new password link). After each change, a notice goes to your email with an It wasn’t me button, which signs out every session and sends a new link. Forgot your password? On the sign-in screen, tap Forgot my password. To change an existing password, the app also asks for the current one (not needed if you signed in less than 10 minutes ago)."
         },
         "ad_painel": {
           "t": "Panel tab",
@@ -3221,9 +3223,43 @@
       "erro_curta": "Too short: use 12 characters or more.",
       "erro_geral": "Could not save now. Try again in a moment.",
       "salvando": "Saving…",
+      "entrar_rotulo": "Password",
+      "entrar": "Sign in",
+      "entrando": "Signing in…",
+      "entrar_vazia": "Type your password.",
+      "entrar_errada": "Incorrect email or password. Try again or tap Forgot my password.",
+      "limite_entrar": "Too many password attempts. Wait a little, sign in with Google, or create a new password in Forgot my password.",
+      "esqueci": "Forgot my password",
+      "esqueci_titulo": "Forgot your password?",
+      "esqueci_sub": "Type your account email. We'll send you a link to create a new password.",
+      "esqueci_enviar": "Send link",
+      "esqueci_enviando": "Sending…",
+      "esqueci_enviado": "If this email has an account, we sent a link. Check your spam too.",
+      "esqueci_validade": "The link is valid for 1 hour and works only once. If you ask for another, the previous one stops working.",
+      "voltar_entrada": "Back to sign in",
+      "nova_titulo": "Create a new password",
+      "sair_outros": "Sign out of other devices",
+      "sair_outros_ajuda": "When checked, anyone signed in to your account on another device is signed out right away. This device stays signed in.",
+      "naofui_ok": "Done: we signed out of every device and the password that was changed no longer works. We sent a link to your email to create a new password.",
+      "naofui_velho": "This “It wasn't me” link expired or isn't valid. Sign in and change your password, or ask for a link under Forgot my password.",
+      "limite_google": "Sign in with Google",
+      "esqueci_erro": "We couldn't send it right now. Try again in a moment.",
+      "sair_outros_falhou": "Password saved, but we couldn't sign out the other devices right now. Try again in a moment.",
+      "digite_titulo": "Enter your password",
+      "trocar_email": "Change",
+      "criar_abrir": "First time? Create an account with this email",
+      "criar_titulo": "Create your account",
+      "criar_sub": "Choose a password to sign in with this email. Use 12 characters or more; a long phrase beats symbols.",
+      "criar": "Create account",
+      "criando": "Creating…",
+      "criar_voltar": "I already have a password · Sign in",
+      "verifique_titulo": "Check your email",
+      "verifique_texto": "We sent a message to {email} with the next step. If it’s a new account, tap the link to confirm (valid for 1 hour), then confirm the password. Nothing after a few minutes? Check your spam.",
       "atual": "Current password",
-      "erro_atual_pedir": "Sign in again to change your password: sign out and use the email link. If you remember the current password, enter it above.",
-      "erro_atual_errada": "The current password is wrong."
+      "erro_atual_pedir": "Sign in again to change your password: sign out and back in (or use Forgot my password). If you remember your current password, type it above.",
+      "erro_atual_errada": "The current password is wrong.",
+      "cadastro_titulo": "Choose your password",
+      "cadastro_explica": "Email confirmed. Now choose this account’s password (you can repeat the one you typed when asking). Only this one works to sign in."
     },
     "convite": {
       "aguardando_t": "Invite waiting for confirmation",

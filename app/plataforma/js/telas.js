@@ -1,33 +1,33 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=0c6a088';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=0c6a088';
-import { filtroMapaValido, passaporteDoFiltro, temRoteiro, chipsMapa, vazioRoteiro } from './mapa_filtro.mjs?v=0c6a088';
-import * as D from './dados.js?v=0c6a088';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=0c6a088';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=0c6a088';
-import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=0c6a088';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=0c6a088';
-import { animacoesLigadas } from './animacoes.mjs?v=0c6a088';
-import { sonsLigados } from './sons.mjs?v=0c6a088';
-import { esc } from './ui.js?v=0c6a088';
-import { revisaoBloco } from './revisao.js?v=0c6a088';
-import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=0c6a088';
-export { cfFinoAberto } from './citacao_foto_tela.mjs?v=0c6a088';
-import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=0c6a088';
-import { avisoIaHtml, cfCabecalho, guiaHtml, iaContaHtml, iaAlertaHtml } from './citacao_foto_passos.mjs?v=0c6a088';
-import { logoHtml } from '../marca/logo.mjs?v=0c6a088';
-import { esperaTela } from './espera_tela.mjs?v=0c6a088';
-import { corpoEstatisticas } from './estatisticas_tela.mjs?v=0c6a088';
-import { cartaoMaioridade, caixaMaioridade } from './maioridade_perfil.mjs?v=0c6a088';
-import { resumoEstatisticas } from './resumo_celular.mjs?v=0c6a088';
-import { corpoNotas, corpoConquistas, corpoRetro } from './fliperama_tela.mjs?v=0c6a088';
-import { menuMais } from './mais_menu.mjs?v=0c6a088';
-import { buscaComMais, seletorFiltro, legendaCapa } from './estante_celular.mjs?v=0c6a088';
-import { faixaPixel } from './pixel_faixa.mjs?v=0c6a088';
-import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=0c6a088';
-import { normalizarCor } from './cor_citacao.mjs?v=0c6a088';
-import { seletorCorHtml } from './cor_citacao_tela.mjs?v=0c6a088';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=1ac7c41';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=1ac7c41';
+import { filtroMapaValido, passaporteDoFiltro, temRoteiro, chipsMapa, vazioRoteiro } from './mapa_filtro.mjs?v=1ac7c41';
+import * as D from './dados.js?v=1ac7c41';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=1ac7c41';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=1ac7c41';
+import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=1ac7c41';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=1ac7c41';
+import { animacoesLigadas } from './animacoes.mjs?v=1ac7c41';
+import { sonsLigados } from './sons.mjs?v=1ac7c41';
+import { esc } from './ui.js?v=1ac7c41';
+import { revisaoBloco } from './revisao.js?v=1ac7c41';
+import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=1ac7c41';
+export { cfFinoAberto } from './citacao_foto_tela.mjs?v=1ac7c41';
+import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=1ac7c41';
+import { avisoIaHtml, cfCabecalho, guiaHtml, iaContaHtml, iaAlertaHtml } from './citacao_foto_passos.mjs?v=1ac7c41';
+import { logoHtml } from '../marca/logo.mjs?v=1ac7c41';
+import { esperaTela } from './espera_tela.mjs?v=1ac7c41';
+import { corpoEstatisticas } from './estatisticas_tela.mjs?v=1ac7c41';
+import { cartaoMaioridade, caixaMaioridade } from './maioridade_perfil.mjs?v=1ac7c41';
+import { resumoEstatisticas } from './resumo_celular.mjs?v=1ac7c41';
+import { corpoNotas, corpoConquistas, corpoRetro } from './fliperama_tela.mjs?v=1ac7c41';
+import { menuMais } from './mais_menu.mjs?v=1ac7c41';
+import { buscaComMais, seletorFiltro, legendaCapa } from './estante_celular.mjs?v=1ac7c41';
+import { faixaPixel } from './pixel_faixa.mjs?v=1ac7c41';
+import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=1ac7c41';
+import { normalizarCor } from './cor_citacao.mjs?v=1ac7c41';
+import { seletorCorHtml } from './cor_citacao_tela.mjs?v=1ac7c41';
 
 // #1324: o campo de data (ex.: "Quero terminar até") abre o seletor ao clique ou toque em qualquer ponto dele.
 // showPicker() pede o seletor nativo; sem ele (ou se o navegador recusar), o campo só ganha o foco, como antes. Rótulo e teclado não mudam.
@@ -41,14 +41,15 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const c = e.target && e.target.closest ? e.target.closest('input[type="date"].lcdin') : null;
   if (c && !c.disabled && !c.readOnly) abrirSeletorData(c);
 });
-import * as R from './roteiro_rascunho.mjs?v=0c6a088';
-import { LUGAR_OK } from './falha_codigo.mjs?v=0c6a088';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=0c6a088';
-import { ESPECIES } from '../../pets/especies.mjs?v=0c6a088';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=0c6a088';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=0c6a088';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=0c6a088';
-import { VERSAO_APP } from './versoes.mjs?v=0c6a088';
+import * as R from './roteiro_rascunho.mjs?v=1ac7c41';
+import { LUGAR_OK } from './falha_codigo.mjs?v=1ac7c41';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=1ac7c41';
+import { ESPECIES } from '../../pets/especies.mjs?v=1ac7c41';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=1ac7c41';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=1ac7c41';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=1ac7c41';
+import { VERSAO_APP } from './versoes.mjs?v=1ac7c41';
+import { htmlSairOutros as SE_htmlSairOutros } from './senha_entrada.mjs?v=1ac7c41';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -317,7 +318,7 @@ export function emailFolha(em) {
 // Senha opcional (#1254): campo com medidor de 4 níveis e motivo em texto. O app.js repinta o medidor sem redesenhar a folha (o foco fica no campo).
 export function senhaFolha(sn, trocar) {
   // Campo oculto com o e-mail da conta: o gerenciador de senhas guarda a senha nova junto do usuário certo (não é lido por leitor de tela).
-  return `<h2>${esc(t(trocar ? 'app.senha.trocar' : 'app.senha.definir'))}</h2><p class="fraco">${esc(t('app.senha.explica'))}</p>
+  return `<h2>${esc(t(sn.recuperar ? 'app.senha.nova_titulo' : sn.cadastro ? 'app.senha.cadastro_titulo' : trocar ? 'app.senha.trocar' : 'app.senha.definir'))}</h2>${sn.cadastro ? `<p class="fraco">${esc(t('app.senha.cadastro_explica'))}</p>` : ''}<p class="fraco">${esc(t('app.senha.explica'))}</p>
     <input type="text" name="username" class="sn-oculto" autocomplete="username" aria-label="${esc(t('app.senha.usuario'))}" value="${esc(sn.email || '')}" readonly tabindex="-1" aria-hidden="true">
     ${sn.pedirAtual ? `<label class="campo"><span class="rot">${esc(t('app.senha.atual'))}</span><input class="lcdin" id="snAtual" data-campo="sn_atual" name="current-password" type="password" autocomplete="current-password" maxlength="200"${sn.fazendo ? ' disabled' : ''}></label>` : ''}
     <label class="campo" id="snCampo"><span class="rot">${esc(t('app.senha.campo'))}</span>
@@ -325,6 +326,7 @@ export function senhaFolha(sn, trocar) {
       <button type="button" class="sn-ver" data-acao="senha_ver" aria-pressed="${sn.ver ? 'true' : 'false'}"${sn.fazendo ? ' disabled' : ''}>${esc(t('app.senha.mostrar'))}</button></span></label>
     <div class="sn-barra" id="snBarra" aria-hidden="true" data-nivel=""><i></i><i></i><i></i><i></i></div>
     <p class="fraco sn-txt" id="snTxt" role="status" aria-live="polite"><span id="snIc" class="sn-ic" aria-hidden="true"></span><span id="snTx"></span></p>
+    ${SE_htmlSairOutros(sn, t, esc)}
     <button class="btn cheio" id="snSalvar" data-acao="senha_salvar" disabled>${esc(t(sn.fazendo ? 'app.senha.salvando' : 'app.senha.salvar'))}</button>
     <button class="btn discreto cheio" data-acao="fechar">${esc(t('app.senha.cancelar'))}</button>`;
 }

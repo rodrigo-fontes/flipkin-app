@@ -1756,13 +1756,9 @@
           "t": "Entrar com o Google",
           "d": "O jeito mais rápido: um toque e a sua conta nasce. Você escolhe a conta do Google e volta para cá."
         },
-        "entrar_modo": {
-          "t": "Entrar ou criar conta",
-          "d": "Já tem conta? Entre pelo Google ou pelo link no e-mail. É nova por aqui? Toque em Criar conta: o caminho é o mesmo, e a conta nasce na primeira vez. Toque de novo para voltar ao Entrar."
-        },
         "entrar_email": {
           "t": "Entrar com o e-mail",
-          "d": "Escreva o seu e-mail e toque em Enviar link. O link chega na hora; ao tocar nele a conta é criada, sem senha."
+          "d": "Escreva o seu e-mail e toque em Continuar. Na tela seguinte você digita a senha, ou cria a conta se for a primeira vez."
         },
         "nome": {
           "t": "Como podemos te chamar",
@@ -1803,6 +1799,18 @@
         "pronto": {
           "t": "O que você montou",
           "d": "Um resumo do que ficou pronto e do que ficou para depois. Tudo isso continua disponível no menu, a qualquer hora."
+        },
+        "entrar_senha": {
+          "t": "Entrar com senha",
+          "d": "Digite a senha da sua conta. Esqueceu? Toque em Esqueci minha senha e mandamos um link que vale 1 hora. Depois de muitas tentativas erradas, a senha pausa por um tempo: entre pelo Google ou crie uma senha nova."
+        },
+        "esqueci_email": {
+          "t": "Link de nova senha",
+          "d": "Escreva o e-mail da conta. O link chega por e-mail, vale 1 hora e funciona uma vez. Ao tocar nele, o app pede a senha nova e, por padrão, tira a conta dos outros aparelhos. A resposta é sempre a mesma, para ninguém descobrir quem tem conta."
+        },
+        "entrar_criar": {
+          "t": "Criar conta",
+          "d": "É nova por aqui? Escolha uma senha de 12 caracteres ou mais e toque em Criar conta. Mandamos um e-mail para confirmar; a conta só vale depois do toque no link."
         }
       },
       "espera_aviso": "O assistente vai esperar (passo {n} de {total}). Para voltar, toque no botão Assistente, na parte de baixo da tela.",
@@ -1820,13 +1828,10 @@
       "chamada": "O app que faz você ler mais.",
       "sub": "Biblioteca, roteiros, metas, mapa-múndi e mural de citações. Quer mais? Ligue o bichinho.",
       "email": "E-MAIL",
-      "receber_link": "Enviar link para o meu e-mail",
       "google": "Continuar com o Google",
-      "google_falhou": "Não deu para entrar com o Google. Tente de novo ou use o link por e-mail.",
+      "google_falhou": "Não deu para entrar com o Google. Tente de novo ou entre com e-mail e senha.",
       "sessao_caiu": "Sua sessão terminou. Entre de novo: seu pet e seus livros estão guardados.",
       "ver_exemplo": "Só olhar o app de exemplo, sem conta",
-      "link_enviado": "Mandamos um link para o seu e-mail. Abra no celular para entrar.",
-      "link_erro": "Não consegui mandar o link agora. Confira o e-mail e tente de novo.",
       "link_velho": "Esse link venceu ou já foi usado. Peça um novo com o seu e-mail.",
       "entrando": "Entrando…",
       "entrou": "Pronto, você entrou!",
@@ -1861,13 +1866,9 @@
       "apelido_em_uso_depois": "O nome {nome} já está em uso. Escolha outro em Meu perfil.",
       "comecar": "Criar minha conta",
       "ou": "ou",
-      "email_ajuda": "Você recebe um link por e-mail. Toque nele para entrar; se for a primeira vez, a conta é criada na hora.",
       "entrar_titulo": "Entrar no FlipKin",
-      "entrar_sub": "Bem-vindo de volta. Entre para continuar de onde parou.",
+      "entrar_sub": "Escreva seu e-mail para entrar ou criar sua conta.",
       "google_criar": "Criar conta com o Google",
-      "criar_conta": "Criar conta",
-      "ja_tenho": "Já tenho conta · Entrar",
-      "receber_link_criar": "Enviar link para criar minha conta",
       "carregando": {
         "rotulo": "Criando sua conta",
         "pet_t": "Seu console está a caminho",
@@ -1882,7 +1883,8 @@
         "recarregar": "Recarregar a página"
       },
       "google_sem_verificar": "O Google não confirmou este e-mail, então não entramos na conta nem criamos uma nova com ele.",
-      "google_sem_verificar_ajuda": "Por segurança, o Google só entra na conta do mesmo e-mail quando o próprio Google confirma que o e-mail é seu. Peça o link por e-mail aqui embaixo: ele entra na sua conta, ou cria uma, sem senha."
+      "google_sem_verificar_ajuda": "Por segurança, o Google só entra na conta do mesmo e-mail quando o próprio Google confirma que o e-mail é seu. Escreva o e-mail aqui embaixo e entre com a senha, ou crie uma conta com ele.",
+      "continuar": "Continuar"
     },
     "banco": {
       "falhou": "Não consegui ler a sua conta agora. Mostrando os últimos dados deste aparelho.",
@@ -2672,7 +2674,7 @@
         },
         "f_senha": {
           "t": "Senha",
-          "d": "Em Meu perfil, toque em Definir senha (ou Trocar senha). A senha precisa ter 12 caracteres ou mais e o medidor precisa chegar em Boa; enquanto não chega, Salvar fica desligado e o texto abaixo do medidor diz o que falta (vermelho: curta ou recusada; âmbar: razoável, alongue a frase). Toque em Mostrar, dentro do campo, para ver o que digitou. Não precisa de símbolos: uma frase longa serve. O app verifica no próprio aparelho; o servidor ainda confere se ela já vazou, sem nunca guardar ou mostrar a senha. A senha é opcional: o link por e-mail e o Google continuam funcionando. Para trocar uma senha que já existe, o app pede também a senha atual (não pede se você entrou há menos de 10 minutos)."
+          "d": "Em Meu perfil, toque em Definir senha (ou Trocar senha). A senha precisa ter 12 caracteres ou mais e o medidor precisa chegar em Boa; enquanto não chega, Salvar fica desligado e o texto abaixo do medidor diz o que falta (vermelho: curta ou recusada; âmbar: razoável, alongue a frase). Toque em Mostrar, dentro do campo, para ver o que digitou. Não precisa de símbolos: uma frase longa serve. O app verifica no próprio aparelho; o servidor ainda confere se ela já vazou, sem nunca guardar ou mostrar a senha. Quem entra com o Google não precisa de senha. Sair dos outros aparelhos encerra a conta nos outros aparelhos depois de salvar (vem marcado quando você chega pelo link de nova senha). Depois de cada troca, um aviso vai ao seu e-mail com o botão Não fui eu, que encerra todas as sessões e manda um link novo. Esqueceu a senha? Na entrada, toque em Esqueci minha senha. Para trocar uma senha que já existe, o app pede também a senha atual (não pede se você entrou há menos de 10 minutos)."
         },
         "ad_painel": {
           "t": "Aba Painel",
@@ -3221,9 +3223,43 @@
       "erro_curta": "Muito curta: use 12 caracteres ou mais.",
       "erro_geral": "Não foi possível salvar agora. Tente de novo em instantes.",
       "salvando": "Salvando…",
+      "entrar_rotulo": "Senha",
+      "entrar": "Entrar",
+      "entrando": "Entrando…",
+      "entrar_vazia": "Digite a sua senha.",
+      "entrar_errada": "E-mail ou senha incorretos. Tente de novo ou toque em Esqueci minha senha.",
+      "limite_entrar": "Muitas tentativas com senha. Espere um pouco, entre com o Google ou crie uma senha nova em Esqueci minha senha.",
+      "esqueci": "Esqueci minha senha",
+      "esqueci_titulo": "Esqueceu a senha?",
+      "esqueci_sub": "Escreva o e-mail da sua conta. Mandamos um link para você criar uma senha nova.",
+      "esqueci_enviar": "Mandar link",
+      "esqueci_enviando": "Mandando…",
+      "esqueci_enviado": "Se este e-mail tiver uma conta, enviamos um link. Confira também o spam.",
+      "esqueci_validade": "O link vale 1 hora e só funciona uma vez. Se pedir outro, o anterior deixa de valer.",
+      "voltar_entrada": "Voltar para a entrada",
+      "nova_titulo": "Crie uma nova senha",
+      "sair_outros": "Sair dos outros aparelhos",
+      "sair_outros_ajuda": "Marcado, quem estiver entrado na sua conta em outro aparelho sai na hora. Este aparelho continua entrado.",
+      "naofui_ok": "Pronto: saímos de todos os aparelhos e a senha que foi trocada não vale mais. Enviamos um link ao seu e-mail para criar uma senha nova.",
+      "naofui_velho": "Este link de “Não fui eu” venceu ou não vale. Entre e troque a senha, ou peça um link em Esqueci minha senha.",
+      "limite_google": "Entrar com Google",
+      "esqueci_erro": "Não conseguimos enviar agora. Tente de novo em instantes.",
+      "sair_outros_falhou": "Senha salva, mas não conseguimos tirar os outros aparelhos agora. Tente de novo em instantes.",
+      "digite_titulo": "Digite sua senha",
+      "trocar_email": "Trocar",
+      "criar_abrir": "Primeira vez? Criar conta com este e-mail",
+      "criar_titulo": "Criar sua conta",
+      "criar_sub": "Escolha uma senha para entrar com este e-mail. Use 12 caracteres ou mais; uma frase longa vale mais que símbolos.",
+      "criar": "Criar conta",
+      "criando": "Criando…",
+      "criar_voltar": "Já tenho senha · Entrar",
+      "verifique_titulo": "Verifique seu e-mail",
+      "verifique_texto": "Mandamos uma mensagem para {email} com o próximo passo. Se for uma conta nova, toque no link para confirmar (vale 1 hora) e depois confirme a senha. Não chegou em alguns minutos? Confira o spam.",
       "atual": "Senha atual",
-      "erro_atual_pedir": "Entre de novo para trocar a senha: saia e entre pelo link do e-mail. Se você lembra da senha atual, digite-a acima.",
-      "erro_atual_errada": "A senha atual não confere."
+      "erro_atual_pedir": "Entre de novo para trocar a senha: saia e entre outra vez (ou use Esqueci minha senha). Se você lembra da senha atual, digite-a acima.",
+      "erro_atual_errada": "A senha atual não confere.",
+      "cadastro_titulo": "Escolha sua senha",
+      "cadastro_explica": "E-mail confirmado. Agora escolha a senha desta conta (pode repetir a que você digitou ao pedir). Só ela vale para entrar."
     },
     "convite": {
       "aguardando_t": "Convite aguardando confirmação",
