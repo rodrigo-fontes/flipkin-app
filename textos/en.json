@@ -803,7 +803,38 @@
       "lote_marcar": "MARK AS",
       "lote_limpar": "Clear",
       "lote_feito": "{n} updated, {p} unchanged",
-      "filtrar": "Filter by status"
+      "filtrar": "Filter by status",
+      "chip": {
+        "todos": "ALL",
+        "lido": "READ",
+        "lendo": "READING",
+        "a_ler": "TO READ",
+        "abandonado": "PAUSED",
+        "desejo": "WANT TO READ"
+      },
+      "chip_aria": {
+        "todos": "All books, {n}",
+        "lido": {
+          "um": "Read, {n} book",
+          "outros": "Read, {n} books"
+        },
+        "lendo": {
+          "um": "Reading now, {n} book",
+          "outros": "Reading now, {n} books"
+        },
+        "a_ler": {
+          "um": "To read, {n} book",
+          "outros": "To read, {n} books"
+        },
+        "abandonado": {
+          "um": "Paused, {n} book",
+          "outros": "Paused, {n} books"
+        },
+        "desejo": {
+          "um": "Want to read, {n} book",
+          "outros": "Want to read, {n} books"
+        }
+      }
     },
     "estatisticas": {
       "titulo": "Statistics",
@@ -2354,7 +2385,7 @@
         },
         "e_filtros": {
           "t": "Filters, views and order",
-          "d": "On a computer, the buttons at the top filter by status. On a phone, a one-line selector (it starts at All, with the count) opens the list: reading, to read, read, abandoned or wishlist. On a computer you switch between covers and table and, in the table, tap a column title to sort."
+          "d": "The status chips sit above the list: ALL, READ, READING, TO READ, PAUSED and WANT TO READ, each with its book count. On a phone they form a 3 by 2 grid; on a computer, a single row. Tap a chip to filter. On a computer you switch between covers and table and, in the table, tap a column title to sort."
         },
         "e_desejo": {
           "t": "Wishlist",

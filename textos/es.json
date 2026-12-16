@@ -803,7 +803,38 @@
       "lote_marcar": "MARCAR COMO",
       "lote_limpar": "Limpiar",
       "lote_feito": "{n} actualizados, {p} sin cambio",
-      "filtrar": "Filtrar por situación"
+      "filtrar": "Filtrar por situación",
+      "chip": {
+        "todos": "TODOS",
+        "lido": "LEÍDOS",
+        "lendo": "LEYENDO",
+        "a_ler": "POR LEER",
+        "abandonado": "PAUSADOS",
+        "desejo": "QUIERO LEER"
+      },
+      "chip_aria": {
+        "todos": "Todos los libros, {n}",
+        "lido": {
+          "um": "Leídos, {n} libro",
+          "outros": "Leídos, {n} libros"
+        },
+        "lendo": {
+          "um": "Leyendo ahora, {n} libro",
+          "outros": "Leyendo ahora, {n} libros"
+        },
+        "a_ler": {
+          "um": "Por leer, {n} libro",
+          "outros": "Por leer, {n} libros"
+        },
+        "abandonado": {
+          "um": "Pausados, {n} libro",
+          "outros": "Pausados, {n} libros"
+        },
+        "desejo": {
+          "um": "Quiero leer, {n} libro",
+          "outros": "Quiero leer, {n} libros"
+        }
+      }
     },
     "estatisticas": {
       "titulo": "Estadísticas",
@@ -2354,7 +2385,7 @@
         },
         "e_filtros": {
           "t": "Filtros, vistas y orden",
-          "d": "En el computador, los botones de arriba filtran por situación. En el celular, un selector de una línea (empieza en Todos, con la cantidad) abre la lista: leyendo, por leer, leídos, parados o deseos. En el computador alternas entre portadas y tabla y, en la tabla, tocas el título de la columna para ordenar."
+          "d": "Los chips de situación están sobre la lista: TODOS, LEÍDOS, LEYENDO, POR LEER, PAUSADOS y QUIERO LEER, cada uno con su cantidad de libros. En el celular forman una cuadrícula de 3 por 2; en el computador, una sola fila. Toca un chip para filtrar. En el computador alternas entre portadas y tabla y, en la tabla, tocas el título de la columna para ordenar."
         },
         "e_desejo": {
           "t": "Lista de deseos",
