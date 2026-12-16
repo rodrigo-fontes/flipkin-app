@@ -1,8 +1,8 @@
 // FlipKin · citação por foto: o rascunho (Issue #1765, prévia aprovada pelo Rodrigo) e o ajuste das alças da prévia.
 // O rascunho (foto + marcação) fica SÓ neste aparelho, no IndexedDB: nunca vai ao servidor nem a log. A foto só some se a pessoa
 // descartar (ou depois de guardar a citação). Lógica pura; o armazém é injetado para testar em node sem navegador.
-import { intervalo, moverPonta, palavrasEmOrdem } from './leitura_foto.mjs?v=64ad453';
-import { pontasDoTrecho, resumo } from './citacao_foto.mjs?v=64ad453';
+import { intervalo, moverPonta, palavrasEmOrdem } from './leitura_foto.mjs?v=2af40f2';
+import { pontasDoTrecho, resumo } from './citacao_foto.mjs?v=2af40f2';
 
 const META = 'citacao_foto_meta', FOTO = 'citacao_foto_img';
 
@@ -12,8 +12,8 @@ export const temConteudo = (cf) => !!cf && !cf.lendo && (!!cf.temFoto || !!(cf.m
 // O rascunho só existe com foto e palavras lidas (sem isso não há o que retomar).
 export const guardavel = (cf) => !!cf && !!cf.temFoto && !!cf.linhas && cf.passo !== 'foto' && !cf.lendo && !cf.erro_leitor;
 
-export function paraMeta(cf, livro, agora = new Date()) {
-  return { v: 1, livro: livro || null, pagina: String(cf.pagina || ''), largura: cf.largura, altura: cf.altura, linhas: cf.linhas, marcadas: [...cf.marcadas], criado: agora.toISOString() };
+export function paraMeta(cf, livro, agora = new Date(), pessoa = null) {
+  return { v: 1, pessoa: pessoa == null ? null : String(pessoa), livro: livro || null, pagina: String(cf.pagina || ''), largura: cf.largura, altura: cf.altura, linhas: cf.linhas, marcadas: [...cf.marcadas], criado: agora.toISOString() };
 }
 // A meta guardada vira o pedaço do estado que o passo Marcar precisa.
 export function deMeta(meta) {
@@ -24,8 +24,10 @@ export function deMeta(meta) {
 // arm = { ler(chave), gravar(chave, valor), apagar(chave) }, todos assíncronos.
 export async function guardarFoto(arm, blob) { await arm.gravar(FOTO, blob); }
 export async function guardarMeta(arm, meta) { await arm.gravar(META, meta); }
-export async function lerRascunho(arm) {
+// #1796: o rascunho é de UMA pessoa. De outra pessoa (ou sem dono, de versão antiga) é apagado sem mostrar.
+export async function lerRascunho(arm, pessoa) {
   const meta = await arm.ler(META), foto = await arm.ler(FOTO);
+  if ((meta || foto) && (!meta || !pessoa || meta.pessoa !== String(pessoa))) { await descartarRascunho(arm); return null; }
   if (!meta || !foto || !Array.isArray(meta.linhas) || !meta.linhas.length) return null;
   return { meta, foto };
 }
