@@ -413,6 +413,7 @@ function quadro() {
   if (pensando && boca) { const k = tick % 4; for (let i = 0; i < k; i++) { px(boca[0] + 2 + i * 2, Math.max(1, boca[1] - 10)); } }   // "…" pensando
 }
 function passo() {                                     // relógio fixo: 2 quadros por segundo
+  if (typeof document !== 'undefined' && document.hidden) return;
   tick++;
   if (!tracaLigada || game.classList.contains('boot')) return;   // desligada ou no boot: ela não se mexe nem fala
   if (evento) { evento.q++; if (evento.q >= evento.fim) { const nx = evento.depois || null; evento = nx; if (nx && nx.ao) nx.ao(); } }
@@ -2253,7 +2254,7 @@ document.querySelector('.ajustes').addEventListener('toggle', (e) => {
 
 // ---------- ciclo ----------
 let relogio = null;
-const ligar = () => { if (!relogio) relogio = setInterval(passo, 500); };
+const ligar = () => { if (!relogio && !(typeof document !== 'undefined' && document.hidden)) relogio = setInterval(passo, 500); };
 const desligar = () => { clearInterval(relogio); relogio = null; };
 document.addEventListener('visibilitychange', () => { if (document.hidden) desligar(); else { carregar(); ligar(); } });
 aplicar(guarda.ler('ultimo') || FOTO, 'foto');

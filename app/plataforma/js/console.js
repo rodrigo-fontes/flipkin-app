@@ -2,10 +2,10 @@
 // no git deste repositório desde a #254; nasceu do roteiro-de-leitura-bot) carregada dentro do app.
 // Sem pilhas, ele abre de costas, com as 4 pilhas AA na mesa; tocar nelas põe uma de cada vez, a tampa fecha devagar e ele
 // desvira (virarConsole, a animação dele), desligado. O switch OFF/ON dele liga (acorda) e desliga (hiberna) o pet.
-import * as D from './dados.js?v=866ebd0';
-import { animacaoPilhas } from './animacao_pilhas.mjs?v=866ebd0';
-import { t } from './textos.js?v=866ebd0';
-import { $, esc, espera, dica, tirarDica, som } from './ui.js?v=866ebd0';
+import * as D from './dados.js?v=7a2f432';
+import { animacaoPilhas } from './animacao_pilhas.mjs?v=7a2f432';
+import { t } from './textos.js?v=7a2f432';
+import { $, esc, espera, dica, tirarDica, som } from './ui.js?v=7a2f432';
 
 const CSS_PILHAS = `
 .game .costas .tampa{transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity .6s}
@@ -30,20 +30,30 @@ const CSS_PILHAS = `
 .compart .aa.invertida{transform:rotate(180deg)}`;
 const pilhaHTML = () => `<div class="aa" role="button" tabindex="0" aria-label="${esc(t('app.pilhas.pilha'))}"><span class="rot"><b>AA</b><i></i><span>FLIPKIN 1.5V</span></span><span class="base"></span></div>`;
 
-import { esperaTela } from './espera_tela.mjs?v=866ebd0';
-import { situacaoConsole, definirSituacao, aoCarregar } from './console_carga.mjs?v=866ebd0';
+import { esperaTela } from './espera_tela.mjs?v=7a2f432';
+import { situacaoConsole, definirSituacao, aoCarregar } from './console_carga.mjs?v=7a2f432';
 let f = null, cena = null, ctx = null;   // ctx: { E, salvar, mudou, voltar }
+let esperaTimer = null;
 export function iniciarConsole(contexto) {
   ctx = contexto;
   porSwitch(ctx.E.console.pilhas && ctx.E.console.ligado);   // o console nasce na posição certa do switch (sem pilhas, desligado)
-  setInterval(() => { if (!f) return; pintarEspera(); lerSwitch(); enviarLingua(); }, 600);
+  const passoConsole = () => { if (!f || (typeof document !== 'undefined' && document.hidden)) return; pintarEspera(); lerSwitch(); enviarLingua(); };
+  const iniciarTimer = () => { if (!esperaTimer && !(typeof document !== 'undefined' && document.hidden)) esperaTimer = setInterval(passoConsole, 600); };
+  const pararTimer = () => { clearInterval(esperaTimer); esperaTimer = null; };
+  iniciarTimer();
+  if (typeof document !== 'undefined') {
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) pararTimer();
+      else { passoConsole(); iniciarTimer(); }
+    });
+  }
   // #849: a página do console (console.js 207 KB + console.css 71 KB + i18n) só é baixada quando a aba vai ser vista, não na abertura do app.
 }
 let consoleRecarregando = () => {};
 let linguaEnviada = '', enviarLingua = () => {};
 function criarConsole() {
   if (f || !ctx) return;
-  f = document.createElement('iframe'); f.className = 'console carregando'; f.title = t('app.abas.console'); f.src = new URL('../console/index.html?v=866ebd0', import.meta.url);
+  f = document.createElement('iframe'); f.className = 'console carregando'; f.title = t('app.abas.console'); f.src = new URL('../console/index.html?v=7a2f432', import.meta.url);
   // #1138: pronto só depois do load e com a página do console rodando; falha (ou demora demais) mostra mensagem.
   const marcar = (sit) => { if (situacaoConsole() === sit) return; definirSituacao(sit); document.body.classList.toggle('console-pronto', sit === 'pronto'); document.body.classList.toggle('console-falhou', sit === 'falhou'); pintarEspera(); if (ctx) ctx.mudou(sit === 'falhou' ? 'falhou' : 'carga'); };
   definirSituacao('carregando'); document.body.classList.remove('console-pronto', 'console-falhou');
@@ -364,4 +374,4 @@ export function relerEstadoDoConsole(motivo) {
   }
 }
 // O pet pequeno na tira de LCD do Painel usa o mesmo motor da tela de pontos.
-export { quadro, LARGURA } from '../../pets/motor.mjs?v=866ebd0';
+export { quadro, LARGURA } from '../../pets/motor.mjs?v=7a2f432';
