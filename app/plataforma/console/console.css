@@ -64,12 +64,10 @@ canvas{display:block;image-rendering:pixelated}
 .balao{right:auto;margin:0;max-width:min(88%,340px);border:2.5px solid #2a1d12;border-radius:22px;box-shadow:3px 3px 0 #2a1d12;padding:8px 14px 9px;font-size:15px;line-height:1.3;transition:opacity .2s,translate .2s;transform-origin:var(--cauda,50%) 100%}
 .balao{border-radius:50%!important;text-align:center;padding:var(--pv,14px) var(--ph,22px)!important;max-width:none!important;width:var(--bw,auto);box-sizing:border-box;box-shadow:3px 3px 0 #2a1d12}
 .balao .tit{margin-bottom:3px}
-/* letra de HQ: Kalam 700 (licença OFL, arquivo junto do app). A das HQs de verdade, CC Wild Words, é paga;
-   esta é a gratuita mais parecida: maiúsculas de letreirista, traço de pincel, levemente inclinada. */
-@font-face{font-family:"Kalam";font-weight:700;font-style:normal;font-display:swap;src:url("kalam-700.woff2") format("woff2")}
-.balao{font-size:13px!important;font-family:"Kalam","Chalkboard SE","Comic Sans MS",cursive!important;font-weight:700!important;text-transform:uppercase;letter-spacing:.03em;line-height:1.12!important}
+/* letra de HQ dos balões com fontes de sistema (Kalam removida em #1169). */
+.balao{font-size:13px!important;font-family:"Chalkboard SE","Comic Sans MS",cursive!important;font-weight:700!important;text-transform:uppercase;letter-spacing:.03em;line-height:1.12!important}
 .balao b{font-weight:700!important}
-.balao .pron,.balao .tit{text-transform:none;font-family:"Kalam","Chalkboard SE","Comic Sans MS",cursive!important}
+.balao .pron,.balao .tit{text-transform:none;font-family:"Chalkboard SE","Comic Sans MS",cursive!important}
 .cauda{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;overflow:visible;opacity:0;transition:opacity .2s}
 .cauda.on{opacity:1}
 .cauda path{fill:#fffdf6;stroke:#2a1d12;stroke-width:2.5;stroke-linejoin:round}

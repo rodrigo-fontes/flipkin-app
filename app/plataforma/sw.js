@@ -4,9 +4,12 @@
 // Regras: cache primeiro enquanto a cópia tem menos de 30 dias; passou disso, baixa de novo (e, se a rede falhar, usa a cópia velha);
 // no máximo 150 capas (sai a mais antiga); só entra o que o site deixa ler (CORS) e respondeu bem, então capa que não existe nunca fica guardada.
 const CACHE = 'fk-capas-v1';
+const CACHE_ASSETS = 'fk-assets-v1';
 const MAX = 150;
 const VALIDADE = 30 * 24 * 3600 * 1000;
 const CAPA = /^https:\/\/(?:covers\.openlibrary\.org\/b\/|books\.google\.com\/books\/content\?)/;
+const ORIGEM = (self.location && self.location.origin) || (self.registration ? new URL(self.registration.scope).origin : '');
+const ASSET_EXT = /\.(?:css|m?js|woff2?|json)$/i;
 const META = new URL('__capas_meta__', self.registration ? self.registration.scope : 'https://fk.invalid/').href;   // data de cada capa guardada
 
 let fila = Promise.resolve();   // uma escrita de cada vez no índice de datas
@@ -41,15 +44,53 @@ async function capa(pedido, agora = () => Date.now()) {
   }
 }
 
+function assetVersionado(rawUrl) {
+  if (!ORIGEM) return false;
+  try {
+    const u = new URL(rawUrl);
+    if (u.origin !== ORIGEM) return false;
+    if (u.pathname.endsWith('/sw.js') || !ASSET_EXT.test(u.pathname)) return false;
+    const v = u.searchParams.get('v');
+    return Boolean(v && /^[0-9a-z_-]{4,}$/i.test(v));
+  } catch {
+    return false;
+  }
+}
+
+async function asset(pedido) {
+  let cache;
+  try {
+    cache = await caches.open(CACHE_ASSETS);
+    const guardada = await cache.match(pedido);
+    if (guardada) return guardada;
+  } catch { cache = null; }
+  try {
+    const r = await fetch(pedido);
+    if (cache && r && r.ok && r.type !== 'opaque' && r.type !== 'error') await cache.put(pedido, r.clone()).catch(() => {});
+    return r;
+  } catch {
+    return Response.error();
+  }
+}
+
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil((async () => {
-  for (const n of await caches.keys()) if (n.startsWith('fk-capas-') && n !== CACHE) await caches.delete(n);   // versões velhas do cache de capas
+  for (const n of await caches.keys()) {
+    if ((n.startsWith('fk-capas-') && n !== CACHE) || (n.startsWith('fk-assets-') && n !== CACHE_ASSETS)) await caches.delete(n);
+  }
   await self.clients.claim();
 })()));
 self.addEventListener('fetch', (e) => {
   const r = e.request;
-  if (r.method !== 'GET' || r.destination !== 'image' || !CAPA.test(r.url)) return;   // tudo o mais segue direto para a rede
-  e.respondWith(capa(r));
+  if (r.method !== 'GET') return;
+  if (r.destination === 'image' && CAPA.test(r.url)) {
+    e.respondWith(capa(r));
+    return;
+  }
+  if (assetVersionado(r.url)) {
+    e.respondWith(asset(r));
+  }
 });
 
 self.__capaDoFlipkin = capa;   // só para o teste
+self.__assetDoFlipkin = asset;   // só para o teste
