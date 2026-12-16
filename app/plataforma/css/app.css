@@ -2119,3 +2119,44 @@ body.web .miolo.painel>.convite .mini-lcd{width:66px;height:48px}
 .chip-marca-roteiro i{border:2px dashed var(--lc)}
 .chip-marca:focus-visible{outline:2px solid var(--am);outline-offset:2px}
 .mapa-nada{margin:0 0 8px}
+
+/* Biblioteca com menos poluição (#1775), só web: alternador único Capas/Tabela na linha da busca e chips mais leves */
+.est-topo-cx{container-type:inline-size;width:100%}
+.est-topo-web{gap:8px;flex-wrap:nowrap}
+.miolo.estante .est-topo-web>.busca{flex:1 1 240px;min-width:240px}
+.miolo.estante .est-topo-web>.btn.sec{margin-left:0}
+.vista-alt{display:flex;flex:none;width:88px;height:44px}
+.vista-alt button{width:44px;height:44px;min-width:44px;min-height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;background:transparent;color:var(--lc);border:2px solid rgba(201,194,255,.32);transition:none}
+.vista-alt button:first-child{border-radius:12px 0 0 12px}
+.vista-alt button:last-child{border-radius:0 12px 12px 0;border-left-width:0}
+.vista-alt button svg{width:20px;height:20px;display:block}
+.vista-alt button[aria-checked=true]{background:var(--lc);color:var(--noite);border-color:var(--lc)}
+.vista-alt button:not([aria-checked=true]):hover{background:rgba(201,194,255,.14)}
+.vista-alt button:focus-visible{outline:3px solid var(--am);outline-offset:2px;position:relative;z-index:1}
+@container (max-width:563px){
+  .est-topo-web{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}
+  .miolo.estante .est-topo-web>.busca{grid-column:1/-1;min-width:0}
+  .vista-alt{grid-row:2}
+  .miolo.estante .est-topo-web>.btn.sec{grid-row:2;flex:none;width:100%}
+}
+.est-chips-cx{container-type:inline-size;margin-top:2px}
+.est-chips-web{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.est-chips-web .est-chip{flex-direction:row;gap:8px;padding:0 6px;min-height:44px;background:transparent;border:2px solid rgba(201,194,255,.32);color:var(--tx2);white-space:nowrap;overflow-wrap:normal;font-size:11px}
+.est-chips-web .est-chip-n{font:600 12px var(--corpo);color:var(--tx)}
+.est-chips-web .est-chip.zero .est-chip-n{color:#b3addf}
+.est-chips-web .est-chip:not([aria-pressed=true]):hover{background:rgba(201,194,255,.12)}
+.est-chips-web .est-chip[aria-pressed=true]{background:var(--am);border-color:var(--am);color:var(--noite)}
+.est-chips-web .est-chip[aria-pressed=true] .est-chip-n{color:var(--noite)}
+@container (min-width:640px){.est-chips-web{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.vista-alt button,.est-chips-web .est-chip{transition:none}}
+.est-chips-cx{margin-bottom:12px}
+
+/* #1775 (celular, 300 a 390 px): chips inativos só com contorno, rótulo em cima e número embaixo, espaços 8/10/6/12 */
+.miolo.estante .est-busca-linha{margin-top:4px}
+.est-chips:not(.est-chips-web){gap:6px;margin:3px 0 -1px}
+.est-chips:not(.est-chips-web) .est-chip{gap:3px;padding:2px 2px;background:transparent;border:2px solid var(--lc);color:var(--tx);overflow-wrap:normal}
+.est-chips:not(.est-chips-web) .est-chip-rot{font:11px/1.2 var(--pixel);letter-spacing:.04em;white-space:nowrap}
+.est-chips:not(.est-chips-web) .est-chip-n{font:600 13px/1.2 var(--corpo);color:var(--tx)}
+.est-chips:not(.est-chips-web) .est-chip.zero .est-chip-n{opacity:.6}
+.est-chips:not(.est-chips-web) .est-chip[aria-pressed=true]{background:var(--am);border-color:var(--am);color:var(--noite)}
+.est-chips:not(.est-chips-web) .est-chip[aria-pressed=true] .est-chip-n{color:var(--noite);opacity:1}
