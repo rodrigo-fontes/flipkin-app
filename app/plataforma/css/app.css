@@ -1928,13 +1928,15 @@ body.web .miolo.painel>.convite .mini-lcd{width:66px;height:48px}
 .miolo.roteiro .item>button.mv+button.mv{margin-left:0}
 
 /* Estante na web (#1690): busca e botão na mesma linha; o celular não muda */
-.est-topo-web{display:flex;flex-wrap:wrap;align-items:center;gap:12px;max-width:600px;margin-left:auto;margin-right:auto}
-.miolo.estante .est-topo-web>.busca{flex:1 1 240px;height:44px;min-height:0;box-sizing:border-box;background:#2a2645;border:2px solid #8f82ff;max-width:480px;margin:0;min-width:0}
+.est-topo-web{display:flex;flex-wrap:wrap;align-items:center;gap:12px;width:100%}
+.miolo.estante .est-topo-web>.busca{flex:1 1 180px;height:44px;min-height:0;box-sizing:border-box;background:#2a2645;border:2px solid #8f82ff;max-width:none;margin:0;min-width:180px}
 .miolo.estante .est-topo-web>.busca input{min-height:0;height:100%;align-self:auto}
 .est-topo-web>.busca input::placeholder{color:#c9c3ea}
 .miolo.estante .est-topo-web>.busca:focus-within{border-color:#ffd23f}
-.est-topo-web>.btn.sec{height:44px;flex:none;width:auto;background:#ffd23f;color:#1d1b3a;border:0;box-shadow:3px 3px 0 #e85a3c;white-space:nowrap}
-@media (max-width:480px){.miolo.estante .est-topo-web>.busca{flex-basis:100%;max-width:none}}
+.miolo.estante .est-topo-web>.btn.sec{height:44px;flex:0 0 220px;width:220px;margin-left:auto;font-size:12px;background:#ffd23f;color:#1d1b3a;border:0;box-shadow:3px 3px 0 #e85a3c;white-space:nowrap}
+/* #1742: busca até a borda de CAPAS; o botão tem a largura de CAPAS+TABELA (220 px, à direita, como o grupo logo abaixo); sem espaço para 180 px de busca, empilha */
+.miolo.estante .filtros{justify-content:flex-end}
+@media (max-width:420px){.miolo.estante .est-topo-web>.btn.sec{flex-basis:100%;width:100%}}
 
 /* Painel de placar de fliperama (#1695): cartões de números coloridos com frase curta, rodapé de coleção e três colunas na web. Só cores que o app já usa. */
 .miolo.painel .tile.com-icone[style*="--cartao"]{box-shadow:inset 0 3px 0 var(--cartao);background:color-mix(in srgb,var(--cartao) 12%,transparent)}

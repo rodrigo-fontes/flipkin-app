@@ -1,6 +1,6 @@
 // Retorno das setas ▲ ▼ do roteiro (#1708): contorno amarelo no livro que mudou de lugar, foco na mesma seta
 // (o item é achado por id, não por posição) e anúncio "Livro X agora é o 3º de 7" para leitor de tela.
-import { t } from './textos.js?v=6ddfce1';
+import { t } from './textos.js?v=3d17878';
 
 function regiao(doc) {
   let r = doc.getElementById('mv-aviso');
