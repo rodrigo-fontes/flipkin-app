@@ -1,33 +1,35 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=cfe802c';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=cfe802c';
-import { filtroMapaValido, passaporteDoFiltro, temRoteiro, chipsMapa, vazioRoteiro, aplicarMarcas, chipsMarcas, avisoNadaMarcado } from './mapa_filtro.mjs?v=cfe802c';
-import * as D from './dados.js?v=cfe802c';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=cfe802c';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=cfe802c';
-import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=cfe802c';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=cfe802c';
-import { animacoesLigadas } from './animacoes.mjs?v=cfe802c';
-import { sonsLigados } from './sons.mjs?v=cfe802c';
-import { esc } from './ui.js?v=cfe802c';
-import { revisaoBloco } from './revisao.js?v=cfe802c';
-import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=cfe802c';
-export { cfFinoAberto } from './citacao_foto_tela.mjs?v=cfe802c';
-import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=cfe802c';
-import { avisoIaHtml, cfCabecalho, guiaHtml, iaContaHtml, iaAlertaHtml } from './citacao_foto_passos.mjs?v=cfe802c';
-import { logoHtml } from '../marca/logo.mjs?v=cfe802c';
-import { esperaTela } from './espera_tela.mjs?v=cfe802c';
-import { corpoEstatisticas } from './estatisticas_tela.mjs?v=cfe802c';
-import { cartaoMaioridade, caixaMaioridade } from './maioridade_perfil.mjs?v=cfe802c';
-import { resumoEstatisticas } from './resumo_celular.mjs?v=cfe802c';
-import { corpoNotas, corpoConquistas, corpoRetro } from './fliperama_tela.mjs?v=cfe802c';
-import { menuMais } from './mais_menu.mjs?v=cfe802c';
-import { buscaComMais, seletorFiltro, legendaCapa } from './estante_celular.mjs?v=cfe802c';
-import { faixaPixel } from './pixel_faixa.mjs?v=cfe802c';
-import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=cfe802c';
-import { normalizarCor } from './cor_citacao.mjs?v=cfe802c';
-import { seletorCorHtml } from './cor_citacao_tela.mjs?v=cfe802c';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=36ea6e0';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=36ea6e0';
+import { filtroMapaValido, passaporteDoFiltro, temRoteiro, chipsMapa, vazioRoteiro, aplicarMarcas, chipsMarcas, avisoNadaMarcado } from './mapa_filtro.mjs?v=36ea6e0';
+import * as D from './dados.js?v=36ea6e0';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=36ea6e0';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=36ea6e0';
+import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=36ea6e0';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=36ea6e0';
+import { animacoesLigadas } from './animacoes.mjs?v=36ea6e0';
+import { sonsLigados } from './sons.mjs?v=36ea6e0';
+import { esc } from './ui.js?v=36ea6e0';
+import { revisaoBloco } from './revisao.js?v=36ea6e0';
+import { cfTopoBotao, comSair, retomarHtml } from './citacao_foto_sair.mjs?v=36ea6e0';
+import { previaHtml } from './previa_trecho.mjs?v=36ea6e0';
+import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=36ea6e0';
+export { cfFinoAberto } from './citacao_foto_tela.mjs?v=36ea6e0';
+import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=36ea6e0';
+import { avisoIaHtml, cfCabecalho, guiaHtml, iaContaHtml, iaAlertaHtml } from './citacao_foto_passos.mjs?v=36ea6e0';
+import { logoHtml } from '../marca/logo.mjs?v=36ea6e0';
+import { esperaTela } from './espera_tela.mjs?v=36ea6e0';
+import { corpoEstatisticas } from './estatisticas_tela.mjs?v=36ea6e0';
+import { cartaoMaioridade, caixaMaioridade } from './maioridade_perfil.mjs?v=36ea6e0';
+import { resumoEstatisticas } from './resumo_celular.mjs?v=36ea6e0';
+import { corpoNotas, corpoConquistas, corpoRetro } from './fliperama_tela.mjs?v=36ea6e0';
+import { menuMais } from './mais_menu.mjs?v=36ea6e0';
+import { buscaComMais, seletorFiltro, legendaCapa } from './estante_celular.mjs?v=36ea6e0';
+import { faixaPixel } from './pixel_faixa.mjs?v=36ea6e0';
+import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=36ea6e0';
+import { normalizarCor } from './cor_citacao.mjs?v=36ea6e0';
+import { seletorCorHtml } from './cor_citacao_tela.mjs?v=36ea6e0';
 
 // #1324: o campo de data (ex.: "Quero terminar até") abre o seletor ao clique ou toque em qualquer ponto dele.
 // showPicker() pede o seletor nativo; sem ele (ou se o navegador recusar), o campo só ganha o foco, como antes. Rótulo e teclado não mudam.
@@ -41,15 +43,15 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const c = e.target && e.target.closest ? e.target.closest('input[type="date"].lcdin') : null;
   if (c && !c.disabled && !c.readOnly) abrirSeletorData(c);
 });
-import * as R from './roteiro_rascunho.mjs?v=cfe802c';
-import { LUGAR_OK } from './falha_codigo.mjs?v=cfe802c';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=cfe802c';
-import { ESPECIES } from '../../pets/especies.mjs?v=cfe802c';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=cfe802c';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=cfe802c';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=cfe802c';
-import { VERSAO_APP } from './versoes.mjs?v=cfe802c';
-import { htmlSairOutros as SE_htmlSairOutros } from './senha_entrada.mjs?v=cfe802c';
+import * as R from './roteiro_rascunho.mjs?v=36ea6e0';
+import { LUGAR_OK } from './falha_codigo.mjs?v=36ea6e0';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=36ea6e0';
+import { ESPECIES } from '../../pets/especies.mjs?v=36ea6e0';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=36ea6e0';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=36ea6e0';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=36ea6e0';
+import { VERSAO_APP } from './versoes.mjs?v=36ea6e0';
+import { htmlSairOutros as SE_htmlSairOutros } from './senha_entrada.mjs?v=36ea6e0';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -1495,7 +1497,7 @@ export function novaNota(E, nova) {
 // O estado da foto (nova.foto) é montado em app.js com o motor (leitura_foto.mjs + citacao_foto.mjs, carregados só aqui).
 // A foto (canvas) nunca passa por esta função: app.js põe o canvas no lugar de #cfFoto depois de desenhar.
 // nova.foto.vista: { texto, n, caracteres, teto, longo, podeConcluir, pedacos: [{ t, duvida }], ajustes, duvidas }.
-const passoCf = (n, chave) => cfCabecalho(n, t('app.cfoto.' + chave));
+const passoCf = (n, chave) => cfCabecalho(n, t('app.cfoto.' + chave)).replace('</h2></div>', '</h2>' + cfTopoBotao(n) + '</div>');   // #1765: Cancelar (passo 2) e Voltar (passo 3)
 export function cfMarcasSvg(cf, previa, sobre) {
   const sel = previa || cf.marcadas, ps = (cf.linhas || []).flatMap((l) => l.palavras);
   return ps.map((p) => {
@@ -1530,6 +1532,7 @@ export function citacaoFoto(E, nova, livros) {
   const comIA = cf.temFoto && ['ruim', 'vazia', 'leitor'].includes(cf.erro);   // a foto ainda está na memória: a IA pode tentar
   const msg = cf.erro ? t('app.cfoto.erro_' + (['ruim', 'vazia', 'leitor', 'imagem', 'grande'].includes(cf.erro) ? cf.erro : 'leitor')) : '';
   const erro = cf.erro ? `<div class="voz-caixa erro cf-erro" role="alert"><p>${esc(msg)}</p>${cf.passo === 'foto' ? `<div class="voz-botoes"><label class="btn sm cf-arquivo"><input type="file" accept="image/*" data-campo="cf_arquivo" title="">${esc(t('app.cfoto.tentar_de_novo'))}</label>${comIA ? iaBotao() : ''}</div>` : ''}</div>` : '';
+  if (cf.retomar) return retomarHtml();   // #1765: há rascunho guardado
   if (cf.ia) return iaTela(cf);
   if (cf.guia != null) return guiaHtml(cf.guia, t('app.ajuda.item.' + ['u_foto', 'u_marcar', 'u_conferir'][cf.guia] + '.d', varsAjuda()));   // o guia da primeira visita (#1443); o [?] o reabre
   if (cf.passo === 'foto') {
@@ -1544,12 +1547,12 @@ export function citacaoFoto(E, nova, livros) {
   }
   if (cf.passo === 'marcar') {
     const vista = cf.lista ? cfLista(cf) : `<div class="cf-palco" id="cfPalco"><div class="cf-foto" id="cfFoto" role="img" aria-label="${esc(t('app.cfoto.foto_alt'))}"><div class="cf-quadro" id="cfQuadro"><svg id="cfMarcas" viewBox="0 0 ${cf.largura} ${cf.altura}" preserveAspectRatio="none" aria-hidden="true">${cfMarcasSvg(cf)}</svg></div></div></div>`;
-    return cfMarcarHtml(cf, v, { cab: passoCf(2, 'titulo'), erro, vista, ia: comIA ? iaBotao() : '' });
+    return comSair(cfMarcarHtml(cf, v, { cab: passoCf(2, 'titulo'), erro, vista, ia: comIA ? iaBotao() : '' }), cf);
   }
   const ajustes = (cf.textoIA != null ? [] : v.ajustes).map((a) => `<li>${esc(a.tipo === 'hifen' ? t('app.cfoto.ajuste_hifen', { palavras: a.palavras.join(', ') }) : a.tipo === 'versiculo' ? t('app.cfoto.ajuste_versiculo', { n: num(a.n) }, a.n) : t('app.cfoto.ajuste_corte'))}</li>`).join('');
   return `<div class="cf cf-passo-conferir">${passoCf(3, 'titulo')}<div class="cf-meio">${erro}
     <div class="campo"><span class="rot" id="cfCaixaRot">${esc(t('app.cfoto.caixa'))}</span>
-      <blockquote class="cf-caixa" aria-labelledby="cfCaixaRot" aria-describedby="cfConta">${v.pedacos.map((p) => (p.duvida ? `<mark class="cf-duvida" title="${esc(t('app.cfoto.duvida_uma'))}">${esc(p.t)}</mark>` : esc(p.t))).join('')}</blockquote>
+      ${cf.textoIA == null && cf.linhas && cf.marcadas.size && v.janela ? previaHtml(cf, v) : ''}<blockquote class="cf-caixa"${cf.textoIA == null && cf.linhas && cf.marcadas.size && v.janela ? ' hidden' : ''} aria-labelledby="cfCaixaRot" aria-describedby="cfConta">${v.pedacos.map((p) => (p.duvida ? `<mark class="cf-duvida" title="${esc(t('app.cfoto.duvida_uma'))}">${esc(p.t)}</mark>` : esc(p.t))).join('')}</blockquote>
       <small class="fraco contador${v.longo ? ' erro' : ''}" id="cfConta" role="status">${esc(v.longo ? t('app.cfoto.longa', { n: num(v.caracteres), max: num(v.teto) }) : t('app.nova.contador', { n: num(v.caracteres), max: num(v.teto) }))}</small></div>
     ${cf.textoIA != null ? `<p class="fraco cf-nota cf-ia-nota">${esc(t('app.cfoto.ia_lido'))}</p>` : v.duvidas.length ? `<p class="fraco cf-nota">${esc(t('app.cfoto.duvida'))}</p>` : ''}
     ${cf.textoIA != null && cf.linhas && cf.marcadas.size ? `<button class="btn discreto sm cf-ia-btn" data-acao="cf_ia_voltar">${esc(t('app.cfoto.ia_voltar_leitura'))}</button>` : ''}

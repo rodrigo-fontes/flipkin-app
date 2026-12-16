@@ -2642,7 +2642,7 @@
         },
         "u_foto": {
           "t": "Step 1: the photo",
-          "d": "The first time, three cards show the steps (Photo, Mark the passage, Check); tap Got it to start. The [?] at the top of the step reopens the guide. Tap Take photo or Gallery: the photo is not kept anywhere. If the page already has a highlighted passage or a Kindle selection, it comes marked. If the reading is poor, a notice appears: tap New photo (page straight, close up, no glare) or Try with AI. Reading on the device is the default; when you tap Check, the notice always asks whether you want the AI (up to 5 quotes a day, only for people 18 or older), and nothing leaves without your tap: Use AI or On the device only. The first time, the Read the quote with AI? screen explains: only the crop of the passage goes to Google (a free service that may use the content to improve its products, including human review); keep fingers, background and names out. Without consent, tap Accept AI (consent is a separate step; then tap Use AI to send the crop) or On the device only (reads only on your device, sending nothing). You can withdraw the consent in Settings, without affecting voice. If the AI fails or the daily limit is over, the app uses the device reading and tells you. While the photo is read, a wait indicator shows the step as text (Preparing image, Interpreting text, Done), with no percentage. If something fails, the wait ends at once and the Try again button lets you pick the photo again."
+          "d": "The first time, three cards show the steps (Photo, Mark the passage, Check); tap Got it to start. The [?] at the top of the step reopens the guide. Tap Take photo or Gallery: the photo is kept only on this device, as a draft, until you save the quote or discard it. If the page already has a highlighted passage or a Kindle selection, it comes marked. If the reading is poor, a notice appears: tap New photo (page straight, close up, no glare) or Try with AI. Reading on the device is the default; when you tap Check, the notice always asks whether you want the AI (up to 5 quotes a day, only for people 18 or older), and nothing leaves without your tap: Use AI or On the device only. The first time, the Read the quote with AI? screen explains: only the crop of the passage goes to Google (a free service that may use the content to improve its products, including human review); keep fingers, background and names out. Without consent, tap Accept AI (consent is a separate step; then tap Use AI to send the crop) or On the device only (reads only on your device, sending nothing). You can withdraw the consent in Settings, without affecting voice. If the AI fails or the daily limit is over, the app uses the device reading and tells you. While the photo is read, a wait indicator shows the step as text (Preparing image, Interpreting text, Done), with no percentage. If something fails, the wait ends at once and the Try again button lets you pick the photo again."
         },
         "u_marcar": {
           "t": "Step 2: mark",
@@ -3059,7 +3059,7 @@
       }
     },
     "cfoto": {
-      "foto_texto": "Take a photo of the page, the Kindle or the screen, or pick one from your gallery. It is read on your device and the photo is not kept.",
+      "foto_texto": "Take a photo of the page, the Kindle or the screen, or pick one from your gallery. It is read on your device; the photo is kept only here, as a draft, until you save the quote or discard it.",
       "grifo_dica": "If the passage is already highlighted or selected on the Kindle, it comes marked.",
       "tirar": "Take photo",
       "galeria": "Gallery",
@@ -3187,7 +3187,22 @@
       "ia_conta_texto": "To read the photo with AI, your consent is missing. You can give it right here without losing the photo or your marking.",
       "ia_abrir_aceite": "Open the AI consent",
       "ia_ligada": "AI is on. Your photo and marking are still here.",
-      "voltar_citacao": "Back to the quote"
+      "voltar_citacao": "Back to the quote",
+      "sair_cancelar": "Cancel",
+      "sair_titulo": "Leave the quote?",
+      "sair_texto": "Your photo and marking are kept as a draft.",
+      "sair_salvar": "Save draft",
+      "sair_continuar": "Continue",
+      "sair_descartar": "Discard",
+      "sair_aviso": "Discarding deletes the photo and the marking.",
+      "rascunho_titulo": "Continue today’s quote?",
+      "rascunho_texto": "A photo and a marking are saved on this device. They only go away if you discard them.",
+      "rascunho_salvo": "Draft saved on this device.",
+      "previa_dica": "Check where the passage starts.",
+      "previa_comeca": "Starts at: “{texto}”",
+      "previa_arraste": "Drag the handles to adjust the start or the end.",
+      "previa_alca_inicio": "Start handle of the passage, on the word “{palavra}”. Use the arrow keys to move.",
+      "previa_alca_fim": "End handle of the passage, on the word “{palavra}”. Use the arrow keys to move."
     },
     "conexao": {
       "sim": "Connected",

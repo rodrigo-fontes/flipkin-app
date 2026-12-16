@@ -2642,7 +2642,7 @@
         },
         "u_foto": {
           "t": "Paso 1: la foto",
-          "d": "La primera vez, tres tarjetas muestran los pasos (Foto, Marca el pasaje, Revisa); toca Entendido para empezar. El [?] arriba del paso reabre la guía. Toca Hacer foto o Galería: la foto no se guarda en ningún lugar. Si la página ya tiene un pasaje subrayado o una selección de Kindle, ya viene marcado. Si la lectura queda mala, aparece un aviso: toca Nueva foto (página recta, de cerca, sin reflejo) o Probar con la IA. La lectura en el aparato es la predeterminada; al tocar Revisar, el aviso siempre pregunta si quieres la IA (hasta 5 citas por día, solo para mayores de 18 años), y nada sale sin tu toque: Usar la IA o Solo en el aparato. La primera vez, la pantalla ¿Leer la cita con IA? explica: solo va a Google el recorte del pasaje (servicio gratuito que puede usar el contenido para mejorar sus productos, incluida la revisión humana); evita dedos, fondo y nombres. Sin la aceptación, toca Aceptar la IA (la aceptación es un paso aparte; luego tocas Usar la IA para enviar el recorte) o Solo en el aparato (lee solo en tu aparato, sin enviar nada). Puedes retirar la aceptación en Ajustes, sin afectar la voz. Si la IA falla o el límite del día se acaba, la app usa la lectura del aparato y te avisa. Mientras se lee la foto, aparece la espera con la etapa en texto (Preparando imagen, Interpretando texto, Listo), sin porcentaje. Si falla, la espera termina al instante y el botón Intentar de nuevo permite elegir la foto otra vez."
+          "d": "La primera vez, tres tarjetas muestran los pasos (Foto, Marca el pasaje, Revisa); toca Entendido para empezar. El [?] arriba del paso reabre la guía. Toca Hacer foto o Galería: la foto solo queda guardada en este aparato, como borrador, hasta que guardes la cita o la descartes. Si la página ya tiene un pasaje subrayado o una selección de Kindle, ya viene marcado. Si la lectura queda mala, aparece un aviso: toca Nueva foto (página recta, de cerca, sin reflejo) o Probar con la IA. La lectura en el aparato es la predeterminada; al tocar Revisar, el aviso siempre pregunta si quieres la IA (hasta 5 citas por día, solo para mayores de 18 años), y nada sale sin tu toque: Usar la IA o Solo en el aparato. La primera vez, la pantalla ¿Leer la cita con IA? explica: solo va a Google el recorte del pasaje (servicio gratuito que puede usar el contenido para mejorar sus productos, incluida la revisión humana); evita dedos, fondo y nombres. Sin la aceptación, toca Aceptar la IA (la aceptación es un paso aparte; luego tocas Usar la IA para enviar el recorte) o Solo en el aparato (lee solo en tu aparato, sin enviar nada). Puedes retirar la aceptación en Ajustes, sin afectar la voz. Si la IA falla o el límite del día se acaba, la app usa la lectura del aparato y te avisa. Mientras se lee la foto, aparece la espera con la etapa en texto (Preparando imagen, Interpretando texto, Listo), sin porcentaje. Si falla, la espera termina al instante y el botón Intentar de nuevo permite elegir la foto otra vez."
         },
         "u_marcar": {
           "t": "Paso 2: marcar",
@@ -3059,7 +3059,7 @@
       }
     },
     "cfoto": {
-      "foto_texto": "Toma una foto de la página, del Kindle o de la pantalla, o elige una de la galería. La lectura se hace en tu dispositivo y la foto no se guarda.",
+      "foto_texto": "Toma una foto de la página, del Kindle o de la pantalla, o elige una de la galería. La lectura se hace en tu dispositivo; la foto solo queda guardada aquí, como borrador, hasta que guardes la cita o la descartes.",
       "grifo_dica": "Si el fragmento ya está subrayado o seleccionado en el Kindle, ya viene marcado.",
       "tirar": "Hacer foto",
       "galeria": "Galería",
@@ -3187,7 +3187,22 @@
       "ia_conta_texto": "Para leer la foto con la IA, falta tu aceptación. Puedes darla aquí mismo, sin perder la foto ni la marcación.",
       "ia_abrir_aceite": "Abrir la aceptación de la IA",
       "ia_ligada": "IA activada. La foto y la marcación siguen aquí.",
-      "voltar_citacao": "Volver a la cita"
+      "voltar_citacao": "Volver a la cita",
+      "sair_cancelar": "Cancelar",
+      "sair_titulo": "¿Salir de la cita?",
+      "sair_texto": "Tu foto y la marca quedan guardadas como borrador.",
+      "sair_salvar": "Guardar borrador",
+      "sair_continuar": "Continuar",
+      "sair_descartar": "Descartar",
+      "sair_aviso": "Descartar borra la foto y la marca.",
+      "rascunho_titulo": "¿Continuar la cita de hoy?",
+      "rascunho_texto": "Hay una foto y una marca guardadas en este aparato. Solo desaparecen si las descartas.",
+      "rascunho_salvo": "Borrador guardado en este aparato.",
+      "previa_dica": "Revisa dónde empieza el pasaje.",
+      "previa_comeca": "Empieza en: «{texto}»",
+      "previa_arraste": "Arrastra las asas para ajustar el inicio o el final.",
+      "previa_alca_inicio": "Asa del inicio del pasaje, en la palabra «{palavra}». Usa las flechas para mover.",
+      "previa_alca_fim": "Asa del final del pasaje, en la palabra «{palavra}». Usa las flechas para mover."
     },
     "conexao": {
       "sim": "Conectado",

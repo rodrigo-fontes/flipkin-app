@@ -1,7 +1,7 @@
 // Bloco "GitHub Actions" do painel do administrador (#1644): mesma forma do bloco de IA. `dados` vem de { secao: 'gasto_actions' }:
 // [{ mes, minutos, liquido_usd, armazenamento_usd, por_sku: [{ sku, usd, qtd }], atualizado_em }], mês atual primeiro.
-import { icoSecao } from './admin_icones.mjs?v=cfe802c';
-import { esc, num, hbarras } from './admin_vis.mjs?v=cfe802c';
+import { icoSecao } from './admin_icones.mjs?v=36ea6e0';
+import { esc, num, hbarras } from './admin_vis.mjs?v=36ea6e0';
 
 const usd = (x) => Number(x || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 

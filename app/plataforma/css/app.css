@@ -2082,6 +2082,32 @@ body.web .miolo.painel>.convite .mini-lcd{width:66px;height:48px}
 }
 @media (prefers-reduced-motion:reduce){.papel,.chip,.estrela{transition:none;animation:none}}
 
+/* #1765: Cancelar/Voltar no alto, confirmação "Sair da citação?", pergunta do rascunho e a prévia do trecho com alças */
+.cf-cab:has(.cf-topo-bt){align-items:center}
+.cf-topo-bt{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;margin-left:auto;padding:0 12px;border-radius:10px;border:1px solid rgba(201,194,255,.5);background:transparent;color:var(--tx);font:600 15px var(--corpo);cursor:pointer}
+.cf-topo-bt .cf-ico{width:18px;height:18px}
+.cf-passo-marcar,.cf-passo-conferir{position:relative}
+.cf-sair-veu{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,12,42,.72)}
+.cf-sair{width:100%;max-width:360px;box-sizing:border-box;padding:16px;border-radius:14px;background:#f4f2ff;color:#1b1838}
+.cf-retomar .cf-sair{background:transparent;color:var(--tx);padding:0}
+.cf-sair h2{margin:0 0 6px;font-size:18px}
+.cf-sair p{margin:0 0 12px;font-size:15px;line-height:1.45}
+.cf-sair .cf-sair-bt{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin-top:8px}
+.cf-sair .cf-sair-bt .cf-ico,.cf-retomar .cf-sair-bt .cf-ico{width:20px;height:20px;flex:none}
+.cf-sair .btn.sec{background:#e3dffa;color:#1b1838}
+.cf-sair .cf-perigo,.cf-retomar .cf-perigo{border:1px solid #8a2a1a;background:transparent;color:#8a2a1a}
+.cf-retomar .cf-perigo{color:var(--coral-claro);border-color:var(--coral-claro)}
+.cf-sair .cf-sair-aviso{margin:10px 0 0;font-size:13px;color:#8a2a1a}
+.cf-prev{margin:0 0 8px}
+.cf-prev-dica{margin:0 0 8px;font-weight:600}
+.cf-prev-caixa{background:#0f0c2a;border-radius:10px;padding:12px 4px;font-size:17px;line-height:2.4;max-height:40dvh;overflow-y:auto;color:rgba(241,239,255,.55)}
+.cf-prev-pal.on{background:var(--am);color:#1b1838;padding:2px 2px;border-radius:3px}
+.cf-prev-alca{position:relative;display:inline-block;width:44px;height:44px;margin:0 -14px;padding:0;border:0;background:transparent;vertical-align:middle;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent}
+.cf-prev-alca::before{content:"";position:absolute;left:16px;top:12px;width:12px;height:20px;border-radius:3px;background:var(--coral)}
+.cf-prev-alca:focus-visible{outline:3px solid var(--am);outline-offset:-4px;border-radius:8px}
+.cf-prev-comeca{margin:8px 0 2px;font-size:15px}
+.cf-prev-arraste{margin:0}
+
 /* Mapa (#1734): LIDO e NO ROTEIRO como chips de filtro acima do passaporte */
 .mapa-marcas{margin:0 0 8px}
 .chip-marca{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;font-size:11px}

@@ -2642,7 +2642,7 @@
         },
         "u_foto": {
           "t": "Passo 1: a foto",
-          "d": "Na primeira vez, três cartões mostram os passos (Foto, Marque o trecho, Confira); toque em Entendi para começar. O [?] no alto do passo reabre o guia. Toque em Tirar foto ou Galeria: a foto não fica guardada em lugar nenhum. Se a página já tiver um trecho grifado ou selecionado no Kindle, ele já vem marcado. Se a leitura ficar ruim, aparece um aviso: toque em Nova foto (página reta, de perto, sem reflexo) ou em Tentar com a IA. A leitura no aparelho é o padrão; ao tocar em Conferir, o aviso pergunta sempre se você quer a IA (até 5 citações por dia, só para maiores de 18 anos), e nada sai sem o seu toque: Usar a IA ou Só no aparelho. Na primeira vez, a tela Ler a citação com IA? explica: vai só o recorte do trecho ao Google (serviço gratuito, que pode usar o conteúdo para melhorar seus produtos, inclusive com revisão humana); evite dedos, fundo e nomes. Sem o aceite, toque em Aceitar a IA (o aceite é um passo à parte; depois você toca em Usar a IA para enviar o recorte) ou em Só no aparelho (lê só no aparelho, sem enviar nada). Você pode retirar o aceite em Ajustes, sem afetar a voz. Se a IA falhar ou o limite do dia acabar, o app usa a leitura do aparelho e avisa. Enquanto a foto é lida, aparece a espera com a etapa em texto (Preparando imagem, Interpretando texto, Concluído), sem porcentagem. Se der erro, a espera some na hora e o botão Tentar de novo deixa escolher a foto outra vez."
+          "d": "Na primeira vez, três cartões mostram os passos (Foto, Marque o trecho, Confira); toque em Entendi para começar. O [?] no alto do passo reabre o guia. Toque em Tirar foto ou Galeria: a foto só fica guardada neste aparelho, como rascunho, até você salvar a citação ou descartar. Se a página já tiver um trecho grifado ou selecionado no Kindle, ele já vem marcado. Se a leitura ficar ruim, aparece um aviso: toque em Nova foto (página reta, de perto, sem reflexo) ou em Tentar com a IA. A leitura no aparelho é o padrão; ao tocar em Conferir, o aviso pergunta sempre se você quer a IA (até 5 citações por dia, só para maiores de 18 anos), e nada sai sem o seu toque: Usar a IA ou Só no aparelho. Na primeira vez, a tela Ler a citação com IA? explica: vai só o recorte do trecho ao Google (serviço gratuito, que pode usar o conteúdo para melhorar seus produtos, inclusive com revisão humana); evite dedos, fundo e nomes. Sem o aceite, toque em Aceitar a IA (o aceite é um passo à parte; depois você toca em Usar a IA para enviar o recorte) ou em Só no aparelho (lê só no aparelho, sem enviar nada). Você pode retirar o aceite em Ajustes, sem afetar a voz. Se a IA falhar ou o limite do dia acabar, o app usa a leitura do aparelho e avisa. Enquanto a foto é lida, aparece a espera com a etapa em texto (Preparando imagem, Interpretando texto, Concluído), sem porcentagem. Se der erro, a espera some na hora e o botão Tentar de novo deixa escolher a foto outra vez."
         },
         "u_marcar": {
           "t": "Passo 2: marcar",
@@ -3059,7 +3059,7 @@
       }
     },
     "cfoto": {
-      "foto_texto": "Tire uma foto da página, do Kindle ou da tela, ou escolha uma da galeria. A leitura é feita no seu aparelho e a foto não fica guardada.",
+      "foto_texto": "Tire uma foto da página, do Kindle ou da tela, ou escolha uma da galeria. A leitura é feita no seu aparelho; a foto só fica guardada aqui, como rascunho, até você salvar a citação ou descartar.",
       "grifo_dica": "Se o trecho já estiver grifado ou selecionado no Kindle, ele já vem marcado.",
       "tirar": "Tirar foto",
       "galeria": "Galeria",
@@ -3187,7 +3187,22 @@
       "ia_conta_texto": "Para ler a foto com a IA, falta o seu aceite. Você pode dar o aceite aqui mesmo, sem perder a foto nem a marcação.",
       "ia_abrir_aceite": "Abrir o aceite da IA",
       "ia_ligada": "IA ligada. A foto e a marcação continuam aqui.",
-      "voltar_citacao": "Voltar à citação"
+      "voltar_citacao": "Voltar à citação",
+      "sair_cancelar": "Cancelar",
+      "sair_titulo": "Sair da citação?",
+      "sair_texto": "Sua foto e a marcação ficam guardadas como rascunho.",
+      "sair_salvar": "Salvar rascunho",
+      "sair_continuar": "Continuar",
+      "sair_descartar": "Descartar",
+      "sair_aviso": "Descartar apaga a foto e a marcação.",
+      "rascunho_titulo": "Continuar citação de hoje?",
+      "rascunho_texto": "Há uma foto e uma marcação guardadas neste aparelho. Elas só somem se você descartar.",
+      "rascunho_salvo": "Rascunho salvo neste aparelho.",
+      "previa_dica": "Confira onde o trecho começa.",
+      "previa_comeca": "Começa em: «{texto}»",
+      "previa_arraste": "Arraste as alças para ajustar o início ou o fim.",
+      "previa_alca_inicio": "Alça do início do trecho, na palavra «{palavra}». Use as setas para mover.",
+      "previa_alca_fim": "Alça do fim do trecho, na palavra «{palavra}». Use as setas para mover."
     },
     "conexao": {
       "sim": "Conectado",
