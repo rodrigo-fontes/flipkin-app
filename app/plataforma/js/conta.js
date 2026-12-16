@@ -2,7 +2,7 @@
 // token de uso único no fragmento do endereço (#entrar=…), o app o troca por uma sessão (função `conta`) e a guarda só neste
 // aparelho. O bot e o app se ligam por um botão: o app pede um código curto (função `vinculo`) e abre o Telegram com ele.
 // Tudo aqui é puro: o `fetch` e o armazenamento entram como argumento, para testar sem rede.
-import { BANCOS } from './banco.js?v=b1d3985';
+import { BANCOS } from './banco.js?v=6ddfce1';
 
 const SESSAO = 'flipkin.sessao', QUAL = 'flipkin.banco', VINCULAR = 'flipkin.vincular';
 const LINGUAS = ['pt', 'en', 'es'];
@@ -62,12 +62,12 @@ export function lerSessao(armazem = globalThis.localStorage) {
     const s = JSON.parse(armazem.getItem(SESSAO) || 'null');
     if (!s || typeof s.access_token !== 'string' || typeof s.refresh_token !== 'string') return null;
     const banco = armazem.getItem(QUAL);
-    return { banco: BANCOS[banco] ? banco : 'teste', sessao: { access_token: s.access_token, refresh_token: s.refresh_token, expira_em: Number(s.expira_em) || null } };
+    return { banco: BANCOS[banco] ? banco : 'producao', sessao: { access_token: s.access_token, refresh_token: s.refresh_token, expira_em: Number(s.expira_em) || null } };
   } catch (e) { return null; }
 }
 export function guardarSessao(sessao, banco, armazem = globalThis.localStorage) {
   try { armazem.setItem(SESSAO, JSON.stringify(sessao)); armazem.setItem(QUAL, banco); } catch (e) { /* só nesta visita */ }
-  return { banco: BANCOS[banco] ? banco : 'teste', sessao };
+  return { banco: BANCOS[banco] ? banco : 'producao', sessao };
 }
 export function esquecerSessao(armazem = globalThis.localStorage) { try { armazem.removeItem(SESSAO); } catch (e) { /* */ } }
 
