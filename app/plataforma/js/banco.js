@@ -2,9 +2,10 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link do app de hoje),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=8fab0d0';
-import { codigoDePais } from './paises.mjs?v=8fab0d0';
-import { codigoDeFalha } from './falha_codigo.mjs?v=8fab0d0';
+import { lerVinculosWing } from './vinculos-wing.mjs?v=d5d5440';
+import { PAGINA_FOTO } from './exemplo.mjs?v=d5d5440';
+import { codigoDePais } from './paises.mjs?v=d5d5440';
+import { codigoDeFalha } from './falha_codigo.mjs?v=d5d5440';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -101,6 +102,8 @@ export const listarAparelhos = (acesso, buscar = globalThis.fetch) =>
   pedir(acesso, { acao: 'aparelhos_listar', valor: {} }, buscar);
 export const resolverRecuo = (acesso, valor, buscar = globalThis.fetch) =>
   pedir(acesso, { acao: 'aparelho_resolver_recuo', valor }, buscar);
+export const salvarVinculosWing = (acesso, valor, buscar = globalThis.fetch) =>
+  pedir(acesso, { acao: 'aparelho_vinculos_salvar', valor }, buscar).then((d) => lerVinculosWing(d.resultado));
 export const buscarEstado = (acesso, buscar = globalThis.fetch, saida = null) => pedir(acesso, null, buscar, false, null, saida).then(doBanco);
 // Sincronia (#848): manda o hash da vez anterior; { igual: true, hash } se nada mudou (304, sem corpo), senão { igual: false, hash }.
 export async function estadoMudou(acesso, hashAntes, buscar = globalThis.fetch) {
@@ -261,7 +264,7 @@ export function doBanco(b) {
     };
   });
   const avulsosDoBanco = (b.avulsos || []).map(comPaginas);
-  return {
+  const estado = {
     versao: 1, fonte: 'banco', hoje: b.hoje,
     pessoa: { ...b.pessoa, lembrete_n: b.pessoa && b.pessoa.lembrete_hora != null ? Number(b.pessoa.lembrete_hora) : null, lembrete_hora: b.pessoa && b.pessoa.lembrete_hora != null ? String(b.pessoa.lembrete_hora).padStart(2, '0') + ':00' : '—', cadastrado: true, avisos_dispensados: Array.isArray(b.pessoa && b.pessoa.avisos_dispensados) ? b.pessoa.avisos_dispensados : [] },
     console: { pilhas, ligado: pilhas && !!c.ligado, usar: c.usar !== false, encaixado: c.encaixado || null, desligou_em: c.desligou_em || null, companheiro: c.companheiro || null },
@@ -274,6 +277,8 @@ export function doBanco(b) {
     conquistas: conquistasDoQuadro(b.conquistas || []),
     catalogo: [], paginaFoto: PAGINA_FOTO.slice(),
   };
+  // Inventário e revisão do Wing pertencem à sessão atual, sem cópia no cache local.
+  return Object.defineProperty(estado, 'vinculosWing', { value: lerVinculosWing(b.vinculos_wing), writable: true });
 }
 
 // Metas por dia, mês e ano (#1818). `E.meta_ano` continua derivado de `metas.ano` (compartilhar, assistente, marcos). Sem `b.metas` (servidor antigo), só a do ano.

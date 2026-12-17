@@ -2254,3 +2254,24 @@ li.feito>.wing-n{background:var(--vd);color:var(--noite)}
 .aj-cx .aj-botoes{margin-top:auto}
 /* Alvo de toque de 44 px (#1758): folha de denuncia e link Denunciar do cartucho recebido */
 .alvo44{min-height:44px}
+
+/* Biblioteca e vínculo de livros com o FlipKin Wing. */
+.wing-atalho { display: flex; justify-content: flex-end; margin-bottom: 12px; }
+.wing-cartao, .wing-comparar > div {
+  padding: 12px; margin-block: 12px; border: 1px solid #7772a1; border-radius: 12px;
+}
+.wing-cartao h3, .wing-selo, .wing-atalho .btn { display: flex; gap: 6px; align-items: center; }
+.wing-selo { font-size: .8rem; line-height: 1.3; margin-block: 4px; }
+.wing-vinculos h2:focus { outline-offset: 4px; }
+.wing-vinculos .btn, .wing-cartao .btn, .wing-atalho .btn, .wing-vinculos summary { min-height: 44px; }
+.wing-vinculos summary { display: flex; align-items: center; cursor: pointer; }
+.wing-vinculos summary::after { content: '+'; margin-inline-start: 8px; }
+.wing-vinculos details[open] summary::after { content: '−'; }
+.wing-lista { list-style: none; margin: 12px 0; padding: 0; }
+.wing-lista li { border-top: 1px solid #7772a1; padding: 10px 0; }
+.wing-lista small, .wing-livro small, .wing-comparar small { display: block; margin: 4px 0; }
+.wing-lista .btn { margin-top: 8px; }
+.wing-acoes { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+.wing-comparar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; overflow-wrap: anywhere; }
+.wing-live:not(:empty) { margin: 8px 0; }
+@media (max-width: 380px) { .wing-comparar { grid-template-columns: minmax(0, 1fr); } }
