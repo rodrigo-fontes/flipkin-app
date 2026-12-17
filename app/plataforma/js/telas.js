@@ -1,35 +1,35 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=a60547b';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=a60547b';
-import { filtroMapaValido, passaporteDoFiltro, temRoteiro, chipsMapa, vazioRoteiro, aplicarMarcas, chipsMarcas, avisoNadaMarcado } from './mapa_filtro.mjs?v=a60547b';
-import * as D from './dados.js?v=a60547b';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=a60547b';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=a60547b';
-import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=a60547b';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=a60547b';
-import { animacoesLigadas } from './animacoes.mjs?v=a60547b';
-import { sonsLigados } from './sons.mjs?v=a60547b';
-import { esc } from './ui.js?v=a60547b';
-import { revisaoBloco } from './revisao.js?v=a60547b';
-import { cfTopoBotao, comSair, retomarHtml } from './citacao_foto_sair.mjs?v=a60547b';
-import { previaHtml } from './previa_trecho.mjs?v=a60547b';
-import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=a60547b';
-export { cfFinoAberto } from './citacao_foto_tela.mjs?v=a60547b';
-import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=a60547b';
-import { avisoIaHtml, cfCabecalho, guiaHtml, iaContaHtml, iaAlertaHtml } from './citacao_foto_passos.mjs?v=a60547b';
-import { logoHtml } from '../marca/logo.mjs?v=a60547b';
-import { esperaTela } from './espera_tela.mjs?v=a60547b';
-import { corpoEstatisticas } from './estatisticas_tela.mjs?v=a60547b';
-import { cartaoMaioridade, caixaMaioridade } from './maioridade_perfil.mjs?v=a60547b';
-import { resumoEstatisticas } from './resumo_celular.mjs?v=a60547b';
-import { corpoNotas, corpoConquistas, corpoRetro } from './fliperama_tela.mjs?v=a60547b';
-import { menuMais } from './mais_menu.mjs?v=a60547b';
-import { buscaComMais, chipsSituacao, legendaCapa, alternadorVista } from './estante_celular.mjs?v=a60547b';
-import { faixaPixel } from './pixel_faixa.mjs?v=a60547b';
-import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=a60547b';
-import { normalizarCor } from './cor_citacao.mjs?v=a60547b';
-import { seletorCorHtml } from './cor_citacao_tela.mjs?v=a60547b';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=589c275';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=589c275';
+import { filtroMapaValido, passaporteDoFiltro, temRoteiro, chipsMapa, vazioRoteiro, aplicarMarcas, chipsMarcas, avisoNadaMarcado } from './mapa_filtro.mjs?v=589c275';
+import * as D from './dados.js?v=589c275';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=589c275';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=589c275';
+import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=589c275';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=589c275';
+import { animacoesLigadas } from './animacoes.mjs?v=589c275';
+import { sonsLigados } from './sons.mjs?v=589c275';
+import { esc } from './ui.js?v=589c275';
+import { revisaoBloco } from './revisao.js?v=589c275';
+import { cfTopoBotao, comSair, retomarHtml } from './citacao_foto_sair.mjs?v=589c275';
+import { previaHtml } from './previa_trecho.mjs?v=589c275';
+import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=589c275';
+export { cfFinoAberto } from './citacao_foto_tela.mjs?v=589c275';
+import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=589c275';
+import { avisoIaHtml, cfCabecalho, guiaHtml, iaContaHtml, iaAlertaHtml } from './citacao_foto_passos.mjs?v=589c275';
+import { logoHtml } from '../marca/logo.mjs?v=589c275';
+import { esperaTela } from './espera_tela.mjs?v=589c275';
+import { corpoEstatisticas } from './estatisticas_tela.mjs?v=589c275';
+import { cartaoMaioridade, caixaMaioridade } from './maioridade_perfil.mjs?v=589c275';
+import { resumoEstatisticas } from './resumo_celular.mjs?v=589c275';
+import { corpoNotas, corpoConquistas, corpoRetro } from './fliperama_tela.mjs?v=589c275';
+import { menuMais } from './mais_menu.mjs?v=589c275';
+import { buscaComMais, chipsSituacao, legendaCapa, alternadorVista } from './estante_celular.mjs?v=589c275';
+import { faixaPixel } from './pixel_faixa.mjs?v=589c275';
+import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=589c275';
+import { normalizarCor } from './cor_citacao.mjs?v=589c275';
+import { seletorCorHtml } from './cor_citacao_tela.mjs?v=589c275';
 
 // #1324: o campo de data (ex.: "Quero terminar até") abre o seletor ao clique ou toque em qualquer ponto dele.
 // showPicker() pede o seletor nativo; sem ele (ou se o navegador recusar), o campo só ganha o foco, como antes. Rótulo e teclado não mudam.
@@ -43,15 +43,15 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const c = e.target && e.target.closest ? e.target.closest('input[type="date"].lcdin') : null;
   if (c && !c.disabled && !c.readOnly) abrirSeletorData(c);
 });
-import * as R from './roteiro_rascunho.mjs?v=a60547b';
-import { LUGAR_OK } from './falha_codigo.mjs?v=a60547b';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=a60547b';
-import { ESPECIES } from '../../pets/especies.mjs?v=a60547b';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=a60547b';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=a60547b';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=a60547b';
-import { VERSAO_APP } from './versoes.mjs?v=a60547b';
-import { htmlSairOutros as SE_htmlSairOutros } from './senha_entrada.mjs?v=a60547b';
+import * as R from './roteiro_rascunho.mjs?v=589c275';
+import { LUGAR_OK } from './falha_codigo.mjs?v=589c275';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=589c275';
+import { ESPECIES } from '../../pets/especies.mjs?v=589c275';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=589c275';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=589c275';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=589c275';
+import { VERSAO_APP } from './versoes.mjs?v=589c275';
+import { htmlSairOutros as SE_htmlSairOutros } from './senha_entrada.mjs?v=589c275';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
