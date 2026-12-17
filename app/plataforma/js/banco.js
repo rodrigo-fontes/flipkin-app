@@ -2,9 +2,9 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link do app de hoje),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=98357ba';
-import { codigoDePais } from './paises.mjs?v=98357ba';
-import { codigoDeFalha } from './falha_codigo.mjs?v=98357ba';
+import { PAGINA_FOTO } from './exemplo.mjs?v=db1b446';
+import { codigoDePais } from './paises.mjs?v=db1b446';
+import { codigoDeFalha } from './falha_codigo.mjs?v=db1b446';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -93,6 +93,12 @@ async function pedir(acesso, corpo, buscar, jaRenovou = false, hashAntes = null,
   if (!r.ok || !dados || dados.erro) throw Object.assign(new Error('banco'), { codigo: (dados && dados.erro) || 'rede', status: r.status, motivo: dados && typeof dados.motivo === 'string' ? dados.motivo : undefined });
   return dados;
 }
+export const conferirAparelho = (acesso, codigo, buscar = globalThis.fetch) =>
+  pedir(acesso, { acao: 'aparelho_conferir', valor: { codigo } }, buscar);
+export const confirmarAparelho = (acesso, codigo, buscar = globalThis.fetch) =>
+  pedir(acesso, { acao: 'aparelho_confirmar', valor: { codigo } }, buscar);
+export const listarAparelhos = (acesso, buscar = globalThis.fetch) =>
+  pedir(acesso, { acao: 'aparelhos_listar', valor: {} }, buscar);
 export const resolverRecuo = (acesso, valor, buscar = globalThis.fetch) =>
   pedir(acesso, { acao: 'aparelho_resolver_recuo', valor }, buscar);
 export const buscarEstado = (acesso, buscar = globalThis.fetch, saida = null) => pedir(acesso, null, buscar, false, null, saida).then(doBanco);

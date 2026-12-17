@@ -1,35 +1,36 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=98357ba';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=98357ba';
-import { filtroMapaValido, passaporteDoFiltro, temRoteiro, chipsMapa, vazioRoteiro, aplicarMarcas, chipsMarcas, avisoNadaMarcado } from './mapa_filtro.mjs?v=98357ba';
-import * as D from './dados.js?v=98357ba';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=98357ba';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=98357ba';
-import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=98357ba';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=98357ba';
-import { animacoesLigadas } from './animacoes.mjs?v=98357ba';
-import { sonsLigados } from './sons.mjs?v=98357ba';
-import { esc } from './ui.js?v=98357ba';
-import { revisaoBloco } from './revisao.js?v=98357ba';
-import { cfTopoBotao, comSair, retomarHtml } from './citacao_foto_sair.mjs?v=98357ba';
-import { previaHtml } from './previa_trecho.mjs?v=98357ba';
-import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=98357ba';
-export { cfFinoAberto } from './citacao_foto_tela.mjs?v=98357ba';
-import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=98357ba';
-import { avisoIaHtml, cfCabecalho, guiaHtml, iaContaHtml, iaAlertaHtml } from './citacao_foto_passos.mjs?v=98357ba';
-import { logoHtml } from '../marca/logo.mjs?v=98357ba';
-import { esperaTela } from './espera_tela.mjs?v=98357ba';
-import { corpoEstatisticas } from './estatisticas_tela.mjs?v=98357ba';
-import { cartaoMaioridade, caixaMaioridade } from './maioridade_perfil.mjs?v=98357ba';
-import { resumoEstatisticas } from './resumo_celular.mjs?v=98357ba';
-import { corpoNotas, corpoConquistas, corpoRetro } from './fliperama_tela.mjs?v=98357ba';
-import { menuMais } from './mais_menu.mjs?v=98357ba';
-import { buscaComMais, chipsSituacao, legendaCapa, alternadorVista } from './estante_celular.mjs?v=98357ba';
-import { faixaPixel } from './pixel_faixa.mjs?v=98357ba';
-import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=98357ba';
-import { normalizarCor } from './cor_citacao.mjs?v=98357ba';
-import { seletorCorHtml } from './cor_citacao_tela.mjs?v=98357ba';
+import { telaPareamentoWing } from './pareamento-wing.mjs?v=db1b446';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=db1b446';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=db1b446';
+import { filtroMapaValido, passaporteDoFiltro, temRoteiro, chipsMapa, vazioRoteiro, aplicarMarcas, chipsMarcas, avisoNadaMarcado } from './mapa_filtro.mjs?v=db1b446';
+import * as D from './dados.js?v=db1b446';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=db1b446';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=db1b446';
+import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=db1b446';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=db1b446';
+import { animacoesLigadas } from './animacoes.mjs?v=db1b446';
+import { sonsLigados } from './sons.mjs?v=db1b446';
+import { esc } from './ui.js?v=db1b446';
+import { revisaoBloco } from './revisao.js?v=db1b446';
+import { cfTopoBotao, comSair, retomarHtml } from './citacao_foto_sair.mjs?v=db1b446';
+import { previaHtml } from './previa_trecho.mjs?v=db1b446';
+import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=db1b446';
+export { cfFinoAberto } from './citacao_foto_tela.mjs?v=db1b446';
+import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=db1b446';
+import { avisoIaHtml, cfCabecalho, guiaHtml, iaContaHtml, iaAlertaHtml } from './citacao_foto_passos.mjs?v=db1b446';
+import { logoHtml } from '../marca/logo.mjs?v=db1b446';
+import { esperaTela } from './espera_tela.mjs?v=db1b446';
+import { corpoEstatisticas } from './estatisticas_tela.mjs?v=db1b446';
+import { cartaoMaioridade, caixaMaioridade } from './maioridade_perfil.mjs?v=db1b446';
+import { resumoEstatisticas } from './resumo_celular.mjs?v=db1b446';
+import { corpoNotas, corpoConquistas, corpoRetro } from './fliperama_tela.mjs?v=db1b446';
+import { menuMais } from './mais_menu.mjs?v=db1b446';
+import { buscaComMais, chipsSituacao, legendaCapa, alternadorVista } from './estante_celular.mjs?v=db1b446';
+import { faixaPixel } from './pixel_faixa.mjs?v=db1b446';
+import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=db1b446';
+import { normalizarCor } from './cor_citacao.mjs?v=db1b446';
+import { seletorCorHtml } from './cor_citacao_tela.mjs?v=db1b446';
 
 // #1324: o campo de data (ex.: "Quero terminar até") abre o seletor ao clique ou toque em qualquer ponto dele.
 // showPicker() pede o seletor nativo; sem ele (ou se o navegador recusar), o campo só ganha o foco, como antes. Rótulo e teclado não mudam.
@@ -43,15 +44,15 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const c = e.target && e.target.closest ? e.target.closest('input[type="date"].lcdin') : null;
   if (c && !c.disabled && !c.readOnly) abrirSeletorData(c);
 });
-import * as R from './roteiro_rascunho.mjs?v=98357ba';
-import { LUGAR_OK } from './falha_codigo.mjs?v=98357ba';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=98357ba';
-import { ESPECIES } from '../../pets/especies.mjs?v=98357ba';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=98357ba';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=98357ba';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=98357ba';
-import { VERSAO_APP } from './versoes.mjs?v=98357ba';
-import { htmlSairOutros as SE_htmlSairOutros } from './senha_entrada.mjs?v=98357ba';
+import * as R from './roteiro_rascunho.mjs?v=db1b446';
+import { LUGAR_OK } from './falha_codigo.mjs?v=db1b446';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=db1b446';
+import { ESPECIES } from '../../pets/especies.mjs?v=db1b446';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=db1b446';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=db1b446';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=db1b446';
+import { VERSAO_APP } from './versoes.mjs?v=db1b446';
+import { htmlSairOutros as SE_htmlSairOutros } from './senha_entrada.mjs?v=db1b446';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -276,7 +277,7 @@ const marcaInicio = (miolo) => `<button class="marca-inicio" data-acao="ir" data
 const atalhoAdmin = () => (ehAdmin() ? `<a class="engrenagem atalho-admin" href="admin.html" aria-label="${esc(t('app.uso.atalho_admin'))}" title="${esc(t('app.uso.atalho_admin'))}">${icone('admin', '#ffd23f')}</a>` : '');   // dourado, a cor de destaque do app (como a engrenagem acesa)
 export function topo(E, titulo, sub, voltar, emAjustes = false) {
   if (forma === 'web' && voltar === 'mais') voltar = null;   // na web, Mural, Notas, Conquistas e Ajustes estão no menu
-  return `<header class="topo"><div class="t">${voltar ? `<button class="voltar" data-acao="ir" data-arg="${esc(voltar)}" aria-label="${esc(t('app.geral.voltar'))}">‹</button>` : marcaInicio(EMBLEMA)}
+  return `<header class="topo"><div class="t">${voltar ? `<button class="voltar" data-acao="${voltar === 'ajustes' ? 'sub' : 'ir'}" data-arg="${esc(voltar)}" aria-label="${esc(t('app.geral.voltar'))}">‹</button>` : marcaInicio(EMBLEMA)}
     <div><h1>${esc(titulo)}</h1>${sub ? `<small>${esc(sub)}</small>` : ''}</div></div>
     <div class="acoes"><button class="ajuda" id="ajuda" data-acao="ajuda" aria-label="${esc(t('app.tutorial.abrir'))}" title="${esc(t('app.tutorial.abrir'))}">?</button>
     ${forma === 'web' ? '' : consoleChip(E) + contaChip(E)}${atalhoAdmin()}${engrenagem(emAjustes)}</div></header>`;   // na web o botão fica na barra lateral: o console cobre o canto de cima
@@ -1330,6 +1331,11 @@ export function mais(E, sub, estado = {}) {
   if (sub === 'notas') return topo(E, t('app.notas.titulo'), t('app.notas.sub', { n: num(E.notas.length) }, E.notas.length), 'mais') + `<div class="miolo fliper">${corpoNotas(E, { livro: (id) => D.livro(E, id), cor: corDe, nota: notaHtml, comp: (n) => interruptorCompartilhar(E, n, 'nota'), vazio: (x) => vazio('notas', '#8f82ff', x) })}</div>`;
   if (sub === 'conquistas') return topo(E, t('app.conquistas.titulo'), t('app.conquistas.sub'), 'mais') + `<div class="miolo fliper">${corpoConquistas(E, { medalha: medalhaConquista, vazio: (x) => vazio('conquistas', '#ffd23f', x) })}</div>`;
   if (sub === 'ajustes') return ajustes(E);
+  if (sub === 'aparelhos') {
+    const estadoWing = estado.pareamentoWing;
+    return topo(E, t('app.pareamento.abrir'), t('app.ajustes.titulo'), 'ajustes', true) +
+      `<div class="miolo aj wing-pareamento">${telaPareamentoWing(estadoWing, icone)}</div>`;
+  }
   if (sub === 'retrospectiva') return retrospectiva(E, estado.ano, forma !== 'web');
   if (sub === 'estatisticas') return estatisticas(E, forma !== 'web');
   return topo(E, t('app.mais.titulo'), E.pessoa.nome) + menuMais(E, forma === 'web', icone);
@@ -1440,6 +1446,8 @@ function ajustes(E) {
     ${heroi}
     ${maioridade ? `<section class="cartao aj-lista">${maioridade}</section>` : ''}
     ${assistente}
+    ${banco ? `<section class="cartao aj-lista"><p class="rot">${esc(t('app.pareamento.aparelhos'))}</p>
+      ${linhaAcao('console', t('app.pareamento.abrir'), t('app.pareamento.resumo'), 'wing_abrir')}</section>` : ''}
     <div class="aj-grade">
       <section class="cartao aj-cx"><div class="aj-cab"><span class="ico">${icone('globo', '#c9c2ff')}</span><p class="rot">${esc(t('app.ajustes.lingua'))}</p></div>${escolhaLingua(E.pessoa.lingua, 'lingua')}</section>
       ${meta}

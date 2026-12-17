@@ -3,7 +3,7 @@
 // Os nomes são fixos (iguais nas três línguas) para o link não mudar. Nunca entra no endereço chave, token, e-mail, apelido ou id.
 // Só é rota o que começa com "#/": "#cadastro" e a volta do login (#access_token=…) ficam de fora.
 const ABAS = { painel: 'inicio', estante: 'estante', roteiro: 'roteiro', mapa: 'mapa', estatisticas: 'estatisticas', mais: 'mais' };
-const SUBS_MAIS = ['mural', 'notas', 'conquistas', 'retrospectiva', 'ajustes', 'perfil', 'estatisticas'];
+const SUBS_MAIS = ['mural', 'notas', 'conquistas', 'retrospectiva', 'ajustes', 'perfil', 'estatisticas', 'aparelhos'];
 const PELO_NOME = Object.fromEntries(Object.entries(ABAS).map(([k, v]) => [v, k]));
 
 // Aba e sub-aba -> fragmento, ou null quando a tela não tem rota (console, cadastro). 'novo' e 'cartucho' valem como #/roteiro (fase 2).

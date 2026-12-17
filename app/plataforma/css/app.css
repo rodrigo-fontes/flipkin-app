@@ -2161,3 +2161,14 @@ body.web .miolo.painel>.convite .mini-lcd{width:66px;height:48px}
 .est-chips:not(.est-chips-web) .est-chip.zero .est-chip-n{opacity:.6}
 .est-chips:not(.est-chips-web) .est-chip[aria-pressed=true]{background:var(--am);border-color:var(--am);color:var(--noite)}
 .est-chips:not(.est-chips-web) .est-chip[aria-pressed=true] .est-chip-n{color:var(--noite);opacity:1}
+
+/* Pareamento na área de Ajustes. */
+.wing-codigo{display:grid;gap:10px;margin-top:8px}
+.wing-codigo input{font:20px var(--pixel);letter-spacing:.08em;text-transform:uppercase}
+.wing-codigo .btn{justify-self:start}
+.wing-aparelho{border:1px solid rgba(201,194,255,.18);border-radius:12px;background:rgba(0,0,0,.16);padding:12px;overflow-wrap:anywhere}
+@media(min-width:900px){
+  .web .wing-pareamento{max-width:760px;margin-inline:auto}
+  .web .wing-pareamento>.cartao{padding:20px}
+  .web .wing-codigo{max-width:420px}
+}
