@@ -8,7 +8,7 @@
 // Textos vêm do catálogo (textos/<lingua>.json, seções `cartucho` e `unidades`), passado por quem chama.
 // Fonte das letras de gibi: Bangers (quem mostra o SVG carrega a fonte; sem ela, cai em Impact).
 
-import { ilustrar, tomDaEspecie } from './ilustracoes.mjs?v=a4f5c60';
+import { ilustrar, tomDaEspecie } from './ilustracoes.mjs?v=98357ba';
 
 export const LARGURA_ROTULO = 200, ALTURA_ROTULO = 190;
 export const CENARIOS = ['raios', 'ceu', 'mar', 'montanhas', 'cidade', 'floresta', 'espaco'];
@@ -342,11 +342,20 @@ export function rotuloPolvo(cat = {}) {
 export const LARGURA_CARTUCHO = 228, ALTURA_CARTUCHO = 264;
 const CASCO_COR = { cinza: ['#b4b1bb', '#a19ea8'], grafite: ['#5a5862', '#47454e'], creme: ['#e6e0cf', '#d2cab5'] };
 
+// Cor do casco (#1829): a mesma regra da miniatura, para o 3D usar o plástico da mesma cor. Pura: só semente, espécie e estado.
+export function corDoCasco({ semente, especie, estado }) {
+  const a = arte(semente, especie && especie.id !== undefined ? especie.id : especie);
+  const [c1, c2] = estado === 'concluido' ? ['#f2d27a', '#d6aa3c'] : CASCO_COR[a.casco] || [a.paleta.segundo, a.paleta.segundo];
+  return { c1, c2 };
+}
+// Os dois tons do casco como lista [c1, c2] (a ordem que o console e a estante usam).
+export function cascoDe(dados) { const { c1, c2 } = corDoCasco(dados); return [c1, c2]; }
+
 export function cartucho(dados) {
   const estado = ESTADOS.includes(dados.estado) ? dados.estado : 'andamento';
   const a = arte(dados.semente, dados.especie.id);
   const id = `c${hash(`${dados.semente}|${dados.especie.id}|${estado}|${dados.numero}`).toString(36)}`;
-  const [c1, c2] = estado === 'concluido' ? ['#f2d27a', '#d6aa3c'] : CASCO_COR[a.casco] || [a.paleta.segundo, a.paleta.segundo];
+  const [c1, c2] = cascoDe({ semente: dados.semente, especie: dados.especie, estado });
   const W = LARGURA_CARTUCHO, H = ALTURA_CARTUCHO, u = 4;
   const relevo = H * 0.24, ry0 = relevo + u, ry1 = H - 7.2 * u, rw = W * 0.84, rx0 = (W - rw) / 2;
   const pad = 1.2 * u, iw = rw - 2 * pad, ih = ry1 - ry0 - 2 * pad;
