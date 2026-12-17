@@ -98,6 +98,7 @@ export function acoesSenha(ctx) {
       try {
         const r = await C.entrarComSenha({ email, senha, banco: ctx.banco() });
         c.senhaFazendo = false; await ctx.entrou(r, c.lingua);
+        if (r.pessoa) ctx.fecharCadastro(); else ctx.abrirCadastro();   // #1872: com conta a folha fecha; sem conta o cadastro segue
       } catch (e) {
         c.senhaFazendo = false; c.senhaLimite = e && e.codigo === 'limite'; ctx.abrirCadastro();
         if (c.senhaLimite) focarAviso($);
