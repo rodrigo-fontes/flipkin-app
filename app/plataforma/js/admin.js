@@ -1,18 +1,18 @@
 // FlipKin · painel do administrador (#652). Página só do dono: o servidor confere o e-mail (ação `admin`); aqui só desenha.
 // Usa a mesma sessão do app (entrar no app primeiro). Atualiza sozinho: ping a cada 10 s, o painel a cada 60 s.
-import { icoSecao } from './admin_icones.mjs?v=eda0f83';
-import * as C from './conta.js?v=eda0f83';
-import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=eda0f83';
-import { carregarTextos, t } from './textos.js?v=eda0f83';
-import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=eda0f83';
-import { dataCurta } from './convites_vis.mjs?v=eda0f83';
-import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=eda0f83';
-import { CODIGOS_PAIS } from './paises.mjs?v=eda0f83';
-import { TELAS } from './ajuda.mjs?v=eda0f83';
-import { carregarRevisoes } from './admin_revisao.js?v=eda0f83';
-import { usoActions } from './admin_actions.mjs?v=eda0f83';
-import { logoHtml } from '../marca/logo.mjs?v=eda0f83';
-import { secaoMarcaAdmin, baixarSvg, baixarPngDeSvg, copiarTexto, copiarHtmlRico, gerarPostCitacaoSvg, gerarPostNovidadeSvg, gerarPostStorySvg, gerarCartaoFrenteSvg, gerarCartaoVersoSvg, gerarAssinaturaHtml } from './admin_presskit.mjs?v=eda0f83';
+import { icoSecao } from './admin_icones.mjs?v=a4f5c60';
+import * as C from './conta.js?v=a4f5c60';
+import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=a4f5c60';
+import { carregarTextos, t } from './textos.js?v=a4f5c60';
+import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=a4f5c60';
+import { dataCurta } from './convites_vis.mjs?v=a4f5c60';
+import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=a4f5c60';
+import { CODIGOS_PAIS } from './paises.mjs?v=a4f5c60';
+import { TELAS } from './ajuda.mjs?v=a4f5c60';
+import { carregarRevisoes } from './admin_revisao.js?v=a4f5c60';
+import { usoActions } from './admin_actions.mjs?v=a4f5c60';
+import { logoHtml } from '../marca/logo.mjs?v=a4f5c60';
+import { secaoMarcaAdmin, baixarSvg, baixarPngDeSvg, copiarTexto, copiarHtmlRico, gerarPostCitacaoSvg, gerarPostNovidadeSvg, gerarPostStorySvg, gerarCartaoFrenteSvg, gerarCartaoVersoSvg, gerarAssinaturaHtml } from './admin_presskit.mjs?v=a4f5c60';
 
 const $ = (s) => document.querySelector(s);
 $('#marca-logo').innerHTML = logoHtml('sem_lema', { lado: true });   // a mesma logo do app (#1066): nome inclinado e quatro barras
@@ -651,7 +651,12 @@ function textosDoHtml() {
       carregarPainel();
       if (!ping.t) ping.t = setInterval(ping, 10000);
       if (!carregarPainel.t) carregarPainel.t = setInterval(() => { carregarPainel(); }, 60000);
-      Promise.all([recarregarConvites(true), recarregarFila()]).then(() => { desenharConvites(); agendarAtualizacaoConvites(25000); }).catch(() => { agendarAtualizacaoConvites(45000); });
+      Promise.all([recarregarConvites(true), recarregarFila()]).then(() => {
+        if (parou || document.hidden || abaAtual !== 'painel') return;
+        desenharConvites(); agendarAtualizacaoConvites(25000);
+      }).catch(() => {
+        if (!parou && !document.hidden && abaAtual === 'painel') agendarAtualizacaoConvites(45000);
+      });
     }
   });
   const hInicial = (window.location.hash || '').toLowerCase();
