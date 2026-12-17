@@ -2,9 +2,9 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link do app de hoje),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=4549d8e';
-import { codigoDePais } from './paises.mjs?v=4549d8e';
-import { codigoDeFalha } from './falha_codigo.mjs?v=4549d8e';
+import { PAGINA_FOTO } from './exemplo.mjs?v=3a74841';
+import { codigoDePais } from './paises.mjs?v=3a74841';
+import { codigoDeFalha } from './falha_codigo.mjs?v=3a74841';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -115,14 +115,19 @@ export const corrigirLeitura = (acesso, valor, buscar = globalThis.fetch) => ped
 // Ficha do livro (#537): { ano, sinopse, fonte, link } ou { erro }. A sinopse vem na hora do Google Books ou do Open Library e não é guardada.
 // Guardada só na memória desta página (nada em disco nem no servidor): abrir a mesma ficha de novo, depois de uma ação ou de voltar à tela, não refaz a
 // consulta. Vale até recarregar, sair da conta ou o livro mudar (capa escolhida); a ficha que veio com erro não entra, para tentar de novo (#745), nem a que veio com a IA pendente (falha ou teto do mês: `ia_pendente`, #867); "a IA não conhece o livro" é resposta e fica guardada.
+// Teto (#1865): no máximo TETO_FICHAS fichas na memória; passou, sai a usada há mais tempo (cada abertura a põe no fim da fila).
+export const TETO_FICHAS = 200;
 const fichasGuardadas = new Map();
+export const fichasNaMemoria = () => fichasGuardadas.size;
 export const limparFichas = (livro) => { if (livro === undefined) fichasGuardadas.clear(); else for (const k of [...fichasGuardadas.keys()]) if (k.split('|')[1] === livro) fichasGuardadas.delete(k); };
 export const fichaDoLivro = (acesso, livro, lingua, buscar = globalThis.fetch) => {
   const k = [acesso && acesso.banco || '', livro, lingua].join('|');
-  if (fichasGuardadas.has(k)) return fichasGuardadas.get(k);
+  if (fichasGuardadas.has(k)) { const g = fichasGuardadas.get(k); fichasGuardadas.delete(k); fichasGuardadas.set(k, g); return g; }
   const p = pedir(acesso, { acao: 'ficha', valor: { livro, lingua } }, buscar).then((d) => d.resultado);
   fichasGuardadas.set(k, p);
-  p.then((f) => { if (!f || f.erro || f.ia_pendente) fichasGuardadas.delete(k); }, () => fichasGuardadas.delete(k));
+  while (fichasGuardadas.size > TETO_FICHAS) fichasGuardadas.delete(fichasGuardadas.keys().next().value);
+  const tirar = () => { if (fichasGuardadas.get(k) === p) fichasGuardadas.delete(k); };   // só a própria: a chave pode ter saído pelo teto e voltado
+  p.then((f) => { if (!f || f.erro || f.ia_pendente) tirar(); }, tirar);
   return p;
 };
 // Capas da estante (#628): o servidor busca a capa de até 4 livros sem capa (ou com a do Open Library que não carrega) e devolve { guardadas }.
