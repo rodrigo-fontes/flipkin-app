@@ -36,7 +36,7 @@ export function htmlEtapa(c, t, esc) {
 // Tela "Esqueci minha senha": pede o e-mail e confirma o envio sempre do mesmo jeito (não diz se a conta existe).
 export function htmlEsqueci(c, t, esc) {
   const corpo = c.esqueciEnviado
-    ? `<div class="aviso-lcd" role="status" tabindex="-1" data-aviso-senha>${esc(t('app.senha.esqueci_enviado'))}</div><p class="fraco">${esc(t('app.senha.esqueci_validade'))}</p>`
+    ? `<div class="aviso-lcd ok" role="status" tabindex="-1" data-aviso-senha><span class="aviso-ico" aria-hidden="true">✓</span><div><b>${esc(t('app.senha.esqueci_enviado_titulo'))}</b><p>${esc(t('app.senha.esqueci_enviado'))}</p></div></div>`
     : `<label class="campo" data-alvo="esqueci_email"><span class="rot">${esc(t('app.cad.email'))}</span><input class="lcdin" data-campo="cad_esqueci_email" type="email" autocomplete="email" inputmode="email" value="${esc(c.esqueciEmail || '')}"${c.esqueciFazendo ? ' disabled' : ''}></label>
       <button class="btn cheio" data-acao="cad_esqueci_enviar"${c.esqueciFazendo ? ' disabled' : ''}>${esc(t(c.esqueciFazendo ? 'app.senha.esqueci_enviando' : 'app.senha.esqueci_enviar'))}</button>`;
   return `<button class="as-ajuda as-ajuda-solta" data-acao="as_ajuda" aria-label="${esc(t('app.assistente.ajuda_rotulo'))}">?</button>
