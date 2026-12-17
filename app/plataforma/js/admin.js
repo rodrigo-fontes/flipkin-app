@@ -1,18 +1,20 @@
 // FlipKin · painel do administrador (#652). Página só do dono: o servidor confere o e-mail (ação `admin`); aqui só desenha.
 // Usa a mesma sessão do app (entrar no app primeiro). Atualiza sozinho: ping a cada 10 s, o painel a cada 60 s.
-import { icoSecao } from './admin_icones.mjs?v=e91d3da';
-import * as C from './conta.js?v=e91d3da';
-import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=e91d3da';
-import { carregarTextos, t } from './textos.js?v=e91d3da';
-import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=e91d3da';
-import { dataCurta } from './convites_vis.mjs?v=e91d3da';
-import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=e91d3da';
-import { CODIGOS_PAIS } from './paises.mjs?v=e91d3da';
-import { TELAS } from './ajuda.mjs?v=e91d3da';
-import { carregarRevisoes } from './admin_revisao.js?v=e91d3da';
-import { usoActions } from './admin_actions.mjs?v=e91d3da';
-import { logoHtml } from '../marca/logo.mjs?v=e91d3da';
-import { secaoMarcaAdmin, baixarSvg, baixarPngDeSvg, copiarTexto, copiarHtmlRico, gerarPostCitacaoSvg, gerarPostNovidadeSvg, gerarPostStorySvg, gerarCartaoFrenteSvg, gerarCartaoVersoSvg, gerarAssinaturaHtml } from './admin_presskit.mjs?v=e91d3da';
+import { icoSecao } from './admin_icones.mjs?v=84af3cf';
+import * as C from './conta.js?v=84af3cf';
+import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=84af3cf';
+import { carregarTextos, t } from './textos.js?v=84af3cf';
+import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=84af3cf';
+import { dataCurta } from './convites_vis.mjs?v=84af3cf';
+import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=84af3cf';
+import { CODIGOS_PAIS } from './paises.mjs?v=84af3cf';
+import { TELAS } from './ajuda.mjs?v=84af3cf';
+import { carregarRevisoes } from './admin_revisao.js?v=84af3cf';
+import { carregarDenuncias } from './admin_denuncias.js?v=84af3cf';
+import { E as ENV, celula as celulaEnvio, abrir as abrirEnvio, carregarBloqueados, desenharEnvio, nomeDe } from './admin_envio.js?v=84af3cf';
+import { usoActions } from './admin_actions.mjs?v=84af3cf';
+import { logoHtml } from '../marca/logo.mjs?v=84af3cf';
+import { secaoMarcaAdmin, baixarSvg, baixarPngDeSvg, copiarTexto, copiarHtmlRico, gerarPostCitacaoSvg, gerarPostNovidadeSvg, gerarPostStorySvg, gerarCartaoFrenteSvg, gerarCartaoVersoSvg, gerarAssinaturaHtml } from './admin_presskit.mjs?v=84af3cf';
 
 const $ = (s) => document.querySelector(s);
 $('#marca-logo').innerHTML = logoHtml('sem_lema', { lado: true });   // a mesma logo do app (#1066): nome inclinado e quatro barras
@@ -107,7 +109,7 @@ function hoje() {   // só junta o que já existe: fila, convites, cadastros de 
 function desenharHoje() { const e = $('#hoje-raiz'); if (e) e.innerHTML = hoje(); }
 function pessoas() {
   const d = estado.pessoas, total = d ? d.total : 0, de = total ? estado.pag * POR_PAGINA + 1 : 0, ate = Math.min(total, (estado.pag + 1) * POR_PAGINA);
-  const linhas = (d ? d.itens : []).map((x) => `<tr><td><b>${esc(x.nome || t('app.adm.p_sem_nome'))}</b>${x.apelido ? `<br><span class="fraco">@${esc(x.apelido)}</span>` : ''}</td><td>${esc(x.email || '—')}<br><span class="fraco">${esc(x.provedor || '')}</span></td>
+  const linhas = (d ? d.itens : []).map((x) => `<tr><td><b>${esc(x.nome || t('app.adm.p_sem_nome'))}</b>${x.apelido ? `<br><span class="fraco">@${esc(x.apelido)}</span>` : ''}${celulaEnvio(x)}</td><td>${esc(x.email || '—')}<br><span class="fraco">${esc(x.provedor || '')}</span></td>
     <td>${esc(dataHora(x.criado_em))}<br><span class="fraco">${esc(haQuanto(x.criado_em))}</span></td><td>${esc(dataHora(x.ultimo_acesso))}<br><span class="fraco">${esc(haQuanto(x.ultimo_acesso))}</span></td>
     <td><span class="chip">${esc(String(x.lingua || '').toUpperCase())}</span></td><td class="num">${num(x.livros)}</td><td class="num">${num(x.roteiros)}</td><td class="num">${num(x.leituras)}</td><td>${esc(x.ultima_leitura || '—')}</td><td>${x.telegram ? esc(t('app.adm.p_sim')) : '—'}</td></tr>`).join('');
   const aberta = estado.pessoasAberta;
@@ -134,6 +136,10 @@ function desenhar() {
   if ($('#prox')) $('#prox').onclick = () => { estado.pag += 1; carregarPessoas(); };
   if ($('#baixar')) $('#baixar').onclick = baixar;
   if ($('#pessoas-tentar')) $('#pessoas-tentar').onclick = () => carregarPessoas();
+  for (const b of document.querySelectorAll('#pessoas-lista [data-env-bloquear],#pessoas-lista [data-env-desbloquear]')) b.onclick = () => {
+    const id = b.dataset.envBloquear || b.dataset.envDesbloquear, x = ((estado.pessoas && estado.pessoas.itens) || []).find((i) => i.id === id); if (!x) return;
+    abrirEnvio(id, nomeDe(x), b.dataset.envBloquear ? 'bloquear' : 'desbloquear'); desenharEnvio(acesso, naoDono);
+  };
   if ($('#buscaObra')) $('#buscaObra').oninput = (e) => { clearTimeout(buscarObras.t); buscarObras.t = setTimeout(() => { estado.pais.busca = e.target.value; buscarObras(); }, 350); };
   for (const s of document.querySelectorAll('select[data-obra]')) s.onchange = () => { estado.pais.escolha[s.dataset.obra] = s.value; };
   for (const b of document.querySelectorAll('button[data-trocar]')) b.onclick = () => trocarPais(b.dataset.trocar);
@@ -380,7 +386,7 @@ function iniciarTimersPainel() {
   if (!carregarPainel.t) carregarPainel.t = setInterval(() => { carregarPainel(); }, 60000);
   agendarAtualizacaoConvites(25000);
 }
-function naoDono() { parou = true; pararTimersPainel(); const rz = $('#convites-raiz'); if (rz) rz.innerHTML = ''; const rv = $('#revisao-raiz'); if (rv) rv.innerHTML = ''; const mr = $('#marca-raiz'); if (mr) mr.innerHTML = ''; bloqueio(t('app.adm.bloq_acesso_t'), t('app.adm.bloq_acesso_d')); }
+function naoDono() { parou = true; pararTimersPainel(); const rz = $('#convites-raiz'); if (rz) rz.innerHTML = ''; const rv = $('#revisao-raiz'); if (rv) rv.innerHTML = ''; const dn = $('#denuncias-raiz'); if (dn) dn.innerHTML = ''; const ev = $('#envio-raiz'); if (ev) ev.innerHTML = ''; const mr = $('#marca-raiz'); if (mr) mr.innerHTML = ''; bloqueio(t('app.adm.bloq_acesso_t'), t('app.adm.bloq_acesso_d')); }
 
 function obterSvgAtual() {
   const mod = estadoMarca.modelo;
@@ -553,6 +559,9 @@ function desenharMarca() {
 }
 
 const carregarRevisoesAdmin = () => carregarRevisoes(acesso, naoDono);
+const carregarDenunciasAdmin = () => carregarDenuncias(acesso, naoDono);
+const carregarBloqueadosAdmin = () => carregarBloqueados(acesso).then(() => desenhar()).catch((e) => { if (semAcesso(e)) naoDono(); });
+ENV.aoMudar = (id) => { desenhar(); const b = id && document.querySelector(`#pessoas-lista [data-env-bloquear="${CSS.escape(id)}"],#pessoas-lista [data-env-desbloquear="${CSS.escape(id)}"]`); if (b) b.focus(); };
 async function ativarPainel() {
   if (parou || abaAtual !== 'painel') return;
   if (!painelIniciado && !painelCarregando) {
@@ -560,7 +569,7 @@ async function ativarPainel() {
     desenhar();
     await ping(true);
     if (parou || abaAtual !== 'painel') { painelCarregando = false; return; }
-    await Promise.all([ping(), carregarPainel(), carregarPessoas(), carregarConvites(false), carregarFila(false), carregarRevisoesAdmin()]);
+    await Promise.all([ping(), carregarPainel(), carregarPessoas(), carregarConvites(false), carregarFila(false), carregarRevisoesAdmin(), carregarDenunciasAdmin(), carregarBloqueadosAdmin()]);
     painelCarregando = false;
     if (parou || abaAtual !== 'painel') return;
     painelIniciado = true;
@@ -582,6 +591,8 @@ function trocarAba(aba) {
   for (const id of ['#hoje-raiz', '#pessoas-raiz']) { const e = $(id); if (e) e.hidden = !painelAtivo; }
   if (convites) convites.hidden = !painelAtivo;
   const revisoes = $('#revisao-raiz'); if (revisoes) revisoes.hidden = !painelAtivo;
+  const denuncias = $('#denuncias-raiz'); if (denuncias) denuncias.hidden = !painelAtivo;
+  const envio = $('#envio-raiz'); if (envio) envio.hidden = !painelAtivo;
   if (marca) marca.hidden = painelAtivo;
   if (atualizar) atualizar.hidden = !painelAtivo;
   if (atualizado) atualizado.hidden = !painelAtivo;

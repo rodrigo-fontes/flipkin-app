@@ -1,5 +1,5 @@
-import { t } from './textos.js?v=e91d3da';
-import { esc } from './ui.js?v=e91d3da';
+import { t } from './textos.js?v=84af3cf';
+import { esc } from './ui.js?v=84af3cf';
 
 const texto = (chave) => t('app.pareamento.' + chave);
 const codigoValido = /^[ACDEFGHJKMNPQRTUWXY23456789]{8}$/;

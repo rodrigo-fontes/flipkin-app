@@ -2179,3 +2179,5 @@ body.web .miolo.painel>.convite .mini-lcd{width:66px;height:48px}
   .web .wing-pareamento>.cartao{padding:20px}
   .web .wing-codigo{max-width:420px}
 }
+/* Alvo de toque de 44 px (#1758): folha de denuncia e link Denunciar do cartucho recebido */
+.alvo44{min-height:44px}

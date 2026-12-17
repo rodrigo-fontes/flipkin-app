@@ -121,3 +121,7 @@ details.mais>summary{list-style:none;width:fit-content;margin-bottom:12px;min-he
 .bloco-par .cv-c[data-rot]::before{content:attr(data-rot) ": ";font:9px var(--pixel);letter-spacing:.08em;color:var(--lc);text-transform:uppercase}   /* #1641: lado a lado, cada coluna é estreita: convites viram cartões */
 /* #1648: ícone de traço fino no título da seção (decorativo; mesmo tamanho e cor do texto) */
 .ico-sec{width:16px;height:16px;margin-right:8px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* #1758: moderação em 300 px: botões com texto longo quebram linha e a nota ocupa a largura */
+#denuncias-raiz .btn,#envio-raiz .btn{white-space:normal;text-align:center;margin:4px 6px 4px 0}
+#env-nota{box-sizing:border-box;padding:10px;border-radius:8px;border:2px solid var(--lilas);background:var(--tinta);color:var(--tx);font:14px/1.4 sans-serif;margin:6px 0}
+#denuncias-raiz .aviso,#envio-raiz .aviso{text-align:left}

@@ -2,9 +2,9 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link do app de hoje),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=e91d3da';
-import { codigoDePais } from './paises.mjs?v=e91d3da';
-import { codigoDeFalha } from './falha_codigo.mjs?v=e91d3da';
+import { PAGINA_FOTO } from './exemplo.mjs?v=84af3cf';
+import { codigoDePais } from './paises.mjs?v=84af3cf';
+import { codigoDeFalha } from './falha_codigo.mjs?v=84af3cf';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -212,6 +212,7 @@ export const aceitarCartucho = gravar('cartucho_aceitar');         // { entrega 
 export const recusarCartucho = gravar('cartucho_recusar');         // { entrega, bloquear? } → { ok, bloqueou } ou { erro }
 export const criarLinkCartucho = gravar('cartucho_link_criar');   // { roteiro, modo, notas?, citacoes? } → { ok, link, segredo, expira_em, usos_max } ou { erro }
 export const abrirLinkCartucho = gravar('cartucho_link_abrir');   // { segredo } → { ok, entrega } ou { erro: 'link_invalido' | 'caixa_cheia' }
+export const denunciarCartucho = gravar('cartucho_denunciar');   // { entrega, motivo, texto? } → { ok, ja? } ou { erro } (#1758)
 export const linksCartucho = gravar('cartucho_links');            // → { links: [{ id, nome, modo, usos, usos_max, expira_em }] }
 export const cancelarLinkCartucho = gravar('cartucho_link_cancelar');   // { link } → { ok } ou { erro }
 
