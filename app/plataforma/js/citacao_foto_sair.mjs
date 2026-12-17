@@ -1,6 +1,6 @@
 // FlipKin · citação por foto: a confirmação "Sair da citação?" e a pergunta do rascunho (Issue #1765, prévia aprovada). Só monta HTML.
-import { t } from './textos.js?v=589c275';
-import { esc } from './ui.js?v=589c275';
+import { t } from './textos.js?v=eda0f83';
+import { esc } from './ui.js?v=eda0f83';
 
 const ICO = {
   salvar: '<path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/>',
@@ -10,7 +10,7 @@ const ICO = {
   fechar: '<path d="M6 6l12 12M18 6L6 18"/>',
 };
 export const sairIco = (k) => `<svg class="cf-ico" viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
-const bt = (acao, ico, chave, cls = 'btn sec sm', extra = '') => `<button type="button" class="${cls}" data-acao="${acao}"${extra}>${sairIco(ico)}<span>${esc(t(chave.includes('.') ? chave : 'app.cfoto.' + chave))}</span></button>`;
+const bt = (acao, ico, chave, cls = 'btn sec sm', extra = '') => `<button type="button" class="${esc(cls)}" data-acao="${acao}"${extra}>${sairIco(ico)}<span>${esc(t(chave.includes('.') ? chave : 'app.cfoto.' + chave))}</span></button>`;
 
 // O botão do alto: "Cancelar" no passo Marcar, "Voltar" no Conferir (44 px, junto do título).
 export const cfTopoBotao = (n) => (n === 2 ? bt('cf_sair', 'fechar', 'sair_cancelar', 'cf-topo-bt') : n === 3 ? bt('cf_refazer', 'voltar', 'app.geral.voltar', 'cf-topo-bt') : '');

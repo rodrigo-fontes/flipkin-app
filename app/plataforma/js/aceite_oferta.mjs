@@ -1,8 +1,8 @@
 // FlipKin · oferta de aceite da IA e da voz no app (Issue #1446). Só monta HTML; o texto base é o rascunho do advogado,
 // com {o_que} e a linha "sem o aceite" preenchidos por recurso (voz, ia = perguntas e notas, foto = recorte da foto).
 // O aviso só aparece quando a pessoa tenta usar a função; cada recurso tem o seu botão de aceite e "Agora não" não volta sozinho.
-import { t } from './textos.js?v=589c275';
-import { esc } from './ui.js?v=589c275';
+import { t } from './textos.js?v=eda0f83';
+import { esc } from './ui.js?v=eda0f83';
 
 export const RECURSOS_OFERTA = ['voz', 'ia', 'foto'];
 
@@ -20,7 +20,7 @@ export function ofertaFolhaTexto(recurso) {
 export function vozAceiteHtml(v) {
   const faltam = (v.faltam && v.faltam.length ? v.faltam : ['voz', 'ia']).filter((k) => k === 'voz' || k === 'ia');
   const blocos = faltam.map((k) => `<section class="voz-aceite" aria-label="${esc(t('app.oferta.titulo_' + k))}"><p class="forte">${esc(t('app.oferta.titulo_' + k))}</p>${ofertaHtml(k)}
-    <button class="btn sm" data-arg="${k}" data-acao="voz_aceitar"${v.ocupado ? ' disabled aria-busy="true"' : ''}>${esc(t('app.oferta.aceitar_' + k))}</button></section>`).join('');
+    <button class="btn sm" data-arg="${esc(k)}" data-acao="voz_aceitar"${v.ocupado ? ' disabled aria-busy="true"' : ''}>${esc(t('app.oferta.aceitar_' + k))}</button></section>`).join('');
   return `<div class="voz-caixa"><p class="forte">${esc(t('app.voz.aceite_titulo'))}</p><p>${esc(t('app.voz.aceite_texto'))}</p>${blocos}
     <div class="voz-botoes"><button class="btn discreto sm" data-acao="voz_cancelar">${esc(t('app.oferta.agora_nao'))}</button></div></div>`;
 }

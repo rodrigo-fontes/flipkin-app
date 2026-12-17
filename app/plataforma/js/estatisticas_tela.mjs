@@ -1,8 +1,8 @@
 // Corpo da tela Estatísticas (#1623): cartão principal, estado vazio, comparação com o mês anterior, valores sempre
 // visíveis e destaque quando há só um ou dois países/autores. Só usa o que o app já tem; telas.js passa os dados e os
 // pedaços visuais (para não haver import circular).
-import { t, num, data, localeAtual } from './textos.js?v=589c275';
-import { esc } from './ui.js?v=589c275';
+import { t, num, data, localeAtual } from './textos.js?v=eda0f83';
+import { esc } from './ui.js?v=eda0f83';
 
 const compacto = (n) => { try { return new Intl.NumberFormat(localeAtual(), { notation: 'compact', maximumFractionDigits: 1 }).format(n); } catch (e) { return String(n); } };
 const mesAnterior = (m) => { const d = new Date(m + '-15T12:00:00Z'); d.setUTCMonth(d.getUTCMonth() - 1); return d.toISOString().slice(0, 7); };
@@ -23,11 +23,11 @@ export function resumoMeses(meses, porMes) {
 }
 
 function destaque(rot, bandeira, nome, n) {
-  return `<section class="cartao est-destaque"><p class="rot">${esc(rot)}</p><p class="forte">${bandeira ? `<em class="bandeira" aria-hidden="true">${bandeira}</em> ` : ''}${esc(nome)}</p><p class="fraco">${esc(t('app.estatisticas.livros_n', { n: num(n) }, n))}</p></section>`;
+  return `<section class="cartao est-destaque"><p class="rot">${esc(rot)}</p><p class="forte">${bandeira ? `<em class="bandeira" aria-hidden="true">${esc(bandeira)}</em> ` : ''}${esc(nome)}</p><p class="fraco">${esc(t('app.estatisticas.livros_n', { n: num(n) }, n))}</p></section>`;
 }
 
 function barras(pares, nome, bandeira) {
-  return `<div class="hbarras">${pares.map(([k, v]) => `<div class="hb"><span>${bandeira(k) ? `<em class="bandeira" aria-hidden="true">${bandeira(k)}</em> ` : ''}${esc(nome(k))}</span><i style="width:${Math.round((v / pares[0][1]) * 100)}%"></i><b>${num(v)}</b></div>`).join('')}</div>`;
+  return `<div class="hbarras">${pares.map(([k, v]) => `<div class="hb"><span>${bandeira(k) ? `<em class="bandeira" aria-hidden="true">${esc(bandeira(k))}</em> ` : ''}${esc(nome(k))}</span><i style="width:${Math.round((v / pares[0][1]) * 100)}%"></i><b>${num(v)}</b></div>`).join('')}</div>`;
 }
 
 const lista = (rot, pares, nome, bandeira, rotDestaque) => {
@@ -45,7 +45,7 @@ export function corpoEstatisticas(d, v) {
   const chips = [comp ? `<span class="est-chip">${esc(comp)}</span>` : '', d.seq > 0 ? `<span class="est-chip">${esc(t('app.estatisticas.seguidos', { dias: t('unidades.dias', { n: num(d.seq) }, d.seq) }))}</span>` : ''].join('');
   const mMax = d.meses.reduce((a, m) => (d.porMes[m] > (d.porMes[a] || 0) ? m : a), d.meses[0]);
   const maior = d.porMes[mMax] ? `<p class="est-maior">${esc(t('app.estatisticas.maior_mes', { mes: data(mMax + '-15', 'mesano'), n: pag(d.porMes[mMax]) }))}</p>` : '';
-  const colunas = d.meses.map((m) => { const n = d.porMes[m]; return `<div class="col${d.meses.length - d.meses.indexOf(m) > 8 ? ' col-antiga' : ''}"><b class="v">${n ? compacto(n) : ''}</b><span style="height:${n ? Math.max(3, Math.round((n / max) * 120)) : 2}px;--p:${n ? Math.max(3, Math.round((n / max) * 100)) : 2}"></span><small>${esc(data(m + '-15', 'mes').replace('.', ''))}</small></div>`; }).join('');
+  const colunas = d.meses.map((m) => { const n = d.porMes[m]; return `<div class="col${d.meses.length - d.meses.indexOf(m) > 8 ? ' col-antiga' : ''}"><b class="v">${n ? esc(compacto(n)) : ''}</b><span style="height:${n ? Math.max(3, Math.round((n / max) * 120)) : 2}px;--p:${n ? Math.max(3, Math.round((n / max) * 100)) : 2}"></span><small>${esc(data(m + '-15', 'mes').replace('.', ''))}</small></div>`; }).join('');
   return `<p class="fraco">${esc(t('app.estatisticas.divisao', { no: num(d.lidos - d.passados), antes: num(d.passados), total: num(d.lidos) }))}</p>${d.passados ? `<p class="fraco">${esc(t('app.estatisticas.nota_passado', { n: num(d.passados), no: num(d.lidos - d.passados) }, d.passados))}</p>` : ''}
     <section class="cartao heroi est-heroi"><p class="rot">${esc(t('app.estatisticas.paginas'))}</p><p class="est-grande">${num(d.paginas)}</p><p class="fraco">${esc(t('app.estatisticas.apoio', { dias: t('unidades.dias', { n: num(d.dias) }, d.dias) }))}</p>${chips ? `<p class="est-chips">${chips}</p>` : ''}</section>
     <div class="est-apoio">${v.tile(t('app.estatisticas.lidos'), num(d.lidos), 'estante', '#ffd23f')}${v.tile(t('app.estatisticas.paises'), num(d.paises.length), 'mapa', '#3aa6e8')}${v.tile(t('app.estatisticas.dias'), num(d.dias), 'calendario', '#4fae32')}</div>

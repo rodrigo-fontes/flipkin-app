@@ -1,6 +1,6 @@
 // FlipKin · Estante no celular (#1631): busca com "+", seletor de filtro de uma linha e legenda das capas. No computador a tela não muda.
-import { t, num } from './textos.js?v=589c275';
-import { esc } from './ui.js?v=589c275';
+import { t, num } from './textos.js?v=eda0f83';
+import { esc } from './ui.js?v=eda0f83';
 
 // #1690: o contorno amarelo da busca só aparece quando a pessoa usa o teclado (Tab/setas); clique ou toque o desligam.
 if (typeof document !== 'undefined') {
@@ -21,7 +21,7 @@ export function buscaComMais({ busca, iconeBusca, iconeMais, comConta }) {
 // #1775 (web): chip inativo só com borda, ativo preenchido, número mais fraco com 0, rótulo e número na mesma linha.
 export function chipsSituacao(filtro, contagem, web = false) {
   const lista = `<div class="est-chips${web ? ' est-chips-web' : ''}" role="group" aria-label="${esc(t('app.estante.filtrar'))}">`
-    + FILTROS_ESTANTE.map((k) => `<button type="button" class="est-chip${contagem[k] ? '' : ' zero'}" aria-pressed="${filtro === k}" data-acao="filtro" data-arg="${k}" aria-label="${esc(t('app.estante.chip_aria.' + k, { n: num(contagem[k]) }, contagem[k]))}"><span class="est-chip-rot" aria-hidden="true">${esc(t('app.estante.chip.' + k))}</span><span class="est-chip-n" aria-hidden="true">${num(contagem[k])}</span></button>`).join('') + '</div>';
+    + FILTROS_ESTANTE.map((k) => `<button type="button" class="est-chip${contagem[k] ? '' : ' zero'}" aria-pressed="${filtro === k}" data-acao="filtro" data-arg="${esc(k)}" aria-label="${esc(t('app.estante.chip_aria.' + k, { n: num(contagem[k]) }, contagem[k]))}"><span class="est-chip-rot" aria-hidden="true">${esc(t('app.estante.chip.' + k))}</span><span class="est-chip-n" aria-hidden="true">${num(contagem[k])}</span></button>`).join('') + '</div>';
   return web ? `<div class="est-chips-cx">${lista}</div>` : lista;
 }
 
@@ -31,7 +31,7 @@ const ICONE_VISTA = {
   tabela: '<path fill="currentColor" d="M2 3h12v2H2zM2 7h12v2H2zM2 11h12v2H2z"/>',
 };
 export function alternadorVista(vista) {
-  return `<div class="vista-alt" role="radiogroup" aria-label="${esc(t('app.estante.vista_modo'))}">${['capas', 'tabela'].map((k) => `<button type="button" role="radio" aria-checked="${vista === k}" tabindex="${vista === k ? 0 : -1}" aria-label="${esc(t('app.estante.vista_' + k + '_aria'))}" title="${esc(t('app.estante.vista_' + k + '_aria'))}" data-acao="vista" data-arg="${k}"><svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges">${ICONE_VISTA[k]}</svg></button>`).join('')}</div>`;
+  return `<div class="vista-alt" role="radiogroup" aria-label="${esc(t('app.estante.vista_modo'))}">${['capas', 'tabela'].map((k) => `<button type="button" role="radio" aria-checked="${vista === k}" tabindex="${vista === k ? 0 : -1}" aria-label="${esc(t('app.estante.vista_' + k + '_aria'))}" title="${esc(t('app.estante.vista_' + k + '_aria'))}" data-acao="vista" data-arg="${esc(k)}"><svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges">${ICONE_VISTA[k]}</svg></button>`).join('')}</div>`;
 }
 
 // Capa com título e situação embaixo (a legenda é texto de verdade, com 11 px ou mais).

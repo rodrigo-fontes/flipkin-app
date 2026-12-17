@@ -1,6 +1,6 @@
 // FlipKin · peças puras do painel do administrador (#652): formatação, estatística do ping e os gráficos em SVG. Sem DOM, para testar.
-import { icoSecao } from './admin_icones.mjs?v=589c275';
-import { t } from './textos.js?v=589c275';
+import { icoSecao } from './admin_icones.mjs?v=eda0f83';
+import { t } from './textos.js?v=eda0f83';
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export const num = (n) => (n == null || Number.isNaN(Number(n)) ? '—' : Number(n).toLocaleString('pt-BR'));
 export const pct = (a, b, casas = 0) => (b > 0 ? (100 * a / b).toFixed(casas).replace('.', ',') + '%' : '—');
@@ -81,7 +81,7 @@ export const nomePaisPt = (c) => { try { return new Intl.DisplayNames(['pt-BR'],
 export function opcoesPais(codigos, atualNome, escolhido) {
   const ops = codigos.map((c) => [c, nomePaisPt(c)]).sort((a, b) => a[1].localeCompare(b[1], 'pt-BR'));
   const sel = escolhido || (ops.find(([, n]) => n === atualNome) || [''])[0];
-  return `<option value="">${esc(t('app.adm.pa_escolher'))}</option>` + ops.map(([c, n]) => `<option value="${c}"${c === sel ? ' selected' : ''}>${esc(n)}</option>`).join('');
+  return `<option value="">${esc(t('app.adm.pa_escolher'))}</option>` + ops.map(([c, n]) => `<option value="${esc(c)}"${c === sel ? ' selected' : ''}>${esc(n)}</option>`).join('');
 }
 export function paisAutorSecao({ busca = '', obras = null, escolha = {}, aviso = '', codigos = [], carregando = false } = {}) {
   const linhas = (obras || []).map((o) => `<tr><td><b>${esc(o.titulo || t('app.adm.pa_sem_titulo'))}</b></td><td>${esc(o.autor || '—')}</td><td class="num">${num(o.leitores)}</td>

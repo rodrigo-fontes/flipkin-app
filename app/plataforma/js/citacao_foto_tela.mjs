@@ -1,7 +1,7 @@
 // FlipKin · citação por foto: a tela de marcação em tela cheia (Issues #1424 e #1443, prévia docs/previas/1443-fluxo-da-foto.html).
 // Só monta HTML. Com ou sem grifo achado, a tela é a mesma: as pontas do trecho têm alças (montadas em citacao_foto_alcas.mjs) e a lista de palavras é a alternativa.
-import { t, num } from './textos.js?v=589c275';
-import { esc } from './ui.js?v=589c275';
+import { t, num } from './textos.js?v=eda0f83';
+import { esc } from './ui.js?v=eda0f83';
 
 // O botão da IA só aparece depois de uma falha (decisão do ux): cor e ícone próprios, para não competir com o botão principal amarelo.
 export const IA_POR_DIA = 5;   // o limite do servidor (FOTOS_IA_POR_DIA em supabase/functions/plataforma)
@@ -27,12 +27,12 @@ export const cfInstrucaoHtml = (cf, n) => {
 };
 export function cfCaixasHtml(cf, p) {
   const f = cfFase(cf), ativo = cf.lado || (f === 1 ? 'fim' : 'inicio');
-  const cx = (l, txt) => `<button type="button" class="cf-cx" data-lado="${l}" aria-pressed="${ativo === l}">${cfIco(l)}<span class="cf-cx-t"><small>${esc(t('app.cfoto.cx_' + l))}</small><b data-cx="${l}">${txt ? '«' + esc(txt) + '»' : `<i>${esc(t('app.cfoto.cx_vazia'))}</i>`}</b></span></button>`;
+  const cx = (l, txt) => `<button type="button" class="cf-cx" data-lado="${esc(l)}" aria-pressed="${ativo === l}">${cfIco(l)}<span class="cf-cx-t"><small>${esc(t('app.cfoto.cx_' + l))}</small><b data-cx="${esc(l)}">${txt ? '«' + esc(txt) + '»' : `<i>${esc(t('app.cfoto.cx_vazia'))}</i>`}</b></span></button>`;
   return `<div class="cf-caixas">${cx('inicio', f ? p?.textoInicio : '')}${cx('fim', f === 2 ? p?.textoFim : '')}</div>`;
 }
 export function cfFinoHtml(cf, p, larg) {
-  const ab = cfFinoAberto(cf, larg), lin = (l) => `<div class="cf-fl"><button type="button" class="cf-fb" data-lado="${l}" data-passo="${l === 'inicio' ? 1 : -1}" aria-label="${esc(t('app.cfoto.fino_' + l + '_antes'))}">${cfIco('ant')}</button><div class="cf-fm"><small>${esc(t('app.cfoto.aj_' + l))}</small><b data-cx="${l}">«${esc(l === 'inicio' ? p.textoInicio : p.textoFim)}»</b></div><button type="button" class="cf-fb" data-lado="${l}" data-passo="${l === 'inicio' ? -1 : 1}" aria-label="${esc(t('app.cfoto.fino_' + l + '_depois'))}">${cfIco('dep')}</button></div>`;
-  return `<div class="cf-fino"><button type="button" class="cf-fh" data-acao="cf_fino" aria-expanded="${ab}" aria-controls="cfFinoCorpo">${cfIco('ajustes')}<span>${esc(t('app.cfoto.fino'))}</span>${cfIco(ab ? 'baixo' : 'dir')}</button><div id="cfFinoCorpo"${ab ? '' : ' hidden'}>${lin('inicio')}${lin('fim')}</div></div>`;
+  const ab = cfFinoAberto(cf, larg), lin = (l) => `<div class="cf-fl"><button type="button" class="cf-fb" data-lado="${esc(l)}" data-passo="${l === 'inicio' ? 1 : -1}" aria-label="${esc(t('app.cfoto.fino_' + l + '_antes'))}">${cfIco('ant')}</button><div class="cf-fm"><small>${esc(t('app.cfoto.aj_' + l))}</small><b data-cx="${esc(l)}">«${esc(l === 'inicio' ? p.textoInicio : p.textoFim)}»</b></div><button type="button" class="cf-fb" data-lado="${esc(l)}" data-passo="${l === 'inicio' ? -1 : 1}" aria-label="${esc(t('app.cfoto.fino_' + l + '_depois'))}">${cfIco('dep')}</button></div>`;
+  return `<div class="cf-fino"><button type="button" class="cf-fh" data-acao="cf_fino" aria-expanded="${esc(ab)}" aria-controls="cfFinoCorpo">${cfIco('ajustes')}<span>${esc(t('app.cfoto.fino'))}</span>${cfIco(ab ? 'baixo' : 'dir')}</button><div id="cfFinoCorpo"${ab ? '' : ' hidden'}>${lin('inicio')}${lin('fim')}</div></div>`;
 }
 
 // vista: o que telas.js já montou (foto com marcas ou lista de palavras); ia: o botão da IA (ou '').

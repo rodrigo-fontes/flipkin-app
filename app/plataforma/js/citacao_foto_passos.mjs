@@ -1,8 +1,8 @@
 // FlipKin · citação por foto: a faixa de passo, o guia da primeira visita e o aviso da IA (Issue #1443, prévia docs/previas/1443-fluxo-da-foto.html).
 // Só monta HTML. Telas de passo: cabeçalho (título + faixa "Passo X de 3" com 3 pontos e o [?] de 44 px), miolo, rodapé fixo.
-import { t, num } from './textos.js?v=589c275';
-import { esc } from './ui.js?v=589c275';
-import { ofertaHtml } from './aceite_oferta.mjs?v=589c275';
+import { t, num } from './textos.js?v=eda0f83';
+import { esc } from './ui.js?v=eda0f83';
+import { ofertaHtml } from './aceite_oferta.mjs?v=eda0f83';
 
 const SVG = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const ICO = {
@@ -52,7 +52,7 @@ export function avisoIaHtml(ia, max) {
 // #1651: a IA sem o aceite da conta, dentro da própria folha da citação (a foto e a marcação ficam na memória).
 // Estado 'conta': aviso em vermelho com o foco; 'aviso' + destaque: o interruptor do aceite em destaque; 'ligada': volta à citação.
 const ALERTA = '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>';
-const swHtml = (ligado, extra) => `<button type="button" class="aj-linha aj-destaque cf-ia-sw" id="cfIaSw" role="switch" aria-checked="${ligado}"${extra}><span class="aj-txt"><b>${esc(t('app.recursos.foto_ia_gratuita_t'))}</b></span><span class="sw" aria-hidden="true"><i></i></span></button>`;
+const swHtml = (ligado, extra) => `<button type="button" class="aj-linha aj-destaque cf-ia-sw" id="cfIaSw" role="switch" aria-checked="${esc(ligado)}"${extra}><span class="aj-txt"><b>${esc(t('app.recursos.foto_ia_gratuita_t'))}</b></span><span class="sw" aria-hidden="true"><i></i></span></button>`;
 export function iaContaHtml(ia) {
   const cab = `<div class="cf-cab"><h2 class="cf-titulo" id="cfTitulo" tabindex="-1">${esc(t('app.cfoto.t_ia'))}</h2></div>`;
   if (ia.estado === 'ligada') return `<div class="cf cf-passo-ia">${cab}<div class="cf-meio">${swHtml(true, ' aria-disabled="true"')}

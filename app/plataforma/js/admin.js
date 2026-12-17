@@ -1,18 +1,18 @@
 // FlipKin · painel do administrador (#652). Página só do dono: o servidor confere o e-mail (ação `admin`); aqui só desenha.
 // Usa a mesma sessão do app (entrar no app primeiro). Atualiza sozinho: ping a cada 10 s, o painel a cada 60 s.
-import { icoSecao } from './admin_icones.mjs?v=589c275';
-import * as C from './conta.js?v=589c275';
-import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=589c275';
-import { carregarTextos, t } from './textos.js?v=589c275';
-import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=589c275';
-import { dataCurta } from './convites_vis.mjs?v=589c275';
-import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=589c275';
-import { CODIGOS_PAIS } from './paises.mjs?v=589c275';
-import { TELAS } from './ajuda.mjs?v=589c275';
-import { carregarRevisoes } from './admin_revisao.js?v=589c275';
-import { usoActions } from './admin_actions.mjs?v=589c275';
-import { logoHtml } from '../marca/logo.mjs?v=589c275';
-import { secaoMarcaAdmin, baixarSvg, baixarPngDeSvg, copiarTexto, copiarHtmlRico, gerarPostCitacaoSvg, gerarPostNovidadeSvg, gerarPostStorySvg, gerarCartaoFrenteSvg, gerarCartaoVersoSvg, gerarAssinaturaHtml } from './admin_presskit.mjs?v=589c275';
+import { icoSecao } from './admin_icones.mjs?v=eda0f83';
+import * as C from './conta.js?v=eda0f83';
+import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=eda0f83';
+import { carregarTextos, t } from './textos.js?v=eda0f83';
+import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=eda0f83';
+import { dataCurta } from './convites_vis.mjs?v=eda0f83';
+import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=eda0f83';
+import { CODIGOS_PAIS } from './paises.mjs?v=eda0f83';
+import { TELAS } from './ajuda.mjs?v=eda0f83';
+import { carregarRevisoes } from './admin_revisao.js?v=eda0f83';
+import { usoActions } from './admin_actions.mjs?v=eda0f83';
+import { logoHtml } from '../marca/logo.mjs?v=eda0f83';
+import { secaoMarcaAdmin, baixarSvg, baixarPngDeSvg, copiarTexto, copiarHtmlRico, gerarPostCitacaoSvg, gerarPostNovidadeSvg, gerarPostStorySvg, gerarCartaoFrenteSvg, gerarCartaoVersoSvg, gerarAssinaturaHtml } from './admin_presskit.mjs?v=eda0f83';
 
 const $ = (s) => document.querySelector(s);
 $('#marca-logo').innerHTML = logoHtml('sem_lema', { lado: true });   // a mesma logo do app (#1066): nome inclinado e quatro barras
@@ -45,12 +45,12 @@ function saude() {   // só o miolo: o ping redesenha este bloco sem mexer no re
   const st = estadoPing(u, bn), p = estado.painel && estado.painel.banco;
   const f = (x) => (x == null || !Number.isFinite(x) ? '—' : `${num(Math.round(x))} ms`);
   return `<h2>${icoSecao('saude')}${esc(t('app.adm.s_titulo'))}</h2><div class="grade">
-    <div class="cartao kpi"><p class="rot">${esc(t('app.adm.s_servidor'))}</p><p class="n"><span class="estado ${st}">${ROTULO_ESTADO[st]}</span></p><p class="sub">${estado.erro ? esc(estado.erro) : esc(t('app.adm.s_medido'))}</p></div>
+    <div class="cartao kpi"><p class="rot">${esc(t('app.adm.s_servidor'))}</p><p class="n"><span class="estado ${esc(st)}">${esc(ROTULO_ESTADO[st])}</span></p><p class="sub">${estado.erro ? esc(estado.erro) : esc(t('app.adm.s_medido'))}</p></div>
     ${kpi(t('app.adm.s_total'), f(u), resumo(estatPing(estado.pings)))}
     ${kpi(t('app.adm.s_rede'), f(rd), resumo(estatPing(estado.redeMs)) || t('app.adm.s_rede_sub'))}
     ${kpi(t('app.adm.s_funcao'), f(au), resumo(estatPing(estado.authMs)) || t('app.adm.s_funcao_sub'))}
     ${kpi(t('app.adm.s_banco'), f(bn), resumo(estatPing(estado.servidorMs)) || t('app.adm.s_banco_sub'))}
-    ${kpi(t('app.adm.s_bd'), p ? `Postgres ${p.versao}` : '—', p ? t('app.adm.s_ligado', { quando: haQuanto(p.ligado_desde) }) : '')}
+    ${kpi(t('app.adm.s_bd'), p ? `Postgres ${esc(p.versao)}` : '—', p ? t('app.adm.s_ligado', { quando: haQuanto(p.ligado_desde) }) : '')}
   </div><div class="cartao" style="margin-top:12px"><p class="fraco" style="margin:0 0 4px">${esc(t('app.adm.s_grafico'))}</p>${linha(estado.pings)}</div>`;
 }
 function visaoGeral(p) {
@@ -101,7 +101,7 @@ function hoje() {   // só junta o que já existe: fila, convites, cadastros de 
   return `<section id="hoje"><h2>${icoSecao('hoje')}${esc(t('app.adm.h_titulo'))}</h2><div class="grade">
     ${kpi(t('app.adm.h_fila'), n(fl.total, !fl.carregando && !fl.erro))}${kpi(t('app.adm.h_convites'), n(cv.total, !cv.carregando && !cv.erro))}
     ${kpi(t('app.adm.h_cadastros'), p ? num(p.pessoas.novas_7d) : '—')}
-    <div class="cartao kpi"><p class="rot">${esc(t('app.adm.h_banco'))}</p><p class="n"><span class="estado ${st}">${ROTULO_ESTADO[st]}</span></p><p class="sub"></p></div>
+    <div class="cartao kpi"><p class="rot">${esc(t('app.adm.h_banco'))}</p><p class="n"><span class="estado ${esc(st)}">${esc(ROTULO_ESTADO[st])}</span></p><p class="sub"></p></div>
   </div></section>`;
 }
 function desenharHoje() { const e = $('#hoje-raiz'); if (e) e.innerHTML = hoje(); }

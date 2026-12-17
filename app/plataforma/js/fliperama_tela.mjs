@@ -1,7 +1,7 @@
 // Notas, Conquistas e Retrospectiva no layout de fliperama (#1697, prévia aprovada em 14/12). Só desenha: telas.js passa
 // os dados e os pedaços visuais (h) para não haver import circular.
-import { t, num } from './textos.js?v=589c275';
-import { esc } from './ui.js?v=589c275';
+import { t, num } from './textos.js?v=eda0f83';
+import { esc } from './ui.js?v=eda0f83';
 
 // Notas: botão "Nova nota" no topo; cada nota é uma ficha de caderno com fita da cor do livro, título, página em pixel e o trecho serifado.
 // h: { livro(id), cor(id), nota(texto), comp(n), vazio(texto) }
@@ -10,7 +10,7 @@ export function corpoNotas(E, h) {
   if (!E.notas.length) return nova + h.vazio(t('app.notas.vazio'));
   return nova + `<div class="notas-grade">${E.notas.map((n) => {
     const l = h.livro(n.livro_id) || { titulo: '' };
-    return `<section class="cartao nota ficha"><i class="fita" style="background:${h.cor(n.livro_id)}" aria-hidden="true"></i><div class="ficha-corpo">
+    return `<section class="cartao nota ficha"><i class="fita" style="background:${esc(h.cor(n.livro_id))}" aria-hidden="true"></i><div class="ficha-corpo">
       <p class="ficha-livro">${esc(l.titulo)}</p>${n.pagina ? `<p class="ficha-pag">${esc(t('app.notas.pagina', { n: num(n.pagina) }))}</p>` : ''}
       <div class="nota-ver">${h.nota(n.texto)}</div>${h.comp(n)}</div>
       <button class="nota-abrir" data-acao="nota_abrir" data-arg="${esc(n.id)}" aria-label="${esc(t('app.nova.abrir', { livro: l.titulo }))}"></button></section>`;
@@ -32,7 +32,7 @@ export function corpoConquistas(E, h) {
 // r: { ano, anos, vazio, cartoes:[{rot,valor,icone,cor}], divisao, fases:[{rot,texto,sub}], lidos:[html], informados:[html],
 //      informadosNota, mural:{resumo, citacoes:[{texto,livro}]} } ; h: { vazio(texto), tile(...), lista(itens, rot, nota) }
 export function corpoRetro(r, h) {
-  const chips = `<div class="chips" role="group" aria-label="${esc(t('app.retro.ano'))}">${r.anos.map((a) => `<button class="chip" aria-pressed="${a === r.ano}" data-acao="ano" data-arg="${a}">${esc(a)}</button>`).join('')}</div>`;
+  const chips = `<div class="chips" role="group" aria-label="${esc(t('app.retro.ano'))}">${r.anos.map((a) => `<button class="chip" aria-pressed="${a === r.ano}" data-acao="ano" data-arg="${esc(a)}">${esc(a)}</button>`).join('')}</div>`;
   if (r.vazio) return chips + h.vazio(t('app.retro.vazio', { ano: r.ano }));
   const fases = r.fases.map((f, i) => `<section class="cartao fase"><p class="fase-num">${esc(t('app.retro.fase', { n: i + 1 }))}</p><p class="rot">${esc(f.rot)}</p><p class="forte">${esc(f.texto)}</p>${f.sub ? `<p class="fraco">${esc(f.sub)}</p>` : ''}</section>`).join('');
   return `${chips}

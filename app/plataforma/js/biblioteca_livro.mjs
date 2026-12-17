@@ -1,12 +1,12 @@
 // FlipKin · a Estante é da pessoa e não depende de roteiro (Issue #1434): "Adicionar livro" na própria Estante (busca, ISBN ou na mão, com autor e
 // páginas) e "Remover da biblioteca" na ficha do livro, com a confirmação do que some. Só com conta (banco). O livro adicionado aqui é avulso.
-import { t, num } from './textos.js?v=589c275';
-import { esc } from './ui.js?v=589c275';
-import { corDe } from './telas.js?v=589c275';
-import * as D from './dados.js?v=589c275';
+import { t, num } from './textos.js?v=eda0f83';
+import { esc } from './ui.js?v=eda0f83';
+import { corDe } from './telas.js?v=eda0f83';
+import * as D from './dados.js?v=eda0f83';
 
 const PAG_MAX = 20000;
-const campo = (c, rot, v, extra = '') => `<label class="campo"><span class="rot">${esc(t('app.novo.' + rot))}</span><input class="lcdin" data-campo="bib_${c}" ${extra} value="${esc(v || '')}"></label>`;
+const campo = (c, rot, v, extra = '') => `<label class="campo"><span class="rot">${esc(t('app.novo.' + rot))}</span><input class="lcdin" data-campo="bib_${esc(c)}" ${extra} value="${esc(v || '')}"></label>`;
 
 // Folha "Adicionar livro" da Estante. `b` = { busca, achar: { carregando, lista, manual, erro } }.
 export function adicionarFolha(b) {
@@ -15,7 +15,7 @@ export function adicionarFolha(b) {
   const manual = m ? `${faltas.length ? `<p class="fraco" role="status">${esc(faltas.map((k) => t('app.novo.' + k)).join(' · '))}</p>` : ''}${campo('titulo', 'add_nome', m.titulo, 'maxlength="200"')}${campo('autor', 'add_autor', m.autor, 'maxlength="120"')}${campo('paginas', 'add_paginas', m.paginas, 'inputmode="numeric"')}
     <div class="linha" style="gap:8px"><button class="btn sm sec" data-acao="bib_manual_add">${esc(t('app.novo.add_adicionar'))}</button><button class="btn discreto sm" data-acao="bib_manual_fechar">${esc(t('app.novo.add_cancelar'))}</button></div>`
     : `<div class="linha" style="gap:8px;flex-wrap:wrap"><button class="btn sm sec" data-acao="bib_buscar" ${q.length < 2 || a.carregando ? 'disabled' : ''}>${esc(t(a.carregando ? 'app.novo.add_buscando' : 'app.novo.add_buscar'))}</button><button class="btn sec sm" data-acao="bib_manual">${esc(t('app.novo.add_manual'))}</button></div>`;
-  const item = (c, i) => `<div class="item"><span class="lombada" style="background:${corDe(c.isbn13 || c.titulo)}"></span><span style="flex:1;min-width:0"><b>${esc(c.titulo)}</b><br><span class="fraco">${esc([c.autor || t('app.novo.add_sem_autor'), c.paginas > 0 ? t('app.novo.add_pag', { n: num(c.paginas) }) : t('app.novo.add_sem_pag')].join(' · '))}</span></span><button class="btn sm sec" data-acao="bib_add" data-arg="${i}">${esc(t('app.novo.add_adicionar'))}</button></div>`;
+  const item = (c, i) => `<div class="item"><span class="lombada" style="background:${esc(corDe(c.isbn13 || c.titulo))}"></span><span style="flex:1;min-width:0"><b>${esc(c.titulo)}</b><br><span class="fraco">${esc([c.autor || t('app.novo.add_sem_autor'), c.paginas > 0 ? t('app.novo.add_pag', { n: num(c.paginas) }) : t('app.novo.add_sem_pag')].join(' · '))}</span></span><button class="btn sm sec" data-acao="bib_add" data-arg="${esc(i)}">${esc(t('app.novo.add_adicionar'))}</button></div>`;
   const lista = Array.isArray(a.lista) && !m ? (a.lista.length ? a.lista.map(item).join('') : `<p class="fraco">${esc(t('app.novo.add_nada'))}</p>`) : '';
   return `<h2>${esc(t('app.biblioteca.add_titulo'))}</h2><p class="fraco">${esc(t('app.biblioteca.add_texto'))}</p>
     <label class="busca"><input data-campo="bib_busca" aria-label="${esc(t('app.novo.buscar'))}" placeholder="${esc(t('app.novo.buscar'))}" value="${esc(b.busca)}" maxlength="200" autocomplete="off"></label>

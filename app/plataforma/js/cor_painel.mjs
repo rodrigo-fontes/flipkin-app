@@ -1,17 +1,17 @@
 // Painel "Outra cor" (#1470): seletor de cor próprio, no lugar do input type=color (que não abre no iPhone).
 // Hex editável, grade de 24 cores, quadrado de saturação/brilho e barra de matiz (role=slider), tudo em português claro.
 // Enquanto aberto, a prévia é LOCAL (só a fita e a amostra); nada é gravado até "OK" (e "Cancelar" descarta a prévia).
-import { t } from './textos.js?v=589c275';
-import { esc } from './ui.js?v=589c275';
-import { normalizarCor } from './cor_citacao.mjs?v=589c275';
-import { GRADE, hsvParaHex, hexParaHsv, teclaQuadrado, teclaMatiz, pontoQuadrado, pontoMatiz } from './cor_hsv.mjs?v=589c275';
+import { t } from './textos.js?v=eda0f83';
+import { esc } from './ui.js?v=eda0f83';
+import { normalizarCor } from './cor_citacao.mjs?v=eda0f83';
+import { GRADE, hsvParaHex, hexParaHsv, teclaQuadrado, teclaMatiz, pontoQuadrado, pontoMatiz } from './cor_hsv.mjs?v=eda0f83';
 
 const K = 'app.mural.cor_painel.';
 const HEX = /^#[0-9a-f]{6}$/i;
 export const nomeTom = (c) => t(K + 'tom', { matiz: t(K + 'matiz.' + c.matiz), tom: t(K + 'tom_' + c.tom) });
 
 export function painelHtml() {
-  const grade = GRADE.map((c) => `<button class="cp-pr" style="background:${c.hex}" data-acao="cor_pronta" data-arg="${c.hex}" aria-label="${esc(nomeTom(c))}" aria-pressed="false"></button>`).join('');
+  const grade = GRADE.map((c) => `<button class="cp-pr" style="background:${esc(c.hex)}" data-acao="cor_pronta" data-arg="${esc(c.hex)}" aria-label="${esc(nomeTom(c))}" aria-pressed="false"></button>`).join('');
   return `<div class="cp" role="region" aria-labelledby="cpTit" data-cor-painel hidden>
     <div class="cp-topo"><h4 id="cpTit">${esc(t(K + 'titulo'))}</h4></div>
     <div class="cp-cols"><div>

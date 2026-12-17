@@ -7,7 +7,7 @@ export function itemConsole(E, sel, { icone, esc, t }) {
   const aviso = semPilhas(E), nome = t('app.abas.console');
   const rotulo = aviso ? ` aria-label="${esc(t('app.abas.console_sem_pilhas'))}"` : '';
   const selo = aviso ? `<span class="selo-pilhas">${iconePilha()}${esc(t('app.abas.sem_pilhas'))}</span>` : '';
-  return `<button role="tab" data-acao="ir" data-arg="console" aria-selected="${sel}"${aviso ? ' class="atencao"' : ''}${rotulo}>${icone('console', sel ? '#ffd23f' : '#9d97d9')}<span>${esc(nome)}</span>${selo}</button>`;
+  return `<button role="tab" data-acao="ir" data-arg="console" aria-selected="${esc(sel)}"${aviso ? ' class="atencao"' : ''}${rotulo}>${icone('console', sel ? '#ffd23f' : '#9d97d9')}<span>${esc(nome)}</span>${selo}</button>`;
 }
 // Cartão do pet em Ajustes sem pilhas: botão de pelo menos 44 px que leva ao console.
 export function cartaoPetSemPilhas(nome, { esc, t }) {

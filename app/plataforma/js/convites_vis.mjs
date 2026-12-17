@@ -1,7 +1,7 @@
 // FlipKin · tela de Convites do painel do dono (#1048): só as peças puras (HTML e datas), com t() injetado para testar sem a página.
 // O servidor manda as datas em UTC ("2026-12-08T17:02:00Z"); aqui saem em dd/mm hh:mm no horário de São Paulo.
-import { icoSecao } from './admin_icones.mjs?v=589c275';
-import { esc } from './admin_vis.mjs?v=589c275';
+import { icoSecao } from './admin_icones.mjs?v=eda0f83';
+import { esc } from './admin_vis.mjs?v=eda0f83';
 
 export const POR_PAGINA_CONVITES = 10;
 export const EMAIL_OK = (s) => typeof s === 'string' && s.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(s.trim());
@@ -39,7 +39,7 @@ export function estadoConvite(c, t) {
   const acesso = c.ultimo_acesso ? { cls: 'ok', ico: ic('ok'), txt: dataCurta(c.ultimo_acesso) } : { cls: 'espera', ico: ic('espera'), txt: t('convites_admin.nunca_entrou') };
   return { abriu, conta, acesso, aguardando, recusada, confirmada };
 }
-const marca = (e) => `<span class="estado-c ${e.cls}"><i aria-hidden="true">${e.ico}</i> ${esc(e.txt)}</span>`;
+const marca = (e) => `<span class="estado-c ${esc(e.cls)}"><i aria-hidden="true">${esc(e.ico)}</i> ${esc(e.txt)}</span>`;
 
 function linhaConvite(c, t, agindoId) {
   const e = estadoConvite(c, t), canc = !!c.cancelado_em, em = esc(c.email);
@@ -55,7 +55,7 @@ function linhaConvite(c, t, agindoId) {
   }
   const q = (rot, v) => `<div class="cv-c" data-rot="${esc(rot)}">${v}</div>`;
   const cls = ['cv', canc ? 'cancelado' : '', e.aguardando ? 'aguardando' : ''].filter(Boolean).join(' ');
-  return `<li class="${cls}"><div class="cv-c cv-quem"><b>${em}</b>${c.nome ? `<br><span class="fraco">${esc(c.nome)}</span>` : ''}${canc ? `<br><span class="estado-c espera"><i aria-hidden="true">${ic('x')}</i> ${esc(t('convites_admin.cancelado'))}</span>` : ''}</div>
+  return `<li class="${esc(cls)}"><div class="cv-c cv-quem"><b>${em}</b>${c.nome ? `<br><span class="fraco">${esc(c.nome)}</span>` : ''}${canc ? `<br><span class="estado-c espera"><i aria-hidden="true">${ic('x')}</i> ${esc(t('convites_admin.cancelado'))}</span>` : ''}</div>
     ${q(t('convites_admin.col_enviado'), esc(c.enviado_em ? dataCurta(c.enviado_em) : t('convites_admin.nao_enviado')))}${q(t('convites_admin.col_abriu'), marca(e.abriu))}
     ${q(t('convites_admin.col_conta'), marca(e.conta) + (e.conta.outra ? ` <span class="chip">${esc(e.conta.outra)}</span>` : ''))}${q(t('convites_admin.col_acesso'), marca(e.acesso))}
     <div class="cv-c cv-acoes">${acoes}</div></li>`;

@@ -1,7 +1,8 @@
 // FlipKin · o mapa-múndi de pontos da aba Mapa (Issue #550). Um SVG só, com um ponto por quadradinho: lidos acesos, no roteiro em lilás,
 // o resto apagado. Os pontos vêm de mundo.mjs (gerado por ferramentas/gerar_mapa.mjs; Natural Earth, domínio público).
-import { MUNDO } from './mundo.mjs?v=589c275';
-import { FUSOS } from './fusos.mjs?v=589c275';
+import { MUNDO } from './mundo.mjs?v=eda0f83';
+import { FUSOS } from './fusos.mjs?v=eda0f83';
+import { esc } from './ui.js?v=eda0f83';
 
 const PONTO = 0.78;   // o quadradinho ocupa 78% da célula: sobra um fio entre os pontos, como um painel de LED
 const cod = (c) => String(c || '').toUpperCase(), LETRAS = 'ghijklmnopqrstuvwxyz';
@@ -38,8 +39,8 @@ export function centroDoPais(c) {
 
 export function mundoSvg(vistos, planejados, casa, rotulo) {
   const c = pontosDoMundo(vistos, planejados, casa), centro = casa ? centroDoPais(casa) : null;
-  const pino = centro ? `<circle class="anel" cx="${centro[0]}" cy="${centro[1]}" r="2.6"/><circle class="pino" cx="${centro[0]}" cy="${centro[1]}" r="1.1"/>` : '';
-  return `<svg class="mundo" viewBox="0 0 ${MUNDO.colunas} ${MUNDO.linhas}" role="img" aria-label="${String(rotulo || '').replace(/"/g, '&quot;')}" shape-rendering="crispEdges">
+  const pino = centro ? `<circle class="anel" cx="${esc(centro[0])}" cy="${esc(centro[1])}" r="2.6"/><circle class="pino" cx="${esc(centro[0])}" cy="${esc(centro[1])}" r="1.1"/>` : '';
+  return `<svg class="mundo" viewBox="0 0 ${esc(MUNDO.colunas)} ${esc(MUNDO.linhas)}" role="img" aria-label="${esc(rotulo)}" shape-rendering="crispEdges">
     <path class="o" d="${c.outro}"/><path class="r" d="${c.roteiro}"/><path class="l" d="${c.lido}"/>${pino}</svg>`;
 }
 
