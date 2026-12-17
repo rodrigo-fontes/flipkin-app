@@ -1,6 +1,6 @@
-import { t } from './textos.js?v=f1a7155';
-import { esc } from './ui.js?v=f1a7155';
-import { campoCodigoHtml, normalizarCodigo } from './campo_codigo.mjs?v=f1a7155';
+import { t } from './textos.js?v=4549d8e';
+import { esc } from './ui.js?v=4549d8e';
+import { campoCodigoHtml, normalizarCodigo } from './campo_codigo.mjs?v=4549d8e';
 
 const texto = (chave) => t('app.pareamento.' + chave);
 const codigoValido = /^[ACDEFGHJKMNPQRTUWXY23456789]{8}$/;

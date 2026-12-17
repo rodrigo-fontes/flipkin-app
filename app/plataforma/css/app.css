@@ -1467,9 +1467,28 @@ main#tela>.novo-rodape{margin-top:auto}
 .novo-rodape .btn.cheio{flex:1;width:auto;white-space:normal}
 /* "Pronto" no pé da folha Adicionar livro: encostado na borda de baixo (a folha tem 26 px de respiro) */
 .folha .rodape-fixo.folha-pe{bottom:-26px;margin-bottom:-26px;padding-bottom:14px;flex:none}
+/* #1582 folha Adicionar livro: título + contador, busca sempre visível, grade que rola, "Não achou?" e rodapé fixo */
+.folha:has(.add-corpo){overflow:hidden;padding:10px 16px 0;gap:0}
+.add-corpo{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;--add-rodape:74px}
+.add-cab{display:flex;align-items:center;justify-content:space-between;gap:8px}.add-cab .rot{margin:0;flex:none}
+.add-corpo>.fraco{margin:2px 0 0}
+.add-busca{margin-top:16px;flex:none}
+.add-grade{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;container-type:inline-size;margin:8px -4px 0;padding:4px 4px calc(var(--add-rodape) + 16px)}
+.add-corpo>.busca-livros-resultados{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+.add-grade>.rot{margin:0 0 8px}
+.add-capas{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@container (min-width:320px){.add-capas{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@container (min-width:440px){.add-capas{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@container (min-width:600px){.add-capas{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.add-aviso{margin-top:12px;text-align:center}
+.add-mais{display:flex;margin:12px auto 0}
+.add-opcoes{display:grid;gap:8px;margin-top:8px}.add-opcoes[hidden]{display:none}
+.add-pilha{display:grid;gap:8px}
+.add-rodape{position:absolute;left:0;right:0;bottom:0;padding:12px 16px 14px}
+@media (min-width:1100px){.folha:has(.add-corpo){width:min(640px,92%)}}
 /* #1418: a própria folha rola até os últimos resultados da busca de livros. */
 .folha:has(.novo-busca-externa){scroll-padding-bottom:72px}
-.novo-busca-externa :is(.rot,.btn.sm){font-size:11px}
+.novo-busca-externa :is(.rot,.btn.sm),.add-corpo :is(.rot,.btn.sm){font-size:11px}
 .novo-busca-externa .btn.sm{min-width:44px}
 .novo-resultados{margin:4px 0 0;padding:0;list-style:none}
 .novo-resultados .item+.item{border-top:1px solid rgba(201,194,255,.18)}
