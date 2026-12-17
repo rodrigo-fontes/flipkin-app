@@ -2,7 +2,7 @@
 // token de uso único no fragmento do endereço (#entrar=…), o app o troca por uma sessão (função `conta`) e a guarda só neste
 // aparelho. O bot e o app se ligam por um botão: o app pede um código curto (função `vinculo`) e abre o Telegram com ele.
 // Tudo aqui é puro: o `fetch` e o armazenamento entram como argumento, para testar sem rede.
-import { BANCOS } from './banco.js?v=8f2ef53';
+import { BANCOS } from './banco.js?v=e91d3da';
 
 const SESSAO = 'flipkin.sessao', QUAL = 'flipkin.banco', VINCULAR = 'flipkin.vincular';
 const LINGUAS = ['pt', 'en', 'es'];
@@ -174,9 +174,9 @@ export async function entrarComSessao({ sessao, banco }, buscar = globalThis.fet
 }
 // 3. Primeiro acesso: cria a pessoa do app com o nome e o idioma do cadastro.
 // Versão da política de privacidade que o cadastro mostra (a data da política em flipkin.com.br/privacidade.html). Mudou o texto: muda aqui.
-export const VERSAO_POLITICA = '2026-12-06';
+export const VERSAO_POLITICA = '2026-12-17';
 // Versão dos termos de uso (a data dos termos em flipkin.com.br/termos.html, #310). Mudou o texto: muda aqui, e quem já tem conta é avisado de novo.
-export const VERSAO_TERMOS = '2026-12-08';
+export const VERSAO_TERMOS = '2026-12-17';
 // Portão (#1254): vai junto o código do convite guardado no aparelho; sem convite nem liberação o servidor responde o erro 'fila'.
 export const criarPessoa = (acesso, { nome, lingua, maior }, buscar = globalThis.fetch, armazem = globalThis.localStorage) => { const convite = lerConvite(armazem); return comSessao(acesso, 'conta', { acao: 'criar', nome, lingua, maior: maior === true, politica: VERSAO_POLITICA, termos: VERSAO_TERMOS, ...(convite ? { convite } : {}) }, buscar, armazem); };
 export const filaSair = (acesso, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'conta', { acao: 'fila_sair' }, buscar, armazem);
