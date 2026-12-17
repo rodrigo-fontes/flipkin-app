@@ -1,6 +1,6 @@
-import { t } from './textos.js?v=0542eaf';
-import { esc } from './ui.js?v=0542eaf';
-import { campoCodigoHtml, normalizarCodigo } from './campo_codigo.mjs?v=0542eaf';
+import { t } from './textos.js?v=515fd20';
+import { esc } from './ui.js?v=515fd20';
+import { campoCodigoHtml, normalizarCodigo } from './campo_codigo.mjs?v=515fd20';
 
 const texto = (chave) => t('app.pareamento.' + chave);
 const codigoValido = /^[ACDEFGHJKMNPQRTUWXY23456789]{8}$/;
@@ -29,35 +29,62 @@ export function novoAparelhoConectado(ativos, anteriores, nome) {
     !anteriores.some((anterior) => anterior.aparelho_id === aparelho.aparelho_id && anterior.pareado_em === aparelho.pareado_em)) || null;
 }
 
-function botao(chave, acao, discreto = false) {
-  return `<button type="button" class="btn${discreto ? ' discreto' : ''}" data-acao="${acao}">${esc(texto(chave))}</button>`;
+function botao(chave, acao, discreto = false, primario = false) {
+  return `<button type="button" class="btn${discreto ? ' discreto' : ''}${primario ? ' pri' : ''}" data-acao="${acao}">${esc(texto(chave))}</button>`;
 }
+
+// Passo em andamento (1 a 4); 5 = tudo feito. A sessão expirada não mostra passos.
+const PASSO_DA_ETAPA = { entrada: 2, conferido: 3, confirmado: 4, conectado: 5 };
+const casaDoPasso = (n, atual) => (n < atual ? 'feito' : n === atual ? 'atual' : '');
+const marca = (n, atual) => (n < atual ? '✓' : String(n));
+
+function guia(atual, conectado, icone) {
+  const passos = [1, 2, 3, 4].map((n) => `<li class="${casaDoPasso(n, atual)}"${n === atual ? ' aria-current="step"' : ''}><span class="wing-n" aria-hidden="true">${marca(n, atual)}</span><span>${esc(texto('passo' + n))}</span></li>`).join('');
+  return `<section class="cartao aj-cx wing-guia" aria-labelledby="wingComoT"><div class="wing-fig" aria-hidden="true">${icone('console', '#c9c2ff')}</div>
+    <div class="aj-cab"><p class="rot" id="wingComoT">${esc(texto('como'))}</p>${selo(conectado)}</div>
+    <ol class="wing-passos">${passos}</ol></section>`;
+}
+const selo = (conectado, extra = '') => `<span class="st${conectado ? ' on' : ''}${extra}">${esc(texto(conectado ? 'conectado' : 'nao_conectado'))}</span>`;
+const faixa = (atual) => `<ol class="wing-faixa" aria-label="${esc(texto('como'))}">${[1, 2, 3, 4].map((n) => `<li class="${casaDoPasso(n, atual)}"${n === atual ? ' aria-current="step"' : ''}><span class="wing-n" aria-hidden="true">${marca(n, atual)}</span></li>`).join('')}</ol>
+    ${atual <= 4 ? `<p class="fraco wing-passo-txt"><b>${esc(t('app.pareamento.passo_de', { n: atual }))}</b> · ${esc(texto('passo' + atual))}</p>` : ''}`;
 
 export function telaPareamentoWing(estado, icone) {
   const s = estado || { etapa: 'entrada' };
-  const indicador = s.busy ? `<p class="fraco" role="status">${esc(texto('aguarde'))}</p>` : '';
-  const mensagem = s.erro ? `<p class="fraco" role="alert" id="wingCodigoErro">${esc(texto(s.erro))}</p>` : '';
+  const atual = PASSO_DA_ETAPA[s.etapa] || 0;
+  const aguardando = s.etapa === 'confirmado' && s.erro === 'aguardando_wing';
+  const mensagem = s.erro && !aguardando ? `<p class="wing-erro" role="alert" id="wingCodigoErro"><span class="wing-x" aria-hidden="true">!</span><span>${esc(texto(s.erro))}</span></p>` : '';
   const volta = botao('voltar_ajustes', 'wing_ajustes', true);
-  const cartao = (titulo, corpo, conectado = false) => `<section class="cartao aj-cx" aria-busy="${!!s.busy}">
-    <div class="aj-cab"><span class="ico">${icone('console', '#c9c2ff')}</span>
-    <p class="rot">${esc(texto(titulo))}</p>${conectado ? `<span class="st on">${esc(texto('conectado'))}</span>` : ''}</div>
-    ${corpo}${indicador}${mensagem}</section>`;
-  const aparelho = (nome) => `<div class="wing-aparelho"><b>${esc(nome ?? '')}</b></div>`;
-  if (s.etapa === 'sessao') return cartao('abrir', `<p class="fraco">${esc(texto('sessao'))}</p>${volta}`);
+  const cartao = (titulo, corpo, conectado = false, passos = true) => `<div class="wing-grade${passos ? '' : ' so-um'}">${passos ? guia(atual, conectado, icone) : ''}<section class="cartao aj-cx wing-etapa" aria-busy="${!!s.busy}">
+    <div class="aj-cab"><span class="ico">${icone('console', '#c9c2ff')}</span><p class="rot">${esc(texto(titulo))}</p>${selo(conectado, ' so-estreito')}</div>
+    ${passos ? faixa(atual) : ''}${corpo}${mensagem}</section></div>`;
+  const aparelho = (nome) => `<div class="wing-aparelho wing-nome"><span class="ico">${icone('console', '#c9c2ff')}</span><div><small>${esc(texto('nome_aparelho'))}</small><b>${esc(nome ?? '')}</b></div></div>`;
+  if (s.etapa === 'sessao') return cartao('abrir', `<p class="fraco">${esc(texto('sessao'))}</p><div class="aj-botoes">${volta}</div>`, false, false);
   if (s.etapa === 'conferido') return cartao('confirmar', `<p class="fraco">${esc(texto('conferir_nome'))}</p>
     ${aparelho(s.nome)}<p class="fraco">${esc(texto('conta'))}</p>
-    ${s.substituicao ? `<p class="fraco" role="alert">${esc(s.substituicao)}</p>` : ''}
-    <div class="aj-botoes">${s.busy ? '' : botao('conectar', 'wing_confirmar')}${s.busy ? '' : botao('voltar_codigo', 'wing_codigo', true)}</div>`);
+    ${s.substituicao ? `<p class="wing-aviso" role="alert"><span class="wing-x" aria-hidden="true">!</span><span>${esc(s.substituicao)}</span></p>` : ''}
+    <div class="aj-botoes">${s.busy ? '' : botao('conectar', 'wing_confirmar', false, true)}${s.busy ? '' : botao('voltar_codigo', 'wing_codigo', true)}</div>`);
   if (s.etapa === 'confirmado') return cartao('meu_aparelho', `${aparelho(s.nome)}
     <p class="fraco">${esc(texto('concluir_wing'))}</p>
-    <div class="aj-botoes">${s.busy ? '' : botao('atualizar', 'wing_atualizar')}${volta}</div>`);
+    ${aguardando ? `<div class="wing-aguarda" role="status"><span class="wing-ping" aria-hidden="true"></span><div><b>${esc(texto('aguardando'))}</b><p class="fraco">${esc(texto('aguardando_wing'))}</p></div></div>` : ''}
+    <div class="aj-botoes">${s.busy ? '' : botao('atualizar', 'wing_atualizar', false, true)}${volta}</div>`);
   if (s.etapa === 'conectado') return cartao('meu_aparelho', `${aparelho(s.nome)}
     <p class="fraco">${esc(texto('sincronizar'))}</p>
-    <div class="aj-botoes">${botao('outro', 'wing_codigo', true)}${volta}</div>`, true);
+    <div class="aj-botoes">${botao('outro', 'wing_codigo', false, true)}${volta}</div>`, true);
+  const n = normalizarCodigoWing(s.codigo).length;
   return cartao('abrir', `<p class="fraco">${esc(texto('instrucoes'))}</p>
-    <form class="wing-codigo" data-acao-form="wing_conferir">
-      <label class="campo" for="wingCodigo"><span>${esc(texto('codigo'))}</span></label>
-      ${campoCodigoHtml({ id: 'wingCodigo', nome: 'codigo', valor: s.codigo, desativado: s.busy, erroId: s.erro ? 'wingCodigoErro' : '' })}
-      <button type="submit" class="btn"${s.busy ? ' disabled' : ''}>${esc(texto('conferir'))}</button>
+    <form class="wing-form" data-acao-form="wing_conferir">
+      <label class="campo" for="wingCodigo"><span class="rot">${esc(texto('codigo'))}</span></label>
+      ${campoCodigoHtml({ id: 'wingCodigo', nome: 'codigo', valor: s.codigo, desativado: s.busy, erroId: s.erro ? 'wingCodigoErro' : '', descricaoId: 'wingDica', invalido: !!s.erro })}
+      <p class="fraco wing-dica" id="wingDica">${esc(t('app.pareamento.contagem', { n }))}</p>
+      <button type="submit" class="btn pri"${s.busy || n < 8 ? ' disabled' : ''}>${esc(texto(s.busy ? 'conferindo' : 'conferir'))}</button>
     </form>`);
+}
+
+// Cartão "Parear eReader" da grade dos Ajustes (#1840). `ativos` = null enquanto não sei; [] = sem aparelho.
+export function cartaoAparelhoAjustes(ativos, icone) {
+  const conectado = Array.isArray(ativos) && ativos.length > 0;
+  const linha = conectado ? t('app.pareamento.ajustes_sim', { nome: ativos[0].nome_aparelho }) : texto(Array.isArray(ativos) ? 'ajustes_nao' : 'resumo');
+  return `<section class="cartao aj-cx" aria-labelledby="ajWingT"><div class="aj-cab"><span class="ico">${icone('console', '#c9c2ff')}</span><p class="rot" id="ajWingT">${esc(texto('abrir'))}</p>${Array.isArray(ativos) ? selo(conectado) : ''}</div>
+    <p class="fraco">${esc(linha)}</p>
+    <div class="aj-botoes"><button class="btn sm" data-acao="wing_abrir">${esc(texto('abrir'))}</button></div></section>`;
 }

@@ -1,8 +1,8 @@
 // FlipKin · citação por foto: a faixa de passo, o guia da primeira visita e o aviso da IA (Issue #1443, prévia docs/previas/1443-fluxo-da-foto.html).
 // Só monta HTML. Telas de passo: cabeçalho (título + faixa "Passo X de 3" com 3 pontos e o [?] de 44 px), miolo, rodapé fixo.
-import { t, num } from './textos.js?v=0542eaf';
-import { esc } from './ui.js?v=0542eaf';
-import { ofertaHtml } from './aceite_oferta.mjs?v=0542eaf';
+import { t, num } from './textos.js?v=515fd20';
+import { esc } from './ui.js?v=515fd20';
+import { ofertaHtml } from './aceite_oferta.mjs?v=515fd20';
 
 const SVG = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const ICO = {
