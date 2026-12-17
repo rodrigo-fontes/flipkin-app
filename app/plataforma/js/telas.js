@@ -1,36 +1,36 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { telaPareamentoWing } from './pareamento-wing.mjs?v=db1b446';
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=db1b446';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=db1b446';
-import { filtroMapaValido, passaporteDoFiltro, temRoteiro, chipsMapa, vazioRoteiro, aplicarMarcas, chipsMarcas, avisoNadaMarcado } from './mapa_filtro.mjs?v=db1b446';
-import * as D from './dados.js?v=db1b446';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=db1b446';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=db1b446';
-import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=db1b446';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=db1b446';
-import { animacoesLigadas } from './animacoes.mjs?v=db1b446';
-import { sonsLigados } from './sons.mjs?v=db1b446';
-import { esc } from './ui.js?v=db1b446';
-import { revisaoBloco } from './revisao.js?v=db1b446';
-import { cfTopoBotao, comSair, retomarHtml } from './citacao_foto_sair.mjs?v=db1b446';
-import { previaHtml } from './previa_trecho.mjs?v=db1b446';
-import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=db1b446';
-export { cfFinoAberto } from './citacao_foto_tela.mjs?v=db1b446';
-import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=db1b446';
-import { avisoIaHtml, cfCabecalho, guiaHtml, iaContaHtml, iaAlertaHtml } from './citacao_foto_passos.mjs?v=db1b446';
-import { logoHtml } from '../marca/logo.mjs?v=db1b446';
-import { esperaTela } from './espera_tela.mjs?v=db1b446';
-import { corpoEstatisticas } from './estatisticas_tela.mjs?v=db1b446';
-import { cartaoMaioridade, caixaMaioridade } from './maioridade_perfil.mjs?v=db1b446';
-import { resumoEstatisticas } from './resumo_celular.mjs?v=db1b446';
-import { corpoNotas, corpoConquistas, corpoRetro } from './fliperama_tela.mjs?v=db1b446';
-import { menuMais } from './mais_menu.mjs?v=db1b446';
-import { buscaComMais, chipsSituacao, legendaCapa, alternadorVista } from './estante_celular.mjs?v=db1b446';
-import { faixaPixel } from './pixel_faixa.mjs?v=db1b446';
-import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=db1b446';
-import { normalizarCor } from './cor_citacao.mjs?v=db1b446';
-import { seletorCorHtml } from './cor_citacao_tela.mjs?v=db1b446';
+import { telaPareamentoWing } from './pareamento-wing.mjs?v=8f2ef53';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=8f2ef53';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=8f2ef53';
+import { filtroMapaValido, passaporteDoFiltro, temRoteiro, chipsMapa, vazioRoteiro, aplicarMarcas, chipsMarcas, avisoNadaMarcado } from './mapa_filtro.mjs?v=8f2ef53';
+import * as D from './dados.js?v=8f2ef53';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=8f2ef53';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=8f2ef53';
+import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=8f2ef53';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=8f2ef53';
+import { animacoesLigadas } from './animacoes.mjs?v=8f2ef53';
+import { sonsLigados } from './sons.mjs?v=8f2ef53';
+import { esc } from './ui.js?v=8f2ef53';
+import { revisaoBloco } from './revisao.js?v=8f2ef53';
+import { cfTopoBotao, comSair, retomarHtml } from './citacao_foto_sair.mjs?v=8f2ef53';
+import { previaHtml } from './previa_trecho.mjs?v=8f2ef53';
+import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=8f2ef53';
+export { cfFinoAberto } from './citacao_foto_tela.mjs?v=8f2ef53';
+import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=8f2ef53';
+import { avisoIaHtml, cfCabecalho, guiaHtml, iaContaHtml, iaAlertaHtml } from './citacao_foto_passos.mjs?v=8f2ef53';
+import { logoHtml } from '../marca/logo.mjs?v=8f2ef53';
+import { esperaTela } from './espera_tela.mjs?v=8f2ef53';
+import { corpoEstatisticas } from './estatisticas_tela.mjs?v=8f2ef53';
+import { cartaoMaioridade, caixaMaioridade } from './maioridade_perfil.mjs?v=8f2ef53';
+import { resumoEstatisticas } from './resumo_celular.mjs?v=8f2ef53';
+import { corpoNotas, corpoConquistas, corpoRetro } from './fliperama_tela.mjs?v=8f2ef53';
+import { menuMais } from './mais_menu.mjs?v=8f2ef53';
+import { buscaComMais, chipsSituacao, legendaCapa, alternadorVista } from './estante_celular.mjs?v=8f2ef53';
+import { faixaPixel } from './pixel_faixa.mjs?v=8f2ef53';
+import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=8f2ef53';
+import { normalizarCor } from './cor_citacao.mjs?v=8f2ef53';
+import { seletorCorHtml } from './cor_citacao_tela.mjs?v=8f2ef53';
 
 // #1324: o campo de data (ex.: "Quero terminar até") abre o seletor ao clique ou toque em qualquer ponto dele.
 // showPicker() pede o seletor nativo; sem ele (ou se o navegador recusar), o campo só ganha o foco, como antes. Rótulo e teclado não mudam.
@@ -44,15 +44,15 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const c = e.target && e.target.closest ? e.target.closest('input[type="date"].lcdin') : null;
   if (c && !c.disabled && !c.readOnly) abrirSeletorData(c);
 });
-import * as R from './roteiro_rascunho.mjs?v=db1b446';
-import { LUGAR_OK } from './falha_codigo.mjs?v=db1b446';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=db1b446';
-import { ESPECIES } from '../../pets/especies.mjs?v=db1b446';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=db1b446';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=db1b446';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=db1b446';
-import { VERSAO_APP } from './versoes.mjs?v=db1b446';
-import { htmlSairOutros as SE_htmlSairOutros } from './senha_entrada.mjs?v=db1b446';
+import * as R from './roteiro_rascunho.mjs?v=8f2ef53';
+import { LUGAR_OK } from './falha_codigo.mjs?v=8f2ef53';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=8f2ef53';
+import { ESPECIES } from '../../pets/especies.mjs?v=8f2ef53';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=8f2ef53';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=8f2ef53';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=8f2ef53';
+import { VERSAO_APP } from './versoes.mjs?v=8f2ef53';
+import { htmlSairOutros as SE_htmlSairOutros } from './senha_entrada.mjs?v=8f2ef53';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -525,27 +525,10 @@ export function abas(E, aba, sub) {
 // ---------- PAINEL ----------
 const semRoteiro = (E, titulo, recebidos = 0) => topo(E, titulo, '') + `<div class="miolo">${cartuchoAviso(E, recebidos)}<section class="cartao"><p class="forte">${esc(t('app.painel.sem_roteiro'))}</p><p class="fraco">${esc(t('app.painel.sem_roteiro_texto'))}</p></section><button class="btn cheio" data-acao="novo">${esc(t('app.roteiro.novo'))}</button>${E.fonte === 'banco' && E.cartuchos ? `<button class="btn cheio sec" data-acao="receber_abrir">${esc(t('app.receber.botao'))}</button>` : ''}</div>`;
 
-// Meta do ano (#363): só com os dados do banco. Sem meta, um convite; com meta, o progresso, a situação e o ritmo que falta.
-const unidadeMeta = (tipo, n) => t(tipo === 'livros' ? 'unidades.livros' : 'unidades.paginas', { n: num(n) }, n);
-export function metaAnoCartao(E) {
-  if (E.fonte !== 'banco') return '';
-  const m = E.meta_ano;
-  if (!m) return `<section class="cartao convite-meta">${ico('alvo', '#ffd23f')}<div><p class="rot">${esc(t('app.meta_ano.titulo'))}</p><p class="fraco">${esc(t('app.meta_ano.convite'))}</p></div><button class="btn sm" data-acao="meta_ano_abrir">${esc(t('app.meta_ano.definir'))}</button></section>`;
-  const pct = Math.min(100, Math.round((m.feito / m.meta) * 100));
-  return `<section class="cartao"><div class="linha esp"><p class="rot">${esc(t('app.meta_ano.titulo_ano', { ano: m.ano }))}</p><b class="pct-grande">${pct}%</b></div>
-    <p class="forte">${esc(t('app.meta_ano.feito_de', { feito: num(m.feito), meta: unidadeMeta(m.tipo, m.meta) }))}</p>
-    <div class="barra" role="img" aria-label="${esc(t('app.meta_ano.pct', { pct }))}"><i style="width:${esc(pct)}%"></i></div>
-    <p class="fraco">${esc(t('app.meta_ano.situacao.' + m.situacao))}${m.situacao === 'cumprida' ? '' : ' · ' + esc(t('app.meta_ano.por_semana', { n: unidadeMeta(m.tipo, m.por_semana) }))}</p>
-    <button class="btn sec sm" data-acao="meta_ano_abrir">${esc(t('app.meta_ano.mudar'))}</button></section>`;
-}
-// Folha para definir, mudar ou apagar a meta do ano.
-export function metaAnoFolha(ma, existe) {
-  return `<h2>${esc(t('app.meta_ano.titulo'))}</h2><p class="fraco">${esc(t('app.meta_ano.explica'))}</p>
-    <div class="seg">${['livros', 'paginas'].map((k) => `<button aria-pressed="${ma.tipo === k}" data-acao="ma_tipo" data-arg="${k}">${esc(t('app.meta_ano.tipo_' + k))}</button>`).join('')}</div>
-    <label class="campo"><span class="rot">${esc(t('app.meta_ano.valor'))}</span><input class="lcdin" data-campo="ma_valor" type="number" min="1" max="${ma.tipo === 'livros' ? 1000 : 100000}" inputmode="numeric" value="${esc(ma.valor)}"></label>
-    <button class="btn cheio" data-acao="ma_salvar">${esc(t('app.meta_ano.salvar'))}</button>
-    ${existe ? `<button class="btn destrutivo cheio" data-acao="ma_apagar">${esc(t('app.meta_ano.apagar'))}</button>` : ''}`;
-}
+// Metas por dia, mês e ano (#363, #1818): o desenho está em metas_tela.mjs; aqui só o ícone do convite.
+import { metasCartao as cartaoDasMetas } from './metas_tela.mjs?v=8f2ef53';
+export { metasFolha } from './metas_tela.mjs?v=8f2ef53';
+export const metasCartao = (E) => cartaoDasMetas(E, ico('alvo', '#ffd23f'));
 function perguntaRecuo(livro) {
   const p = livro.paginas_aparelho;
   // Livro lido fica em 100% sem pergunta; o servidor já some com ela quando o aparelho passa da posição.
@@ -590,7 +573,7 @@ export function painel(E, recebidos = 0) {
     </div>
     ${cartuchoAviso(E, recebidos)}
     <div class="par par-baixo">
-    ${metaAnoCartao(E)}
+    ${metasCartao(E)}
     <section class="cartao"><div class="linha esp"><p class="rot">${esc(t('app.painel.semana'))}</p><button class="btn partilhar sm" data-acao="compartilhar">${iconeCompartilhar}<span>${esc(t('app.compartilhar.botao'))}</span></button></div><div class="barras">${sem.map((v, i) => `<div><em>${v ? num(v) : ''}</em><span style="height:calc((100% - 40px) * ${(v / max).toFixed(3)} + 3px)" class="${i === 6 ? 'hoje' : ''}"></span><small>${esc(dias[i])}</small></div>`).join('')}</div></section>
     </div>
     ${faixaPixel(E, { esc, t })}

@@ -16,7 +16,7 @@ export const JANELAS = {
   lixeira_apagar: [{ sel: '#folha [data-campo="lx_palavra"]', k: 'palavra' }, { sel: '#folha [data-acao="lixeira_apagar_ok"]', k: 'apagar' }, { sel: '#folha [data-acao="lixeira_ver"]', k: 'cancelar' }],
   biblioteca_adicionar: [{ sel: '#folha [data-campo="bib_busca"]', k: 'busca' }, { sel: '#folha [data-acao="bib_manual"]', k: 'manual' }, { sel: '#folha [data-acao="bib_add"], #folha [data-acao="bib_manual_add"]', k: 'adicionar' }],
   biblioteca_remover: [{ sel: '#folha [role="alert"]', k: 'aviso' }, { sel: '#folha [data-acao="bib_remover_ok"]', k: 'remover' }, { sel: '#folha [data-acao="fechar"]', k: 'cancelar' }],
-  meta_ano: [{ sel: '#folha .seg', k: 'tipo' }, { sel: '#folha [data-campo="ma_valor"]', k: 'valor' }, { sel: '#folha [data-acao="ma_salvar"]', k: 'salvar' }, { sel: '#folha [data-acao="ma_apagar"]', k: 'apagar' }],
+  meta_ano: [{ sel: '#folha .seg.periodos', k: 'abas' }, { sel: '#folha [data-campo="ma_valor"]', k: 'valor' }, { sel: '#folha [data-acao="ma_salvar"]', k: 'salvar' }],
   tirar: [{ sel: '#folha h2 + p', k: 'aviso' }, { sel: '#folha [data-acao="tirar_sim"]', k: 'tirar' }, { sel: '#folha [data-acao="fechar"]', k: 'manter' }],
   licencas: [{ sel: '#folha section.cartao:nth-of-type(1)', k: 'fontes' }, { sel: '#folha section.cartao:nth-of-type(2)', k: 'bibliotecas' }, { sel: '#folha section.cartao:nth-of-type(3)', k: 'leitura' }],
   privacidade: [{ sel: '#folha section.cartao:nth-of-type(1)', k: 'onde' }, { sel: '#folha section.cartao:nth-of-type(3)', k: 'prazo' }, { sel: '#folha section.cartao:nth-of-type(4)', k: 'pedir' }],

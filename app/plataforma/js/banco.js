@@ -2,9 +2,9 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link do app de hoje),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { PAGINA_FOTO } from './exemplo.mjs?v=db1b446';
-import { codigoDePais } from './paises.mjs?v=db1b446';
-import { codigoDeFalha } from './falha_codigo.mjs?v=db1b446';
+import { PAGINA_FOTO } from './exemplo.mjs?v=8f2ef53';
+import { codigoDePais } from './paises.mjs?v=8f2ef53';
+import { codigoDeFalha } from './falha_codigo.mjs?v=8f2ef53';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -174,7 +174,7 @@ export const apagarCitacaoNoBanco = gravar('citacao_apagar');   // { citacao }: 
 export const listarCiclos = gravar('ciclo_listar');       // { livro } → { ciclos }
 export const desfazerCiclo = gravar('ciclo_desfazer');    // { livro, ciclo, versao } → { ok } ou { erro }
 export const moverLivro = gravar('mover');           // { livro, delta: -1 | 1 }
-export const mudarMetaAno = gravar('meta_ano');       // { tipo: 'livros' | 'paginas', valor } | { tipo: null, valor: null } → { ok } ou { erro }
+export const mudarMetas = gravar('metas');            // #1818: { dia: { valor } | null, mes: { tipo, valor } | null, ano: { tipo, valor } | null } (as três de uma vez; null = sem meta) → { ok } ou { erro }
 export const mudarDesejo = gravar('desejo');         // { acao: 'adicionar', titulo } | { acao: 'tirar', livro } → { ok } ou { erro }
 // Exportar (#178): todos os dados da pessoa (LGPD), como o /exportar do bot.
 export const exportarDados = (acesso, buscar = globalThis.fetch) => pedir(acesso, { acao: 'exportar' }, buscar).then((d) => d.exportacao);
@@ -261,11 +261,18 @@ export function doBanco(b) {
     console: { pilhas, ligado: pilhas && !!c.ligado, usar: c.usar !== false, encaixado: c.encaixado || null, desligou_em: c.desligou_em || null, companheiro: c.companheiro || null },
     roteiros, avulsos: avulsosDoBanco.filter((l) => l.status !== 'a_ler'), desejos: avulsosDoBanco.filter((l) => l.status === 'a_ler'),   // avulso sem ciclo = desejo (#365)
     leituras_avulsas: b.leituras_avulsas || [], viagens_por_livro: b.viagens_por_livro || {},
-    meta_ano: b.meta_ano || null,
+    ...metasDoBanco(b),
     nivel: b.nivel && Number.isInteger(b.nivel.nivel) ? { nivel: b.nivel.nivel, pontos: b.nivel.pontos, de: b.nivel.de, ate: b.nivel.ate } : null,
     notas: (b.notas || []).map((n) => ({ ...n, pagina: n.pagina ?? null })),
     citacoes: (b.citacoes || []).map((x) => ({ ...x, cor: x.cor || 'amarelo', favorita: !!x.favorita })),
     conquistas: conquistasDoQuadro(b.conquistas || []),
     catalogo: [], paginaFoto: PAGINA_FOTO.slice(),
   };
+}
+
+// Metas por dia, mês e ano (#1818). `E.meta_ano` continua derivado de `metas.ano` (compartilhar, assistente, marcos). Sem `b.metas` (servidor antigo), só a do ano.
+export function metasDoBanco(b) {
+  const ano = b.metas ? b.metas.ano : b.meta_ano ? { ...b.meta_ano, valor: b.meta_ano.meta } : null;
+  const metas = b.metas ? { dia: b.metas.dia || null, mes: b.metas.mes || null, ano: ano || null } : { dia: null, mes: null, ano };
+  return { metas, meta_ano: ano ? { ...ano, meta: ano.meta ?? ano.valor } : null };
 }

@@ -2162,6 +2162,13 @@ body.web .miolo.painel>.convite .mini-lcd{width:66px;height:48px}
 .est-chips:not(.est-chips-web) .est-chip[aria-pressed=true]{background:var(--am);border-color:var(--am);color:var(--noite)}
 .est-chips:not(.est-chips-web) .est-chip[aria-pressed=true] .est-chip-n{color:var(--noite);opacity:1}
 
+/* Metas por dia, mês e ano (#1818): abas com o valor salvo embaixo, linha do cartão e marca verde de meta batida. */
+.seg.periodos button{padding:8px 4px;min-height:52px}
+.seg.periodos small{font:600 11px var(--corpo);letter-spacing:0;text-transform:none;opacity:.85}
+.meta-linha{display:grid;gap:4px;padding-top:10px;margin-top:10px;border-top:1px solid rgba(201,194,255,.14)}
+.meta-linha:first-of-type{border-top:0;margin-top:4px;padding-top:0}
+.meta-linha.batida .barra i{background:#6fe3a1}.meta-linha.batida .pct-grande{color:#6fe3a1}
+.selo-ok{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;border:2px solid #6fe3a1;color:#6fe3a1;font:700 11px/1 var(--corpo);margin-right:6px;vertical-align:-3px}
 /* Pareamento na área de Ajustes. */
 .wing-codigo{display:grid;gap:10px;margin-top:8px}
 .wing-codigo input{font:20px var(--pixel);letter-spacing:.08em;text-transform:uppercase}
