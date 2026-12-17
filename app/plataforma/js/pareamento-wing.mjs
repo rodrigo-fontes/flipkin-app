@@ -1,9 +1,10 @@
-import { t } from './textos.js?v=84af3cf';
-import { esc } from './ui.js?v=84af3cf';
+import { t } from './textos.js?v=0542eaf';
+import { esc } from './ui.js?v=0542eaf';
+import { campoCodigoHtml, normalizarCodigo } from './campo_codigo.mjs?v=0542eaf';
 
 const texto = (chave) => t('app.pareamento.' + chave);
 const codigoValido = /^[ACDEFGHJKMNPQRTUWXY23456789]{8}$/;
-export const normalizarCodigoWing = (valor) => String(valor ?? '').toUpperCase().replace(/[\s-]/g, '');
+export const normalizarCodigoWing = normalizarCodigo;
 
 export const codigoWingValido = (valor) => codigoValido.test(normalizarCodigoWing(valor));
 
@@ -35,7 +36,7 @@ function botao(chave, acao, discreto = false) {
 export function telaPareamentoWing(estado, icone) {
   const s = estado || { etapa: 'entrada' };
   const indicador = s.busy ? `<p class="fraco" role="status">${esc(texto('aguarde'))}</p>` : '';
-  const mensagem = s.erro ? `<p class="fraco" role="alert">${esc(texto(s.erro))}</p>` : '';
+  const mensagem = s.erro ? `<p class="fraco" role="alert" id="wingCodigoErro">${esc(texto(s.erro))}</p>` : '';
   const volta = botao('voltar_ajustes', 'wing_ajustes', true);
   const cartao = (titulo, corpo, conectado = false) => `<section class="cartao aj-cx" aria-busy="${!!s.busy}">
     <div class="aj-cab"><span class="ico">${icone('console', '#c9c2ff')}</span>
@@ -56,7 +57,7 @@ export function telaPareamentoWing(estado, icone) {
   return cartao('abrir', `<p class="fraco">${esc(texto('instrucoes'))}</p>
     <form class="wing-codigo" data-acao-form="wing_conferir">
       <label class="campo" for="wingCodigo"><span>${esc(texto('codigo'))}</span></label>
-      <input id="wingCodigo" class="lcdin" name="codigo" value="${esc(s.codigo || '')}" maxlength="12" autocapitalize="characters" autocomplete="off" spellcheck="false" required${s.busy ? ' disabled' : ''}>
+      ${campoCodigoHtml({ id: 'wingCodigo', nome: 'codigo', valor: s.codigo, desativado: s.busy, erroId: s.erro ? 'wingCodigoErro' : '' })}
       <button type="submit" class="btn"${s.busy ? ' disabled' : ''}>${esc(texto('conferir'))}</button>
     </form>`);
 }

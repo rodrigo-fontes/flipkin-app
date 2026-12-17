@@ -829,6 +829,7 @@ blockquote.citacao p{margin:0}
 .pf-dica{margin:0 0 10px}
 .cart-par{display:flex;gap:8px;width:100%}.cart-par .btn{flex:1 1 auto;padding-left:8px;padding-right:8px;letter-spacing:0;min-width:0}
 .btn.perigo{background:#c62f2f;color:#fff;border-color:#1d1b3a;box-shadow:3px 3px 0 #1d1b3a}.btn.perigo:hover{background:#d93a3a}.btn.perigo .ico{vertical-align:middle}
+.campo.erro .wing-codigo-casa{border-color:#ff5a4d}
 .campo.erro .lcdin{border-color:#ff5a4d;outline:2px solid #ff5a4d;outline-offset:1px}
 .campo.erro>small,.hint-erro{color:#ff9d8f;font-size:12px;line-height:1.4}
 .campo.erro .rot{color:#ff9d8f}
@@ -2171,7 +2172,14 @@ body.web .miolo.painel>.convite .mini-lcd{width:66px;height:48px}
 .selo-ok{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;border:2px solid #6fe3a1;color:#6fe3a1;font:700 11px/1 var(--corpo);margin-right:6px;vertical-align:-3px}
 /* Pareamento na área de Ajustes. */
 .wing-codigo{display:grid;gap:10px;margin-top:8px}
-.wing-codigo input{font:20px var(--pixel);letter-spacing:.08em;text-transform:uppercase}
+.wing-codigo-entrada{position:relative;width:100%;max-width:368px;border-radius:8px}
+.wing-codigo-entrada:focus-within{outline:2px solid var(--amarelo,#ffd23f);outline-offset:4px}
+.wing-codigo-entrada input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;font-size:16px}
+.wing-codigo-casas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto repeat(4,minmax(0,1fr));gap:clamp(2px,1vw,6px);pointer-events:none}
+.wing-codigo-casa{display:grid;place-items:center;height:44px;border:1px solid #9ba57a;border-radius:6px;background:#c6ce9f;color:#29361d;font:clamp(12px,4vw,19px) var(--pixel)}
+.wing-codigo-entrada:focus-within .wing-codigo-casa.atual{border-color:var(--amarelo,#ffd23f);box-shadow:0 0 0 2px var(--amarelo,#ffd23f)}
+.campo .wing-codigo-entrada{margin-top:6px}
+.wing-codigo-traco{align-self:center;color:#c9c2ff}
 .wing-codigo .btn{justify-self:start}
 .wing-aparelho{border:1px solid rgba(201,194,255,.18);border-radius:12px;background:rgba(0,0,0,.16);padding:12px;overflow-wrap:anywhere}
 @media(min-width:900px){
