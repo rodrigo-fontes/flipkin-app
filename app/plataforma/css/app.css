@@ -2269,3 +2269,6 @@ li.feito>.wing-n{background:var(--vd);color:var(--noite)}
 .wing-comparar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; overflow-wrap: anywhere; }
 .wing-live:not(:empty) { margin: 8px 0; }
 @media (max-width: 380px) { .wing-comparar { grid-template-columns: minmax(0, 1fr); } }
+/* Aviso da política (#1943): título, [?] e X na mesma linha; áreas de toque de 44 px; botões lado a lado ou em duas linhas */
+.ap-cab{display:flex;align-items:center;gap:8px}.ap-cab h2{flex:1;margin:0}.ap-cab .as-ajuda{width:44px;height:44px}.ap-cab .btn.sm{width:44px;padding:0;font-size:28px;line-height:1}
+#folha .aj-botoes>.btn{flex:1 1 140px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}

@@ -1,6 +1,6 @@
 // FlipKin · citação por foto: a confirmação "Sair da citação?" e a pergunta do rascunho (Issue #1765, prévia aprovada). Só monta HTML.
-import { t } from './textos.js?v=b1ea209';
-import { esc } from './ui.js?v=b1ea209';
+import { t } from './textos.js?v=dcf97aa';
+import { esc } from './ui.js?v=dcf97aa';
 
 const ICO = {
   salvar: '<path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/>',

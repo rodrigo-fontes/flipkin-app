@@ -1,7 +1,8 @@
-import { t } from './textos.js?v=b1ea209';
-import { esc } from './ui.js?v=b1ea209';
-import { campoCodigoHtml, normalizarCodigo } from './campo_codigo.mjs?v=b1ea209';
-import { assinaturaReader } from '../marca/logo.mjs?v=b1ea209';
+import { t, linguaAtual } from './textos.js?v=dcf97aa';
+import { urlPolitica } from './aviso_politica.mjs?v=dcf97aa';
+import { esc } from './ui.js?v=dcf97aa';
+import { campoCodigoHtml, normalizarCodigo } from './campo_codigo.mjs?v=dcf97aa';
+import { assinaturaReader } from '../marca/logo.mjs?v=dcf97aa';
 
 const texto = (chave) => t('app.pareamento.' + chave);
 const codigoValido = /^[ACDEFGHJKMNPQRTUWXY23456789]{8}$/;
@@ -58,7 +59,7 @@ export function telaPareamentoWing(estado, icone) {
   const volta = botao('voltar_ajustes', 'wing_ajustes', true);
   const cartao = (titulo, corpo, conectado = false, passos = true) => `<div class="wing-grade${passos ? '' : ' so-um'}">${passos ? guia(atual, conectado, icone) : ''}<section class="cartao aj-cx wing-etapa" aria-busy="${!!s.busy}">
     ${assinaturaReader()}<div class="aj-cab"><p class="rot">${esc(texto(titulo))}</p>${selo(conectado, ' so-estreito')}</div>
-    ${passos ? faixa(atual) : ''}${corpo}${mensagem}</section></div>`;
+    ${passos ? faixa(atual) : ''}${corpo}${mensagem}<p class="fraco"><a href="${esc(urlPolitica(linguaAtual()))}" target="_blank" rel="noopener">${esc(t('app.pareamento.politica_link'))}</a></p></section></div>`;
   const aparelho = (nome) => `<div class="wing-aparelho wing-nome"><span class="ico">${icone('console', '#c9c2ff')}</span><div><small>${esc(texto('nome_aparelho'))}</small><b>${esc(nomeAparelhoExibido(nome) ?? '')}</b></div></div>`;
   if (s.etapa === 'sessao') return cartao('abrir', `<p class="fraco">${esc(texto('sessao'))}</p><div class="aj-botoes">${volta}</div>`, false, false);
   if (s.etapa === 'conferido') return cartao('confirmar', `<p class="fraco">${esc(texto('conferir_nome'))}</p>
