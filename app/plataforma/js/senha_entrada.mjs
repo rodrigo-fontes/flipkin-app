@@ -129,12 +129,16 @@ export function acoesSenha(ctx) {
 // a dona do e-mail escolhe a sua com a sessão recém-aberta. Conta que já tinha cadastro (link antigo de entrada): não.
 export function senhaDepoisDoLink(l, r) {
   if (!l || !r) return null;
-  if (l.recuperar) return r.pessoa ? 'recuperar' : null;
-  return l.tipo === 'signup' && !r.pessoa ? 'cadastro' : null;
+  if (l.recuperar) return 'recuperar';   // #2004: quem está na fila do beta (conta sem cadastro) também escolhe a senha nova
+  return l.tipo === 'signup' && l.senhaNova === true && !r.pessoa ? 'cadastro' : null;   // #2004: só o link do cadastro com senha; o link de entrada de e-mail novo também vem como 'signup' e não abre a folha
 }
 
 // Botão "Não fui eu" do e-mail: encerra as sessões; daqui o app mostra o resultado e fica na tela de entrada.
 export async function tratarNaoFui(naoFui, ctx) {
   try { await ctx.C.naoFuiEu(naoFui); ctx.aviso(ctx.t('app.senha.naofui_ok'), 'ok'); return true; }
-  catch (e) { ctx.aviso(ctx.t(e && e.codigo === 'rede' ? 'app.banco.falhou' : 'app.senha.naofui_velho'), 'erro'); return false; }
+  catch (e) { ctx.aviso(ctx.t(e && e.codigo === 'rede' ? 'app.banco.falhou' : e && e.codigo === 'limite' ? 'app.senha.naofui_limite' : 'app.senha.naofui_velho'), 'erro'); return false; }
 }
+
+// #2004: quem já tem senha vê "Trocar senha"; quem entrou sem senha (link, Google) vê "Definir senha".
+export const chaveRotuloSenha = (conta) => (conta && conta.senha ? 'app.senha.trocar' : 'app.senha.definir');
+export const abrirComoTroca = (modo, conta) => modo !== 'recuperar' && modo !== 'cadastro' && !!(conta && conta.senha);

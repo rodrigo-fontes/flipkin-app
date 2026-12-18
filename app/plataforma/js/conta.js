@@ -2,7 +2,7 @@
 // token de uso único no fragmento do endereço (#entrar=…), o app o troca por uma sessão (função `conta`) e a guarda só neste
 // aparelho. O bot e o app se ligam por um botão: o app pede um código curto (função `vinculo`) e abre o Telegram com ele.
 // Tudo aqui é puro: o `fetch` e o armazenamento entram como argumento, para testar sem rede.
-import { BANCOS } from './banco.js?v=65d864f';
+import { BANCOS } from './banco.js?v=c50fd39';
 
 const SESSAO = 'flipkin.sessao', QUAL = 'flipkin.banco', VINCULAR = 'flipkin.vincular';
 const LINGUAS = ['pt', 'en', 'es'];
@@ -17,6 +17,7 @@ export function lerLink(local = globalThis.location) {
     const token = h.get('entrar'), tipo = h.get('tipo'), l = h.get('l'), b = h.get('b');
     if (token && /^[A-Za-z0-9_-]{16,200}$/.test(token) && ['magiclink', 'signup', 'email'].includes(tipo)) {
       r.entrar = { token, tipo, lingua: LINGUAS.includes(l) ? l : null, banco: BANCOS[b] ? b : null };
+      if (h.get('senha') === '1') r.entrar.senhaNova = true;   // #2004: só o link do cadastro com senha
     }
     // Link de nova senha (#1727): #recuperar=<token>; vira uma entrada com tipo 'recovery', e o app abre a folha de nova senha.
     const rec = h.get('recuperar');
@@ -202,7 +203,7 @@ export function esquecerFila(armazem = globalThis.localStorage) { try { armazem.
 
 // Conta antiga (criada antes do aceite): o app lê qual versão da política a conta aceitou e, se faltar ou for mais velha, pede o aceite (#356).
 // Quem é a conta (#525): { email, entrada: 'google' | 'email' | 'telegram' } ou null.
-export const minhaConta = (acesso, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comAcesso(acesso, { acao: 'eu' }, buscar, armazem).then((d) => (d && d.conta ? { email: d.conta.email || null, entrada: d.conta.entrada || null, google: d.conta.google === true } : null));
+export const minhaConta = (acesso, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comAcesso(acesso, { acao: 'eu' }, buscar, armazem).then((d) => (d && d.conta ? { email: d.conta.email || null, entrada: d.conta.entrada || null, google: d.conta.google === true, senha: d.conta.senha === true } : null));
 // Pôr um e-mail real numa conta que entrou pelo Telegram (#626): pedir manda o link de confirmação; confirmar (com o token do link) troca o e-mail.
 // Quem entra pela chave do app (sem login) prova a pessoa pelo cabeçalho x-flipkin-chave; quem entrou por conta, pela sessão.
 const comAcesso = (acesso, corpo, buscar, armazem) => (acesso.chave ? chamar(acesso.banco, 'conta', corpo, null, buscar, acesso.chave) : comSessao(acesso, 'conta', corpo, buscar, armazem));
