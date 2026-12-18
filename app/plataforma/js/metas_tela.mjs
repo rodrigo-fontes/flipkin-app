@@ -1,7 +1,7 @@
 // FlipKin · metas por dia, mês e ano (Issue #1818): folha com três abas e cartão da Home. Só desenha e valida; o salvar fica em app.js.
 // Dia só em páginas; mês e ano em livros ou páginas. O dia recomeça à meia-noite e o mês no dia 1º (fuso da pessoa, calculado no banco).
-import { t, num, localeAtual } from './textos.js?v=f72310d';
-import { esc } from './ui.js?v=f72310d';
+import { t, num, localeAtual } from './textos.js?v=e5d6fdf';
+import { esc } from './ui.js?v=e5d6fdf';
 
 export const PERIODOS = ['dia', 'mes', 'ano'];
 export const LIMITES = { dia: 2000, livros: 1000, paginas: 100000 };

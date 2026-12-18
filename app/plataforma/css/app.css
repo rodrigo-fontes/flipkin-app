@@ -1959,10 +1959,10 @@ body.web .miolo.painel>.convite .mini-lcd{width:66px;height:48px}
 .miolo.painel .tile .frase{display:block;margin-top:2px;font-size:12px;line-height:1.25;opacity:.8}
 .miolo.painel .tile.com-icone b{font-family:var(--titulo)}
 .pn-colecao{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-top:8px;border-top:2px dashed rgba(201,194,255,.25)}
-.pn-colecao button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(201,194,255,.18);color:inherit;font:inherit;cursor:pointer}
+.pn-colecao button{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;min-height:44px;height:auto;padding:6px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(201,194,255,.18);color:inherit;font:inherit;cursor:pointer}
 .pn-colecao button:focus-visible{outline:3px solid var(--am);outline-offset:2px}
 .pn-colecao b{font-size:16px}
-.pn-colecao span{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.pn-colecao button>span:not(.ico){font-size:11px;min-width:0;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word;text-align:center;line-height:1.15}
 @media (min-width:1100px){
   body:not(.com-console) .miolo.painel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
   body:not(.com-console) .miolo.painel>:not(.par-topo,.grade2,.par-baixo){grid-column:1/-1}
@@ -1975,10 +1975,11 @@ body.web .miolo.painel>.convite .mini-lcd{width:66px;height:48px}
 @media (max-width:1099px){
   .miolo.painel .tile .frase{font-size:11px;line-height:1.15;margin-top:1px}
   .pn-colecao{gap:4px;padding-top:4px}
-  .pn-colecao button{min-height:44px;padding:2px 4px;gap:4px}
-  .pn-colecao b{font-size:14px}
-  .pn-colecao svg{width:22px;height:22px;flex:none}
-  .pn-colecao :is(b,span){line-height:1.2}
+  .pn-colecao button{flex-direction:column;flex-wrap:nowrap;gap:0;min-height:44px;height:auto;padding:2px;overflow:hidden}
+  .pn-colecao .ico{width:16px;height:16px;border-radius:0;background:none}
+  .pn-colecao b{font-size:13px;line-height:1}
+  .pn-colecao svg{width:16px;height:16px;flex:none}
+  .pn-colecao button>span:not(.ico){font-size:11px;line-height:1;max-width:100%;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
   main#tela .miolo.painel{padding-bottom:2px}
 }
 @media (max-width:380px),(max-height:700px){
@@ -2019,6 +2020,10 @@ body.web .miolo.painel>.convite .mini-lcd{width:66px;height:48px}
   .miolo.painel .lendo-agora .lendo-txt>p{margin:0}
   .miolo.painel .tile .frase{line-height:1.05}
   .miolo.painel>.grade2 .tile.com-icone{padding-block:1px;gap:0}
+}
+@media (max-width:360px){
+  /* #1991: em 300 px o título "Painel" cabe inteiro sem baixar os 17 px nem quebrar a palavra. */
+  main#tela:has(>.painel)>.topo{padding-inline:6px}
 }
 @media (max-height:480px){
   main#tela .miolo.painel{gap:2px}
