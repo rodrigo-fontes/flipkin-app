@@ -1,5 +1,5 @@
-import { t, num } from './textos.js?v=4011be9';
-import { esc } from './ui.js?v=4011be9';
+import { t, num } from './textos.js?v=49bac4b';
+import { esc } from './ui.js?v=49bac4b';
 
 function cartao({ destino, titulo, resumo, cor, icone, progresso = '', selo = '' }) {
   return `<div class="mais-cartao cartao${progresso ? ' mais-destaque' : ''}" style="--mais-cor:${esc(cor)}">
@@ -31,7 +31,7 @@ export function menuMais(E, web, icone) {
       <h2 class="rot" id="mais-progresso">${esc(t('app.mais.meu_progresso'))}</h2>
       <div class="mais-lista">
         ${cartao({ destino: 'conquistas', titulo: t('app.conquistas.titulo'), resumo: contagem, cor: '#e85a3c', icone, progresso })}
-        ${cartao({ destino: 'retrospectiva', titulo: t('app.retro.titulo'), resumo: t('app.mais.retro'), cor: '#3aa6e8', icone, selo })}
+        ${cartao({ destino: 'retrospectiva', titulo: t('app.retro.titulo'), resumo: t('app.mais.retro'), cor: '#3aa6e8', icone })}
         ${cartao({ destino: 'estatisticas', titulo: t('app.estatisticas.titulo'), resumo: t('app.mais.numeros'), cor: '#4fae32', icone, selo })}
       </div>
     </section>
