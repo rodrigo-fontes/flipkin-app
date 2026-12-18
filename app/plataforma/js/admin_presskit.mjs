@@ -1,7 +1,8 @@
 // FlipKin · Módulo de Marca, Press Kit e Estúdio de Criação para o painel do administrador (#1178).
 // 100% código próprio, sem bibliotecas externas, sem imagens de IA, sem consoles de terceiros e sem PII no git.
-import { icoSecao } from './admin_icones.mjs?v=fba634d';
-import { esc } from './admin_vis.mjs?v=fba634d';
+import { icoSecao } from './admin_icones.mjs?v=f72310d';
+import { renderHtmlEstudioDinamico, renderHtmlReleaseIA } from './admin_estudio.mjs?v=f72310d';
+import { esc } from './admin_vis.mjs?v=f72310d';
 
 export const QR_SITE_PATH = 'M1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM10 0h1v1h-1zM11 0h1v1h-1zM14 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM16 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM8 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM21 10h1v1h-1zM24 10h1v1h-1zM0 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM16 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM1 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM16 12h1v1h-1zM18 12h1v1h-1zM24 12h1v1h-1zM0 13h1v1h-1zM2 13h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM23 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM12 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM0 15h1v1h-1zM2 15h1v1h-1zM7 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM17 15h1v1h-1zM19 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM13 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM8 17h1v1h-1zM13 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM20 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM0 21h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM18 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM17 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM23 22h1v1h-1zM24 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM14 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM0 24h1v1h-1zM1 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM21 24h1v1h-1zM24 24h1v1h-1z';
 
@@ -218,19 +219,49 @@ export function gerarCartaoVersoSvg({ nome = 'Rodrigo Fontes', cargo = 'CRIADOR 
 </svg>`;
 }
 
-// Assinatura HTML para e-mail
+// Emblema oficial 24×16 em tabela HTML pura (mesmo padrão de email_marca.ts): funciona 100% no Gmail sem imagem externa.
+const EMBLEMA_TABELA = [
+  [0, 13, 24, 3, '#3aa6e8'],
+  [1, 3, 10, 11, '#fdfaf0'], [13, 3, 10, 11, '#fdfaf0'], [11, 2, 2, 13, '#e85a3c'],
+  [3, 6, 6, 1, '#2e2b6e'], [3, 8, 5, 1, '#2e2b6e'], [3, 10, 6, 1, '#2e2b6e'],
+  [15, 6, 6, 1, '#2e2b6e'], [15, 8, 6, 1, '#2e2b6e'], [15, 10, 4, 1, '#2e2b6e'],
+  [20, 0, 1, 3, '#ffd23f'], [19, 1, 3, 1, '#ffd23f'],
+];
+
+function emblemaTabelaHtml(px = 2) {
+  let rows = '';
+  for (let y = 0; y < 16; y++) {
+    const cor = Array(24).fill('#1d1b3a');
+    for (const [rx, ry, rw, rh, c] of EMBLEMA_TABELA) {
+      if (y >= ry && y < ry + rh) for (let x = rx; x < rx + rw; x++) cor[x] = c;
+    }
+    let cel = '';
+    for (let x = 0; x < 24;) {
+      let n = 1;
+      while (x + n < 24 && cor[x + n] === cor[x]) n++;
+      cel += `<td${n > 1 ? ` colspan="${n}"` : ''} bgcolor="${esc(cor[x])}" width="${n * px}" height="${px}" style="width:${n * px}px;height:${px}px;background:${esc(cor[x])};padding:0;font-size:0;line-height:0">&nbsp;</td>`;
+      x += n;
+    }
+    rows += `<tr>${cel}</tr>`;
+  }
+  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse">${rows}</table>`;
+}
+
+// Assinatura HTML para e-mail (100% tabela HTML, cola direto no Gmail sem quebrar)
 export function gerarAssinaturaHtml({ nome = 'Rodrigo Fontes', cargo = 'Criador · FlipKin', email = '', tel = '', site = 'www.flipkin.com.br' } = {}) {
   const mail = email || 'contato@flipkin.com.br';
-  return `<table cellpadding="0" cellspacing="0" border="0" style="font-family:Inter,Helvetica,Arial,sans-serif;color:#1d1b3a;font-size:13px;line-height:1.4">
+  return `<table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;color:#1d1b3a;font-size:13px;line-height:1.4;border-collapse:collapse">
   <tr>
-    <td style="padding-right:16px;border-right:3px solid #ffd23f;vertical-align:middle">
-      <div style="font-family:'Russo One',Arial,sans-serif;font-size:22px;color:#1d1b3a;letter-spacing:0.5px">FlipKin</div>
-      <div style="font-family:monospace;font-size:9px;color:#e85a3c;letter-spacing:1px;text-transform:uppercase">Sistema Portátil</div>
+    <td style="padding-right:14px;border-right:3px solid #ffd23f;vertical-align:middle">
+      <div style="background:#1d1b3a;padding:9px 8px;border-radius:10px;display:inline-block">${emblemaTabelaHtml(2)}</div>
     </td>
-    <td style="padding-left:16px;vertical-align:middle">
-      <div style="font-weight:700;font-size:15px;color:#1d1b3a">${esc(nome)}</div>
-      <div style="font-size:12px;color:#e85a3c;font-weight:600;margin-bottom:4px">${esc(cargo)}</div>
-      <div style="font-size:12px;color:#2e2b6e"><a href="https://${esc(site)}" style="color:#2e2b6e;text-decoration:none">${esc(site)}</a> · <a href="mailto:${esc(mail)}" style="color:#2e2b6e;text-decoration:none">${esc(mail)}</a>${tel ? ` · ${esc(tel)}` : ''}</div>
+    <td style="padding-left:14px;vertical-align:middle">
+      <div style="font-weight:800;font-size:16px;color:#1d1b3a;line-height:1.2">${esc(nome)}</div>
+      <div style="font-size:11.5px;color:#e85a3c;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;margin:2px 0 6px">${esc(cargo)}</div>
+      <div style="font-size:12px;color:#2e2b6e"><a href="https://${esc(site)}" style="color:#1d1b3a;font-weight:700;text-decoration:none">${esc(site)}</a> · <a href="mailto:${esc(mail)}" style="color:#2e2b6e;text-decoration:none">${esc(mail)}</a>${tel ? ` · ${esc(tel)}` : ''}</div>
+      <table cellpadding="0" cellspacing="0" border="0" style="margin-top:8px;border-collapse:collapse">
+        <tr><td bgcolor="#ffd23f" style="width:28px;height:4px;background:#ffd23f;font-size:0;line-height:0">&nbsp;</td><td bgcolor="#4fae32" style="width:28px;height:4px;background:#4fae32;font-size:0;line-height:0">&nbsp;</td><td bgcolor="#3aa6e8" style="width:28px;height:4px;background:#3aa6e8;font-size:0;line-height:0">&nbsp;</td><td bgcolor="#e85a3c" style="width:28px;height:4px;background:#e85a3c;font-size:0;line-height:0">&nbsp;</td></tr>
+      </table>
     </td>
   </tr>
 </table>`;
@@ -376,9 +407,9 @@ export const RELEASES = {
     es: 'Creado por Rodrigo Fontes, FlipKin nació con una misión clara: ayudar a las personas a leer y estudiar más mientras disfrutan el proceso. En lugar de convertir la lectura en otra lista fría de tareas, FlipKin combina organización práctica — planes de lectura y estudio, metas diarias, registro rápido de páginas, notas y citas compartibles — con una experiencia cercana disponible tanto en la app web/móvil como directamente en Telegram. Descubre más en www.flipkin.com.br.',
   },
   ficha: {
-    pt: 'Nome: FlipKin\nLema: Sistema portátil de leitura — Leia e estude mais, se divertindo.\nCriador: Rodrigo Fontes\nLeitora Chefe: Andressa Rospirski\nPlataformas: Web / PWA (flipkin.app) e bot no Telegram\nIdiomas: Português (PT-BR), Inglês (EN) e Espanhol (ES)\nSite: https://www.flipkin.com.br\nImprensa: contato@flipkin.com.br',
-    en: 'Name: FlipKin\nTagline: Portable reading system — Read and study more, having fun.\nCreator: Rodrigo Fontes\nChief Reader: Andressa Rospirski\nPlatforms: Web / PWA (flipkin.app) & Telegram bot\nLanguages: Portuguese (PT-BR), English (EN), Spanish (ES)\nWebsite: https://www.flipkin.com.br\nPress: contato@flipkin.com.br',
-    es: 'Nombre: FlipKin\nLema: Sistema portátil de lectura — Lee y estudia más, divirtiéndote.\nCreador: Rodrigo Fontes\nLectora Jefe: Andressa Rospirski\nPlataformas: Web / PWA (flipkin.app) y bot en Telegram\nIdiomas: Portugués (PT-BR), Inglés (EN) y Español (ES)\nSitio: https://www.flipkin.com.br\nPrensa: contato@flipkin.com.br',
+    pt: 'Nome: FlipKin\nLema: Sistema portátil de leitura — Leia e estude mais, se divertindo.\nCriador: Rodrigo Fontes\nLeitora Chefe: Andressa Rospirski\nPlataformas: Web / PWA (flipkin.app), bot no Telegram e FlipKin Wing\nIdiomas: Português (PT-BR), Inglês (EN) e Espanhol (ES)\nSite: https://www.flipkin.com.br\nImprensa: contato@flipkin.com.br',
+    en: 'Name: FlipKin\nTagline: Portable reading system — Read and study more, having fun.\nCreator: Rodrigo Fontes\nChief Reader: Andressa Rospirski\nPlatforms: Web / PWA (flipkin.app), Telegram bot & FlipKin Wing\nLanguages: Portuguese (PT-BR), English (EN), Spanish (ES)\nWebsite: https://www.flipkin.com.br\nPress: contato@flipkin.com.br',
+    es: 'Nombre: FlipKin\nLema: Sistema portátil de lectura — Lee y estudia más, divirtiéndote.\nCreador: Rodrigo Fontes\nLectora Jefe: Andressa Rospirski\nPlataformas: Web / PWA (flipkin.app), bot en Telegram y FlipKin Wing\nIdiomas: Portugués (PT-BR), Inglés (EN) y Español (ES)\nSitio: https://www.flipkin.com.br\nPrensa: contato@flipkin.com.br',
   },
   bio_criador: {
     pt: 'Rodrigo Fontes é o criador do FlipKin, sistema portátil de leitura criado para ajudar pessoas a transformarem leitura e estudo em um hábito constante e divertido. Apaixonado por livros, produto digital e tecnologia acessível, desenhou o FlipKin para unir organização prática no aplicativo e no Telegram a uma experiência leve que celebra cada página lida.',
@@ -394,15 +425,17 @@ export function secaoMarcaAdmin(estadoMarca) {
     <div class="marca-topo-painel">
       <div>
         <h2>${icoSecao('marca')}Marca &amp; Press Kit</h2>
-        <p class="fraco">Identidade visual oficial 16-bit, gerador dinâmico de postagens e biblioteca completa de ativos para imprensa e redes.</p>
+        <p class="fraco">Release Visual com IA, Estúdio Dinâmico, Manual v3 completo e biblioteca oficial de ativos para imprensa e redes.</p>
       </div>
       <nav class="marca-subnav" role="tablist" aria-label="Seções de Marca">
-        <button type="button" class="btn-subaba ${sub === 'manual' ? 'ativa' : ''}" data-sub="manual">Manual da Marca</button>
+        <button type="button" class="btn-subaba ${sub === 'ia' ? 'ativa' : ''}" data-sub="ia">Release Visual com IA</button>
         <button type="button" class="btn-subaba ${sub === 'estudio' ? 'ativa' : ''}" data-sub="estudio">Estúdio de Criação</button>
+        <button type="button" class="btn-subaba ${sub === 'manual' ? 'ativa' : ''}" data-sub="manual">Manual da Marca</button>
         <button type="button" class="btn-subaba ${sub === 'arquivos' ? 'ativa' : ''}" data-sub="arquivos">Arquivos &amp; Bios</button>
       </nav>
     </div>
 
+    ${sub === 'ia' ? renderHtmlReleaseIA() : ''}
     ${sub === 'manual' ? renderManual() : ''}
     ${sub === 'estudio' ? renderEstudio(estadoMarca) : ''}
     ${sub === 'arquivos' ? renderArquivos(estadoMarca) : ''}
@@ -413,18 +446,21 @@ function renderManual() {
   return `<div class="marca-conteudo">
     <!-- 1. IDENTIDADE -->
     <div class="cartao">
-      <h3>1. Essência &amp; Propósito</h3>
-      <p style="margin-top:6px;line-height:1.6">O <strong>FlipKin</strong> transforma a leitura e o estudo diário em um hábito leve e constante, integrando app móvel e Telegram. Sua identidade equilibra o charme nostálgico 16-bit com uma experiência acolhedora e moderna.</p>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+        <h3>1. Essência &amp; Propósito</h3>
+        <button type="button" class="btn peq" data-baixa-oficial="aplicacoes/manual-marca-flipkin.pdf">Baixar Manual Completo (PDF · 8 págs)</button>
+      </div>
+      <p style="margin-top:6px;line-height:1.6">O <strong>FlipKin</strong> transforma a leitura e o estudo diário em um hábito leve e sem culpa, integrando app web/PWA, Telegram e o leitor dedicado <strong>FlipKin Wing</strong>. Sua identidade combina a assinatura oficial 16-bit com a expansão complementar Era Moderna &amp; 3D.</p>
       <div class="grade" style="margin-top:14px">
         <div class="cartao mini"><strong style="color:var(--coral)">Acolhimento</strong><p class="fraco">Celebra cada página lida, eliminando a culpa por atrasos.</p></div>
         <div class="cartao mini"><strong style="color:var(--am)">Constância</strong><p class="fraco">Planos leves, registros em segundos e companheira virtual opcional.</p></div>
-        <div class="cartao mini"><strong style="color:var(--az)">Precisão 16-bit</strong><p class="fraco">Pixel-art puro com regras geométricas e tipografia de alto impacto.</p></div>
+        <div class="cartao mini"><strong style="color:var(--az)">16-bit + Era Moderna</strong><p class="fraco">Base 16-bit oficial expandida com 6 estilos 3D/modernos transparentes.</p></div>
       </div>
     </div>
 
     <!-- 2. ANATOMIA -->
     <div class="cartao">
-      <h3>2. Anatomia do Logotipo &amp; Construção</h3>
+      <h3>2. Anatomia do Logotipo &amp; Construção (Regras Unificadas)</h3>
       <div class="grade larga" style="margin-top:12px;align-items:center">
         <div style="background:var(--noite2);padding:24px;border-radius:12px;text-align:center">
           <svg viewBox="0 0 500 120" width="100%" style="max-width:380px;height:auto">
@@ -434,14 +470,20 @@ function renderManual() {
         </div>
         <div>
           <ul style="margin:0;padding-left:18px;display:grid;gap:8px;font-size:13px;color:var(--tx2)">
-            <li><strong>Wordmark:</strong> Tipografia <em>Russo One</em> com inclinação exata de <strong>-12°</strong> (<code>skewX(-12)</code>) e dupla sombra deslocada.</li>
-            <li><strong>Barras:</strong> 4 barras com inclinação oblíqua de -12° na sequência oficial: <em>Amarelo (#ffd23f)</em>, <em>Verde (#4fae32)</em>, <em>Azul (#3aa6e8)</em> e <em>Coral (#e85a3c)</em>.</li>
-            <li><strong>Emblema 24×16:</strong> Livro aberto em pixel-art com lombada coral, páginas marfim e estrela guia amarela no topo direito.</li>
-            <li><strong>Área de Proteção:</strong> Margem livre mínima correspondente à altura da letra "F" (X) ao redor de toda a assinatura.</li>
-            <li><strong>Tamanho Mínimo:</strong> 120 px de largura em telas; 28 mm em impressão gráfica. Abaixo disso, aplicar apenas o símbolo 24×16.</li>
+            <li><strong>Wordmark:</strong> Tipografia <em>Russo One</em> com inclinação exata de <strong>-12°</strong> (<code>skewX(-12)</code>).</li>
+            <li><strong>Barras:</strong> 4 barras a -12° na sequência imutável: <em>Amarelo (#ffd23f)</em>, <em>Verde (#4fae32)</em>, <em>Azul (#3aa6e8)</em> e <em>Coral (#e85a3c)</em>.</li>
+            <li><strong>Emblema 24×16:</strong> Livro aberto em pixel-art com lombada coral, páginas marfim e estrela dourada.</li>
+            <li><strong>Área de Proteção (Clear Space):</strong> Margem livre mínima <strong>X = altura das 4 barras</strong> ao redor de qualquer versão da marca.</li>
+            <li><strong>Tamanho Mínimo:</strong> Principal 140 px (35 mm); Horizontal 110 px (26 mm); Símbolo/Ícone 24 px (6 mm).</li>
           </ul>
         </div>
       </div>
+    </div>
+
+    <!-- 2b. ERA MODERNA & 3D -->
+    <div class="cartao">
+      <h3>2b. Expansão Era Moderna &amp; 3D (Agregar, Nunca Substituir)</h3>
+      <p class="fraco" style="margin-top:6px">6 estilos complementares (<em>3D Voxel</em>, <em>3D Vidro &amp; Metal</em>, <em>3D Cozy Clay</em>, <em>Pixel Lume</em>, <em>Cyber-Pop</em> e <em>AAA Prestige</em>), cada um disponível em <strong>Só Ícone Transparente</strong>, <strong>Horizontal Escura</strong>, <strong>Horizontal Clara</strong> e <strong>Banner Com Fundo</strong> na aba <em>Arquivos &amp; Bios</em>.</p>
     </div>
 
     <!-- 3. PALETA -->
@@ -491,8 +533,37 @@ function renderManual() {
         <div class="erro-item"><span>PROIBIDO</span><p>Não alterar a ordem ou cores das 4 barras.</p></div>
         <div class="erro-item"><span>PROIBIDO</span><p>Não rotacionar fora do skew oficial de -12°.</p></div>
         <div class="erro-item"><span>PROIBIDO</span><p>Não usar contraste baixo (ex: logo escura em fundo escuro).</p></div>
-        <div class="erro-item"><span>PROIBIDO</span><p>Não aplicar sombras suaves, chanfros ou efeitos 3D.</p></div>
+        <div class="erro-item"><span>PROIBIDO</span><p>Não colar o Banner Com Fundo como figurinha em e-mails ou artes — use sempre as versões transparentes.</p></div>
         <div class="erro-item"><span>PROIBIDO</span><p>Não associar a marcas ou hardware de terceiros.</p></div>
+      </div>
+    </div>
+
+    <!-- 6. CONTRASTE WCAG & TOM DE VOZ -->
+    <div class="grade larga">
+      <div class="cartao">
+        <h3>6. Tabela de Contraste WCAG (Manual v3)</h3>
+        <table class="tbl-wcag" style="margin-top:10px">
+          <thead><tr><th>Combinação</th><th>Razão</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Papel (#fdfaf0) sobre Console Night (#1d1b3a)</td><td>15.8:1</td><td><span class="wcag-pill ok">AAA</span></td></tr>
+            <tr><td>Amarelo (#ffd23f) sobre Console Night (#1d1b3a)</td><td>11.4:1</td><td><span class="wcag-pill ok">AAA</span></td></tr>
+            <tr><td>Tinta LCD (#22241c) sobre LCD Oficial (#c9c5a3)</td><td>9.0:1</td><td><span class="wcag-pill ok">AAA</span></td></tr>
+            <tr><td>Amarelo (#ffd23f) sobre Papel (#fdfaf0)</td><td>1.4:1</td><td><span class="wcag-pill bad">PROIBIDO</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cartao">
+        <h3>7. Tom de Voz Oficial</h3>
+        <div class="grade" style="margin-top:10px">
+          <div class="cartao mini">
+            <strong style="color:#9bf081">Fale assim</strong>
+            <p class="fraco">“Seu ritmo, suas páginas — sem pressão.” · “Registre em segundos pelo app, Telegram ou FlipKin Wing.”</p>
+          </div>
+          <div class="cartao mini">
+            <strong style="color:#ff9b86">Nunca fale assim</strong>
+            <p class="fraco">“Você perdeu sua ofensiva / falhou na meta.” · Menções a marcas de terceiros ou cobrança punitiva.</p>
+          </div>
+        </div>
       </div>
     </div>
   </div>`;
@@ -510,9 +581,10 @@ function renderCor(hex, nome, cmyk) {
 }
 
 function renderEstudio(est) {
-  const mod = est.modelo || 'citacao';
+  const mod = est.modelo || 'dinamico';
   return `<div class="marca-conteudo">
     <div class="estudio-abas" role="tablist">
+      <button type="button" class="btn peq ${mod === 'dinamico' ? '' : 'ghost'}" data-modelo="dinamico">Estúdio Dinâmico (Posts &amp; Console)</button>
       <button type="button" class="btn peq ${mod === 'citacao' ? '' : 'ghost'}" data-modelo="citacao">Post Citação (1:1)</button>
       <button type="button" class="btn peq ${mod === 'novidade' ? '' : 'ghost'}" data-modelo="novidade">Post Novidade (1:1)</button>
       <button type="button" class="btn peq ${mod === 'story' ? '' : 'ghost'}" data-modelo="story">Story (9:16)</button>
@@ -520,7 +592,7 @@ function renderEstudio(est) {
       <button type="button" class="btn peq ${mod === 'assinatura' ? '' : 'ghost'}" data-modelo="assinatura">Assinatura de E-mail</button>
     </div>
 
-    <div class="estudio-grid" style="margin-top:16px">
+    ${mod === 'dinamico' ? renderHtmlEstudioDinamico() : `<div class="estudio-grid" style="margin-top:16px">
       <!-- Painel de Controles -->
       <div class="cartao controles-painel">
         ${renderControles(est, mod)}
@@ -539,7 +611,7 @@ function renderEstudio(est) {
           ${renderBotoesAcao(mod)}
         </div>
       </div>
-    </div>
+    </div>`}
   </div>`;
 }
 
@@ -672,66 +744,174 @@ function renderBotoesAcao(mod) {
     <button type="button" class="btn ghost" id="btn-copiar-svg">Copiar SVG</button>`;
 }
 
+const LOGOS_16BIT_LISTA = [
+  ['Principal · Fundo Escuro',           'Uso oficial noturno',      'logos/principal-escura.svg',    'imagens/logos/principal-escura.png',    false],
+  ['Principal · Fundo Claro',            'Uso oficial em papel',     'logos/principal-colorida.svg',  'imagens/logos/principal-colorida.png',  true],
+  ['Horizontal · Fundo Escuro',          'Cabeçalhos e banners',     'logos/horizontal-escura.svg',   'imagens/logos/horizontal-escura.png',   false],
+  ['Horizontal · Fundo Claro',           'Documentos e assinaturas', 'logos/horizontal-colorida.svg', 'imagens/logos/horizontal-colorida.png', true],
+  ['Símbolo 16-bit · Colorido',          'Livro + estrela (24×16)',  'logos/simbolo-colorido.svg',    'imagens/logos/simbolo-colorido.png',    false],
+  ['Ícone do App (512×512)',             'PWA e lojas',              'logos/icone-app.svg',           'imagens/logos/icone-app-512.png',       false],
+  ['Principal · Monocromática Branca',   'Sobre foto ou cor escura', 'logos/principal-branca.svg',    'imagens/logos/principal-branca.png',    false],
+  ['Principal · Monocromática Preta',    'Impressão P&B',            'logos/principal-preta.svg',     'imagens/logos/principal-preta.png',     true],
+  ['Horizontal · Branca',                'Aplicação em 1 cor',       'logos/horizontal-branca.svg',   'imagens/logos/horizontal-branca.png',   false],
+  ['Horizontal · Preta',                 'Carimbo / P&B',            'logos/horizontal-preta.svg',    'imagens/logos/horizontal-preta.png',    true],
+  ['Símbolo · Branco',                   'Marca d’água escura',      'logos/simbolo-branco.svg',      'imagens/logos/simbolo-branco.png',      false],
+  ['Símbolo · Preto',                    'Marca d’água clara',       'logos/simbolo-preto.svg',       'imagens/logos/simbolo-preto.png',       true],
+];
+
+const ESTILOS_MOD_LISTA = [
+  ['01-3d-voxel',     '01-3d-voxel-toy',   '01 · 3D Voxel Toy'],
+  ['02-3d-vidro',     '02-3d-vidro-metal', '02 · Vidro & Metal'],
+  ['03-3d-clay',      '03-3d-cozy-clay',   '03 · Cozy Clay'],
+  ['04-pixel-lume',    '04-pixel-lume',    '04 · Pixel Lume'],
+  ['05-cyber-pop',    '05-cyber-pop',      '05 · Cyber-Pop'],
+  ['06-aaa-prestige', '06-aaa-prestige',   '06 · AAA Prestige'],
+];
+const VARS_MOD_LISTA = [
+  ['icone',  'Só Ícone Transparente', 'icone',             false],
+  ['escuro', 'Horizontal Escuro',     'horizontal-escuro', false],
+  ['claro',  'Horizontal Claro',      'horizontal-claro',  true],
+  ['banner', 'Banner Com Fundo',      '',                  false],
+];
+const DESTAQUES_LISTA = [
+  ['imagens/redes/destaque-app-1080x1080.png',    'O App'],
+  ['imagens/redes/destaque-wing-1080x1080.png',   'FlipKin Wing'],
+  ['imagens/redes/destaque-pets-1080x1080.png',   'Pets / Traça'],
+  ['imagens/redes/destaque-comece-1080x1080.png', 'Comece Aqui'],
+  ['imagens/redes/destaque-dicas-1080x1080.png',  'Dicas'],
+  ['imagens/redes/destaque-beta-1080x1080.png',   'Beta'],
+];
+const REDES_LISTA = [
+  ['imagens/redes/og-compartilhamento-1200x630.png', 'OG / Link Compartilhado', '1200×630 px'],
+  ['imagens/redes/avatar-quadrado-1080x1080.png',    'Avatar Quadrado',         '1080×1080 px'],
+  ['imagens/redes/avatar-redondo-1080x1080.png',     'Avatar Redondo',          '1080×1080 px'],
+  ['imagens/redes/capa-linkedin-1584x396.png',       'Capa LinkedIn',           '1584×396 px'],
+  ['imagens/redes/capa-x-1500x500.png',              'Capa X / Twitter',        '1500×500 px'],
+  ['imagens/redes/capa-facebook-820x312.png',        'Capa Facebook',           '820×312 px'],
+  ['imagens/redes/capa-youtube-2560x1440.png',       'Capa YouTube',            '2560×1440 px'],
+];
+
 function renderArquivos(est) {
   const lang = est.linguaBio || 'pt';
+  const era = est.filtroEra || 'todas';
+  const flt = est.filtroMod || 'todas';
+
+  const cards16 = LOGOS_16BIT_LISTA.map(([nome, sub, svg, png, claro]) => `
+    <div class="asset-card">
+      <div class="asset-thumb ${claro ? 'claro' : ''}" data-lb-src="${esc(png)}" data-lb-tit="${esc(nome)}" data-lb-claro="${claro ? '1' : '0'}" role="button" tabindex="0" aria-label="Ampliar ${esc(nome)}">
+        <img src="../../docs/press-kit/${esc(png)}" alt="${esc(nome)}" loading="lazy">
+      </div>
+      <div class="asset-meta">
+        <div><strong>${esc(nome)}</strong><br><small class="fraco">${esc(sub)}</small></div>
+        <div class="marca-acoes">
+          <button type="button" class="btn peq" data-baixa-oficial="${esc(svg)}">SVG</button>
+          <button type="button" class="btn peq ghost" data-baixa-oficial="${esc(png)}">PNG</button>
+        </div>
+      </div>
+    </div>`).join('');
+
+  const modItens = [];
+  for (const [base, banner, nome] of ESTILOS_MOD_LISTA) {
+    for (const [cat, rot, suf, claro] of VARS_MOD_LISTA) {
+      const arq = suf ? `${base}-${suf}` : banner;
+      modItens.push({ cat, nome, rot, claro, svg: `logos-modernas/${arq}.svg`, png: `imagens/logos-modernas/${arq}.png` });
+    }
+  }
+  const cardsMod = modItens
+    .filter((x) => flt === 'todas' || x.cat === flt)
+    .map((x) => `
+      <div class="asset-card">
+        <div class="asset-thumb ${x.claro ? 'claro' : ''}" data-lb-src="${esc(x.png)}" data-lb-tit="${esc(x.nome + ' · ' + x.rot)}" data-lb-claro="${x.claro ? '1' : '0'}" role="button" tabindex="0" aria-label="Ampliar ${esc(x.nome + ' ' + x.rot)}">
+          <img src="../../docs/press-kit/${esc(x.png)}" alt="${esc(x.nome + ' ' + x.rot)}" loading="lazy">
+        </div>
+        <div class="asset-meta">
+          <div><strong>${esc(x.nome)}</strong><br><small class="fraco">${esc(x.rot)}</small></div>
+          <div class="marca-acoes">
+            <button type="button" class="btn peq" data-baixa-oficial="${esc(x.svg)}">SVG</button>
+            <button type="button" class="btn peq ghost" data-baixa-oficial="${esc(x.png)}">PNG 2x</button>
+          </div>
+        </div>
+      </div>`).join('');
+
+  const cardsDest = DESTAQUES_LISTA.map(([png, nome]) => `
+    <div class="asset-card">
+      <div class="asset-thumb" data-lb-src="${esc(png)}" data-lb-tit="${esc('Destaque · ' + nome)}" data-lb-claro="0" role="button" tabindex="0" aria-label="Ampliar ${esc(nome)}">
+        <img src="../../docs/press-kit/${esc(png)}" alt="${esc(nome)}" loading="lazy">
+      </div>
+      <div class="asset-meta">
+        <div><strong>${esc(nome)}</strong><br><small class="fraco">1080×1080 px</small></div>
+        <div class="marca-acoes">
+          <button type="button" class="btn peq" data-baixa-oficial="${esc(png)}">Baixar PNG</button>
+        </div>
+      </div>
+    </div>`).join('');
+
+  const cardsRedes = REDES_LISTA.map(([png, nome, dim]) => `
+    <div class="asset-card">
+      <div class="asset-thumb" data-lb-src="${esc(png)}" data-lb-tit="${esc(nome)}" data-lb-claro="0" role="button" tabindex="0" aria-label="Ampliar ${esc(nome)}">
+        <img src="../../docs/press-kit/${esc(png)}" alt="${esc(nome)}" loading="lazy">
+      </div>
+      <div class="asset-meta">
+        <div><strong>${esc(nome)}</strong><br><small class="fraco">${esc(dim)}</small></div>
+        <div class="marca-acoes">
+          <button type="button" class="btn peq" data-baixa-oficial="${esc(png)}">Baixar PNG</button>
+        </div>
+      </div>
+    </div>`).join('');
+
   return `<div class="marca-conteudo">
-    <!-- ATIVOS OFICIAIS DE MARCA -->
+    <!-- 1. LOGOTIPOS OFICIAIS (RETRÔ 16-BIT + ERA MODERNA & 3D) -->
     <div class="cartao">
-      <h3>1. Logotipos Oficiais para Imprensa</h3>
-      <p class="fraco">Vetor SVG e PNG transparente em alta definição para publicações e matérias jornalísticas.</p>
-      <div class="grade larga" style="margin-top:14px">
-        <div class="cartao mini">
-          <strong>Principal Colorida (420×140)</strong>
-          <div style="background:#fdfaf0;padding:12px;border-radius:8px;margin:8px 0;text-align:center">
-            <svg viewBox="0 0 420 140" height="48">
-              ${wordmarkSvg({ x: 38, y: 84, tamanho: 64, corTexto: COR.indigo })}
-              <text x="210" y="118" text-anchor="middle" font-family="Silkscreen, monospace" font-size="13" letter-spacing="2.2" fill="${COR.indigo}">SISTEMA PORTÁTIL DE LEITURA</text>
-            </svg>
-          </div>
-          <div class="marca-acoes">
-            <button type="button" class="btn peq" data-baixa-oficial="logos/principal-colorida.svg">Baixar SVG</button>
-            <button type="button" class="btn peq ghost" data-baixa-oficial="imagens/logos/principal-colorida.png">PNG</button>
-          </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+        <h3>1. Logotipos Oficiais (36 arquivos)</h3>
+        <button type="button" class="btn peq" data-baixa-oficial="aplicacoes/manual-marca-flipkin.pdf">Manual da Marca (PDF · 8 págs)</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:10px">
+        <div class="marca-acoes" role="group" aria-label="Filtrar por era da marca">
+          ${[['todas','Todas (36)'],['retro','Retrô · 16-bit (12)'],['moderna','Moderna & 3D (24)']].map(([id, rot]) =>
+            `<button type="button" class="btn peq ${era === id ? '' : 'ghost'}" data-filtro-era="${id}">${rot}</button>`
+          ).join('')}
         </div>
+        <p class="fraco" style="margin:0">Clique em qualquer imagem para ampliar com alternador de fundo escuro/claro.</p>
+      </div>
+      ${era !== 'moderna' ? `
+      <h4 style="margin:16px 0 10px;color:var(--am)">Retrô · Logotipos Oficiais 16-bit (Identidade Principal)</h4>
+      <div class="asset-grid">${cards16}</div>` : ''}
+      ${era !== 'retro' ? `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin:20px 0 10px">
+        <h4 style="color:var(--am)">Era Moderna &amp; 3D (24 variantes)</h4>
+        <div class="marca-acoes" role="group" aria-label="Filtrar variantes modernas">
+          ${[['todas','Todas (24)'],['icone','Só Ícone (6)'],['escuro','Horizontal Escuro (6)'],['claro','Horizontal Claro (6)'],['banner','Banner (6)']].map(([id, rot]) =>
+            `<button type="button" class="btn peq ${flt === id ? '' : 'ghost'}" data-filtro-mod="${id}">${rot}</button>`
+          ).join('')}
+        </div>
+      </div>
+      <div class="asset-grid">${cardsMod}</div>` : ''}
+    </div>
 
-        <div class="cartao mini">
-          <strong>Horizontal com Emblema (500×120)</strong>
-          <div style="background:#1d1b3a;padding:12px;border-radius:8px;margin:8px 0;text-align:center">
-            <svg viewBox="0 0 500 120" height="42">
-              <g transform="translate(24 28) scale(4)" shape-rendering="crispEdges">${emblemaGrupo('colorido')}</g>
-              ${wordmarkSvg({ x: 144, y: 82, tamanho: 58, corTexto: COR.papel })}
-            </svg>
-          </div>
-          <div class="marca-acoes">
-            <button type="button" class="btn peq" data-baixa-oficial="logos/horizontal-escura.svg">Baixar SVG</button>
-            <button type="button" class="btn peq ghost" data-baixa-oficial="imagens/logos/horizontal-escura.png">PNG</button>
-          </div>
-        </div>
+    <!-- 1b. DESTAQUES INSTAGRAM -->
+    <div class="cartao">
+      <h3>1b. Capas de Destaques do Instagram (1080×1080)</h3>
+      <div class="asset-grid" style="margin-top:14px">${cardsDest}</div>
+    </div>
 
-        <div class="cartao mini">
-          <strong>Símbolo Oficial (24×16)</strong>
-          <div style="background:#3aa6e8;padding:12px;border-radius:8px;margin:8px 0;text-align:center">
-            <svg viewBox="0 0 24 16" height="42" shape-rendering="crispEdges">${emblemaGrupo('branco')}</svg>
-          </div>
-          <div class="marca-acoes">
-            <button type="button" class="btn peq" data-baixa-oficial="logos/simbolo-colorido.svg">Baixar SVG</button>
-            <button type="button" class="btn peq ghost" data-baixa-oficial="imagens/logos/simbolo-colorido.png">PNG</button>
-          </div>
-        </div>
+    <!-- 1c. AVATARES, OG E CAPAS DE REDES -->
+    <div class="cartao">
+      <h3>1c. Avatares, OG &amp; Capas de Redes Sociais</h3>
+      <div class="asset-grid" style="margin-top:14px">${cardsRedes}</div>
+    </div>
 
-        <div class="cartao mini">
-          <strong>Ícone de Aplicativo (512×512)</strong>
-          <div style="background:#1d1b3a;padding:12px;border-radius:8px;margin:8px 0;text-align:center">
-            <svg viewBox="0 0 512 512" height="48">
-              <rect width="512" height="512" rx="112" fill="${COR.noite2}"/>
-              <g transform="translate(64 128) scale(16)" shape-rendering="crispEdges">${emblemaGrupo('colorido')}</g>
-            </svg>
-          </div>
-          <div class="marca-acoes">
-            <button type="button" class="btn peq" data-baixa-oficial="logos/icone-app.svg">Baixar SVG</button>
-            <button type="button" class="btn peq ghost" data-baixa-oficial="imagens/logos/icone-app-512.png">PNG</button>
+    <!-- Lightbox de visualização ampliada -->
+    <div class="lb-back" id="marca-lb" hidden>
+      <div class="lb-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <strong id="marca-lb-tit" style="color:var(--am)">Visualização ampliada</strong>
+          <div style="display:flex;gap:8px">
+            <button type="button" class="btn peq ghost" id="marca-lb-fundo">Alternar fundo claro/escuro</button>
+            <button type="button" class="btn peq" id="marca-lb-fechar">Fechar</button>
           </div>
         </div>
+        <div class="lb-stage" id="marca-lb-stage"><img id="marca-lb-img" alt=""></div>
       </div>
     </div>
 

@@ -1,0 +1,25 @@
+<svg viewBox="0 0 276 226" xmlns="http://www.w3.org/2000/svg"><defs>
+  <linearGradient id="vmM" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff"/><stop offset="35%" stop-color="#dce4ff"/><stop offset="50%" stop-color="#7c89c9"/><stop offset="54%" stop-color="#3f467a"/><stop offset="82%" stop-color="#b2bcff"/><stop offset="100%" stop-color="#fff"/></linearGradient>
+  <linearGradient id="vmGL" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff" stop-opacity="0.96"/><stop offset="100%" stop-color="#a8bef5" stop-opacity="0.82"/></linearGradient>
+  <linearGradient id="vmGR" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff" stop-opacity="0.98"/><stop offset="100%" stop-color="#b8c9fa" stop-opacity="0.86"/></linearGradient>
+  <linearGradient id="vmC" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff9b7d"/><stop offset="45%" stop-color="#e85a3c"/><stop offset="100%" stop-color="#7d2212"/></linearGradient>
+  <linearGradient id="vmB" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#7ad0ff"/><stop offset="50%" stop-color="#3aa6e8"/><stop offset="100%" stop-color="#19558a"/></linearGradient>
+</defs><g transform="translate(4 16)">
+  <path d="M 8 164 L 134 186 L 260 164 L 260 182 L 134 204 L 8 182 Z" fill="url(#vmB)"/>
+  <path d="M 8 164 L 134 186 L 260 164 L 134 146 Z" fill="#8ad8ff" opacity="0.5"/>
+  <path d="M 18 44 L 126 62 L 126 176 L 18 158 Z" fill="url(#vmC)"/>
+  <path d="M 18 44 L 26 36 L 132 54 L 126 62 Z" fill="#ffb199"/>
+  <path d="M 142 62 L 250 44 L 250 158 L 142 176 Z" fill="url(#vmC)"/>
+  <path d="M 142 62 L 136 54 L 242 36 L 250 44 Z" fill="#ffb199"/>
+  <path d="M 30 56 L 120 71 L 120 164 L 30 149 Z" fill="url(#vmGL)" stroke="#ffffff" stroke-width="1.5"/>
+  <path d="M 148 71 L 238 56 L 238 149 L 148 164 Z" fill="url(#vmGR)" stroke="#ffffff" stroke-width="1.5"/>
+  <g fill="#2e2b6e" opacity="0.88">
+    <polygon points="44,82 104,92 104,100 44,90"/><polygon points="44,102 92,110 92,118 44,110"/><polygon points="44,122 104,132 104,140 44,130"/>
+    <polygon points="164,92 224,82 224,90 164,100"/><polygon points="164,112 224,102 224,110 164,120"/><polygon points="164,132 204,125 204,133 164,140"/>
+  </g>
+  <path d="M 124 52 L 134 56 L 144 52 L 144 182 L 134 188 L 124 182 Z" fill="url(#vmC)"/>
+  <g transform="translate(216 14)">
+    <polygon points="0,-22 5.5,-5.5 22,0 5.5,5.5 0,22 -5.5,5.5 -22,0 -5.5,-5.5" fill="#ffd23f"/>
+    <polygon points="0,-22 5.5,-5.5 0,0" fill="#ffffff" opacity="0.9"/>
+  </g>
+</g></svg>

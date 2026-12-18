@@ -1,0 +1,27 @@
+<svg viewBox="0 0 284 218" xmlns="http://www.w3.org/2000/svg"><defs>
+  <linearGradient id="ccC" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff8c69"/><stop offset="65%" stop-color="#e85a3c"/><stop offset="100%" stop-color="#b8371e"/></linearGradient>
+  <linearGradient id="ccB" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6cc8ff"/><stop offset="60%" stop-color="#3aa6e8"/><stop offset="100%" stop-color="#1f74b0"/></linearGradient>
+  <linearGradient id="ccPL" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#fffdf5"/><stop offset="78%" stop-color="#fffaf0"/><stop offset="100%" stop-color="#dfd3b6"/></linearGradient>
+  <linearGradient id="ccPR" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#dfd3b6"/><stop offset="22%" stop-color="#fffaf0"/><stop offset="100%" stop-color="#fffdf5"/></linearGradient>
+  <radialGradient id="ccS" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fff9c4"/><stop offset="55%" stop-color="#ffd23f"/><stop offset="100%" stop-color="#e09900"/></radialGradient>
+</defs><g transform="translate(6 22)">
+  <rect x="6" y="150" width="260" height="38" rx="16" fill="url(#ccB)"/>
+  <rect x="18" y="155" width="236" height="8" rx="4" fill="#ffffff" opacity="0.4"/>
+  <rect x="18" y="34" width="236" height="132" rx="22" fill="url(#ccC)"/>
+  <rect x="34" y="40" width="204" height="10" rx="5" fill="#ffffff" opacity="0.32"/>
+  <path d="M 32 48 Q 82 34 134 56 L 134 152 Q 82 136 32 148 Z" fill="url(#ccPL)"/>
+  <path d="M 240 48 Q 190 34 138 56 L 138 152 Q 190 136 240 148 Z" fill="url(#ccPR)"/>
+  <path d="M 32 148 Q 82 136 134 152 L 134 160 Q 82 144 32 156 Z" fill="#d8cbb0"/>
+  <path d="M 240 148 Q 190 136 138 152 L 138 160 Q 190 144 240 156 Z" fill="#d8cbb0"/>
+  <g fill="#2e2b6e">
+    <rect x="48" y="72" width="66" height="10" rx="5"/><rect x="48" y="92" width="52" height="10" rx="5"/><rect x="48" y="112" width="64" height="10" rx="5"/>
+    <rect x="158" y="72" width="66" height="10" rx="5"/><rect x="158" y="92" width="66" height="10" rx="5"/><rect x="158" y="112" width="44" height="10" rx="5"/>
+  </g>
+  <rect x="128" y="42" width="16" height="132" rx="8" fill="url(#ccC)"/>
+  <rect x="132" y="48" width="4" height="118" rx="2" fill="#ffffff" opacity="0.3"/>
+  <g transform="translate(226 14)">
+    <rect x="-7" y="-22" width="14" height="44" rx="7" fill="url(#ccS)"/>
+    <rect x="-22" y="-7" width="44" height="14" rx="7" fill="url(#ccS)"/>
+    <circle cx="-3" cy="-8" r="3.5" fill="#ffffff" opacity="0.85"/>
+  </g>
+</g></svg>

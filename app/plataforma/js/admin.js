@@ -1,20 +1,21 @@
 // FlipKin · painel do administrador (#652). Página só do dono: o servidor confere o e-mail (ação `admin`); aqui só desenha.
 // Usa a mesma sessão do app (entrar no app primeiro). Atualiza sozinho: ping a cada 10 s, o painel a cada 60 s.
-import { icoSecao } from './admin_icones.mjs?v=fba634d';
-import * as C from './conta.js?v=fba634d';
-import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=fba634d';
-import { carregarTextos, t, linguaAtual } from './textos.js?v=fba634d';
-import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=fba634d';
-import { dataCurta } from './convites_vis.mjs?v=fba634d';
-import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=fba634d';
-import { CODIGOS_PAIS } from './paises.mjs?v=fba634d';
-import { TELAS } from './ajuda.mjs?v=fba634d';
-import { carregarRevisoes } from './admin_revisao.js?v=fba634d';
-import { carregarDenuncias } from './admin_denuncias.js?v=fba634d';
-import { E as ENV, celula as celulaEnvio, abrir as abrirEnvio, carregarBloqueados, desenharEnvio, nomeDe } from './admin_envio.js?v=fba634d';
-import { usoActions } from './admin_actions.mjs?v=fba634d';
-import { logoHtml } from '../marca/logo.mjs?v=fba634d';
-import { secaoMarcaAdmin, baixarSvg, baixarPngDeSvg, copiarTexto, copiarHtmlRico, gerarPostCitacaoSvg, gerarPostNovidadeSvg, gerarPostStorySvg, gerarCartaoFrenteSvg, gerarCartaoVersoSvg, gerarAssinaturaHtml } from './admin_presskit.mjs?v=fba634d';
+import { icoSecao } from './admin_icones.mjs?v=f72310d';
+import * as C from './conta.js?v=f72310d';
+import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=f72310d';
+import { carregarTextos, t, linguaAtual } from './textos.js?v=f72310d';
+import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=f72310d';
+import { dataCurta } from './convites_vis.mjs?v=f72310d';
+import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=f72310d';
+import { CODIGOS_PAIS } from './paises.mjs?v=f72310d';
+import { TELAS } from './ajuda.mjs?v=f72310d';
+import { carregarRevisoes } from './admin_revisao.js?v=f72310d';
+import { carregarDenuncias } from './admin_denuncias.js?v=f72310d';
+import { E as ENV, celula as celulaEnvio, abrir as abrirEnvio, carregarBloqueados, desenharEnvio, nomeDe } from './admin_envio.js?v=f72310d';
+import { usoActions } from './admin_actions.mjs?v=f72310d';
+import { logoHtml } from '../marca/logo.mjs?v=f72310d';
+import { secaoMarcaAdmin, baixarSvg, baixarPngDeSvg, copiarTexto, copiarHtmlRico, gerarPostCitacaoSvg, gerarPostNovidadeSvg, gerarPostStorySvg, gerarCartaoFrenteSvg, gerarCartaoVersoSvg, gerarAssinaturaHtml } from './admin_presskit.mjs?v=f72310d';
+import { montarEstudioERelease } from './admin_estudio.mjs?v=f72310d';
 
 const $ = (s) => document.querySelector(s);
 $('#marca-logo').innerHTML = logoHtml('sem_lema', { lado: true });   // a mesma logo do app (#1066): nome inclinado e quatro barras
@@ -434,6 +435,13 @@ function ligarAcoesMarca(raiz) {
   raiz.querySelectorAll('[data-lingua]').forEach((btn) => {
     btn.onclick = () => { estadoMarca.linguaBio = btn.dataset.lingua; desenharMarca(); };
   });
+  raiz.querySelectorAll('[data-filtro-era]').forEach((btn) => {
+    btn.onclick = () => { estadoMarca.filtroEra = btn.dataset.filtroEra; desenharMarca(); };
+  });
+  raiz.querySelectorAll('[data-filtro-mod]').forEach((btn) => {
+    btn.onclick = () => { estadoMarca.filtroMod = btn.dataset.filtroMod; desenharMarca(); };
+  });
+  ligarLightboxMarca(raiz);
 
   const bind = (id, obj, prop, fn) => {
     const el = $(id);
@@ -553,11 +561,43 @@ function ligarAcoesMarca(raiz) {
   });
 }
 
+function ligarLightboxMarca(raiz) {
+  const lb = raiz.querySelector('#marca-lb');
+  if (!lb) return;
+  const img = lb.querySelector('#marca-lb-img');
+  const tit = lb.querySelector('#marca-lb-tit');
+  const stage = lb.querySelector('#marca-lb-stage');
+  const fechar = () => { lb.hidden = true; img.removeAttribute('src'); };
+  raiz.querySelectorAll('[data-lb-src]').forEach((th) => {
+    const abrir = () => {
+      img.src = `../../docs/press-kit/${th.dataset.lbSrc}`;
+      img.alt = th.dataset.lbTit || 'Logo FlipKin';
+      tit.textContent = th.dataset.lbTit || 'Visualização ampliada';
+      stage.classList.toggle('claro', th.dataset.lbClaro === '1');
+      lb.hidden = false;
+      lb.querySelector('#marca-lb-fechar').focus();
+    };
+    th.onclick = abrir;
+    th.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); } };
+  });
+  lb.querySelector('#marca-lb-fechar').onclick = fechar;
+  lb.querySelector('#marca-lb-fundo').onclick = () => stage.classList.toggle('claro');
+  lb.onclick = (e) => { if (e.target === lb) fechar(); };
+  lb.onkeydown = (e) => { if (e.key === 'Escape') fechar(); };
+}
+
 function desenharMarca() {
   const raiz = $('#marca-raiz');
   if (!raiz) return;
   raiz.innerHTML = secaoMarcaAdmin(estadoMarca);
   ligarAcoesMarca(raiz);
+  montarEstudioERelease(raiz, {
+    pedirReleaseIA: async ({ notas, versao, publico }) => {
+      const r = await chamar({ secao: 'release_ia', notas, versao, publico });
+      return r && r.dados;
+    },
+    onIrParaEstudio: () => { estadoMarca.sub = 'estudio'; estadoMarca.modelo = 'dinamico'; desenharMarca(); },
+  });
 }
 
 const carregarRevisoesAdmin = () => carregarRevisoes(acesso, naoDono);
