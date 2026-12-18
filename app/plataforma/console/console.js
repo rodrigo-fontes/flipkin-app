@@ -726,8 +726,9 @@ document.getElementById('sRes').addEventListener('click', (e) => { const b = e.c
 // ---------- formatação ----------
 const fmt = (n, c = 0) => (n === null || n === undefined || isNaN(n) ? '—' : Number(n).toLocaleString(loc(), { minimumFractionDigits: c, maximumFractionDigits: c }));
 const pct = (n, c = 0) => (n === null || n === undefined ? '—' : fmt(n * 100, c) + '%');
-const dataBR = (k) => { if (!k) return '—'; const [y, m, dd] = k.split('-'); return loc() === 'en-US' ? m + '/' + dd + '/' + y : dd + '/' + m + '/' + y; };
-const diaMes = (k) => { const [, m, dd] = k.split('-'); return loc() === 'en-US' ? m + '/' + dd : dd + '/' + m; };
+// dataBR e diaMes entram em innerHTML sem outro escape (#1895): o resultado passa por esc_ (data válida não muda).
+const dataBR = (k) => { if (!k) return '—'; const [y, m, dd] = k.split('-'); return esc_(loc() === 'en-US' ? m + '/' + dd + '/' + y : dd + '/' + m + '/' + y); };
+const diaMes = (k) => { const [, m, dd] = k.split('-'); return esc_(loc() === 'en-US' ? m + '/' + dd : dd + '/' + m); };
 const pl = (n, um, v) => fmt(n) + ' ' + (Number(n) === 1 ? um : v);
 const horasTxt = (h) => { const t = Math.round(h * 60); return Math.floor(t / 60) + 'h' + String(t % 60).padStart(2, '0'); };
 
@@ -759,12 +760,12 @@ function painel() {
   document.getElementById('resumo').textContent = nomeFase + ' · ' + g + (g === 1 ? tr(' listra') : tr(' listras'));
   document.getElementById('chip').textContent = tr(ESTADO[nivel()]);
   const M = [[tr('Fome'), s.fome], [tr('Energia'), s.energia], [tr('Humor'), s.humor], [tr('Sabedoria'), s.sab]];
-  document.getElementById('med').innerHTML = M.map(([a, n]) => `<div><span>${esc_(a)}</span><b aria-label="${n}${esc_(tr(' de 4'))}">${h4(n)}</b></div>`).join('');
+  document.getElementById('med').innerHTML = M.map(([a, n]) => `<div><span>${esc_(a)}</span><b aria-label="${Number(n)}${esc_(tr(' de 4'))}">${h4(n)}</b></div>`).join('');
   const lu = dados && dados.luta ? dados.luta : {};
   const vida = s.total ? Math.round(100 * s.vida / s.total) : 0;
   const rec = [lu.maisRapida ? tr('⚡ devorado mais rápido: ') + esc_(lu.maisRapida.titulo) + ' (' + pl(lu.maisRapida.rounds, tr('refeição'), tr('refeições')) + ')' : ''].filter(Boolean).join(' · ');
   document.getElementById('luta').innerHTML = s.titulo && s.total
-    ? `<div class="t">🍽 ${esc_(s.titulo)}<span>${s.round}${esc_(tr('ª REFEIÇÃO'))}</span></div><div class="vida" role="img" aria-label="${esc_(tr('Falta no prato: '))}${s.vida}${esc_(tr(' de '))}${s.total}${esc_(tr(' páginas'))}"><i style="width:${vida}%"></i></div>
+    ? `<div class="t">🍽 ${esc_(s.titulo)}<span>${Number(s.round)}${esc_(tr('ª REFEIÇÃO'))}</span></div><div class="vida" role="img" aria-label="${esc_(tr('Falta no prato: '))}${Number(s.vida)}${esc_(tr(' de '))}${Number(s.total)}${esc_(tr(' páginas'))}"><i style="width:${vida}%"></i></div>
        <span class="nota">${fmt(s.vida)}${esc_(tr(' de '))}${fmt(s.total)}${esc_(tr(' páginas no prato · ✨ '))}${pl(s.nocautes, tr('prato limpo'), tr('pratos limpos'))}${lu.desistencias ? ' · ' + pl(lu.desistencias, tr('deixado'), tr('deixados')) + esc_(tr(' no prato')) : ''}${rec ? '<br>' + rec : ''}</span>`
     : `<div class="t">🍽 ${esc_(tr('Sem prato agora'))}<span>${pl(s.nocautes, tr('PRATO LIMPO'), tr('PRATOS LIMPOS'))}</span></div>`;
   const L = (dados && dados.livro) || {};
@@ -777,9 +778,9 @@ function painel() {
     <div><b>${fmt(pn.mes)}</b><span>${esc_(tr('páginas no mês'))}</span></div><div><b>${dataBR(pn.previsao)}</b><span>${esc_(tr('previsão de término'))}</span></div></div>`;
   const ult = ((dados && dados.porDia) || []).slice(-7), mx7 = Math.max(1, ...ult.map((x) => x.p)), soma7 = ult.reduce((a, x) => a + x.p, 0);
   const SEM = tr('D,S,T,Q,Q,S,S').split(',');
-  document.getElementById('sem').innerHTML = `<div class="t">${esc_(tr('📅 Últimos 7 dias'))}<span>${fmt(soma7)}${esc_(tr(' PÁGS.'))}</span></div><div class="dias" role="img" aria-label="${esc_(tr('Páginas nos últimos 7 dias: '))}${ult.map((x) => diaMes(x.d) + ' ' + x.p).join(', ')}">` +
+  document.getElementById('sem').innerHTML = `<div class="t">${esc_(tr('📅 Últimos 7 dias'))}<span>${fmt(soma7)}${esc_(tr(' PÁGS.'))}</span></div><div class="dias" role="img" aria-label="${esc_(tr('Páginas nos últimos 7 dias: '))}${ult.map((x) => diaMes(x.d) + ' ' + Number(x.p)).join(', ')}">` +
     ult.map((x, k) => { const [y, m, dd] = x.d.split('-').map(Number); const dw = new Date(y, m - 1, dd).getDay();
-      return `<div class="${k === ult.length - 1 ? 'hoje' : ''}"><i class="${x.p ? '' : 'z'}" style="height:${(100 * x.p / mx7).toFixed(0)}%"></i><b>${x.p || ''}</b><span>${k === ult.length - 1 ? esc_(tr('hoje')) : SEM[dw]}</span></div>`; }).join('') + '</div>';
+      return `<div class="${k === ult.length - 1 ? 'hoje' : ''}"><i class="${x.p ? '' : 'z'}" style="height:${(100 * x.p / mx7).toFixed(0)}%"></i><b>${Number(x.p) || ''}</b><span>${k === ult.length - 1 ? esc_(tr('hoje')) : esc_(SEM[dw])}</span></div>`; }).join('') + '</div>';
   const F = [[fmt(s.seq), s.seq === 1 ? tr('dia seguido') : tr('dias seguidos')], [fmt(s.hoje), tr('págs. hoje')], [fmt(s.dias), s.dias === 1 ? tr('dia de vida') : tr('dias de vida')], [idiomaNome(s.idioma || P().ling), tr('ela fala')]];
   document.getElementById('rodape').innerHTML = F.map(([a, b]) => `<div><b>${esc_(a)}</b><span>${esc_(b)}</span></div>`).join('');
   extrasCard(); atualizarFita(); mapa(); quadroPainel();
@@ -1806,7 +1807,7 @@ function mapa() {
   ps.forEach((x) => { if (!x.continente) return; const c = porCont[x.continente] = porCont[x.continente] || { t: 0, v: 0 }; c.t++; if (x.visitado) c.v++; });
   const pr = dados && dados.proximo, novo = pr && pr.pais && !ps.some((x) => x.visitado && norm(x.pais) === norm(pr.pais));
   const cs = Object.keys(porCont).sort((a, b) => porCont[b].t - porCont[a].t);
-  document.getElementById('xCont').innerHTML = cs.length ? `<h3>${esc_(tr('Continentes'))}</h3><div class="cont">${cs.map((k) => `<div><span>${esc_(tr(k))}</span><em>${porCont[k].v}${esc_(tr(' de '))}${porCont[k].t}</em><span class="tr"><i style="width:${(100 * porCont[k].v / porCont[k].t).toFixed(0)}%"></i></span></div>`).join('')}</div>` +
+  document.getElementById('xCont').innerHTML = cs.length ? `<h3>${esc_(tr('Continentes'))}</h3><div class="cont">${cs.map((k) => `<div><span>${esc_(tr(k))}</span><em>${Number(porCont[k].v)}${esc_(tr(' de '))}${Number(porCont[k].t)}</em><span class="tr"><i style="width:${(100 * porCont[k].v / porCont[k].t).toFixed(0)}%"></i></span></div>`).join('')}</div>` +
     (novo ? `<p class="nota" style="margin-top:10px">${esc_(tr('✈️ Próximo carimbo: '))}<span class="bandeira mini-b">${paisDe(pr.pais).band}</span> <b>${esc_(tr(pr.pais))}</b>${esc_(tr(', com '))}${esc_(pr.titulo)}</p>` : '') : '';
 }
 
@@ -1829,7 +1830,7 @@ function quadroPainel() {
   const p = (dados && dados.painel) || {}, secs = (dados && dados.secoes) || [], rec = (dados && dados.recordes) || {};
   document.getElementById('painelLead').textContent = p.lidas !== undefined ? fmt(p.lidas) + tr(' páginas lidas · ') + pct(p.pct, 1) + tr(' do roteiro') : tr('Os números aparecem quando o banco responder.');
   const max = Math.max(1, ...dias.map((x) => x.p), p.media30 || 0);
-  document.getElementById('barras').innerHTML = dias.map((x) => `<i class="${x.p ? '' : 'z'}" style="height:${(100 * x.p / max).toFixed(1)}%" title="${diaMes(x.d)}: ${x.p}${esc_(tr(' págs.'))}"></i>`).join('') +
+  document.getElementById('barras').innerHTML = dias.map((x) => `<i class="${x.p ? '' : 'z'}" style="height:${(100 * x.p / max).toFixed(1)}%" title="${diaMes(x.d)}: ${Number(x.p)}${esc_(tr(' págs.'))}"></i>`).join('') +
     (p.media30 ? `<div class="media" style="bottom:${(100 * p.media30 / max).toFixed(1)}%"><span>${esc_(tr('média '))}${fmt(p.media30, 1)}</span></div>` : '');
   document.getElementById('barras').setAttribute('aria-label', tr('Páginas por dia: ') + dias.filter((x) => x.p).map((x) => diaMes(x.d) + ' ' + x.p).join(', '));
   document.getElementById('eixo').innerHTML = dias.length ? `<span>${diaMes(dias[0].d)}</span><span>${diaMes(dias[Math.floor(dias.length / 2)].d)}</span><span>${esc_(tr('hoje'))}</span>` : '';

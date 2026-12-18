@@ -2,10 +2,10 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link do app de hoje),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { lerVinculosWing } from './vinculos-wing.mjs?v=b1056f3';
-import { PAGINA_FOTO } from './exemplo.mjs?v=b1056f3';
-import { codigoDePais } from './paises.mjs?v=b1056f3';
-import { codigoDeFalha } from './falha_codigo.mjs?v=b1056f3';
+import { lerVinculosWing } from './vinculos-wing.mjs?v=65d864f';
+import { PAGINA_FOTO } from './exemplo.mjs?v=65d864f';
+import { codigoDePais } from './paises.mjs?v=65d864f';
+import { codigoDeFalha } from './falha_codigo.mjs?v=65d864f';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -53,7 +53,7 @@ export function guardarChave(texto, banco = 'teste', armazem = globalThis.localS
   try { armazem.setItem(CHAVE, m[1]); armazem.setItem(QUAL, banco); } catch (e) { /* só nesta visita */ }
   return { chave: m[1], banco: BANCOS[banco] ? banco : 'teste' };
 }
-export function esquecerChave(armazem = globalThis.localStorage) { try { armazem.removeItem(CHAVE); armazem.removeItem(QUAL); } catch (e) { /* */ } }
+export function esquecerChave(armazem = globalThis.localStorage) { try { armazem.removeItem(CHAVE); armazem.removeItem(QUAL); } catch (e) { /* sem armazenamento: nada a apagar */ } }
 
 // O acesso é a chave do app de hoje ({ chave, banco }) ou a sessão de quem entrou por e-mail ({ sessao, banco }, Issue #268).
 // Com sessão, `acesso.renovar` (posto pelo app) troca a sessão vencida por uma nova, uma vez, e o pedido é refeito.
@@ -203,7 +203,6 @@ export const criarLivro = gravar('livro_criar');
 export const removerLivro = gravar('livro_remover');   // { livro } (#1434): tira da biblioteca; leva leituras, notas e citações. Erros: livro_nao_encontrado, ultimo_livro, roteiro_concluido
 export const mudarUnidadeLivro = gravar('roteiro_unidade');   // { livro, unidade?, de?, ate? } → { ok } ou { erro: intervalo | alem_das_paginas | livro_nao_encontrado } (#473)
 export const mudarTipoRoteiro = gravar('roteiro_tipo');       // { roteiro, tipo: 'leitura' | 'estudo', materia?, curso?, semestre? } → { ok } ou { erro } (#471)
-export const definirPaisAutor = gravar('pais_autor');            // { livro, pais: 'FR' } → { ok } ou { erro: 'ja_tem' | 'livro' | 'pais' } (#578; só preenche obra sem país)
 export const trocarEncarte = gravar('encarte');                // { roteiro, estilo: uma das 14 artes (ver ESTILOS em app/cartucho/capinha.mjs) | null } → { ok, encarte } ou { erro } (#587)
 export const avisoDispensar = gravar('aviso_dispensar');       // { aviso: 'instalar_roteiro' } → { ok } (#518)
 export const avisoReligar = gravar('aviso_religar');

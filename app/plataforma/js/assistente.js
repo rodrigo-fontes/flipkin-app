@@ -2,9 +2,9 @@
 // e depois, já com a conta, 5 primeiro roteiro, 6 meta do ano, 7 Telegram e 8 pronto. Cada passo pode ser pulado e o assistente retoma de onde parou.
 // A conta só nasce por e-mail ou Google; o Telegram nunca cria conta: é ligado aqui no passo 7 (ou depois, em Ajustes).
 // O [?] de cada passo acende, um a um, os elementos marcados com data-alvo, com a mesma dica retrô do passeio (tutorial.js).
-import { esc } from './ui.js?v=b1056f3';
-import { emblema } from '../marca/logo.mjs?v=b1056f3';
-import { icone, ICONE_TG } from './telas.js?v=b1056f3';
+import { esc } from './ui.js?v=65d864f';
+import { emblema } from '../marca/logo.mjs?v=65d864f';
+import { icone, ICONE_TG } from './telas.js?v=65d864f';
 
 export const TOTAL = 8;
 const CHAVE = 'flipkin.assistente', DESTINO = 'flipkin.assistente_destino', CANCELADO = 'flipkin.assistente_cancelado';
@@ -22,12 +22,12 @@ export function lerPasso(armazem = globalThis.localStorage) {
 export function guardarPasso(n, armazem = globalThis.localStorage) {
   try { if (n >= 5 && n <= TOTAL) armazem.setItem(CHAVE, String(n)); else armazem.removeItem(CHAVE); } catch (e) { /* sem armazenamento: o assistente só vale até recarregar */ }
 }
-export const terminar = (armazem = globalThis.localStorage) => { guardarPasso(null, armazem); try { armazem.removeItem(DESTINO); armazem.removeItem(CANCELADO); } catch (e) { /* */ } };
+export const terminar = (armazem = globalThis.localStorage) => { guardarPasso(null, armazem); try { armazem.removeItem(DESTINO); armazem.removeItem(CANCELADO); } catch (e) { /* sem armazenamento: nada a apagar */ } };
 // Cancelar (#1157) encerra o assistente sem concluir: o passo fica guardado, a pílula e o destaque somem, e em Ajustes a pessoa continua ou marca como concluído.
-export const cancelar = (armazem = globalThis.localStorage) => { try { armazem.setItem(CANCELADO, '1'); } catch (e) { /* */ } };
-export const retomar = (armazem = globalThis.localStorage) => { try { armazem.removeItem(CANCELADO); } catch (e) { /* */ } };
+export const cancelar = (armazem = globalThis.localStorage) => { try { armazem.setItem(CANCELADO, '1'); } catch (e) { /* sem armazenamento: a escolha vale só desta vez */ } };
+export const retomar = (armazem = globalThis.localStorage) => { try { armazem.removeItem(CANCELADO); } catch (e) { /* sem armazenamento: nada a apagar */ } };
 export const cancelado = (armazem = globalThis.localStorage) => { try { return !!lerPasso(armazem) && armazem.getItem(CANCELADO) === '1'; } catch (e) { return false; } };
-export const guardarDestino = (d, armazem = globalThis.localStorage) => { try { armazem.setItem(DESTINO, d === 'console' ? 'console' : 'painel'); } catch (e) { /* */ } };
+export const guardarDestino = (d, armazem = globalThis.localStorage) => { try { armazem.setItem(DESTINO, d === 'console' ? 'console' : 'painel'); } catch (e) { /* sem armazenamento: a escolha vale só desta vez */ } };
 export const lerDestino = (armazem = globalThis.localStorage) => { try { return armazem.getItem(DESTINO) === 'console' ? 'console' : 'painel'; } catch (e) { return 'painel'; } };
 
 // O passo 7 (Telegram) é pulado quando já está ligado: volta ao 6 se a pessoa vinha do 8, senão vai ao 8. Só vale para um passo pedido de fora (pílula, voltar, avançar).

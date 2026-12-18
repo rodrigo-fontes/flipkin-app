@@ -2,10 +2,10 @@
 // no git deste repositório desde a #254; nasceu do roteiro-de-leitura-bot) carregada dentro do app.
 // Sem pilhas, ele abre de costas, com as 4 pilhas AA na mesa; tocar nelas põe uma de cada vez, a tampa fecha devagar e ele
 // desvira (virarConsole, a animação dele), desligado. O switch OFF/ON dele liga (acorda) e desliga (hiberna) o pet.
-import * as D from './dados.js?v=b1056f3';
-import { animacaoPilhas } from './animacao_pilhas.mjs?v=b1056f3';
-import { t } from './textos.js?v=b1056f3';
-import { $, esc, espera, dica, tirarDica, som } from './ui.js?v=b1056f3';
+import * as D from './dados.js?v=65d864f';
+import { animacaoPilhas } from './animacao_pilhas.mjs?v=65d864f';
+import { t } from './textos.js?v=65d864f';
+import { $, esc, espera, dica, tirarDica, som } from './ui.js?v=65d864f';
 
 const CSS_PILHAS = `
 .game .costas .tampa{transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity .6s}
@@ -30,8 +30,8 @@ const CSS_PILHAS = `
 .compart .aa.invertida{transform:rotate(180deg)}`;
 const pilhaHTML = () => `<div class="aa" role="button" tabindex="0" aria-label="${esc(t('app.pilhas.pilha'))}"><span class="rot"><b>AA</b><i></i><span>FLIPKIN 1.5V</span></span><span class="base"></span></div>`;
 
-import { esperaTela } from './espera_tela.mjs?v=b1056f3';
-import { situacaoConsole, definirSituacao, aoCarregar } from './console_carga.mjs?v=b1056f3';
+import { esperaTela } from './espera_tela.mjs?v=65d864f';
+import { situacaoConsole, definirSituacao, aoCarregar } from './console_carga.mjs?v=65d864f';
 let f = null, cena = null, ctx = null;   // ctx: { E, salvar, mudou, voltar }
 let esperaTimer = null;
 let ouvinteVisibilidade = null;
@@ -56,7 +56,7 @@ let consoleRecarregando = () => {};
 let linguaEnviada = '', enviarLingua = () => {};
 function criarConsole() {
   if (f || !ctx) return;
-  f = document.createElement('iframe'); f.className = 'console carregando'; f.title = t('app.abas.console'); f.src = new URL('../console/index.html?v=b1056f3', import.meta.url);
+  f = document.createElement('iframe'); f.className = 'console carregando'; f.title = t('app.abas.console'); f.src = new URL('../console/index.html?v=65d864f', import.meta.url);
   // #1138: pronto só depois do load e com a página do console rodando; falha (ou demora demais) mostra mensagem.
   const marcar = (sit) => { if (situacaoConsole() === sit) return; definirSituacao(sit); document.body.classList.toggle('console-pronto', sit === 'pronto'); document.body.classList.toggle('console-falhou', sit === 'falhou'); pintarEspera(); if (ctx) ctx.mudou(sit === 'falhou' ? 'falhou' : 'carga'); };
   definirSituacao('carregando'); document.body.classList.remove('console-pronto', 'console-falhou');
@@ -126,7 +126,7 @@ if (typeof window !== 'undefined') window.addEventListener('message', async (e) 
 // O switch OFF/ON do console grava em traca.ligada; o app acompanha (no banco, Issue #126).
 function lerSwitch() {
   if (document.hidden || !ctx || !ctx.E.console.pilhas) return;   // aba escondida: não lê (#846); o switch só muda com a aba à vista
-  let v = null; try { v = localStorage.getItem('traca.ligada'); } catch (e) { /* */ }
+  let v = null; try { v = localStorage.getItem('traca.ligada'); } catch (e) { /* sem armazenamento: vale o padrão */ }
   const ligado = v !== 'false';
   if (ligado === ctx.E.console.ligado) return;
   D.ligar(ctx.E, ligado); ctx.salvar(); tirarDica(); ctx.mudou(ligado ? 'ligou' : 'hibernou');
@@ -137,10 +137,10 @@ export function desligarVivo(w) {
   porSwitch(false);
   try { if (!w) return; w.tracaLigada = false; if (typeof w.aplicarLiga === 'function') w.aplicarLiga(false); } catch (e) { /* ainda carregando: ao carregar ele lê o armazenamento */ }
 }
-const porSwitch = (v) => { try { localStorage.setItem('traca.ligada', JSON.stringify(v)); } catch (e) { /* */ } };
+const porSwitch = (v) => { try { localStorage.setItem('traca.ligada', JSON.stringify(v)); } catch (e) { /* sem armazenamento: a escolha vale só desta vez */ } };
 // #1696: acorda o console (switch ON): a posição, o valor vivo do iframe e o gravado.
 export function acordarConsole(fr) {
-  try { localStorage.setItem('traca.ligada', 'true'); } catch (e) { /* */ }
+  try { localStorage.setItem('traca.ligada', 'true'); } catch (e) { /* sem armazenamento: a escolha vale só desta vez */ }
   try { const w = fr && fr.contentWindow; if (w) { w.tracaLigada = true; if (typeof w.aplicarLiga === 'function') w.aplicarLiga(true); } } catch (e) { /* ao carregar ele lê o armazenamento */ }
 }
 
@@ -288,7 +288,7 @@ export async function tirarPilhas() {
   } finally {
     animacao.encerrar(); jogo.classList.remove('abrindo'); atual.ocupado = false;
   }
-  D.tirarPilhas(ctx.E); try { localStorage.removeItem('traca.ligada'); } catch (e) { /* */ } ctx.salvar();
+  D.tirarPilhas(ctx.E); try { localStorage.removeItem('traca.ligada'); } catch (e) { /* sem armazenamento: nada a apagar */ } ctx.salvar();
   desligarVivo(w);   // #1515: o console vivo também fica OFF (sem isso ele seguia "ligado" por dentro e o som se perdia ao recolocar)
   montar(false); ctx.mudou('tirou');
   dica(mesa, `<b>${esc(t('app.pilhas.sem_pilhas'))}</b>${esc(t('app.pilhas.dica_guardado'))}`, 'cima');
@@ -380,4 +380,4 @@ export function relerEstadoDoConsole(motivo) {
   }
 }
 // O pet pequeno na tira de LCD do Painel usa o mesmo motor da tela de pontos.
-export { quadro, LARGURA } from '../../pets/motor.mjs?v=b1056f3';
+export { quadro, LARGURA } from '../../pets/motor.mjs?v=65d864f';

@@ -2,7 +2,7 @@
 // token de uso único no fragmento do endereço (#entrar=…), o app o troca por uma sessão (função `conta`) e a guarda só neste
 // aparelho. O bot e o app se ligam por um botão: o app pede um código curto (função `vinculo`) e abre o Telegram com ele.
 // Tudo aqui é puro: o `fetch` e o armazenamento entram como argumento, para testar sem rede.
-import { BANCOS } from './banco.js?v=b1056f3';
+import { BANCOS } from './banco.js?v=65d864f';
 
 const SESSAO = 'flipkin.sessao', QUAL = 'flipkin.banco', VINCULAR = 'flipkin.vincular';
 const LINGUAS = ['pt', 'en', 'es'];
@@ -51,7 +51,7 @@ export function lerConviteDoLink(local = globalThis.location) {
 }
 export function guardarConvite(codigo, armazem = globalThis.localStorage) { try { armazem.setItem(CONVITE, codigo); } catch (e) { /* sem armazenamento */ } }
 export function lerConvite(armazem = globalThis.localStorage) { try { const c = armazem.getItem(CONVITE); return /^[0-9a-f]{32}$/.test(c || '') ? c : null; } catch (e) { return null; } }
-export function esquecerConvite(armazem = globalThis.localStorage) { try { armazem.removeItem(CONVITE); } catch (e) { /* */ } }
+export function esquecerConvite(armazem = globalThis.localStorage) { try { armazem.removeItem(CONVITE); } catch (e) { /* sem armazenamento: nada a apagar */ } }
 export function limparEndereco(local = globalThis.location, historia = globalThis.history) {
   try { historia.replaceState(null, '', local.pathname); } catch (e) { /* sem histórico */ }
 }
@@ -69,17 +69,17 @@ export function guardarSessao(sessao, banco, armazem = globalThis.localStorage) 
   try { armazem.setItem(SESSAO, JSON.stringify(sessao)); armazem.setItem(QUAL, banco); } catch (e) { /* só nesta visita */ }
   return { banco: BANCOS[banco] ? banco : 'producao', sessao };
 }
-export function esquecerSessao(armazem = globalThis.localStorage) { try { armazem.removeItem(SESSAO); } catch (e) { /* */ } }
+export function esquecerSessao(armazem = globalThis.localStorage) { try { armazem.removeItem(SESSAO); } catch (e) { /* sem armazenamento: nada a apagar */ } }
 
 // O código do botão do bot espera a pessoa entrar: fica na aba até valer (sessionStorage, some ao fechar).
-export function guardarVincular(codigo, armazem = globalThis.sessionStorage) { try { armazem.setItem(VINCULAR, codigo); } catch (e) { /* */ } }
+export function guardarVincular(codigo, armazem = globalThis.sessionStorage) { try { armazem.setItem(VINCULAR, codigo); } catch (e) { /* sem armazenamento: a escolha vale só desta vez */ } }
 export function lerVincular(armazem = globalThis.sessionStorage) { try { const c = armazem.getItem(VINCULAR); return /^[0-9a-f]{24}$/.test(c || '') ? c : null; } catch (e) { return null; } }
-export function esquecerVincular(armazem = globalThis.sessionStorage) { try { armazem.removeItem(VINCULAR); } catch (e) { /* */ } }
+export function esquecerVincular(armazem = globalThis.sessionStorage) { try { armazem.removeItem(VINCULAR); } catch (e) { /* sem armazenamento: nada a apagar */ } }
 
 // O link de cartucho (7 dias, 5 usos) também espera a pessoa entrar: fica na aba até valer.
-export function guardarCartucho(segredo, armazem = globalThis.sessionStorage) { try { armazem.setItem('flipkin.cartucho', segredo); } catch (e) { /* */ } }
+export function guardarCartucho(segredo, armazem = globalThis.sessionStorage) { try { armazem.setItem('flipkin.cartucho', segredo); } catch (e) { /* sem armazenamento: a escolha vale só desta vez */ } }
 export function lerCartucho(armazem = globalThis.sessionStorage) { try { const c = armazem.getItem('flipkin.cartucho'); return /^[0-9a-f]{64}$/.test(c || '') ? c : null; } catch (e) { return null; } }
-export function esquecerCartucho(armazem = globalThis.sessionStorage) { try { armazem.removeItem('flipkin.cartucho'); } catch (e) { /* */ } }
+export function esquecerCartucho(armazem = globalThis.sessionStorage) { try { armazem.removeItem('flipkin.cartucho'); } catch (e) { /* sem armazenamento: nada a apagar */ } }
 
 async function chamar(banco, funcao, corpo, sessao, buscar, chave = null) {
   let r;
@@ -198,7 +198,7 @@ export function lerFila(acesso, armazem = globalThis.localStorage) {
     return { nome: f.nome, apelido: typeof f.apelido === 'string' ? f.apelido : '', lingua: ['pt', 'en', 'es'].includes(f.lingua) ? f.lingua : 'pt', pet: f.pet === true };
   } catch (e) { return null; }
 }
-export function esquecerFila(armazem = globalThis.localStorage) { try { armazem.removeItem(FILA); } catch (e) { /* */ } }
+export function esquecerFila(armazem = globalThis.localStorage) { try { armazem.removeItem(FILA); } catch (e) { /* sem armazenamento: nada a apagar */ } }
 
 // Conta antiga (criada antes do aceite): o app lê qual versão da política a conta aceitou e, se faltar ou for mais velha, pede o aceite (#356).
 // Quem é a conta (#525): { email, entrada: 'google' | 'email' | 'telegram' } ou null.

@@ -3,8 +3,8 @@
 // banco pela função `plataforma` (banco.js converte a resposta de estado_plataforma neste mesmo formato).
 // As funções são puras sobre o objeto de estado (E), para rodar igual no navegador e nos testes do Node.
 
-import * as EXEMPLO from './exemplo.mjs?v=b1056f3';
-import { CORES_NOMES, corValida, normalizarCor } from './cor_citacao.mjs?v=b1056f3';
+import * as EXEMPLO from './exemplo.mjs?v=65d864f';
+import { corValida, normalizarCor } from './cor_citacao.mjs?v=65d864f';
 
 const copia = (x) => JSON.parse(JSON.stringify(x));
 
@@ -185,7 +185,6 @@ export function criarRoteiro(E, { nome, prazo, livros }, sorteio = Math.random) 
 }
 // Citação de texto fixo (#810): no máximo 1.000 caracteres (o banco recusa acima disso); só cor, favorita e apagar mudam.
 export const TETO_CITACAO = 1000;
-export const CORES_CITACAO = CORES_NOMES;
 // O campo "página, capítulo ou porcentagem": número vai para pagina; o resto, como escrito (até 40), para posicao.
 export function posicaoDaCitacao(v) {
   const s = String(v ?? '').trim();
@@ -239,4 +238,4 @@ export function carregar(armazem = globalThis.localStorage) {
   return exemplo();
 }
 export function salvar(E, armazem = globalThis.localStorage) { try { armazem && armazem.setItem(CHAVE, JSON.stringify(E)); } catch (e) { /* sem armazenamento */ } }
-export function recomecar(armazem = globalThis.localStorage) { try { armazem && armazem.removeItem(CHAVE); } catch (e) { /* */ } return exemplo(); }
+export function recomecar(armazem = globalThis.localStorage) { try { armazem && armazem.removeItem(CHAVE); } catch (e) { /* sem armazenamento: nada a apagar */ } return exemplo(); }
