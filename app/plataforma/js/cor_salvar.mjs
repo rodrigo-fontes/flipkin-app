@@ -1,8 +1,8 @@
 // Salvar a cor da citação "otimista" (#1469): a cor muda na tela NA HORA; a rede roda em segundo plano.
 // Falhou ou o servidor recusou: volta à última cor confirmada e avisa. Depois de salvar, "Desfazer" vale por 5 s.
 // Sem DOM e sem rede aqui: quem usa passa `aplicar` (pinta), `gravar` (devolve { erro }) e `status` (mostra o estado).
-import { t } from './textos.js?v=49bac4b';
-import { esc } from './ui.js?v=49bac4b';
+import { t } from './textos.js?v=b1056f3';
+import { esc } from './ui.js?v=b1056f3';
 
 export const DESFAZER_MS = 5000;
 

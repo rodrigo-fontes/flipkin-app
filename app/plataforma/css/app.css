@@ -2248,8 +2248,9 @@ li.feito>.wing-n{background:var(--vd);color:var(--noite)}
 .alvo44{min-height:44px}
 
 /* FlipKin Reader · assinatura editorial e vínculo de livros. */
-.marca-reader { display: block; box-sizing: border-box; width: min(100%, 244px); height: auto; padding: 5px 10px; background: #fdfaf0; border-radius: 6px; }
-.wing-cartao .marca-reader { width: min(100%, 218px); }
+/* #1990: o logo é uma assinatura discreta (altura fixa, nunca maior que o título da tela); a largura segue a proporção 528:80 do SVG. */
+.marca-reader { --reader-alt: clamp(32px, 9vw, 52px); display: block; box-sizing: border-box; height: var(--reader-alt); width: calc(var(--reader-alt) * 3.75); max-width: 100%; object-fit: contain; margin-bottom: 8px; }
+.wing-cartao .marca-reader { --reader-alt: clamp(28px, 7.5vw, 40px); margin-bottom: 0; }
 .wing-atalho { display: flex; justify-content: flex-end; margin-bottom: 12px; }
 .wing-cartao, .wing-comparar > div {
   padding: 12px; margin-block: 12px; border: 1px solid #7772a1; border-radius: 12px;

@@ -1,7 +1,7 @@
 // FlipKin · a logo oficial, num só lugar (#1103). Tudo que mostra a marca no app chama estas funções.
 // Variantes: 'completa' (livro, nome e lema; o lema só em português), 'sem_lema' e 'icone' (só o emblema).
 // O nome é texto vivo na Russo One (fonte embarcada; sem ela cai na do sistema, ainda legível). Os SVGs desta pasta são a mesma arte.
-import { esc } from '../js/ui.js?v=49bac4b';
+import { esc } from '../js/ui.js?v=b1056f3';
 
 const R = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
 const LINHAS = [[3, 6, 6], [3, 8, 5], [3, 10, 6], [15, 6, 6], [15, 8, 6], [15, 10, 4]];
@@ -17,7 +17,7 @@ export function emblema({ largura = 24, animado = false, classe = '' } = {}) {
 }
 
 // Arte editorial aprovada no flipkin-ereader em 6aebf52. Os textos estão convertidos em curvas no SVG.
-export const assinaturaReader = () => '<img class="marca-reader" src="./marca/flipkin-reader-horizontal.svg" width="528" height="80" alt="FlipKin Reader">';
+export const assinaturaReader = () => '<img class="marca-reader" src="./marca/flipkin-reader-branco.svg" width="300" height="80" alt="FlipKin Reader">';
 
 // logoHtml('completa' | 'sem_lema' | 'icone', { lingua, lema, lado })
 // lado: o formato da barra lateral (livro e nome em linha, sem o recipiente .logo).
