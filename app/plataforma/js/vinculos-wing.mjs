@@ -3,8 +3,9 @@
 // lista do Wing e os vínculos atuais, e uma revisão desatualizada recebe 409.
 // A gravação em lote precisa validar unanimemente a edição, a posse e a revisão
 // no servidor. Só a resposta do servidor pode informar o estado sincronizado.
-import { t, num } from './textos.js?v=ea78903';
-import { esc } from './ui.js?v=ea78903';
+import { t, num } from './textos.js?v=b1ea209';
+import { esc } from './ui.js?v=b1ea209';
+import { assinaturaReader } from '../marca/logo.mjs?v=b1ea209';
 
 const titulo = (chave, vars) => esc(t('app.vinculos_wing.' + chave, vars));
 const inteiro = (n) => Number.isInteger(n) && n > 0;
@@ -72,7 +73,7 @@ export function atalhoVinculosWing(inventario) {
 export function cartaoVinculoWing(livro) {
   if (!livro) return '';
   const n = livro.opcoes.length;
-  return `<section class="wing-cartao"><h3>${iconeWing} FlipKin Wing</h3>
+  return `<section class="wing-cartao"><h3>${assinaturaReader()}</h3>
     ${seloWing(livro)}
     ${livro.vinculo ? `<p>${esc(livro.vinculo.titulo)}</p>` : `<p>${titulo(n === 2 ? 'dois_livros' : n ? 'escolha' : 'sem_opcoes')}</p>`}
     ${n ? controles(botao(livro.vinculo ? 'trocar' : 'livro', livro.vinculo ? 'trocar' : 'vincular', 'sec', livro.id)) : ''}

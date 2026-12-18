@@ -2,8 +2,9 @@
 // e depois, já com a conta, 5 primeiro roteiro, 6 meta do ano, 7 Telegram e 8 pronto. Cada passo pode ser pulado e o assistente retoma de onde parou.
 // A conta só nasce por e-mail ou Google; o Telegram nunca cria conta: é ligado aqui no passo 7 (ou depois, em Ajustes).
 // O [?] de cada passo acende, um a um, os elementos marcados com data-alvo, com a mesma dica retrô do passeio (tutorial.js).
-import { esc } from './ui.js?v=ea78903';
-import { icone, ICONE_TG } from './telas.js?v=ea78903';
+import { esc } from './ui.js?v=b1ea209';
+import { emblema } from '../marca/logo.mjs?v=b1ea209';
+import { icone, ICONE_TG } from './telas.js?v=b1ea209';
 
 export const TOTAL = 8;
 const CHAVE = 'flipkin.assistente', DESTINO = 'flipkin.assistente_destino', CANCELADO = 'flipkin.assistente_cancelado';
@@ -63,17 +64,17 @@ export function htmlPasso(passo, ctx, t, num = String) {
     ${tg.ligado ? '' : pe(7, t)}`;
   }
   const f = ctx.fez || {}, linha = (ok, k) => `<li class="${ok ? 'ok' : ''}"><span aria-hidden="true">${ok ? '✓' : '·'}</span>${esc(t('app.assistente.p8.' + k + (ok ? '_ok' : '_depois')))}</li>`;
-  return `${cabeca(8, t)}<div class="as-festa" aria-hidden="true"><span class="bars"><i></i><i></i><i></i><i></i></span></div><h1>${esc(t('app.assistente.p8.t', { nome: ctx.nome || '' }))}</h1><p class="fraco">${esc(t('app.assistente.p8.texto'))}</p>
+  return `${cabeca(8, t)}<div class="as-festa" aria-hidden="true">${emblema({ largura: 80, animado: true })}</div><h1>${esc(t('app.assistente.p8.t', { nome: ctx.nome || '' }))}</h1><p class="fraco">${esc(t('app.assistente.p8.texto'))}</p>
     <ul class="as-lista" data-alvo="pronto">${linha(true, 'conta')}${linha(f.roteiro, 'roteiro')}${linha(f.meta, 'meta')}${linha(f.tg, 'tg')}</ul>
     <button class="btn cheio" data-acao="as_fim">${esc(t(ctx.pet ? 'app.assistente.p8.ir_console' : 'app.assistente.p8.ir_painel'))}</button>${pe(8, t, false)}`;
 }
 
-export const pilula = (passo, t) => `<button id="asPill" class="as-pill" data-acao="as_retomar"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>${esc(t('app.assistente.pilula', { n: passo, total: TOTAL }))}<b aria-hidden="true">›</b></button>`;
+export const pilula = (passo, t) => `<button id="asPill" class="as-pill" data-acao="as_retomar">${emblema({ largura: 24 })}${esc(t('app.assistente.pilula', { n: passo, total: TOTAL }))}<b aria-hidden="true">›</b></button>`;
 
 // O destaque do assistente pendente (#1157): fundo escurecido que não fecha ao toque, com Continuar (volta ao passo) e Cancelar.
 export const destaque = (passo, t) => `<div id="asDestaque" class="as-destaque"><div class="as-dlg" role="alertdialog" aria-modal="true" aria-labelledby="asDlgT" aria-describedby="asDlgD">
   <h2 id="asDlgT" tabindex="-1">${esc(t('app.assistente.destaque.t'))}</h2><p id="asDlgD">${esc(t('app.assistente.destaque.d', { n: passo, total: TOTAL }))}</p>
-  <button class="as-pill as-pill-dlg" data-acao="as_retomar"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>${esc(t('app.assistente.destaque.continuar'))}<b aria-hidden="true">›</b></button>
+  <button class="as-pill as-pill-dlg" data-acao="as_retomar">${emblema({ largura: 24 })}${esc(t('app.assistente.destaque.continuar'))}<b aria-hidden="true">›</b></button>
   <button class="btn discreto cheio" data-acao="as_cancelar">${esc(t('app.assistente.destaque.cancelar'))}</button>
   <p id="asDlgEscolha" class="as-escolha" role="status" aria-live="polite"></p></div></div>`;   // vazia até a pessoa tocar fora ou apertar Esc (texto injetado: o leitor de tela anuncia)
 

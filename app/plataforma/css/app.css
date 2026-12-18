@@ -175,28 +175,25 @@ iframe.console[aria-busy="true"]{visibility:hidden}   /* #1347: a espera do app 
 .cad{position:absolute;inset:0;z-index:25;overflow-y:auto;background:linear-gradient(180deg,#14122e 0%,#2a2270 40%,#5b3fc4 100%);padding:28px max(20px,calc(50% - 190px));display:flex;flex-direction:column;gap:12px}
 .cad>*{flex-shrink:0}   /* conteúdo maior que a tela rola; não espreme os botões uns sobre os outros (#1552) */
 .cad>:first-child{margin-top:auto}.cad>:last-child{margin-bottom:auto}   /* centrada na vertical; se não couber, rola do topo */
-.cad .marca-logo{align-self:center;margin:auto 0 2px}.cad .logo{margin:0;transform:skewX(-12deg) scale(.78)}
+.cad .marca-logo{align-self:center;margin:auto 0 2px}.cad .logo{margin:0;transform:scale(.78)}
 .cad .lema{text-align:center;font-size:9px;letter-spacing:.26em;margin:0 0 6px}
 .cad h1,.cad .fraco{text-align:center}
 .cad .fraco{font-size:14px;margin:0}
 .cad .btn{min-height:44px;font-size:11px}
-.logo{display:flex;align-items:center;gap:12px;transform:skewX(-12deg);margin:6px 0 0 6px}
-.word{margin:0;font:58px/1 var(--titulo);letter-spacing:-2px;background:linear-gradient(180deg,#fff 0%,#e9e6ff 44%,#8f82ff 46%,#c9c2ff 72%,#fff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(4px 4px 0 #2e2b6e) drop-shadow(4px 4px 0 #e85a3c)}
-.bars{display:flex;gap:5px;height:44px}.bars i{display:block;width:9px}
+.logo{display:flex;align-items:center;gap:12px;margin:6px 0 0 6px}
+.word{margin:0;transform:skewX(-12deg);font:58px/1 var(--titulo);letter-spacing:-2px;background:linear-gradient(180deg,#fff 0%,#e9e6ff 44%,#8f82ff 46%,#c9c2ff 72%,#fff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(4px 4px 0 #2e2b6e) drop-shadow(4px 4px 0 #e85a3c)}
 .abrindo{display:flex;flex-direction:column;align-items:center;gap:18px;padding-top:24vh}.abrindo .logo{margin:0}
 .livro-anim .fl{transform-origin:12px 8px;transform-box:view-box}
 .marca-logo{display:flex;flex-direction:column;align-items:center;gap:6px}.marca-logo .lema{margin:0;text-align:center;max-width:100%}.marca-icone{display:inline-flex}
 body:has(.abrindo:not(.espera-tela)) .registrar,body:has(#cad) .registrar{display:none}   /* sem o "Li hoje" na espera nem na entrada (não há o que registrar ainda) */   /* tela de espera enquanto o app lê o banco */
-@media (prefers-reduced-motion:no-preference){.livro-anim .fl{animation:folhear 1.6s ease-in-out infinite}.abrindo .bars i{animation:abrindo 1s ease-in-out infinite alternate}.abrindo .bars i:nth-child(2){animation-delay:.15s}.abrindo .bars i:nth-child(3){animation-delay:.3s}.abrindo .bars i:nth-child(4){animation-delay:.45s}}
-@media (prefers-reduced-motion:no-preference){.aj-carregando .bars i{animation:abrindo 1s ease-in-out infinite alternate}.aj-carregando .bars i:nth-child(2){animation-delay:.15s}.aj-carregando .bars i:nth-child(3){animation-delay:.3s}.aj-carregando .bars i:nth-child(4){animation-delay:.45s}}
+@media (prefers-reduced-motion:no-preference){.livro-anim .fl{animation:folhear 1.6s ease-in-out infinite}}
 .aj-carregando{display:flex;flex-direction:column;align-items:center;gap:18px;padding-top:24vh;background:none;border:0;box-shadow:none}.aj-carregando .logo{margin:0}
 .espera-tela{opacity:0;animation:esp-aparece .01s linear .3s forwards}   /* #1235: só aparece se a espera passar de ~300 ms (não pisca) */
 @keyframes esp-aparece{to{opacity:1}}
 @keyframes esp-fade{from{opacity:0}to{opacity:1}}
-@media (prefers-reduced-motion:reduce){.abrindo,.aj-carregando{animation:esp-fade .2s linear both}.espera-tela{animation:esp-fade .2s linear .3s both}.livro-anim .fl,.aj-carregando .bars i,.abrindo .bars i{animation:none}}
+@media (prefers-reduced-motion:reduce){.abrindo,.aj-carregando{animation:esp-fade .2s linear both}.espera-tela{animation:esp-fade .2s linear .3s both}.livro-anim .fl{animation:none}}
 @keyframes abrindo{from{opacity:.35}to{opacity:1}}
 @keyframes folhear{0%{transform:scaleX(1);opacity:1}45%{transform:scaleX(-1);opacity:1}85%{transform:scaleX(-1);opacity:1}100%{transform:scaleX(-1);opacity:0}}
-.bars i:nth-child(1){background:var(--am)}.bars i:nth-child(2){background:var(--vd)}.bars i:nth-child(3){background:var(--az)}.bars i:nth-child(4){background:var(--coral)}
 .lema{font:11px var(--pixel);letter-spacing:.32em;color:var(--lc)}
 .passos{display:flex;gap:6px}.passos i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.18)}.passos i.on{background:var(--am)}
 /* Assistente do primeiro login (#690): oito passos, [?] em cada um, palco com brilhos e a pílula para retomar */
@@ -227,24 +224,22 @@ body:has(.abrindo:not(.espera-tela)) .registrar,body:has(#cad) .registrar{displa
 .bal.voce{justify-self:end;background:var(--lilas);color:var(--noite);border-bottom-right-radius:4px}
 .bal.bot{justify-self:start;background:var(--lcd);color:var(--lt);border-bottom-left-radius:4px}
 .as-pe{display:flex;justify-content:space-between;gap:8px}
-.as-festa{align-self:center;margin-top:10px}.as-festa .bars{height:64px}.as-festa .bars i{width:14px}
+.as-festa{align-self:center;margin-top:10px}
 .as-lista{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .as-lista li{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.07);border-radius:12px;padding:10px 12px;font-size:14px;color:#c9c3f0}
 .as-lista li.ok{color:#fff;background:rgba(123,216,143,.16)}.as-lista li span{font:16px var(--titulo);width:18px;text-align:center}
 .as-lista li.ok span{color:#7bd88f}
 .as-pill{position:absolute;z-index:24;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;border:0;border-radius:999px;background:var(--am);color:#14122e;font:11px var(--titulo);letter-spacing:.04em;padding:10px 16px;box-shadow:0 4px 0 rgba(0,0,0,.4);cursor:pointer;max-width:calc(100% - 32px)}
-.as-pill .bars{height:16px;gap:2px}.as-pill .bars i{width:4px}.as-pill b{font-size:16px}
+.as-pill b{font-size:16px}
 .web .as-pill{bottom:24px;left:calc(50% + 120px)}
 @media (prefers-reduced-motion:no-preference){
   .as-palco svg{animation:as-pula 1.6s steps(6) infinite}
   .as-brilho{animation:as-brilha 2.4s steps(4) infinite}.as-brilho.b2{animation-delay:.8s}.as-brilho.b3{animation-delay:1.6s}
-  .as-festa .bars i{animation:as-festa 1.2s steps(4) infinite}.as-festa .bars i:nth-child(2){animation-delay:.15s}.as-festa .bars i:nth-child(3){animation-delay:.3s}.as-festa .bars i:nth-child(4){animation-delay:.45s}
   .as-pill{animation:as-pula-pilula 2s steps(4) infinite}
   .as>*{animation:as-entra .35s steps(5) both}
 }
 @keyframes as-pula{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes as-brilha{0%,60%,100%{opacity:0;transform:scale(.4)}30%{opacity:1;transform:scale(1.1)}}
-@keyframes as-festa{0%,100%{transform:scaleY(.45);opacity:.5}50%{transform:scaleY(1);opacity:1}}
 @keyframes as-pula-pilula{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-3px)}}
 @keyframes as-entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .escolha{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -366,11 +361,8 @@ textarea.lcdin{height:auto;padding:10px 12px;resize:vertical}
   /* o console é uma sobreposição à direita (recolhível), não uma terceira coluna: as tabelas usam a largura toda */
   #app::after{display:none}
   nav.abas{grid-column:1;grid-row:1;height:auto;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:4px;padding:22px 14px 110px;border-top:0;border-right:1.5px solid rgba(201,194,255,.14);overflow-y:auto}
-  nav.abas .marca{display:flex;align-items:center;gap:8px;padding:2px 10px 18px;transform:skewX(-12deg);transform-origin:left center}
-  nav.abas .marca .palavra{margin:0;font:26px/1 var(--titulo);color:#fff;letter-spacing:.01em}
-  nav.abas .marca .bars{display:flex;gap:3px;height:24px;align-self:center}
-  nav.abas .marca .bars i{display:block;width:5px;height:100%}
-  nav.abas .marca .bars i:nth-child(1){background:var(--am)}nav.abas .marca .bars i:nth-child(2){background:var(--vd)}nav.abas .marca .bars i:nth-child(3){background:var(--az)}nav.abas .marca .bars i:nth-child(4){background:var(--coral)}
+  nav.abas .marca{display:flex;align-items:center;gap:8px;padding:2px 10px 18px}
+  nav.abas .marca .palavra{margin:0;transform:skewX(-12deg);font:26px/1 var(--titulo);color:#fff;letter-spacing:.01em}
   nav.abas button{flex:none;min-height:0;flex-direction:row;justify-content:flex-start;gap:12px;padding:11px 12px;border-radius:10px;font-size:11px;letter-spacing:.08em}
   nav.abas button:hover{background:rgba(255,255,255,.05);color:#e2deff}
   nav.abas button[aria-selected=true]{background:rgba(255,210,63,.1)}
@@ -2255,7 +2247,9 @@ li.feito>.wing-n{background:var(--vd);color:var(--noite)}
 /* Alvo de toque de 44 px (#1758): folha de denuncia e link Denunciar do cartucho recebido */
 .alvo44{min-height:44px}
 
-/* Biblioteca e vínculo de livros com o FlipKin Wing. */
+/* FlipKin Reader · assinatura editorial e vínculo de livros. */
+.marca-reader { display: block; box-sizing: border-box; width: min(100%, 244px); height: auto; padding: 5px 10px; background: #fdfaf0; border-radius: 6px; }
+.wing-cartao .marca-reader { width: min(100%, 218px); }
 .wing-atalho { display: flex; justify-content: flex-end; margin-bottom: 12px; }
 .wing-cartao, .wing-comparar > div {
   padding: 12px; margin-block: 12px; border: 1px solid #7772a1; border-radius: 12px;

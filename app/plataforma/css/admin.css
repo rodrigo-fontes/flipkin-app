@@ -8,11 +8,8 @@ body{margin:0;background:var(--noite);color:var(--tx);font:14px/1.45 var(--corpo
 .topo-marca #marca-logo{display:inline-flex;min-height:44px;align-items:center;color:inherit;text-decoration:none;border-radius:10px}
 .topo-marca #marca-logo:focus-visible{outline:2px solid #e85a3c;outline-offset:2px}
 .topo-marca{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-.topo-marca .marca{display:flex;align-items:center;gap:8px;transform:skewX(-12deg);transform-origin:left center}
-.topo-marca .palavra{margin:0;font:26px/1 var(--titulo);color:#fff;letter-spacing:.01em}
-.topo-marca .bars{display:flex;gap:3px;height:24px;align-self:center}
-.topo-marca .bars i{display:block;width:5px;height:100%}
-.topo-marca .bars i:nth-child(1){background:var(--am)}.topo-marca .bars i:nth-child(2){background:var(--vd)}.topo-marca .bars i:nth-child(3){background:var(--az)}.topo-marca .bars i:nth-child(4){background:var(--coral)}
+.topo-marca .marca{display:flex;align-items:center;gap:8px}
+.topo-marca .palavra{transform:skewX(-12deg);margin:0;font:26px/1 var(--titulo);color:#fff;letter-spacing:.01em}
 .topo-marca .rotulo{font:11px var(--pixel);letter-spacing:.14em;color:var(--lc);text-transform:uppercase}
 .barra-acoes{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 /* #1663: abaixo de 600 px o topo rola com a página (não fica fixo) e vira três linhas: logo e ?; abas; Atualizar e "Atualizado" */

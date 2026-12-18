@@ -1,7 +1,7 @@
 // FlipKin · a logo oficial, num só lugar (#1103). Tudo que mostra a marca no app chama estas funções.
-// Variantes: 'completa' (nome, barras e lema; o lema só em português), 'sem_lema' (tamanhos pequenos, en e es) e 'icone' (só o emblema).
+// Variantes: 'completa' (livro, nome e lema; o lema só em português), 'sem_lema' e 'icone' (só o emblema).
 // O nome é texto vivo na Russo One (fonte embarcada; sem ela cai na do sistema, ainda legível). Os SVGs desta pasta são a mesma arte.
-import { esc } from '../js/ui.js?v=ea78903';
+import { esc } from '../js/ui.js?v=b1ea209';
 
 const R = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
 const LINHAS = [[3, 6, 6], [3, 8, 5], [3, 10, 6], [15, 6, 6], [15, 8, 6], [15, 10, 4]];
@@ -16,15 +16,16 @@ export function emblema({ largura = 24, animado = false, classe = '' } = {}) {
     + R(11, 2, 2, 13, '#e85a3c') + R(20, 0, 1, 3, '#ffd23f') + R(19, 1, 3, 1, '#ffd23f') + '</svg>';
 }
 
-const BARRAS = '<span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
+// Arte editorial aprovada no flipkin-ereader em 6aebf52. Os textos estão convertidos em curvas no SVG.
+export const assinaturaReader = () => '<img class="marca-reader" src="./marca/flipkin-reader-horizontal.svg" width="528" height="80" alt="FlipKin Reader">';
 
 // logoHtml('completa' | 'sem_lema' | 'icone', { lingua, lema, lado })
-// lado: o formato da barra lateral (nome e barras em linha, sem o recipiente .logo).
+// lado: o formato da barra lateral (livro e nome em linha, sem o recipiente .logo).
 export function variante(v, lingua = 'pt') { return v === 'completa' && lingua !== 'pt' ? 'sem_lema' : v; }
-export function logoHtml(v, { lingua = 'pt', lema = '', lado = false } = {}) {
+export function logoHtml(v, { lingua = 'pt', lema = '', lado = false, animado = false } = {}) {
   v = variante(v, lingua);
   const rot = 'role="img" aria-label="FlipKin"';
   if (v === 'icone') return `<span class="marca-icone" ${rot}>${emblema({ largura: 48 })}</span>`;
-  if (lado) return `<div class="marca" ${rot}><p class="palavra" aria-hidden="true">FlipKin</p>${BARRAS}</div>`;
-  return `<div class="marca-logo" ${rot}><div class="logo"><p class="word" aria-hidden="true">FlipKin</p>${BARRAS}</div>${v === 'completa' && lema ? `<p class="lema" aria-hidden="true">${esc(lema)}</p>` : ''}</div>`;
+  if (lado) return `<div class="marca" ${rot}>${emblema({ largura: 32 })}<p class="palavra" aria-hidden="true">FlipKin</p></div>`;
+  return `<div class="marca-logo" ${rot}><div class="logo">${emblema({ largura: 52, animado })}<p class="word" aria-hidden="true">FlipKin</p></div>${v === 'completa' && lema ? `<p class="lema" aria-hidden="true">${esc(lema)}</p>` : ''}</div>`;
 }

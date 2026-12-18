@@ -1,9 +1,11 @@
-import { t } from './textos.js?v=ea78903';
-import { esc } from './ui.js?v=ea78903';
-import { campoCodigoHtml, normalizarCodigo } from './campo_codigo.mjs?v=ea78903';
+import { t } from './textos.js?v=b1ea209';
+import { esc } from './ui.js?v=b1ea209';
+import { campoCodigoHtml, normalizarCodigo } from './campo_codigo.mjs?v=b1ea209';
+import { assinaturaReader } from '../marca/logo.mjs?v=b1ea209';
 
 const texto = (chave) => t('app.pareamento.' + chave);
 const codigoValido = /^[ACDEFGHJKMNPQRTUWXY23456789]{8}$/;
+export const nomeAparelhoExibido = (nome) => nome === 'FlipKin Wing' ? 'FlipKin Reader' : nome;
 export const normalizarCodigoWing = normalizarCodigo;
 
 export const codigoWingValido = (valor) => codigoValido.test(normalizarCodigoWing(valor));
@@ -55,13 +57,13 @@ export function telaPareamentoWing(estado, icone) {
   const mensagem = s.erro && !aguardando ? `<p class="wing-erro" role="alert" id="wingCodigoErro"><span class="wing-x" aria-hidden="true">!</span><span>${esc(texto(s.erro))}</span></p>` : '';
   const volta = botao('voltar_ajustes', 'wing_ajustes', true);
   const cartao = (titulo, corpo, conectado = false, passos = true) => `<div class="wing-grade${passos ? '' : ' so-um'}">${passos ? guia(atual, conectado, icone) : ''}<section class="cartao aj-cx wing-etapa" aria-busy="${!!s.busy}">
-    <div class="aj-cab"><span class="ico">${icone('console', '#c9c2ff')}</span><p class="rot">${esc(texto(titulo))}</p>${selo(conectado, ' so-estreito')}</div>
+    ${assinaturaReader()}<div class="aj-cab"><p class="rot">${esc(texto(titulo))}</p>${selo(conectado, ' so-estreito')}</div>
     ${passos ? faixa(atual) : ''}${corpo}${mensagem}</section></div>`;
-  const aparelho = (nome) => `<div class="wing-aparelho wing-nome"><span class="ico">${icone('console', '#c9c2ff')}</span><div><small>${esc(texto('nome_aparelho'))}</small><b>${esc(nome ?? '')}</b></div></div>`;
+  const aparelho = (nome) => `<div class="wing-aparelho wing-nome"><span class="ico">${icone('console', '#c9c2ff')}</span><div><small>${esc(texto('nome_aparelho'))}</small><b>${esc(nomeAparelhoExibido(nome) ?? '')}</b></div></div>`;
   if (s.etapa === 'sessao') return cartao('abrir', `<p class="fraco">${esc(texto('sessao'))}</p><div class="aj-botoes">${volta}</div>`, false, false);
   if (s.etapa === 'conferido') return cartao('confirmar', `<p class="fraco">${esc(texto('conferir_nome'))}</p>
     ${aparelho(s.nome)}<p class="fraco">${esc(texto('conta'))}</p>
-    ${s.substituicao ? `<p class="wing-aviso" role="alert"><span class="wing-x" aria-hidden="true">!</span><span>${esc(s.substituicao)}</span></p>` : ''}
+    ${s.substituicao ? `<p class="wing-aviso" role="alert"><span class="wing-x" aria-hidden="true">!</span><span>${esc(nomeAparelhoExibido(s.substituicao))}</span></p>` : ''}
     <div class="aj-botoes">${s.busy ? '' : botao('conectar', 'wing_confirmar', false, true)}${s.busy ? '' : botao('voltar_codigo', 'wing_codigo', true)}</div>`);
   if (s.etapa === 'confirmado') return cartao('meu_aparelho', `${aparelho(s.nome)}
     <p class="fraco">${esc(texto('concluir_wing'))}</p>
@@ -81,10 +83,10 @@ export function telaPareamentoWing(estado, icone) {
 }
 
 // Cartão "Parear eReader" da grade dos Ajustes (#1840). `ativos` = null enquanto não sei; [] = sem aparelho.
-export function cartaoAparelhoAjustes(ativos, icone) {
+export function cartaoAparelhoAjustes(ativos) {
   const conectado = Array.isArray(ativos) && ativos.length > 0;
-  const linha = conectado ? t('app.pareamento.ajustes_sim', { nome: ativos[0].nome_aparelho }) : texto(Array.isArray(ativos) ? 'ajustes_nao' : 'resumo');
-  return `<section class="cartao aj-cx" aria-labelledby="ajWingT"><div class="aj-cab"><span class="ico">${icone('console', '#c9c2ff')}</span><p class="rot" id="ajWingT">${esc(texto('abrir'))}</p>${Array.isArray(ativos) ? selo(conectado) : ''}</div>
+  const linha = conectado ? t('app.pareamento.ajustes_sim', { nome: nomeAparelhoExibido(ativos[0].nome_aparelho) }) : texto(Array.isArray(ativos) ? 'ajustes_nao' : 'resumo');
+  return `<section class="cartao aj-cx" aria-labelledby="ajWingT">${assinaturaReader()}<div class="aj-cab"><p class="rot" id="ajWingT">${esc(texto('abrir'))}</p>${Array.isArray(ativos) ? selo(conectado) : ''}</div>
     <p class="fraco">${esc(linha)}</p>
     <div class="aj-botoes"><button class="btn sm" data-acao="wing_abrir">${esc(texto('abrir'))}</button></div></section>`;
 }
