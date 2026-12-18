@@ -1,20 +1,20 @@
 // FlipKin · painel do administrador (#652). Página só do dono: o servidor confere o e-mail (ação `admin`); aqui só desenha.
 // Usa a mesma sessão do app (entrar no app primeiro). Atualiza sozinho: ping a cada 10 s, o painel a cada 60 s.
-import { icoSecao } from './admin_icones.mjs?v=c50fd39';
-import * as C from './conta.js?v=c50fd39';
-import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=c50fd39';
-import { carregarTextos, t } from './textos.js?v=c50fd39';
-import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=c50fd39';
-import { dataCurta } from './convites_vis.mjs?v=c50fd39';
-import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=c50fd39';
-import { CODIGOS_PAIS } from './paises.mjs?v=c50fd39';
-import { TELAS } from './ajuda.mjs?v=c50fd39';
-import { carregarRevisoes } from './admin_revisao.js?v=c50fd39';
-import { carregarDenuncias } from './admin_denuncias.js?v=c50fd39';
-import { E as ENV, celula as celulaEnvio, abrir as abrirEnvio, carregarBloqueados, desenharEnvio, nomeDe } from './admin_envio.js?v=c50fd39';
-import { usoActions } from './admin_actions.mjs?v=c50fd39';
-import { logoHtml } from '../marca/logo.mjs?v=c50fd39';
-import { secaoMarcaAdmin, baixarSvg, baixarPngDeSvg, copiarTexto, copiarHtmlRico, gerarPostCitacaoSvg, gerarPostNovidadeSvg, gerarPostStorySvg, gerarCartaoFrenteSvg, gerarCartaoVersoSvg, gerarAssinaturaHtml } from './admin_presskit.mjs?v=c50fd39';
+import { icoSecao } from './admin_icones.mjs?v=f04def8';
+import * as C from './conta.js?v=f04def8';
+import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=f04def8';
+import { carregarTextos, t, linguaAtual } from './textos.js?v=f04def8';
+import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=f04def8';
+import { dataCurta } from './convites_vis.mjs?v=f04def8';
+import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=f04def8';
+import { CODIGOS_PAIS } from './paises.mjs?v=f04def8';
+import { TELAS } from './ajuda.mjs?v=f04def8';
+import { carregarRevisoes } from './admin_revisao.js?v=f04def8';
+import { carregarDenuncias } from './admin_denuncias.js?v=f04def8';
+import { E as ENV, celula as celulaEnvio, abrir as abrirEnvio, carregarBloqueados, desenharEnvio, nomeDe } from './admin_envio.js?v=f04def8';
+import { usoActions } from './admin_actions.mjs?v=f04def8';
+import { logoHtml } from '../marca/logo.mjs?v=f04def8';
+import { secaoMarcaAdmin, baixarSvg, baixarPngDeSvg, copiarTexto, copiarHtmlRico, gerarPostCitacaoSvg, gerarPostNovidadeSvg, gerarPostStorySvg, gerarCartaoFrenteSvg, gerarCartaoVersoSvg, gerarAssinaturaHtml } from './admin_presskit.mjs?v=f04def8';
 
 const $ = (s) => document.querySelector(s);
 $('#marca-logo').innerHTML = logoHtml('sem_lema', { lado: true });   // a mesma logo do app (#1066): nome inclinado e quatro barras
@@ -125,7 +125,7 @@ function pessoas() {
 function desenhar() {
   const alvo = $('#conteudo'), foco = document.activeElement && document.activeElement.id, pos = document.activeElement && document.activeElement.selectionStart;
   const p = estado.painel;
-  alvo.innerHTML = '<section id="saude"></section>' + (p ? usoBanco(p) + uso(p) + visaoGeral(p) + paisAutorSecao({ ...estado.pais, codigos: CODIGOS_PAIS }) + usoIa(p) + usoActions(estado.gasto, t, kpi, new Date(), estado.gastoErro) : `<p class="aviso">${esc(t('app.adm.carregando_numeros'))}</p>`);
+  alvo.innerHTML = '<section id="saude"></section>' + (p ? usoBanco(p) + uso(p) + visaoGeral(p) + paisAutorSecao({ ...estado.pais, codigos: CODIGOS_PAIS }) + usoIa(p) + usoActions(estado.gasto, t, kpi, new Date(), estado.gastoErro) : (estado.erroPainel ? `<div class="aviso erro" role="alert"><p>${esc(t('app.adm.s_erro_painel'))}</p><button type="button" class="btn" id="painel-tentar">${esc(t('app.adm.p_tentar'))}</button></div>` : `<p class="aviso">${esc(t('app.adm.carregando_numeros'))}</p>`));
   const pr = $('#pessoas-raiz'); if (pr) pr.innerHTML = p ? pessoas() : '';
   if ($('#pessoas-abrir')) $('#pessoas-abrir').onclick = () => { estado.pessoasAberta = !estado.pessoasAberta; desenhar(); const b = $('#pessoas-abrir'); if (b) b.focus(); };
   if (typeof desenharHoje === 'function') desenharHoje();   // #1641: o bloco Hoje acompanha os contadores
@@ -136,6 +136,7 @@ function desenhar() {
   if ($('#prox')) $('#prox').onclick = () => { estado.pag += 1; carregarPessoas(); };
   if ($('#baixar')) $('#baixar').onclick = baixar;
   if ($('#pessoas-tentar')) $('#pessoas-tentar').onclick = () => carregarPessoas();
+  if ($('#painel-tentar')) $('#painel-tentar').onclick = () => carregarPainel();
   for (const b of document.querySelectorAll('#pessoas-lista [data-env-bloquear],#pessoas-lista [data-env-desbloquear]')) b.onclick = () => {
     const id = b.dataset.envBloquear || b.dataset.envDesbloquear, x = ((estado.pessoas && estado.pessoas.itens) || []).find((i) => i.id === id); if (!x) return;
     abrirEnvio(id, nomeDe(x), b.dataset.envBloquear ? 'bloquear' : 'desbloquear'); desenharEnvio(acesso, naoDono);
@@ -260,7 +261,7 @@ async function enviarConvite(confirmar) {
   cv.enviando = true; cv.msg = null; desenharConvites();
   const email = cv.email.trim();
   try {
-    const r = await convitesAdmin(acesso, { secao: 'enviar', email, nome: cv.nome.trim() || undefined, confirmar });
+    const r = await convitesAdmin(acesso, { secao: 'enviar', email, nome: cv.nome.trim() || undefined, confirmar, lingua: linguaAtual() });
     if (r.ok) { cv.msg = { texto: t(r.simulado ? 'convites_admin.ok_simulado' : 'convites_admin.ok', { email }) }; cv.email = ''; cv.nome = ''; cv.confirmar = false; await recarregarConvites(); }
     else if (r.erro === 'ja_convidado') { cv.msg = { erro: true, texto: t('convites_admin.ja_form', { data: dataCurta(r.enviado_em) }) }; cv.confirmar = true; }
     else if (r.erro === 'email' || r.erro === 'nome') cv.msg = { erro: true, campo: true, texto: t('convites_admin.invalido') };
@@ -359,11 +360,12 @@ async function ping(aquecimento = false) {   // aquecimento: a primeira medida p
   desenharSaude();
 }
 async function carregarPainel() {
-  try { const r = await chamar({ secao: 'painel' }); estado.painel = r.dados; $('#atualizado').textContent = t('app.adm.s_atualizado', { hora: new Intl.DateTimeFormat('pt-BR', { timeStyle: 'medium', timeZone: 'America/Sao_Paulo' }).format(new Date()) }); }
-  catch (e) { if (semAcesso(e)) return naoDono(); estado.erro = t('app.adm.s_erro_painel'); }
+  try { const r = await chamar({ secao: 'painel' }); estado.painel = r.dados; estado.erroPainel = false; $('#atualizado').textContent = t('app.adm.s_atualizado', { hora: new Intl.DateTimeFormat('pt-BR', { timeStyle: 'medium', timeZone: 'America/Sao_Paulo' }).format(new Date()) }); }
+  catch (e) { if (semAcesso(e)) return naoDono(); estado.erro = t('app.adm.s_erro_painel'); estado.erroPainel = true; }
   estado.gastoErro = false;
   try { estado.gasto = (await chamar({ secao: 'gasto_actions' })).dados; } catch { estado.gastoErro = true; /* o resto do painel segue */ }
   desenhar();
+  await recarregarFilasModeracao();   // #2011: as filas do dono acompanham o painel (Atualizar, 60 s, volta da aba)
 }
 async function carregarPessoas() {
   estado.pessoasErro = false;
@@ -383,7 +385,7 @@ function pararTimersPainel() {
 function iniciarTimersPainel() {
   if (parou || abaAtual !== 'painel' || (typeof document !== 'undefined' && document.hidden)) return;
   if (!ping.t) ping.t = setInterval(ping, 10000);
-  if (!carregarPainel.t) carregarPainel.t = setInterval(() => { carregarPainel(); }, 60000);
+  if (!carregarPainel.t) carregarPainel.t = setInterval(carregarPainel, 60000);
   agendarAtualizacaoConvites(25000);
 }
 function naoDono() { parou = true; pararTimersPainel(); const rz = $('#convites-raiz'); if (rz) rz.innerHTML = ''; const rv = $('#revisao-raiz'); if (rv) rv.innerHTML = ''; const dn = $('#denuncias-raiz'); if (dn) dn.innerHTML = ''; const ev = $('#envio-raiz'); if (ev) ev.innerHTML = ''; const mr = $('#marca-raiz'); if (mr) mr.innerHTML = ''; bloqueio(t('app.adm.bloq_acesso_t'), t('app.adm.bloq_acesso_d')); }
@@ -561,6 +563,8 @@ function desenharMarca() {
 const carregarRevisoesAdmin = () => carregarRevisoes(acesso, naoDono);
 const carregarDenunciasAdmin = () => carregarDenuncias(acesso, naoDono);
 const carregarBloqueadosAdmin = () => carregarBloqueados(acesso).then(() => desenhar()).catch((e) => { if (semAcesso(e)) naoDono(); });
+// As três filas do dono (#2011): carregadas por carregarPainel, que roda na abertura, no Atualizar, a cada 60 s e na volta da aba.
+function recarregarFilasModeracao() { return Promise.all([carregarRevisoesAdmin(), carregarDenunciasAdmin(), carregarBloqueadosAdmin()]); }
 ENV.aoMudar = (id) => { desenhar(); const b = id && document.querySelector(`#pessoas-lista [data-env-bloquear="${CSS.escape(id)}"],#pessoas-lista [data-env-desbloquear="${CSS.escape(id)}"]`); if (b) b.focus(); };
 async function ativarPainel() {
   if (parou || abaAtual !== 'painel') return;
@@ -569,7 +573,7 @@ async function ativarPainel() {
     desenhar();
     await ping(true);
     if (parou || abaAtual !== 'painel') { painelCarregando = false; return; }
-    await Promise.all([ping(), carregarPainel(), carregarPessoas(), carregarConvites(false), carregarFila(false), carregarRevisoesAdmin(), carregarDenunciasAdmin(), carregarBloqueadosAdmin()]);
+    await Promise.all([ping(), carregarPainel(), carregarPessoas(), carregarConvites(false), carregarFila(false)]);
     painelCarregando = false;
     if (parou || abaAtual !== 'painel') return;
     painelIniciado = true;
@@ -661,7 +665,7 @@ function textosDoHtml() {
       ping();
       carregarPainel();
       if (!ping.t) ping.t = setInterval(ping, 10000);
-      if (!carregarPainel.t) carregarPainel.t = setInterval(() => { carregarPainel(); }, 60000);
+      if (!carregarPainel.t) carregarPainel.t = setInterval(carregarPainel, 60000);
       Promise.all([recarregarConvites(true), recarregarFila()]).then(() => {
         if (parou || document.hidden || abaAtual !== 'painel') return;
         desenharConvites(); agendarAtualizacaoConvites(25000);
