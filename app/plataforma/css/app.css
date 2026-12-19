@@ -36,6 +36,17 @@ main::-webkit-scrollbar{display:none}
 .ciclo-aviso{display:flex;align-items:flex-start;gap:8px;margin:8px 0 0;font-size:14px;color:var(--coral-claro)}.ciclo-aviso.fica{color:var(--tx2)}.ciclo-aviso svg{flex:none;margin-top:2px}
 .miolo{padding:4px max(var(--margem),env(safe-area-inset-right,0px)) 28px max(var(--margem),env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:8px}
 .cartao{background:rgba(255,255,255,.06);border:1.5px solid rgba(201,194,255,.18);border-radius:16px;padding:13px 14px}
+.recuo-aviso{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;padding:14px 16px;border-inline-start:3px solid var(--lilas)}
+.recuo-texto{flex:1 1 260px}
+.recuo-legenda,.recuo-opcao>p{color:var(--lc);font-size:12px}
+.recuo-titulo{margin-top:3px;font-size:16px;font-weight:650;overflow-wrap:anywhere}
+.recuo-acoes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;flex:0 1 320px;width:100%}
+.recuo-opcao{display:grid;grid-template-rows:auto 1fr;gap:4px}
+.recuo-opcao .recuo-escolha{width:100%;padding:5px 9px;min-height:44px;font:650 13px/1.25 var(--corpo);text-transform:none;letter-spacing:0}
+.recuo-opcao .recuo-escolha.recuo-manter{background:var(--lc);border-color:var(--lc);color:var(--noite)}
+.recuo-opcao .recuo-escolha.recuo-voltar{background:transparent}
+.recuo-opcao .recuo-escolha:focus-visible{outline:2px solid var(--am);outline-offset:2px}
+
 .rot{margin:0 0 6px;font:10px var(--pixel);letter-spacing:.14em;color:var(--lc)}
 .forte{font-weight:600;font-size:15px}
 .fraco{font-size:12.5px;color:var(--tx2)}
