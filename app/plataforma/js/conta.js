@@ -2,7 +2,7 @@
 // token de uso único no fragmento do endereço (#entrar=…), o app o troca por uma sessão (função `conta`) e a guarda só neste
 // aparelho. O bot e o app se ligam por um botão: o app pede um código curto (função `vinculo`) e abre o Telegram com ele.
 // Tudo aqui é puro: o `fetch` e o armazenamento entram como argumento, para testar sem rede.
-import { BANCOS } from './banco.js?v=0bbff64';
+import { BANCOS } from './banco.js?v=73c28d0';
 
 const SESSAO = 'flipkin.sessao', QUAL = 'flipkin.banco', VINCULAR = 'flipkin.vincular';
 const LINGUAS = ['pt', 'en', 'es'];
@@ -72,15 +72,28 @@ export function guardarSessao(sessao, banco, armazem = globalThis.localStorage) 
 }
 export function esquecerSessao(armazem = globalThis.localStorage) { try { armazem.removeItem(SESSAO); } catch (e) { /* sem armazenamento: nada a apagar */ } }
 
-// O código do botão do bot espera a pessoa entrar: fica na aba até valer (sessionStorage, some ao fechar).
-export function guardarVincular(codigo, armazem = globalThis.sessionStorage) { try { armazem.setItem(VINCULAR, codigo); } catch (e) { /* sem armazenamento: a escolha vale só desta vez */ } }
-export function lerVincular(armazem = globalThis.sessionStorage) { try { const c = armazem.getItem(VINCULAR); return /^[0-9a-f]{24}$/.test(c || '') ? c : null; } catch (e) { return null; } }
-export function esquecerVincular(armazem = globalThis.sessionStorage) { try { armazem.removeItem(VINCULAR); } catch (e) { /* sem armazenamento: nada a apagar */ } }
+// O código do botão do bot espera a pessoa entrar: fica em localStorage com validade de 10 min (sobrevive a abrir o link de e-mail em outra aba, #2005).
+const VINCULAR_TTL_MS = 10 * 60 * 1000;
+const CARTUCHO_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+function extrairComValidade(bruto, regex, agora, ttlMs) {
+  if (!bruto) return { valor: null, limpar: false };
+  if (regex.test(bruto)) return { valor: bruto, limpar: false };   // legado sem envelope de validade
+  const p = JSON.parse(bruto);
+  if (!p || typeof p.v !== 'string' || !regex.test(p.v) || typeof p.ate !== 'number' || !Number.isFinite(p.ate) || p.ate <= 0 || agora > p.ate || p.ate > agora + ttlMs) return { valor: null, limpar: true };
+  return { valor: p.v, limpar: false };
+}
+export function guardarVincular(codigo, armazem = globalThis.localStorage, agora = Date.now()) { try { armazem.setItem(VINCULAR, JSON.stringify({ v: codigo, ate: agora + VINCULAR_TTL_MS })); } catch (e) { /* sem armazenamento: a escolha vale só desta vez */ } }
+export function lerVincular(armazem = globalThis.localStorage, agora = Date.now()) {
+  try { const r = extrairComValidade(armazem.getItem(VINCULAR), /^[0-9a-f]{24}$/, agora, VINCULAR_TTL_MS); if (r.limpar) armazem.removeItem(VINCULAR); return r.valor; } catch (e) { return null; }
+}
+export function esquecerVincular(armazem = globalThis.localStorage) { try { armazem.removeItem(VINCULAR); } catch (e) { /* sem armazenamento: nada a apagar */ } }
 
-// O link de cartucho (7 dias, 5 usos) também espera a pessoa entrar: fica na aba até valer.
-export function guardarCartucho(segredo, armazem = globalThis.sessionStorage) { try { armazem.setItem('flipkin.cartucho', segredo); } catch (e) { /* sem armazenamento: a escolha vale só desta vez */ } }
-export function lerCartucho(armazem = globalThis.sessionStorage) { try { const c = armazem.getItem('flipkin.cartucho'); return /^[0-9a-f]{64}$/.test(c || '') ? c : null; } catch (e) { return null; } }
-export function esquecerCartucho(armazem = globalThis.sessionStorage) { try { armazem.removeItem('flipkin.cartucho'); } catch (e) { /* sem armazenamento: nada a apagar */ } }
+// O link de cartucho (7 dias, 5 usos) também espera a pessoa entrar em localStorage com validade (#2005).
+export function guardarCartucho(segredo, armazem = globalThis.localStorage, agora = Date.now()) { try { armazem.setItem('flipkin.cartucho', JSON.stringify({ v: segredo, ate: agora + CARTUCHO_TTL_MS })); } catch (e) { /* sem armazenamento: a escolha vale só desta vez */ } }
+export function lerCartucho(armazem = globalThis.localStorage, agora = Date.now()) {
+  try { const r = extrairComValidade(armazem.getItem('flipkin.cartucho'), /^[0-9a-f]{64}$/, agora, CARTUCHO_TTL_MS); if (r.limpar) armazem.removeItem('flipkin.cartucho'); return r.valor; } catch (e) { return null; }
+}
+export function esquecerCartucho(armazem = globalThis.localStorage) { try { armazem.removeItem('flipkin.cartucho'); } catch (e) { /* sem armazenamento: nada a apagar */ } }
 
 async function chamar(banco, funcao, corpo, sessao, buscar, chave = null) {
   let r;
