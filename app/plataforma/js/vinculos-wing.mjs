@@ -3,9 +3,9 @@
 // lista do Wing e os vínculos atuais, e uma revisão desatualizada recebe 409.
 // A gravação em lote precisa validar unanimemente a edição, a posse e a revisão
 // no servidor. Só a resposta do servidor pode informar o estado sincronizado.
-import { t, num } from './textos.js?v=1cef1a1';
-import { esc } from './ui.js?v=1cef1a1';
-import { assinaturaReader } from '../marca/logo.mjs?v=1cef1a1';
+import { t, num } from './textos.js?v=6c551ae';
+import { esc } from './ui.js?v=6c551ae';
+import { assinaturaReader } from '../marca/logo.mjs?v=6c551ae';
 
 const titulo = (chave, vars) => esc(t('app.vinculos_wing.' + chave, vars));
 const inteiro = (n) => Number.isInteger(n) && n > 0;
@@ -94,7 +94,7 @@ export function folhaVinculosWing({ tela, inventario, livro, arquivo, fila = [],
       corpo = `<p>${titulo('prontos', { n: num(emLote.length) })}</p>` +
         lista(emLote.map(({ livro: l, arquivo: f }) => `<li>${detalhe(l)}<small>${titulo('resumo_paginas', { wing: paginas(f), ficha: paginas(l) })}</small></li>`)) +
         (revisar.length ? `<p><b>${titulo('continuam_revisao')}</b></p>${lista(revisar.map((l) => `<li>${detalhe(l)}</li>`))}` : '') +
-        `<p>${titulo('preservado')}</p>`;
+        `<p>${titulo('preservado')}</p><p>${titulo('minutos_guardados')}</p>`;
       acoes = controles(botao('pendentes', 'voltar', 'sec', '', ocupada), botao('salvar_lote', ocupada ? 'salvando' : 'confirmar_lote', '', '', ocupada || !emLote.length));
       break;
     }
@@ -121,6 +121,7 @@ export function folhaVinculosWing({ tela, inventario, livro, arquivo, fila = [],
         <div class="wing-comparar"><div><small>${titulo('no_wing')}</small>${detalhe(arquivo)}<b>${paginas(arquivo)}</b><small>${titulo('estimativa')}</small></div><div><small>${titulo('na_ficha')}</small><b>${paginas(livro)}</b><small>${titulo(livro.edicao_validada ? 'validada' : 'cadastrada')}</small></div></div>
         ${troca ? `<p>${titulo('troca_aviso', { anterior: livro.vinculo.titulo, novo: arquivo.titulo })}</p>` : ''}
         <p>${titulo('preservado')}</p>
+        <p>${titulo('minutos_guardados')}</p>
         <details><summary>${titulo('motivo_paginas')}</summary><p>${titulo('paginas_explicacao')}</p></details>`;
       const acao = !troca && livro.vinculo ? 'substituir' : 'salvar';
       acoes = controles(botao(troca ? 'revise' : 'escolher', 'voltar', 'sec', '', ocupada),
