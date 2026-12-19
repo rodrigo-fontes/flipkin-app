@@ -1,8 +1,8 @@
-import { t, linguaAtual } from './textos.js?v=599086f';
-import { urlPolitica } from './aviso_politica.mjs?v=599086f';
-import { esc } from './ui.js?v=599086f';
-import { campoCodigoHtml, normalizarCodigo } from './campo_codigo.mjs?v=599086f';
-import { assinaturaReader } from '../marca/logo.mjs?v=599086f';
+import { t, linguaAtual } from './textos.js?v=e1e3618';
+import { urlPolitica } from './aviso_politica.mjs?v=e1e3618';
+import { esc } from './ui.js?v=e1e3618';
+import { campoCodigoHtml, normalizarCodigo } from './campo_codigo.mjs?v=e1e3618';
+import { assinaturaReader } from '../marca/logo.mjs?v=e1e3618';
 
 const texto = (chave) => t('app.pareamento.' + chave);
 const codigoValido = /^[ACDEFGHJKMNPQRTUWXY23456789]{8}$/;
@@ -32,8 +32,8 @@ export function novoAparelhoConectado(ativos, anteriores, nome) {
     !anteriores.some((anterior) => anterior.aparelho_id === aparelho.aparelho_id && anterior.pareado_em === aparelho.pareado_em)) || null;
 }
 
-function botao(chave, acao, discreto = false, primario = false) {
-  return `<button type="button" class="btn${discreto ? ' discreto' : ''}${primario ? ' pri' : ''}" data-acao="${acao}">${esc(texto(chave))}</button>`;
+function botao(chave, acao, discreto = false, primario = false, desativado = false) {
+  return `<button type="button" class="btn${discreto ? ' discreto' : ''}${primario ? ' pri' : ''}" data-acao="${acao}"${desativado ? ' disabled' : ''}>${esc(texto(chave))}</button>`;
 }
 
 // Passo em andamento (1 a 4); 5 = tudo feito. A sessão expirada não mostra passos.
@@ -64,15 +64,21 @@ export function telaPareamentoWing(estado, icone) {
   if (s.etapa === 'sessao') return cartao('abrir', `<p class="fraco">${esc(texto('sessao'))}</p><div class="aj-botoes">${volta}</div>`, false, false);
   if (s.etapa === 'conferido') return cartao('confirmar', `<p class="fraco">${esc(texto('conferir_nome'))}</p>
     ${aparelho(s.nome)}<p class="fraco">${esc(texto('conta'))}</p>
-    ${s.substituicao ? `<p class="wing-aviso" role="alert"><span class="wing-x" aria-hidden="true">!</span><span>${esc(nomeAparelhoExibido(s.substituicao))}</span></p>` : ''}
+    ${s.substituicao ? `<p class="wing-aviso" role="alert"><span class="wing-x" aria-hidden="true">!</span><span>${esc(t('app.pareamento.substituir', { nome: nomeAparelhoExibido(s.substituicao) }))}</span></p>` : ''}
     <div class="aj-botoes">${s.busy ? '' : botao('conectar', 'wing_confirmar', false, true)}${s.busy ? '' : botao('voltar_codigo', 'wing_codigo', true)}</div>`);
   if (s.etapa === 'confirmado') return cartao('meu_aparelho', `${aparelho(s.nome)}
     <p class="fraco">${esc(texto('concluir_wing'))}</p>
     ${aguardando ? `<div class="wing-aguarda" role="status"><span class="wing-ping" aria-hidden="true"></span><div><b>${esc(texto('aguardando'))}</b><p class="fraco">${esc(texto('aguardando_wing'))}</p></div></div>` : ''}
     <div class="aj-botoes">${s.busy ? '' : botao('atualizar', 'wing_atualizar', false, true)}${volta}</div>`);
-  if (s.etapa === 'conectado') return cartao('meu_aparelho', `${aparelho(s.nome)}
+  if (s.etapa === 'conectado') {
+    const confirmacao = s.confirmandoDesconectar
+      ? `<p class="wing-aviso" role="alert"><span class="wing-x" aria-hidden="true">!</span><span>${esc(t('app.pareamento.desconectar_aviso', { nome: nomeAparelhoExibido(s.nome) ?? '' }))}</span></p>
+    <div class="aj-botoes">${s.busy ? botao('desconectando', 'wing_desconectar_confirmar', false, true, true) : botao('desconectar_confirmar', 'wing_desconectar_confirmar', false, true)}${botao('desconectar_cancelar', 'wing_desconectar_cancelar', true, false, !!s.busy)}</div>`
+      : `<div class="aj-botoes">${botao('outro', 'wing_codigo', false, true)}${s.aparelhoId ? botao('desconectar', 'wing_desconectar_abrir', true) : ''}${volta}</div>`;
+    return cartao('meu_aparelho', `${aparelho(s.nome)}
     <p class="fraco">${esc(texto('sincronizar'))}</p>
-    <div class="aj-botoes">${botao('outro', 'wing_codigo', false, true)}${volta}</div>`, true);
+    ${confirmacao}`, true);
+  }
   const n = normalizarCodigoWing(s.codigo).length;
   return cartao('abrir', `<p class="fraco">${esc(texto('instrucoes'))}</p>
     <form class="wing-form" data-acao-form="wing_conferir">
