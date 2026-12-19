@@ -2278,3 +2278,20 @@ li.feito>.wing-n{background:var(--vd);color:var(--noite)}
 /* Aviso da política (#1943): título, [?] e X na mesma linha; áreas de toque de 44 px; botões lado a lado ou em duas linhas */
 .ap-cab{display:flex;align-items:center;gap:8px}.ap-cab h2{flex:1;margin:0}.ap-cab .as-ajuda{width:44px;height:44px}.ap-cab .btn.sm{width:44px;padding:0;font-size:28px;line-height:1}
 #folha .aj-botoes>.btn{flex:1 1 140px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+/* Livro terminado no Reader (#1957): lista do aviso, ritual em 3 passos e festa (emblema + confete de 1,5 s, só cores da marca) */
+.cr-lista{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.cr-linha{display:flex;flex-direction:column;gap:6px}.cr-tit{font-weight:700;overflow-wrap:anywhere}
+.cr-linha .aj-botoes>.btn,.cr-ritual .btn,#folha .cr-linha .btn.sm{min-height:44px;min-width:44px}
+.cr-ritual{display:flex;flex-direction:column;gap:6px;position:relative}.cr-ritual h2{margin:0;font-size:1.05rem;overflow-wrap:anywhere}.cr-ritual p{margin:0}
+.cr-festa{align-self:center;height:56px}.cr-festa:empty{display:none}
+.cr-campo{width:100%;min-height:44px;box-sizing:border-box;font:inherit;border-radius:10px;padding:8px 10px}
+.cr-msg{min-height:1.2em;color:var(--coral-claro);font-size:.9rem}
+.cr-confete{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.cr-confete i{position:absolute;top:-8px;left:calc(var(--i)*7%);width:7px;height:11px;border-radius:2px;opacity:0;background:var(--am)}
+.cr-confete i:nth-child(4n+1){background:var(--coral)}.cr-confete i:nth-child(4n+2){background:var(--lilas)}.cr-confete i:nth-child(4n+3){background:var(--az)}
+@media (prefers-reduced-motion:no-preference){
+  .cr-festa svg{animation:as-pula 1.6s steps(6) 1}
+  .cr-confete i{animation:cr-cai 1.5s ease-in calc(var(--i)*40ms) 1 both}
+  @keyframes cr-cai{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(60vh) rotate(540deg)}}
+}
+@media (prefers-reduced-motion:reduce){.cr-confete{display:none}.cr-festa svg{animation:none}}

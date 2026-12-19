@@ -1,9 +1,9 @@
 // FlipKin · pedido de revisão pela moderação do país do autor e da capa (Issue #907). Módulo próprio: telas.js e app.js passam de 150 KB.
 // O dado automático fica; quem reclama cria um pedido pendente e vê "em revisão" até o administrador decidir.
-import { t } from './textos.js?v=e5d6fdf';
-import { esc } from './ui.js?v=e5d6fdf';
-import { revisaoDoBanco } from './banco.js?v=e5d6fdf';
-import { PADRAO } from './recursos.mjs?v=e5d6fdf';
+import { t } from './textos.js?v=b568c83';
+import { esc } from './ui.js?v=b568c83';
+import { revisaoDoBanco } from './banco.js?v=b568c83';
+import { PADRAO } from './recursos.mjs?v=b568c83';
 
 const chave = (livro, tipo) => livro + ':' + tipo;
 // Estado da pessoa: pendentes { 'livro:tipo': true } e a última mensagem { livro, tipo, ok, texto }.

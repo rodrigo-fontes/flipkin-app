@@ -1,4 +1,4 @@
-import { divergente, pendentesWing, sugeridosWing } from './vinculos-wing.mjs?v=e5d6fdf';
+import { divergente, pendentesWing, sugeridosWing } from './vinculos-wing.mjs?v=b568c83';
 
 export function criarFluxoVinculosWing({ inventario, salvar, atualizar, mostrar, verLivro, aberta }) {
   let estado;
