@@ -1,8 +1,8 @@
 // FlipKin · moderação: bloquear e desbloquear o ENVIO de cartuchos de uma conta (Issue #1758). Só marca manual do dono, reversível.
 // A pessoa continua entrando, vendo, exportando e apagando os dados; nada aqui avisa a pessoa. Bloco próprio (#envio-raiz).
-import { painelAdmin } from './banco.js?v=32d70db';
-import { esc, dataHora } from './admin_vis.mjs?v=32d70db';
-import { t } from './textos.js?v=32d70db';
+import { painelAdmin } from './banco.js?v=e1c62dc';
+import { esc, dataHora } from './admin_vis.mjs?v=e1c62dc';
+import { t } from './textos.js?v=e1c62dc';
 
 export const TETO_NOTA = 280;
 export const E = { bloqueados: {}, alvo: null, aviso: null, fazendo: false, aoMudar: () => {} };   // alvo = { pessoa, nome, modo: 'bloquear' | 'desbloquear' }
