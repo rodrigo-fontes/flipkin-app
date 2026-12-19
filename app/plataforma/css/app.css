@@ -319,7 +319,6 @@ textarea.lcdin{height:auto;padding:10px 12px;resize:vertical}
 /* ---------- peças novas da web e do celular ---------- */
 .par{display:contents}
 .grade4{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.soweb .link-web{margin-top:8px;font:11px var(--pixel);letter-spacing:.06em;color:var(--lc)}
 .tabela{overflow-x:auto;border-radius:16px;border:1.5px solid rgba(201,194,255,.18);background:rgba(255,255,255,.04)}
 .tabela table{width:100%;border-collapse:collapse;font-size:13.5px}
 .tabela th{position:sticky;top:0;background:#24205a;text-align:left;padding:0}

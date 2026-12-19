@@ -2,7 +2,7 @@
 // token de uso único no fragmento do endereço (#entrar=…), o app o troca por uma sessão (função `conta`) e a guarda só neste
 // aparelho. O bot e o app se ligam por um botão: o app pede um código curto (função `vinculo`) e abre o Telegram com ele.
 // Tudo aqui é puro: o `fetch` e o armazenamento entram como argumento, para testar sem rede.
-import { BANCOS } from './banco.js?v=6c551ae';
+import { BANCOS } from './banco.js?v=32d70db';
 
 const SESSAO = 'flipkin.sessao', QUAL = 'flipkin.banco', VINCULAR = 'flipkin.vincular';
 const LINGUAS = ['pt', 'en', 'es'];
@@ -115,9 +115,7 @@ export async function entrarComSenha({ email, senha, banco }, buscar = globalThi
 export const cadastrarComSenha = ({ email, senha, lingua, banco }, buscar = globalThis.fetch) => chamar(banco || 'teste', 'conta', { acao: 'cadastrar_senha', email: String(email || '').trim(), senha, lingua: lingua || 'pt' }, null, buscar).then(() => true);
 // "Não fui eu" (#1727): encerra todas as sessões da conta e manda um link novo de senha ao e-mail dela.
 export const naoFuiEu = ({ token, banco, lingua }, buscar = globalThis.fetch) => chamar(banco || 'teste', 'conta', { acao: 'senha_nao_fui', token, lingua: lingua || 'pt' }, null, buscar).then(() => true);
-// 1. A pessoa digita o e-mail: o link vai por e-mail. A resposta é sempre a mesma (não diz se a conta existe).
-export const pedirLink = (email, lingua, banco = 'teste', buscar = globalThis.fetch) => chamar(banco, 'conta', { acao: 'entrar', email: String(email || '').trim(), lingua }, null, buscar).then(() => true);
-// 2. Ela toca no link: o app troca o token por uma sessão. Devolve { acesso, pessoa } (pessoa null = ainda falta o cadastro).
+// Ela toca no link: o app troca o token por uma sessão. Devolve { acesso, pessoa } (pessoa null = ainda falta o cadastro).
 export async function verificarLink({ token, tipo, banco }, buscar = globalThis.fetch, armazem = globalThis.localStorage) {
   const d = await chamar(banco || 'teste', 'conta', { acao: 'verificar', token, tipo }, null, buscar);
   return { acesso: guardarSessao(d.sessao, banco || 'teste', armazem), pessoa: d.pessoa };
