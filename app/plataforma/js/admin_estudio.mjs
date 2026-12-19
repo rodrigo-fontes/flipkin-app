@@ -2,8 +2,8 @@
 // Implementa o estúdio aprovado (6 formatos, 9 presets, Console real do app, 4 LCDs, fundos do Press Kit e Manual,
 // upload de foto + overlay, 21 marcas transparentes, validador WCAG, rascunho em localStorage e URL editável)
 // + integração autenticada com a rota admin `release_ia` (_shared/gemini.ts).
-import { COR } from './admin_presskit.mjs?v=87baad1';
-import { esc } from './admin_vis.mjs?v=87baad1';
+import { COR } from './admin_presskit.mjs?v=d070ef3';
+import { esc } from './admin_vis.mjs?v=d070ef3';
 
 const STORAGE_KEY = 'flipkin_admin_estudio_rascunho_v1';
 const BASE_PK = '../../docs/press-kit/';
