@@ -2,11 +2,13 @@
 // Implementa o estúdio aprovado (6 formatos, 9 presets, Console real do app, 4 LCDs, fundos do Press Kit e Manual,
 // upload de foto + overlay, 21 marcas transparentes, validador WCAG, rascunho em localStorage e URL editável)
 // + integração autenticada com a rota admin `release_ia` (_shared/gemini.ts).
-import { COR } from './admin_presskit.mjs?v=a53949b';
-import { esc } from './admin_vis.mjs?v=a53949b';
+import { COR } from './admin_presskit.mjs?v=5ff9c2e';
+import { esc } from './admin_vis.mjs?v=5ff9c2e';
 
 const STORAGE_KEY = 'flipkin_admin_estudio_rascunho_v1';
 const BASE_PK = '../../docs/press-kit/';
+// Um listener de click delegado por raiz (#2047): a montagem substitui o da montagem anterior.
+const CLIQUES_ESTUDIO = new WeakMap();
 
 export const FORMATOS = {
   '4x5':   { w: 1080, h: 1350, rot: 'Feed 4:5' },
@@ -865,6 +867,12 @@ export function desenharCardNoCanvas(cv, st, imgCache, fotoUpload) {
 }
 
 export function montarEstudioERelease(raiz, { pedirReleaseIA, onIrParaEstudio } = {}) {
+  // A raiz (#marca-raiz) sobrevive às trocas de aba e de sub-aba, mas cada montagem tem estado
+  // próprio: remove o listener da montagem anterior, mesmo quando esta montagem não tem estúdio
+  // na tela — senão o listener morto fica pendurado ou se acumula (#2047).
+  const cliqueAnterior = CLIQUES_ESTUDIO.get(raiz);
+  if (cliqueAnterior) { raiz.removeEventListener('click', cliqueAnterior); CLIQUES_ESTUDIO.delete(raiz); }
+
   const imgCache = new Map();
   let fotoUpload = null;
   const st = criarEstadoEstudioPadrao();
@@ -1057,7 +1065,7 @@ export function montarEstudioERelease(raiz, { pedirReleaseIA, onIrParaEstudio } 
       };
     }
 
-    raiz.addEventListener('click', (e) => {
+    const aoClicarEstudio = (e) => {
       const btnBg = e.target.closest('[data-bg-tipo]');
       if (btnBg) { st.bgTipo = btnBg.dataset.bgTipo; syncControlesEstudio(); desenharEstudio(); return; }
       const btnSeg = e.target.closest('[data-seg]');
@@ -1066,7 +1074,9 @@ export function montarEstudioERelease(raiz, { pedirReleaseIA, onIrParaEstudio } 
       if (card) { st.bgTipo = 'galeria'; st.bgPreset = card.dataset.bgPreset; syncControlesEstudio(); desenharEstudio(); return; }
       const sw = e.target.closest('[data-sw-key]');
       if (sw) { st[sw.dataset.swKey] = sw.dataset.swHex; syncControlesEstudio(); desenharEstudio(); }
-    });
+    };
+    CLIQUES_ESTUDIO.set(raiz, aoClicarEstudio);
+    raiz.addEventListener('click', aoClicarEstudio);
 
     syncControlesEstudio();
     desenharEstudio();
