@@ -1,8 +1,8 @@
 // Resumo de Números e Retrospectiva no celular (#1633): um número principal, duas linhas de total e a nota de que o
 // completo fica no computador. Usa os mesmos números do desktop; telas.js passa os dados (sem import circular).
-import { t, num, data } from './textos.js?v=5ff9c2e';
-import { esc } from './ui.js?v=5ff9c2e';
-import { corpoEstatisticas, comparacao } from './estatisticas_tela.mjs?v=5ff9c2e';
+import { t, num, data } from './textos.js?v=1cef1a1';
+import { esc } from './ui.js?v=1cef1a1';
+import { corpoEstatisticas, comparacao } from './estatisticas_tela.mjs?v=1cef1a1';
 
 // d: os mesmos dados de corpoEstatisticas; v: idem
 export function resumoEstatisticas(d, v) {

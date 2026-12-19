@@ -1,6 +1,6 @@
-// FlipKin · capas no aparelho (Issue #759). Service worker SÓ para imagens de capa: guarda no próprio aparelho da pessoa as capas
-// do Open Library e do Google Livros que a estante mostra, para não baixá-las toda hora. Não guarda páginas, scripts nem dados do
-// app (nada de versão antiga presa) e nada vai para o nosso servidor (a licença das capas é de terceiros, #150).
+// FlipKin · capas e arquivos versionados no aparelho (Issues #759 e seguintes). Guarda no aparelho da pessoa as capas
+// do Open Library e do Google Livros que a estante mostra, e os CSS, scripts, fontes e JSON pedidos com `?v=`.
+// Não guarda páginas nem dados do app. As capas não vão para o nosso servidor (a licença é de terceiros, #150).
 // Regras: cache primeiro enquanto a cópia tem menos de 30 dias; passou disso, baixa de novo (e, se a rede falhar, usa a cópia velha);
 // no máximo 150 capas (sai a mais antiga); só entra o que o site deixa ler (CORS) e respondeu bem, então capa que não existe nunca fica guardada.
 const CACHE = 'fk-capas-v1';
