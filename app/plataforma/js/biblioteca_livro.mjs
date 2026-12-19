@@ -1,9 +1,9 @@
 // FlipKin · a Estante é da pessoa e não depende de roteiro (Issue #1434): "Adicionar livro" na própria Estante (busca, ISBN ou na mão, com autor e
 // páginas) e "Remover da biblioteca" na ficha do livro, com a confirmação do que some. Só com conta (banco). O livro adicionado aqui é avulso.
-import { t, num } from './textos.js?v=d070ef3';
-import { esc } from './ui.js?v=d070ef3';
-import { corDe } from './telas.js?v=d070ef3';
-import * as D from './dados.js?v=d070ef3';
+import { t, num } from './textos.js?v=467edce';
+import { esc } from './ui.js?v=467edce';
+import { corDe } from './telas.js?v=467edce';
+import * as D from './dados.js?v=467edce';
 
 const PAG_MAX = 20000;
 const campo = (c, rot, v, extra = '') => `<label class="campo"><span class="rot">${esc(t('app.novo.' + rot))}</span><input class="lcdin" data-campo="bib_${esc(c)}" ${extra} value="${esc(v || '')}"></label>`;
@@ -12,15 +12,19 @@ const campo = (c, rot, v, extra = '') => `<label class="campo"><span class="rot"
 export function adicionarFolha(b) {
   const a = b.achar || {}, q = b.busca.trim(), m = a.manual;
   const faltas = m && m.avisarDadosFaltantes ? [!m.autor && 'add_sem_autor', !m.paginas && 'add_sem_pag'].filter(Boolean) : [];
-  const manual = m ? `${faltas.length ? `<p class="fraco" role="status">${esc(faltas.map((k) => t('app.novo.' + k)).join(' · '))}</p>` : ''}${campo('titulo', 'add_nome', m.titulo, 'maxlength="200"')}${campo('autor', 'add_autor', m.autor, 'maxlength="120"')}${campo('paginas', 'add_paginas', m.paginas, 'inputmode="numeric"')}
-    <div class="linha" style="gap:8px"><button class="btn sm sec" data-acao="bib_manual_add">${esc(t('app.novo.add_adicionar'))}</button><button class="btn discreto sm" data-acao="bib_manual_fechar">${esc(t('app.novo.add_cancelar'))}</button></div>`
-    : `<div class="linha" style="gap:8px;flex-wrap:wrap"><button class="btn sm sec" data-acao="bib_buscar" ${q.length < 2 || a.carregando ? 'disabled' : ''}>${esc(t(a.carregando ? 'app.novo.add_buscando' : 'app.novo.add_buscar'))}</button><button class="btn sec sm" data-acao="bib_manual">${esc(t('app.novo.add_manual'))}</button></div>`;
+  const manual = m ? `<section class="bib-modo wing-tom-lilas"><h3>${esc(t('app.biblioteca.add_manual_titulo'))}</h3>
+    ${faltas.length ? `<p class="fraco" role="status">${esc(faltas.map((k) => t('app.novo.' + k)).join(' · '))}</p>` : ''}
+    <div class="bib-manual">${campo('titulo', 'add_nome', m.titulo, 'maxlength="200"')}${campo('autor', 'add_autor', m.autor, 'maxlength="120"')}${campo('paginas', 'add_paginas', m.paginas, 'inputmode="numeric"')}</div>
+    <div class="wing-acoes"><button class="btn discreto" data-acao="bib_manual_fechar">${esc(t('app.novo.add_cancelar'))}</button><button class="btn pri" data-acao="bib_manual_add">${esc(t('app.novo.add_adicionar'))}</button></div></section>` : '';
   const item = (c, i) => `<div class="item"><span class="lombada" style="background:${esc(corDe(c.isbn13 || c.titulo))}"></span><span style="flex:1;min-width:0"><b>${esc(c.titulo)}</b><br><span class="fraco">${esc([c.autor || t('app.novo.add_sem_autor'), c.paginas > 0 ? t('app.novo.add_pag', { n: num(c.paginas) }) : t('app.novo.add_sem_pag')].join(' · '))}</span></span><button class="btn sm sec" data-acao="bib_add" data-arg="${esc(i)}">${esc(t('app.novo.add_adicionar'))}</button></div>`;
   const lista = Array.isArray(a.lista) && !m ? (a.lista.length ? a.lista.map(item).join('') : `<p class="fraco">${esc(t('app.novo.add_nada'))}</p>`) : '';
-  return `<h2>${esc(t('app.biblioteca.add_titulo'))}</h2><p class="fraco">${esc(t('app.biblioteca.add_texto'))}</p>
-    <label class="busca"><input data-campo="bib_busca" aria-label="${esc(t('app.novo.buscar'))}" placeholder="${esc(t('app.novo.buscar'))}" value="${esc(b.busca)}" maxlength="200" autocomplete="off"></label>
-    ${manual}${a.erro && !m ? `<p class="fraco">${esc(t('app.novo.add_erro'))}</p>` : ''}${lista}
-    <button class="btn cheio discreto" data-acao="fechar">${esc(t('app.novo.add_pronto'))}</button>`;
+  return `<section class="bib-adicionar"><h2>${esc(t('app.biblioteca.add_titulo'))}</h2><p class="wing-lead">${esc(t('app.biblioteca.add_texto'))}</p>
+    <section class="bib-modo wing-tom-azul" ${m ? 'hidden' : ''} aria-busy="${!!a.carregando}"><h3>${esc(t('app.biblioteca.add_busca_titulo'))}</h3>
+    <div class="bib-busca-acoes"><label class="busca"><input data-campo="bib_busca" aria-label="${esc(t('app.biblioteca.add_busca_campo'))}" placeholder="${esc(t('app.biblioteca.add_busca_campo'))}" value="${esc(b.busca)}" maxlength="200" autocomplete="off"></label>
+    <button class="btn pri" data-acao="bib_buscar" ${q.length < 2 || a.carregando ? 'disabled' : ''}>${esc(t(a.carregando ? 'app.novo.add_buscando' : 'app.novo.add_buscar'))}</button></div>
+    ${a.erro && !m ? `<p class="fraco" role="alert">${esc(t('app.novo.add_erro'))}</p>` : ''}${lista}
+    </section>${manual}
+    ${m ? '' : `<div class="wing-acoes"><button class="btn discreto" data-acao="fechar">${esc(t('app.novo.add_pronto'))}</button><button class="btn sec" data-acao="bib_manual">${esc(t('app.novo.add_manual'))}</button></div>`}</section>`;
 }
 
 // O que some junto com o livro: leituras (sessões registradas), notas e citações.
@@ -68,8 +72,8 @@ export function criarBiblioteca(x) {
       catch (e) { b.achar = { carregando: false, lista: null, manual: null, erro: true }; }
       if (x.V.bib === b) mostrar();
     },
-    bib_manual: () => { const b = x.V.bib; if (!b) return; b.achar = { ...(b.achar || {}), carregando: false, manual: { titulo: b.busca.trim(), autor: '', paginas: '', isbn13: '', avisarDadosFaltantes: b.achar?.lista?.length === 0 } }; mostrar(); },
-    bib_manual_fechar: () => { const b = x.V.bib; if (b && b.achar) { b.achar.manual = null; mostrar(); } },
+    bib_manual: () => { const b = x.V.bib; if (!b) return; b.achar = { ...(b.achar || {}), carregando: false, manual: { titulo: b.busca.trim(), autor: '', paginas: '', isbn13: '', avisarDadosFaltantes: b.achar?.lista?.length === 0 } }; mostrar({ c: 'bib_titulo', p: b.achar.manual.titulo.length }); },
+    bib_manual_fechar: () => { const b = x.V.bib; if (b && b.achar) { b.achar.manual = null; mostrar({ c: 'bib_busca', p: b.busca.length }); } },
     bib_manual_add: () => { const b = x.V.bib; if (b && b.achar && b.achar.manual) gravar(b.achar.manual); },
     bib_add: (a) => {
       const b = x.V.bib, c = b && b.achar && b.achar.lista && b.achar.lista[+a]; if (!c) return;

@@ -15,6 +15,7 @@ export const JANELAS = {
   lixeira: [{ sel: '#folha .cartao, #folha h2 + p', k: 'lista' }, { sel: '#folha [data-acao="lixeira_restaurar"]', k: 'restaurar' }, { sel: '#folha [data-acao="lixeira_apagar_abrir"]', k: 'apagar' }],
   lixeira_apagar: [{ sel: '#folha [data-campo="lx_palavra"]', k: 'palavra' }, { sel: '#folha [data-acao="lixeira_apagar_ok"]', k: 'apagar' }, { sel: '#folha [data-acao="lixeira_ver"]', k: 'cancelar' }],
   biblioteca_adicionar: [{ sel: '#folha [data-campo="bib_busca"]', k: 'busca' }, { sel: '#folha [data-acao="bib_manual"]', k: 'manual' }, { sel: '#folha [data-acao="bib_add"], #folha [data-acao="bib_manual_add"]', k: 'adicionar' }],
+  wing_vinculos: [{ sel: '#folha [data-wing-tour="inicio"]', k: 'inicio' }, { sel: '#folha [data-wing-tour="modos"]', k: 'modos' }, { sel: '#folha [data-wing-tour="livros"]', k: 'livros' }],
   biblioteca_remover: [{ sel: '#folha [role="alert"]', k: 'aviso' }, { sel: '#folha [data-acao="bib_remover_ok"]', k: 'remover' }, { sel: '#folha [data-acao="fechar"]', k: 'cancelar' }],
   meta_ano: [{ sel: '#folha .seg.periodos', k: 'abas' }, { sel: '#folha [data-campo="ma_valor"]', k: 'valor' }, { sel: '#folha [data-acao="ma_salvar"]', k: 'salvar' }],
   tirar: [{ sel: '#folha h2 + p', k: 'aviso' }, { sel: '#folha [data-acao="tirar_sim"]', k: 'tirar' }, { sel: '#folha [data-acao="fechar"]', k: 'manter' }],
@@ -26,7 +27,7 @@ export const JANELAS = {
 // Que janela é esta folha, pelo que ela mostra.
 const MARCAS = { registro: '.reg-campos, .reg-livros', citacao_opcoes: '.cit-opc', nova_nota: '.ed-caixa', cartucho_enviar: '[data-acao="cart_enviar"]', importar: '#arquivoImportar',
   ficha_livro: '[data-ficha]', lixeira: '[data-janela="lixeira"]', lixeira_apagar: '[data-campo="lx_palavra"]', biblioteca_adicionar: '[data-campo="bib_busca"]', biblioteca_remover: '[data-acao="bib_remover_ok"]', meta_ano: '[data-campo="ma_valor"]',
-  tirar: '[data-acao="tirar_sim"]', licencas: '[data-janela="licencas"]', privacidade: '[data-janela="privacidade"]', aceite: '[data-acao="aceite_confirmar"]', instalar: '[data-acao="instalar_ok"]' };
+  wing_vinculos: '[data-wing-tela="pendentes"]', tirar: '[data-acao="tirar_sim"]', licencas: '[data-janela="licencas"]', privacidade: '[data-janela="privacidade"]', aceite: '[data-acao="aceite_confirmar"]', instalar: '[data-acao="instalar_ok"]' };
 export const janelaDaFolha = (doc = document) => { const f = doc.querySelector('#folha'); if (!f) return null; for (const [id, s] of Object.entries(MARCAS)) if (f.querySelector(s)) return id; return null; };
 
 const lerTudo = (arm) => { try { return JSON.parse(arm.getItem(CHAVE)) || {}; } catch (e) { return {}; } };

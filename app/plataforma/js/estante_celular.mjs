@@ -1,6 +1,6 @@
 // FlipKin · Estante no celular (#1631): busca com "+", seletor de filtro de uma linha e legenda das capas. No computador a tela não muda.
-import { t, num } from './textos.js?v=d070ef3';
-import { esc } from './ui.js?v=d070ef3';
+import { t, num } from './textos.js?v=467edce';
+import { esc } from './ui.js?v=467edce';
 
 // #1690: o contorno amarelo da busca só aparece quando a pessoa usa o teclado (Tab/setas); clique ou toque o desligam.
 if (typeof document !== 'undefined') {
@@ -14,7 +14,7 @@ export const FILTROS_ESTANTE = ['todos', 'lido', 'lendo', 'a_ler', 'abandonado',
 // Busca e "+" na mesma linha; o "+" só existe com conta (é o que abre "Adicionar livro").
 export function buscaComMais({ busca, iconeBusca, iconeMais, comConta }) {
   return `<div class="est-busca-linha"><label class="busca">${iconeBusca}<input data-campo="busca" aria-label="${esc(t('app.estante.buscar'))}" placeholder="${esc(t('app.estante.buscar'))}" value="${esc(busca)}" autocomplete="off"></label>`
-    + (comConta ? `<button type="button" class="est-mais" data-acao="bib_abrir" aria-label="${esc(t('app.biblioteca.adicionar'))}">${iconeMais}</button>` : '') + '</div>';
+    + (comConta ? `<button type="button" class="est-mais" data-acao="bib_abrir" aria-label="${esc(t('app.biblioteca.adicionar'))}">${iconeMais}<span>${esc(t('app.novo.add_adicionar'))}</span></button>` : '') + '</div>';
 }
 
 // Chips de situação (#1699): grade de 3 por 2 no celular e uma linha de 6 na web; rótulo completo, contagem e aria com a contagem.
