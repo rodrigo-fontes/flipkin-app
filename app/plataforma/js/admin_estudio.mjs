@@ -2,8 +2,8 @@
 // Implementa o estúdio aprovado (6 formatos, 9 presets, Console real do app, 4 LCDs, fundos do Press Kit e Manual,
 // upload de foto + overlay, 21 marcas transparentes, validador WCAG, rascunho em localStorage e URL editável)
 // + integração autenticada com a rota admin `release_ia` (_shared/gemini.ts).
-import { COR } from './admin_presskit.mjs?v=7f7ff21';
-import { esc } from './admin_vis.mjs?v=7f7ff21';
+import { COR } from './admin_presskit.mjs?v=3edd379';
+import { esc } from './admin_vis.mjs?v=3edd379';
 
 const STORAGE_KEY = 'flipkin_admin_estudio_rascunho_v1';
 const BASE_PK = '../../docs/press-kit/';
@@ -76,13 +76,13 @@ export const MARCAS_ESTUDIO = [
 
 export const EXEMPLOS_RELEASE = {
   wing: {
-    versao: 'NOVIDADE · FLIPKIN WING',
-    notas: '- Novo FlipKin Wing: leitor dedicado que sincroniza páginas automaticamente com o app\n- Modo leitura noturna confortável e bateria de semanas\n- Registro de progresso e citações sem precisar abrir o celular\n- Companheira virtual opcional reage ao seu ritmo sem culpa',
+    versao: 'NOVIDADE · FLIPKIN READER',
+    notas: '- Novo FlipKin Reader: leitor dedicado que sincroniza páginas automaticamente com o app\n- Modo leitura noturna confortável e bateria de semanas\n- Registro de progresso e citações sem precisar abrir o celular\n- Companheira virtual opcional reage ao seu ritmo sem culpa',
     titulo: 'Seu console de leitura dedicado chegou.',
-    subtitulo: 'FlipKin Wing sincroniza páginas e citações automaticamente, com leveza e zero distrações.',
-    instagram: 'Chegou o FlipKin Wing: a experiência do FlipKin agora em um leitor dedicado para você mergulhar nos livros sem distrações.\n\nO que muda na sua leitura:\n• Páginas sincronizadas automaticamente com o app e Telegram\n• Conforto visual para ler de dia ou à noite\n• Citações e progresso salvos no seu ritmo, sem culpa\n\nLeia e estude mais, se divertindo. Conheça em flipkin.com.br',
-    telegram: 'Novidade no FlipKin: chegou o FlipKin Wing!\n\nAgora você pode ler com zero distrações e sincronizar suas páginas direto com o app e o bot do Telegram.\n\n• Progresso automático no seu ritmo\n• Citações salvas em segundos\n• Companheira virtual opcional celebrando cada página\n\nSaiba mais em flipkin.com.br',
-    nota_curta: 'Chegou o FlipKin Wing: leitura dedicada sem distrações, com páginas e citações sincronizadas automaticamente ao app e ao Telegram. Seu ritmo, sua constância. flipkin.com.br',
+    subtitulo: 'FlipKin Reader sincroniza páginas e citações automaticamente, com leveza e zero distrações.',
+    instagram: 'Chegou o FlipKin Reader: a experiência do FlipKin agora em um leitor dedicado para você mergulhar nos livros sem distrações.\n\nO que muda na sua leitura:\n• Páginas sincronizadas automaticamente com o app e Telegram\n• Conforto visual para ler de dia ou à noite\n• Citações e progresso salvos no seu ritmo, sem culpa\n\nLeia e estude mais, se divertindo. Conheça em flipkin.com.br',
+    telegram: 'Novidade no FlipKin: chegou o FlipKin Reader!\n\nAgora você pode ler com zero distrações e sincronizar suas páginas direto com o app e o bot do Telegram.\n\n• Progresso automático no seu ritmo\n• Citações salvas em segundos\n• Companheira virtual opcional celebrando cada página\n\nSaiba mais em flipkin.com.br',
+    nota_curta: 'Chegou o FlipKin Reader: leitura dedicada sem distrações, com páginas e citações sincronizadas automaticamente ao app e ao Telegram. Seu ritmo, sua constância. flipkin.com.br',
   },
   console: {
     versao: 'ATUALIZAÇÃO · CONSOLE V2',
@@ -144,7 +144,7 @@ export function criarEstadoEstudioPadrao() {
     txSize: 64,
     aspas: false,
     grade: false,
-    tag: 'FLIPKIN WING',
+    tag: 'FLIPKIN READER',
     titulo: 'Seu console portátil de leitura em qualquer lugar.',
     sub: 'Planos leves, registros no app ou Telegram e sua evolução no seu ritmo.',
     rodapeUrl: 'FLIPKIN.COM.BR',
@@ -202,7 +202,7 @@ export function renderHtmlEstudioDinamico() {
         <div class="tab-body" id="ed-tab-texto">
           <div class="fld">
             <div class="fld-label"><label for="ed-tx-tag">Selo / Tag (opcional)</label></div>
-            <input type="text" id="ed-tx-tag" maxlength="40" value="FLIPKIN WING">
+            <input type="text" id="ed-tx-tag" maxlength="40" value="FLIPKIN READER">
           </div>
           <div class="fld">
             <div class="fld-label"><label for="ed-tx-titulo">Título ou Citação</label><small id="ed-tx-count">0 / 280</small></div>
@@ -405,7 +405,7 @@ export function renderHtmlReleaseIA() {
         <div class="toolbar-field">
           <label for="ia-ex">Exemplo</label>
           <select id="ia-ex">
-            <option value="wing">FlipKin Wing (Leitor dedicado)</option>
+            <option value="wing">FlipKin Reader (Leitor dedicado)</option>
             <option value="console">Console v2 + Estante de Cartuchos</option>
             <option value="voz">Registro por Voz no Telegram</option>
           </select>
@@ -974,7 +974,7 @@ export function montarEstudioERelease(raiz, { pedirReleaseIA, onIrParaEstudio } 
   const aplicarPreset = (p) => {
     if ($('#ed-sel-preset')) $('#ed-sel-preset').value = p;
     if (p === 'console') {
-      Object.assign(st, { fmt: '4x5', bgTipo: 'galeria', bgPreset: 'pk-voxel', frEstilo: 'console', frCor: '#ffd23f', barrasPos: 'rodape', txCor: '#fdfaf0', tagCor: '#ffd23f', align: 'left', lgPos: 'rodape-esq', lgId: '01-esc', lgSize: 92, txFonte: 'Russo One', txSize: 64, aspas: false, tag: 'FLIPKIN WING', titulo: 'Seu console portátil de leitura em qualquer lugar.', sub: 'Planos leves, registros no app ou Telegram e sua evolução no seu ritmo.' });
+      Object.assign(st, { fmt: '4x5', bgTipo: 'galeria', bgPreset: 'pk-voxel', frEstilo: 'console', frCor: '#ffd23f', barrasPos: 'rodape', txCor: '#fdfaf0', tagCor: '#ffd23f', align: 'left', lgPos: 'rodape-esq', lgId: '01-esc', lgSize: 92, txFonte: 'Russo One', txSize: 64, aspas: false, tag: 'FLIPKIN READER', titulo: 'Seu console portátil de leitura em qualquer lugar.', sub: 'Planos leves, registros no app ou Telegram e sua evolução no seu ritmo.' });
     } else if (p === 'handheld80') {
       Object.assign(st, { fmt: '4x5', bgTipo: 'galeria', bgPreset: 'lcd-flipkin', frEstilo: 'handheld', hhShell: '80s', barrasPos: 'rodape', txCor: '#22241c', tagCor: '#22241c', align: 'left', lgPos: 'rodape-esq', lgId: '16bit-horiz-cla', lgSize: 56, txFonte: 'Silkscreen', txSize: 42, aspas: false, tag: 'CONSOLE FLIPKIN', titulo: 'LEIA E ESTUDE MAIS, SE DIVERTINDO.', sub: 'Tela LCD oficial do app com leveza 16-bit.' });
     } else if (p === 'handheld90') {
@@ -986,11 +986,11 @@ export function montarEstudioERelease(raiz, { pedirReleaseIA, onIrParaEstudio } 
     } else if (p === 'lume') {
       Object.assign(st, { fmt: '4x5', bgTipo: 'galeria', bgPreset: 'pk-lume', frEstilo: 'cantos', frCor: '#ffd23f', barrasPos: 'rodape', txCor: '#fdfaf0', tagCor: '#ffd23f', align: 'left', lgPos: 'rodape-esq', lgId: '04-esc', lgSize: 90, txFonte: 'Russo One', txSize: 64, aspas: false, tag: 'PIXEL LUME', titulo: 'Cada capítulo iluminado no seu mapa de leituras.', sub: 'Acompanhe sua jornada com clareza e leveza.' });
     } else if (p === 'cyber') {
-      Object.assign(st, { fmt: '4x5', bgTipo: 'galeria', bgPreset: 'pk-cyber', frEstilo: 'linha', frCor: '#3aa6e8', barrasPos: 'rodape', txCor: '#fdfaf0', tagCor: '#3aa6e8', align: 'left', lgPos: 'rodape-esq', lgId: '05-esc', lgSize: 90, txFonte: 'Russo One', txSize: 64, aspas: false, tag: 'NOVIDADE', titulo: 'Registre páginas no app, Telegram ou FlipKin Wing.', sub: 'Seu ritmo, sem cobrança.' });
+      Object.assign(st, { fmt: '4x5', bgTipo: 'galeria', bgPreset: 'pk-cyber', frEstilo: 'linha', frCor: '#3aa6e8', barrasPos: 'rodape', txCor: '#fdfaf0', tagCor: '#3aa6e8', align: 'left', lgPos: 'rodape-esq', lgId: '05-esc', lgSize: 90, txFonte: 'Russo One', txSize: 64, aspas: false, tag: 'NOVIDADE', titulo: 'Registre páginas no app, Telegram ou FlipKin Reader.', sub: 'Seu ritmo, sem cobrança.' });
     } else if (p === 'foto') {
       Object.assign(st, { fmt: '4x5', bgTipo: 'imagem', ovCor: '#14122b', ovOp: 0.6, frEstilo: 'linha', frCor: '#ffd23f', barrasPos: 'rodape', txCor: '#fdfaf0', tagCor: '#ffd23f', align: 'left', lgPos: 'rodape-esq', lgId: '16bit-horiz-esc', lgSize: 80, txFonte: 'Russo One', txSize: 60, aspas: false });
     } else if (p === 'og') {
-      Object.assign(st, { fmt: 'og', bgTipo: 'galeria', bgPreset: 'man-noite', frEstilo: 'console', frCor: '#ffd23f', barrasPos: 'rodape', txCor: '#fdfaf0', tagCor: '#ffd23f', align: 'left', lgPos: 'rodape-esq', lgId: '01-esc', lgSize: 72, txFonte: 'Russo One', txSize: 48, aspas: false, tag: 'FLIPKIN.COM.BR', titulo: 'Leia e estude mais, se divertindo.', sub: 'Sistema portátil de leitura: app, Telegram e FlipKin Wing.' });
+      Object.assign(st, { fmt: 'og', bgTipo: 'galeria', bgPreset: 'man-noite', frEstilo: 'console', frCor: '#ffd23f', barrasPos: 'rodape', txCor: '#fdfaf0', tagCor: '#ffd23f', align: 'left', lgPos: 'rodape-esq', lgId: '01-esc', lgSize: 72, txFonte: 'Russo One', txSize: 48, aspas: false, tag: 'FLIPKIN.COM.BR', titulo: 'Leia e estude mais, se divertindo.', sub: 'Sistema portátil de leitura: app, Telegram e FlipKin Reader.' });
     }
     syncControlesEstudio();
     desenharEstudio();
