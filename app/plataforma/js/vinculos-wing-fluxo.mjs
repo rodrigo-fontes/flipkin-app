@@ -1,4 +1,4 @@
-import { divergente, pendentesWing, loteWing } from './vinculos-wing.mjs?v=467edce';
+import { divergente, pendentesWing, loteWing } from './vinculos-wing.mjs?v=36962c9';
 
 export function criarFluxoVinculosWing({ inventario, salvar, atualizar, mostrar, verLivro, aberta, conta = () => null, pausaLocal }) {
   let estado, pausa;
