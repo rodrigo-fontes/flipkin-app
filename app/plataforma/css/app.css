@@ -2409,4 +2409,15 @@ li.feito>.wing-n{background:var(--vd);color:var(--noite)}
   .cr-confete i{animation:cr-cai 1.5s ease-in calc(var(--i)*40ms) 1 both}
   @keyframes cr-cai{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(60vh) rotate(540deg)}}
 }
-@media (prefers-reduced-motion:reduce){.cr-confete{display:none}.cr-festa svg{animation:none}}
+@media (prefers-reduced-motion:reduce){.cr-confete{display:none}.cr-festa svg{animation:none}.folha,.veu{transition:none}}
+/* Folha Novidades (#1981): lista com rolagem própria e degradê inferior, botão fechar 44x44 alinhado ao [?], etiquetas textuais com contraste AA+ */
+#novTitulo:focus{outline:0}
+#folha .ap-cab .nov-fechar{flex:none;width:44px;height:44px;min-width:44px;min-height:44px;border-radius:50%;border:2px solid rgba(201,194,255,.5);background:rgba(255,255,255,.08);color:#fff;font:700 20px/1 var(--corpo);display:grid;place-items:center;padding:0;box-shadow:none;text-transform:none;letter-spacing:0}
+#folha .ap-cab .nov-fechar:active{background:rgba(255,255,255,.2);transform:none}
+.nov-lista{list-style:none;margin:0;padding:0 4px 22px 0;display:flex;flex-direction:column;gap:8px;flex:1 1 auto;min-height:112px;max-height:min(48dvh,380px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(201,194,255,.35) transparent;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 28px),transparent 100%)}
+.nov-lista:focus-visible{outline:2px solid var(--am);outline-offset:3px;border-radius:12px}
+.nov-item{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.06);border:1.5px solid rgba(201,194,255,.18)}
+.nov-area{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;font:11px var(--pixel);letter-spacing:.08em;text-transform:uppercase;background:rgba(143,130,255,.2);border:1px solid rgba(201,194,255,.45);color:#fff}
+.nov-area[data-area="Aparelho"]{background:rgba(255,210,63,.15);border-color:rgba(255,210,63,.5);color:#ffec99}
+.nov-frase{font-size:14px;line-height:1.45;color:var(--tx);overflow-wrap:anywhere}
+@media (max-height:500px){#folha:has([data-janela="novidades"]){max-height:95%;gap:8px;padding:8px 12px 14px}#folha:has([data-janela="novidades"]) .nov-lista{min-height:96px;max-height:min(44dvh,220px)}}
