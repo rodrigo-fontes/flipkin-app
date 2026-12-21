@@ -1,21 +1,21 @@
 // FlipKin · painel do administrador (#652). Página só do dono: o servidor confere o e-mail (ação `admin`); aqui só desenha.
 // Usa a mesma sessão do app (entrar no app primeiro). Atualiza sozinho: ping a cada 10 s, o painel a cada 60 s.
-import { icoSecao } from './admin_icones.mjs?v=e0fc564';
-import * as C from './conta.js?v=e0fc564';
-import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=e0fc564';
-import { carregarTextos, t, linguaAtual } from './textos.js?v=e0fc564';
-import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=e0fc564';
-import { dataCurta } from './convites_vis.mjs?v=e0fc564';
-import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=e0fc564';
-import { CODIGOS_PAIS } from './paises.mjs?v=e0fc564';
-import { TELAS } from './ajuda.mjs?v=e0fc564';
-import { carregarRevisoes } from './admin_revisao.js?v=e0fc564';
-import { carregarDenuncias } from './admin_denuncias.js?v=e0fc564';
-import { E as ENV, celula as celulaEnvio, abrir as abrirEnvio, carregarBloqueados, desenharEnvio, nomeDe } from './admin_envio.js?v=e0fc564';
-import { usoActions } from './admin_actions.mjs?v=e0fc564';
-import { logoHtml } from '../marca/logo.mjs?v=e0fc564';
-import { secaoMarcaAdmin, baixarSvg, baixarPngDeSvg, copiarTexto, copiarHtmlRico, gerarPostCitacaoSvg, gerarPostNovidadeSvg, gerarPostStorySvg, gerarCartaoFrenteSvg, gerarCartaoVersoSvg, gerarAssinaturaHtml } from './admin_presskit.mjs?v=e0fc564';
-import { montarEstudioERelease } from './admin_estudio.mjs?v=e0fc564';
+import { icoSecao } from './admin_icones.mjs?v=abfcd9d';
+import * as C from './conta.js?v=abfcd9d';
+import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=abfcd9d';
+import { carregarTextos, t, linguaAtual } from './textos.js?v=abfcd9d';
+import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=abfcd9d';
+import { dataCurta } from './convites_vis.mjs?v=abfcd9d';
+import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=abfcd9d';
+import { CODIGOS_PAIS } from './paises.mjs?v=abfcd9d';
+import { TELAS } from './ajuda.mjs?v=abfcd9d';
+import { carregarRevisoes } from './admin_revisao.js?v=abfcd9d';
+import { carregarDenuncias } from './admin_denuncias.js?v=abfcd9d';
+import { E as ENV, celula as celulaEnvio, abrir as abrirEnvio, carregarBloqueados, desenharEnvio, nomeDe } from './admin_envio.js?v=abfcd9d';
+import { usoActions } from './admin_actions.mjs?v=abfcd9d';
+import { logoHtml } from '../marca/logo.mjs?v=abfcd9d';
+import { secaoMarcaAdmin, baixarSvg, baixarPngDeSvg, copiarTexto, copiarHtmlRico, gerarPostCitacaoSvg, gerarPostNovidadeSvg, gerarPostStorySvg, gerarCartaoFrenteSvg, gerarCartaoVersoSvg, gerarAssinaturaHtml } from './admin_presskit.mjs?v=abfcd9d';
+import { montarEstudioERelease } from './admin_estudio.mjs?v=abfcd9d';
 
 const $ = (s) => document.querySelector(s);
 $('#marca-logo').innerHTML = logoHtml('sem_lema', { lado: true });   // a mesma logo do app (#1066): nome inclinado e quatro barras
