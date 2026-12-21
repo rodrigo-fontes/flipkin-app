@@ -27,7 +27,7 @@ export const JANELAS = {
 // Que janela é esta folha, pelo que ela mostra.
 const MARCAS = { registro: '.reg-campos, .reg-livros', citacao_opcoes: '.cit-opc', nova_nota: '.ed-caixa', cartucho_enviar: '[data-acao="cart_enviar"]', importar: '#arquivoImportar',
   ficha_livro: '[data-ficha]', lixeira: '[data-janela="lixeira"]', lixeira_apagar: '[data-campo="lx_palavra"]', biblioteca_adicionar: '[data-campo="bib_busca"]', biblioteca_remover: '[data-acao="bib_remover_ok"]', meta_ano: '[data-campo="ma_valor"]',
-  wing_vinculos: '[data-wing-tela="pendentes"]', tirar: '[data-acao="tirar_sim"]', licencas: '[data-janela="licencas"]', privacidade: '[data-janela="privacidade"]', aceite: '[data-acao="aceite_confirmar"]', instalar: '[data-acao="instalar_ok"]' };
+  wing_vinculos: '[data-wing-folha]', tirar: '[data-acao="tirar_sim"]', licencas: '[data-janela="licencas"]', privacidade: '[data-janela="privacidade"]', aceite: '[data-acao="aceite_confirmar"]', instalar: '[data-acao="instalar_ok"]' };
 export const janelaDaFolha = (doc = document) => { const f = doc.querySelector('#folha'); if (!f) return null; for (const [id, s] of Object.entries(MARCAS)) if (f.querySelector(s)) return id; return null; };
 
 const lerTudo = (arm) => { try { return JSON.parse(arm.getItem(CHAVE)) || {}; } catch (e) { return {}; } };
