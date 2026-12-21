@@ -1,8 +1,8 @@
 // FlipKin · Módulo de Marca, Press Kit e Estúdio de Criação para o painel do administrador (#1178).
 // 100% código próprio, sem bibliotecas externas, sem imagens de IA, sem consoles de terceiros e sem PII no git.
-import { icoSecao } from './admin_icones.mjs?v=a31eea9';
-import { renderHtmlEstudioDinamico, renderHtmlReleaseIA } from './admin_estudio.mjs?v=a31eea9';
-import { esc } from './admin_vis.mjs?v=a31eea9';
+import { icoSecao } from './admin_icones.mjs?v=8d581ba';
+import { renderHtmlEstudioDinamico, renderHtmlReleaseIA } from './admin_estudio.mjs?v=8d581ba';
+import { esc } from './admin_vis.mjs?v=8d581ba';
 
 export const QR_SITE_PATH = 'M1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM10 0h1v1h-1zM11 0h1v1h-1zM14 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM16 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM8 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM21 10h1v1h-1zM24 10h1v1h-1zM0 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM16 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM1 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM16 12h1v1h-1zM18 12h1v1h-1zM24 12h1v1h-1zM0 13h1v1h-1zM2 13h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM23 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM12 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM0 15h1v1h-1zM2 15h1v1h-1zM7 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM17 15h1v1h-1zM19 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM13 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM8 17h1v1h-1zM13 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM20 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM0 21h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM18 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM17 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM23 22h1v1h-1zM24 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM14 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM0 24h1v1h-1zM1 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM21 24h1v1h-1zM24 24h1v1h-1z';
 
@@ -791,6 +791,14 @@ const REDES_LISTA = [
   ['imagens/redes/capa-youtube-2560x1440.png',       'Capa YouTube',            '2560×1440 px'],
 ];
 
+const PNG_PRINCIPAL_R1 = [
+  ['Transparente · para fundo escuro', 'principal-escura-transparente'],
+  ['Transparente · para fundo claro',  'principal-colorida-transparente'],
+  ['Sobre Noite (#1d1b3a)',            'principal-escura-sobre-noite'],
+  ['Sobre Papel (#fdfaf0)',            'principal-colorida-sobre-papel'],
+];
+const TAMANHOS_PNG_R1 = [256, 512, 1024];
+
 function renderArquivos(est) {
   const lang = est.linguaBio || 'pt';
   const era = est.filtroEra || 'todas';
@@ -859,6 +867,12 @@ function renderArquivos(est) {
       </div>
     </div>`).join('');
 
+  const linhasPngR1 = PNG_PRINCIPAL_R1.map(([rotulo, base]) => `
+      <div style="display:grid;gap:6px;padding:8px 0;border-top:1px solid rgba(201,194,255,.14)">
+        <span>${esc(rotulo)}</span>
+        <div class="marca-acoes" style="min-width:0">${TAMANHOS_PNG_R1.map((tam) => `<button type="button" class="btn peq ghost" data-baixa-oficial="imagens/logos/${esc(base)}-${tam}.png">${tam}px</button>`).join('')}</div>
+      </div>`).join('');
+
   return `<div class="marca-conteudo">
     <!-- 1. LOGOTIPOS OFICIAIS (RETRÔ 16-BIT + ERA MODERNA & 3D) -->
     <div class="cartao">
@@ -899,6 +913,42 @@ function renderArquivos(est) {
     <div class="cartao">
       <h3>1c. Avatares, OG &amp; Capas de Redes Sociais</h3>
       <div class="asset-grid" style="margin-top:14px">${cardsRedes}</div>
+    </div>
+
+    <!-- 1d. FORMATOS FINAIS R1 -->
+    <div class="cartao">
+      <h3>1d. Formatos finais para entrega (PNG, gráfica, favicon e e-mail)</h3>
+      <div class="grade larga" style="margin-top:14px">
+        <div class="cartao mini">
+          <strong>Logo principal em PNG · 256/512/1024 px de largura</strong>
+          <p class="fraco" style="margin:4px 0 8px">Escolha transparente ou já assentado sobre a cor oficial.</p>
+          ${linhasPngR1}
+        </div>
+        <div class="cartao mini">
+          <strong>Gráfica, favicon e atalho</strong>
+          <p class="fraco" style="margin:4px 0 8px">PDF vetorial com texto em curvas, favicon.ico (16/32/48) e ícone de atalho 180×180.</p>
+          <div class="marca-acoes">
+            <button type="button" class="btn peq" data-baixa-oficial="aplicacoes/logos-vetoriais-flipkin.pdf">PDF vetorial</button>
+            <button type="button" class="btn peq ghost" data-baixa-oficial="imagens/logos/favicon.ico">Favicon ICO</button>
+            <button type="button" class="btn peq ghost" data-baixa-oficial="logos/favicon.svg">Favicon SVG</button>
+            <button type="button" class="btn peq ghost" data-baixa-oficial="imagens/logos/icone-atalho-180.png">Atalho 180px</button>
+          </div>
+        </div>
+        <div class="cartao mini">
+          <strong>Modelo de e-mail com a marca (PT/EN/ES)</strong>
+          <p class="fraco" style="margin:4px 0 8px">Somente para copiar e adaptar à mão; o app não envia nada sozinho. Inclui HTML e versão text/plain.</p>
+          <div style="display:grid;gap:8px">
+            ${[
+              ['pt', 'Português'],
+              ['en', 'English'],
+              ['es', 'Español'],
+            ].map(([lingua, nome]) => `<div style="display:grid;gap:6px;padding-top:6px;border-top:1px solid rgba(201,194,255,.14)">
+              <span>${nome}</span>
+              <div class="marca-acoes" style="min-width:0"><button type="button" class="btn peq" data-baixa-oficial="aplicacoes/modelo-email-marca-${lingua}.html">HTML ${lingua.toUpperCase()}</button><button type="button" class="btn peq ghost" data-baixa-oficial="aplicacoes/modelo-email-marca-${lingua}.txt">Texto ${lingua.toUpperCase()}</button></div>
+            </div>`).join('')}
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- Lightbox de visualização ampliada -->
