@@ -1,6 +1,6 @@
-import { divergente, fichaParaProgressoWing, filaDeRevisaoWing, gruposDaRevisaoWing, isbnIgual, ordenarOpcoesWing, pendentesWing, revisaoWing, sugestaoWing } from './vinculos-wing.mjs?v=f9eeeee';
+import { divergente, fichaParaProgressoWing, filaDeRevisaoWing, gruposDaRevisaoWing, isbnIgual, ordenarOpcoesWing, pendentesWing, revisaoWing, sugestaoWing } from './vinculos-wing.mjs?v=6f96b02';
 
-export function criarFluxoVinculosWing({ inventario, lerCapa, buscarEdicao, criarFicha, salvar, atualizar, mostrar: renderizar, verLivro, aberta, conta = () => null, pausaLocal }) {
+export function criarFluxoVinculosWing({ inventario, lerCapa, buscarEdicao, criarFicha, salvar, atualizar, aposGravar, mostrar: renderizar, verLivro, aberta, conta = () => null, pausaLocal }) {
   let estado, pausa;
 
   const sugestoes = (atual) => atual.analise
@@ -11,22 +11,24 @@ export function criarFluxoVinculosWing({ inventario, lerCapa, buscarEdicao, cria
     const pendentes = pendentesWing(atual.inventario);
     const vinculados = atual.inventario.livros.filter((livro) => livro.vinculo);
     const consultar = buscarEdicao ? pendentes.flatMap((l) => {
-      const [arquivo] = l.opcoes;
-      return l.semFicha || (l.opcoes.length === 1 && !isbnIgual(l, arquivo)) ? [arquivo] : [];
+      return l.semFicha ? l.opcoes : l.opcoes.filter((arquivo) => !isbnIgual(l, arquivo));
     }) : [];
-    const total = vinculados.length + pendentes.length;
-    const analise = atual.analise = { total, conferidos: total - consultar.length, propostas: new Map() };
+    const consultas = [...new Map(consultar.map((arquivo) => [arquivo.id, arquivo])).values()];
+    const locais = new Set(vinculados.filter((livro) => livro.vinculo.estado !== 'sem_arquivo').map((livro) => livro.vinculo.id));
+    for (const livro of pendentes) for (const arquivo of livro.opcoes) locais.add(arquivo.id);
+    const total = locais.size;
+    const analise = atual.analise = { total, conferidos: total - consultas.length, propostas: new Map() };
     atual.tela = 'painel';
     renderizar(atual);
     const ativa = () => estado === atual && atual.escopo === conta() && aberta();
     let posicao = 0;
-    await Promise.all(Array.from({ length: Math.min(3, consultar.length) }, async () => {
-      while (ativa() && posicao < consultar.length) {
-        const arquivo = consultar[posicao++];
+    await Promise.all(Array.from({ length: Math.min(3, consultas.length) }, async () => {
+      while (ativa() && posicao < consultas.length) {
+        const arquivo = consultas[posicao++];
         let proposta;
         try {
           proposta = await buscarEdicao(arquivo, '');
-        } catch { proposta = null; }
+        } catch { proposta = { erro: true }; }
         if (!ativa()) return;
         analise.propostas.set(arquivo.id, proposta);
         analise.conferidos++;
@@ -36,7 +38,7 @@ export function criarFluxoVinculosWing({ inventario, lerCapa, buscarEdicao, cria
   }
 
   function mostrar(atual) {
-    if (atual.tela !== 'preparar' || !buscarEdicao || atual.buscando || atual.buscaFeita || atual.lendoCapa) {
+    if (atual.ocupada || atual.tela !== 'preparar' || !buscarEdicao || atual.buscando || atual.buscaFeita || atual.lendoCapa) {
       renderizar(atual);
       return;
     }
@@ -48,7 +50,8 @@ export function criarFluxoVinculosWing({ inventario, lerCapa, buscarEdicao, cria
     Promise.resolve().then(() => buscarEdicao(arquivo, ocr)).then((proposta) => {
       if (continua()) {
         atual.proposta = proposta;
-        atual.mensagem = proposta?.candidato ? 'edicao_pesquisada' : 'catalogo_sem_edicao';
+        if (atual.analise) atual.analise.propostas.set(arquivo.id, proposta);
+        atual.mensagem = proposta?.candidato ? '' : 'catalogo_sem_edicao';
       }
     }).catch(() => {
       if (continua()) atual.mensagem = 'catalogo_indisponivel';
@@ -62,7 +65,7 @@ export function criarFluxoVinculosWing({ inventario, lerCapa, buscarEdicao, cria
 
   function guardarPausa() {
     const escopo = conta();
-    pausa = escopo && estado.fila.length ? { escopo, fila: estado.fila, salvos: estado.salvos, total: estado.total, adiados: [...estado.adiados] } : null;
+    pausa = escopo && estado.fila.length ? { escopo, fila: estado.fila, salvos: estado.salvos, revisados: estado.revisados, total: estado.total, adiados: [...estado.adiados] } : null;
     try {
       if (pausa && typeof escopo === 'string') pausaLocal?.salvar(JSON.stringify(pausa));
       else pausaLocal?.apagar();
@@ -79,7 +82,8 @@ export function criarFluxoVinculosWing({ inventario, lerCapa, buscarEdicao, cria
     const salvos = Number.isSafeInteger(salva.salvos) && salva.salvos >= 0 ? salva.salvos : 0;
     const total = Number.isSafeInteger(salva.total) && salva.total >= fila.length ? salva.total : fila.length;
     const adiados = new Set(Array.isArray(salva.adiados) ? salva.adiados.filter((id) => pendentes.has(id)) : []);
-    return { fila, salvos, total, adiados };
+    const revisados = Number.isSafeInteger(salva.revisados) && salva.revisados >= 0 ? salva.revisados : 0;
+    return { fila, salvos, revisados, total, adiados };
   }
 
   function selecionar(arquivo) {
@@ -89,6 +93,7 @@ export function criarFluxoVinculosWing({ inventario, lerCapa, buscarEdicao, cria
   }
 
   function escolher(id) {
+    estado.mensagem = '';
     estado.livro = pendentesWing(estado.inventario).find((l) => l.id === id) ?? estado.inventario.livros.find((l) => l.id === id);
     estado.arquivo = null;
     estado.paginas.opcoes = 0;
@@ -101,10 +106,10 @@ export function criarFluxoVinculosWing({ inventario, lerCapa, buscarEdicao, cria
     if (!estado.livro || estado.livro.vinculo) return;
     if (estado.livro.semFicha) {
       estado.arquivo = estado.livro.arquivo;
-      if (estado.analise?.propostas.has(estado.arquivo.id)) {
-        estado.proposta = estado.analise.propostas.get(estado.arquivo.id);
+      const proposta = estado.analise?.propostas.get(estado.arquivo.id);
+      if (proposta && !proposta.erro) {
+        estado.proposta = proposta;
         estado.buscaFeita = true;
-        estado.mensagem = estado.proposta?.candidato ? 'edicao_pesquisada' : 'catalogo_sem_edicao';
       }
       estado.tela = 'preparar';
       return;
@@ -113,19 +118,21 @@ export function criarFluxoVinculosWing({ inventario, lerCapa, buscarEdicao, cria
     selecionar(sugestaoWing(estado.livro) ?? (possiveis.length === 1 ? possiveis[0] : null));
   }
 
-  function iniciarFila() {
+  function iniciarFila({ incluirProntas = false } = {}) {
     estado.emLote = true;
     estado.pausada = false;
     const prontas = new Set(sugestoes(estado).map(({ livro }) => livro.id));
     estado.fila = filaDeRevisaoWing(estado.inventario).filter((id) => !estado.adiados.has(id) &&
-      (!estado.analise || !prontas.has(id)));
+      (!estado.analise || incluirProntas || !prontas.has(id)));
     estado.total = estado.fila.length + estado.salvos;
+    estado.revisados = 0;
     if (estado.fila.length) escolher(estado.fila[0]);
     else estado.tela = 'salvo';
   }
 
   function avancar() {
     const pendentes = new Set(pendentesWing(estado.inventario).map((livro) => livro.id));
+    estado.revisados = (estado.revisados || 0) + 1;
     estado.fila = estado.fila.slice(1).filter((id) => pendentes.has(id));
     if (estado.fila.length) escolher(estado.fila[0]);
     else estado.tela = 'salvo';
@@ -136,41 +143,66 @@ export function criarFluxoVinculosWing({ inventario, lerCapa, buscarEdicao, cria
     if (!pedidos.length) return;
     const atual = estado;
     const escopo = conta(), salvosAntes = atual.salvos;
-    const veioDoPainel = atual.tela === 'painel' || atual.tela === 'lote' && !!atual.analise;
+    const veioDoPainel = atual.tela === 'confirmar_lote' || atual.tela === 'painel' || atual.tela === 'lote' && !!atual.analise;
     atual.sucesso = null;
     atual.ocupada = true;
+    atual.gravacao = { total: pedidos.length, feitos: 0 };
     mostrar(atual);
     try {
-      const grupos = modo === 'revisado' ? pedidos.map((pedido) => [pedido]) : [pedidos];
-      for (const grupo of grupos) {
-        const ficha = grupo[0].livro.semFicha === true;
-        const resposta = ficha
-          ? await criarFicha({ revisao: atual.inventario.revisao, arquivo: grupo[0].arquivo.id })
-          : await salvar({
-          revisao: atual.inventario.revisao, modo: modo === 'revisado' ? 'individual' : modo,
-          vinculos: grupo.map(({ livro, arquivo }) => ({ livro: livro.id, arquivo: arquivo.id, anterior: livro.vinculo?.id ?? null })),
-        });
-        if (atual !== estado || escopo !== conta()) return;
-        if (!resposta) throw new Error('inventário de vínculos ausente');
-        const porLivro = new Map(resposta.livros.map((l) => [l.id, l.vinculo?.id]));
-        if (!(ficha
-          ? [...porLivro.values()].includes(grupo[0].arquivo.id)
-          : grupo.every(({ livro, arquivo }) => porLivro.get(livro.id) === arquivo.id))) {
-          throw new Error('resposta não confirmou os vínculos solicitados');
-        }
-        atualizar(resposta);
-        atual.inventario = resposta;
-        atual.salvos += grupo.length;
-        for (const { livro } of grupo) {
-          atual.selecionados.delete(livro.id);
-          atual.adiados.delete(livro.id);
+      const isbn = modo === 'revisado' ? pedidos.filter(({ livro, arquivo }) => !livro.semFicha && isbnIgual(livro, arquivo)) : [];
+      const sequenciais = modo === 'revisado' ? pedidos.filter((pedido) => !isbn.includes(pedido)) : [];
+      const grupos = modo === 'revisado' ? [
+        ...(isbn.length ? [{ pedidos: isbn, modo: 'isbn' }] : []),
+        ...sequenciais.map((pedido) => ({ pedidos: [pedido], modo: 'individual' })),
+      ] : [{ pedidos, modo }];
+      let ultimoErro;
+      const confirmados = [];
+      for (const { pedidos: grupo, modo: modoGrupo } of grupos) {
+        try {
+          const ficha = grupo[0].livro.semFicha === true;
+          const resposta = ficha
+            ? await criarFicha({ revisao: atual.inventario.revisao, arquivo: grupo[0].arquivo.id })
+            : await salvar({
+            revisao: atual.inventario.revisao, modo: modoGrupo,
+            vinculos: grupo.map(({ livro, arquivo }) => ({ livro: livro.id, arquivo: arquivo.id, anterior: livro.vinculo?.id ?? null })),
+          });
+          if (atual !== estado || escopo !== conta()) return;
+          if (!resposta) throw new Error('inventário de vínculos ausente');
+          const porLivro = new Map(resposta.livros.map((l) => [l.id, l.vinculo?.id]));
+          if (!(ficha
+            ? [...porLivro.values()].includes(grupo[0].arquivo.id)
+            : grupo.every(({ livro, arquivo }) => porLivro.get(livro.id) === arquivo.id))) {
+            throw new Error('resposta não confirmou os vínculos solicitados');
+          }
+          atualizar(resposta);
+          atual.inventario = resposta;
+          atual.salvos += grupo.length;
+          atual.ultimoVinculado = grupo.at(-1).livro.titulo;
+          confirmados.push(...grupo);
+          for (const { livro } of grupo) {
+            atual.selecionados.delete(livro.id);
+            atual.adiados.delete(livro.id);
+          }
+        } catch (err) {
+          if (grupos.length === 1 || err.status === 409) throw err;
+          ultimoErro = err;
+        } finally {
+          atual.gravacao.feitos += grupo.length;
+          if (estado === atual && escopo === conta() && aberta()) mostrar(atual);
         }
       }
+      if (confirmados.some(({ livro }) => livro.semFicha)) {
+        try { await aposGravar?.(); } catch { /* os vínculos já foram confirmados */ }
+      }
+      if (estado !== atual || escopo !== conta()) return;
+      if (ultimoErro && !atual.analise) throw ultimoErro;
+      if (ultimoErro) atual.erro = 'erro_parcial_lote';
       atual.mensagem = atual.analise ? '' : 'salvo';
       if (veioDoPainel) {
         atual.fila = [];
         atual.tela = 'painel';
-        if (!atual.pausada) guardarPausa();
+        atual.pausada = false;
+        guardarPausa();
       } else if (modo !== 'individual' && modo !== 'ficha' && modo !== 'progresso') {
         iniciarFila();
         guardarPausa();
@@ -198,8 +230,10 @@ export function criarFluxoVinculosWing({ inventario, lerCapa, buscarEdicao, cria
       }
     } finally {
       atual.ocupada = false;
+      atual.gravacao = null;
+      if (veioDoPainel && atual.tela === 'confirmar_lote') atual.tela = atual.analise ? 'painel' : 'lote';
       const n = atual.salvos - salvosAntes;
-      if (n > 0) atual.sucesso = { n, livro: n === 1 ? pedidos[0].livro.titulo : '' };
+      if (n > 0) atual.sucesso = { n, livro: n === 1 ? atual.ultimoVinculado : '' };
       if (estado === atual && escopo === conta() && aberta()) mostrar(atual);
     }
   }
@@ -226,7 +260,10 @@ export function criarFluxoVinculosWing({ inventario, lerCapa, buscarEdicao, cria
         if (Array.isArray(entrada.semFicha)) {
           const pausaAtual = lerPausa(entrada);
           estado.pausada = !!pausaAtual;
-          if (pausaAtual) estado.adiados = pausaAtual.adiados;
+          if (pausaAtual) {
+            estado.adiados = pausaAtual.adiados;
+            estado.pausaLivro = pendentesWing(entrada).find((livro) => livro.id === pausaAtual.fila[0]);
+          }
           return abrirPainel(estado);
         }
         // Clientes antigos ainda recebem a revisão individual sem o painel de análise.
@@ -241,7 +278,7 @@ export function criarFluxoVinculosWing({ inventario, lerCapa, buscarEdicao, cria
         estado.tela = 'pendentes';
         const pausaAtual = lerPausa(entrada);
         estado.pausada = !!pausaAtual;
-        estado.pausaLivro = entrada.livros.find((livro) => livro.id === pausaAtual?.fila[0]);
+        estado.pausaLivro = pendentesWing(entrada).find((livro) => livro.id === pausaAtual?.fila[0]);
         if (pausaAtual) ({ total: estado.total, salvos: estado.salvos, adiados: estado.adiados } = pausaAtual);
         estado.listar = acao === 'abrir_lista' || acao === 'ver_vinculados';
         if (acao === 'abrir' && !estado.pausada && pendentesWing(entrada).length) iniciarFila();
@@ -251,10 +288,19 @@ export function criarFluxoVinculosWing({ inventario, lerCapa, buscarEdicao, cria
         estado.fila = [];
         estado.tela = 'painel';
         break;
+      case 'ver_confirmacao_lote':
+        if (!estado.analise || estado.analise.conferidos < estado.analise.total || !sugestoes(estado).length) return;
+        estado.voltaLote = estado.tela;
+        estado.tela = 'confirmar_lote';
+        break;
+      case 'cancelar_lote':
+        if (estado.tela !== 'confirmar_lote') return;
+        estado.tela = estado.voltaLote;
+        break;
       case 'confirmar_prontas': {
-        if (estado.tela !== 'painel' || estado.analise.conferidos < estado.analise.total) return;
+        if (estado.tela !== 'confirmar_lote') return;
         const pares = sugestoes(estado);
-        return gravar(pares, pares.every(({ livro }) => !livro.semFicha) ? 'isbn' : 'revisado');
+        return gravar(pares, pares.every(({ livro, arquivo }) => !livro.semFicha && isbnIgual(livro, arquivo)) ? 'isbn' : 'revisado');
       }
       case 'lista':
         if (estado.tela !== 'pendentes') return;
@@ -288,9 +334,10 @@ export function criarFluxoVinculosWing({ inventario, lerCapa, buscarEdicao, cria
         return verLivro(livro);
       }
       case 'fila':
+        if (estado.pausada) return navegar('retomar');
         if (estado.tela === 'pendentes') estado.salvos = 0;
-        if (estado.tela === 'salvo' || estado.tela === 'pendentes' && !estado.pausada) estado.adiados.clear();
-        iniciarFila();
+        if (['salvo', 'painel'].includes(estado.tela) || estado.tela === 'pendentes' && !estado.pausada) estado.adiados.clear();
+        iniciarFila({ incluirProntas: estado.tela === 'salvo' });
         break;
       case 'fila_livro': {
         if (!estado.fila.includes(id)) return;
@@ -309,8 +356,13 @@ export function criarFluxoVinculosWing({ inventario, lerCapa, buscarEdicao, cria
         break;
       case 'retomar': {
         const salva = lerPausa(entrada);
-        if (!salva) return;
-        Object.assign(estado, salva, { inventario: entrada, pausada: false, emLote: true });
+        if (!salva) {
+          estado.pausaLivro = null;
+          estado.adiados.clear();
+          iniciarFila({ incluirProntas: estado.tela === 'salvo' });
+          break;
+        }
+        Object.assign(estado, salva, { inventario: entrada, pausada: false, pausaLivro: null, emLote: true });
         escolher(estado.fila[0]);
         break;
       }
