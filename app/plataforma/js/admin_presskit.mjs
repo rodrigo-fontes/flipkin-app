@@ -1,8 +1,9 @@
 // FlipKin · Módulo de Marca, Press Kit e Estúdio de Criação para o painel do administrador (#1178).
 // 100% código próprio, sem bibliotecas externas, sem imagens de IA, sem consoles de terceiros e sem PII no git.
-import { icoSecao } from './admin_icones.mjs?v=2109881';
-import { renderHtmlEstudioDinamico, renderHtmlReleaseIA } from './admin_estudio.mjs?v=2109881';
-import { esc } from './admin_vis.mjs?v=2109881';
+import { icoSecao } from './admin_icones.mjs?v=eca9bda';
+import { renderHtmlEstudioDinamico, renderHtmlReleaseIA } from './admin_estudio.mjs?v=eca9bda';
+import { esc } from './admin_vis.mjs?v=eca9bda';
+import { GLIFOS } from './admin_cartao_glifos.mjs?v=eca9bda';
 
 export const QR_SITE_PATH = 'M1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM10 0h1v1h-1zM11 0h1v1h-1zM14 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM16 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM8 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM21 10h1v1h-1zM24 10h1v1h-1zM0 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM16 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM1 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM16 12h1v1h-1zM18 12h1v1h-1zM24 12h1v1h-1zM0 13h1v1h-1zM2 13h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM23 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM12 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM0 15h1v1h-1zM2 15h1v1h-1zM7 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM17 15h1v1h-1zM19 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM13 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM8 17h1v1h-1zM13 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM20 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM0 21h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM18 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM17 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM23 22h1v1h-1zM24 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM14 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM0 24h1v1h-1zM1 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM21 24h1v1h-1zM24 24h1v1h-1z';
 
@@ -164,59 +165,127 @@ export function gerarPostStorySvg({ titulo = 'Leia e estude mais,', destaque = '
 </svg>`;
 }
 
-export function gerarCartaoFrenteSvg() {
+// Cartão de visitas (#1357): medidas tiradas de docs/press-kit/cartao/cartao-grafica.html, a fonte do PDF da gráfica.
+// Letras viram curvas para o SVG baixado sair igual sem fonte instalada; letra fora da tabela volta a ser <text>.
+function curvasCartao({ fonte, linha, x, y, tamanho, espaco }) {
+  const { u, g, k } = GLIFOS[fonte];
+  const letras = [...linha.normalize('NFC')];
+  if (letras.some((c) => !Object.hasOwn(g, c))) return null;
+  const escala = tamanho / u;
+  let cx = x;
+  return letras.map((c, i) => {
+    const [avanco, curva] = g[c];
+    const inicio = cx;
+    const kern = Object.entries(k[c] || {}).find(([, pares]) => letras[i + 1] && pares.includes(letras[i + 1]));
+    cx += (avanco + (kern ? Number(kern[0]) : 0)) * escala + espaco;
+    return curva.replace(/(-?\d+) (-?\d+)/g, (_, a, b) => `${+(inicio + a * escala).toFixed(3)} ${+(y + b * escala).toFixed(3)}`);
+  }).join('');
+}
+
+function textoCartao({ fonte, familia, texto, x, y, tamanho, espaco = 0, preenche }) {
+  const linha = String(texto ?? '');
+  if (!linha.trim()) return '';
+  const d = curvasCartao({ fonte, linha, x, y, tamanho, espaco });
+  const peso = { inter500: 500, inter700: 700 }[fonte] || 400;
+  if (d === null) return `<text x="${esc(x)}" y="${esc(y)}" font-family="${esc(familia)}" font-size="${esc(tamanho)}" font-weight="${esc(peso)}" letter-spacing="${esc(espaco)}" fill="${esc(preenche)}">${esc(linha)}</text>`;
+  return `<path role="img" aria-label="${esc(linha)}" fill="${esc(preenche)}" d="${esc(d)}"/>`;
+}
+
+function marcasCorteCartao(cor, opacidade) {
+  return `<g fill="${esc(cor)}" fill-opacity="${esc(opacidade)}">
+    <path d="M3 0h.26v2H3zM0 3h2v.26H0zM92.74 0H93v2h-.26zM94 3h2v.26h-2zM3 54h.26v2H3zM0 52.74h2V53H0zM92.74 54H93v2h-.26zM94 52.74h2V53h-2z"/>
+  </g>`;
+}
+
+// Logo do cartão: a frente e a máscara de verniz usam as mesmas medidas, para o verniz cair em cima do logo.
+const logoCartao = (desloca = 0) => curvasCartao({ fonte: 'russo', linha: 'FlipKin', x: 27.864 + desloca, y: 34.321 + desloca, tamanho: 8.5, espaco: -0.1 });
+const LOGO_CARTAO_INCLINA = 'translate(42.46 31.628) skewX(-12) translate(-42.561 -31.543)';
+
+function barrasCartao(mono = null) {
+  const itens = [COR.amarelo, COR.verde, COR.azul, COR.coral].map((cor, i) => `<rect x="${esc(i * 2.4)}" y="0" width="1.5" height="6.6" fill="${esc(mono || cor)}"/>`).join('');
+  return `<g transform="translate(63.88 31.628) skewX(-12) translate(-4.35 -3.3)">${itens}</g>`;
+}
+
+function areaVernizCartao(cor) {
+  return `<g transform="${esc(LOGO_CARTAO_INCLINA)}"><path role="img" aria-label="FlipKin" fill="${esc(cor)}" d="${esc(logoCartao())}"/></g>
+  ${barrasCartao(cor)}`;
+}
+
+// `previaVerniz` pinta de verde a área do verniz por cima da frente: só para conferir na tela, nunca no arquivo baixado.
+export function gerarCartaoFrenteSvg({ previaVerniz = false } = {}) {
+  // Linhas de varredura: 1 px escuro a cada 3 px de CSS (0,79375 mm).
+  const varredura = Array.from({ length: 71 }, (_, i) => `M0 ${+(i * 0.79375).toFixed(4)}h96v.26458H0z`).join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="96mm" height="56mm" viewBox="0 0 96 56" role="img" aria-label="Cartão de visita FlipKin — frente (90x50mm com sangria de 3mm)">
-  <rect width="96" height="56" fill="${COR.noite2}"/>
+  <defs>
+    <linearGradient id="cartaoFundo" gradientUnits="userSpaceOnUse" x1="10" y1="-10" x2="86" y2="66">
+      <stop offset="0" stop-color="#14122b"/><stop offset=".52" stop-color="#27215d"/><stop offset=".82" stop-color="#5a43a8"/><stop offset="1" stop-color="#b96779"/>
+    </linearGradient>
+    <linearGradient id="cartaoCromo" gradientUnits="userSpaceOnUse" x1="0" y1="26.384" x2="0" y2="36.703">
+      <stop offset="0" stop-color="#fff"/><stop offset=".44" stop-color="#e9e6ff"/><stop offset=".46" stop-color="#8f82ff"/><stop offset=".72" stop-color="#c9c2ff"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+  </defs>
+  <rect width="96" height="56" fill="url(#cartaoFundo)"/>
+  <path fill="#000" fill-opacity=".14" d="${varredura}"/>
   <rect x="0" y="51.5" width="24" height="4.5" fill="${COR.amarelo}"/>
   <rect x="24" y="51.5" width="24" height="4.5" fill="${COR.verde}"/>
   <rect x="48" y="51.5" width="24" height="4.5" fill="${COR.azul}"/>
   <rect x="72" y="51.5" width="24" height="4.5" fill="${COR.coral}"/>
-  <g transform="translate(39 12) scale(0.75)" shape-rendering="crispEdges">${emblemaGrupo('colorido')}</g>
-  <g transform="translate(24.5 34.5)">
-    <text x="0" y="0" transform="skewX(-12)" font-family="'Russo One', sans-serif" font-size="8.6" fill="${COR.papel}">FlipKin</text>
-    <g transform="translate(36 -6.4) skewX(-12)">
-      <rect x="0" y="0" width="1.5" height="6.8" fill="${COR.amarelo}"/>
-      <rect x="2.4" y="0" width="1.5" height="6.8" fill="${COR.verde}"/>
-      <rect x="4.8" y="0" width="1.5" height="6.8" fill="${COR.azul}"/>
-      <rect x="7.2" y="0" width="1.5" height="6.8" fill="${COR.coral}"/>
-    </g>
+  <path transform="translate(39.79 13.045) scale(0.75)" fill="${COR.coral}" d="M0 13h1V3h10V2h2v1h7V2h-1V1h1V0h1v1h1v1h-1v1h2v10h1v3H0z"/>
+  <g transform="translate(38.89 12.145) scale(0.75)" shape-rendering="crispEdges">${emblemaGrupo('colorido')}</g>
+  <g transform="${esc(LOGO_CARTAO_INCLINA)}">
+    <path fill="${COR.coral}" d="${esc(logoCartao(1.2))}"/>
+    <path fill="${COR.indigo}" d="${esc(logoCartao(0.6))}"/>
+    <path role="img" aria-label="FlipKin" fill="url(#cartaoCromo)" d="${esc(logoCartao(0))}"/>
   </g>
-  <text x="48" y="42" text-anchor="middle" font-family="Silkscreen, monospace" font-size="2.3" letter-spacing="0.4" fill="${COR.lilas}">SISTEMA PORTÁTIL DE LEITURA</text>
-  <g stroke="#ffffff" stroke-opacity="0.35" stroke-width="0.15">
-    <line x1="3" y1="0" x2="3" y2="2"/><line x1="0" y1="3" x2="2" y2="3"/>
-    <line x1="93" y1="0" x2="93" y2="2"/><line x1="94" y1="3" x2="96" y2="3"/>
-    <line x1="3" y1="54" x2="3" y2="56"/><line x1="0" y1="53" x2="2" y2="53"/>
-    <line x1="93" y1="54" x2="93" y2="56"/><line x1="94" y1="53" x2="96" y2="53"/>
-  </g>
+  ${barrasCartao()}
+  ${textoCartao({ fonte: 'silk', familia: 'Silkscreen, monospace', texto: 'SISTEMA PORTÁTIL DE LEITURA', x: 22.82, y: 41.283, tamanho: 2.2, espaco: 0.45, preenche: COR.amarelo })}
+  ${marcasCorteCartao('#ffffff', 0.45)}${previaVerniz ? `
+  <g opacity=".7">${areaVernizCartao('#00ff78')}</g>` : ''}
 </svg>`;
 }
 
 export function gerarCartaoVersoSvg({ nome = 'Rodrigo Fontes', cargo = 'CRIADOR · FLIPKIN', url = 'www.flipkin.com.br', email = '', tel = '' } = {}) {
   const mail = email || EMAIL_CARTAO[nome] || 'contato@flipkin.com.br';
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="96mm" height="56mm" viewBox="0 0 96 56" role="img" aria-label="Cartão de visita FlipKin — verso (90x50mm com sangria de 3mm)">
+  const dados = { fonte: 'inter500', familia: 'Inter, Nunito, sans-serif', x: 11, tamanho: 2.9, preenche: COR.indigo };
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="96mm" height="56mm" viewBox="0 0 96 56" role="img" aria-label="Cartão de visita FlipKin — verso ${esc(nome)} (90x50mm com sangria de 3mm)">
   <rect width="96" height="56" fill="${COR.papel}"/>
   <rect x="0" y="0" width="5.2" height="14" fill="${COR.amarelo}"/>
   <rect x="0" y="14" width="5.2" height="14" fill="${COR.verde}"/>
   <rect x="0" y="28" width="5.2" height="14" fill="${COR.azul}"/>
   <rect x="0" y="42" width="5.2" height="14" fill="${COR.coral}"/>
-  <text x="11" y="16.5" font-family="'Russo One', sans-serif" font-size="5.2" fill="${COR.noite2}">${esc(nome)}</text>
-  <text x="11" y="21.5" font-family="Silkscreen, monospace" font-size="2.4" letter-spacing="0.3" fill="${COR.coral}">${esc(cargo)}</text>
-  <line x1="11" y1="25" x2="65" y2="25" stroke="${COR.indigo}" stroke-opacity="0.2" stroke-width="0.35"/>
-  <text x="11" y="31.5" font-family="Inter, Nunito, sans-serif" font-size="2.9" font-weight="600" fill="${COR.noite2}">${esc(url)}</text>
-  <text x="11" y="36.5" font-family="Inter, Nunito, sans-serif" font-size="2.7" fill="${COR.indigo}">${esc(mail)}</text>
-  <text x="11" y="41.5" font-family="Inter, Nunito, sans-serif" font-size="2.7" fill="${COR.indigo}">${esc(tel || '')}</text>
-  <text x="11" y="47.5" font-family="Silkscreen, monospace" font-size="1.9" letter-spacing="0.25" fill="${COR.coral}">APP WEB + BOT NO TELEGRAM</text>
+  ${textoCartao({ fonte: 'russo', familia: 'Russo One, sans-serif', texto: nome, x: 11, y: 12.965, tamanho: 5.4, preenche: COR.noite2 })}
+  ${textoCartao({ fonte: 'silk', familia: 'Silkscreen, monospace', texto: cargo, x: 11, y: 18.256, tamanho: 2.6, espaco: 0.3, preenche: COR.coral })}
+  <rect x="11" y="21.68" width="76" height=".3" fill="${COR.indigo}" fill-opacity=".18"/>
+  ${textoCartao({ ...dados, fonte: 'inter700', texto: url, y: 27.517, preenche: COR.noite2 })}
+  ${textoCartao({ ...dados, texto: mail, y: 32.808 })}
+  ${textoCartao({ ...dados, texto: tel, y: 38.1 })}
   <!-- QR Code para o site oficial -->
-  <svg x="69" y="18" width="18" height="18" viewBox="0 0 25 25">
+  <svg x="71.96" y="33.58" width="15" height="15" viewBox="0 0 25 25" shape-rendering="crispEdges">
     <path fill="${COR.noite2}" d="${QR_SITE_PATH}"/>
   </svg>
-  <g stroke="#1d1b3a" stroke-opacity="0.35" stroke-width="0.15">
-    <line x1="3" y1="0" x2="3" y2="2"/><line x1="0" y1="3" x2="2" y2="3"/>
-    <line x1="93" y1="0" x2="93" y2="2"/><line x1="94" y1="3" x2="96" y2="3"/>
-    <line x1="3" y1="54" x2="3" y2="56"/><line x1="0" y1="53" x2="2" y2="53"/>
-    <line x1="93" y1="54" x2="93" y2="56"/><line x1="94" y1="53" x2="96" y2="53"/>
-  </g>
+  ${marcasCorteCartao(COR.noite2, 0.4)}
 </svg>`;
+}
+
+// Máscara de verniz localizado UV: preto = área com verniz (logo e 4 barras); branco = sem verniz.
+export function gerarCartaoVernizSvg() {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="96mm" height="56mm" viewBox="0 0 96 56" role="img" aria-label="Máscara de verniz localizado UV — FlipKin e 4 barras (90x50mm com sangria de 3mm)">
+  <rect width="96" height="56" fill="#ffffff"/>
+  ${areaVernizCartao('#000000')}
+  ${marcasCorteCartao('#000000', 0.35)}
+</svg>`;
+}
+
+// O que a aba Cartão de Visita mostra e baixa em cada lado: verso, frente ou verniz.
+export function previaCartao(est) {
+  if (est.ladoCartao === 'verniz') return gerarCartaoFrenteSvg({ previaVerniz: true });
+  return est.ladoCartao === 'frente' ? gerarCartaoFrenteSvg() : gerarCartaoVersoSvg(est.cartao);
+}
+
+export function arquivoCartao(est) {
+  if (est.ladoCartao === 'verniz') return { svg: gerarCartaoVernizSvg(), nome: 'flipkin-cartao-frente-verniz-localizado-96x56mm.svg' };
+  if (est.ladoCartao === 'frente') return { svg: gerarCartaoFrenteSvg(), nome: 'flipkin-cartao-frente.svg' };
+  return { svg: gerarCartaoVersoSvg(est.cartao), nome: 'flipkin-cartao-verso.svg' };
 }
 
 // Emblema oficial 24×16 em tabela HTML pura (mesmo padrão de email_marca.ts): funciona 100% no Gmail sem imagem externa.
@@ -608,7 +677,7 @@ function renderEstudio(est) {
           ${renderPreviewConteudo(est, mod)}
         </div>
         <div class="preview-acoes" style="margin-top:14px">
-          ${renderBotoesAcao(mod)}
+          ${renderBotoesAcao(mod, est.ladoCartao)}
         </div>
       </div>
     </div>`}
@@ -618,7 +687,7 @@ function renderEstudio(est) {
 function dimensaoModelo(mod, lado) {
   if (mod === 'citacao' || mod === 'novidade') return '1080 × 1080 px';
   if (mod === 'story') return '1080 × 1920 px (9:16)';
-  if (mod === 'cartao') return `90 × 50 mm (+ 3 mm sangria) · ${lado === 'frente' ? 'Frente' : 'Verso'}`;
+  if (mod === 'cartao') return `90 × 50 mm (+ 3 mm sangria) · ${lado === 'verniz' ? 'Verniz sobre a frente' : lado === 'frente' ? 'Frente' : 'Verso'}`;
   return 'Tabela HTML responsiva';
 }
 
@@ -674,10 +743,12 @@ function renderControles(est, mod) {
   }
   if (mod === 'cartao') {
     return `<h3>Dados do Cartão (Gráfica)</h3>
-      <div style="display:flex;gap:8px;margin-bottom:10px">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">
         <button type="button" class="btn peq ${est.ladoCartao === 'verso' ? '' : 'ghost'}" data-lado="verso">Verso (Dados)</button>
         <button type="button" class="btn peq ${est.ladoCartao === 'frente' ? '' : 'ghost'}" data-lado="frente">Frente (Logo)</button>
+        <button type="button" class="btn peq ${est.ladoCartao === 'verniz' ? '' : 'ghost'}" data-lado="verniz">Verniz Localizado</button>
       </div>
+      ${est.ladoCartao === 'verniz' ? '<p class="fraco" style="font-size:12px;margin:0 0 12px">Em verde, na prévia, a área que recebe o verniz: o logo e as 4 barras. O arquivo baixado é a máscara para a gráfica, em preto e branco (preto = verniz), com 96 × 56 mm e no mesmo lugar do logo da frente. Envie junto com a frente.</p>' : ''}
       <div style="display:flex;gap:6px;margin-bottom:12px">
         <button type="button" class="btn peq ghost" id="preset-rodrigo">Preset Rodrigo</button>
         <button type="button" class="btn peq ghost" id="preset-andressa">Preset Andressa</button>
@@ -722,7 +793,7 @@ function renderPreviewConteudo(est, mod) {
   if (mod === 'novidade') return gerarPostNovidadeSvg(est.novidade);
   if (mod === 'story') return gerarPostStorySvg(est.story);
   if (mod === 'cartao') {
-    return est.ladoCartao === 'frente' ? gerarCartaoFrenteSvg() : gerarCartaoVersoSvg(est.cartao);
+    return previaCartao(est);
   }
   if (mod === 'assinatura') {
     return `<div style="background:#fff;padding:24px;border-radius:10px;display:inline-block">${gerarAssinaturaHtml({ ...est.cartao, site: 'www.flipkin.com.br' })}</div>`;
@@ -730,10 +801,13 @@ function renderPreviewConteudo(est, mod) {
   return '';
 }
 
-function renderBotoesAcao(mod) {
+function renderBotoesAcao(mod, lado) {
   if (mod === 'assinatura') {
     return `<button type="button" class="btn" id="btn-copiar-assinatura">Copiar Assinatura Formatada</button>
       <button type="button" class="btn ghost" id="btn-copiar-html">Copiar Código HTML</button>`;
+  }
+  if (mod === 'cartao' && lado === 'verniz') {
+    return '<button type="button" class="btn" id="btn-baixar-svg">Baixar Máscara de Verniz (SVG)</button>';
   }
   if (mod === 'cartao') {
     return `<button type="button" class="btn" id="btn-baixar-svg">Baixar Lado Atual (SVG)</button>

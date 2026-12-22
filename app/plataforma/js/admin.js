@@ -1,21 +1,21 @@
 // FlipKin · painel do administrador (#652). Página só do dono: o servidor confere o e-mail (ação `admin`); aqui só desenha.
 // Usa a mesma sessão do app (entrar no app primeiro). Atualiza sozinho: ping a cada 10 s, o painel a cada 60 s.
-import { icoSecao } from './admin_icones.mjs?v=2109881';
-import * as C from './conta.js?v=2109881';
-import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=2109881';
-import { carregarTextos, t, linguaAtual } from './textos.js?v=2109881';
-import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=2109881';
-import { dataCurta } from './convites_vis.mjs?v=2109881';
-import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=2109881';
-import { CODIGOS_PAIS } from './paises.mjs?v=2109881';
-import { TELAS } from './ajuda.mjs?v=2109881';
-import { carregarRevisoes } from './admin_revisao.js?v=2109881';
-import { carregarDenuncias } from './admin_denuncias.js?v=2109881';
-import { E as ENV, celula as celulaEnvio, abrir as abrirEnvio, carregarBloqueados, desenharEnvio, nomeDe } from './admin_envio.js?v=2109881';
-import { usoActions } from './admin_actions.mjs?v=2109881';
-import { logoHtml } from '../marca/logo.mjs?v=2109881';
-import { secaoMarcaAdmin, baixarSvg, baixarPngDeSvg, copiarTexto, copiarHtmlRico, gerarPostCitacaoSvg, gerarPostNovidadeSvg, gerarPostStorySvg, gerarCartaoFrenteSvg, gerarCartaoVersoSvg, gerarAssinaturaHtml } from './admin_presskit.mjs?v=2109881';
-import { montarEstudioERelease } from './admin_estudio.mjs?v=2109881';
+import { icoSecao } from './admin_icones.mjs?v=eca9bda';
+import * as C from './conta.js?v=eca9bda';
+import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=eca9bda';
+import { carregarTextos, t, linguaAtual } from './textos.js?v=eca9bda';
+import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=eca9bda';
+import { dataCurta } from './convites_vis.mjs?v=eca9bda';
+import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=eca9bda';
+import { CODIGOS_PAIS } from './paises.mjs?v=eca9bda';
+import { TELAS } from './ajuda.mjs?v=eca9bda';
+import { carregarRevisoes } from './admin_revisao.js?v=eca9bda';
+import { carregarDenuncias } from './admin_denuncias.js?v=eca9bda';
+import { E as ENV, celula as celulaEnvio, abrir as abrirEnvio, carregarBloqueados, desenharEnvio, nomeDe } from './admin_envio.js?v=eca9bda';
+import { usoActions } from './admin_actions.mjs?v=eca9bda';
+import { logoHtml } from '../marca/logo.mjs?v=eca9bda';
+import { secaoMarcaAdmin, baixarSvg, baixarPngDeSvg, copiarTexto, copiarHtmlRico, gerarPostCitacaoSvg, gerarPostNovidadeSvg, gerarPostStorySvg, previaCartao, arquivoCartao, gerarAssinaturaHtml } from './admin_presskit.mjs?v=eca9bda';
+import { montarEstudioERelease } from './admin_estudio.mjs?v=eca9bda';
 
 const $ = (s) => document.querySelector(s);
 $('#marca-logo').innerHTML = logoHtml('sem_lema', { lado: true });   // a mesma logo do app (#1066): nome inclinado e quatro barras
@@ -34,7 +34,7 @@ const estadoMarca = {
   citacao: { texto: 'Uma página por dia muda o jeito que você aprende e lembra do que leu.', autor: 'Autor', obra: 'Obra' },
   novidade: { tag: 'NOVIDADE', linha1: 'Monte seu plano', linha2: 'de leitura em', destaque: 'um minuto.', desc1: 'Registre pelo app ou pelo Telegram e', desc2: 'acompanhe cada capítulo no seu ritmo.' },
   story: { titulo: 'Leia e estude mais,', destaque: 'se divertindo.', textoChamada: 'Espaço para chamada,', subChamada: 'enquete ou link do app' },
-  cartao: { nome: 'Rodrigo Fontes', cargo: 'CEO · FLIPKIN', url: 'www.flipkin.com.br', email: '', tel: '' },
+  cartao: { nome: 'Rodrigo Fontes', cargo: 'CRIADOR · FLIPKIN', url: 'www.flipkin.com.br', email: '', tel: '' },
 };
 
 const chamar = (valor) => painelAdmin(acesso, valor);
@@ -396,15 +396,7 @@ function obterSvgAtual() {
   if (mod === 'citacao') return { svg: gerarPostCitacaoSvg(estadoMarca.citacao), nome: 'flipkin-post-citacao.svg', w: 1080, h: 1080 };
   if (mod === 'novidade') return { svg: gerarPostNovidadeSvg(estadoMarca.novidade), nome: 'flipkin-post-novidade.svg', w: 1080, h: 1080 };
   if (mod === 'story') return { svg: gerarPostStorySvg(estadoMarca.story), nome: 'flipkin-post-story.svg', w: 1080, h: 1920 };
-  if (mod === 'cartao') {
-    const frente = estadoMarca.ladoCartao === 'frente';
-    return {
-      svg: frente ? gerarCartaoFrenteSvg() : gerarCartaoVersoSvg(estadoMarca.cartao),
-      nome: frente ? 'flipkin-cartao-frente.svg' : 'flipkin-cartao-verso.svg',
-      w: 1000,
-      h: 583,
-    };
-  }
+  if (mod === 'cartao') return { ...arquivoCartao(estadoMarca), w: 1000, h: 583 };
   return null;
 }
 
@@ -416,7 +408,7 @@ function atualizarPreviewMarca() {
   else if (mod === 'novidade') cont.innerHTML = gerarPostNovidadeSvg(estadoMarca.novidade);
   else if (mod === 'story') cont.innerHTML = gerarPostStorySvg(estadoMarca.story);
   else if (mod === 'cartao') {
-    cont.innerHTML = estadoMarca.ladoCartao === 'frente' ? gerarCartaoFrenteSvg() : gerarCartaoVersoSvg(estadoMarca.cartao);
+    cont.innerHTML = previaCartao(estadoMarca);
   } else if (mod === 'assinatura') {
     cont.innerHTML = `<div style="background:#fff;padding:24px;border-radius:10px;display:inline-block">${gerarAssinaturaHtml({ ...estadoMarca.cartao, site: 'www.flipkin.com.br' })}</div>`;
   }
