@@ -2,10 +2,10 @@
 // no git deste repositório desde a #254; nasceu do roteiro-de-leitura-bot) carregada dentro do app.
 // Sem pilhas, ele abre de costas, com as 4 pilhas AA na mesa; tocar nelas põe uma de cada vez, a tampa fecha devagar e ele
 // desvira (virarConsole, a animação dele), desligado. O switch OFF/ON dele liga (acorda) e desliga (hiberna) o pet.
-import * as D from './dados.js?v=3a6438b';
-import { animacaoPilhas } from './animacao_pilhas.mjs?v=3a6438b';
-import { t } from './textos.js?v=3a6438b';
-import { $, esc, espera, dica, tirarDica, som } from './ui.js?v=3a6438b';
+import * as D from './dados.js?v=380d439';
+import { animacaoPilhas } from './animacao_pilhas.mjs?v=380d439';
+import { t } from './textos.js?v=380d439';
+import { $, esc, espera, dica, tirarDica, som } from './ui.js?v=380d439';
 
 const CSS_PILHAS = `
 .game .costas .tampa{transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity .6s}
@@ -30,15 +30,15 @@ const CSS_PILHAS = `
 .compart .aa.invertida{transform:rotate(180deg)}`;
 const pilhaHTML = () => `<div class="aa" role="button" tabindex="0" aria-label="${esc(t('app.pilhas.pilha'))}"><span class="rot"><b>AA</b><i></i><span>FLIPKIN 1.5V</span></span><span class="base"></span></div>`;
 
-import { esperaTela } from './espera_tela.mjs?v=3a6438b';
-import { situacaoConsole, definirSituacao, aoCarregar } from './console_carga.mjs?v=3a6438b';
+import { esperaTela } from './espera_tela.mjs?v=380d439';
+import { situacaoConsole, definirSituacao, aoCarregar } from './console_carga.mjs?v=380d439';
 let f = null, cena = null, ctx = null;   // ctx: { E, salvar, mudou, voltar }
 let esperaTimer = null;
 let ouvinteVisibilidade = null;
 export function iniciarConsole(contexto) {
   ctx = contexto;
   porSwitch(ctx.E.console.pilhas && ctx.E.console.ligado);   // o console nasce na posição certa do switch (sem pilhas, desligado)
-  const passoConsole = () => { if (!f || (typeof document !== 'undefined' && document.hidden)) return; pintarEspera(); lerSwitch(); enviarLingua(); };
+  const passoConsole = () => { if (!f || (typeof document !== 'undefined' && document.hidden)) return; pintarEspera(); alinharSwitch(); enviarLingua(); };
   const iniciarTimer = () => { if (!esperaTimer && !(typeof document !== 'undefined' && document.hidden)) esperaTimer = setInterval(passoConsole, 600); };
   const pararTimer = () => { clearInterval(esperaTimer); esperaTimer = null; };
   iniciarTimer();
@@ -56,7 +56,7 @@ let consoleRecarregando = () => {};
 let linguaEnviada = '', enviarLingua = () => {};
 function criarConsole() {
   if (f || !ctx) return;
-  f = document.createElement('iframe'); f.className = 'console carregando'; f.title = t('app.abas.console'); f.src = new URL('../console/index.html?v=3a6438b', import.meta.url);
+  f = document.createElement('iframe'); f.className = 'console carregando'; f.title = t('app.abas.console'); f.src = new URL('../console/index.html?v=380d439', import.meta.url);
   // #1138: pronto só depois do load e com a página do console rodando; falha (ou demora demais) mostra mensagem.
   const marcar = (sit) => { if (situacaoConsole() === sit) return; definirSituacao(sit); document.body.classList.toggle('console-pronto', sit === 'pronto'); document.body.classList.toggle('console-falhou', sit === 'falhou'); pintarEspera(); if (ctx) ctx.mudou(sit === 'falhou' ? 'falhou' : 'carga'); };
   definirSituacao('carregando'); document.body.classList.remove('console-pronto', 'console-falhou');
@@ -66,7 +66,7 @@ function criarConsole() {
   consoleRecarregando = () => { clearTimeout(limite); marcar('carregando'); limite = setTimeout(() => marcar('falhou'), 20000); };
   // O console fala a língua da pessoa: manda ao carregar e sempre que ela mudar (postMessage, sem ?lang= na URL).
   enviarLingua = () => { const l = ctx && ctx.E && ctx.E.pessoa && ctx.E.pessoa.lingua; if (!l || !f.contentWindow) return; if (l === linguaEnviada && !enviarLingua.forcar) return; enviarLingua.forcar = false; linguaEnviada = l; try { f.contentWindow.postMessage({ tipo: 'flipkin-lingua', lingua: l }, location.origin); } catch (e) { /* ainda carregando */ } };
-  f.addEventListener('load', () => { enviarLingua.forcar = true; enviarLingua(); enviarAdmin(); enviarLayout(); enviarGuardado(); });
+  f.addEventListener('load', () => { enviarLingua.forcar = true; enviarLingua(); enviarAdmin(); enviarLayout(); enviarGuardado(); switchEnviado = null; alinharSwitch(); });
   f.addEventListener('load', () => {
     if (rotuloAtual) pintarCartucho(rotuloAtual);
     enviarBootPendente();
@@ -117,19 +117,29 @@ function tentarDeNovo() { if (!f) return; inicioEspera = 0; esperaLonga = false;
 window.addEventListener('resize', () => pintarEspera());
 
 // #1250: a tela de boot do console espera a gravação do switch: o console pede, o app grava e responde se deu certo.
+// #2217: a mudança feita pela pessoa vem nessa mensagem (`ligada`); o app não lê mais traca.ligada, então uma aba antiga
+// não desfaz o que o servidor diz. `desfazer` = a gravação falhou e a pessoa fechou: a chave volta, sem resposta.
 if (typeof window !== 'undefined') window.addEventListener('message', async (e) => {
   if (!f || !ctx || e.source !== f.contentWindow || e.origin !== location.origin || !e.data || e.data.tipo !== 'flipkin-gravar') return;
-  const conferir = ctx.conferirGravacao(); lerSwitch();
+  const conferir = ctx.conferirGravacao(), desfazer = e.data.desfazer === true;
+  if (typeof e.data.ligada === 'boolean') pessoaMudouSwitch(e.data.ligada, desfazer);
+  if (desfazer) return;
   const ok = await conferir();
   try { f.contentWindow.postMessage({ tipo: 'flipkin-gravado', ok }, location.origin); } catch (err) { /* iframe recarregado */ }
 });
-// O switch OFF/ON do console grava em traca.ligada; o app acompanha (no banco, Issue #126).
-function lerSwitch() {
-  if (document.hidden || !ctx || !ctx.E.console.pilhas) return;   // aba escondida: não lê (#846); o switch só muda com a aba à vista
-  let v = null; try { v = localStorage.getItem('traca.ligada'); } catch (e) { /* sem armazenamento: vale o padrão */ }
-  const ligado = v !== 'false';
-  if (ligado === ctx.E.console.ligado) return;
-  D.ligar(ctx.E, ligado); ctx.salvar(); tirarDica(); ctx.mudou(ligado ? 'ligou' : 'hibernou');
+function pessoaMudouSwitch(ligado, desfazer) {
+  if (!ctx.E.console.pilhas || ligado === ctx.E.console.ligado) return;
+  D.ligar(ctx.E, ligado); switchEnviado = ligado; porSwitch(ligado); ctx.salvar(); tirarDica();
+  ctx.mudou(desfazer ? 'carga' : ligado ? 'ligou' : 'hibernou');
+}
+// O servidor vence em toda leitura: quando o estado do app muda (sincronia, bot, outro aparelho), o console vivo é avisado.
+let switchEnviado = null;
+function alinharSwitch() {
+  if (document.hidden || !ctx || !f || !f.contentWindow) return;   // aba escondida: não mexe (#846)
+  const v = !!(ctx.E.console.pilhas && ctx.E.console.ligado);
+  if (v === switchEnviado) return;
+  switchEnviado = v; porSwitch(v);
+  try { f.contentWindow.postMessage({ tipo: 'flipkin-switch', ligada: v }, location.origin); } catch (e) { /* ainda carregando: ao carregar ele lê o armazenamento */ }
 }
 // #1325: o iframe guarda o switch numa variável viva (tracaLigada) lida só ao carregar; gravar no armazenamento não basta.
 // Chamada ao pôr as pilhas: o console vivo também fica OFF (a posição do switch, a luz e a tela apagada).
@@ -380,4 +390,4 @@ export function relerEstadoDoConsole(motivo) {
   }
 }
 // O pet pequeno na tira de LCD do Painel usa o mesmo motor da tela de pontos.
-export { quadro, LARGURA } from '../../pets/motor.mjs?v=3a6438b';
+export { quadro, LARGURA } from '../../pets/motor.mjs?v=380d439';

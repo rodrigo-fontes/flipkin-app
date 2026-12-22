@@ -534,7 +534,7 @@ function tocarCartucho() {
 }
 // Liga/desliga da Traça: tudo dela para; ao religar, volta do último estado e conta o que perdeu.
 // A chave vale para o app e para o bot (o app grava no banco; o console sozinho guarda só no aparelho).
-var tracaLigada = guarda.ler('ligada') !== false, desligouEm = guarda.ler('desligouEm') || 0, resumoAcordar = null, esperandoAcordar = false;
+var tracaLigada = guarda.ler('ligada') !== false, desligouEm = guarda.ler('desligouEm') || 0, resumoAcordar = null, esperandoAcordar = false, desligouAntes = 0;
 function somTV(liga) {                                            // o "tum" do tubo e o chiado agudo sumindo (ou subindo)
   if (!som || guardado) return;
   try {
@@ -564,7 +564,8 @@ function aplicarLiga(animar) {
   if (!tracaLigada) [falaAudio, envAudio, tocadorFala].forEach((a) => { try { if (a) a.pause(); } catch (e) { /* nada tocando */ } });   // #1347: desligada, sem voz
   if (!animar) { game.classList.toggle('desligado', !tracaLigada); return; }
   if (!tracaLigada) {
-    boot.abrir({ motivo: 'desligar', gravar: confirmarSwitch, depois: () => {
+    boot.abrir({ motivo: 'desligar', gravar: confirmarSwitch, depois: (ok) => {
+      if (ok === false) return desfazerLiga();
       if (tracaLigada) return;
       game.classList.add('desligando'); somTV(false);
       setTimeout(() => { game.classList.add('desligado'); game.classList.remove('desligando'); }, 560);
@@ -572,9 +573,38 @@ function aplicarLiga(animar) {
   } else {
     game.classList.remove('desligado'); esperandoAcordar = true;
     const motivo = guarda.ler('boot') ? 'ligar' : 'primeira'; guarda.por('boot', true);
-    boot.abrir({ motivo, gravar: confirmarSwitch, depois: () => { esperandoAcordar = false; contarAcordar(); } });
+    boot.abrir({ motivo, gravar: confirmarSwitch, depois: (ok) => { esperandoAcordar = false; if (ok === false) return desfazerLiga(); contarAcordar(); } });
   }
 }
+// #2217: a gravação falhou e a pessoa fechou o aviso: a chave volta para onde estava (no console e no app).
+function desfazerLiga() {
+  tracaLigada = !tracaLigada; resumoAcordar = null; switchDoApp = null;   // o que o app mandou no meio da tentativa falha não vale mais
+  if (tracaLigada) { desligouEm = desligouAntes; guarda.por('desligouEm', desligouEm || null); }
+  guarda.por('ligada', tracaLigada); aplicarLiga(false);
+  try { if (window.parent !== window) parent.postMessage({ tipo: 'flipkin-gravar', ligada: tracaLigada, desfazer: true }, location.origin); } catch (e) { /* sem app pai */ }
+  agoraNao('Não gravei: a chave voltou.');
+}
+// #2217: botão que agora não age responde: um bip grave e, com a tela acesa e de frente, um balão curto.
+function agoraNao(frase) {
+  bip(320, 90, 1, 0, .06);
+  if (frase && tracaLigada && !emTroca && !boot.ativo() && !game.classList.contains('verso')) aviso(tr(frase), 8);
+}
+// O app avisa quando a chave mudou fora daqui (bot, outro aparelho, sincronia): o servidor vence.
+// Durante o boot, a troca ou a animação o aviso fica guardado e é aplicado logo depois (não se perde).
+let switchDoApp = null, switchTimer = 0;
+function aplicarSwitchDoApp() {
+  clearTimeout(switchTimer);
+  if (switchDoApp === null) return;
+  if (emTroca || boot.ativo() || game.classList.contains('ligando') || game.classList.contains('desligando')) { switchTimer = setTimeout(aplicarSwitchDoApp, 400); return; }
+  const v = switchDoApp; switchDoApp = null;
+  if (v === tracaLigada) return;
+  game.classList.remove('perguntando');
+  tracaLigada = v; guarda.por('ligada', tracaLigada); aplicarLiga(false);
+}
+addEventListener('message', (e) => {
+  if (e.origin !== location.origin || !e.data || e.data.tipo !== 'flipkin-switch' || typeof e.data.ligada !== 'boolean') return;
+  switchDoApp = e.data.ligada; aplicarSwitchDoApp();
+});
 // ---------- troca de cartucho (#1347) ----------
 // O console fica em OFF, mudo e inerte; liga sozinho com o cartucho novo e só volta a tudo quando o boot termina.
 const MS_OFF_NA_TROCA = 600, MS_CHAVE_NA_TROCA = 300;   // OFF por menos de 1 s; a chave desliza para ON e então vem o boot
@@ -608,6 +638,7 @@ const inerte = (e) => {
   const t = e.target;
   if (!t || !t.closest || !t.closest('#stage') || t.closest('#boot') || (!emTroca && t.closest('#sLiga, #cartucho, .mesa .aa'))) return;   // #1515: com o pet desligado (sem pilhas) as pilhas da mesa ainda respondem
   e.stopImmediatePropagation(); e.preventDefault();
+  if (e.type === 'click' && !emTroca && t.closest('button, [role="button"], #tela')) agoraNao();   // #2217: desligada, o botão responde com um bip
 };
 addEventListener('click', inerte, true);
 addEventListener('pointerdown', inerte, true);
@@ -620,7 +651,7 @@ function confirmarSwitch() {
     const ouvir = (e) => { if (e.origin === location.origin && e.data && e.data.tipo === 'flipkin-gravado') fim(e.data.ok === true); };
     const prazo = setTimeout(() => fim(false), 30000);
     addEventListener('message', ouvir);
-    parent.postMessage({ tipo: 'flipkin-gravar' }, location.origin);
+    parent.postMessage({ tipo: 'flipkin-gravar', ligada: tracaLigada }, location.origin);   // #2217: a posição escolhida vai na mensagem
   });
 }
 // O pet do cartucho, sozinho: aparece de baixo para cima (revela 0..1) ou desce e some (desce 0..1).
@@ -665,13 +696,14 @@ function perguntarDesliga(sim) {                                 // aviso na tel
   if (sim) mudarLiga(); else bip(900, 40, 1);
 }
 function trocarLiga() {
-  if (boot.ativo() || game.classList.contains('desligando') || game.classList.contains('ligando') || game.classList.contains('verso')) return;
+  if (boot.ativo() || game.classList.contains('desligando') || game.classList.contains('ligando') || game.classList.contains('verso')) return agoraNao();
   if (game.classList.contains('perguntando')) return perguntarDesliga(false);
   if (tracaLigada) return perguntarDesliga();
   mudarLiga();
 }
 async function mudarLiga() {
   const liga = !tracaLigada, antes = desligouEm;
+  desligouAntes = antes;
   tracaLigada = liga;
   if (!liga) { desligouEm = Date.now(); guarda.por('desligouEm', desligouEm); }
   guarda.por('ligada', liga);
@@ -682,8 +714,8 @@ async function mudarLiga() {
 function apertar(b) {
   if (boot.ativo()) { if (b === 'B') boot.voltar(); else if (b === 'A') boot.pular(); return; }
   if (game.classList.contains('perguntando')) { if (b === 'A' || b === 'B') perguntarDesliga(b === 'A'); return; }
-  if (!tracaLigada) return;                                       // desligada: os botões não acordam a Traça
-  if (game.classList.contains('verso') || game.classList.contains('girando')) return;   // de costas: só o cartucho
+  if (!tracaLigada) return agoraNao();                            // desligada: os botões não acordam a Traça (só o bip)
+  if (game.classList.contains('verso') || game.classList.contains('girando')) return agoraNao();   // de costas: só o cartucho
   seqVerso = 'AB'.includes(b) ? (seqVerso + b).slice(-SEQ_VERSO.length) : '';
   if (seqVerso === SEQ_VERSO) { seqVerso = ''; setTimeout(virarConsole, 150); }
   const el = document.getElementById('b' + b); if (el) { el.classList.add('press'); setTimeout(() => el.classList.remove('press'), 120); }
@@ -697,7 +729,7 @@ function apertar(b) {
   else if (b === 'U' || b === 'D') sel = sel < 0 ? (b === 'U' ? 0 : 4) : (sel + 4) % 8;   // cima e baixo: troca de fileira
   else if (b === 'B') { sel = -1; balao.classList.remove('on'); }
   else if (b === 'A' && sel >= 0) {
-    if (sel === 2 && nivel() === 'hiberna') return;              // #2207: hibernando, as telas de consulta abrem; só a Luz fica presa
+    if (sel === 2 && nivel() === 'hiberna') return agoraNao('Agora não dá: estou hibernando. Leia para eu acordar.');              // #2207: hibernando, as telas de consulta abrem; só a Luz fica presa
     if (sel === 2) { const dormindo = nivel() === 'dorme'; s.luz = dormindo; s.luzAuto = false; bip(s.luz ? 2200 : 900, 80, 2); fala(s.luz ? 'dia' : 'dormir'); }
     else { tela2 = sel; pag = 0; calaBalao(); }
   }
@@ -715,7 +747,9 @@ addEventListener('keydown', (e) => {
   if (k && !e.target.closest('input, button, summary, .acoes, nav') && (largo() || atual === 0)) { e.preventDefault(); bipTecla(k); apertar(k); }
 });
 tela.addEventListener('click', () => {                 // carinho
-  if (tela2 !== null || ['hiberna', 'dorme'].includes(nivel())) return;
+  if (tela2 !== null) return;
+  if (nivel() === 'hiberna') return agoraNao('Agora não dá: estou hibernando. Leia para eu acordar.');
+  if (nivel() === 'dorme') return agoraNao('Agora não dá: estou dormindo.');
   evento = { tipo: 'feliz', q: 0, fim: 4 }; bip(2400, 50, 2); passo();
 });
 document.getElementById('sSom').addEventListener('click', (e) => { som = !som; guarda.por('som', som); e.currentTarget.classList.toggle('off', !som); e.currentTarget.setAttribute('aria-pressed', som); if (som) bip(2000, 40); });
