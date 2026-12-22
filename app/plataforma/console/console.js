@@ -687,7 +687,6 @@ function apertar(b) {
   seqVerso = 'AB'.includes(b) ? (seqVerso + b).slice(-SEQ_VERSO.length) : '';
   if (seqVerso === SEQ_VERSO) { seqVerso = ''; setTimeout(virarConsole, 150); }
   const el = document.getElementById('b' + b); if (el) { el.classList.add('press'); setTimeout(() => el.classList.remove('press'), 120); }
-  if (nivel() === 'hiberna' && tela2 === null && !'LRUD'.includes(b)) return;
   if (tela2 !== null) {                                           // numa tela aberta: B volta; o direcional passa as páginas
     if (b === 'B') tela2 = null;
     else if (tela2 === 1 && 'RD'.includes(b)) pag = (pag + 1) % 6;
@@ -698,6 +697,7 @@ function apertar(b) {
   else if (b === 'U' || b === 'D') sel = sel < 0 ? (b === 'U' ? 0 : 4) : (sel + 4) % 8;   // cima e baixo: troca de fileira
   else if (b === 'B') { sel = -1; balao.classList.remove('on'); }
   else if (b === 'A' && sel >= 0) {
+    if (sel === 2 && nivel() === 'hiberna') return;              // #2207: hibernando, as telas de consulta abrem; só a Luz fica presa
     if (sel === 2) { const dormindo = nivel() === 'dorme'; s.luz = dormindo; s.luzAuto = false; bip(s.luz ? 2200 : 900, 80, 2); fala(s.luz ? 'dia' : 'dormir'); }
     else { tela2 = sel; pag = 0; calaBalao(); }
   }
