@@ -3,8 +3,9 @@
 // banco pela função `plataforma` (banco.js converte a resposta de estado_plataforma neste mesmo formato).
 // As funções são puras sobre o objeto de estado (E), para rodar igual no navegador e nos testes do Node.
 
-import * as EXEMPLO from './exemplo.mjs?v=02652e1';
-import { corValida, normalizarCor } from './cor_citacao.mjs?v=02652e1';
+import * as EXEMPLO from './exemplo.mjs?v=2109881';
+import { diaAntes } from './registro_dia.mjs?v=2109881';
+import { corValida, normalizarCor } from './cor_citacao.mjs?v=2109881';
 
 const copia = (x) => JSON.parse(JSON.stringify(x));
 
@@ -24,6 +25,17 @@ export const roteiro = (E, id) => E.roteiros.find((r) => r.id === id);
 export const vivos = (E) => E.roteiros.filter((r) => !r.lixeira_em);
 export const naLixeira = (E) => E.roteiros.filter((r) => r.lixeira_em);
 export const noConsole = (E) => vivos(E).find((r) => r.cartucho.no_console) || vivos(E)[0];
+// Sequência de dias: a do roteiro do console; sem roteiro, a que o servidor manda (conta folga e Reader) ou, sem ela, a das sessões (#2228).
+export function sequenciaAtual(E) {
+  const r = noConsole(E); if (r) return r.estado_app.painel.sequencia || 0;
+  if (Number.isInteger(E.sequencia)) return E.sequencia;
+  const dias = new Set(sessoes(E).map((l) => String(l.dia).slice(0, 10)));
+  let n = 0, d = dias.has(E.hoje) ? E.hoje : diaAntes(E.hoje);
+  while (dias.has(d)) { n++; d = diaAntes(d); }
+  return n;
+}
+// O roteiro cujo pet come esta leitura: o encaixado, se o livro é dele ou avulso; senão, null.
+export function quemCome(E, l) { const r = vivos(E).find((x) => x.cartucho.no_console); return r && (!l.rot || l.rot === r.id) ? r : null; }
 export const DIAS_NA_LIXEIRA = 60;
 export function diasRestantes(r, hoje) { const d = Math.floor((Date.parse(hoje + 'T12:00:00Z') - Date.parse(String(r.lixeira_em).slice(0, 10) + 'T12:00:00Z')) / 864e5); return Math.max(0, DIAS_NA_LIXEIRA - (Number.isFinite(d) ? d : 0)); }
 export const petLigado = (E) => E.console.pilhas && E.console.ligado;
@@ -45,7 +57,7 @@ export function contagem(E) {
 // Livros para o registro: os que estão sendo lidos e o próximo do roteiro do console.
 export function paraRegistrar(E) {
   const lendo = todosLivros(E).filter((l) => l.status === 'lendo'), r = noConsole(E);
-  const prox = r.estado_app.livros.find((l) => l.status === 'a_ler');
+  const prox = r && r.estado_app.livros.find((l) => l.status === 'a_ler');
   return prox && !lendo.some((l) => l.livro_id === prox.livro_id) ? [...lendo, { ...prox, rot: r.id }] : lendo;
 }
 // Três olhares sobre a leitura (#777):
@@ -58,9 +70,11 @@ export const doPassado = (E, l) => l.status === 'lido' && !!E.passados && Object
 export const lidosNaPlataforma = (E) => todosLivros(E).filter((l) => l.status === 'lido' && !doPassado(E, l));
 export const lidosDoPassado = (E) => todosLivros(E).filter((l) => doPassado(E, l));
 // O presente inclui os avulsos: as páginas de hoje e dos últimos 7 dias que o painel do roteiro não conta (só sessões registradas).
-export function avulsosNoPresente(E) {
+export const avulsosNoPresente = (E) => paginasDaSemana(E, E.leituras_avulsas || []);
+// Páginas de hoje e dos últimos 7 dias de uma lista de sessões (o Painel sem roteiro usa todas: sessoes(E)).
+export function paginasDaSemana(E, lista) {
   const semana = [0, 0, 0, 0, 0, 0, 0], fim = Date.parse(E.hoje + 'T12:00:00Z');
-  for (const l of E.leituras_avulsas || []) {
+  for (const l of lista) {
     const i = 6 - Math.round((fim - Date.parse(String(l.dia).slice(0, 10) + 'T12:00:00Z')) / 864e5);
     if (i >= 0 && i <= 6) semana[i] += Math.max(0, l.sessao || 0);
   }
@@ -105,27 +119,28 @@ export function secoes(r) {
 
 // ---------- mudanças ----------
 // Registra a página em que a pessoa parou. Devolve { n } (páginas novas) ou { erro }.
-export function registrar(E, { livroId, pagina }) {
+export function registrar(E, { livroId, pagina, dia = E.hoje }) {
   const achado = livroReal(E, livroId); if (!achado) return { erro: 'livro' };
   const { l, r } = achado, v = Math.max(0, Math.min(l.paginas, Math.round(+pagina)));
   const n = v - (l.pagina_atual || 0);
   if (n < 0) return { erro: 'menor', n };
   if (n === 0) return { erro: 'igual', n };
   l.pagina_atual = v; l.progresso = v / l.paginas; l.status = v >= l.paginas ? 'lido' : 'lendo';
-  if (l.status === 'lido') l.fim = E.hoje;
+  if (l.status === 'lido') l.fim = dia;
   if (r) {
     const p = r.estado_app.painel, e = r.estado_app;
     p.lidas += n; p.pct = p.paginasRoteiro ? p.lidas / p.paginasRoteiro : 0;
-    p.livrosLidos = e.livros.filter((x) => x.status === 'lido').length; p.hojePaginas = (p.hojePaginas || 0) + n;
-    if (p.semana) p.semana[6] += n;
-    e.leituras.push({ dia: E.hoje, pagina: v, sessao: n, livro_id: l.livro_id, do_roteiro: true, avulso: false });
+    p.livrosLidos = e.livros.filter((x) => x.status === 'lido').length; if (dia === E.hoje) p.hojePaginas = (p.hojePaginas || 0) + n;
+    const i = 6 - Math.round((Date.parse(E.hoje + 'T12:00:00Z') - Date.parse(dia + 'T12:00:00Z')) / 864e5);
+    if (p.semana && i >= 0) p.semana[i] += n;
+    e.leituras.push({ dia, pagina: v, sessao: n, livro_id: l.livro_id, do_roteiro: true, avulso: false });
     // Com o pet ligado, ele come e choca; hibernando (ou sem pilhas), as leituras não o alimentam.
     if (petLigado(E)) {
       if (r.cartucho.estado === 'vazio') { r.cartucho.estado = 'andamento'; e.pet.nFase = Math.max(1, e.pet.nFase || 0); }
       e.pet.estado = 'bem';   // #2218: o vocabulário é o do banco (ovo, bem, fome, doente, hiberna)
     }
   }
-  else (E.leituras_avulsas = E.leituras_avulsas || []).push({ dia: E.hoje, pagina: v, sessao: n, livro_id: l.livro_id, do_roteiro: false, avulso: true });
+  else (E.leituras_avulsas = E.leituras_avulsas || []).push({ dia, pagina: v, sessao: n, livro_id: l.livro_id, do_roteiro: false, avulso: true });
   return { n, terminou: l.status === 'lido' };
 }
 export function mudarStatus(E, livroId, status) { const a = livroReal(E, livroId); if (a) a.l.status = status; return !!a; }
