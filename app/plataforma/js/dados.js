@@ -3,8 +3,8 @@
 // banco pela função `plataforma` (banco.js converte a resposta de estado_plataforma neste mesmo formato).
 // As funções são puras sobre o objeto de estado (E), para rodar igual no navegador e nos testes do Node.
 
-import * as EXEMPLO from './exemplo.mjs?v=fde3440';
-import { corValida, normalizarCor } from './cor_citacao.mjs?v=fde3440';
+import * as EXEMPLO from './exemplo.mjs?v=e17a848';
+import { corValida, normalizarCor } from './cor_citacao.mjs?v=e17a848';
 
 const copia = (x) => JSON.parse(JSON.stringify(x));
 
@@ -141,7 +141,7 @@ export const escolhaDoLembrete = (p) => { const h = horaDoLembrete(p); return h 
 export function editarPerfil(E, { nome, lingua, fuso, meta, lembrete, lembrete_auto: auto }) {
   const n = (nome || '').trim().slice(0, 60); if (!n) return { erro: 'nome_vazio' };
   if (!['pt', 'en', 'es'].includes(lingua)) return { erro: 'lingua' };
-  if (meta != null && (!Number.isInteger(meta) || meta < 1 || meta > 1440)) return { erro: 'meta' };
+  if (meta != null && (!Number.isInteger(meta) || meta < 5 || meta > 480)) return { erro: 'meta' };
   if (lembrete != null && (!Number.isInteger(lembrete) || lembrete < 0 || lembrete > 23)) return { erro: 'lembrete' };
   if (auto != null && (typeof auto !== 'boolean' || (auto && lembrete != null))) return { erro: 'lembrete' };
   const manterAuto = lembrete == null && auto == null && horaDoLembrete(E.pessoa) == null && !!E.pessoa.lembrete_auto;
