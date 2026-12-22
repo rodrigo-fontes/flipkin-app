@@ -3,8 +3,8 @@
 // banco pela função `plataforma` (banco.js converte a resposta de estado_plataforma neste mesmo formato).
 // As funções são puras sobre o objeto de estado (E), para rodar igual no navegador e nos testes do Node.
 
-import * as EXEMPLO from './exemplo.mjs?v=6f96b02';
-import { corValida, normalizarCor } from './cor_citacao.mjs?v=6f96b02';
+import * as EXEMPLO from './exemplo.mjs?v=0a0cd51';
+import { corValida, normalizarCor } from './cor_citacao.mjs?v=0a0cd51';
 
 const copia = (x) => JSON.parse(JSON.stringify(x));
 
@@ -135,14 +135,18 @@ export function mover(E, rotId, i, d) {
   if (j < 0 || j >= ls.length || ls[i].status !== 'a_ler' || ls[j].status !== 'a_ler') return false;
   [ls[i], ls[j]] = [ls[j], ls[i]]; ls.forEach((l, k) => (l.posicao = k + 1)); return true;
 }
-// Perfil (no modo local): nome, idioma, meta diária e lembrete. O fuso fica guardado como a pessoa escolheu.
+// Perfil (no modo local): nome, idioma, meta diária e lembrete (hora fixa, automático ou desligado). O fuso fica guardado como a pessoa escolheu.
 export const horaDoLembrete = (p) => (p.lembrete_n != null ? p.lembrete_n : Number.isFinite(parseInt(p.lembrete_hora, 10)) ? parseInt(p.lembrete_hora, 10) : null);
-export function editarPerfil(E, { nome, lingua, fuso, meta, lembrete }) {
+export const escolhaDoLembrete = (p) => { const h = horaDoLembrete(p); return h != null ? String(h) : p && p.lembrete_auto ? 'auto' : ''; };
+export function editarPerfil(E, { nome, lingua, fuso, meta, lembrete, lembrete_auto: auto }) {
   const n = (nome || '').trim().slice(0, 60); if (!n) return { erro: 'nome_vazio' };
   if (!['pt', 'en', 'es'].includes(lingua)) return { erro: 'lingua' };
   if (meta != null && (!Number.isInteger(meta) || meta < 1 || meta > 1440)) return { erro: 'meta' };
   if (lembrete != null && (!Number.isInteger(lembrete) || lembrete < 0 || lembrete > 23)) return { erro: 'lembrete' };
-  Object.assign(E.pessoa, { nome: n, lingua, fuso: fuso || E.pessoa.fuso, meta_minutos_dia: meta ?? null, lembrete_n: lembrete ?? null, lembrete_hora: lembrete != null ? String(lembrete).padStart(2, '0') + ':00' : '—' });
+  if (auto != null && (typeof auto !== 'boolean' || (auto && lembrete != null))) return { erro: 'lembrete' };
+  const manterAuto = lembrete == null && auto == null && horaDoLembrete(E.pessoa) == null && !!E.pessoa.lembrete_auto;
+  const novoAuto = lembrete != null ? false : auto != null ? auto : manterAuto;
+  Object.assign(E.pessoa, { nome: n, lingua, fuso: fuso || E.pessoa.fuso, meta_minutos_dia: meta ?? null, lembrete_n: lembrete ?? null, lembrete_auto: novoAuto, lembrete_hora: lembrete != null ? String(lembrete).padStart(2, '0') + ':00' : '—' });
   return { ok: true };
 }
 // Nome e prazo de um roteiro (no modo local). Devolve { ok } ou { erro }.
