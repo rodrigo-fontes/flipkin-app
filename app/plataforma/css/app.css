@@ -240,9 +240,13 @@ body:has(.abrindo:not(.espera-tela)) .registrar,body:has(#cad) .registrar{displa
 .as-lista li{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.07);border-radius:12px;padding:10px 12px;font-size:14px;color:#c9c3f0}
 .as-lista li.ok{color:#fff;background:rgba(123,216,143,.16)}.as-lista li span{font:16px var(--titulo);width:18px;text-align:center}
 .as-lista li.ok span{color:#7bd88f}
-.as-pill{position:absolute;z-index:24;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;border:0;border-radius:999px;background:var(--am);color:#14122e;font:11px var(--titulo);letter-spacing:.04em;padding:10px 16px;box-shadow:0 4px 0 rgba(0,0,0,.4);cursor:pointer;max-width:calc(100% - 32px)}
+.as-pill{position:absolute;z-index:19;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;border:0;border-radius:999px;background:var(--am);color:#14122e;font:11px var(--titulo);letter-spacing:.04em;padding:10px 16px;box-shadow:0 4px 0 rgba(0,0,0,.4);cursor:pointer;max-width:calc(100% - 32px)}
 .as-pill b{font-size:16px}
 .web .as-pill{bottom:24px;left:calc(50% + 120px)}
+/* #2202: com a pílula #asPill à vista, reserva vão no rodapé do novo roteiro e no fim da tela para não cobrir botões nem folhas (.folha z-index 21 > .as-pill 19) */
+@media (max-width:1099px){#app:has(>#asPill) main#tela>.rodape-fixo.novo-rodape{padding-bottom:68px}#app:has(>#asPill):not(:has(#registrar:not(.oculto))) main#tela:not(:has(>.novo-rodape)){padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}#app:has(>#asPill):not(:has(>.folha.on)) #aviso{bottom:calc(204px + env(safe-area-inset-bottom,0px))}}
+body.web #app:has(>#asPill) main#tela>.rodape-fixo.novo-rodape,body.web #app:has(>#asPill) main#tela:not(:has(>.novo-rodape)){padding-bottom:84px}
+body.web #app:has(>#asPill):not(:has(>.folha.on)) #aviso{bottom:164px}
 @media (prefers-reduced-motion:no-preference){
   .as-palco svg{animation:as-pula 1.6s steps(6) infinite}
   .as-brilho{animation:as-brilha 2.4s steps(4) infinite}.as-brilho.b2{animation-delay:.8s}.as-brilho.b3{animation-delay:1.6s}
