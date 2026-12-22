@@ -3,8 +3,8 @@
 // banco pela função `plataforma` (banco.js converte a resposta de estado_plataforma neste mesmo formato).
 // As funções são puras sobre o objeto de estado (E), para rodar igual no navegador e nos testes do Node.
 
-import * as EXEMPLO from './exemplo.mjs?v=e168520';
-import { corValida, normalizarCor } from './cor_citacao.mjs?v=e168520';
+import * as EXEMPLO from './exemplo.mjs?v=3a6438b';
+import { corValida, normalizarCor } from './cor_citacao.mjs?v=3a6438b';
 
 const copia = (x) => JSON.parse(JSON.stringify(x));
 
@@ -122,7 +122,7 @@ export function registrar(E, { livroId, pagina }) {
     // Com o pet ligado, ele come e choca; hibernando (ou sem pilhas), as leituras não o alimentam.
     if (petLigado(E)) {
       if (r.cartucho.estado === 'vazio') { r.cartucho.estado = 'andamento'; e.pet.nFase = Math.max(1, e.pet.nFase || 0); }
-      e.pet.estado = 'feliz';
+      e.pet.estado = 'bem';   // #2218: o vocabulário é o do banco (ovo, bem, fome, doente, hiberna)
     }
   }
   else (E.leituras_avulsas = E.leituras_avulsas || []).push({ dia: E.hoje, pagina: v, sessao: n, livro_id: l.livro_id, do_roteiro: false, avulso: true });

@@ -85,7 +85,7 @@ export const ROTEIROS = [
     cartucho: { semente: 'rodrigo-3', especie: 'joaninha', numero: 3, estado: 'concluido', data: '29/07/2026' },
     estado_app: {
       fuso: PESSOA.fuso, hoje: HOJE, agora: `${HOJE}T09:00:00-03:00`,
-      pet: { fase: 'joaninha', faixa: 'joaninha', nFase: 4, estado: 'feliz', fome: 4, humor: 4, energia: 4, sabedoria: 4, listras: 3, progresso: 1, sequencia: 0, diasSemLeitura: 129, ligado: true },
+      pet: { fase: 'joaninha', faixa: 'joaninha', nFase: 4, estado: 'bem', fome: 4, humor: 4, energia: 4, sabedoria: 4, listras: 3, progresso: 1, sequencia: 0, diasSemLeitura: 129, ligado: true },
       painel: painel(ferias, { situacao: 'Concluído', diasLeitura: 24, maiorSequencia: 15 }),
       livros: ferias, leituras: [],
       citacao: { texto: 'Olhos de cigana oblíqua e dissimulada.', livro: 'Dom Casmurro', autor: 'Machado de Assis' },
