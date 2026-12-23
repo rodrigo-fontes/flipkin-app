@@ -25,9 +25,9 @@ const sem = (x) => String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLo
 export const chave = (titulo) => sem(titulo).replace(/\s+/g, ' ');   // mesma comparação do banco: sem acento nem maiúscula
 
 const COLUNAS = {
-  titulo: ['title', 'titulo', 'livro', 'book'], autor: ['author', 'autor', 'autora', 'autor(a)'],
+  titulo: ['title', 'titulo', 'livro', 'book'], autor: ['author', 'autor', 'autora', 'autor(a)', 'authors'],
   paginas: ['number of pages', 'paginas', 'pages', 'numero de paginas', 'n paginas'],
-  estado: ['exclusive shelf', 'status', 'estado', 'situacao', 'shelf', 'estante'], dia: ['date read', 'data', 'data de leitura', 'lido em', 'data lida', 'fim', 'date'],
+  estado: ['exclusive shelf', 'status', 'estado', 'situacao', 'shelf', 'estante', 'read status'], dia: ['date read', 'data', 'data de leitura', 'lido em', 'data lida', 'fim', 'date', 'last date read'],
 };
 const LIDO = new Set(['read', 'lido', 'lida', 'leido', 'finalizado', 'terminado']), QUERO = new Set(['to-read', 'quero', 'quero ler', 'ler', 'a ler', 'to read', 'wishlist', 'desejo', 'quiero', 'por leer']);
 
