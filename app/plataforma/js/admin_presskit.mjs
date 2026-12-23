@@ -1,9 +1,10 @@
 // FlipKin · Módulo de Marca, Press Kit e Estúdio de Criação para o painel do administrador (#1178).
 // 100% código próprio, sem bibliotecas externas, sem imagens de IA, sem consoles de terceiros e sem PII no git.
-import { icoSecao } from './admin_icones.mjs?v=b716e84';
-import { renderHtmlEstudioDinamico, renderHtmlReleaseIA } from './admin_estudio.mjs?v=b716e84';
-import { esc } from './admin_vis.mjs?v=b716e84';
-import { GLIFOS } from './admin_cartao_glifos.mjs?v=b716e84';
+import { icoSecao } from './admin_icones.mjs?v=fa169fd';
+import { renderHtmlReleaseIA } from './admin_estudio.mjs?v=fa169fd';
+import { t } from './textos.js?v=fa169fd';
+import { esc } from './admin_vis.mjs?v=fa169fd';
+import { GLIFOS } from './admin_cartao_glifos.mjs?v=fa169fd';
 
 export const QR_SITE_PATH = 'M1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM10 0h1v1h-1zM11 0h1v1h-1zM14 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM16 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM8 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM21 10h1v1h-1zM24 10h1v1h-1zM0 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM16 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM1 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM16 12h1v1h-1zM18 12h1v1h-1zM24 12h1v1h-1zM0 13h1v1h-1zM2 13h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM23 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM12 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM0 15h1v1h-1zM2 15h1v1h-1zM7 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM17 15h1v1h-1zM19 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM13 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM8 17h1v1h-1zM13 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM20 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM0 21h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM18 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM17 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM23 22h1v1h-1zM24 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM14 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM0 24h1v1h-1zM1 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM21 24h1v1h-1zM24 24h1v1h-1z';
 
@@ -96,74 +97,6 @@ export const EMAIL_CARTAO = {
   'Rodrigo Fontes': 'rodrigo@flipkin.com.br',
   'Andressa Rospirski': 'andressa@flipkin.com.br',
 };
-
-// Modelos dinâmicos de SVG
-export function gerarPostCitacaoSvg({ texto = '', autor = '', obra = '' } = {}) {
-  const palavras = String(texto).trim().split(/\s+/);
-  const linhas = [];
-  let atual = '';
-  for (const p of palavras) {
-    if ((atual + ' ' + p).trim().length > 30) {
-      if (atual) linhas.push(atual.trim());
-      atual = p;
-    } else {
-      atual = atual ? (atual + ' ' + p) : p;
-    }
-  }
-  if (atual) linhas.push(atual.trim());
-  const linhasSvg = (linhas.length ? linhas.slice(0, 5) : ['Uma página por dia muda tudo.']).map((l, i) =>
-    `<text x="110" y="${360 + (i * 74)}" font-family="'Crimson Pro', Georgia, serif" font-size="54" fill="${COR.noite2}">${esc(l)}</text>`
-  ).join('\n  ');
-  const rotulo = `— ${obra || 'Obra'} · ${autor || 'Autor'}`;
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080" role="img" aria-label="FlipKin — post citação">
-  <rect width="1080" height="1080" fill="${COR.papel}"/>
-  <rect x="48" y="48" width="984" height="984" rx="28" fill="none" stroke="${COR.indigo}" stroke-width="4"/>
-  <text x="110" y="210" font-family="'Crimson Pro', Georgia, serif" font-size="140" fill="${COR.coral}">“</text>
-  ${linhasSvg}
-  <text x="110" y="${360 + (Math.min(5, Math.max(1, linhas.length)) * 74) + 24}" font-family="Nunito, Inter, sans-serif" font-size="28" font-weight="700" fill="${COR.indigo}">${esc(rotulo)}</text>
-  <g transform="translate(110 854) scale(4)" shape-rendering="crispEdges">${emblemaGrupo('colorido')}</g>
-  ${wordmarkSvg({ x: 230, y: 908, tamanho: 54, corTexto: COR.indigo })}
-  <text x="964" y="904" text-anchor="end" font-family="Silkscreen, monospace" font-size="20" fill="${COR.indigo}">FLIPKIN.COM.BR</text>
-</svg>`;
-}
-
-export function gerarPostNovidadeSvg({ tag = 'NOVIDADE', linha1 = 'Monte seu plano', linha2 = 'de leitura em', destaque = 'um minuto.', desc1 = 'Registre pelo app ou pelo Telegram e', desc2 = 'acompanhe cada capítulo no seu ritmo.' } = {}) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080" role="img" aria-label="FlipKin — post novidade">
-  <rect width="1080" height="1080" fill="${COR.noite2}"/>
-  <rect x="96" y="112" width="260" height="52" rx="26" fill="${COR.amarelo}"/>
-  <text x="226" y="147" text-anchor="middle" font-family="Silkscreen, monospace" font-size="22" fill="${COR.noite2}">${esc(tag)}</text>
-  <text x="96" y="310" font-family="'Russo One', sans-serif" font-size="78" fill="${COR.papel}">${esc(linha1)}</text>
-  <text x="96" y="402" font-family="'Russo One', sans-serif" font-size="78" fill="${COR.papel}">${esc(linha2)}</text>
-  <text x="96" y="494" font-family="'Russo One', sans-serif" font-size="78" fill="${COR.amarelo}">${esc(destaque)}</text>
-  <text x="96" y="604" font-family="Nunito, Inter, sans-serif" font-size="36" fill="${COR.lilas}">${esc(desc1)}</text>
-  <text x="96" y="654" font-family="Nunito, Inter, sans-serif" font-size="36" fill="${COR.lilas}">${esc(desc2)}</text>
-  <g transform="translate(96 846) scale(4.5)" shape-rendering="crispEdges">${emblemaGrupo('colorido')}</g>
-  ${wordmarkSvg({ x: 230, y: 904, tamanho: 56, corTexto: COR.papel })}
-  <rect x="0" y="1056" width="270" height="24" fill="${COR.amarelo}"/>
-  <rect x="270" y="1056" width="270" height="24" fill="${COR.verde}"/>
-  <rect x="540" y="1056" width="270" height="24" fill="${COR.azul}"/>
-  <rect x="810" y="1056" width="270" height="24" fill="${COR.coral}"/>
-</svg>`;
-}
-
-export function gerarPostStorySvg({ titulo = 'Leia e estude mais,', destaque = 'se divertindo.', textoChamada = 'Espaço para chamada,', subChamada = 'enquete ou link do app' } = {}) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" role="img" aria-label="FlipKin — story">
-  <rect width="1080" height="1920" fill="${COR.noite2}"/>
-  <g transform="translate(396 340) scale(12)" shape-rendering="crispEdges">${emblemaGrupo('colorido')}</g>
-  ${wordmarkSvg({ x: 248, y: 690, tamanho: 108, corTexto: COR.papel })}
-  <text x="540" y="880" text-anchor="middle" font-family="Nunito, Inter, sans-serif" font-size="52" font-weight="800" fill="${COR.papel}">${esc(titulo)}</text>
-  <text x="540" y="954" text-anchor="middle" font-family="Nunito, Inter, sans-serif" font-size="52" font-weight="800" fill="${COR.amarelo}">${esc(destaque)}</text>
-  <rect x="140" y="1080" width="800" height="340" rx="28" fill="${COR.indigo}" opacity="0.55"/>
-  <text x="540" y="1220" text-anchor="middle" font-family="Nunito, Inter, sans-serif" font-size="38" fill="${COR.papel}">${esc(textoChamada)}</text>
-  <text x="540" y="1280" text-anchor="middle" font-family="Nunito, Inter, sans-serif" font-size="38" fill="${COR.lilas}">${esc(subChamada)}</text>
-  <text x="540" y="1640" text-anchor="middle" font-family="Silkscreen, monospace" font-size="32" fill="${COR.amarelo}">FLIPKIN.COM.BR</text>
-  <rect x="0" y="1890" width="270" height="30" fill="${COR.amarelo}"/>
-  <rect x="270" y="1890" width="270" height="30" fill="${COR.verde}"/>
-  <rect x="540" y="1890" width="270" height="30" fill="${COR.azul}"/>
-  <rect x="810" y="1890" width="270" height="30" fill="${COR.coral}"/>
-</svg>`;
-}
 
 // Cartão de visitas (#1357): medidas tiradas de docs/press-kit/cartao/cartao-grafica.html, a fonte do PDF da gráfica.
 // Letras viram curvas para o SVG baixado sair igual sem fonte instalada; letra fora da tabela volta a ser <text>.
@@ -276,66 +209,6 @@ export function gerarCartaoVernizSvg() {
 </svg>`;
 }
 
-// O que a aba Cartão de Visita mostra e baixa em cada lado: verso, frente ou verniz.
-export function previaCartao(est) {
-  if (est.ladoCartao === 'verniz') return gerarCartaoFrenteSvg({ previaVerniz: true });
-  return est.ladoCartao === 'frente' ? gerarCartaoFrenteSvg() : gerarCartaoVersoSvg(est.cartao);
-}
-
-export function arquivoCartao(est) {
-  if (est.ladoCartao === 'verniz') return { svg: gerarCartaoVernizSvg(), nome: 'flipkin-cartao-frente-verniz-localizado-96x56mm.svg' };
-  if (est.ladoCartao === 'frente') return { svg: gerarCartaoFrenteSvg(), nome: 'flipkin-cartao-frente.svg' };
-  return { svg: gerarCartaoVersoSvg(est.cartao), nome: 'flipkin-cartao-verso.svg' };
-}
-
-// Emblema oficial 24×16 em tabela HTML pura (mesmo padrão de email_marca.ts): funciona 100% no Gmail sem imagem externa.
-const EMBLEMA_TABELA = [
-  [0, 13, 24, 3, '#3aa6e8'],
-  [1, 3, 10, 11, '#fdfaf0'], [13, 3, 10, 11, '#fdfaf0'], [11, 2, 2, 13, '#e85a3c'],
-  [3, 6, 6, 1, '#2e2b6e'], [3, 8, 5, 1, '#2e2b6e'], [3, 10, 6, 1, '#2e2b6e'],
-  [15, 6, 6, 1, '#2e2b6e'], [15, 8, 6, 1, '#2e2b6e'], [15, 10, 4, 1, '#2e2b6e'],
-  [20, 0, 1, 3, '#ffd23f'], [19, 1, 3, 1, '#ffd23f'],
-];
-
-function emblemaTabelaHtml(px = 2) {
-  let rows = '';
-  for (let y = 0; y < 16; y++) {
-    const cor = Array(24).fill('#1d1b3a');
-    for (const [rx, ry, rw, rh, c] of EMBLEMA_TABELA) {
-      if (y >= ry && y < ry + rh) for (let x = rx; x < rx + rw; x++) cor[x] = c;
-    }
-    let cel = '';
-    for (let x = 0; x < 24;) {
-      let n = 1;
-      while (x + n < 24 && cor[x + n] === cor[x]) n++;
-      cel += `<td${n > 1 ? ` colspan="${n}"` : ''} bgcolor="${esc(cor[x])}" width="${n * px}" height="${px}" style="width:${n * px}px;height:${px}px;background:${esc(cor[x])};padding:0;font-size:0;line-height:0">&nbsp;</td>`;
-      x += n;
-    }
-    rows += `<tr>${cel}</tr>`;
-  }
-  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse">${rows}</table>`;
-}
-
-// Assinatura HTML para e-mail (100% tabela HTML, cola direto no Gmail sem quebrar)
-export function gerarAssinaturaHtml({ nome = 'Rodrigo Fontes', cargo = 'Criador · FlipKin', email = '', tel = '', site = 'www.flipkin.com.br' } = {}) {
-  const mail = email || 'contato@flipkin.com.br';
-  return `<table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;color:#1d1b3a;font-size:13px;line-height:1.4;border-collapse:collapse">
-  <tr>
-    <td style="padding-right:14px;border-right:3px solid #ffd23f;vertical-align:middle">
-      <div style="background:#1d1b3a;padding:9px 8px;border-radius:10px;display:inline-block">${emblemaTabelaHtml(2)}</div>
-    </td>
-    <td style="padding-left:14px;vertical-align:middle">
-      <div style="font-weight:800;font-size:16px;color:#1d1b3a;line-height:1.2">${esc(nome)}</div>
-      <div style="font-size:11.5px;color:#e85a3c;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;margin:2px 0 6px">${esc(cargo)}</div>
-      <div style="font-size:12px;color:#2e2b6e"><a href="https://${esc(site)}" style="color:#1d1b3a;font-weight:700;text-decoration:none">${esc(site)}</a> · <a href="mailto:${esc(mail)}" style="color:#2e2b6e;text-decoration:none">${esc(mail)}</a>${tel ? ` · ${esc(tel)}` : ''}</div>
-      <table cellpadding="0" cellspacing="0" border="0" style="margin-top:8px;border-collapse:collapse">
-        <tr><td bgcolor="#ffd23f" style="width:28px;height:4px;background:#ffd23f;font-size:0;line-height:0">&nbsp;</td><td bgcolor="#4fae32" style="width:28px;height:4px;background:#4fae32;font-size:0;line-height:0">&nbsp;</td><td bgcolor="#3aa6e8" style="width:28px;height:4px;background:#3aa6e8;font-size:0;line-height:0">&nbsp;</td><td bgcolor="#e85a3c" style="width:28px;height:4px;background:#e85a3c;font-size:0;line-height:0">&nbsp;</td></tr>
-      </table>
-    </td>
-  </tr>
-</table>`;
-}
-
 // Download utilitário no cliente
 export function baixarBlob(conteudo, tipo, nomeArquivo) {
   const blob = new Blob([conteudo], { type: tipo });
@@ -351,30 +224,6 @@ export function baixarSvg(nomeArquivo, svgStr) {
   baixarBlob(svgStr, 'image/svg+xml;charset=utf-8', nomeArquivo);
 }
 
-export function baixarPngDeSvg(nomeArquivo, svgStr, w = 1080, h = 1080) {
-  const canvas = document.createElement('canvas');
-  canvas.width = w;
-  canvas.height = h;
-  const ctx = canvas.getContext('2d');
-  const img = new Image();
-  const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  img.onload = () => {
-    ctx.drawImage(img, 0, 0, w, h);
-    URL.revokeObjectURL(url);
-    canvas.toBlob((b) => {
-      if (!b) return;
-      const u = URL.createObjectURL(b);
-      const a = document.createElement('a');
-      a.href = u;
-      a.download = nomeArquivo;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(u), 2000);
-    }, 'image/png');
-  };
-  img.src = url;
-}
-
 export async function copiarTexto(texto, elBtn) {
   try {
     await navigator.clipboard.writeText(texto);
@@ -384,27 +233,6 @@ export async function copiarTexto(texto, elBtn) {
       setTimeout(() => { elBtn.textContent = orig; }, 1800);
     }
   } catch (e) { /* fallback */ }
-}
-
-export async function copiarHtmlRico(htmlStr, elBtn) {
-  try {
-    if (navigator.clipboard && window.ClipboardItem) {
-      const item = new ClipboardItem({
-        'text/html': new Blob([htmlStr], { type: 'text/html' }),
-        'text/plain': new Blob([htmlStr], { type: 'text/plain' }),
-      });
-      await navigator.clipboard.write([item]);
-    } else {
-      await navigator.clipboard.writeText(htmlStr);
-    }
-    if (elBtn) {
-      const orig = elBtn.textContent;
-      elBtn.textContent = 'Assinatura copiada!';
-      setTimeout(() => { elBtn.textContent = orig; }, 2000);
-    }
-  } catch (e) {
-    copiarTexto(htmlStr, elBtn);
-  }
 }
 
 // Bios e textos institucionais
@@ -489,16 +317,16 @@ export const RELEASES = {
 
 // Renderizador da Seção no Painel do Administrador
 export function secaoMarcaAdmin(estadoMarca) {
-  const sub = estadoMarca.sub || 'manual';
+  const sub = estadoMarca.sub || 'estudio';
   return `<section class="marca-painel">
     <div class="marca-topo-painel">
       <div>
         <h2>${icoSecao('marca')}Marca &amp; Press Kit</h2>
-        <p class="fraco">Release Visual com IA, Estúdio Dinâmico, Manual v3 completo e biblioteca oficial de ativos para imprensa e redes.</p>
+        <p class="fraco">${esc(t('app.adm.pec.intro'))}</p>
       </div>
       <nav class="marca-subnav" role="tablist" aria-label="Seções de Marca">
+        <button type="button" class="btn-subaba ${sub === 'estudio' ? 'ativa' : ''}" data-sub="estudio">${esc(t('app.adm.pec.aba_estudio'))}</button>
         <button type="button" class="btn-subaba ${sub === 'ia' ? 'ativa' : ''}" data-sub="ia">Release Visual com IA</button>
-        <button type="button" class="btn-subaba ${sub === 'estudio' ? 'ativa' : ''}" data-sub="estudio">Estúdio de Criação</button>
         <button type="button" class="btn-subaba ${sub === 'manual' ? 'ativa' : ''}" data-sub="manual">Manual da Marca</button>
         <button type="button" class="btn-subaba ${sub === 'arquivos' ? 'ativa' : ''}" data-sub="arquivos">Arquivos &amp; Bios</button>
       </nav>
@@ -506,7 +334,7 @@ export function secaoMarcaAdmin(estadoMarca) {
 
     ${sub === 'ia' ? renderHtmlReleaseIA() : ''}
     ${sub === 'manual' ? renderManual() : ''}
-    ${sub === 'estudio' ? renderEstudio(estadoMarca) : ''}
+    ${sub === 'estudio' ? `<div id="pecas-raiz"><p class="aviso" role="status" aria-busy="true">${esc(t('app.adm.pec.carregando'))}</p></div>` : ''}
     ${sub === 'arquivos' ? renderArquivos(estadoMarca) : ''}
   </section>`;
 }
@@ -647,175 +475,6 @@ function renderCor(hex, nome, cmyk) {
       <small class="fraco">CMYK: ${cmyk}</small>
     </div>
   </div>`;
-}
-
-function renderEstudio(est) {
-  const mod = est.modelo || 'dinamico';
-  return `<div class="marca-conteudo">
-    <div class="estudio-abas" role="tablist">
-      <button type="button" class="btn peq ${mod === 'dinamico' ? '' : 'ghost'}" data-modelo="dinamico">Estúdio Dinâmico (Posts &amp; Console)</button>
-      <button type="button" class="btn peq ${mod === 'citacao' ? '' : 'ghost'}" data-modelo="citacao">Post Citação (1:1)</button>
-      <button type="button" class="btn peq ${mod === 'novidade' ? '' : 'ghost'}" data-modelo="novidade">Post Novidade (1:1)</button>
-      <button type="button" class="btn peq ${mod === 'story' ? '' : 'ghost'}" data-modelo="story">Story (9:16)</button>
-      <button type="button" class="btn peq ${mod === 'cartao' ? '' : 'ghost'}" data-modelo="cartao">Cartão de Visita</button>
-      <button type="button" class="btn peq ${mod === 'assinatura' ? '' : 'ghost'}" data-modelo="assinatura">Assinatura de E-mail</button>
-    </div>
-
-    ${mod === 'dinamico' ? renderHtmlEstudioDinamico() : `<div class="estudio-grid" style="margin-top:16px">
-      <!-- Painel de Controles -->
-      <div class="cartao controles-painel">
-        ${renderControles(est, mod)}
-      </div>
-
-      <!-- Pré-visualização Ao Vivo -->
-      <div class="cartao preview-painel">
-        <div class="preview-topo">
-          <h3>Pré-visualização Ao Vivo</h3>
-          <span class="fraco" id="preview-dim">${dimensaoModelo(mod, est.ladoCartao)}</span>
-        </div>
-        <div class="preview-moldura" id="preview-container">
-          ${renderPreviewConteudo(est, mod)}
-        </div>
-        <div class="preview-acoes" style="margin-top:14px">
-          ${renderBotoesAcao(mod, est.ladoCartao)}
-        </div>
-      </div>
-    </div>`}
-  </div>`;
-}
-
-function dimensaoModelo(mod, lado) {
-  if (mod === 'citacao' || mod === 'novidade') return '1080 × 1080 px';
-  if (mod === 'story') return '1080 × 1920 px (9:16)';
-  if (mod === 'cartao') return `90 × 50 mm (+ 3 mm sangria) · ${lado === 'verniz' ? 'Verniz sobre a frente' : lado === 'frente' ? 'Frente' : 'Verso'}`;
-  return 'Tabela HTML responsiva';
-}
-
-function renderControles(est, mod) {
-  if (mod === 'citacao') {
-    return `<h3>Conteúdo da Citação</h3>
-      <label class="campo-bloco">Citação
-        <textarea id="ctrl-texto" rows="4" maxlength="280">${esc(est.citacao.texto)}</textarea>
-        <small class="fraco"><span id="cit-cont">${est.citacao.texto.length}</span> / 280 caracteres</small>
-      </label>
-      <label class="campo-bloco">Autor
-        <input type="text" id="ctrl-autor" value="${esc(est.citacao.autor)}" maxlength="60">
-      </label>
-      <label class="campo-bloco">Obra / Livro
-        <input type="text" id="ctrl-obra" value="${esc(est.citacao.obra)}" maxlength="80">
-      </label>`;
-  }
-  if (mod === 'novidade') {
-    return `<h3>Conteúdo da Novidade</h3>
-      <label class="campo-bloco">Tag / Badge
-        <input type="text" id="ctrl-tag" value="${esc(est.novidade.tag)}" maxlength="20">
-      </label>
-      <label class="campo-bloco">Linha de Título 1
-        <input type="text" id="ctrl-l1" value="${esc(est.novidade.linha1)}" maxlength="30">
-      </label>
-      <label class="campo-bloco">Linha de Título 2
-        <input type="text" id="ctrl-l2" value="${esc(est.novidade.linha2)}" maxlength="30">
-      </label>
-      <label class="campo-bloco">Palavra em Destaque
-        <input type="text" id="ctrl-destaque" value="${esc(est.novidade.destaque)}" maxlength="30">
-      </label>
-      <label class="campo-bloco">Descrição (Linha 1)
-        <input type="text" id="ctrl-desc1" value="${esc(est.novidade.desc1)}" maxlength="60">
-      </label>
-      <label class="campo-bloco">Descrição (Linha 2)
-        <input type="text" id="ctrl-desc2" value="${esc(est.novidade.desc2)}" maxlength="60">
-      </label>`;
-  }
-  if (mod === 'story') {
-    return `<h3>Conteúdo do Story</h3>
-      <label class="campo-bloco">Título
-        <input type="text" id="ctrl-st-tit" value="${esc(est.story.titulo)}" maxlength="40">
-      </label>
-      <label class="campo-bloco">Destaque
-        <input type="text" id="ctrl-st-des" value="${esc(est.story.destaque)}" maxlength="40">
-      </label>
-      <label class="campo-bloco">Chamada da Caixa
-        <input type="text" id="ctrl-st-c1" value="${esc(est.story.textoChamada)}" maxlength="50">
-      </label>
-      <label class="campo-bloco">Subchamada
-        <input type="text" id="ctrl-st-c2" value="${esc(est.story.subChamada)}" maxlength="50">
-      </label>`;
-  }
-  if (mod === 'cartao') {
-    return `<h3>Dados do Cartão (Gráfica)</h3>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">
-        <button type="button" class="btn peq ${est.ladoCartao === 'verso' ? '' : 'ghost'}" data-lado="verso">Verso (Dados)</button>
-        <button type="button" class="btn peq ${est.ladoCartao === 'frente' ? '' : 'ghost'}" data-lado="frente">Frente (Logo)</button>
-        <button type="button" class="btn peq ${est.ladoCartao === 'verniz' ? '' : 'ghost'}" data-lado="verniz">Verniz Localizado</button>
-      </div>
-      ${est.ladoCartao === 'verniz' ? '<p class="fraco" style="font-size:12px;margin:0 0 12px">Em verde, na prévia, a área que recebe o verniz: o logo e as 4 barras. O arquivo baixado é a máscara para a gráfica, em preto e branco (preto = verniz), com 96 × 56 mm e no mesmo lugar do logo da frente. Envie junto com a frente.</p>' : ''}
-      <div style="display:flex;gap:6px;margin-bottom:12px">
-        <button type="button" class="btn peq ghost" id="preset-rodrigo">Preset Rodrigo</button>
-        <button type="button" class="btn peq ghost" id="preset-andressa">Preset Andressa</button>
-      </div>
-      <label class="campo-bloco">Nome Completo
-        <input type="text" id="ctrl-cv-nome" value="${esc(est.cartao.nome)}" maxlength="50">
-      </label>
-      <label class="campo-bloco">Cargo / Função
-        <input type="text" id="ctrl-cv-cargo" value="${esc(est.cartao.cargo)}" maxlength="40">
-      </label>
-      <label class="campo-bloco">Site Oficial
-        <input type="text" id="ctrl-cv-url" value="${esc(est.cartao.url)}" maxlength="50">
-      </label>
-      <label class="campo-bloco">E-mail Profissional
-        <input type="text" id="ctrl-cv-email" value="${esc(est.cartao.email)}" placeholder="ex: contato@flipkin.com.br" maxlength="60">
-      </label>
-      <label class="campo-bloco">Telefone / WhatsApp
-        <input type="text" id="ctrl-cv-tel" value="${esc(est.cartao.tel)}" placeholder="ex: +55 11 99999-9999" maxlength="30">
-      </label>
-      <p class="fraco" style="font-size:11px;margin-top:8px">Verso inclui automaticamente o QR Code oficial para <code>www.flipkin.com.br</code>. Dados são processados apenas localmente no navegador.</p>`;
-  }
-  if (mod === 'assinatura') {
-    return `<h3>Assinatura de E-mail</h3>
-      <label class="campo-bloco">Nome
-        <input type="text" id="ctrl-as-nome" value="${esc(est.cartao.nome)}" maxlength="50">
-      </label>
-      <label class="campo-bloco">Cargo
-        <input type="text" id="ctrl-as-cargo" value="${esc(est.cartao.cargo)}" maxlength="40">
-      </label>
-      <label class="campo-bloco">E-mail
-        <input type="text" id="ctrl-as-email" value="${esc(est.cartao.email)}" placeholder="ex: contato@flipkin.com.br" maxlength="60">
-      </label>
-      <label class="campo-bloco">Telefone
-        <input type="text" id="ctrl-as-tel" value="${esc(est.cartao.tel)}" placeholder="ex: +55 11 99999-9999" maxlength="30">
-      </label>`;
-  }
-  return '';
-}
-
-function renderPreviewConteudo(est, mod) {
-  if (mod === 'citacao') return gerarPostCitacaoSvg(est.citacao);
-  if (mod === 'novidade') return gerarPostNovidadeSvg(est.novidade);
-  if (mod === 'story') return gerarPostStorySvg(est.story);
-  if (mod === 'cartao') {
-    return previaCartao(est);
-  }
-  if (mod === 'assinatura') {
-    return `<div style="background:#fff;padding:24px;border-radius:10px;display:inline-block">${gerarAssinaturaHtml({ ...est.cartao, site: 'www.flipkin.com.br' })}</div>`;
-  }
-  return '';
-}
-
-function renderBotoesAcao(mod, lado) {
-  if (mod === 'assinatura') {
-    return `<button type="button" class="btn" id="btn-copiar-assinatura">Copiar Assinatura Formatada</button>
-      <button type="button" class="btn ghost" id="btn-copiar-html">Copiar Código HTML</button>`;
-  }
-  if (mod === 'cartao' && lado === 'verniz') {
-    return '<button type="button" class="btn" id="btn-baixar-svg">Baixar Máscara de Verniz (SVG)</button>';
-  }
-  if (mod === 'cartao') {
-    return `<button type="button" class="btn" id="btn-baixar-svg">Baixar Lado Atual (SVG)</button>
-      <button type="button" class="btn ghost" id="btn-imprimir-cartao">Imprimir / Salvar PDF</button>`;
-  }
-  return `<button type="button" class="btn" id="btn-baixar-svg">Baixar SVG</button>
-    <button type="button" class="btn ghost" id="btn-baixar-png">Baixar PNG</button>
-    <button type="button" class="btn ghost" id="btn-copiar-svg">Copiar SVG</button>`;
 }
 
 const LOGOS_16BIT_LISTA = [

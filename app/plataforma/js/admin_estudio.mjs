@@ -1,11 +1,11 @@
 // FlipKin · Estúdio Dinâmico de Marca & Gerador de Release Visual com IA (Painel Admin).
 // Implementa o estúdio aprovado (6 formatos, 9 presets, Console real do app, 4 LCDs, fundos do Press Kit e Manual,
-// upload de foto + overlay, 21 marcas transparentes, validador WCAG, rascunho em localStorage e URL editável)
+// upload de foto + overlay, 21 marcas transparentes, validador WCAG e URL editável). É o "Post livre" do Estúdio de Criação (#1357):
+// quem guarda o rascunho e salva na conta é admin_pecas.mjs, por estadoInicial e aoMudar
 // + integração autenticada com a rota admin `release_ia` (_shared/gemini.ts).
-import { COR } from './admin_presskit.mjs?v=b716e84';
-import { esc } from './admin_vis.mjs?v=b716e84';
+import { COR } from './admin_presskit.mjs?v=fa169fd';
+import { esc } from './admin_vis.mjs?v=fa169fd';
 
-const STORAGE_KEY = 'flipkin_admin_estudio_rascunho_v1';
 const BASE_PK = '../../docs/press-kit/';
 // Um listener de click delegado por raiz (#2047): a montagem substitui o da montagem anterior.
 const CLIQUES_ESTUDIO = new WeakMap();
@@ -866,7 +866,7 @@ export function desenharCardNoCanvas(cv, st, imgCache, fotoUpload) {
   }
 }
 
-export function montarEstudioERelease(raiz, { pedirReleaseIA, onIrParaEstudio } = {}) {
+export function montarEstudioERelease(raiz, { pedirReleaseIA, onIrParaEstudio, estadoInicial = null, aoMudar = null, lerFoto = null } = {}) {
   // A raiz (#marca-raiz) sobrevive às trocas de aba e de sub-aba, mas cada montagem tem estado
   // próprio: remove o listener da montagem anterior, mesmo quando esta montagem não tem estúdio
   // na tela — senão o listener morto fica pendurado ou se acumula (#2047).
@@ -875,16 +875,7 @@ export function montarEstudioERelease(raiz, { pedirReleaseIA, onIrParaEstudio } 
 
   const imgCache = new Map();
   let fotoUpload = null;
-  const st = criarEstadoEstudioPadrao();
-
-  try {
-    const salvo = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-    if (salvo && typeof salvo === 'object') Object.assign(st, salvo);
-  } catch { /* modo privado / sem storage */ }
-
-  const salvarRascunho = () => {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch { /* noop */ }
-  };
+  const st = { ...criarEstadoEstudioPadrao(), ...(estadoInicial || {}) };
 
   const garantirLogoCarregada = (id, cb) => {
     if (imgCache.has(id)) { cb?.(); return; }
@@ -921,8 +912,10 @@ export function montarEstudioERelease(raiz, { pedirReleaseIA, onIrParaEstudio } 
     if ($('#ed-dim')) $('#ed-dim').textContent = `${fm.w} × ${fm.h} px · ${fm.rot}`;
     if ($('#ed-tx-count')) $('#ed-tx-count').textContent = `${st.titulo.length} / 280`;
     atualizarWcag();
-    salvarRascunho();
+    aoMudar?.({ ...st });
   };
+
+  const usarFoto = () => { if (!st.foto) return; const im = new Image(); im.onload = () => { fotoUpload = im; desenharEstudio(); }; im.src = st.foto; };
 
   const syncControlesEstudio = () => {
     if (!cvEst) return;
@@ -1022,7 +1015,7 @@ export function montarEstudioERelease(raiz, { pedirReleaseIA, onIrParaEstudio } 
 
     $('#ed-sel-fmt').onchange = (e) => { st.fmt = e.target.value; desenharEstudio(); };
     $('#ed-sel-preset').onchange = (e) => aplicarPreset(e.target.value);
-    $('#ed-btn-reset').onclick = () => { try { localStorage.removeItem(STORAGE_KEY); } catch { /* noop */ } aplicarPreset('console'); };
+    $('#ed-btn-reset').onclick = () => { aplicarPreset('console'); };
     $('#ed-btn-baixar').onclick = () => {
       const a = document.createElement('a');
       a.download = `flipkin-post-${st.fmt}.png`;
@@ -1055,13 +1048,8 @@ export function montarEstudioERelease(raiz, { pedirReleaseIA, onIrParaEstudio } 
       fileInput.onchange = (e) => {
         const f = e.target.files?.[0];
         if (!f) return;
-        const r = new FileReader();
-        r.onload = () => {
-          const im = new Image();
-          im.onload = () => { fotoUpload = im; st.bgTipo = 'imagem'; syncControlesEstudio(); desenharEstudio(); };
-          im.src = r.result;
-        };
-        r.readAsDataURL(f);
+        // A foto vai reduzida para o estado: assim ela entra no rascunho e na peça salva.
+        lerFoto?.(f).then((dados) => { st.foto = dados; st.bgTipo = 'imagem'; usarFoto(); syncControlesEstudio(); }).catch(() => {});
       };
     }
 
@@ -1080,7 +1068,8 @@ export function montarEstudioERelease(raiz, { pedirReleaseIA, onIrParaEstudio } 
 
     syncControlesEstudio();
     desenharEstudio();
-    if (document.fonts?.ready) document.fonts.ready.then(desenharEstudio);
+    usarFoto();
+    if (document.fonts?.ready) document.fonts.ready.then(() => { if (cvEst.isConnected) desenharEstudio(); });
   }
 
   // ===== RELEASE VISUAL COM IA =====
@@ -1198,8 +1187,7 @@ export function montarEstudioERelease(raiz, { pedirReleaseIA, onIrParaEstudio } 
       st.bgPreset = iaVis === 'handheld' ? 'lcd-flipkin' : (iaVis === 'papel' ? 'pk-clay' : 'pk-voxel');
       st.txCor = iaVis === 'handheld' ? '#22241c' : (iaVis === 'papel' ? '#1d1b3a' : '#fdfaf0');
       st.tagCor = iaVis === 'handheld' ? '#22241c' : (iaVis === 'papel' ? '#e85a3c' : '#ffd23f');
-      salvarRascunho();
-      onIrParaEstudio?.();
+      onIrParaEstudio?.({ ...st });
     };
     if ($('#ia-btn-estudio')) $('#ia-btn-estudio').onclick = mandarParaEstudio;
     if ($('#ia-btn-estudio-rod')) $('#ia-btn-estudio-rod').onclick = mandarParaEstudio;

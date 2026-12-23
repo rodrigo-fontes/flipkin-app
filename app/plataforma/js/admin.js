@@ -1,21 +1,21 @@
 // FlipKin · painel do administrador (#652). Página só do dono: o servidor confere o e-mail (ação `admin`); aqui só desenha.
 // Usa a mesma sessão do app (entrar no app primeiro). Atualiza sozinho: ping a cada 10 s, o painel a cada 60 s.
-import { icoSecao } from './admin_icones.mjs?v=b716e84';
-import * as C from './conta.js?v=b716e84';
-import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=b716e84';
-import { carregarTextos, t, linguaAtual } from './textos.js?v=b716e84';
-import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=b716e84';
-import { dataCurta } from './convites_vis.mjs?v=b716e84';
-import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=b716e84';
-import { CODIGOS_PAIS } from './paises.mjs?v=b716e84';
-import { TELAS } from './ajuda.mjs?v=b716e84';
-import { carregarRevisoes } from './admin_revisao.js?v=b716e84';
-import { carregarDenuncias } from './admin_denuncias.js?v=b716e84';
-import { E as ENV, celula as celulaEnvio, abrir as abrirEnvio, carregarBloqueados, desenharEnvio, nomeDe } from './admin_envio.js?v=b716e84';
-import { usoActions } from './admin_actions.mjs?v=b716e84';
-import { logoHtml } from '../marca/logo.mjs?v=b716e84';
-import { secaoMarcaAdmin, baixarSvg, baixarPngDeSvg, copiarTexto, copiarHtmlRico, gerarPostCitacaoSvg, gerarPostNovidadeSvg, gerarPostStorySvg, previaCartao, arquivoCartao, gerarAssinaturaHtml } from './admin_presskit.mjs?v=b716e84';
-import { montarEstudioERelease } from './admin_estudio.mjs?v=b716e84';
+import { icoSecao } from './admin_icones.mjs?v=fa169fd';
+import * as C from './conta.js?v=fa169fd';
+import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=fa169fd';
+import { carregarTextos, t, linguaAtual } from './textos.js?v=fa169fd';
+import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=fa169fd';
+import { dataCurta } from './convites_vis.mjs?v=fa169fd';
+import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=fa169fd';
+import { CODIGOS_PAIS } from './paises.mjs?v=fa169fd';
+import { TELAS } from './ajuda.mjs?v=fa169fd';
+import { carregarRevisoes } from './admin_revisao.js?v=fa169fd';
+import { carregarDenuncias } from './admin_denuncias.js?v=fa169fd';
+import { E as ENV, celula as celulaEnvio, abrir as abrirEnvio, carregarBloqueados, desenharEnvio, nomeDe } from './admin_envio.js?v=fa169fd';
+import { usoActions } from './admin_actions.mjs?v=fa169fd';
+import { logoHtml } from '../marca/logo.mjs?v=fa169fd';
+import { secaoMarcaAdmin, copiarTexto } from './admin_presskit.mjs?v=fa169fd';
+import { montarEstudioERelease } from './admin_estudio.mjs?v=fa169fd';
 
 const $ = (s) => document.querySelector(s);
 $('#marca-logo').innerHTML = logoHtml('sem_lema', { lado: true });   // a mesma logo do app (#1066): nome inclinado e quatro barras
@@ -26,16 +26,8 @@ const estado = { pessoasAberta: false, painel: null, gasto: null, pings: [], ser
 const POR_PAGINA = 25;
 const cv = { itens: [], total: 0, carregando: true, erro: false, semPermissao: false, email: '', nome: '', enviando: false, confirmar: false, msg: null, dialogo: null, agindoId: null, ajuda: false };   // convites (#1048)
 const fl = { itens: [], total: 0, carregando: true, erro: false, agindoId: null, msg: null };   // fila do beta (#1254)
-const estadoMarca = {
-  sub: 'manual',
-  modelo: 'citacao',
-  ladoCartao: 'verso',
-  linguaBio: 'pt',
-  citacao: { texto: 'Uma página por dia muda o jeito que você aprende e lembra do que leu.', autor: 'Autor', obra: 'Obra' },
-  novidade: { tag: 'NOVIDADE', linha1: 'Monte seu plano', linha2: 'de leitura em', destaque: 'um minuto.', desc1: 'Registre pelo app ou pelo Telegram e', desc2: 'acompanhe cada capítulo no seu ritmo.' },
-  story: { titulo: 'Leia e estude mais,', destaque: 'se divertindo.', textoChamada: 'Espaço para chamada,', subChamada: 'enquete ou link do app' },
-  cartao: { nome: 'Rodrigo Fontes', cargo: 'CRIADOR · FLIPKIN', url: 'www.flipkin.com.br', email: '', tel: '' },
-};
+const estadoMarca = { sub: 'estudio', linguaBio: 'pt' };
+let pecasMod = null;   // o Estúdio de Criação (#1357) traz as letras em curvas dos modelos: só carrega quando a pessoa abre
 
 const chamar = (valor) => painelAdmin(acesso, valor);
 const semAcesso = (e) => !!(e && (e.codigo === 'acao' || e.status === 403));
@@ -389,40 +381,11 @@ function iniciarTimersPainel() {
   if (!carregarPainel.t) carregarPainel.t = setInterval(carregarPainel, 60000);
   agendarAtualizacaoConvites(25000);
 }
-function naoDono() { parou = true; pararTimersPainel(); const rz = $('#convites-raiz'); if (rz) rz.innerHTML = ''; const rv = $('#revisao-raiz'); if (rv) rv.innerHTML = ''; const dn = $('#denuncias-raiz'); if (dn) dn.innerHTML = ''; const ev = $('#envio-raiz'); if (ev) ev.innerHTML = ''; const mr = $('#marca-raiz'); if (mr) mr.innerHTML = ''; bloqueio(t('app.adm.bloq_acesso_t'), t('app.adm.bloq_acesso_d')); }
-
-function obterSvgAtual() {
-  const mod = estadoMarca.modelo;
-  if (mod === 'citacao') return { svg: gerarPostCitacaoSvg(estadoMarca.citacao), nome: 'flipkin-post-citacao.svg', w: 1080, h: 1080 };
-  if (mod === 'novidade') return { svg: gerarPostNovidadeSvg(estadoMarca.novidade), nome: 'flipkin-post-novidade.svg', w: 1080, h: 1080 };
-  if (mod === 'story') return { svg: gerarPostStorySvg(estadoMarca.story), nome: 'flipkin-post-story.svg', w: 1080, h: 1920 };
-  if (mod === 'cartao') return { ...arquivoCartao(estadoMarca), w: 1000, h: 583 };
-  return null;
-}
-
-function atualizarPreviewMarca() {
-  const cont = $('#preview-container');
-  if (!cont) return;
-  const mod = estadoMarca.modelo;
-  if (mod === 'citacao') cont.innerHTML = gerarPostCitacaoSvg(estadoMarca.citacao);
-  else if (mod === 'novidade') cont.innerHTML = gerarPostNovidadeSvg(estadoMarca.novidade);
-  else if (mod === 'story') cont.innerHTML = gerarPostStorySvg(estadoMarca.story);
-  else if (mod === 'cartao') {
-    cont.innerHTML = previaCartao(estadoMarca);
-  } else if (mod === 'assinatura') {
-    cont.innerHTML = `<div style="background:#fff;padding:24px;border-radius:10px;display:inline-block">${gerarAssinaturaHtml({ ...estadoMarca.cartao, site: 'www.flipkin.com.br' })}</div>`;
-  }
-}
+function naoDono() { parou = true; pecasMod?.esquecerPecas(); pararTimersPainel(); const rz = $('#convites-raiz'); if (rz) rz.innerHTML = ''; const rv = $('#revisao-raiz'); if (rv) rv.innerHTML = ''; const dn = $('#denuncias-raiz'); if (dn) dn.innerHTML = ''; const ev = $('#envio-raiz'); if (ev) ev.innerHTML = ''; const mr = $('#marca-raiz'); if (mr) mr.innerHTML = ''; bloqueio(t('app.adm.bloq_acesso_t'), t('app.adm.bloq_acesso_d')); }
 
 function ligarAcoesMarca(raiz) {
   raiz.querySelectorAll('.btn-subaba').forEach((btn) => {
     btn.onclick = () => { estadoMarca.sub = btn.dataset.sub; desenharMarca(); };
-  });
-  raiz.querySelectorAll('[data-modelo]').forEach((btn) => {
-    btn.onclick = () => { estadoMarca.modelo = btn.dataset.modelo; desenharMarca(); };
-  });
-  raiz.querySelectorAll('[data-lado]').forEach((btn) => {
-    btn.onclick = () => { estadoMarca.ladoCartao = btn.dataset.lado; desenharMarca(); };
   });
   raiz.querySelectorAll('[data-lingua]').forEach((btn) => {
     btn.onclick = () => { estadoMarca.linguaBio = btn.dataset.lingua; desenharMarca(); };
@@ -434,107 +397,6 @@ function ligarAcoesMarca(raiz) {
     btn.onclick = () => { estadoMarca.filtroMod = btn.dataset.filtroMod; desenharMarca(); };
   });
   ligarLightboxMarca(raiz);
-
-  const bind = (id, obj, prop, fn) => {
-    const el = $(id);
-    if (!el) return;
-    el.oninput = () => {
-      obj[prop] = el.value;
-      if (fn) fn();
-      atualizarPreviewMarca();
-    };
-  };
-
-  bind('#ctrl-texto', estadoMarca.citacao, 'texto', () => {
-    const cnt = $('#cit-cont');
-    if (cnt) cnt.textContent = estadoMarca.citacao.texto.length;
-  });
-  bind('#ctrl-autor', estadoMarca.citacao, 'autor');
-  bind('#ctrl-obra', estadoMarca.citacao, 'obra');
-
-  bind('#ctrl-tag', estadoMarca.novidade, 'tag');
-  bind('#ctrl-l1', estadoMarca.novidade, 'linha1');
-  bind('#ctrl-l2', estadoMarca.novidade, 'linha2');
-  bind('#ctrl-destaque', estadoMarca.novidade, 'destaque');
-  bind('#ctrl-desc1', estadoMarca.novidade, 'desc1');
-  bind('#ctrl-desc2', estadoMarca.novidade, 'desc2');
-
-  bind('#ctrl-st-tit', estadoMarca.story, 'titulo');
-  bind('#ctrl-st-des', estadoMarca.story, 'destaque');
-  bind('#ctrl-st-c1', estadoMarca.story, 'textoChamada');
-  bind('#ctrl-st-c2', estadoMarca.story, 'subChamada');
-
-  const pRod = $('#preset-rodrigo');
-  if (pRod) {
-    pRod.onclick = () => {
-      estadoMarca.cartao.nome = 'Rodrigo Fontes';
-      estadoMarca.cartao.cargo = 'CRIADOR · FLIPKIN';
-      estadoMarca.cartao.url = 'www.flipkin.com.br';
-      estadoMarca.cartao.email = '';
-      estadoMarca.cartao.tel = '';
-      desenharMarca();
-    };
-  }
-  const pAnd = $('#preset-andressa');
-  if (pAnd) {
-    pAnd.onclick = () => {
-      estadoMarca.cartao.nome = 'Andressa Rospirski';
-      estadoMarca.cartao.cargo = 'LEITORA CHEFE · FLIPKIN';
-      estadoMarca.cartao.url = 'www.flipkin.com.br';
-      estadoMarca.cartao.email = '';
-      estadoMarca.cartao.tel = '';
-      desenharMarca();
-    };
-  }
-
-  bind('#ctrl-cv-nome', estadoMarca.cartao, 'nome');
-  bind('#ctrl-cv-cargo', estadoMarca.cartao, 'cargo');
-  bind('#ctrl-cv-url', estadoMarca.cartao, 'url');
-  bind('#ctrl-cv-email', estadoMarca.cartao, 'email');
-  bind('#ctrl-cv-tel', estadoMarca.cartao, 'tel');
-
-  bind('#ctrl-as-nome', estadoMarca.cartao, 'nome');
-  bind('#ctrl-as-cargo', estadoMarca.cartao, 'cargo');
-  bind('#ctrl-as-email', estadoMarca.cartao, 'email');
-  bind('#ctrl-as-tel', estadoMarca.cartao, 'tel');
-
-  const btnSvg = $('#btn-baixar-svg');
-  if (btnSvg) {
-    btnSvg.onclick = () => {
-      const item = obterSvgAtual();
-      if (item) baixarSvg(item.nome, item.svg);
-    };
-  }
-  const btnPng = $('#btn-baixar-png');
-  if (btnPng) {
-    btnPng.onclick = () => {
-      const item = obterSvgAtual();
-      if (item) baixarPngDeSvg(item.nome.replace(/\.svg$/, '.png'), item.svg, item.w, item.h);
-    };
-  }
-  const btnCopiarSvg = $('#btn-copiar-svg');
-  if (btnCopiarSvg) {
-    btnCopiarSvg.onclick = () => {
-      const item = obterSvgAtual();
-      if (item) copiarTexto(item.svg, btnCopiarSvg);
-    };
-  }
-  const btnAss = $('#btn-copiar-assinatura');
-  if (btnAss) {
-    btnAss.onclick = () => {
-      const html = gerarAssinaturaHtml({ ...estadoMarca.cartao, site: 'www.flipkin.com.br' });
-      copiarHtmlRico(html, btnAss);
-    };
-  }
-  const btnHtml = $('#btn-copiar-html');
-  if (btnHtml) {
-    btnHtml.onclick = () => {
-      const html = gerarAssinaturaHtml({ ...estadoMarca.cartao, site: 'www.flipkin.com.br' });
-      copiarTexto(html, btnHtml);
-    };
-  }
-  const btnImp = $('#btn-imprimir-cartao');
-  if (btnImp) btnImp.onclick = () => window.print();
 
   raiz.querySelectorAll('[data-copiar]').forEach((el) => {
     el.onclick = () => copiarTexto(el.dataset.copiar);
@@ -583,13 +445,27 @@ function desenharMarca() {
   if (!raiz) return;
   raiz.innerHTML = secaoMarcaAdmin(estadoMarca);
   ligarAcoesMarca(raiz);
+  if (estadoMarca.sub === 'estudio') return abrirPecas();
+  pecasMod?.sairDasPecas();
   montarEstudioERelease(raiz, {
     pedirReleaseIA: async ({ notas, versao, publico }) => {
       const r = await chamar({ secao: 'release_ia', notas, versao, publico });
       return r && r.dados;
     },
-    onIrParaEstudio: () => { estadoMarca.sub = 'estudio'; estadoMarca.modelo = 'dinamico'; desenharMarca(); },
+    onIrParaEstudio: (livre) => { estadoMarca.sub = 'estudio'; estadoMarca.livre = livre; desenharMarca(); },
   });
+}
+
+async function abrirPecas() {
+  try { pecasMod ||= await import('./admin_pecas.mjs'); }
+  catch (e) {
+    const r = $('#pecas-raiz'); if (!r) return;
+    r.innerHTML = `<div class="aviso" role="alert"><p>${esc(t('app.adm.pec.erro_lista'))}</p><button type="button" class="btn sec">${esc(t('app.adm.pec.tentar'))}</button></div>`;
+    r.querySelector('button').onclick = desenharMarca; return;
+  }
+  const el = $('#pecas-raiz'); if (parou || abaAtual !== 'marca' || !el) return;   // a pessoa já trocou de aba enquanto carregava
+  const livre = estadoMarca.livre || null; estadoMarca.livre = null;
+  pecasMod.montarPecas(el, { chamar, banco: acesso.banco || '', semAcesso, naoDono, livre });
 }
 
 const carregarRevisoesAdmin = () => carregarRevisoes(acesso, naoDono);
@@ -641,6 +517,7 @@ function trocarAba(aba) {
     abaM.setAttribute('aria-selected', !painelAtivo ? 'true' : 'false');
   }
   if (painelAtivo) {
+    pecasMod?.sairDasPecas();
     ativarPainel();
   } else {
     pararTimersPainel();
