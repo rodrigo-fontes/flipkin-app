@@ -1,41 +1,41 @@
 // FlipKin · as telas do app (desenho do design "landing conceito 2"). Cada função recebe o estado e devolve HTML.
 // Os cliques usam data-acao="nome" (e data-arg), tratados em app.js. Todo texto vem de textos/ por t().
-import { atalhoVinculosWing, cartaoVinculoWing, rotuloVinculoWing, seloWing } from './vinculos-wing.mjs?v=ef8cb54';
-import { telaPareamentoWing, cartaoAparelhoAjustes } from './pareamento-wing.mjs?v=ef8cb54';
-import { campoCodigoHtml } from './campo_codigo.mjs?v=ef8cb54';
-import { campoLembrete } from './lembrete_campo.mjs?v=ef8cb54';
-import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=ef8cb54';
-import { mundoSvg, paisDoFuso } from './mapa.mjs?v=ef8cb54';
-import { filtroMapaValido, passaporteDoFiltro, temRoteiro, chipsMapa, vazioRoteiro, aplicarMarcas, chipsMarcas, avisoNadaMarcado } from './mapa_filtro.mjs?v=ef8cb54';
-import * as D from './dados.js?v=ef8cb54';
-import { conclusaoDoLivro } from './conclusao_reader.mjs?v=ef8cb54';
-import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=ef8cb54';
-import { temTotal, pctDePagina } from './registro_pct.mjs?v=ef8cb54';
-import { DATA_MINIMA, podeCorrigir } from './registro_dia.mjs?v=ef8cb54';
-import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=ef8cb54';
-import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=ef8cb54';
-import { animacoesLigadas } from './animacoes.mjs?v=ef8cb54';
-import { sonsLigados } from './sons.mjs?v=ef8cb54';
-import { esc } from './ui.js?v=ef8cb54';
-import { revisaoBloco } from './revisao.js?v=ef8cb54';
-import { cfTopoBotao, comSair, retomarHtml } from './citacao_foto_sair.mjs?v=ef8cb54';
-import { previaHtml } from './previa_trecho.mjs?v=ef8cb54';
-import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=ef8cb54';
-export { cfFinoAberto } from './citacao_foto_tela.mjs?v=ef8cb54';
-import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=ef8cb54';
-import { avisoIaHtml, cfCabecalho, guiaHtml, iaContaHtml, iaAlertaHtml } from './citacao_foto_passos.mjs?v=ef8cb54';
-import { logoHtml } from '../marca/logo.mjs?v=ef8cb54';
-import { esperaTela } from './espera_tela.mjs?v=ef8cb54';
-import { corpoEstatisticas } from './estatisticas_tela.mjs?v=ef8cb54';
-import { cartaoMaioridade, caixaMaioridade } from './maioridade_perfil.mjs?v=ef8cb54';
-import { resumoEstatisticas } from './resumo_celular.mjs?v=ef8cb54';
-import { corpoNotas, corpoConquistas, corpoRetro } from './fliperama_tela.mjs?v=ef8cb54';
-import { menuMais } from './mais_menu.mjs?v=ef8cb54';
-import { buscaComMais, chipsSituacao, legendaCapa, alternadorVista } from './estante_celular.mjs?v=ef8cb54';
-import { faixaPixel } from './pixel_faixa.mjs?v=ef8cb54';
-import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=ef8cb54';
-import { normalizarCor } from './cor_citacao.mjs?v=ef8cb54';
-import { seletorCorHtml } from './cor_citacao_tela.mjs?v=ef8cb54';
+import { atalhoVinculosWing, cartaoVinculoWing, rotuloVinculoWing, seloWing } from './vinculos-wing.mjs?v=da10628';
+import { telaPareamentoWing, cartaoAparelhoAjustes } from './pareamento-wing.mjs?v=da10628';
+import { campoCodigoHtml } from './campo_codigo.mjs?v=da10628';
+import { campoLembrete } from './lembrete_campo.mjs?v=da10628';
+import { situacaoConsole, chaveChip, estadoChip } from './console_carga.mjs?v=da10628';
+import { mundoSvg, paisDoFuso } from './mapa.mjs?v=da10628';
+import { filtroMapaValido, passaporteDoFiltro, temRoteiro, chipsMapa, vazioRoteiro, aplicarMarcas, chipsMarcas, avisoNadaMarcado } from './mapa_filtro.mjs?v=da10628';
+import * as D from './dados.js?v=da10628';
+import { conclusaoDoLivro } from './conclusao_reader.mjs?v=da10628';
+import { CODIGOS_PAIS, nomePaisDe, bandeiraDe, codigoDePais } from './paises.mjs?v=da10628';
+import { temTotal, pctDePagina } from './registro_pct.mjs?v=da10628';
+import { DATA_MINIMA, podeCorrigir } from './registro_dia.mjs?v=da10628';
+import { itensDaTela, GLOBAIS as AJUDA_GLOBAIS } from './ajuda.mjs?v=da10628';
+import { t, num, data, diasDaSemana, localeAtual } from './textos.js?v=da10628';
+import { animacoesLigadas } from './animacoes.mjs?v=da10628';
+import { sonsLigados } from './sons.mjs?v=da10628';
+import { esc } from './ui.js?v=da10628';
+import { revisaoBloco } from './revisao.js?v=da10628';
+import { cfTopoBotao, comSair, retomarHtml } from './citacao_foto_sair.mjs?v=da10628';
+import { previaHtml } from './previa_trecho.mjs?v=da10628';
+import { cfMarcarHtml, iaBotaoHtml, IA_POR_DIA } from './citacao_foto_tela.mjs?v=da10628';
+export { cfFinoAberto } from './citacao_foto_tela.mjs?v=da10628';
+import { vozAceiteHtml, ofertaFolhaTexto } from './aceite_oferta.mjs?v=da10628';
+import { avisoIaHtml, cfCabecalho, guiaHtml, iaContaHtml, iaAlertaHtml } from './citacao_foto_passos.mjs?v=da10628';
+import { logoHtml } from '../marca/logo.mjs?v=da10628';
+import { esperaTela } from './espera_tela.mjs?v=da10628';
+import { corpoEstatisticas } from './estatisticas_tela.mjs?v=da10628';
+import { cartaoMaioridade, caixaMaioridade } from './maioridade_perfil.mjs?v=da10628';
+import { resumoEstatisticas } from './resumo_celular.mjs?v=da10628';
+import { corpoNotas, corpoConquistas, corpoRetro } from './fliperama_tela.mjs?v=da10628';
+import { menuMais } from './mais_menu.mjs?v=da10628';
+import { buscaComMais, chipsSituacao, legendaCapa, alternadorVista } from './estante_celular.mjs?v=da10628';
+import { faixaPixel } from './pixel_faixa.mjs?v=da10628';
+import { semPilhas, itemConsole, cartaoPetSemPilhas, iconePilha } from './aviso_pilhas.mjs?v=da10628';
+import { normalizarCor } from './cor_citacao.mjs?v=da10628';
+import { seletorCorHtml } from './cor_citacao_tela.mjs?v=da10628';
 
 // #1324: o campo de data (ex.: "Quero terminar até") abre o seletor ao clique ou toque em qualquer ponto dele.
 // showPicker() pede o seletor nativo; sem ele (ou se o navegador recusar), o campo só ganha o foco, como antes. Rótulo e teclado não mudam.
@@ -49,15 +49,15 @@ if (typeof document !== 'undefined') document.addEventListener('click', (e) => {
   const c = e.target && e.target.closest ? e.target.closest('input[type="date"].lcdin') : null;
   if (c && !c.disabled && !c.readOnly) abrirSeletorData(c);
 });
-import * as R from './roteiro_rascunho.mjs?v=ef8cb54';
-import { LUGAR_OK } from './falha_codigo.mjs?v=ef8cb54';
-import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=ef8cb54';
-import { ESPECIES } from '../../pets/especies.mjs?v=ef8cb54';
-import { cartucho } from '../../cartucho/rotulo.mjs?v=ef8cb54';
-import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=ef8cb54';
-import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=ef8cb54';
-import { VERSAO_APP } from './versoes.mjs?v=ef8cb54';
-import { htmlSairOutros as SE_htmlSairOutros, chaveRotuloSenha as SE_chaveRotuloSenha } from './senha_entrada.mjs?v=ef8cb54';
+import * as R from './roteiro_rascunho.mjs?v=da10628';
+import { LUGAR_OK } from './falha_codigo.mjs?v=da10628';
+import { notaHtml, htmlDoCampo, lerMd, TETO_NOTA } from './editor.mjs?v=da10628';
+import { ESPECIES } from '../../pets/especies.mjs?v=da10628';
+import { cartucho } from '../../cartucho/rotulo.mjs?v=da10628';
+import { ESTILOS, arteSvg, encarteFrente, encarteVerso } from '../../cartucho/capinha.mjs?v=da10628';
+import { matizDoPlastico, lombadaHtml } from '../../cartucho/pecas.mjs?v=da10628';
+import { VERSAO_APP } from './versoes.mjs?v=da10628';
+import { htmlSairOutros as SE_htmlSairOutros, chaveRotuloSenha as SE_chaveRotuloSenha } from './senha_entrada.mjs?v=da10628';
 
 // Forma da tela: 'web' (computador, a versão completa) ou 'celular' (o essencial). app.js decide pela largura.
 export let forma = 'celular';
@@ -529,8 +529,8 @@ export function abas(E, aba, sub) {
 const semRoteiro = (E, titulo, recebidos = 0) => topo(E, titulo, '') + `<div class="miolo">${cartuchoAviso(E, recebidos)}<section class="cartao"><p class="forte">${esc(t('app.painel.sem_roteiro'))}</p><p class="fraco">${esc(t('app.painel.sem_roteiro_texto'))}</p></section><button class="btn cheio" data-acao="novo">${esc(t('app.roteiro.novo'))}</button>${E.fonte === 'banco' && E.cartuchos ? `<button class="btn cheio sec" data-acao="receber_abrir">${esc(t('app.receber.botao'))}</button>` : ''}</div>`;
 
 // Metas por dia, mês e ano (#363, #1818): o desenho está em metas_tela.mjs; aqui só o ícone do convite.
-import { metasCartao as cartaoDasMetas } from './metas_tela.mjs?v=ef8cb54';
-export { metasFolha } from './metas_tela.mjs?v=ef8cb54';
+import { metasCartao as cartaoDasMetas } from './metas_tela.mjs?v=da10628';
+export { metasFolha } from './metas_tela.mjs?v=da10628';
 export const metasCartao = (E) => cartaoDasMetas(E, ico('alvo', '#ffd23f'));
 function perguntaRecuo(livro) {
   const p = livro.paginas_aparelho;
@@ -550,12 +550,16 @@ function perguntaRecuo(livro) {
 function percentualLivro(l) {
   return l.paginas_aparelho?.pos_bp != null ? l.paginas_aparelho.pos_bp / 100 : Math.round((l.progresso || 0) * 100);
 }
+// O Reader mostra só os pontos percentuais completos. A barra e a confirmação de recuo mantêm os centésimos.
+const percentualVisivel = (livro) => num(Math.floor(percentualLivro(livro))) + '%';
 function paginaDeLivro(livro) {
   const p = livro.paginas_aparelho;
-  if (p?.pos_bp != null && !p.total_paginas) return esc(num(p.pos_bp / 100) + '%');
-  return esc(t(p?.total_estimado ? 'app.painel.pagina_estimada' : 'app.painel.pagina_de', {
+  const pct = p?.pos_bp != null ? percentualVisivel(livro) : '';
+  if (pct && (!p.total_paginas || !p.pagina_atual)) return esc(pct);
+  const pagina = t(p?.total_estimado ? 'app.painel.pagina_estimada' : 'app.painel.pagina_de', {
     pagina: num(p?.pagina_atual ?? livro.pagina_atual ?? 0), total: num(p?.total_paginas ?? livro.paginas),
-  }));
+  });
+  return esc(pct ? `${pct} · ${pagina}` : pagina);
 }
 // Peças do Painel, iguais com e sem roteiro (#2228).
 const lendoCartao = (lendo) => `<button class="cartao linha largo lendo-agora${lendo.status === 'lendo' ? ' em-leitura' : ''}" data-acao="livro" data-arg="${esc(lendo.livro_id)}">${capaMini(lendo.livro_id, 0, 0, lendo)}
@@ -627,7 +631,7 @@ export function estante(E, { filtro = 'todos', busca = '', vista = 'capas', orde
     ${chipsSituacao(filtro, c, !cel)}
     ${filtro === 'desejo' && E.fonte === 'banco' ? `<div class="linha" style="gap:8px;margin:8px 0"><input class="lcdin" data-campo="desejo_titulo" aria-label="${esc(t('app.desejos.placeholder'))}" maxlength="200" style="flex:1" placeholder="${esc(t('app.desejos.placeholder'))}" autocomplete="off"><button class="btn sm" data-acao="desejo_add">${esc(t('app.desejos.adicionar'))}</button></div>` : ''}
     ${!mostrar.length ? vazio('estante', '#8f82ff', t('app.estante.vazio')) : forma === 'web' && vista === 'tabela' ? tabelaEstante(E, mostrar, ordem, dir, sel, vinculos)
-      : `<div class="capas${cel ? ' capas-cel' : ''}">${mostrar.map((l) => `<button class="capa" data-acao="livro" data-arg="${esc(l.livro_id)}" aria-label="${esc([l.titulo, l.autor, rotuloVinculoWing(vinculos.get(l.livro_id))].filter(Boolean).join(' — '))}"><div class="c${capaReal(l) ? ' com-foto' : ''}" style="background:${esc(corDe(l.livro_id))}">${capaImg(l)}${capaTexto(l)}${l.status === 'lendo' ? `<i class="prog" style="width:${esc(percentualLivro(l))}%"></i>` : ''}</div>${cel ? legendaCapa(l, selo(l)) : selo(l)}${seloWing(vinculos.get(l.livro_id))}<span class="dica" aria-hidden="true"><b>${esc(l.titulo.toUpperCase())}</b>${l.autor ? `<i>${esc(l.autor)}</i>` : ''}</span></button>`).join('')}</div>${mostrar.some(capaReal) ? `<p class="fraco credito-capas">${esc(t('app.capas.credito'))} <a href="https://openlibrary.org" target="_blank" rel="noopener noreferrer">Open Library</a></p>` : ''}`}
+      : `<div class="capas${cel ? ' capas-cel' : ''}">${mostrar.map((l) => `<button class="capa" data-acao="livro" data-arg="${esc(l.livro_id)}" aria-label="${esc([l.titulo, l.autor, rotuloVinculoWing(vinculos.get(l.livro_id), E.vinculosWing)].filter(Boolean).join(' — '))}"><div class="c${capaReal(l) ? ' com-foto' : ''}" style="background:${esc(corDe(l.livro_id))}">${capaImg(l)}${capaTexto(l)}${l.status === 'lendo' ? `<i class="prog" style="width:${esc(percentualLivro(l))}%"></i>` : ''}</div>${cel ? legendaCapa(l, selo(l)) : selo(l)}${seloWing(vinculos.get(l.livro_id), E.vinculosWing)}<span class="dica" aria-hidden="true"><b>${esc(l.titulo.toUpperCase())}</b>${l.autor ? `<i>${esc(l.autor)}</i>` : ''}</span></button>`).join('')}</div>${mostrar.some(capaReal) ? `<p class="fraco credito-capas">${esc(t('app.capas.credito'))} <a href="https://openlibrary.org" target="_blank" rel="noopener noreferrer">Open Library</a></p>` : ''}`}
     </div>
   </div>`;
 }
@@ -641,12 +645,12 @@ function tabelaEstante(E, ls, ordem, dir, sel, vinculos) {
   const ids = linhas.filter((l) => l.status !== 'desejo').map((l) => l.livro_id);
   const lote = sel.length ? `<div class="lote" role="region" aria-label="${esc(t('app.estante.lote_n', { n: num(sel.length) }, sel.length))}"><b>${esc(t('app.estante.lote_n', { n: num(sel.length) }, sel.length))}</b><span class="rot">${esc(t('app.estante.lote_marcar'))}</span>${['lendo', 'lido', 'a_ler', 'abandonado'].map((k) => `<button class="chip" data-acao="lote" data-arg="${k}">${esc(t('app.estante.filtro.' + k))}</button>`).join('')}<button class="btn sec sm" data-acao="sel_limpar">${esc(t('app.estante.lote_limpar'))}</button></div>` : '';
   return lote + `<div class="tabela"><table><thead><tr><th class="sel"><input type="checkbox" data-acao="sel_todos" data-arg="${esc(ids.join(','))}" ${ids.length && ids.every((i) => sel.includes(i)) ? 'checked' : ''} aria-label="${esc(t('app.estante.selecionar_todos'))}"></th>${COLUNAS.map((k) => `<th aria-sort="${ordem === k ? (dir > 0 ? 'ascending' : 'descending') : 'none'}"><button data-acao="ordenar" data-arg="${k}">${esc(t('app.estante.col_' + k))}${ordem === k ? (dir > 0 ? ' ▲' : ' ▼') : ''}</button></th>`).join('')}</tr></thead>
-    <tbody>${linhas.map((l) => `<tr data-acao="livro" data-arg="${esc(l.livro_id)}" tabindex="0"${sel.includes(l.livro_id) ? ' class="marcada"' : ''}><td class="sel">${l.status === 'desejo' ? '' : `<input type="checkbox" data-acao="sel" data-arg="${esc(l.livro_id)}" ${sel.includes(l.livro_id) ? 'checked' : ''} aria-label="${esc(t('app.estante.selecionar', { titulo: l.titulo }))}">`}</td><td class="tit"><span class="lombada" style="background:${esc(corDe(l.livro_id))}"></span>${esc(l.titulo)}</td><td>${esc(l.autor)}</td><td>${selo(l)}${seloWing(vinculos.get(l.livro_id))}</td>
+    <tbody>${linhas.map((l) => `<tr data-acao="livro" data-arg="${esc(l.livro_id)}" tabindex="0"${sel.includes(l.livro_id) ? ' class="marcada"' : ''}><td class="sel">${l.status === 'desejo' ? '' : `<input type="checkbox" data-acao="sel" data-arg="${esc(l.livro_id)}" ${sel.includes(l.livro_id) ? 'checked' : ''} aria-label="${esc(t('app.estante.selecionar', { titulo: l.titulo }))}">`}</td><td class="tit"><span class="lombada" style="background:${esc(corDe(l.livro_id))}"></span>${esc(l.titulo)}</td><td>${esc(l.autor)}</td><td>${selo(l)}${seloWing(vinculos.get(l.livro_id), E.vinculosWing)}</td>
       <td class="num">${num(l.paginas || 0)}</td><td><div class="barra fina"><i style="width:${esc(percentualLivro(l))}%"></i></div></td><td>${esc(D.paisDoMapa(l) || '—')}${D.paisDoMapa(l) ? marcaPaisIA(l) : ''}</td><td>${esc(rot(l))}</td></tr>`).join('')}</tbody></table></div>`;
 }
 function selo(l) {
   const cor = { lido: '#4fae32', lendo: '#ffd23f', a_ler: '#1d1b3a', abandonado: '#5a5878', desejo: '#e85a3c' }[l.status];
-  const txt = l.status === 'lendo' ? `▶ ${num(percentualLivro(l))}%` : t('app.estante.selo.' + l.status);
+  const txt = l.status === 'lendo' ? `▶ ${percentualVisivel(l)}` : t('app.estante.selo.' + l.status);
   return cor ? `<span class="selo" style="background:${esc(cor)};${['lendo', 'lido', 'desejo'].includes(l.status) ? 'color:#14122e' : ''}">${esc(txt)}</span>` : '';
 }
 // Sinopse (#628): inteira, mas recolhida num trecho com degradê e um botão V para abrir; texto curto aparece todo, sem botão.
@@ -718,7 +722,7 @@ export function fichaLivro(E, id) {
     <p class="fraco">${r ? esc(t('app.livro.no_roteiro', { nome: nomeRoteiro(r) })) : esc(t('app.livro.avulso'))}</p>
     ${l.paginas_aparelho || (l.pagina_atual != null && l.paginas > 0) ? `<div class="barra" style="margin-top:8px"><i style="width:${esc(percentualLivro(l))}%"></i></div><p class="fraco">${paginaDeLivro(l)}</p>` : ''}</div></div>
     ${perguntaRecuo(l)}
-    ${cartaoVinculoWing(E.vinculosWing?.livros.find((v) => v.id === id))}
+    ${cartaoVinculoWing(E.vinculosWing?.livros.find((v) => v.id === id), E.vinculosWing)}
     ${l.status ? `<div class="seg">${['lendo', 'a_ler', 'lido', 'abandonado'].map((k) => `<button aria-pressed="${l.status === k}" data-acao="status" data-arg="${esc(id)}:${k}">${ico({ lendo: 'play', a_ler: 'marcador', lido: 'ok', abandonado: 'pausa' }[k], 'currentColor')}<span>${esc(t('app.estante.filtro.' + k))}</span></button>`).join('')}</div>
     ${conclusaoDoLivro(E, id) ? `<button class="btn pri cheio" data-acao="conclusao_celebrar" data-id="${esc(conclusaoDoLivro(E, id).conclusao_id)}">${esc(t('app.conclusao_reader.celebrar'))}</button>` : ''}
     <button class="btn cheio" data-acao="registrar" data-arg="${esc(id)}">${ico('adicionar', 'currentColor')}${esc(t('app.livro.registrar'))}</button>` : ''}

@@ -2282,6 +2282,7 @@ li.feito>.wing-n{background:var(--vd);color:var(--noite)}
 .wing-tom-verde { --wing-acento: #b9ec9f; }
 .wing-tom-amarelo { --wing-acento: #ffdb83; }
 .wing-tom-lilas { --wing-acento: #d1c8ff; }
+.wing-tom-neutro { --wing-acento: var(--tx2); }
 .wing-atalho {
   display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between;
   margin: 0 0 16px; padding: clamp(14px, 2vw, 22px);
@@ -2307,9 +2308,9 @@ li.feito>.wing-n{background:var(--vd);color:var(--noite)}
 .wing-selo svg { flex: none; }
 .wing-selo-curto { display: none; }
 .estante .capas { align-items: start; }
-.capas .wing-selo { margin-top: 6px; max-width: 100%; }
+.capas .wing-selo { margin-top: 6px; max-width: 100%; text-align: left; white-space: normal; }
 .capas .wing-selo-completo { display: none; }
-.capas .wing-selo-curto { display: inline; }
+.capas .wing-selo-curto { display: inline; min-width: 0; overflow-wrap: anywhere; }
 .wing-vinculos, .bib-adicionar { display: grid; gap: 14px; overflow-wrap: anywhere; }
 .wing-vinculos h2[tabindex="-1"]:focus { outline: none; }
 .wing-vinculos .btn, .wing-cartao .btn, .wing-atalho .btn, .bib-adicionar .btn, .wing-vinculos summary { min-height: 44px; }

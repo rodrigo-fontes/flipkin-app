@@ -3,9 +3,9 @@
 // lista do Wing e os vínculos atuais, e uma revisão desatualizada recebe 409.
 // A gravação em lote precisa validar unanimemente a edição, a posse e a revisão
 // no servidor. Só a resposta do servidor pode informar o estado sincronizado.
-import { t, num } from './textos.js?v=ef8cb54';
-import { esc } from './ui.js?v=ef8cb54';
-import { assinaturaReader } from '../marca/logo.mjs?v=ef8cb54';
+import { t, num } from './textos.js?v=da10628';
+import { esc } from './ui.js?v=da10628';
+import { assinaturaReader } from '../marca/logo.mjs?v=da10628';
 
 const titulo = (chave, vars) => esc(t('app.vinculos_wing.' + chave, vars));
 const inteiro = (n) => Number.isInteger(n) && n > 0;
@@ -32,11 +32,30 @@ export function lerVinculosWing(valor) {
     vinculo: codigo(b.vinculo?.id) ? {
       id: b.vinculo.id, titulo: b.vinculo.titulo || b.titulo,
       estado: ['sincronizado', 'aguardando_wing', 'sem_arquivo'].includes(b.vinculo.estado) ? b.vinculo.estado : 'aguardando_wing',
+      confirmacao: ['automatico', 'pendente', 'confirmado'].includes(b.vinculo.confirmacao) ? b.vinculo.confirmacao : null,
+      disponivel: b.vinculo.disponivel === true,
     } : null,
     opcoes: b.opcoes.filter(arquivoValido).map(lerArquivo),
   }));
   const semFicha = Array.isArray(valor.sem_ficha) ? valor.sem_ficha.filter(arquivoValido).map(lerArquivo) : [];
   return { revisao: valor.revisao, livros, ...(Array.isArray(valor.sem_ficha) ? { semFicha } : {}) };
+}
+
+// Só a revisão individual do par atual pode confirmar uma associação automática ou antiga.
+export function edicaoAConfirmarWing(livro) {
+  const v = livro?.vinculo;
+  if (!v?.disponivel || v.estado !== 'aguardando_wing' || !['automatico', 'pendente'].includes(v.confirmacao)) return null;
+  return livro.opcoes.find((a) => a.id === v.id && !a.outro_livro) ?? null;
+}
+
+// Um servidor antigo chamava a ficha automática de sincronizada. Sem prova explícita
+// da escolha, o app só pode mostrar o estado de espera, inclusive no contador.
+export function estadoVinculoWing(livro, inventario) {
+  const v = livro?.vinculo;
+  if (!v) return inventario?.revisao && Array.isArray(inventario.livros) ? 'sem_vinculo' : null;
+  if (v.estado === 'sem_arquivo') return 'sem_arquivo';
+  if (edicaoAConfirmarWing(livro)) return 'a_confirmar';
+  return v.disponivel && v.confirmacao === 'confirmado' && v.estado === 'sincronizado' ? 'sincronizado' : 'aguardando_wing';
 }
 
 export function pendentesWing(inventario) {
@@ -50,7 +69,7 @@ export function pendentesWing(inventario) {
   const livros = lista.filter((l) => !l.vinculo && l.opcoes.some((a) => disponivel(l, a))).map((l) => ({
     ...l, opcoes: l.opcoes.filter((a) => disponivel(l, a)),
   }));
-  return livros.concat(avulsos.map((arquivo) => ({
+  return lista.filter(edicaoAConfirmarWing).concat(livros, avulsos.map((arquivo) => ({
     ...arquivo, id: 'arquivo-' + arquivo.id.replace(':', '-'), arquivo, opcoes: [arquivo], semFicha: true,
   })));
 }
@@ -58,7 +77,7 @@ export const isbnIgual = (l, f) => !!(l?.isbn && f?.isbn && l.isbn === f.isbn);
 export const divergente = (l, f) => !!(l?.isbn && f?.isbn && l.isbn !== f.isbn);
 
 export function sugeridosWing(inventario) {
-  const opcoes = pendentesWing(inventario).filter((livro) => !livro.semFicha).map((l) => ({
+  const opcoes = pendentesWing(inventario).filter((livro) => !livro.vinculo && !livro.semFicha).map((l) => ({
     livro: l, arquivos: l.opcoes.filter((f) => isbnIgual(l, f) && !f.outro_livro),
   }));
   const usos = new Map();
@@ -78,7 +97,7 @@ const chaveTexto = (valor = '') => String(valor).normalize('NFD').replace(/\p{M}
 
 export function fichaParaProgressoWing(inventario, arquivo) {
   if (!arquivo || !chaveTexto(arquivo.autor)) return null;
-  const fichas = (inventario?.livros || []).filter((livro) => !livro.vinculo &&
+  const fichas = (inventario?.livros || []).filter((livro) => (!livro.vinculo || edicaoAConfirmarWing(livro)?.id === arquivo.id) &&
     divergente(livro, arquivo) && chaveTexto(livro.titulo) === chaveTexto(arquivo.titulo) &&
     chaveTexto(livro.autor) === chaveTexto(arquivo.autor) &&
     livro.opcoes.some((opcao) => opcao.id === arquivo.id && !opcao.outro_livro));
@@ -166,6 +185,7 @@ export function revisaoWing(inventario, excluidos = new Set()) {
     if (semFicha && isbn) titulos.set(isbn, (titulos.get(isbn) || 0) + 1);
   }
   const candidatos = pendentes.flatMap((livro) => {
+    if (livro.vinculo) return [];
     if (livro.semFicha) return livro.isbn && titulos.get(livro.isbn) === 1 ? [{ livro, arquivo: livro.arquivo }] : [];
     const arquivo = porLivro.get(livro.id) ?? sugestaoWing(livro);
     if (!arquivo || !porLivro.has(livro.id) && !sinaisWing(livro, arquivo).includes('mesma_editora')) return [];
@@ -178,7 +198,7 @@ export function revisaoWing(inventario, excluidos = new Set()) {
 
 export function gruposDaRevisaoWing(inventario, analise, excluidos) {
   const pendentes = pendentesWing(inventario);
-  const vinculados = (inventario?.livros || []).filter((livro) => livro.vinculo);
+  const vinculados = (inventario?.livros || []).filter((livro) => livro.vinculo && !edicaoAConfirmarWing(livro));
   const prontas = revisaoWing(inventario, excluidos).filter(({ livro }) => !livro.semFicha);
   const usados = new Set(prontas.map(({ arquivo }) => arquivo.id));
   const isbnsAvulsos = new Map();
@@ -221,18 +241,32 @@ const paginas = (l) => l?.paginas ? titulo('paginas', { n: num(l.paginas) }) : t
 const etiqueta = (chave, tom) => `<span class="wing-etiqueta wing-tom-${tom}">${titulo(chave)}</span>`;
 const ajudaVinculos = () => `<button class="btn discreto wing-ajuda" type="button" data-acao="wing_tour">${titulo('guia_abrir')}</button>`;
 
-export const rotuloVinculoWing = (livro) => livro?.vinculo ? t('app.vinculos_wing.' + livro.vinculo.estado) : '';
+export function rotuloVinculoWing(livro, inventario) {
+  const estado = estadoVinculoWing(livro, inventario);
+  return estado ? t('app.vinculos_wing.' + estado) : '';
+}
 
-export function seloWing(livro) {
-  if (!livro?.vinculo) return '';
-  const estado = livro.vinculo.estado;
-  const tom = estado === 'sincronizado' ? 'verde' : estado === 'aguardando_wing' ? 'amarelo' : 'azul';
-  return `<span class="wing-selo wing-etiqueta wing-tom-${tom}" title="${titulo(estado)}">${iconeWing}<span class="wing-selo-completo">${titulo(estado)}</span><span class="wing-selo-curto">${titulo(estado + '_curto')}</span></span>`;
+const selos = {
+  sincronizado: ['verde', 'M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7'],
+  a_confirmar: ['amarelo', 'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6'],
+  sem_vinculo: ['neutro', 'M14 6l1.5-1.5a3.9 3.9 0 1 1 5.5 5.5L19 12M10 18l-1.5 1.5A3.9 3.9 0 1 1 3 14l2-2M9 3v3M3 9h3M15 18v3M18 15h3'],
+  sem_arquivo: ['azul', 'M12 4H6a3 3 0 0 0-3 3v11a3 3 0 0 1 3-3h6M3 18a3 3 0 0 0 3 3h10v-4m-6-7h11m-4-4 4 4-4 4'],
+  aguardando_wing: ['amarelo', 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v5l3 2'],
+};
+
+export function seloWing(livro, inventario) {
+  const estado = estadoVinculoWing(livro, inventario);
+  if (!estado) return '';
+  const [tom, desenho] = selos[estado];
+  const icone = `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${esc(desenho)}"/></svg>`;
+  return `<span class="wing-selo wing-etiqueta wing-tom-${esc(tom)}" title="${titulo(estado)}">${icone}<span class="wing-selo-completo">${titulo(estado)}</span><span class="wing-selo-curto">${titulo(estado + '_curto')}</span></span>`;
 }
 
 export function atalhoVinculosWing(inventario) {
   const n = pendentesWing(inventario).length;
-  const vinculados = (inventario?.livros || []).filter((l) => l.vinculo?.estado === 'sincronizado').length;
+  const estados = (inventario?.livros || []).map((livro) => estadoVinculoWing(livro, inventario));
+  const vinculados = estados.filter((e) => e === 'sincronizado').length;
+  const confirmar = estados.filter((e) => e === 'a_confirmar').length;
   const acao = inventario
     ? `<button type="button" class="btn pri" data-acao="wing_vinculo" data-arg="abrir">${n ? titulo('pendentes_n', { n: num(n) }) : titulo('ver_vinculos')}</button>`
     : `<button type="button" class="btn sec" data-acao="wing_abrir">${titulo('abrir_ajustes')}</button>`;
@@ -240,17 +274,23 @@ export function atalhoVinculosWing(inventario) {
     <div class="wing-atalho-info"><span class="wing-simbolo" aria-hidden="true">${iconeWing}</span><div>
       <h2 id="wing-biblioteca">${titulo('livros_reader')}</h2>
       <p>${titulo(!inventario ? 'biblioteca_sem_inventario' : n ? 'biblioteca_com_pendencias' : 'biblioteca_sem_pendencias')}</p>
-      ${vinculados ? `<span class="wing-etiqueta wing-tom-verde">${titulo('vinculados_n', { n: num(vinculados) })}</span>` : ''}
+      ${vinculados ? `<span class="wing-etiqueta wing-tom-verde">${titulo(vinculados === 1 ? 'vinculado_um' : 'vinculados_n', { n: num(vinculados) })}</span>` : ''}
+      ${confirmar ? `<span class="wing-etiqueta wing-tom-amarelo">${titulo(confirmar === 1 ? 'confirmar_um' : 'confirmar_n', { n: num(confirmar) })}</span>` : ''}
     </div></div><div class="wing-atalho-acoes">${acao}${ajudaVinculos()}</div>
   </section>`;
 }
 
-export function cartaoVinculoWing(livro) {
-  if (!livro) return '';
-  const n = livro.opcoes.length;
-  return `<section class="wing-cartao"><header>${assinaturaReader()}${seloWing(livro)}</header>
+export function cartaoVinculoWing(livro, inventario) {
+  if (!livro) return estadoVinculoWing(null, inventario) === 'sem_vinculo'
+    ? `<section class="wing-cartao"><header>${assinaturaReader()}${seloWing(null, inventario)}</header>
+       <p>${titulo('sem_vinculo_info')}</p>${controles(botao('abrir_lista', 'ver_vinculos'))}</section>`
+    : '';
+  const n = livro.opcoes.length, confirmar = edicaoAConfirmarWing(livro);
+  return `<section class="wing-cartao"><header>${assinaturaReader()}${seloWing(livro, inventario)}</header>
     ${livro.vinculo ? `<p>${esc(livro.vinculo.titulo)}</p>` : `<p>${titulo(n === 2 ? 'dois_livros' : n ? 'escolha' : 'sem_opcoes')}</p>`}
-    ${n ? controles(botao(livro.vinculo ? 'trocar' : 'livro', livro.vinculo ? 'trocar' : 'vincular', 'sec', livro.id)) : ''}
+    ${estadoVinculoWing(livro, inventario) === 'sincronizado' ? `<p class="fraco">${titulo('paginas_explicacao')}</p>` : ''}
+    ${confirmar ? controles(botao('livro', 'conferir_edicao', 'pri', livro.id))
+      : n ? controles(botao(livro.vinculo ? 'trocar' : 'livro', livro.vinculo ? 'trocar' : 'vincular', 'sec', livro.id)) : ''}
   </section>`;
 }
 
@@ -375,7 +415,7 @@ export function folhaVinculosWing({ proposta = null, buscando = false, fichaProg
     case 'confirmar_lote': {
       h = 'lote_confirmar_titulo';
       const n = num(gravacao?.total ?? sugestoes.length);
-      corpo = `<p>${titulo('lote_confirmar_n', { n })}</p>`;
+      corpo = `<p>${titulo('lote_confirmar_n', { n })}</p>` + privacidade;
       acoes = ocupada ? '' : controles(botao('cancelar_lote', 'voltar'), botao('confirmar_prontas', 'vincular_n', 'pri', '', false, { n }));
       break;
     }
@@ -411,7 +451,7 @@ export function folhaVinculosWing({ proposta = null, buscando = false, fichaProg
           <div><strong>${esc(f.titulo)}</strong><small>${esc(f.autor)} · ${paginas(f)} · ${isbnHtml(f)}</small></div>
           ${foto && capaCoincideWing(f, foto) ? etiqueta('capa_pista', 'verde') : ''}
           ${etiqueta(f.id === livro.vinculo?.id ? 'atual' : f.outro_livro ? 'outro_vinculo' : isbnIgual(livro, f) ? 'mesmo_isbn' : divergente(livro, f) ? 'isbn_diferente' : 'conferir', isbnIgual(livro, f) && !f.outro_livro ? 'verde' : 'amarelo')}
-          ${f.id === livro.vinculo?.id || f.outro_livro ? '' : botao('opcao', 'conferir_edicao', 'pri', opcoes.atual)}</li>`)) : `<p>${titulo('sem_opcoes')}</p>`);
+          ${f.id === livro.vinculo?.id && !edicaoAConfirmarWing(livro) || f.outro_livro ? '' : botao('opcao', 'conferir_edicao', 'pri', opcoes.atual)}</li>`)) : `<p>${titulo('sem_opcoes')}</p>`);
       corpo += paginador('opcoes', opcoes);
       if (livro.opcoes.length) corpo += `<label class="wing-capa-arquivo">${titulo('ler_capa')}<input type="file" accept="image/*" data-wing-capa${lendoCapa ? ' disabled' : ''}></label>`;
       acoes = seguir();
@@ -421,7 +461,7 @@ export function folhaVinculosWing({ proposta = null, buscando = false, fichaProg
       h = 'preparar_ficha_titulo';
       const candidato = proposta?.candidato;
       corpo = comparar(null, arquivo, candidato ? { ...candidato, isbn: candidato.isbn13 } : null)
-         + '<p class="wing-nota">' + titulo(divergente(candidato ? { isbn: candidato.isbn13 } : null, arquivo) ? 'outra_edicao_explicacao' : 'ficha_do_arquivo') + '</p>';
+         + '<p class="wing-nota">' + titulo(divergente(candidato ? { isbn: candidato.isbn13 } : null, arquivo) ? 'outra_edicao_explicacao' : 'ficha_do_arquivo') + '</p>' + privacidade;
       const alternativas = controles(
         '<button type="button" class="btn discreto" data-acao="bib_abrir">' + titulo('outra_ficha') + '</button>');
       if (!buscando) opcoesCabecalho = '<details class="wing-alternativas wing-detalhe-flutuante"><summary>' + titulo('mais_opcoes_curto') +
@@ -439,7 +479,7 @@ export function folhaVinculosWing({ proposta = null, buscando = false, fichaProg
     case 'progresso': {
       h = 'vincular_so_progresso';
       corpo = comparar(fichaProgresso, arquivo) +
-        '<p class="wing-nota">' + titulo('progresso_outra_edicao') + '</p>';
+        '<p class="wing-nota">' + titulo('progresso_outra_edicao') + '</p>' + privacidade;
       acoes = avancarPara({
         acao: 'salvar_progresso', rotulo: 'confirmar_so_progresso', destino: titulo('ficha_recebe_posicao'), ocupado: ocupada,
       }, botao('voltar_progresso', 'voltar'), pular);
@@ -448,20 +488,21 @@ export function folhaVinculosWing({ proposta = null, buscando = false, fichaProg
     case 'revise':
     case 'substituir': {
       const troca = tela === 'substituir';
+      const mesmoPar = edicaoAConfirmarWing(livro)?.id === arquivo.id;
       h = troca ? 'confirmar_troca' : 'mesma_edicao';
       const outra = botao(troca ? 'revise' : 'escolher', troca ? 'voltar' : 'outra_edicao', 'sec', '', ocupada);
       corpo = comparar(livro, arquivo) +
         (troca ? `<p>${titulo('troca_aviso', { anterior: livro.vinculo.titulo, novo: arquivo.titulo })}</p>` : '') +
         `<div class="wing-opcoes-inline">${outra}<details class="wing-detalhe-flutuante"><summary>${titulo('conferir_dados')}</summary>
           <div class="wing-detalhe-conteudo">${evidencias(livro, arquivo)}${privacidade}<p>${titulo('paginas_explicacao')}</p></div></details></div>`;
-      const acao = !troca && livro.vinculo ? 'substituir' : 'salvar';
+      const acao = !troca && livro.vinculo && !mesmoPar ? 'substituir' : 'salvar';
       const proximo = pendentes.find((item) => item.id === fila[1]);
       acoes = fila.length
         ? avancarPara({
-          acao, rotulo: 'vincular_avancar', ocupado: ocupada,
+          acao, rotulo: mesmoPar ? 'confirmar_edicao' : 'vincular_avancar', ocupado: ocupada,
           destino: proximo ? titulo('proximo_livro', { livro: proximo.titulo }) : titulo('depois_resumo'),
         }, voltarOuPausar, pular)
-        : controles(voltarOuPausar, botao(acao, ocupada ? 'salvando' : troca ? 'confirmar_troca' : livro.vinculo ? 'revisar_troca' : 'vincular', 'pri', '', ocupada));
+        : controles(voltarOuPausar, botao(acao, ocupada ? 'salvando' : mesmoPar ? 'confirmar_edicao' : troca ? 'confirmar_troca' : livro.vinculo ? 'revisar_troca' : 'vincular', 'pri', '', ocupada));
       break;
     }
     case 'salvo':
@@ -474,7 +515,7 @@ export function folhaVinculosWing({ proposta = null, buscando = false, fichaProg
       break;
     default: {
       h = 'titulo_vinculos';
-      const vinculados = (inventario?.livros || []).filter((l) => l.vinculo);
+      const vinculados = (inventario?.livros || []).filter((l) => l.vinculo && !edicaoAConfirmarWing(l));
       const verVinculados = grupo === 'vinculados';
       const livros = paginaDe(verVinculados ? vinculados : pendentes, paginaAtual[grupo]);
       const tab = (chave, texto, n) => `<button type="button" class="btn discreto" data-acao="wing_vinculo" data-arg="grupo:${esc(chave)}" aria-pressed="${chave === grupo ? 'true' : 'false'}">${titulo(texto)} (${num(n)})</button>`;

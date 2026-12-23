@@ -1,4 +1,4 @@
-import { divergente, fichaParaProgressoWing, filaDeRevisaoWing, gruposDaRevisaoWing, isbnIgual, ordenarOpcoesWing, pendentesWing, revisaoWing, sugestaoWing } from './vinculos-wing.mjs?v=ef8cb54';
+import { divergente, edicaoAConfirmarWing, estadoVinculoWing, fichaParaProgressoWing, filaDeRevisaoWing, gruposDaRevisaoWing, isbnIgual, ordenarOpcoesWing, pendentesWing, revisaoWing, sugestaoWing } from './vinculos-wing.mjs?v=da10628';
 
 export function criarFluxoVinculosWing({ inventario, lerCapa, buscarEdicao, criarFicha, salvar, atualizar, aposGravar, mostrar: renderizar, verLivro, aberta, conta = () => null, pausaLocal }) {
   let estado, pausa;
@@ -11,6 +11,7 @@ export function criarFluxoVinculosWing({ inventario, lerCapa, buscarEdicao, cria
     const pendentes = pendentesWing(atual.inventario);
     const vinculados = atual.inventario.livros.filter((livro) => livro.vinculo);
     const consultar = buscarEdicao ? pendentes.flatMap((l) => {
+      if (l.vinculo) return [];
       return l.semFicha ? l.opcoes : l.opcoes.filter((arquivo) => !isbnIgual(l, arquivo));
     }) : [];
     const consultas = [...new Map(consultar.map((arquivo) => [arquivo.id, arquivo])).values()];
@@ -87,7 +88,7 @@ export function criarFluxoVinculosWing({ inventario, lerCapa, buscarEdicao, cria
   }
 
   function selecionar(arquivo) {
-    if (!arquivo || arquivo.outro_livro || arquivo.id === estado.livro.vinculo?.id) return;
+    if (!arquivo || arquivo.outro_livro || arquivo.id === estado.livro.vinculo?.id && !edicaoAConfirmarWing(estado.livro)) return;
     estado.arquivo = arquivo;
     estado.tela = divergente(estado.livro, arquivo) ? 'edicao' : 'revise';
   }
@@ -103,7 +104,8 @@ export function criarFluxoVinculosWing({ inventario, lerCapa, buscarEdicao, cria
     estado.proposta = null;
     estado.consulta = null;
     estado.tela = estado.livro ? 'escolher' : 'pendentes';
-    if (!estado.livro || estado.livro.vinculo) return;
+    if (!estado.livro) return;
+    if (estado.livro.vinculo) return selecionar(edicaoAConfirmarWing(estado.livro));
     if (estado.livro.semFicha) {
       estado.arquivo = estado.livro.arquivo;
       const proposta = estado.analise?.propostas.get(estado.arquivo.id);
@@ -168,10 +170,15 @@ export function criarFluxoVinculosWing({ inventario, lerCapa, buscarEdicao, cria
           });
           if (atual !== estado || escopo !== conta()) return;
           if (!resposta) throw new Error('inventário de vínculos ausente');
-          const porLivro = new Map(resposta.livros.map((l) => [l.id, l.vinculo?.id]));
+          const porLivro = new Map(resposta.livros.map((l) => [l.id, l]));
           if (!(ficha
-            ? [...porLivro.values()].includes(grupo[0].arquivo.id)
-            : grupo.every(({ livro, arquivo }) => porLivro.get(livro.id) === arquivo.id))) {
+            ? resposta.livros.some((l) => l.vinculo?.id === grupo[0].arquivo.id)
+            : grupo.every(({ livro, arquivo }) => {
+              const recebido = porLivro.get(livro.id);
+              // Já havia associação. Repetir a mesma chave na resposta não prova a confirmação.
+              return recebido?.vinculo?.id === arquivo.id &&
+                (livro.vinculo?.id !== arquivo.id || estadoVinculoWing(recebido) === 'sincronizado');
+            }))) {
             throw new Error('resposta não confirmou os vínculos solicitados');
           }
           atualizar(resposta);
@@ -429,7 +436,9 @@ export function criarFluxoVinculosWing({ inventario, lerCapa, buscarEdicao, cria
         return gravar([{ livro: estado.livro, arquivo: estado.arquivo }], 'ficha');
       case 'salvar': {
         const { livro, arquivo, tela } = estado;
-        if (!livro || !arquivo || divergente(livro, arquivo) || tela !== (livro.vinculo ? 'substituir' : 'revise')) return;
+        if (!livro || !arquivo || divergente(livro, arquivo)) return;
+        const troca = livro.vinculo && livro.vinculo.id !== arquivo.id;
+        if (tela !== (troca ? 'substituir' : 'revise') || livro.vinculo && !troca && !edicaoAConfirmarWing(livro)) return;
         return gravar([{ livro, arquivo }], 'individual');
       }
       case 'selecionar_isbn':
