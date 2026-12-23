@@ -1,4 +1,4 @@
-import { divergente, edicaoAConfirmarWing, estadoVinculoWing, fichaParaProgressoWing, filaDeRevisaoWing, gruposDaRevisaoWing, isbnIgual, ordenarOpcoesWing, pendentesWing, revisaoWing, sugestaoWing } from './vinculos-wing.mjs?v=da10628';
+import { divergente, edicaoAConfirmarWing, estadoVinculoWing, fichaParaProgressoWing, filaDeRevisaoWing, gruposDaRevisaoWing, isbnIgual, ordenarOpcoesWing, pendentesWing, revisaoWing, sugestaoWing } from './vinculos-wing.mjs?v=1c71c0c';
 
 export function criarFluxoVinculosWing({ inventario, lerCapa, buscarEdicao, criarFicha, salvar, atualizar, aposGravar, mostrar: renderizar, verLivro, aberta, conta = () => null, pausaLocal }) {
   let estado, pausa;
