@@ -3,8 +3,8 @@
 // upload de foto + overlay, 21 marcas transparentes, validador WCAG e URL editável). É o "Post livre" do Estúdio de Criação (#1357):
 // quem guarda o rascunho e salva na conta é admin_pecas.mjs, por estadoInicial e aoMudar
 // + integração autenticada com a rota admin `release_ia` (_shared/gemini.ts).
-import { COR } from './admin_presskit.mjs?v=1c71c0c';
-import { esc } from './admin_vis.mjs?v=1c71c0c';
+import { COR } from './admin_presskit.mjs?v=4660ad3';
+import { esc } from './admin_vis.mjs?v=4660ad3';
 
 const BASE_PK = '../../docs/press-kit/';
 // Um listener de click delegado por raiz (#2047): a montagem substitui o da montagem anterior.

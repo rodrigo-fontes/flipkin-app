@@ -2,10 +2,10 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link do app de hoje),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { lerVinculosWing } from './vinculos-wing.mjs?v=1c71c0c';
-import { PAGINA_FOTO } from './exemplo.mjs?v=1c71c0c';
-import { codigoDePais } from './paises.mjs?v=1c71c0c';
-import { codigoDeFalha } from './falha_codigo.mjs?v=1c71c0c';
+import { lerVinculosWing } from './vinculos-wing.mjs?v=4660ad3';
+import { PAGINA_FOTO } from './exemplo.mjs?v=4660ad3';
+import { codigoDePais } from './paises.mjs?v=4660ad3';
+import { codigoDeFalha } from './falha_codigo.mjs?v=4660ad3';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -244,8 +244,7 @@ function semana(leituras, hoje) {
   });
 }
 function livroDoBanco(l) {
-  // A estante junta pausados e abandonados em PARADOS (o banco distingue; o app ainda não).
-  return { ...l, status: l.status === 'pausado' ? 'abandonado' : l.status, pais: pais(l.pais_autor || l.pais), pais_autor: pais(l.pais_autor),
+  return { ...l, status: l.status, pais: pais(l.pais_autor || l.pais), pais_autor: pais(l.pais_autor),
     forma: l.forma || 'livro', capa: l.capa || null, paginas: l.paginas || 0, pagina_atual: l.pagina_atual || 0, pagina_feita: l.pagina_feita ?? l.pagina_atual ?? 0, progresso: Number(l.progresso) || 0 };
 }
 

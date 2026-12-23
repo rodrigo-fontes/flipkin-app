@@ -1,8 +1,8 @@
 // Status do livro pela ficha, no banco (Issue #1607). Decide o que tocar faz, sem tocar na tela:
-// - lido, abandonado e lendo mandam ação ao banco (terminar, abandonar, comecar);
+// - lido, pausado, abandonado e lendo mandam ação ao banco (terminar, pausar, abandonar, comecar);
 // - a ler, quando o livro já começou, não volta por aqui: o motivo é dizido e aponta o Histórico de leitura;
 // - a ler, quando o livro já está assim, não é erro: é só a confirmação.
-export const ACAO_STATUS = { lido: 'terminar', abandonado: 'abandonar', lendo: 'comecar' };
+export const ACAO_STATUS = { lido: 'terminar', pausado: 'pausar', abandonado: 'abandonar', lendo: 'comecar' };
 
 // Devolve { acao } (manda ao banco), { ja: true } (já é esse status) ou { erro } com a chave do texto do aviso.
 export function acaoDoStatus(status, atual) {

@@ -3,9 +3,9 @@
 // banco pela função `plataforma` (banco.js converte a resposta de estado_plataforma neste mesmo formato).
 // As funções são puras sobre o objeto de estado (E), para rodar igual no navegador e nos testes do Node.
 
-import * as EXEMPLO from './exemplo.mjs?v=1c71c0c';
-import { diaAntes } from './registro_dia.mjs?v=1c71c0c';
-import { corValida, normalizarCor } from './cor_citacao.mjs?v=1c71c0c';
+import * as EXEMPLO from './exemplo.mjs?v=4660ad3';
+import { diaAntes } from './registro_dia.mjs?v=4660ad3';
+import { corValida, normalizarCor } from './cor_citacao.mjs?v=4660ad3';
 
 const copia = (x) => JSON.parse(JSON.stringify(x));
 
@@ -52,7 +52,7 @@ function livroReal(E, id) {
 }
 export function contagem(E) {
   const ls = todosLivros(E), n = (s) => ls.filter((l) => l.status === s).length;
-  return { todos: ls.length, lido: n('lido'), lendo: n('lendo'), a_ler: n('a_ler'), abandonado: n('abandonado'), desejo: E.desejos.length };
+  return { todos: ls.length, lido: n('lido'), lendo: n('lendo'), a_ler: n('a_ler'), pausado: n('pausado'), abandonado: n('abandonado'), desejo: E.desejos.length };
 }
 // Livros para o registro: os que estão sendo lidos e o próximo do roteiro do console.
 export function paraRegistrar(E) {
@@ -93,7 +93,7 @@ export function passaporte(E) {
 }
 // Os livros que marcaram um país no Mapa (#865): os lidos primeiro, depois os que ainda estão no roteiro. É o que abre ao tocar no país.
 export function livrosDoPais(E, c) {
-  const cod = String(c || '').toUpperCase(), ordem = { lido: 0, lendo: 1, a_ler: 2, abandonado: 3 };
+  const cod = String(c || '').toUpperCase(), ordem = { lido: 0, lendo: 1, pausado: 2, a_ler: 3, abandonado: 4 };
   return todosLivros(E).filter((l) => String(paisDoMapa(l) || '').toUpperCase() === cod)
     .sort((a, b) => (ordem[a.status] ?? 9) - (ordem[b.status] ?? 9) || String(a.titulo).localeCompare(String(b.titulo)));
 }
