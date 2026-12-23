@@ -1572,7 +1572,7 @@ main#tela:has(>.painel) .topo .cons-estado{font-size:11px}
        (min-width:520px) and (max-width:1099px) and (max-height:767px),
        (min-width:1100px) and (max-width:1399px) and (max-height:660px),
        (min-width:1400px) and (max-height:540px){
-  .miolo.painel>#cartaoPetDados,.miolo.painel>.par~.par,.miolo.painel>.convite,.miolo.painel>.lcdtira{display:none}
+  .miolo.painel>#cartaoPetDados,.miolo.painel>.convite,.miolo.painel>.lcdtira{display:none}
   /* #1659: em vez de sumir, a grade vira 4 tiles só com rótulo e número. */
   .miolo.painel>.grade2{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
   /* #1659: sem rolagem em altura curta (300x420, 520x420): o cartão do roteiro perde a previsão e o "faltam" e o anel encolhe. */
@@ -1590,8 +1590,31 @@ main#tela:has(>.painel) .topo .cons-estado{font-size:11px}
   .miolo.painel>.grade2 .tile .rot{font-size:11px;line-height:1.15;letter-spacing:0;margin:0;overflow-wrap:break-word;hyphens:auto;max-width:100%}
   .miolo.painel>.grade2 .tile.com-icone b{font-size:14px;line-height:1.15;overflow-wrap:break-word;hyphens:auto}
 }
+/* #2279: o cartão Esta semana (e as metas) só some quando a altura não comporta: celular a partir de 620 px de altura e tablet a partir de 640 px, onde cabe sem rolar (medido de 320x600 a 1099x700). */
+@media (max-height:619px),
+       (min-width:520px) and (max-width:1099px) and (max-height:639px),
+       (min-width:1100px) and (max-width:1399px) and (max-height:660px),
+       (min-width:1400px) and (max-height:540px){
+  .miolo.painel>.par~.par{display:none}
+}
+/* #2279: o convite de metas vazio (conta sem metas) no Painel fica numa linha (ícone, título e Definir), como fora do Painel; em telas
+   compactas some a frase de apoio. Antes ele virava coluna (172 px) e empurrava Esta semana para fora da vista. */
+.miolo.painel .par-baixo>.cartao.convite-meta{flex-direction:row;align-items:center;gap:10px}
+@media (max-height:900px), (max-width:519px) and (max-height:1000px){
+  .miolo.painel .par-baixo>.convite-meta .fraco{display:none}
+  .miolo.painel .par-baixo>.convite-meta{padding-block:6px}
+}
+/* Em celular até 700 px e tablet até 840 px de altura não sobra lugar para o convite vazio e Esta semana juntos: fica Esta semana
+   (as metas continuam em Mais > Minhas metas). */
+@media (max-width:1099px) and (max-height:700px), (min-width:520px) and (max-width:1099px) and (max-height:840px){
+  .miolo.painel .par-baixo>.cartao.convite-meta{display:none}
+}
+/* Sem roteiro (#2228) o convite ocupa mais altura: ali as metas e Esta semana continuam escondidas nos celulares baixos, como antes. */
+@media (max-width:380px) and (max-height:779px), (max-width:519px) and (max-height:680px){
+  .miolo.painel:has(.convite-roteiro)>.par~.par{display:none}
+}
 @media (max-width:340px){.miolo.painel>.grade2 .tile.com-icone b{font-size:12px}.miolo.painel .heroi :is(.fraco,.faltam),.miolo.painel .lendo-agora .lendo-txt .fraco{display:none}}
-@media (max-width:380px), (max-width:1099px) and (max-height:840px), (min-width:1100px) and (max-height:760px){
+@media (max-width:380px), (max-width:1099px) and (max-height:840px), (min-width:1100px) and (max-height:760px), (max-width:519px) and (max-height:1000px){
   .miolo.painel{gap:6px;padding-bottom:6px}
   .miolo.painel .heroi.linha{gap:8px!important}
   .miolo.painel .heroi .anel{width:68px;height:68px;flex:none}
@@ -1603,14 +1626,14 @@ main#tela:has(>.painel) .topo .cons-estado{font-size:11px}
   .miolo.painel .grade2{gap:6px}
   .miolo.painel .tile.com-icone b{font-size:16px}
 }
-@media (max-width:1099px) and (max-height:840px){
+@media (max-width:1099px) and (max-height:840px), (max-width:519px) and (max-height:1000px){
   main#tela:has(>.painel){padding-bottom:calc(52px + env(safe-area-inset-bottom,0px))}
   main#tela:has(>.painel)>.topo{padding-block:5px}
 }
 @media (min-width:520px) and (max-width:1099px) and (max-height:500px){
   #app:has(.miolo.painel){height:100dvh;margin-block:0}
 }
-@media (max-width:1099px) and (max-height:900px), (min-width:520px) and (max-width:1099px){
+@media (max-width:1099px) and (max-height:900px), (min-width:520px) and (max-width:1099px), (max-width:519px) and (max-height:1000px){
   .miolo.painel>.convite,.miolo.painel>.lcdtira{display:none}
 }
 @media (min-width:1100px){
@@ -1848,14 +1871,14 @@ details>summary{min-height:44px;box-sizing:border-box;display:flex;align-items:c
 .miolo.painel .roteiro-sec{background:rgba(255,255,255,.04);border-color:rgba(201,194,255,.18)}
 .miolo.painel .roteiro-sec .anel{width:68px;height:68px}
 @media (max-width:340px) and (max-height:480px){.miolo.painel .roteiro-sec .faltam{display:none}}
-@media (min-height:900px){.miolo.painel .roteiro-sec .anel{width:84px;height:84px}}
+@media (min-width:520px) and (min-height:900px), (min-height:1001px){.miolo.painel .roteiro-sec .anel{width:84px;height:84px}}
 .miolo.painel .btn,.miolo.painel .btn.sm{min-height:44px}
 .miolo.painel .tile .meta-atrasada{color:var(--coral-claro)}
 .miolo.painel .tile:has(.meta-atrasada){border-color:var(--coral);background:rgba(232,90,60,.14)}
 .miolo.painel .par-baixo{align-items:stretch}
 .miolo.painel .par-baixo>.cartao{display:flex;flex-direction:column;gap:8px}
 .miolo.painel .par-baixo .barras{flex:1}
-@media (min-height:900px){.miolo.painel .par-baixo .barras{min-height:104px}}
+@media (min-width:520px) and (min-height:900px), (min-height:1001px){.miolo.painel .par-baixo .barras{min-height:104px}}
 @media (min-width:1100px){
   .miolo.painel .par-topo{grid-template-columns:1fr}
 }
@@ -2011,7 +2034,7 @@ body.web .miolo.painel>.convite .mini-lcd{width:66px;height:48px}
   .miolo.painel>.grade2{gap:3px}
 }
 /* #1695: em telas baixas o cartão do roteiro perde só as linhas de apoio (páginas, previsão e "faltam"); frases e rodapé de coleção ficam. */
-@media (max-height:900px){
+@media (max-height:900px), (max-width:519px) and (max-height:1000px){
   .miolo.painel .roteiro-sec :is(.fraco,.faltam){display:none}
   .miolo.painel>.convite .fraco{display:none}
   .miolo.painel>.convite{min-height:0}
@@ -2629,7 +2652,7 @@ li.feito>.wing-n{background:var(--vd);color:var(--noite)}
 }
 /* #2242: em telas baixas o botão Compartilhar (44 px) comia a altura do gráfico de Esta semana e as barras dos dias com leitura sumiam.
    O botão vai para a direita do gráfico e o gráfico ganha a altura que era do cabeçalho. */
-@media (max-height:900px){
+@media (max-height:900px), (max-width:519px) and (max-height:1000px){
   .miolo.painel .par-baixo>.cartao:has(>.linha>[data-acao="compartilhar"]){display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);column-gap:10px;row-gap:2px}
   .miolo.painel .par-baixo>.cartao:has(>.linha>[data-acao="compartilhar"])>.linha{display:contents}
   .miolo.painel .par-baixo>.cartao:has(>.linha>[data-acao="compartilhar"])>.linha>.rot{grid-area:1/1}
