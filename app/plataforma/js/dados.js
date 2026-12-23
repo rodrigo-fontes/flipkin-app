@@ -3,9 +3,9 @@
 // banco pela função `plataforma` (banco.js converte a resposta de estado_plataforma neste mesmo formato).
 // As funções são puras sobre o objeto de estado (E), para rodar igual no navegador e nos testes do Node.
 
-import * as EXEMPLO from './exemplo.mjs?v=32b2f02';
-import { diaAntes } from './registro_dia.mjs?v=32b2f02';
-import { corValida, normalizarCor } from './cor_citacao.mjs?v=32b2f02';
+import * as EXEMPLO from './exemplo.mjs?v=599ed16';
+import { diaAntes } from './registro_dia.mjs?v=599ed16';
+import { corValida, normalizarCor } from './cor_citacao.mjs?v=599ed16';
 
 const copia = (x) => JSON.parse(JSON.stringify(x));
 
@@ -79,6 +79,23 @@ export function paginasDaSemana(E, lista) {
     if (i >= 0 && i <= 6) semana[i] += Math.max(0, l.sessao || 0);
   }
   return { hoje: semana[6], semana };
+}
+// Painel contado (#2243): o servidor manda em semana_contada as páginas de interno.leituras_contadas (manual + Reader
+// sem repetir) por dia e por roteiro (rot nulo = avulso), nos 7 dias que terminam hoje. Quando a lista veio, o painel
+// usa o número do servidor; sem ela (servidor ou cache antigos), as telas caem na conta local de paginasDaSemana.
+export function contadasNoPresente(E) {
+  if (!Array.isArray(E.semana_contada)) return null;
+  const fim = Date.parse(E.hoje + 'T12:00:00Z'), novo = () => [0, 0, 0, 0, 0, 0, 0];
+  const porRot = new Map(), avulsas = novo(), total = novo();
+  for (const l of E.semana_contada) {
+    const i = 6 - Math.round((fim - Date.parse(String(l.dia).slice(0, 10) + 'T12:00:00Z')) / 864e5);
+    if (i < 0 || i > 6) continue;
+    const pags = Math.max(0, l.paginas || 0);
+    total[i] += pags;
+    if (l.rot == null) avulsas[i] += pags;
+    else { if (!porRot.has(l.rot)) porRot.set(l.rot, novo()); porRot.get(l.rot)[i] += pags; }
+  }
+  return { para: (rot) => porRot.get(rot) || novo(), avulsas, total };
 }
 // O país de um livro no Mapa (#865): o do AUTOR. O lugar da história (obras.pais, a "casa" do pet) não carimba o passaporte: antes o
 // app caía nele quando a obra não tinha país do autor, e o Brasil acendia sem nenhum livro de autor brasileiro (o servidor já contava só

@@ -2,10 +2,10 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link do app de hoje),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { lerVinculosWing } from './vinculos-wing.mjs?v=32b2f02';
-import { PAGINA_FOTO } from './exemplo.mjs?v=32b2f02';
-import { codigoDePais } from './paises.mjs?v=32b2f02';
-import { codigoDeFalha } from './falha_codigo.mjs?v=32b2f02';
+import { lerVinculosWing } from './vinculos-wing.mjs?v=599ed16';
+import { PAGINA_FOTO } from './exemplo.mjs?v=599ed16';
+import { codigoDePais } from './paises.mjs?v=599ed16';
+import { codigoDeFalha } from './falha_codigo.mjs?v=599ed16';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -280,6 +280,7 @@ export function doBanco(b) {
     console: { pilhas, ligado: pilhas && !!c.ligado, usar: c.usar !== false, encaixado: c.encaixado || null, desligou_em: c.desligou_em || null, companheiro: c.companheiro || null },
     roteiros, avulsos: avulsosDoBanco.filter((l) => l.status !== 'a_ler'), desejos: avulsosDoBanco.filter((l) => l.status === 'a_ler'),   // avulso sem ciclo = desejo (#365)
     leituras_avulsas: b.leituras_avulsas || [], viagens_por_livro: b.viagens_por_livro || {},
+    semana_contada: Array.isArray(b.semana_contada) ? b.semana_contada : null,   // #2243: presente contado no servidor (manual + Reader); null em servidor ou cache antigos
     ...metasDoBanco(b),
     sequencia: Number.isInteger(b.sequencia) ? b.sequencia : null,   // só vem sem roteiro (#2228); com roteiro, a do painel dele
     nivel: b.nivel && Number.isInteger(b.nivel.nivel) ? { nivel: b.nivel.nivel, pontos: b.nivel.pontos, de: b.nivel.de, ate: b.nivel.ate } : null,
