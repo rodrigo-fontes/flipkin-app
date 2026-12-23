@@ -1,6 +1,7 @@
 // FlipKin · ler a planilha que a pessoa escolheu (Issue #172). Tudo acontece no navegador: o arquivo não sobe inteiro,
 // só os livros que a pessoa confirma na prévia. Duas formas de planilha: a exportação do Goodreads e uma planilha simples
-// (colunas título, autor, páginas, status, data). Sem dependências; funciona em Node para os testes.
+// (colunas título, autor, páginas, status, data). Sem coluna de status, a prévia pergunta o estado (#2297).
+// Sem dependências; funciona em Node para os testes.
 
 export const LIMITE_LINHAS = 2000, LIMITE_BYTES = 2 * 1024 * 1024, LOTE = 40;
 
@@ -62,7 +63,7 @@ function fechar(a, mes, d) { const t = new Date(Date.UTC(a, mes - 1, d)); return
 const limparTitulo = (t) => String(t || '').replace(/\s*\([^()]*#\s*\d[^()]*\)\s*$/, '').replace(/\s+/g, ' ').trim();
 // O Goodreads escreve o ISBN assim: ="9788535914849". Não usamos, mas não deve virar lixo.
 
-// Devolve { fonte, itens: [{ titulo, autor, paginas, estado, dia }], ignorados, invalidos, repetidos, truncado } ou { erro }.
+// Devolve { fonte, itens: [{ titulo, autor, paginas, estado, dia }], ignorados, invalidos, repetidos, truncado, semEstado } ou { erro }.
 export function lerPlanilha(texto, hoje) {
   const linhas = lerCSV(texto);
   if (linhas.length < 2) return { erro: 'vazia' };
@@ -70,26 +71,35 @@ export function lerPlanilha(texto, hoje) {
   for (const [k, nomes] of Object.entries(COLUNAS)) col[k] = cab.findIndex((c) => nomes.includes(c));
   if (col.titulo < 0) return { erro: 'sem_titulo' };
   const goodreads = cab.includes('exclusive shelf') && cab.includes('book id');
+  const semEstado = col.estado < 0;
   const itens = [], vistos = new Set(), vistosSem = new Set(), vistosTodos = new Set(); let ignorados = 0, invalidos = 0, repetidos = 0, truncado = false;
   for (const l of linhas.slice(1)) {
     const titulo = limparTitulo(l[col.titulo]);
     if (!titulo || titulo.length > 200) { invalidos++; continue; }
     const autor = String(l[col.autor] || '').trim().slice(0, 120);
-    const rotulo = col.estado >= 0 ? sem(l[col.estado]) : 'lido';
-    const estado = LIDO.has(rotulo) ? 'lido' : QUERO.has(rotulo) ? 'quero' : null;
-    if (!estado) { ignorados++; continue; }   // lendo agora, abandonado, estante própria...
+    const rotulo = semEstado ? '' : sem(l[col.estado]);
+    const estado = semEstado ? null : LIDO.has(rotulo) ? 'lido' : QUERO.has(rotulo) ? 'quero' : null;
+    if (!estado && !semEstado) { ignorados++; continue; }   // lendo agora, abandonado, estante própria...
     // Título + autor (Issue #2225): mesmo título de autores diferentes não é repetido; autor vazio de um dos lados decide pelo título.
     const t = normaliza(titulo), a = sem(autor);
     if (a ? (vistos.has(`${t}|${a}`) || vistosSem.has(t)) : vistosTodos.has(t)) { repetidos++; continue; }
     const paginas = Math.max(0, parseInt(String(l[col.paginas] || '').replace(/\D/g, ''), 10) || 0);
     let dia = col.dia >= 0 ? lerData(l[col.dia]) : null;
-    if (estado === 'quero' || (dia && (dia > hoje || dia < '1900-01-01'))) dia = null;
+    if (dia && (dia > hoje || dia < '1900-01-01')) dia = null;
+    if (estado === 'quero') dia = null;
     if (paginas > 20000) { invalidos++; continue; }
     if (itens.length >= LIMITE_LINHAS) { truncado = true; break; }
     vistos.add(`${t}|${a}`); vistosTodos.add(t); if (!a) vistosSem.add(t);
-    itens.push({ titulo, autor, paginas, estado, dia });
+    itens.push(semEstado ? { titulo, autor, paginas, estado, dia, diaLido: dia } : { titulo, autor, paginas, estado, dia });
   }
-  return { fonte: goodreads ? 'goodreads' : 'planilha', itens, ignorados, invalidos, repetidos, truncado };
+  return { fonte: goodreads ? 'goodreads' : 'planilha', itens, ignorados, invalidos, repetidos, truncado, semEstado };
+}
+
+// Planilha sem coluna de estado: a escolha da prévia vale para todos os livros (#2297).
+export function aplicarEstado(lido, estado) {
+  if (!lido || !lido.semEstado || (estado !== 'lido' && estado !== 'quero')) return lido;
+  for (const i of lido.itens) { i.estado = estado; i.dia = estado === 'quero' ? null : (i.diaLido || null); }
+  return lido;
 }
 
 // Separa os que a pessoa já tem (o banco também não os toca) e conta o que vai entrar.
@@ -98,3 +108,17 @@ export function previa(lido, indice) {
   return { novos, existentes, semData: novos.filter((i) => i.estado === 'lido' && !i.dia).length, lidos: novos.filter((i) => i.estado === 'lido').length, quero: novos.filter((i) => i.estado === 'quero').length };
 }
 export const emLotes = (itens, n = LOTE) => { const o = []; for (let i = 0; i < itens.length; i += n) o.push(itens.slice(i, i + n)); return o; };
+
+// Setas no grupo da prévia (#2297): movem e escolhem, como o alternador de vista.
+if (typeof document !== 'undefined') {
+  document.addEventListener('keydown', (ev) => {
+    const atual = ev.target && ev.target.closest && ev.target.closest('[data-acao="importar_estado"]');
+    if (!atual || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    const bs = [...atual.parentElement.querySelectorAll('[data-acao="importar_estado"]')];
+    const i = bs.indexOf(atual);
+    const alvo = { ArrowRight: bs[(i + 1) % bs.length], ArrowDown: bs[(i + 1) % bs.length], ArrowLeft: bs[(i + bs.length - 1) % bs.length], ArrowUp: bs[(i + bs.length - 1) % bs.length], Home: bs[0], End: bs[bs.length - 1] }[ev.key];
+    if (!alvo) return;
+    ev.preventDefault();
+    alvo.click();
+  });
+}

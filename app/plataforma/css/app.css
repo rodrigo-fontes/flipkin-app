@@ -136,7 +136,7 @@ nav.abas button[aria-selected=true]{color:var(--am)}
 .redondo{width:50px;height:50px;border-radius:14px;border:0;background:rgba(255,255,255,.1);color:#fff;font:24px var(--titulo)}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
 .seg button{border:0;border-radius:10px;padding:10px 4px;background:rgba(255,255,255,.08);color:#e2deff;font:10px var(--pixel);letter-spacing:.06em}
-.seg button[aria-pressed=true]{background:var(--am);color:var(--noite)}
+.seg button[aria-pressed=true],.seg button[aria-checked=true]{background:var(--am);color:var(--noite)}
 .seg.seg-status{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
 .seg.seg-status button:first-child{grid-column:1/-1}
 @media (min-width:360px){.seg.seg-status{grid-template-columns:repeat(6,minmax(0,1fr))}.seg.seg-status button:nth-child(-n+3){grid-column:span 2}.seg.seg-status button:nth-child(n+4){grid-column:span 3}}
