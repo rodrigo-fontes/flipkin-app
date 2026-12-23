@@ -2,7 +2,7 @@
 // token de uso único no fragmento do endereço (#entrar=…), o app o troca por uma sessão (função `conta`) e a guarda só neste
 // aparelho. O bot e o app se ligam por um botão: o app pede um código curto (função `vinculo`) e abre o Telegram com ele.
 // Tudo aqui é puro: o `fetch` e o armazenamento entram como argumento, para testar sem rede.
-import { BANCOS } from './banco.js?v=eca9bda';
+import { BANCOS } from './banco.js?v=ebf9ed5';
 
 const SESSAO = 'flipkin.sessao', QUAL = 'flipkin.banco', VINCULAR = 'flipkin.vincular';
 const LINGUAS = ['pt', 'en', 'es'];
@@ -192,6 +192,8 @@ export const VERSAO_TERMOS = '2026-12-17';
 // Portão (#1254): vai junto o código do convite guardado no aparelho; sem convite nem liberação o servidor responde o erro 'fila'.
 export const criarPessoa = (acesso, { nome, lingua, maior }, buscar = globalThis.fetch, armazem = globalThis.localStorage) => { const convite = lerConvite(armazem); return comSessao(acesso, 'conta', { acao: 'criar', nome, lingua, maior: maior === true, politica: VERSAO_POLITICA, termos: VERSAO_TERMOS, ...(convite ? { convite } : {}) }, buscar, armazem); };
 export const filaSair = (acesso, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'conta', { acao: 'fila_sair' }, buscar, armazem);
+// Quem confirmou "menor" no cadastro (#2152): a conta do Auth da própria sessão é apagada na hora; recusa (409) se já existe pessoa.
+export const menorApagar = (acesso, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'conta', { acao: 'menor_apagar', confirmar: true }, buscar, armazem).then((d) => d.ok === true);
 // Fila do beta (#1609): quem caiu na fila não refaz o cadastro neste aparelho; ao reabrir o app volta direto à tela "Você está na fila".
 // Fica só o que o próprio cadastro pediu (nome, apelido, língua, pet), preso à conta da sessão (sub) e às versões de política e termos aceitas.
 // Some ao criar a conta, ao sair da fila e ao sair da conta; outra conta ou versão nova da política não reaproveita nada.
