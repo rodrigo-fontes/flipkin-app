@@ -1,7 +1,7 @@
 // FlipKin · tela de Convites do painel do dono (#1048): só as peças puras (HTML e datas), com t() injetado para testar sem a página.
 // O servidor manda as datas em UTC ("2026-12-08T17:02:00Z"); aqui saem em dd/mm hh:mm no horário de São Paulo.
-import { icoSecao } from './admin_icones.mjs?v=76b8ad4';
-import { esc } from './admin_vis.mjs?v=76b8ad4';
+import { icoSecao } from './admin_icones.mjs?v=32b2f02';
+import { esc } from './admin_vis.mjs?v=32b2f02';
 
 export const POR_PAGINA_CONVITES = 10;
 export const EMAIL_OK = (s) => typeof s === 'string' && s.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(s.trim());

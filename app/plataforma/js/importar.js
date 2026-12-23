@@ -22,7 +22,25 @@ export function lerCSV(texto) {
 }
 
 const sem = (x) => String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
-export const chave = (titulo) => sem(titulo).replace(/\s+/g, ' ');   // mesma comparação do banco: sem acento nem maiúscula
+const normaliza = (t) => sem(t).replace(/\s+/g, ' ');   // mesma comparação do banco: sem acento nem maiúscula
+// Chave título + autor (Issue #2225): título igual de autores diferentes é livro diferente. Autor vazio de um dos lados
+// não desempata — sem autor não dá para dizer que é outro livro, que é o comportamento de antes.
+export const chave = (titulo, autor) => `${normaliza(titulo)}|${sem(autor)}`;
+
+// Índice do que a pessoa já tem, para a prévia: todos os títulos, as chaves com autor e os títulos sem autor.
+export function indiceJaTem(livros) {
+  const todos = new Set(), comAutor = new Set(), semAutor = new Set();
+  for (const l of livros) {
+    const t = normaliza(l.titulo), a = sem(l.autor);
+    todos.add(t);
+    if (a) comAutor.add(`${t}|${a}`); else semAutor.add(t);
+  }
+  return { todos, comAutor, semAutor };
+}
+export const jaTemNoIndice = (indice, titulo, autor) => {
+  const t = normaliza(titulo), a = sem(autor);
+  return a ? (indice.comAutor.has(`${t}|${a}`) || indice.semAutor.has(t)) : indice.todos.has(t);
+};
 
 const COLUNAS = {
   titulo: ['title', 'titulo', 'livro', 'book'], autor: ['author', 'autor', 'autora', 'autor(a)', 'authors'],
@@ -52,28 +70,31 @@ export function lerPlanilha(texto, hoje) {
   for (const [k, nomes] of Object.entries(COLUNAS)) col[k] = cab.findIndex((c) => nomes.includes(c));
   if (col.titulo < 0) return { erro: 'sem_titulo' };
   const goodreads = cab.includes('exclusive shelf') && cab.includes('book id');
-  const itens = [], vistos = new Set(); let ignorados = 0, invalidos = 0, repetidos = 0, truncado = false;
+  const itens = [], vistos = new Set(), vistosSem = new Set(), vistosTodos = new Set(); let ignorados = 0, invalidos = 0, repetidos = 0, truncado = false;
   for (const l of linhas.slice(1)) {
     const titulo = limparTitulo(l[col.titulo]);
     if (!titulo || titulo.length > 200) { invalidos++; continue; }
+    const autor = String(l[col.autor] || '').trim().slice(0, 120);
     const rotulo = col.estado >= 0 ? sem(l[col.estado]) : 'lido';
     const estado = LIDO.has(rotulo) ? 'lido' : QUERO.has(rotulo) ? 'quero' : null;
     if (!estado) { ignorados++; continue; }   // lendo agora, abandonado, estante própria...
-    if (vistos.has(chave(titulo))) { repetidos++; continue; }
+    // Título + autor (Issue #2225): mesmo título de autores diferentes não é repetido; autor vazio de um dos lados decide pelo título.
+    const t = normaliza(titulo), a = sem(autor);
+    if (a ? (vistos.has(`${t}|${a}`) || vistosSem.has(t)) : vistosTodos.has(t)) { repetidos++; continue; }
     const paginas = Math.max(0, parseInt(String(l[col.paginas] || '').replace(/\D/g, ''), 10) || 0);
     let dia = col.dia >= 0 ? lerData(l[col.dia]) : null;
     if (estado === 'quero' || (dia && (dia > hoje || dia < '1900-01-01'))) dia = null;
     if (paginas > 20000) { invalidos++; continue; }
     if (itens.length >= LIMITE_LINHAS) { truncado = true; break; }
-    vistos.add(chave(titulo));
-    itens.push({ titulo, autor: String(l[col.autor] || '').trim().slice(0, 120), paginas, estado, dia });
+    vistos.add(`${t}|${a}`); vistosTodos.add(t); if (!a) vistosSem.add(t);
+    itens.push({ titulo, autor, paginas, estado, dia });
   }
   return { fonte: goodreads ? 'goodreads' : 'planilha', itens, ignorados, invalidos, repetidos, truncado };
 }
 
 // Separa os que a pessoa já tem (o banco também não os toca) e conta o que vai entrar.
-export function previa(lido, jaTem) {
-  const novos = lido.itens.filter((i) => !jaTem.has(chave(i.titulo))), existentes = lido.itens.length - novos.length;
+export function previa(lido, indice) {
+  const novos = lido.itens.filter((i) => !jaTemNoIndice(indice, i.titulo, i.autor)), existentes = lido.itens.length - novos.length;
   return { novos, existentes, semData: novos.filter((i) => i.estado === 'lido' && !i.dia).length, lidos: novos.filter((i) => i.estado === 'lido').length, quero: novos.filter((i) => i.estado === 'quero').length };
 }
 export const emLotes = (itens, n = LOTE) => { const o = []; for (let i = 0; i < itens.length; i += n) o.push(itens.slice(i, i + n)); return o; };
