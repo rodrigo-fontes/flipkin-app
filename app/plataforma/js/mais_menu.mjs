@@ -1,5 +1,5 @@
-import { t, num } from './textos.js?v=0465c0b';
-import { esc } from './ui.js?v=0465c0b';
+import { t, num } from './textos.js?v=8a85e71';
+import { esc } from './ui.js?v=8a85e71';
 
 function cartao({ destino, titulo, resumo, cor, icone, progresso = '', selo = '' }) {
   return `<div class="mais-cartao cartao${progresso ? ' mais-destaque' : ''}" style="--mais-cor:${esc(cor)}">
