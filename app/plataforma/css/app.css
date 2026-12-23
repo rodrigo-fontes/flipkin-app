@@ -116,7 +116,7 @@ nav.abas button[aria-selected=true]{color:var(--am)}
 .folha{position:absolute;left:0;right:0;bottom:0;max-height:90%;overflow-y:auto;background:linear-gradient(180deg,#2a2566,var(--noite));border-top:1.5px solid rgba(201,194,255,.3);border-radius:22px 22px 0 0;padding:10px 16px 26px;transform:translateY(105%);transition:transform .3s cubic-bezier(.3,.8,.3,1);z-index:21;display:flex;flex-direction:column;gap:12px}
 .folha.on{transform:none}
 #folha:focus{outline:0}   /* o painel recebe foco ao abrir; não é controle, sem contorno (#768) */
-.folha .pega{width:44px;height:5px;border-radius:3px;background:rgba(201,194,255,.4);margin:0 auto}
+.folha .pega{flex:none;width:44px;height:5px;border-radius:3px;background:rgba(201,194,255,.4);margin:0 auto}
 .ajuda-cab{position:sticky;top:0;z-index:1;display:flex;flex:none;align-items:center;justify-content:space-between;gap:10px;padding:4px 0;background:#2a2566}
 .ajuda-cab .btn{flex:none;min-width:44px;min-height:44px}
 .folha h2{margin:0;font:20px var(--titulo);color:#fff}
@@ -2335,9 +2335,6 @@ li.feito>.wing-n{background:var(--vd);color:var(--noite)}
 .wing-atalho .wing-etiqueta { margin-top: 8px; }
 .wing-atalho-acoes { display: flex; gap: 6px 12px; align-items: center; flex-wrap: wrap; }
 .wing-atalho-acoes .wing-ajuda { color: #d4e9ff; }
-.wing-cartao .marca-reader { --reader-alt: clamp(28px, 7.5vw, 40px); margin-bottom: 0; }
-.wing-cartao { padding: 14px; border: 1px solid #68649a; border-radius: 12px; background: #242044; }
-.wing-cartao header { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; }
 .wing-etiqueta {
   display: inline-flex; align-items: center; gap: 6px; width: fit-content; padding: 4px 8px;
   border: 1px solid color-mix(in srgb, var(--wing-acento) 34%, transparent); border-radius: 6px;
@@ -2378,7 +2375,6 @@ li.feito>.wing-n{background:var(--vd);color:var(--noite)}
 .wing-lista li > div { flex: 1 1 150px; min-width: 0; }
 .wing-lista small, .wing-livro small, .wing-comparar small { display: block; margin-top: 4px; color: var(--tx2); }
 .wing-acoes { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
-.wing-cartao .wing-acoes { margin-top: 8px; }
 .wing-comparar > div { display: grid; gap: 4px; align-content: start; }
 .wing-comparar small:first-child { margin: 0 0 4px; color: var(--wing-acento, var(--lc)); }
 .wing-vinculos summary { display: flex; align-items: center; cursor: pointer; color: var(--lc); }

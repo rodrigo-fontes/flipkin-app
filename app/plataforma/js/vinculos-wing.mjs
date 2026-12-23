@@ -3,9 +3,9 @@
 // lista do Wing e os vínculos atuais, e uma revisão desatualizada recebe 409.
 // A gravação em lote precisa validar unanimemente a edição, a posse e a revisão
 // no servidor. Só a resposta do servidor pode informar o estado sincronizado.
-import { t, num } from './textos.js?v=8b1179a';
-import { esc } from './ui.js?v=8b1179a';
-import { assinaturaReader } from '../marca/logo.mjs?v=8b1179a';
+import { t, num } from './textos.js?v=76b8ad4';
+import { esc } from './ui.js?v=76b8ad4';
+import { assinaturaReader } from '../marca/logo.mjs?v=76b8ad4';
 
 const titulo = (chave, vars) => esc(t('app.vinculos_wing.' + chave, vars));
 const inteiro = (n) => Number.isInteger(n) && n > 0;
@@ -99,6 +99,16 @@ export const loteWing = (inventario, excluidos = new Set()) =>
 
 const chaveTexto = (valor = '') => String(valor).normalize('NFD').replace(/\p{M}/gu, '')
   .toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+
+export const mesmaObraWing = (l, f) => !!chaveTexto(l.autor) && chaveTexto(l.autor) === chaveTexto(f.autor) &&
+  !!chaveTexto(l.titulo) && chaveTexto(l.titulo) === chaveTexto(f.titulo);
+
+// Outras fichas livres da mesma obra que podem receber o arquivo já vinculado (modo 'trocar', #2274).
+export function destinosDaTrocaWing(inventario, livro) {
+  const id = livro?.vinculo?.disponivel && inventario?.automaticos ? livro.vinculo.id : null;
+  return id ? inventario.livros.filter((l) => l.id !== livro.id && l.vinculo?.confirmacao !== 'confirmado' &&
+    l.opcoes.some((a) => a.id === id && (isbnIgual(l, a) || mesmaObraWing(l, a)))) : [];
+}
 
 export function fichaParaProgressoWing(inventario, arquivo) {
   if (!arquivo || !chaveTexto(arquivo.autor)) return null;
@@ -259,12 +269,12 @@ const selos = {
   aguardando_wing: ['amarelo', 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v5l3 2'],
 };
 
+const iconeEstado = (estado) => `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${esc(selos[estado][1])}"/></svg>`;
+
 export function seloWing(livro, inventario) {
   const estado = estadoVinculoWing(livro, inventario);
   if (!estado) return '';
-  const [tom, desenho] = selos[estado];
-  const icone = `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${esc(desenho)}"/></svg>`;
-  return `<span class="wing-selo wing-etiqueta wing-tom-${esc(tom)}" title="${titulo(estado)}">${icone}<span class="wing-selo-completo">${titulo(estado)}</span><span class="wing-selo-curto">${titulo(estado + '_curto')}</span></span>`;
+  return `<span class="wing-selo wing-etiqueta wing-tom-${esc(selos[estado][0])}" title="${titulo(estado)}">${iconeEstado(estado)}<span class="wing-selo-completo">${titulo(estado)}</span><span class="wing-selo-curto">${titulo(estado + '_curto')}</span></span>`;
 }
 
 export function atalhoVinculosWing(inventario) {
@@ -285,18 +295,24 @@ export function atalhoVinculosWing(inventario) {
   </section>`;
 }
 
+// O cartão do Reader na ficha do livro: assinatura, estado numa frase, arquivo, uma ação e, se houver, a segunda como link.
 export function cartaoVinculoWing(livro, inventario) {
-  if (!livro) return estadoVinculoWing(null, inventario) === 'sem_vinculo'
-    ? `<section class="wing-cartao"><header>${assinaturaReader()}${seloWing(null, inventario)}</header>
-       <p>${titulo('sem_vinculo_info')}</p>${controles(botao('abrir_lista', 'ver_vinculos'))}</section>`
-    : '';
+  const estado = estadoVinculoWing(livro, inventario);
+  if (!livro && estado !== 'sem_vinculo') return '';
+  const cartao = (...partes) => `<section class="cartao wing-cartao">${assinaturaReader()}
+    ${estado ? `<p class="wing-cartao-estado wing-tom-${esc(selos[estado][0])}">${iconeEstado(estado)}<span>${titulo(estado)}</span></p>` : ''}
+    ${partes.join('')}</section>`;
+  if (!livro) return cartao(`<p class="fraco">${titulo('sem_vinculo_info')}</p>`, botao('abrir_lista', 'ver_vinculos', 'sec cheio'));
   const n = livro.opcoes.length, confirmar = edicaoAConfirmarWing(livro);
-  return `<section class="wing-cartao"><header>${assinaturaReader()}${seloWing(livro, inventario)}</header>
-    ${livro.vinculo ? `<p>${esc(livro.vinculo.titulo)}</p>` : `<p>${titulo(n === 2 ? 'dois_livros' : n ? 'escolha' : 'sem_opcoes')}</p>`}
-    ${estadoVinculoWing(livro, inventario) === 'sincronizado' ? `<p class="fraco">${titulo('paginas_explicacao')}</p>` : ''}
-    ${confirmar ? controles(botao('livro', 'conferir_edicao', 'pri', livro.id))
-      : n ? controles(botao(livro.vinculo ? 'trocar' : 'livro', livro.vinculo ? 'trocar' : 'vincular', 'sec', livro.id)) : ''}
-  </section>`;
+  return cartao(
+    // Arquivo sem título chega com o próprio código (k1:…): aí a linha não diz nada a ninguém.
+    livro.vinculo ? (/^k1:/.test(livro.vinculo.titulo) ? '' : `<p class="wing-cartao-arquivo">${titulo('arquivo_no_reader', { titulo: livro.vinculo.titulo })}</p>`)
+      : `<p class="fraco">${titulo(n === 2 ? 'dois_livros' : n ? 'escolha' : 'sem_opcoes')}</p>`,
+    estado === 'sincronizado' ? `<p class="fraco">${titulo('paginas_explicacao')}</p>` : '',
+    confirmar ? botao('livro', 'conferir_edicao', 'sec cheio', livro.id)
+      : n ? botao(livro.vinculo ? 'trocar' : 'livro', livro.vinculo ? 'trocar' : 'vincular', 'sec cheio', livro.id) : '',
+    destinosDaTrocaWing(inventario, livro).length
+      ? `<button type="button" class="btn discreto wing-cartao-link" data-acao="paginas_reader" data-arg="trocar|${esc(livro.id)}|ficha">${esc(t('app.paginas_reader.trocar'))}</button>` : '');
 }
 
 const porPagina = 5;
@@ -514,7 +530,9 @@ export function folhaVinculosWing({ proposta = null, buscando = false, fichaProg
       h = emLote ? 'resumo_vinculos' : salvos === 1 ? 'salvo' : 'salvo_plural';
       corpo = `<div class="wing-grupo ${salvos ? 'wing-tom-verde' : 'wing-tom-lilas'}"><strong>${titulo('salvos_n', { n: num(salvos) })}</strong><p>${titulo('pendencias_n', { n: num(pendentes.length) })}</p>${adiados.size ? `<p>${titulo('adiados_n', { n: num(adiados.size) })}</p>` : ''}</div>` +
         (salvos ? `<p class="wing-nota">${titulo('sincronizar')}</p>` : '');
-      acoes = pendentes.length
+      acoes = inventario?.automaticos
+        ? controles(botao('abrir', 'ver_vinculos', 'pri'), finalizar)
+        : pendentes.length
         ? controles(botao('fila', 'revisar_pendentes_n', 'pri', '', false, { n: num(pendentes.length) }), botao(analise ? 'painel' : 'pendentes', analise ? 'painel_voltar' : 'pendentes'), finalizar)
         : controles(botao('ver_vinculados', 'ver_vinculados', 'pri'), finalizar);
       break;
