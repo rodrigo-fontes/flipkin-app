@@ -1,8 +1,8 @@
-import { t, linguaAtual } from './textos.js?v=7d8d2e0';
-import { urlPolitica } from './aviso_politica.mjs?v=7d8d2e0';
-import { esc } from './ui.js?v=7d8d2e0';
-import { campoCodigoHtml, normalizarCodigo } from './campo_codigo.mjs?v=7d8d2e0';
-import { assinaturaReader } from '../marca/logo.mjs?v=7d8d2e0';
+import { t, linguaAtual } from './textos.js?v=14d1d89';
+import { urlPolitica } from './aviso_politica.mjs?v=14d1d89';
+import { esc } from './ui.js?v=14d1d89';
+import { campoCodigoHtml, normalizarCodigo } from './campo_codigo.mjs?v=14d1d89';
+import { assinaturaReader } from '../marca/logo.mjs?v=14d1d89';
 
 const texto = (chave) => t('app.pareamento.' + chave);
 const codigoValido = /^[ACDEFGHJKMNPQRTUWXY23456789]{8}$/;
@@ -32,8 +32,8 @@ export function novoAparelhoConectado(ativos, anteriores, nome) {
     !anteriores.some((anterior) => anterior.aparelho_id === aparelho.aparelho_id && anterior.pareado_em === aparelho.pareado_em)) || null;
 }
 
-function botao(chave, acao, discreto = false, primario = false, desativado = false) {
-  return `<button type="button" class="btn${discreto ? ' discreto' : ''}${primario ? ' pri' : ''}" data-acao="${acao}"${desativado ? ' disabled' : ''}>${esc(texto(chave))}</button>`;
+function botao(chave, acao, discreto = false, primario = false, desativado = false, arg = '') {
+  return `<button type="button" class="btn${discreto ? ' discreto' : ''}${primario ? ' pri' : ''}" data-acao="${acao}"${arg ? ` data-arg="${esc(arg)}"` : ''}${desativado ? ' disabled' : ''}>${esc(texto(chave))}</button>`;
 }
 
 // Passo em andamento (1 a 4); 5 = tudo feito. A sessão expirada não mostra passos.
@@ -61,23 +61,31 @@ export function telaPareamentoWing(estado, icone) {
     ${assinaturaReader()}<div class="aj-cab"><p class="rot">${esc(texto(titulo))}</p>${selo(conectado, ' so-estreito')}</div>
     ${passos ? faixa(atual) : ''}${corpo}${mensagem}<p class="fraco"><a href="${esc(urlPolitica(linguaAtual()))}" target="_blank" rel="noopener">${esc(t('app.pareamento.politica_link'))}</a></p></section></div>`;
   const aparelho = (nome) => `<div class="wing-aparelho wing-nome"><span class="ico">${icone('console', '#c9c2ff')}</span><div><small>${esc(texto('nome_aparelho'))}</small><b>${esc(nomeAparelhoExibido(nome) ?? '')}</b></div></div>`;
+  const lista = Array.isArray(s.aparelhos) && s.aparelhos.length
+    ? s.aparelhos
+    : (s.nome ? [{ aparelho_id: s.aparelhoId, nome_aparelho: s.nome }] : []);
+  const linhaAparelho = (item) => {
+    const id = typeof item.aparelho_id === 'string' ? item.aparelho_id : '';
+    const nome = nomeAparelhoExibido(item.nome_aparelho) ?? '';
+    const confirmando = s.confirmandoDesconectar && s.aparelhoId === id;
+    const acoes = confirmando
+      ? `<p class="wing-aviso" role="alert"><span class="wing-x" aria-hidden="true">!</span><span>${esc(t('app.pareamento.desconectar_aviso', { nome }))}</span></p>
+    <div class="aj-botoes">${s.busy ? botao('desconectando', 'wing_desconectar_confirmar', false, true, true) : botao('desconectar_confirmar', 'wing_desconectar_confirmar', false, true)}${botao('desconectar_cancelar', 'wing_desconectar_cancelar', true, false, !!s.busy)}</div>`
+      : (id ? `<div class="aj-botoes">${botao('desconectar', 'wing_desconectar_abrir', true, false, !!s.busy, id)}</div>` : '');
+    return `<li class="wing-aparelho"><div class="wing-nome"><span class="ico">${icone('console', '#c9c2ff')}</span><div><small>${esc(texto('nome_aparelho'))}</small><b>${esc(nome)}</b></div></div>${acoes}</li>`;
+  };
   if (s.etapa === 'sessao') return cartao('abrir', `<p class="fraco">${esc(texto('sessao'))}</p><div class="aj-botoes">${volta}</div>`, false, false);
   if (s.etapa === 'conferido') return cartao('confirmar', `<p class="fraco">${esc(texto('conferir_nome'))}</p>
     ${aparelho(s.nome)}<p class="fraco">${esc(texto('conta'))}</p>
-    ${s.substituicao ? `<p class="wing-aviso" role="alert"><span class="wing-x" aria-hidden="true">!</span><span>${esc(t('app.pareamento.substituir', { nome: nomeAparelhoExibido(s.substituicao) }))}</span></p>` : ''}
     <div class="aj-botoes">${s.busy ? '' : botao('conectar', 'wing_confirmar', false, true)}${s.busy ? '' : botao('voltar_codigo', 'wing_codigo', true)}</div>`);
   if (s.etapa === 'confirmado') return cartao('meu_aparelho', `${aparelho(s.nome)}
     <p class="fraco">${esc(texto('concluir_wing'))}</p>
     ${aguardando ? `<div class="wing-aguarda" role="status"><span class="wing-ping" aria-hidden="true"></span><div><b>${esc(texto('aguardando'))}</b><p class="fraco">${esc(texto('aguardando_wing'))}</p></div></div>` : ''}
     <div class="aj-botoes">${s.busy ? '' : botao('atualizar', 'wing_atualizar', false, true)}${volta}</div>`);
   if (s.etapa === 'conectado') {
-    const confirmacao = s.confirmandoDesconectar
-      ? `<p class="wing-aviso" role="alert"><span class="wing-x" aria-hidden="true">!</span><span>${esc(t('app.pareamento.desconectar_aviso', { nome: nomeAparelhoExibido(s.nome) ?? '' }))}</span></p>
-    <div class="aj-botoes">${s.busy ? botao('desconectando', 'wing_desconectar_confirmar', false, true, true) : botao('desconectar_confirmar', 'wing_desconectar_confirmar', false, true)}${botao('desconectar_cancelar', 'wing_desconectar_cancelar', true, false, !!s.busy)}</div>`
-      : `<div class="aj-botoes">${botao('outro', 'wing_codigo', false, true)}${s.aparelhoId ? botao('desconectar', 'wing_desconectar_abrir', true) : ''}${volta}</div>`;
-    return cartao('meu_aparelho', `${aparelho(s.nome)}
-    <p class="fraco">${esc(texto('sincronizar'))}</p>
-    ${confirmacao}`, true);
+    return cartao('meu_aparelho', `<p class="fraco">${esc(texto(lista.length > 1 ? 'varios' : 'sincronizar'))}</p>
+    <ul class="wing-lista-aparelhos">${lista.map(linhaAparelho).join('')}</ul>
+    <div class="aj-botoes">${s.confirmandoDesconectar ? '' : botao('outro', 'wing_codigo', false, true)}${volta}</div>`, true);
   }
   const n = normalizarCodigoWing(s.codigo).length;
   return cartao('abrir', `<p class="fraco">${esc(texto('instrucoes'))}</p>
@@ -92,7 +100,11 @@ export function telaPareamentoWing(estado, icone) {
 // Cartão "Parear eReader" da grade dos Ajustes (#1840). `ativos` = null enquanto não sei; [] = sem aparelho.
 export function cartaoAparelhoAjustes(ativos) {
   const conectado = Array.isArray(ativos) && ativos.length > 0;
-  const linha = conectado ? t('app.pareamento.ajustes_sim', { nome: nomeAparelhoExibido(ativos[0].nome_aparelho) }) : texto(Array.isArray(ativos) ? 'ajustes_nao' : 'resumo');
+  const linha = !conectado
+    ? texto(Array.isArray(ativos) ? 'ajustes_nao' : 'resumo')
+    : ativos.length === 1
+      ? t('app.pareamento.ajustes_sim', { nome: nomeAparelhoExibido(ativos[0].nome_aparelho) })
+      : t('app.pareamento.ajustes_varios', { n: ativos.length });
   return `<section class="cartao aj-cx" aria-labelledby="ajWingT">${assinaturaReader()}<div class="aj-cab"><p class="rot" id="ajWingT">${esc(texto('abrir'))}</p>${Array.isArray(ativos) ? selo(conectado) : ''}</div>
     <p class="fraco">${esc(linha)}</p>
     <div class="aj-botoes"><button class="btn sm" data-acao="wing_abrir">${esc(texto('abrir'))}</button></div></section>`;
