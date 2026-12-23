@@ -708,7 +708,7 @@ blockquote.citacao p{margin:0}
 .xp .fraco{margin:0}
 .conta-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}.conta-stats .tile{padding:10px;min-width:0}.conta-stats .tile b{font-size:15px;overflow-wrap:anywhere}
 @media(max-width:420px){.conta-stats .tile.com-icone{flex-direction:column;text-align:center;gap:6px;padding:10px 4px}}
-@media (max-width:1099px){.conta-nome{display:none}.conta-chip{padding:4px 8px}}
+@media (max-width:1099px){.conta-nome{display:none}.conta-chip{flex:none;padding:4px 6px;gap:4px}.topo .t{min-width:0;flex:1}.topo .acoes{flex:none;gap:6px}.topo .acoes>*{flex:none}.topo .cons-estado{max-width:none;justify-content:center;width:36px;height:36px;border-radius:10px;background:var(--tinta)}.topo .cons-estado span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.topo .cons-estado i{width:12px;height:12px}}   /* #2250: moldura de 400 px até 1099 px (iPad) não espreme o chip da conta nem colapsa a seta */
 .nav-fim .conta-chip{width:100%;max-width:none;margin-bottom:10px;justify-content:flex-start}
 .nav-fim .conta-nome{flex:1;text-align:left;max-width:none}
 
@@ -819,10 +819,11 @@ blockquote.citacao p{margin:0}
 .aj-instalar summary::-webkit-details-marker{display:none}
 .aj-instalar[open] .aj-seta{transform:rotate(90deg)}
 .aj-instalar>p{padding:0 8px 6px}
-.pf-nums{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.pf-num{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 12px;text-align:left;padding:12px 14px;border:1.5px solid rgba(201,194,255,.18);border-radius:16px;background:rgba(255,255,255,.06);color:inherit;font:inherit;cursor:pointer;transition:transform .15s,background .15s,border-color .15s}
+.pf-nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:360px){.pf-nums{grid-template-columns:1fr}}   /* #2250: em 300 px 2 colunas estouram CONQUISTAS / ACHIEVEMENTS / LIBROS TERMINADOS */
+.pf-num{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:2px 12px;text-align:left;padding:12px 14px;border:1.5px solid rgba(201,194,255,.18);border-radius:16px;background:rgba(255,255,255,.06);color:inherit;font:inherit;cursor:pointer;transition:transform .15s,background .15s,border-color .15s}
 .pf-num .ico{grid-row:span 2;width:42px;height:42px}
-.pf-num b{font:24px var(--titulo);color:#fff;line-height:1}.pf-num span:last-child{font:10px var(--pixel);letter-spacing:.06em;color:#cfcaf7;text-transform:uppercase}
+.pf-num b{font:24px var(--titulo);color:#fff;line-height:1}.pf-num span:last-child{font:10px var(--pixel);letter-spacing:.06em;color:#cfcaf7;text-transform:uppercase;overflow-wrap:anywhere}
 .pf-num:hover{background:rgba(255,255,255,.1);border-color:rgba(201,194,255,.5);transform:translateY(-2px)}.pf-num:active{transform:scale(.97)}
 .pf-cab{display:flex;align-items:center;gap:14px;margin-bottom:6px}.pf-cab h2{margin:0}.pf-cab .fraco{margin:2px 0 0}
 .pf-bloco{display:grid;gap:10px;padding:12px 0;border-top:1px solid rgba(255,255,255,.1)}
@@ -1185,7 +1186,8 @@ blockquote.citacao p{margin:0}
 .voz-caixa.pausado .voz-ondas i{background:#c9c2ff;transform:scaleY(.15)!important}
 @media (prefers-reduced-motion:reduce){.voz-caixa.gravando .voz-ondas i{transform:scaleY(.5)!important;transition:none}}
 @keyframes voz-pulso{from{opacity:1}to{opacity:.3}}
-.cartao.nota .comp-linha{position:relative;z-index:1}   /* o interruptor fica acima do botão que abre a nota (#811) */
+.cartao.nota .comp-linha{position:relative;z-index:1;pointer-events:none}   /* o interruptor fica acima do botão que abre a nota (#811); o aviso não intercepta o clique da nota (#2250) */
+.cartao.nota .comp-linha .comp-chave{pointer-events:auto}
 
 /* Citação por foto (#812): três passos sem rolagem. Na marcação a folha tem altura fixa e a foto ocupa o que sobra.
    A marcação não é só cor: a palavra marcada também ganha um traço embaixo (e aria-pressed na lista). */
@@ -1739,7 +1741,8 @@ main#tela:has(>.painel) .topo .cons-estado{font-size:11px}
 /* #1516: selo "Sem pilhas" no Console do menu e cartão do pet em Ajustes (sem pulso) */
 nav.abas button.atencao{position:relative;color:#ff8a4c}
 nav.abas .selo-pilhas{display:inline-flex;align-items:center;gap:3px;background:#ff8a4c;color:#1d1b3a;border-radius:6px;padding:1px 4px;font:8px var(--pixel);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;position:absolute;top:-4px;left:50%;margin-left:2px}
-nav.abas .selo-pilhas svg{width:10px;height:10px}
+nav.abas .selo-pilhas svg{width:10px;height:10px;flex:none}
+@media (max-width:1099px){nav.abas .selo-pilhas{top:0;margin-left:4px;padding:2px 4px;gap:0;font-size:0;line-height:0}}   /* #2250: na barra inferior o selo vira pílula só com o ícone da pilha (texto no aria-label da aba), sem invadir a aba vizinha */
 @media (min-width:1100px){nav.abas .selo-pilhas{position:static;margin:0 0 0 auto}}
 .pet-aviso{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;text-align:left;background:#ff8a4c;color:#1d1b3a;border:0;border-radius:12px;padding:12px;font:600 13px var(--corpo);cursor:pointer}
 .pet-aviso .av{width:36px;height:36px;border-radius:10px;background:#1d1b3a;color:#ff8a4c;display:grid;place-items:center;flex:none}
