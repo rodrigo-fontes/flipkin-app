@@ -1,10 +1,10 @@
 // FlipKin · moderação: fila de denúncias de cartucho (Issue #1758). Bloco próprio (#denuncias-raiz), fora do redesenho do painel.
 // Decisões do dono: Ocultar (o remetente deixa de enviar aquele roteiro e os links param) ou Manter (encerra só aquela denúncia).
 // A meta de resposta (7 dias) é interna: aparece só aqui, nunca para quem denuncia.
-import { painelAdmin } from './banco.js?v=cf86916';
-import { esc, dataHora } from './admin_vis.mjs?v=cf86916';
-import { t } from './textos.js?v=cf86916';
-import { abrir as abrirEnvio, desenharEnvio, bloqueada } from './admin_envio.js?v=cf86916';
+import { painelAdmin } from './banco.js?v=8b1179a';
+import { esc, dataHora } from './admin_vis.mjs?v=8b1179a';
+import { t } from './textos.js?v=8b1179a';
+import { abrir as abrirEnvio, desenharEnvio, bloqueada } from './admin_envio.js?v=8b1179a';
 
 export const META_DIAS = 7;
 const MOTIVOS = ['direito_autoral', 'dados_pessoais', 'ofensivo', 'outro'];
