@@ -558,7 +558,7 @@ function contarAcordar() {                                        // a fala do d
 }
 function aplicarLiga(animar) {
   const bt = document.getElementById('sLiga'), palco = document.getElementById('stage');
-  bt.setAttribute('aria-pressed', String(tracaLigada)); bt.setAttribute('aria-label', tracaLigada ? tr('Traça ligada: toque para desligar') : tr('Traça desligada: toque para ligar'));
+  bt.setAttribute('aria-pressed', String(tracaLigada)); bt.setAttribute('aria-label', tracaLigada ? tr('Pet ligado: toque para desligar') : tr('Pet desligado: toque para ligar'));
   palco.classList.toggle('traca-off', !tracaLigada);
   document.documentElement.classList.toggle('traca-off', !tracaLigada);   // o Card esconde o que é só dela
   if (!tracaLigada) [falaAudio, envAudio, tocadorFala].forEach((a) => { try { if (a) a.pause(); } catch (e) { /* nada tocando */ } });   // #1347: desligada, sem voz

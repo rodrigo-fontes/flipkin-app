@@ -17,9 +17,9 @@
 <title>FlipKin</title>
 <!-- Fontes do próprio app (../css/fontes.css, OFL, arquivos em ../fonts): nada é pedido ao Google (#400, #555) -->
 <link rel="stylesheet" href="../css/fontes.css">
-<script src="erro.js?v=ebf9ed5"></script>
-<script src="i18n.js?v=ebf9ed5"></script>
-<link rel="stylesheet" href="console.css?v=ebf9ed5">
+<script src="erro.js?v=b716e84"></script>
+<script src="i18n.js?v=b716e84"></script>
+<link rel="stylesheet" href="console.css?v=b716e84">
 
 
 
@@ -46,7 +46,7 @@
         <div class="balao" id="balao" aria-live="polite"></div>
         <svg class="cauda" id="cauda" aria-hidden="true"><path id="caudaP"/></svg>
         <div class="pedeMic" id="pedeMic" role="dialog" aria-labelledby="pedeMicT" hidden>
-          <b id="pedeMicT">🎙 A Traça quer ouvir você</b>
+          <b id="pedeMicT">🎙 O pet quer ouvir você</b>
           <span>Para conversar pelo botão MIC, o app precisa do microfone. Ele só grava enquanto você segura o botão.</span>
           <div><button type="button" id="pedeMicSim">Permitir microfone</button><button type="button" id="pedeMicNao" class="sec">Agora não</button></div>
         </div>
@@ -66,7 +66,7 @@
           <i class="alto" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></i>
           <i class="microfone" aria-hidden="true"><b></b><em>MIC</em></i>
           <i class="parafuso p1" aria-hidden="true"></i><i class="parafuso p2" aria-hidden="true"></i><i class="parafuso p3" aria-hidden="true"></i><i class="parafuso p4" aria-hidden="true"></i>
-          <button id="sLiga" type="button" aria-pressed="true" aria-label="Traça ligada: toque para desligar"><b class="off">OFF</b><span class="trilho"><i></i></span><b class="on">ON</b></button>
+          <button id="sLiga" type="button" aria-pressed="true" aria-label="Pet ligado: toque para desligar"><b class="off">OFF</b><span class="trilho"><i></i></span><b class="on">ON</b></button>
           <span class="versao" id="versaoApp" aria-label="Versão do app"></span>
           <div class="moldura">
             <div class="marca"><span>TELA DE PONTOS · 44×32</span><i aria-hidden="true"><b id="led"></b><b></b><em>BAT</em></i></div>
@@ -80,7 +80,7 @@
                 <p class="boot-txt" role="status" aria-live="polite"></p>
                 <button type="button" class="boot-de-novo" hidden>Tentar de novo</button>
               </div>
-              <div class="confirma" id="confirmaDesliga" role="alertdialog" aria-labelledby="confT"><b id="confT">DESLIGAR A TRAÇA?</b><p>Ela para de comer, falar e mandar avisos. Sua leitura continua contando e, quando você ligar de novo, ela volta de onde parou.</p><span><button type="button" class="sim" id="confSim">A · DESLIGAR</button><button type="button" id="confNao">B · CANCELAR</button></span></div><i class="apagado" aria-hidden="true"></i><i class="linha" aria-hidden="true"></i><div class="sinc" id="sinc" role="status" aria-live="polite" hidden><span class="pontos" aria-hidden="true"><i></i><i></i><i></i></span><span id="sincTxt">SINCRONIZANDO</span></div><div class="tela" id="tela"><canvas id="cv" aria-label="Tela da Traça"></canvas></div>
+              <div class="confirma" id="confirmaDesliga" role="alertdialog" aria-labelledby="confT"><b id="confT">DESLIGAR O PET?</b><p>Ele para de comer, falar e mandar avisos. Sua leitura continua contando e, quando você ligar de novo, ele volta de onde parou.</p><span><button type="button" class="sim" id="confSim">A · DESLIGAR</button><button type="button" id="confNao">B · CANCELAR</button></span></div><i class="apagado" aria-hidden="true"></i><i class="linha" aria-hidden="true"></i><div class="sinc" id="sinc" role="status" aria-live="polite" hidden><span class="pontos" aria-hidden="true"><i></i><i></i><i></i></span><span id="sincTxt">SINCRONIZANDO</span></div><div class="tela" id="tela"><canvas id="cv" aria-label="Tela do pet"></canvas></div>
               <div class="icons" id="iconsBot"></div>
             </div>
           </div>
@@ -101,8 +101,8 @@
             </div>
           </div>
           <div class="pilulas">
-            <button id="sFalar" class="falar" type="button" aria-label="Segure para falar com a Traça" hidden><span class="mic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>MIC</button>
-            <button id="sRes" aria-label="Voltar para a tela inicial da Traça"><span></span>RESET</button>
+            <button id="sFalar" class="falar" type="button" aria-label="Segure para falar com o pet" hidden><span class="mic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>MIC</button>
+            <button id="sRes" aria-label="Voltar para a tela inicial do pet"><span></span>RESET</button>
           </div>
           
           <div class="grelha" aria-hidden="true"><span class="etiqueta">MODELO TR-01<br>LEITURA · 1 JOGADOR</span><span class="furos"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
@@ -111,7 +111,7 @@
           <div class="costas" id="costas" aria-hidden="true"><div class="miolo">
             <i class="furo f1"></i><i class="furo f2"></i><i class="furo f3"></i><i class="furo f4"></i>
             <div class="encaixe">
-              <button class="cartucho" id="cartucho" type="button" aria-label="Cartucho da Traça: toque para tirar; toque de novo para encaixar e desvirar o console" tabindex="-1">
+              <button class="cartucho" id="cartucho" type="button" aria-label="Cartucho do pet: toque para tirar; toque de novo para encaixar e desvirar o console" tabindex="-1">
                 <span class="dica" aria-hidden="true">TOQUE DE NOVO PARA ENCAIXAR</span>
                 <span class="relevo" aria-hidden="true"><b>FLIPKIN</b></span>
                 <span class="rotulo"><svg viewBox="0 0 200 190" role="img" aria-label="Rótulo do cartucho: a Traça pulando sobre uma pilha de livros, num céu azul com nuvens">
@@ -177,7 +177,7 @@
           <div class="fita-info"><b><u class="tag eu">Você</u><u class="rot">Último enviado</u></b><span id="eInfo"></span><i class="fita-barra"><i id="eProg"></i></i></div>
         </div>
         <div class="fita-linha" id="fLinha">
-          <button class="fita-play" id="fPlay" type="button" aria-label="Tocar a última resposta da Traça"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="fIco" d="M8 5l11 7-11 7z"/></svg></button>
+          <button class="fita-play" id="fPlay" type="button" aria-label="Tocar a última resposta do pet"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="fIco" d="M8 5l11 7-11 7z"/></svg></button>
           <div class="fita-info"><b><u class="tag traca">Traça</u><u class="rot">Último recebido</u> <em id="fNova">NOVO</em></b><span id="fInfo"></span><i class="fita-barra"><i id="fProg"></i></i></div>
         </div>
         <div class="fita-ctl">
@@ -212,7 +212,7 @@
               <p class="resumo" id="resumo">Carregando…</p>
               <span class="chip" id="chip">—</span>
             </div>
-            <div class="faixa" id="faixa" role="img" aria-label="Fase da Traça e listras"><b class="ponta"><i></i><i></i><i></i><i></i></b></div>
+            <div class="faixa" id="faixa" role="img" aria-label="Fase do pet e listras"><b class="ponta"><i></i><i></i><i></i><i></i></b></div>
           </header>
           <div class="miolo">
             <div class="med" id="med"></div>
@@ -238,7 +238,7 @@
               <button class="lin sec" data-t="viagem">Países visitados</button><button class="lin sec" data-t="real">Voltar aos dados reais</button>
             </div>
             <p class="dica" id="appVersao">Versão do pet: …</p>
-            <p class="dica" data-i18n="console.dica_controles">No aparelho: <b>›</b> passa de ícone, <b>↵</b> abre, <b>‹</b> volta; toque na Traça para fazer carinho. No PC: setas, Enter, Esc e as teclas 1 a 4 para as abas.</p>
+            <p class="dica" data-i18n="console.dica_controles">No aparelho: <b>setas</b> percorrem os ícones, <b>A</b> abre, <b>B</b> volta; toque no pet para fazer carinho. No PC: setas, Enter ou Espaço para A, Esc ou Backspace para B, e teclas 1 a 4 para as abas.</p>
           </div>
         </details>
       </div></section>
@@ -267,8 +267,8 @@
   </nav>
 </div>
 <script type="module" src="ajuda.mjs"></script>
-<script src="boot.js?v=ebf9ed5"></script>
-<script src="console.js?v=ebf9ed5"></script>
+<script src="boot.js?v=b716e84"></script>
+<script src="console.js?v=b716e84"></script>
 
 </body>
 </html>

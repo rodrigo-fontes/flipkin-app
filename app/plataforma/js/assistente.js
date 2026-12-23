@@ -2,9 +2,9 @@
 // e depois, já com a conta, 5 primeiro roteiro, 6 meta do ano, 7 Telegram e 8 pronto. Cada passo pode ser pulado e o assistente retoma de onde parou.
 // A conta só nasce por e-mail ou Google; o Telegram nunca cria conta: é ligado aqui no passo 7 (ou depois, em Ajustes).
 // O [?] de cada passo acende, um a um, os elementos marcados com data-alvo, com a mesma dica retrô do passeio (tutorial.js).
-import { esc } from './ui.js?v=ebf9ed5';
-import { emblema } from '../marca/logo.mjs?v=ebf9ed5';
-import { icone, ICONE_TG } from './telas.js?v=ebf9ed5';
+import { esc } from './ui.js?v=b716e84';
+import { emblema } from '../marca/logo.mjs?v=b716e84';
+import { icone, ICONE_TG } from './telas.js?v=b716e84';
 
 export const TOTAL = 8;
 const CHAVE = 'flipkin.assistente', DESTINO = 'flipkin.assistente_destino', CANCELADO = 'flipkin.assistente_cancelado';
