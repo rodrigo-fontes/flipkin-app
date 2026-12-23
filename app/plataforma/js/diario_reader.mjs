@@ -1,5 +1,5 @@
-import { t, data, num, localeAtual } from './textos.js?v=14d1d89';
-import { esc } from './ui.js?v=14d1d89';
+import { t, data, num, localeAtual } from './textos.js?v=c1d5b7d';
+import { esc } from './ui.js?v=c1d5b7d';
 
 const texto = (chave, vars) => esc(t('app.retro.diario.' + chave, vars));
 
