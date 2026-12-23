@@ -3,9 +3,9 @@
 // lista do Wing e os vínculos atuais, e uma revisão desatualizada recebe 409.
 // A gravação em lote precisa validar unanimemente a edição, a posse e a revisão
 // no servidor. Só a resposta do servidor pode informar o estado sincronizado.
-import { t, num } from './textos.js?v=eb31851';
-import { esc } from './ui.js?v=eb31851';
-import { assinaturaReader } from '../marca/logo.mjs?v=eb31851';
+import { t, num } from './textos.js?v=244a0ba';
+import { esc } from './ui.js?v=244a0ba';
+import { assinaturaReader } from '../marca/logo.mjs?v=244a0ba';
 
 const titulo = (chave, vars) => esc(t('app.vinculos_wing.' + chave, vars));
 const inteiro = (n) => Number.isInteger(n) && n > 0;
@@ -27,7 +27,8 @@ export function lerVinculosWing(valor) {
   if (!valor || !codigo(valor.revisao) || !Array.isArray(valor.livros)) return null;
   const livros = valor.livros.filter((b) => b && codigo(b.id) && codigo(b.titulo) && Array.isArray(b.opcoes)).map((b) => ({
     id: b.id, titulo: b.titulo, autor: b.autor || '', isbn: isbn(b.isbn) ? b.isbn : '',
-    paginas: inteiro(b.paginas) ? b.paginas : null, edicao: b.edicao || '',
+    paginas: inteiro(b.paginas) ? b.paginas : null, total_estimado: b.total_estimado === true,
+    ficha_do_reader: b.ficha_do_reader === true, edicao: b.edicao || '',
     edicao_validada: b.edicao_validada === true,
     vinculo: codigo(b.vinculo?.id) ? {
       id: b.vinculo.id, titulo: b.vinculo.titulo || b.titulo,
@@ -38,7 +39,11 @@ export function lerVinculosWing(valor) {
     opcoes: b.opcoes.filter(arquivoValido).map(lerArquivo),
   }));
   const semFicha = Array.isArray(valor.sem_ficha) ? valor.sem_ficha.filter(arquivoValido).map(lerArquivo) : [];
-  return { revisao: valor.revisao, livros, ...(Array.isArray(valor.sem_ficha) ? { semFicha } : {}) };
+  // Pares sem dúvida, calculados pelo servidor e prontos para o modo 'automatico' (#2274). Ausente em servidor antigo.
+  const automaticos = Array.isArray(valor.automaticos)
+    ? valor.automaticos.filter((p) => p && codigo(p.livro) && codigo(p.arquivo))
+      .map((p) => ({ livro: p.livro, arquivo: p.arquivo, anterior: codigo(p.anterior) ? p.anterior : null })) : null;
+  return { revisao: valor.revisao, livros, ...(Array.isArray(valor.sem_ficha) ? { semFicha } : {}), ...(automaticos ? { automaticos } : {}) };
 }
 
 // Só a revisão individual do par atual pode confirmar uma associação automática ou antiga.
@@ -237,7 +242,7 @@ function avancarPara({ acao, rotulo, destino, ocupado = false, desabilitado = fa
 const controles = (...botoes) => `<div class="wing-acoes">${botoes.join('')}</div>`;
 const detalhe = (l) => `<strong>${esc(l.titulo)}</strong><small>${esc(l.autor)}</small>`;
 const isbnHtml = (l) => l.isbn ? titulo('isbn', { isbn: l.isbn }) : titulo('sem_isbn');
-const paginas = (l) => l?.paginas ? titulo('paginas', { n: num(l.paginas) }) : titulo('sem_paginas');
+const paginas = (l) => l?.paginas ? (l.total_estimado ? '≈ ' : '') + titulo('paginas', { n: num(l.paginas) }) : titulo('sem_paginas');
 const etiqueta = (chave, tom) => `<span class="wing-etiqueta wing-tom-${tom}">${titulo(chave)}</span>`;
 const ajudaVinculos = () => `<button class="btn discreto wing-ajuda" type="button" data-acao="wing_tour">${titulo('guia_abrir')}</button>`;
 
