@@ -2627,6 +2627,15 @@ li.feito>.wing-n{background:var(--vd);color:var(--noite)}
   .wing-fluxo-fixo .wing-direcao { margin-top: 60px; }
   .wing-comparacao { gap: 5px; }
 }
+/* #2242: em telas baixas o botão Compartilhar (44 px) comia a altura do gráfico de Esta semana e as barras dos dias com leitura sumiam.
+   O botão vai para a direita do gráfico e o gráfico ganha a altura que era do cabeçalho. */
+@media (max-height:900px){
+  .miolo.painel .par-baixo>.cartao:has(>.linha>[data-acao="compartilhar"]){display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);column-gap:10px;row-gap:2px}
+  .miolo.painel .par-baixo>.cartao:has(>.linha>[data-acao="compartilhar"])>.linha{display:contents}
+  .miolo.painel .par-baixo>.cartao:has(>.linha>[data-acao="compartilhar"])>.linha>.rot{grid-area:1/1}
+  .miolo.painel .par-baixo>.cartao:has(>.linha>[data-acao="compartilhar"])>.linha>[data-acao="compartilhar"]{grid-column:2;grid-row:1/span 2;align-self:start;max-width:min(170px,46vw);white-space:normal;overflow-wrap:normal;word-break:normal;text-align:left;line-height:1.3}
+  .miolo.painel .par-baixo>.cartao:has(>.linha>[data-acao="compartilhar"])>.barras{grid-column:1;grid-row:2;height:auto;min-height:64px}
+}
 /* Painel sem roteiro (#2228): convite com os dois botões lado a lado (empilha quando não cabe) e, no celular, metas em uma linha cada, para caber sem rolar. */
 .miolo.painel .convite-botoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 .miolo.painel .convite-botoes .btn{flex:1 1 140px;width:auto;min-width:0;white-space:normal}
