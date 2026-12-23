@@ -60,12 +60,12 @@
 //   caixa.innerHTML = desenhar(peca.modelo, peca.dados, { lado: 'verso' });
 //   for (const a of arquivos(peca.modelo, peca.dados)) baixar(a.nome, a.conteudo);
 
-import { limparDados, padroes, moldura, CAMPOS_VERNIZ } from './modelos_base.mjs?v=c1d5b7d';
-import { CARTOES } from './modelos_cartao.mjs?v=c1d5b7d';
-import { MARCAPAGINAS } from './modelos_marcapagina.mjs?v=c1d5b7d';
-import { ADESIVOS } from './modelos_adesivo.mjs?v=c1d5b7d';
-import { ASSINATURAS } from './modelos_assinatura.mjs?v=c1d5b7d';
-import { POSTS } from './modelos_post.mjs?v=c1d5b7d';
+import { limparDados, padroes, moldura, CAMPOS_VERNIZ } from './modelos_base.mjs?v=a80ded0';
+import { CARTOES } from './modelos_cartao.mjs?v=a80ded0';
+import { MARCAPAGINAS } from './modelos_marcapagina.mjs?v=a80ded0';
+import { ADESIVOS } from './modelos_adesivo.mjs?v=a80ded0';
+import { ASSINATURAS } from './modelos_assinatura.mjs?v=a80ded0';
+import { POSTS } from './modelos_post.mjs?v=a80ded0';
 
 export { CAMPOS_VERNIZ };
 export const VERSAO = 1;

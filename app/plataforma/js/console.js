@@ -2,10 +2,10 @@
 // no git deste repositório desde a #254; nasceu do roteiro-de-leitura-bot) carregada dentro do app.
 // Sem pilhas, ele abre de costas, com as 4 pilhas AA na mesa; tocar nelas põe uma de cada vez, a tampa fecha devagar e ele
 // desvira (virarConsole, a animação dele), desligado. O switch OFF/ON dele liga (acorda) e desliga (hiberna) o pet.
-import * as D from './dados.js?v=c1d5b7d';
-import { animacaoPilhas } from './animacao_pilhas.mjs?v=c1d5b7d';
-import { t } from './textos.js?v=c1d5b7d';
-import { $, esc, espera, dica, tirarDica, som } from './ui.js?v=c1d5b7d';
+import * as D from './dados.js?v=a80ded0';
+import { animacaoPilhas } from './animacao_pilhas.mjs?v=a80ded0';
+import { t } from './textos.js?v=a80ded0';
+import { $, esc, espera, dica, tirarDica, som } from './ui.js?v=a80ded0';
 
 const CSS_PILHAS = `
 .game .costas .tampa{transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity .6s}
@@ -30,8 +30,8 @@ const CSS_PILHAS = `
 .compart .aa.invertida{transform:rotate(180deg)}`;
 const pilhaHTML = () => `<div class="aa" role="button" tabindex="0" aria-label="${esc(t('app.pilhas.pilha'))}"><span class="rot"><b>AA</b><i></i><span>FLIPKIN 1.5V</span></span><span class="base"></span></div>`;
 
-import { esperaTela } from './espera_tela.mjs?v=c1d5b7d';
-import { situacaoConsole, definirSituacao, aoCarregar } from './console_carga.mjs?v=c1d5b7d';
+import { esperaTela } from './espera_tela.mjs?v=a80ded0';
+import { situacaoConsole, definirSituacao, aoCarregar } from './console_carga.mjs?v=a80ded0';
 let f = null, cena = null, ctx = null;   // ctx: { E, salvar, mudou, voltar }
 let esperaTimer = null;
 let ouvinteVisibilidade = null;
@@ -56,7 +56,7 @@ let consoleRecarregando = () => {};
 let linguaEnviada = '', enviarLingua = () => {};
 function criarConsole() {
   if (f || !ctx) return;
-  f = document.createElement('iframe'); f.className = 'console carregando'; f.title = t('app.abas.console'); f.src = new URL('../console/index.html?v=c1d5b7d', import.meta.url);
+  f = document.createElement('iframe'); f.className = 'console carregando'; f.title = t('app.abas.console'); f.src = new URL('../console/index.html?v=a80ded0', import.meta.url);
   // #1138: pronto só depois do load e com a página do console rodando; falha (ou demora demais) mostra mensagem.
   const marcar = (sit) => { if (situacaoConsole() === sit) return; definirSituacao(sit); document.body.classList.toggle('console-pronto', sit === 'pronto'); document.body.classList.toggle('console-falhou', sit === 'falhou'); pintarEspera(); if (ctx) ctx.mudou(sit === 'falhou' ? 'falhou' : 'carga'); };
   definirSituacao('carregando'); document.body.classList.remove('console-pronto', 'console-falhou');
@@ -164,7 +164,19 @@ export async function mostrarConsole(comDica = true) {
   const aoAparelho = () => { try { f.contentWindow.ir(0, false); } catch (e) { /* ainda carregando */ } };
   if (voltou) { aoAparelho(); setTimeout(aoAparelho, 350); }   // de novo depois do redimensionar do app de hoje
   enviarBootPendente();
-  if (ctx.E.console.pilhas) return;
+  if (ctx.E.console.pilhas) {
+    // #1326: com pilhas e o pet desligado, o LIGUE AQUI aponta o switch também quando o console é reaberto (o aviso das pilhas não volta).
+    // O balão do passeio também é uma dica (tutorial.js usa dica()): com ele aberto, nada é tirado nem recriado (#2309, qa).
+    const emGuia = () => !!document.querySelector('.tut-dica');
+    if (emGuia()) return;
+    if (ctx.E.console.ligado) tirarDica();
+    else if (!document.querySelector('.dica-retro.sem-toque')) {
+      await carregado();
+      if (emGuia() || !ctx.E.console.pilhas || ctx.E.console.ligado || f.classList.contains('fora')) return;
+      avisoLigue(f.contentDocument);
+    }
+    return;
+  }
   await carregado(); if (ctx.E.console.pilhas || f.classList.contains('fora')) return;
   costasSemAnimar(); await espera(60);
   const { mesa } = montar(false);
@@ -390,4 +402,4 @@ export function relerEstadoDoConsole(motivo) {
   }
 }
 // O pet pequeno na tira de LCD do Painel usa o mesmo motor da tela de pontos.
-export { quadro, LARGURA } from '../../pets/motor.mjs?v=c1d5b7d';
+export { quadro, LARGURA } from '../../pets/motor.mjs?v=a80ded0';
