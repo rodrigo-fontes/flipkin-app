@@ -1,6 +1,6 @@
 // FlipKin · 7 modelos de assinatura de e-mail (#1357). Só tabela e cor de fundo: nenhuma imagem, o Gmail não quebra.
 // Fontes de sistema (Arial): e-mail não carrega a fonte da marca. Largura máxima de 360 px, cabe no celular.
-import { C, F4, campo, esc } from './modelos_base.mjs?v=be10ae2';
+import { C, F4, campo, esc } from './modelos_base.mjs?v=52a6648';
 
 const TAB = 'cellpadding="0" cellspacing="0" border="0" role="presentation"';
 const modelo = (id, nome, descricao, m) => ({

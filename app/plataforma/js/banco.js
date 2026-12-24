@@ -2,10 +2,10 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link do app de hoje),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { lerVinculosWing } from './vinculos-wing.mjs?v=be10ae2';
-import { PAGINA_FOTO } from './exemplo.mjs?v=be10ae2';
-import { codigoDePais } from './paises.mjs?v=be10ae2';
-import { codigoDeFalha } from './falha_codigo.mjs?v=be10ae2';
+import { lerVinculosWing } from './vinculos-wing.mjs?v=52a6648';
+import { PAGINA_FOTO } from './exemplo.mjs?v=52a6648';
+import { codigoDePais } from './paises.mjs?v=52a6648';
+import { codigoDeFalha } from './falha_codigo.mjs?v=52a6648';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -197,6 +197,8 @@ export const moverLivro = gravar('mover');           // { livro, delta: -1 | 1 }
 export const mudarMetas = gravar('metas');            // #1818: { dia: { valor } | null, mes: { tipo, valor } | null, ano: { tipo, valor } | null } (as três de uma vez; null = sem meta) → { ok } ou { erro }
 export const mudarDesejo = gravar('desejo');         // { acao: 'adicionar', titulo } | { acao: 'tirar', livro } → { ok } ou { erro }
 // Exportar (#178): todos os dados da pessoa (LGPD), como o /exportar do bot.
+// Desliga a chave antiga do app na conta (#2370): { ok } ou { erro: 'sem_email' }.
+export const anularChave = (acesso, buscar = globalThis.fetch) => pedir(acesso, { acao: 'chave_anular' }, buscar).then((d) => d.resultado);
 export const exportarDados = (acesso, buscar = globalThis.fetch) => pedir(acesso, { acao: 'exportar' }, buscar).then((d) => d.exportacao);
 export const editarRoteiroNoBanco = gravar('roteiro_editar');   // { roteiro, nome, prazo? } → { ok } ou { erro }
 export const incluirNoRoteiro = gravar('roteiro_incluir');     // { roteiro, livros: [id, ...] } → { ok, incluidos }
@@ -282,6 +284,7 @@ export function doBanco(b) {
     roteiros, avulsos: avulsosDoBanco.filter((l) => l.status !== 'a_ler'), desejos: avulsosDoBanco.filter((l) => l.status === 'a_ler'),   // avulso sem ciclo = desejo (#365)
     leituras_avulsas: b.leituras_avulsas || [], viagens_por_livro: b.viagens_por_livro || {},
     semana_contada: Array.isArray(b.semana_contada) ? b.semana_contada : null,   // #2243: presente contado no servidor (manual + Reader); null em servidor ou cache antigos
+    chave_app: b.chave_app === true,   // #2370: a conta ainda tem a chave antiga (o link que abre sem login)
     ...metasDoBanco(b),
     sequencia: Number.isInteger(b.sequencia) ? b.sequencia : null,   // só vem sem roteiro (#2228); com roteiro, a do painel dele
     nivel: b.nivel && Number.isInteger(b.nivel.nivel) ? { nivel: b.nivel.nivel, pontos: b.nivel.pontos, de: b.nivel.de, ate: b.nivel.ate } : null,
