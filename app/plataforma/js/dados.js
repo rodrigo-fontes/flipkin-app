@@ -3,9 +3,9 @@
 // banco pela função `plataforma` (banco.js converte a resposta de estado_plataforma neste mesmo formato).
 // As funções são puras sobre o objeto de estado (E), para rodar igual no navegador e nos testes do Node.
 
-import * as EXEMPLO from './exemplo.mjs?v=a0db04c';
-import { diaAntes } from './registro_dia.mjs?v=a0db04c';
-import { corValida, normalizarCor } from './cor_citacao.mjs?v=a0db04c';
+import * as EXEMPLO from './exemplo.mjs?v=6ac30e3';
+import { diaAntes } from './registro_dia.mjs?v=6ac30e3';
+import { corValida, normalizarCor } from './cor_citacao.mjs?v=6ac30e3';
 
 const copia = (x) => JSON.parse(JSON.stringify(x));
 
@@ -269,9 +269,74 @@ export function usarConsole(E, sim) { E.console.usar = !!sim; }
 
 // ---------- guardar no aparelho (sem banco, ou como cópia do último estado do banco) ----------
 const CHAVE = 'flipkin.estado';
-export function carregar(armazem = globalThis.localStorage) {
-  try { const s = armazem && armazem.getItem(CHAVE); if (s) { const E = JSON.parse(s); if (E.versao === 1) return E; } } catch (e) { /* começa do exemplo */ }
-  return exemplo();
+// A chave de acesso nunca faz parte do nome do cache ou do rascunho.
+export async function donoDaChave(chave, banco) {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(chave));
+  return banco + ':chave:' + Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2, '0')).join('');
 }
-export function salvar(E, armazem = globalThis.localStorage) { try { armazem && armazem.setItem(CHAVE, JSON.stringify(E)); } catch (e) { /* sem armazenamento */ } }
+
+// App e console podem ser abertos separadamente. Só a primeira abertura com o
+// acesso já presente pode identificar cópias do formato anterior.
+export async function prepararConsole(dono, { adotar = false, forcar = false } = {}) {
+  try {
+    const salvo = localStorage.getItem('traca.dono');
+    const migrar = adotar && dono && salvo === null && !forcar;
+    if (migrar) {
+      const anterior = localStorage.getItem('traca.ultimo');
+      if (anterior) {
+        let dados;
+        try { dados = JSON.parse(anterior); } catch { /* cópia inválida */ }
+        if (dono !== 'exemplo' && dados && typeof dados === 'object' && !('dono' in dados)) {
+          localStorage.setItem('traca.ultimo', JSON.stringify({ dono, dados }));
+        } else if (dados?.dono !== dono) localStorage.removeItem('traca.ultimo');
+      }
+      if (dono === 'exemplo') localStorage.removeItem('traca_diag');
+    } else if (forcar || !dono || salvo !== dono) {
+      for (let i = localStorage.length - 1; i >= 0; i--) {
+        const k = localStorage.key(i);
+        if (k?.startsWith('traca.')) localStorage.removeItem('traca.' + k.slice('traca.'.length));
+      }
+      localStorage.removeItem('traca_diag');
+    }
+    if (dono && (salvo !== dono || forcar)) localStorage.setItem('traca.dono', dono);
+    const cache = await caches.open('traca-falas-v2');
+    const raiz = 'https://traca.local/fala/';
+    const prefixo = raiz + encodeURIComponent(dono) + '/';
+    const atual = () => localStorage.getItem('traca.dono') === dono;
+    for (const k of await cache.keys()) {
+      if (!atual()) return;
+      if (dono && dono !== 'exemplo' && k.url.startsWith(prefixo)) continue;
+      const caminho = k.url.slice(raiz.length);
+      if (migrar && dono !== 'exemplo' && k.url.startsWith(raiz) && /^(1|enviado)\/[^/]+$/.test(caminho)) {
+        const resposta = await cache.match(k);
+        if (resposta && atual()) {
+          await cache.put(prefixo + caminho, resposta);
+          if (!atual()) await cache.delete(prefixo + caminho);
+        }
+      }
+      await cache.delete(k);
+    }
+  } catch { /* sem armazenamento */ }
+}
+
+// O campo fica no topo para o console ainda conseguir ler pessoa.lingua.
+export function carregar(armazem = globalThis.localStorage, dono = 'exemplo', adotar = false) {
+  try {
+    const bruto = armazem?.getItem(CHAVE);
+    if (!bruto) return exemplo();
+    const { dono: salvo, ...estado } = JSON.parse(bruto);
+    if (dono && estado.versao === 1 && (estado.fonte === 'banco') === (dono !== 'exemplo')) {
+      if (salvo === dono) return estado;
+      if (adotar && salvo === undefined && (!estado.banco || dono.startsWith(estado.banco + ':'))) {
+        salvar(estado, armazem, dono);
+        return estado;
+      }
+    }
+  } catch { /* cache inválido */ }
+  return recomecar(armazem);
+}
+export function salvar(E, armazem = globalThis.localStorage, dono = 'exemplo') {
+  if (!dono || (E.fonte === 'banco') !== (dono !== 'exemplo')) return;
+  try { armazem?.setItem(CHAVE, JSON.stringify({ ...E, dono })); } catch { /* sem armazenamento */ }
+}
 export function recomecar(armazem = globalThis.localStorage) { try { armazem && armazem.removeItem(CHAVE); } catch (e) { /* sem armazenamento: nada a apagar */ } return exemplo(); }

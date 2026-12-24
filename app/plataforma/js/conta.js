@@ -2,7 +2,7 @@
 // token de uso único no fragmento do endereço (#entrar=…), o app o troca por uma sessão (função `conta`) e a guarda só neste
 // aparelho. O bot e o app se ligam por um botão: o app pede um código curto (função `vinculo`) e abre o Telegram com ele.
 // Tudo aqui é puro: o `fetch` e o armazenamento entram como argumento, para testar sem rede.
-import { BANCOS } from './banco.js?v=a0db04c';
+import { BANCOS } from './banco.js?v=6ac30e3';
 
 const SESSAO = 'flipkin.sessao', QUAL = 'flipkin.banco', VINCULAR = 'flipkin.vincular';
 const LINGUAS = ['pt', 'en', 'es'];
@@ -145,8 +145,13 @@ export async function entrarPeloTelegram({ initData, banco }, buscar = globalThi
 }
 // A sessão dura pouco; renova com o refresh. Atualiza o acesso no lugar e guarda de novo.
 const renovando = new Map(); // renovações em andamento por banco+refresh_token: chamadas juntas esperam a mesma (#1197)
-export async function renovar(acesso, buscar = globalThis.fetch, armazem = globalThis.localStorage) {
-  const chave = acesso.banco + '|' + acesso.sessao.refresh_token;
+export async function renovar(acesso, buscar = globalThis.fetch, armazem = globalThis.localStorage, ativo = () => true) {
+  const { banco, sessao } = acesso;
+  const refresh = sessao.refresh_token;
+  const corresponde = (salva) => salva?.banco === banco && salva.sessao.refresh_token === refresh;
+  const anterior = lerSessao(armazem);
+  if (!ativo() || !refresh || (anterior && !corresponde(anterior))) throw new Error('Acesso encerrado');
+  const chave = banco + '|' + refresh;
   let p = renovando.get(chave);
   if (!p) {
     p = chamar(acesso.banco, 'conta', { acao: 'renovar', refresh_token: acesso.sessao.refresh_token }, null, buscar);
@@ -155,16 +160,26 @@ export async function renovar(acesso, buscar = globalThis.fetch, armazem = globa
     p.then(limpar, limpar);
   }
   const d = await p;
-  acesso.sessao = d.sessao; guardarSessao(d.sessao, acesso.banco, armazem);
+  // A saída ou a troca pode ter ocorrido em outra aba. Só o primeiro consumidor
+  // da resposta compartilhada grava. Sessão apenas em memória continua assim.
+  const salva = lerSessao(armazem);
+  const jaGravada = salva?.banco === banco && salva.sessao.refresh_token === d.sessao.refresh_token &&
+    salva.sessao.access_token === d.sessao.access_token;
+  const mesmaSessao = acesso.sessao === sessao || acesso.sessao === d.sessao;
+  const mesmoArmazem = anterior ? corresponde(salva) || jaGravada : !salva;
+  if (!ativo() || acesso.banco !== banco || !mesmaSessao || !mesmoArmazem) throw new Error('Acesso encerrado');
+  if (anterior && !jaGravada) guardarSessao(d.sessao, banco, armazem);
+  acesso.sessao = d.sessao;
   return acesso;
 }
 const vencida = (s, agora) => !!s.expira_em && s.expira_em - 60 <= Math.floor(agora / 1000);
 // Chama uma função com a sessão: renova antes se já venceu e uma vez se o servidor recusar.
 async function comSessao(acesso, funcao, corpo, buscar, armazem, agora = Date.now()) {
-  if (vencida(acesso.sessao, agora)) await renovar(acesso, buscar, armazem);
+  const renovarAtual = () => acesso.renovar ? acesso.renovar() : renovar(acesso, buscar, armazem);
+  if (vencida(acesso.sessao, agora)) await renovarAtual();
   try { return await chamar(acesso.banco, funcao, corpo, acesso.sessao, buscar); } catch (e) {
     if (e.status !== 401 || e.codigo !== 'sessao') throw e;
-    await renovar(acesso, buscar, armazem);
+    await renovarAtual();
     return chamar(acesso.banco, funcao, corpo, acesso.sessao, buscar);
   }
 }

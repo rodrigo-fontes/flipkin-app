@@ -107,11 +107,37 @@ export function deRascunho(r, achar, agora = Date.now()) {
   if (!n.livros.length && n.passo > 2) n.passo = 2;
   organizar(n); return { novo: n, perdidos, em: r.em };
 }
-export function guardar(storage, n, agora = Date.now()) {
-  try { if (!comConteudo(n)) storage.removeItem(CHAVE_RASCUNHO); else storage.setItem(CHAVE_RASCUNHO, JSON.stringify(paraRascunho(n, agora))); return true; } catch { return false; }
+export function guardar(storage, n, agora = Date.now(), dono = 'exemplo') {
+  if (!dono) return false;
+  try {
+    if (!comConteudo(n)) descartar(storage);
+    else storage.setItem(CHAVE_RASCUNHO, JSON.stringify({ ...paraRascunho(n, agora), dono }));
+    return true;
+  } catch { return false; }
 }
-export function ler(storage, achar, agora = Date.now()) {
-  try { const bruto = storage.getItem(CHAVE_RASCUNHO); if (!bruto) return null; const r = deRascunho(JSON.parse(bruto), achar, agora); if (!r || !comConteudo(r.novo)) { storage.removeItem(CHAVE_RASCUNHO); return null; } return r; }
-  catch { try { storage.removeItem(CHAVE_RASCUNHO); } catch { /* sem armazenamento */ } return null; }
+export function doDono(storage, dono, adotar = false) {
+  try {
+    const bruto = storage.getItem(CHAVE_RASCUNHO);
+    if (!bruto) return null;
+    const salvo = JSON.parse(bruto);
+    if (dono && salvo?.dono === dono) return salvo;
+    if (adotar && dono && salvo && typeof salvo === 'object' && salvo.dono === undefined) {
+      salvo.dono = dono;
+      try { storage.setItem(CHAVE_RASCUNHO, JSON.stringify(salvo)); } catch { return null; }
+      return salvo;
+    }
+  } catch { /* ilegível ou sem dono */ }
+  descartar(storage);
+  return null;
+}
+export function ler(storage, achar, agora = Date.now(), dono = 'exemplo') {
+  const salvo = doDono(storage, dono);
+  if (!salvo) return null;
+  try {
+    const r = deRascunho(salvo, achar, agora);
+    if (r && comConteudo(r.novo)) return r;
+  } catch { /* rascunho inválido */ }
+  descartar(storage);
+  return null;
 }
 export function descartar(storage) { try { storage.removeItem(CHAVE_RASCUNHO); } catch { /* sem armazenamento */ } }
