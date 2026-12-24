@@ -2,7 +2,7 @@
 // token de uso único no fragmento do endereço (#entrar=…), o app o troca por uma sessão (função `conta`) e a guarda só neste
 // aparelho. O bot e o app se ligam por um botão: o app pede um código curto (função `vinculo`) e abre o Telegram com ele.
 // Tudo aqui é puro: o `fetch` e o armazenamento entram como argumento, para testar sem rede.
-import { BANCOS } from './banco.js?v=a6abd67';
+import { BANCOS } from './banco.js?v=ca2e11f';
 
 const SESSAO = 'flipkin.sessao', QUAL = 'flipkin.banco', VINCULAR = 'flipkin.vincular';
 const LINGUAS = ['pt', 'en', 'es'];
@@ -125,7 +125,7 @@ export async function entrarComSenha({ email, senha, banco }, buscar = globalThi
 }
 // Criar conta com e-mail e senha (#1727). A resposta é sempre a mesma (não diz se o e-mail já tem conta); o link ou o aviso vai por e-mail.
 // Erros em e.codigo: a regra da senha ('curta', 'longa', 'igual_email', 'comum', 'vazada') ou 'limite'.
-export const cadastrarComSenha = ({ email, senha, lingua, banco }, buscar = globalThis.fetch) => chamar(banco || 'teste', 'conta', { acao: 'cadastrar_senha', email: String(email || '').trim(), senha, lingua: lingua || 'pt' }, null, buscar).then(() => true);
+export const cadastrarComSenha = ({ email, senha, maior, lingua, banco }, buscar = globalThis.fetch) => chamar(banco || 'teste', 'conta', { acao: 'cadastrar_senha', email: String(email || '').trim(), senha, maior: maior === true, lingua: lingua || 'pt' }, null, buscar).then(() => true);
 // "Não fui eu" (#1727): encerra todas as sessões da conta e manda um link novo de senha ao e-mail dela.
 export const naoFuiEu = ({ token, banco, lingua }, buscar = globalThis.fetch) => chamar(banco || 'teste', 'conta', { acao: 'senha_nao_fui', token, lingua: lingua || 'pt' }, null, buscar).then(() => true);
 // Ela toca no link: o app troca o token por uma sessão. Devolve { acesso, pessoa } (pessoa null = ainda falta o cadastro).

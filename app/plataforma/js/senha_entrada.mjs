@@ -19,6 +19,7 @@ export function htmlEtapa(c, t, esc) {
     <button class="btn discreto cheio" data-acao="cad_trocar_email">${esc(t('app.senha.voltar_entrada'))}</button>`;
   }
   if (c.etapa === 'criar') {
+    if (c.idadeEntrada !== 'adulto') return htmlIdadeEntrada(c, t, esc);
     return `${topo(t, esc, 'app.senha.criar_titulo', 'app.senha.criar_sub')}${quem(c, t, esc)}
     <label class="campo" data-alvo="entrar_criar"><span class="rot">${esc(t('app.senha.campo'))}</span><input class="lcdin" data-campo="cad_senha_nova" type="password" name="new-password" autocomplete="new-password" autocapitalize="off" spellcheck="false" minlength="12" maxlength="200" enterkeyhint="done"${c.criarFazendo ? ' disabled' : ''}></label>
     <button class="btn cheio" data-acao="cad_criar_senha"${c.criarFazendo ? ' disabled' : ''}>${esc(t(c.criarFazendo ? 'app.senha.criando' : 'app.senha.criar'))}</button>
@@ -43,6 +44,20 @@ export function htmlEsqueci(c, t, esc) {
     <h1 class="grande" tabindex="-1">${esc(t('app.senha.esqueci_titulo'))}</h1><p class="fraco">${esc(t('app.senha.esqueci_sub'))}</p>
     ${corpo}
     <button class="btn discreto cheio" data-acao="cad_esqueci_voltar">${esc(t('app.senha.voltar_entrada'))}</button>`;
+}
+
+// Portão de idade antes de criar a conta (#2153, D-21): só no "Criar conta", nunca para quem só entra. A tela é neutra: nada
+// pré-marcado e nada diz qual resposta libera. A resposta não é guardada; "adulto" segue no pedido (maior: true) e o servidor recusa sem ela.
+export function htmlIdadeEntrada(c, t, esc) {
+  const ajuda = `<button class="as-ajuda as-ajuda-solta" data-acao="as_ajuda" aria-label="${esc(t('app.assistente.ajuda_rotulo'))}">?</button>`;
+  const fim = `<button class="btn discreto cheio" data-acao="cad_criar_voltar">${esc(t('app.senha.criar_voltar'))}</button>`;
+  if (c.idadeEntrada === 'menor') {
+    return `${ajuda}<h1 class="grande" tabindex="-1">${esc(t('app.cad.menor_titulo'))}</h1>
+    <div class="aviso-lcd" role="alert" tabindex="-1" data-aviso-idade data-alvo="idade_entrada">${esc(t('app.cad.menor_texto'))}</div>
+    <button class="cad-exemplo" data-acao="cad_exemplo">${esc(t('app.cad.ver_exemplo'))}</button>${fim}`;
+  }
+  return `${ajuda}<h1 class="grande" tabindex="-1">${esc(t('app.cad.idade_entrada_titulo'))}</h1><p class="fraco">${esc(t('app.cad.idade_entrada_sub'))}</p>
+    <div class="seg" role="group" aria-label="${esc(t('app.cad.idade_entrada_titulo'))}" data-alvo="idade_entrada"><button data-acao="cad_idade_entrada" data-arg="adulto">${esc(t('app.cad.adulto'))}</button><button data-acao="cad_idade_entrada" data-arg="menor">${esc(t('app.cad.menor'))}</button></div>${fim}`;
 }
 
 // Caixa "Sair dos outros aparelhos" da folha de senha: marcada na recuperação, desmarcada em "Criar senha" (decisão 4 da #1727).
@@ -75,8 +90,21 @@ export function acoesSenha(ctx) {
       Object.assign(V.cad, { email, etapa: 'senha', senhaLimite: false }); ctx.abrirCadastro(); focar($, '[data-campo="cad_senha"]');
     },
     cad_trocar_email: () => { V.cad.etapa = null; ctx.abrirCadastro(); focar($, '[data-campo="cad_email"]'); },
-    cad_criar_abrir: () => { V.cad.etapa = 'criar'; ctx.abrirCadastro(); focar($, '[data-campo="cad_senha_nova"]'); },
-    cad_criar_voltar: () => { V.cad.etapa = 'senha'; ctx.abrirCadastro(); focar($, '[data-campo="cad_senha"]'); },
+    // Portão de idade (#2153): "menor" fica só na memória da página (V), para não ser desfeito pelo exemplo nem por Voltar.
+    cad_idade_entrada: (a) => {
+      const c = V.cad; if (!c) return;
+      c.idadeEntrada = a === 'adulto' && !V.menorDeclarado ? 'adulto' : 'menor';
+      if (c.idadeEntrada === 'menor') V.menorDeclarado = true;
+      ctx.abrirCadastro();
+      if (c.idadeEntrada === 'menor') { const av = $('#cad [data-aviso-idade]'); if (av) av.focus({ preventScroll: false }); }
+      else focar($, '[data-campo="cad_senha_nova"]');
+    },
+    cad_criar_abrir: () => {
+      if (V.menorDeclarado) V.cad.idadeEntrada = 'menor';
+      V.cad.etapa = 'criar'; ctx.abrirCadastro();
+      focar($, V.cad.idadeEntrada === 'adulto' ? '[data-campo="cad_senha_nova"]' : V.cad.idadeEntrada === 'menor' ? '#cad [data-aviso-idade]' : '#cad h1');
+    },
+    cad_criar_voltar: () => { V.cad.etapa = V.cad.email ? 'senha' : null; ctx.abrirCadastro(); focar($, '[data-campo="cad_senha"]'); },
     cad_esqueci: () => { Object.assign(V.cad, { esqueci: true, esqueciEnviado: false, esqueciEmail: V.cad.email || '' }); ctx.abrirCadastro(); },
     cad_esqueci_voltar: () => { V.cad.esqueci = false; ctx.abrirCadastro(); },
     cad_esqueci_enviar: async () => {
@@ -112,7 +140,7 @@ export function acoesSenha(ctx) {
       if ([...senha].length < 12) return ctx.marcarErro('[data-campo="cad_senha_nova"]', t('app.senha.erro_curta'));
       c.criarFazendo = true; ctx.abrirCadastro();
       try {
-        await C.cadastrarComSenha({ email: c.email, senha, lingua: ctx.lingua(), banco: ctx.banco() });
+        await C.cadastrarComSenha({ email: c.email, senha, maior: c.idadeEntrada === 'adulto', lingua: ctx.lingua(), banco: ctx.banco() });
         c.criarFazendo = false; c.etapa = 'verifique'; ctx.abrirCadastro(); focarAviso($);   // mesma tela com ou sem conta (opção B)
       } catch (e) {
         c.criarFazendo = false; ctx.abrirCadastro();
