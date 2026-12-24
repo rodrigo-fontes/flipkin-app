@@ -1,6 +1,6 @@
 // FlipKin · peças puras do painel do administrador (#652): formatação, estatística do ping e os gráficos em SVG. Sem DOM, para testar.
-import { icoSecao } from './admin_icones.mjs?v=6ac30e3';
-import { t } from './textos.js?v=6ac30e3';
+import { icoSecao } from './admin_icones.mjs?v=772c5d1';
+import { t } from './textos.js?v=772c5d1';
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export const num = (n) => (n == null || Number.isNaN(Number(n)) ? '—' : Number(n).toLocaleString('pt-BR'));
 export const pct = (a, b, casas = 0) => (b > 0 ? (100 * a / b).toFixed(casas).replace('.', ',') + '%' : '—');
@@ -32,17 +32,26 @@ export function estatPing(medidas) {
 export const estadoPing = (rtt, servidorMs) => (!Number.isFinite(rtt) ? 'fora' : rtt > 2000 || servidorMs > 1000 ? 'lento' : rtt > 800 || servidorMs > 400 ? 'lento' : 'ok');
 export const ROTULO_ESTADO = { get ok() { return t('app.adm.e_ok'); }, get lento() { return t('app.adm.e_lento'); }, get fora() { return t('app.adm.e_fora'); } };
 
+// Peças da malha do painel (#2454): rótulo de grupo, KPI, estado vazio de uma linha e lista de barras com a mesma régua.
+export const grupo = (nome) => `<h2 class="grupo-t">${esc(nome)}</h2>`;
+export const kpi = (rot, n, sub = '', cls = '') => `<div class="cartao kpi${cls ? ' ' + cls : ''}"><p class="rot">${esc(rot)}</p><p class="n${/\btexto\b/.test(cls) ? ' texto' : String(n).length >= 10 ? ' longo' : ''}">${esc(n)}</p><p class="sub">${esc(sub)}</p></div>`;
+export const kpiEstado = (rot, st, sub = '') => `<div class="cartao kpi"><p class="rot">${esc(rot)}</p><p class="n"><span class="estado ${esc(st)}">${esc(ROTULO_ESTADO[st])}</span></p><p class="sub">${esc(sub)}</p></div>`;
+export const vazio = (texto) => `<div class="cartao"><p class="fraco sem-itens">${esc(texto)}</p></div>`;
+// `itens` vem de hbarras() ou funil(); `fioApos` põe um fio depois da barra de número N; `duas` parte a lista em duas colunas na tela larga.
+export function listaBarras(html, { fioApos = 0, duas = false } = {}) {
+  const itens = html.split(/(?=<div class="hbar">)/).filter(Boolean);
+  if (!duas) return `<div class="barras">${itens.map((x, i) => (fioApos && i === fioApos ? '<hr class="fio">' : '') + x).join('')}</div>`;
+  const meio = Math.ceil(itens.length / 2);
+  return `<div class="barras duas"><div class="metade">${itens.slice(0, meio).join('')}</div><div class="metade">${itens.slice(meio).join('')}</div></div>`;
+}
+
 const W = 640;   // largura da linha do ping (a caixa toda)
-const WB = 360;  // largura dos gráficos de barras (um terço da página: o texto não encolhe demais)
-// Barras verticais de uma série { dia, <chave> }; título e tabela para quem não vê cor.
-export function barras(serie, chave, { altura = 150, cor = 'var(--am)', rotulo = chave } = {}) {
-  const W = WB, n = serie.length, max = Math.max(1, ...serie.map((s) => Number(s[chave]) || 0)), m = { e: 8, d: 8, t: 14, b: 22 }, h = altura - m.t - m.b, bw = (W - m.e - m.d) / n;
-  const bars = serie.map((s, i) => {
-    const v = Number(s[chave]) || 0, bh = Math.max(v ? 3 : 0, (v / max) * h), x = m.e + i * bw + 1;
-    return `<rect x="${x.toFixed(1)}" y="${(m.t + h - bh).toFixed(1)}" width="${Math.max(1, bw - 2).toFixed(1)}" height="${bh.toFixed(1)}" rx="2" fill="${cor}"><title>${esc(diaCurto(s.dia))}: ${num(v)} ${esc(rotulo)}</title></rect>`;
-  }).join('');
-  const ticks = [0, Math.floor((n - 1) / 2), n - 1].map((i) => `<text x="${(m.e + i * bw + bw / 2).toFixed(1)}" y="${altura - 6}" text-anchor="${i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'}">${esc(diaCurto(serie[i].dia))}</text>`).join('');
-  return `<svg class="graf" viewBox="0 0 ${W} ${altura}" role="img" aria-label="${esc(t('app.adm.g_aria', { rotulo, max: num(max) }))}"><text x="${m.e}" y="10">${num(max)}</text><line x1="${m.e}" x2="${W - m.d}" y1="${m.t + h}" y2="${m.t + h}" stroke="rgba(255,255,255,.18)"/>${bars}${ticks}</svg>`;
+// Barras verticais de uma série { dia, <chave> }, em HTML de altura fixa (a largura do cartão não escala o texto); título e rótulo para quem não vê cor.
+export function barras(serie, chave, { cor = 'var(--am)', rotulo = chave, alta = false } = {}) {
+  const n = serie.length, max = Math.max(1, ...serie.map((s) => Number(s[chave]) || 0)), meio = Math.floor((n - 1) / 2);
+  const cols = serie.map((s) => { const v = Number(s[chave]) || 0; return `<i style="height:${v ? Math.max(5, 100 * v / max).toFixed(1) : 0}%" title="${esc(diaCurto(s.dia))}: ${num(v)} ${esc(rotulo)}"></i>`; }).join('');
+  return `<div class="gbar${alta ? ' alta' : ''}" role="img" aria-label="${esc(t('app.adm.g_aria', { rotulo, max: num(max) }))}" style="--n:${n};--c:${cor}"><span class="gbar-max">${num(max)}</span><div class="gbar-cols">${cols}</div>
+    <div class="gbar-eixo"><span>${esc(diaCurto(serie[0].dia))}</span><span style="left:${(100 * (meio + 0.5) / n).toFixed(1)}%">${esc(diaCurto(serie[meio].dia))}</span><span>${esc(diaCurto(serie[n - 1].dia))}</span></div></div>`;
 }
 // Linha simples (ping): valores em ms, o mais recente à direita; a linha pontilhada é a mediana.
 export function linha(valores, { altura = 70, cor = 'var(--az)', unidade = 'ms' } = {}) {
@@ -51,7 +60,7 @@ export function linha(valores, { altura = 70, cor = 'var(--az)', unidade = 'ms' 
   const max = Math.max(...v), min = Math.min(...v), span = Math.max(1, max - min), m = 6, h = altura - 2 * m;
   const pts = valores.map((x, i) => (Number.isFinite(x) ? `${(m + i * ((W - 2 * m) / Math.max(1, valores.length - 1))).toFixed(1)},${(m + h - ((x - min) / span) * h).toFixed(1)}` : null)).filter(Boolean).join(' ');
   const med = estatPing(valores).mediana, ym = m + h - ((med - min) / span) * h;
-  return `<svg class="graf" viewBox="0 0 ${W} ${altura}" role="img" aria-label="${esc(t('app.adm.l_aria', { n: valores.length, min: num(min), max: num(max), unidade }))}"><line x1="${m}" x2="${W - m}" y1="${ym.toFixed(1)}" y2="${ym.toFixed(1)}" stroke="rgba(255,255,255,.25)" stroke-dasharray="4 4"/><polyline points="${pts}" fill="none" stroke="${cor}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+  return `<svg class="graf fixa" preserveAspectRatio="none" viewBox="0 0 ${W} ${altura}" role="img" aria-label="${esc(t('app.adm.l_aria', { n: valores.length, min: num(min), max: num(max), unidade }))}"><line x1="${m}" x2="${W - m}" y1="${ym.toFixed(1)}" y2="${ym.toFixed(1)}" stroke="rgba(255,255,255,.25)" stroke-dasharray="4 4"/><polyline points="${pts}" fill="none" stroke="${cor}" stroke-width="2" stroke-linejoin="round"/></svg>`;
 }
 // Barra horizontal de rótulo, valor e proporção do maior.
 export function hbarras(itens, { cor = 'var(--am)', fmt = num } = {}) {
@@ -84,15 +93,16 @@ export function opcoesPais(codigos, atualNome, escolhido) {
   return `<option value="">${esc(t('app.adm.pa_escolher'))}</option>` + ops.map(([c, n]) => `<option value="${esc(c)}"${c === sel ? ' selected' : ''}>${esc(n)}</option>`).join('');
 }
 export function paisAutorSecao({ busca = '', obras = null, escolha = {}, aviso = '', codigos = [], carregando = false } = {}) {
-  const linhas = (obras || []).map((o) => `<tr><td><b>${esc(o.titulo || t('app.adm.pa_sem_titulo'))}</b></td><td>${esc(o.autor || '—')}</td><td class="num">${num(o.leitores)}</td>
-    <td>${esc(o.pais_autor || '—')}${o.pais_autor && FONTE_PAIS[o.pais_autor_fonte] ? `<br><span class="fraco">${esc(FONTE_PAIS[o.pais_autor_fonte])}</span>` : o.pais_autor ? `<br><span class="fraco">${esc(t('app.adm.pa_planilha'))}</span>` : ''}</td>
+  const cab = [t('app.adm.pa_h_obra'), t('app.adm.pa_h_autor'), t('app.adm.pa_h_leitores'), t('app.adm.pa_h_agora'), t('app.adm.pa_h_novo')];
+  const linhas = (obras || []).map((o) => `<tr><td><b>${esc(o.titulo || t('app.adm.pa_sem_titulo'))}</b></td><td data-rot="${esc(cab[1])}">${esc(o.autor || '—')}</td><td class="num" data-rot="${esc(cab[2])}">${num(o.leitores)}</td>
+    <td data-rot="${esc(cab[3])}">${esc(o.pais_autor || '—')}${o.pais_autor && FONTE_PAIS[o.pais_autor_fonte] ? `<br><span class="fraco">${esc(FONTE_PAIS[o.pais_autor_fonte])}</span>` : o.pais_autor ? `<br><span class="fraco">${esc(t('app.adm.pa_planilha'))}</span>` : ''}</td>
     <td><select data-obra="${esc(o.obra)}" aria-label="${esc(t('app.adm.pa_novo_de', { titulo: o.titulo || t('app.adm.pa_obra') }))}">${opcoesPais(codigos, o.pais_autor, escolha[o.obra])}</select></td>
-    <td><button class="btn sec" data-trocar="${esc(o.obra)}">${esc(t('app.adm.pa_trocar'))}</button></td></tr>`).join('');
-  const vazio = carregando ? t('app.adm.pa_buscando') : obras ? t('app.adm.pa_nenhuma') : t('app.adm.pa_digite');
-  return `<section><h2>${icoSecao('paises')}${esc(t('app.adm.pa_titulo'))}</h2><div class="cartao"><p class="fraco" style="margin:0 0 8px">${esc(t('app.adm.pa_intro'))}</p>
-    <div class="busca"><input type="search" id="buscaObra" placeholder="${esc(t('app.adm.pa_busca'))}" maxlength="80" value="${esc(busca)}" aria-label="${esc(t('app.adm.pa_busca'))}"></div>
+    <td class="acoes"><button class="btn sec" data-trocar="${esc(o.obra)}">${esc(t('app.adm.pa_trocar'))}</button></td></tr>`).join('');
+  const dica = carregando ? t('app.adm.pa_buscando') : obras ? (obras.length ? '' : t('app.adm.pa_nenhuma')) : t('app.adm.pa_digite');
+  return `<section><h2>${icoSecao('paises')}${esc(t('app.adm.pa_titulo'))}</h2><div class="cartao pais"><p class="fraco intro">${esc(t('app.adm.pa_intro'))}</p>
+    <div class="busca"><input type="search" id="buscaObra" placeholder="${esc(t('app.adm.pa_busca'))}" maxlength="80" value="${esc(busca)}" aria-label="${esc(t('app.adm.pa_busca'))}" aria-describedby="pa-dica"></div>
+    <p class="fraco sem-itens" id="pa-dica" role="status">${esc(dica)}</p>
     ${aviso ? `<p class="aviso" role="status">${esc(aviso)}</p>` : ''}
-    <div class="rolagem"><table><thead><tr><th>${esc(t('app.adm.pa_h_obra'))}</th><th>${esc(t('app.adm.pa_h_autor'))}</th><th class="num">${esc(t('app.adm.pa_h_leitores'))}</th><th>${esc(t('app.adm.pa_h_agora'))}</th><th>${esc(t('app.adm.pa_h_novo'))}</th><th></th></tr></thead>
-    <tbody>${linhas || `<tr><td colspan="6" class="fraco">${esc(vazio)}</td></tr>`}</tbody></table></div></div></section>`;
+    ${linhas ? `<div class="rolagem"><table class="empilha"><thead><tr>${cab.map((c, i) => `<th${i === 2 ? ' class="num"' : ''}>${esc(c)}</th>`).join('')}<th></th></tr></thead><tbody>${linhas}</tbody></table></div>` : ''}</div></section>`;
 }
 export const AVISO_PAIS = { get privada() { return t('app.adm.pa_a_privada'); }, get obra() { return t('app.adm.pa_a_obra'); }, get pais() { return t('app.adm.pa_a_pais'); } };

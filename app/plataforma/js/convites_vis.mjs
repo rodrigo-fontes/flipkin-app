@@ -1,7 +1,7 @@
 // FlipKin · tela de Convites do painel do dono (#1048): só as peças puras (HTML e datas), com t() injetado para testar sem a página.
 // O servidor manda as datas em UTC ("2026-12-08T17:02:00Z"); aqui saem em dd/mm hh:mm no horário de São Paulo.
-import { icoSecao } from './admin_icones.mjs?v=6ac30e3';
-import { esc } from './admin_vis.mjs?v=6ac30e3';
+import { icoSecao } from './admin_icones.mjs?v=772c5d1';
+import { esc } from './admin_vis.mjs?v=772c5d1';
 
 export const POR_PAGINA_CONVITES = 10;
 export const EMAIL_OK = (s) => typeof s === 'string' && s.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(s.trim());
@@ -66,7 +66,7 @@ export function listaConvites(est, t) {
   const cab = ['col_convidado', 'col_enviado', 'col_abriu', 'col_conta', 'col_acesso', 'col_acoes'].map((k) => `<span>${esc(t('convites_admin.' + k))}</span>`).join('');
   if (est.carregando && !est.itens.length) return `<p class="aviso" role="status">${esc(t('convites_admin.carregando'))}</p>`;
   if (est.erro) return `<div class="aviso erro" role="alert"><p>${esc(t('convites_admin.erro'))}</p><button type="button" class="btn" id="cv-atualizar">${esc(t('convites_admin.atualizar'))}</button></div>`;
-  if (!est.itens.length) return `<div class="aviso"><p><b>${esc(t('convites_admin.vazio_t'))}</b></p><p class="fraco">${esc(t('convites_admin.vazio_d'))}</p></div>`;
+  if (!est.itens.length) return `<p class="fraco sem-itens">${esc(t('convites_admin.vazio_t'))} ${esc(t('convites_admin.vazio_d'))}</p>`;
   return `<div class="cv-cab" aria-hidden="true">${cab}</div><ul class="cv-lista">${est.itens.map((c) => linhaConvite(c, t, est.agindoId)).join('')}</ul>${est.itens.length < est.total ? `<div class="pag"><button type="button" class="btn ghost" id="cv-mais">${esc(t('convites_admin.ver_mais'))}</button></div>` : ''}`;
 }
 
@@ -78,7 +78,7 @@ export function secaoFila(est, t) {
   let corpo;
   if (est.carregando && !est.itens.length) corpo = `<p class="aviso" role="status">${esc(t('convites_admin.fila_carregando'))}</p>`;
   else if (est.erro) corpo = `<div class="aviso erro" role="alert"><p>${esc(t('convites_admin.fila_erro'))}</p><button type="button" class="btn" id="fl-atualizar">${esc(t('convites_admin.atualizar'))}</button></div>`;
-  else if (!est.itens.length) corpo = `<p class="aviso">${esc(t('convites_admin.fila_vazia'))}</p>`;
+  else if (!est.itens.length) corpo = `<p class="fraco sem-itens">${esc(t('convites_admin.fila_vazia'))}</p>`;
   else corpo = `<ul class="cv-lista">${est.itens.map((x) => {
     const ag = est.agindoId === x.id;
     return `<li class="cv"><div class="cv-c cv-quem"><b>${esc(x.email)}</b><br><span class="fraco">${esc(t(x.origem === 'app' ? 'convites_admin.fila_app' : 'convites_admin.fila_landing', { data: dataCurta(x.fila_em || x.confirmado_em) }))}</span></div>
@@ -107,5 +107,5 @@ export function secaoConvites(est, t) {
     <label>${esc(t('convites_admin.nome'))}<input type="text" id="cv-nome" autocomplete="off" maxlength="60" value="${esc(est.nome)}" aria-describedby="cv-dica"><span id="cv-dica" class="fraco">${esc(t('convites_admin.nome_dica'))}</span></label>
     <div class="cv-botoes"><button type="submit" class="btn" id="cv-enviar" ${est.enviando ? 'disabled' : ''}>${esc(t(est.enviando ? 'convites_admin.enviando' : 'convites_admin.enviar'))}</button><button type="button" class="btn discreto" id="cv-limpar">${esc(t('convites_admin.limpar'))}</button></div>
     <div id="cv-msg" aria-live="polite">${msg}</div></form></div>
-  <div class="cartao" style="margin-top:12px"><div class="cv-lista-topo"><h3>${esc(t('convites_admin.lista_titulo'))}</h3><button type="button" class="cv-ajuda-btn" id="cv-ajuda-btn" aria-expanded="${est.ajuda ? 'true' : 'false'}" aria-controls="cv-ajuda-txt" aria-label="${esc(t('convites_admin.ajuda_abrir'))}" title="${esc(t('convites_admin.ajuda_abrir'))}">?</button></div><p id="cv-ajuda-txt" class="cv-ajuda-txt"${est.ajuda ? '' : ' hidden'}>${esc(t('convites_admin.confirmacao_dica'))}</p>${listaConvites(est, t)}</div>${dialogoConvite(est.dialogo, t)}</section>`;
+  <div class="cartao"><div class="cv-lista-topo"><h3>${esc(t('convites_admin.lista_titulo'))}</h3><button type="button" class="cv-ajuda-btn" id="cv-ajuda-btn" aria-expanded="${est.ajuda ? 'true' : 'false'}" aria-controls="cv-ajuda-txt" aria-label="${esc(t('convites_admin.ajuda_abrir'))}" title="${esc(t('convites_admin.ajuda_abrir'))}">?</button></div><p id="cv-ajuda-txt" class="cv-ajuda-txt"${est.ajuda ? '' : ' hidden'}>${esc(t('convites_admin.confirmacao_dica'))}</p>${listaConvites(est, t)}</div>${dialogoConvite(est.dialogo, t)}</section>`;
 }

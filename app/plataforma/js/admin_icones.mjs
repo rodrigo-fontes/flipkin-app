@@ -12,5 +12,11 @@ const CAMINHOS = {
   banco: '<ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
   actions: '<circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5z"/>',
   marca: '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8zM7.5 7.5h.01"/>',
+  revisao: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14.5l2 2 4-4"/>',
+  denuncias: '<path d="M5 21V4M5 4.5h13l-2.5 4 2.5 4H5"/>',
+  habito: '<path d="M3 5h18l-7 8.5V20l-4-2v-4.5z"/>',
+  trinta: '<path d="M4 4v16h16M7.5 15l3.5-4 3 2.5 4.5-6"/>',
 };
 export const icoSecao = (nome) => CAMINHOS[nome] ? `<svg class="ico-sec" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${CAMINHOS[nome]}</svg>` : '';
+// Seta das seções que nascem fechadas (#2454): gira quando a seção abre.
+export const icoSeta = () => '<svg class="seta" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg>';

@@ -1,21 +1,23 @@
 // FlipKin · moderação: fila de pedidos de revisão do país do autor e da capa (Issue #907). Bloco próprio (#revisao-raiz), fora do redesenho do painel.
-import { painelAdmin } from './banco.js?v=6ac30e3';
-import { esc, dataHora } from './admin_vis.mjs?v=6ac30e3';
-import { t } from './textos.js?v=6ac30e3';
+import { painelAdmin } from './banco.js?v=772c5d1';
+import { esc, dataHora, grupo, vazio } from './admin_vis.mjs?v=772c5d1';
+import { icoSecao } from './admin_icones.mjs?v=772c5d1';
+import { t } from './textos.js?v=772c5d1';
 
 const R = { itens: null, erro: '', aviso: '' };
 const TIPO = { get pais() { return t('app.adm.pa_titulo'); }, get capa() { return t('app.adm.r_tipo_capa'); } };
 
+// O rótulo do grupo Moderação nasce junto da primeira seção dele: some sozinho na outra aba e no acesso restrito (#2454).
 function html() {
-  if (R.itens === null) return `<section><h2>${esc(t('app.adm.r_titulo'))}</h2><p class="fraco">${R.erro ? esc(R.erro) : esc(t('app.adm.carregando'))}</p></section>`;
-  const linhas = R.itens.map((x) => `<tr><td>${esc(TIPO[x.tipo] || x.tipo)}</td><td><b>${esc(x.titulo)}</b><br><span class="fraco">${esc(x.autor || '')}</span></td>
-    <td>${x.tipo === 'pais' ? esc(x.pais_autor || '—') + (x.pais_autor_fonte ? ` <span class="fraco">(${esc(x.pais_autor_fonte)})</span>` : '') : '—'}</td><td>${esc(dataHora(x.criado_em))}</td>
-    <td><button class="btn sec" data-decidir="${esc(x.id)}:manter" aria-label="${esc(t('app.adm.r_manter_aria', { titulo: x.titulo }))}">${esc(t('app.adm.r_manter'))}</button>
-    <button class="btn" data-decidir="${esc(x.id)}:mudar" aria-label="${esc(t('app.adm.r_mudei_aria', { titulo: x.titulo }))}">${esc(t('app.adm.r_mudei'))}</button></td></tr>`).join('');
-  return `<section><h2>${esc(t('app.adm.r_titulo'))}</h2><p class="fraco">${esc(t('app.adm.r_intro'))}</p>
+  const titulo = `${grupo(t('app.adm.grupo_moderacao'))}<section><h2>${icoSecao('revisao')}${esc(t('app.adm.r_titulo'))}</h2>`;
+  if (R.itens === null) return `${titulo}${vazio(R.erro || t('app.adm.carregando'))}</section>`;
+  const cab = [t('app.adm.r_h_tipo'), t('app.adm.pa_h_obra'), t('app.adm.r_h_pais'), t('app.adm.r_h_pedido'), t('app.adm.r_h_decisao')];
+  const linhas = R.itens.map((x) => `<tr><td data-rot="${esc(cab[0])}">${esc(TIPO[x.tipo] || x.tipo)}</td><td><b>${esc(x.titulo)}</b><br><span class="fraco">${esc(x.autor || '')}</span></td>
+    <td data-rot="${esc(cab[2])}">${x.tipo === 'pais' ? esc(x.pais_autor || '—') + (x.pais_autor_fonte ? ` <span class="fraco">(${esc(x.pais_autor_fonte)})</span>` : '') : '—'}</td><td data-rot="${esc(cab[3])}">${esc(dataHora(x.criado_em))}</td>
+    <td class="acoes"><button class="btn sec" data-decidir="${esc(x.id)}:manter" aria-label="${esc(t('app.adm.r_manter_aria', { titulo: x.titulo }))}">${esc(t('app.adm.r_manter'))}</button><button class="btn" data-decidir="${esc(x.id)}:mudar" aria-label="${esc(t('app.adm.r_mudei_aria', { titulo: x.titulo }))}">${esc(t('app.adm.r_mudei'))}</button></td></tr>`).join('');
+  return `${titulo}${linhas ? `<p class="fraco intro">${esc(t('app.adm.r_intro'))}</p>` : ''}
     <p class="aviso" role="status" aria-live="polite">${esc(R.aviso)}</p>
-    <div class="cartao rolagem"><table><thead><tr><th>${esc(t('app.adm.r_h_tipo'))}</th><th>${esc(t('app.adm.pa_h_obra'))}</th><th>${esc(t('app.adm.r_h_pais'))}</th><th>${esc(t('app.adm.r_h_pedido'))}</th><th>${esc(t('app.adm.r_h_decisao'))}</th></tr></thead>
-    <tbody>${linhas || `<tr><td colspan="5" class="fraco">${esc(t('app.adm.r_nenhum'))}</td></tr>`}</tbody></table></div></section>`;
+    ${linhas ? `<div class="cartao rolagem"><table class="empilha"><thead><tr>${cab.map((c, k) => `<th${k === 4 ? ' class="num"' : ''}>${esc(c)}</th>`).join('')}</tr></thead><tbody>${linhas}</tbody></table></div>` : vazio(t('app.adm.r_nenhum'))}</section>`;
 }
 export function desenharRevisoes(acesso, naoDono) {
   const raiz = document.getElementById('revisao-raiz'); if (!raiz) return;

@@ -1,27 +1,27 @@
 // FlipKin · painel do administrador (#652). Página só do dono: o servidor confere o e-mail (ação `admin`); aqui só desenha.
 // Usa a mesma sessão do app (entrar no app primeiro). Atualiza sozinho: ping a cada 10 s, o painel a cada 60 s.
-import { icoSecao } from './admin_icones.mjs?v=6ac30e3';
-import * as C from './conta.js?v=6ac30e3';
-import { painelAdmin, convitesAdmin, BANCOS } from './banco.js?v=6ac30e3';
-import { carregarTextos, t, linguaAtual } from './textos.js?v=6ac30e3';
-import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=6ac30e3';
-import { dataCurta } from './convites_vis.mjs?v=6ac30e3';
-import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=6ac30e3';
-import { CODIGOS_PAIS } from './paises.mjs?v=6ac30e3';
-import { TELAS } from './ajuda.mjs?v=6ac30e3';
-import { carregarRevisoes } from './admin_revisao.js?v=6ac30e3';
-import { carregarDenuncias } from './admin_denuncias.js?v=6ac30e3';
-import { E as ENV, celula as celulaEnvio, abrir as abrirEnvio, carregarBloqueados, desenharEnvio, nomeDe } from './admin_envio.js?v=6ac30e3';
-import { usoActions } from './admin_actions.mjs?v=6ac30e3';
-import { logoHtml } from '../marca/logo.mjs?v=6ac30e3';
-import { secaoMarcaAdmin, copiarTexto } from './admin_presskit.mjs?v=6ac30e3';
-import { montarEstudioERelease } from './admin_estudio.mjs?v=6ac30e3';
+import { icoSecao, icoSeta } from './admin_icones.mjs?v=772c5d1';
+import * as C from './conta.js?v=772c5d1';
+import { painelAdmin, convitesAdmin, BANCOS } from './banco.js?v=772c5d1';
+import { carregarTextos, t, linguaAtual } from './textos.js?v=772c5d1';
+import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=772c5d1';
+import { dataCurta } from './convites_vis.mjs?v=772c5d1';
+import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS, grupo, kpi, kpiEstado, listaBarras } from './admin_vis.mjs?v=772c5d1';
+import { CODIGOS_PAIS } from './paises.mjs?v=772c5d1';
+import { TELAS } from './ajuda.mjs?v=772c5d1';
+import { carregarRevisoes, desenharRevisoes } from './admin_revisao.js?v=772c5d1';
+import { carregarDenuncias, desenharDenuncias } from './admin_denuncias.js?v=772c5d1';
+import { E as ENV, celula as celulaEnvio, abrir as abrirEnvio, carregarBloqueados, desenharEnvio, nomeDe } from './admin_envio.js?v=772c5d1';
+import { usoActions } from './admin_actions.mjs?v=772c5d1';
+import { logoHtml } from '../marca/logo.mjs?v=772c5d1';
+import { secaoMarcaAdmin, copiarTexto } from './admin_presskit.mjs?v=772c5d1';
+import { montarEstudioERelease } from './admin_estudio.mjs?v=772c5d1';
 
 const $ = (s) => document.querySelector(s);
 $('#marca-logo').innerHTML = logoHtml('sem_lema', { lado: true });   // a mesma logo do app (#1066): nome inclinado e quatro barras
 const acesso = C.lerSessao();   // só a sessão do login: a chave antiga do app não abre o painel (#2370)
 if (acesso && acesso.sessao) acesso.renovar = () => C.renovar(acesso);
-const estado = { pessoasAberta: false, painel: null, gasto: null, pings: [], servidorMs: [], redeMs: [], authMs: [], pessoas: null, pessoasErro: false, busca: '', pag: 0, erro: null,
+const estado = { pessoasAberta: false, trintaAberto: false, painel: null, gasto: null, pings: [], servidorMs: [], redeMs: [], authMs: [], pessoas: null, pessoasErro: false, busca: '', pag: 0, erro: null,
   pais: { busca: '', obras: null, escolha: {}, aviso: '', carregando: false } };   // país do autor (#816)
 const POR_PAGINA = 25;
 const cv = { itens: [], total: 0, carregando: true, erro: false, semPermissao: false, email: '', nome: '', enviando: false, confirmar: false, msg: null, dialogo: null, agindoId: null, ajuda: false };   // convites (#1048)
@@ -31,7 +31,6 @@ let pecasMod = null;   // o Estúdio de Criação (#1357) traz as letras em curv
 
 const chamar = (valor) => painelAdmin(acesso, valor);
 const semAcesso = (e) => !!(e && (e.codigo === 'acao' || e.status === 403));
-const kpi = (rot, n, sub = '') => `<div class="cartao kpi"><p class="rot">${esc(rot)}</p><p class="n">${esc(n)}</p><p class="sub">${esc(sub)}</p></div>`;
 
 const cauda = (v) => (v.length ? v[v.length - 1] : null);
 const resumo = (st) => (!st.n ? '' : st.p95 == null ? t('app.adm.r_max', { med: num(Math.round(st.mediana)), max: num(Math.round(st.max)), n: st.n }) : t('app.adm.r_p95', { med: num(Math.round(st.mediana)), p95: num(Math.round(st.p95)), n: st.n }));
@@ -39,64 +38,65 @@ function saude() {   // só o miolo: o ping redesenha este bloco sem mexer no re
   const u = cauda(estado.pings), bn = cauda(estado.servidorMs), rd = cauda(estado.redeMs), au = cauda(estado.authMs);
   const st = estadoPing(u, bn), p = estado.painel && estado.painel.banco;
   const f = (x) => (x == null || !Number.isFinite(x) ? '—' : `${num(Math.round(x))} ms`);
-  return `<h2>${icoSecao('saude')}${esc(t('app.adm.s_titulo'))}</h2><div class="grade">
-    <div class="cartao kpi"><p class="rot">${esc(t('app.adm.s_servidor'))}</p><p class="n"><span class="estado ${esc(st)}">${esc(ROTULO_ESTADO[st])}</span></p><p class="sub">${estado.erro ? esc(estado.erro) : esc(t('app.adm.s_medido'))}</p></div>
+  return `<h2>${icoSecao('saude')}${esc(t('app.adm.s_titulo'))}</h2><div class="malha faixas">
+    ${kpiEstado(t('app.adm.s_servidor'), st, estado.erro || t('app.adm.s_medido'))}
     ${kpi(t('app.adm.s_total'), f(u), resumo(estatPing(estado.pings)))}
+    <div class="cartao duplo com-linha"><p class="legenda">${esc(t('app.adm.s_grafico'))}</p>${linha(estado.pings)}</div>
     ${kpi(t('app.adm.s_rede'), f(rd), resumo(estatPing(estado.redeMs)) || t('app.adm.s_rede_sub'))}
     ${kpi(t('app.adm.s_funcao'), f(au), resumo(estatPing(estado.authMs)) || t('app.adm.s_funcao_sub'))}
     ${kpi(t('app.adm.s_banco'), f(bn), resumo(estatPing(estado.servidorMs)) || t('app.adm.s_banco_sub'))}
-    ${kpi(t('app.adm.s_bd'), p ? `Postgres ${esc(p.versao)}` : '—', p ? t('app.adm.s_ligado', { quando: haQuanto(p.ligado_desde) }) : '')}
-  </div><div class="cartao" style="margin-top:12px"><p class="fraco" style="margin:0 0 4px">${esc(t('app.adm.s_grafico'))}</p>${linha(estado.pings)}</div>`;
+    ${kpi(t('app.adm.s_bd'), p ? `Postgres ${p.versao}` : '—', p ? t('app.adm.s_ligado', { quando: haQuanto(p.ligado_desde) }) : '', 'texto')}
+  </div>`;
 }
 function visaoGeral(p) {
-  const pe = p.pessoas, at = p.atividade;
-  return `<section><h2>${icoSecao('visao')}${esc(t('app.adm.v_pessoas'))}</h2><div class="grade">
+  const pe = p.pessoas, at = p.atividade, cs = p.consentimentos || {};
+  return `<section><h2>${icoSecao('visao')}${esc(t('app.adm.v_pessoas'))}</h2><div class="malha faixas">
     ${kpi(t('app.adm.k_cadastradas'), num(pe.total), t('app.adm.k_cadastradas_sub', { hoje: num(pe.novas_hoje), d7: num(pe.novas_7d), d30: num(pe.novas_30d) }))}
+    ${kpi(t('app.adm.k_espera'), num(p.lista_espera.total), t('app.adm.k_espera_sub', { n: num(p.lista_espera.novos_7d) }))}
+    ${kpi(t('app.adm.k_telegram'), pct(pe.com_telegram, pe.total), t('app.adm.k_telegram_sub', { n: num(pe.com_telegram) }))}
+    ${kpi(t('app.adm.k_menores'), num(pe.menores), t('app.adm.k_menores_sub'))}
     ${kpi(t('app.adm.k_leram_hoje'), num(at.leu_hoje), t('app.adm.k_leram_hoje_sub', { d7: num(at.leu_7d), d30: num(at.leu_30d) }))}
     ${kpi(t('app.adm.k_entraram'), num(at.entrou_24h), t('app.adm.k_entraram_sub', { d7: num(at.entrou_7d), d30: num(at.entrou_30d) }))}
     ${kpi(t('app.adm.k_adesao'), pct(at.leu_7d, pe.total), t('app.adm.k_adesao_sub', { a: num(at.leu_7d), b: num(pe.total) }))}
     ${kpi(t('app.adm.k_fixacao'), pct(at.leu_hoje, at.leu_30d), t('app.adm.k_fixacao_sub'))}
-    ${kpi(t('app.adm.k_paginas'), num(at.paginas_7d), t('app.adm.k_paginas_sub', { n: num(at.leituras_7d) }))}
-    ${kpi(t('app.adm.k_telegram'), pct(pe.com_telegram, pe.total), t('app.adm.k_telegram_sub', { n: num(pe.com_telegram) }))}
-    ${kpi(t('app.adm.k_menores'), num(pe.menores), t('app.adm.k_menores_sub'))}
   </div></section>
-  <section><h2>${esc(t('app.adm.v_30'))}</h2><details class="mais"><summary class="btn sec">${esc(t('convites_admin.ver_mais'))}</summary><div class="grade larga">
-    <div class="cartao"><p class="fraco" style="margin:0">${esc(t('app.adm.g_cadastros_dia'))}</p>${barras(p.serie_30d, 'cadastros', { rotulo: t('app.adm.u_cadastros') })}${tabelaSerie(p.serie_30d, [['cadastros', t('app.adm.c_cadastros')], ['leram', t('app.adm.c_leram')], ['leituras', t('app.adm.c_registros')], ['paginas', t('app.adm.c_paginas')]])}</div>
-    <div class="cartao"><p class="fraco" style="margin:0">${esc(t('app.adm.g_leram_dia'))}</p>${barras(p.serie_30d, 'leram', { cor: 'var(--lc)', rotulo: t('app.adm.u_pessoas') })}</div>
-    <div class="cartao"><p class="fraco" style="margin:0">${esc(t('app.adm.g_paginas_dia'))}</p>${barras(p.serie_30d, 'paginas', { cor: 'var(--az)', rotulo: t('app.adm.u_paginas') })}</div></div></details></section>
-  <section><h2>${esc(t('app.adm.v_habito'))}</h2><div class="grade larga"><div class="cartao"><p class="fraco" style="margin:0 0 6px">${esc(t('app.adm.v_funil_leg'))}</p>${funil(p.funil)}</div>
-    <div class="cartao"><p class="fraco" style="margin:0 0 6px">${esc(t('app.adm.v_ret_leg'))}</p>${coortes(p.coortes)}</div></div></section>`;
+  <section><h2>${icoSecao('habito')}${esc(t('app.adm.v_habito'))}</h2><div class="malha">
+    <div class="cartao meio"><p class="legenda">${esc(t('app.adm.v_funil_leg'))}</p>${listaBarras(funil(p.funil))}</div>
+    <div class="cartao meio"><p class="legenda">${esc(t('app.adm.u_linguas'))}</p>${listaBarras(hbarras([{ rotulo: 'Português', valor: pe.pt }, { rotulo: 'English', valor: pe.en }, { rotulo: 'Español', valor: pe.es }, { rotulo: t('app.adm.u_voz'), valor: cs.voz || 0 }, { rotulo: t('app.adm.u_ia'), valor: cs.ia || 0 }, { rotulo: t('app.adm.u_memoria'), valor: cs.memoria || 0 }], { cor: 'var(--lc)' }), { fioApos: 3 })}</div>
+    <div class="cartao cheio"><p class="legenda" style="margin-bottom:6px">${esc(t('app.adm.v_ret_leg'))}</p>${coortes(p.coortes)}</div>
+  </div></section>
+  <section><details class="mais" id="trinta"${estado.trintaAberto ? ' open' : ''}><summary id="trinta-abrir"><h2>${icoSecao('trinta')}${esc(t('app.adm.v_30'))}</h2><span class="gaveta-acao"><span class="se-fechada">${esc(t('convites_admin.ver_mais'))}</span><span class="se-aberta">${esc(t('console.esconder'))}</span>${icoSeta()}</span></summary><div class="malha">
+    <div class="cartao terco"><p class="legenda">${esc(t('app.adm.g_cadastros_dia'))}</p>${barras(p.serie_30d, 'cadastros', { rotulo: t('app.adm.u_cadastros'), alta: true })}${tabelaSerie(p.serie_30d, [['cadastros', t('app.adm.c_cadastros')], ['leram', t('app.adm.c_leram')], ['leituras', t('app.adm.c_registros')], ['paginas', t('app.adm.c_paginas')]])}</div>
+    <div class="cartao terco"><p class="legenda">${esc(t('app.adm.g_leram_dia'))}</p>${barras(p.serie_30d, 'leram', { cor: 'var(--lc)', rotulo: t('app.adm.u_pessoas'), alta: true })}</div>
+    <div class="cartao terco"><p class="legenda">${esc(t('app.adm.g_paginas_dia'))}</p>${barras(p.serie_30d, 'paginas', { cor: 'var(--az)', rotulo: t('app.adm.u_paginas'), alta: true })}</div></div></details></section>`;
 }
 function uso(p) {
-  const c = p.conteudo, o = p.origem_leituras_30d || {}, cs = p.consentimentos || {}, pe = p.pessoas;
+  const c = p.conteudo, o = p.origem_leituras_30d || {}, at = p.atividade;
   const lista = Object.entries(o).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ rotulo: k, valor: v }));
-  return `<section><h2>${icoSecao('uso')}${esc(t('app.adm.u_titulo'))}</h2><div class="grade">
+  return `<section><h2>${icoSecao('uso')}${esc(t('app.adm.u_titulo'))}</h2><div class="malha faixas">
     ${kpi(t('app.adm.k_livros'), num(c.livros), t('app.adm.k_livros_sub', { n: num(c.obras) }))}${kpi(t('app.adm.k_roteiros'), num(c.roteiros), t('app.adm.k_roteiros_sub', { n: num(c.cartuchos_com_encarte) }))}
-    ${kpi(t('app.adm.k_registros'), num(c.leituras))}${kpi(t('app.adm.k_notas'), num(c.notas + c.citacoes), t('app.adm.k_notas_sub', { notas: num(c.notas), cit: num(c.citacoes), voz: num(c.notas_voz) }))}
-    ${kpi(t('app.adm.k_conquistas'), num(c.conquistas))}${kpi(t('app.adm.k_cartuchos'), num(c.cartuchos_enviados), t('app.adm.k_cartuchos_sub', { n: num(c.cartuchos_aceitos) }))}
-    ${kpi(t('app.adm.k_espera'), num(p.lista_espera.total), t('app.adm.k_espera_sub', { n: num(p.lista_espera.novos_7d) }))}
-  </div><div class="grade larga" style="margin-top:12px">
-    <div class="cartao"><p class="fraco" style="margin:0 0 6px">${esc(t('app.adm.u_origem'))}</p>${lista.length ? hbarras(lista) : `<p class="fraco">${esc(t('app.adm.u_sem_reg'))}</p>`}</div>
-    <div class="cartao"><p class="fraco" style="margin:0 0 6px">${esc(t('app.adm.u_linguas'))}</p>${hbarras([{ rotulo: 'Português', valor: pe.pt }, { rotulo: 'English', valor: pe.en }, { rotulo: 'Español', valor: pe.es }, { rotulo: t('app.adm.u_voz'), valor: cs.voz || 0 }, { rotulo: t('app.adm.u_ia'), valor: cs.ia || 0 }, { rotulo: t('app.adm.u_memoria'), valor: cs.memoria || 0 }], { cor: 'var(--lc)' })}</div></div></section>`;
+    ${kpi(t('app.adm.k_registros'), num(c.leituras))}${kpi(t('app.adm.k_paginas'), num(at.paginas_7d), t('app.adm.k_paginas_sub', { n: num(at.leituras_7d) }))}
+    ${kpi(t('app.adm.k_notas'), num(c.notas + c.citacoes), t('app.adm.k_notas_sub', { notas: num(c.notas), cit: num(c.citacoes), voz: num(c.notas_voz) }), 'k3 largo-cel')}
+    ${kpi(t('app.adm.k_conquistas'), num(c.conquistas), '', 'k3')}${kpi(t('app.adm.k_cartuchos'), num(c.cartuchos_enviados), t('app.adm.k_cartuchos_sub', { n: num(c.cartuchos_aceitos) }), 'k3')}
+    <div class="cartao cheio"><p class="legenda">${esc(t('app.adm.u_origem'))}</p>${lista.length ? listaBarras(hbarras(lista)) : `<p class="fraco sem-itens" style="margin-top:6px">${esc(t('app.adm.u_sem_reg'))}</p>`}</div></div></section>`;
 }
 function usoIa(p) {
   const ia = p.ia;
-  return `<section><h2>${icoSecao('ia')}${esc(t('app.adm.i_titulo'))}</h2><div class="grade larga"><div class="grade">${kpi(t('app.adm.i_custo'), reais(ia.custo_mes_centavos))}${kpi(t('app.adm.i_audios'), num(ia.audios_7d))}${kpi(t('app.adm.i_fotos'), num(ia.fotos_7d))}</div>
-    <div class="cartao"><p class="fraco" style="margin:0">${esc(t('app.adm.i_custo_dia'))}</p>${barras(ia.serie_14d, 'centavos', { cor: 'var(--coral)', rotulo: t('app.adm.u_centavos'), altura: 120 })}</div></div></section>`;
+  return `<section><h2>${icoSecao('ia')}${esc(t('app.adm.i_titulo'))}</h2><div class="malha">${kpi(t('app.adm.i_custo'), reais(ia.custo_mes_centavos), '', 'terco-tab largo-cel')}${kpi(t('app.adm.i_audios'), num(ia.audios_7d), '', 'terco-tab')}${kpi(t('app.adm.i_fotos'), num(ia.fotos_7d), '', 'terco-tab')}
+    <div class="cartao cheio-tab"><p class="legenda">${esc(t('app.adm.i_custo_dia'))}</p>${barras(ia.serie_14d, 'centavos', { cor: 'var(--coral)', rotulo: t('app.adm.u_centavos') })}</div></div></section>`;
 }
 function usoBanco(p) {
   const bc = p.banco;
-  return `  <section><h2>${icoSecao('banco')}${esc(t('app.adm.s_bd'))}</h2><div class="grade">
-    ${kpi(t('app.adm.b_tamanho'), bytes(bc.tamanho_bytes))}${kpi(t('app.adm.b_conexoes'), `${num(bc.conexoes)} / ${num(bc.conexoes_max)}`, t('app.adm.b_do_limite', { pct: pct(bc.conexoes, bc.conexoes_max) }))}${kpi(t('app.adm.b_cache'), bc.cache_hit == null ? '—' : String(bc.cache_hit).replace('.', ',') + '%', t('app.adm.b_cache_sub'))}${kpi(t('app.adm.b_ligado_desde'), dataHora(bc.ligado_desde), haQuanto(bc.ligado_desde))}</div>
-    <div class="cartao" style="margin-top:12px"><p class="fraco" style="margin:0 0 6px">${esc(t('app.adm.b_tabelas'))}</p>${hbarras(bc.maiores_tabelas.map((tb) => ({ rotulo: tb.tabela, valor: tb.bytes, texto: t('app.adm.b_linhas', { tam: bytes(tb.bytes), n: num(tb.linhas) }) })), { cor: 'var(--az)' })}</div></section>`;
+  return `<section><h2>${icoSecao('banco')}${esc(t('app.adm.s_bd'))}</h2><div class="malha faixas">
+    ${kpi(t('app.adm.b_tamanho'), bytes(bc.tamanho_bytes))}${kpi(t('app.adm.b_conexoes'), `${num(bc.conexoes)} / ${num(bc.conexoes_max)}`, t('app.adm.b_do_limite', { pct: pct(bc.conexoes, bc.conexoes_max) }))}${kpi(t('app.adm.b_cache'), bc.cache_hit == null ? '—' : String(bc.cache_hit).replace('.', ',') + '%', t('app.adm.b_cache_sub'))}${kpi(t('app.adm.b_ligado_desde'), dataHora(bc.ligado_desde), haQuanto(bc.ligado_desde), 'texto')}
+    <div class="cartao cheio"><p class="legenda">${esc(t('app.adm.b_tabelas'))}</p>${listaBarras(hbarras(bc.maiores_tabelas.map((tb) => ({ rotulo: tb.tabela, valor: tb.bytes, texto: t('app.adm.b_linhas', { tam: bytes(tb.bytes), n: num(tb.linhas) }) })), { cor: 'var(--az)' }), { duas: true })}</div></div></section>`;
 }
 function hoje() {   // só junta o que já existe: fila, convites, cadastros de 7 dias e o estado do banco
   const p = estado.painel, st = estadoPing(cauda(estado.pings), cauda(estado.servidorMs));
   const n = (x, ok) => (ok ? num(x) : '—');
-  return `<section id="hoje"><h2>${icoSecao('hoje')}${esc(t('app.adm.h_titulo'))}</h2><div class="grade">
+  return `<section id="hoje">${grupo(t('app.adm.h_titulo'))}<div class="malha faixas">
     ${kpi(t('app.adm.h_fila'), n(fl.total, !fl.carregando && !fl.erro))}${kpi(t('app.adm.h_convites'), n(cv.total, !cv.carregando && !cv.erro))}
-    ${kpi(t('app.adm.h_cadastros'), p ? num(p.pessoas.novas_7d) : '—')}
-    <div class="cartao kpi"><p class="rot">${esc(t('app.adm.h_banco'))}</p><p class="n"><span class="estado ${esc(st)}">${esc(ROTULO_ESTADO[st])}</span></p><p class="sub"></p></div>
+    ${kpi(t('app.adm.h_cadastros'), p ? num(p.pessoas.novas_7d) : '—')}${kpiEstado(t('app.adm.h_banco'), st)}
   </div></section>`;
 }
 function desenharHoje() { const e = $('#hoje-raiz'); if (e) e.innerHTML = hoje(); }
@@ -104,25 +104,31 @@ function pessoas() {
   const d = estado.pessoas, total = d ? d.total : 0, de = total ? estado.pag * POR_PAGINA + 1 : 0, ate = Math.min(total, (estado.pag + 1) * POR_PAGINA);
   const linhas = (d ? d.itens : []).map((x) => `<tr><td><b>${esc(x.nome || t('app.adm.p_sem_nome'))}</b>${x.apelido ? `<br><span class="fraco">@${esc(x.apelido)}</span>` : ''}${celulaEnvio(x)}</td><td>${esc(x.email || '—')}<br><span class="fraco">${esc(x.provedor || '')}</span></td>
     <td>${esc(dataHora(x.criado_em))}<br><span class="fraco">${esc(haQuanto(x.criado_em))}</span></td><td>${esc(dataHora(x.ultimo_acesso))}<br><span class="fraco">${esc(haQuanto(x.ultimo_acesso))}</span></td>
-    <td><span class="chip">${esc(String(x.lingua || '').toUpperCase())}</span></td><td class="num">${num(x.livros)}</td><td class="num">${num(x.roteiros)}</td><td class="num">${num(x.leituras)}</td><td>${esc(x.ultima_leitura || '—')}</td><td>${x.telegram ? esc(t('app.adm.p_sim')) : '—'}</td></tr>`).join('');
+    <td><span class="chip">${esc(String(x.lingua || '').toUpperCase())}</span></td><td class="num">${num(x.livros)}</td><td class="num">${num(x.roteiros)}</td><td class="num">${num(x.leituras)}</td><td>${esc(x.ultima_leitura ? String(x.ultima_leitura).replace(/^\d\d(\d\d)-(\d\d)-(\d\d).*/, '$3/$2/$1') : '—')}</td><td>${x.telegram ? esc(t('app.adm.p_sim')) : '—'}</td></tr>`).join('');
   const aberta = estado.pessoasAberta;
-  const botao = `<button type="button" class="btn sec" id="pessoas-abrir" aria-expanded="${aberta ? 'true' : 'false'}" aria-controls="pessoas-lista">${esc(t(aberta ? 'app.adm.p_fechar' : 'app.adm.p_abrir', { n: num(total) }))}</button>`;
-  if (!aberta) return `<section id="pessoas-sec"><h2>${icoSecao('pessoas')}${esc(t('app.adm.p_titulo'))}</h2>${botao}</section>`;
+  const cab = `<h2 class="gaveta"><button type="button" id="pessoas-abrir" aria-expanded="${aberta ? 'true' : 'false'}" aria-controls="pessoas-lista"><span>${icoSecao('pessoas')}${esc(t('app.adm.p_titulo'))}</span><span class="gaveta-acao">${esc(t(aberta ? 'app.adm.p_fechar' : 'app.adm.p_abrir', { n: num(total) }))}${icoSeta()}</span></button></h2>`;
+  if (!aberta) return `<section id="pessoas-sec">${cab}</section>`;
   const corpo = estado.pessoasErro
     ? `<div class="aviso erro" role="alert"><p>${esc(t('app.adm.p_erro'))}</p><button type="button" class="btn" id="pessoas-tentar">${esc(t('app.adm.p_tentar'))}</button></div>`
     : `<div class="rolagem"><table><thead><tr>${['pessoa', 'email', 'cadastro', 'acesso', 'lingua', 'livros', 'roteiros', 'leituras', 'ultima', 'telegram'].map((k) => `<th${['livros', 'roteiros', 'leituras'].includes(k) ? ' class="num"' : ''}>${esc(t('app.adm.p_h_' + k))}</th>`).join('')}</tr></thead>
     <tbody>${linhas || `<tr><td colspan="10" class="fraco">${esc(d ? t('app.adm.p_ninguem') : t('app.adm.carregando'))}</td></tr>`}</tbody></table></div>
     <div class="pag"><span class="fraco">${total ? esc(t('app.adm.p_faixa', { de: num(de), ate: num(ate), total: num(total) })) : ''}</span><button class="btn discreto" id="ant" ${estado.pag ? '' : 'disabled'}>${esc(t('app.adm.p_ant'))}</button><button class="btn discreto" id="prox" ${ate < total ? '' : 'disabled'}>${esc(t('app.adm.p_prox'))}</button></div>`;
-  return `<section id="pessoas-sec"><h2>${icoSecao('pessoas')}${esc(t('app.adm.p_titulo'))}</h2><p>${botao}</p><div class="cartao" id="pessoas-lista"><div class="busca"><input type="search" id="busca" placeholder="${esc(t('app.adm.p_busca'))}" value="${esc(estado.busca)}" aria-label="${esc(t('app.adm.p_busca_aria'))}"><button class="btn sec" id="baixar">${esc(t('app.adm.p_baixar'))}</button></div>${corpo}</div></section>`;
+  return `<section id="pessoas-sec">${cab}<div class="cartao" id="pessoas-lista"><div class="busca"><input type="search" id="busca" placeholder="${esc(t('app.adm.p_busca'))}" value="${esc(estado.busca)}" aria-label="${esc(t('app.adm.p_busca_aria'))}"><button class="btn sec" id="baixar">${esc(t('app.adm.p_baixar'))}</button></div>${corpo}</div></section>`;
 }
 function desenhar() {
   const alvo = $('#conteudo'), foco = document.activeElement && document.activeElement.id, pos = document.activeElement && document.activeElement.selectionStart;
   const p = estado.painel;
-  alvo.innerHTML = '<section id="saude"></section>' + (p ? usoBanco(p) + uso(p) + visaoGeral(p) + paisAutorSecao({ ...estado.pais, codigos: CODIGOS_PAIS }) + usoIa(p) + usoActions(estado.gasto, t, kpi, new Date(), estado.gastoErro) : (estado.erroPainel ? `<div class="aviso erro" role="alert"><p>${esc(t('app.adm.s_erro_painel'))}</p><button type="button" class="btn" id="painel-tentar">${esc(t('app.adm.p_tentar'))}</button></div>` : `<p class="aviso">${esc(t('app.adm.carregando_numeros'))}</p>`));
+  // #2454: país do autor fecha a Moderação; depois os grupos Sistema e uso e Usuários (os rótulos saem mesmo sem os números)
+  const falta = p ? '' : estado.erroPainel ? `<div class="aviso erro" role="alert"><p>${esc(t('app.adm.s_erro_painel'))}</p><button type="button" class="btn" id="painel-tentar">${esc(t('app.adm.p_tentar'))}</button></div>` : `<p class="aviso">${esc(t('app.adm.carregando_numeros'))}</p>`;
+  alvo.innerHTML = paisAutorSecao({ ...estado.pais, codigos: CODIGOS_PAIS })
+    + grupo(t('app.adm.grupo_sistema')) + '<section id="saude"></section>' + (p ? usoBanco(p) + usoIa(p) + usoActions(estado.gasto, t, kpi, new Date(), estado.gastoErro) + uso(p) : falta)
+    + grupo(t('app.adm.grupo_usuarios')) + (p ? visaoGeral(p) : '');
   const pr = $('#pessoas-raiz'); if (pr) pr.innerHTML = p ? pessoas() : '';
   if ($('#pessoas-abrir')) $('#pessoas-abrir').onclick = () => { estado.pessoasAberta = !estado.pessoasAberta; desenhar(); const b = $('#pessoas-abrir'); if (b) b.focus(); };
+  if ($('#trinta')) $('#trinta').ontoggle = (e) => { estado.trintaAberto = e.target.open; };   // continua aberta quando o painel se redesenha
   if (typeof desenharHoje === 'function') desenharHoje();   // #1641: o bloco Hoje acompanha os contadores
   desenharSaude();
+  if (foco === 'trinta-abrir') $('#trinta-abrir')?.focus();
   if (foco === 'busca' || foco === 'buscaObra') { const b = $('#' + foco); b.focus(); try { b.setSelectionRange(pos, pos); } catch (e) { /* campo sem seleção de texto: segue sem posicionar o cursor */ } }
   if ($('#busca')) { $('#busca').oninput = (e) => { clearTimeout(desenhar.t); desenhar.t = setTimeout(() => { estado.busca = e.target.value; estado.pag = 0; carregarPessoas(); }, 300); }; }
   if ($('#ant')) $('#ant').onclick = () => { estado.pag = Math.max(0, estado.pag - 1); carregarPessoas(); };
@@ -560,7 +566,13 @@ function textosDoHtml() {
   void BANCOS;
   const marca = $('#marca-logo'); marca.setAttribute('aria-label', t('app.geral.inicio')); marca.title = t('app.geral.inicio');
   ligarAjudaAdmin();
-  $('#atualizar').onclick = () => { if (abaAtual !== 'painel') return; ping(false); carregarPainel(); carregarPessoas(); carregarConvites(false); carregarFila(false); };
+  desenharRevisoes(acesso, naoDono); desenharDenuncias(acesso, naoDono);   // já nascem com "Carregando…": a página não pula quando a resposta chega
+  $('#atualizar').onclick = async () => {
+    const b = $('#atualizar'); if (abaAtual !== 'painel' || b.disabled) return;
+    b.disabled = true; b.setAttribute('aria-busy', 'true'); b.textContent = t('app.adm.atualizando');
+    try { await Promise.all([ping(false), carregarPainel(), carregarPessoas(), carregarConvites(false), carregarFila(false)]); }
+    finally { b.disabled = false; b.removeAttribute('aria-busy'); b.textContent = t('app.adm.atualizar'); if (document.activeElement === document.body) b.focus(); }
+  };
   const abaP = $('#aba-painel'), abaM = $('#aba-marca');
   if (abaP) abaP.onclick = () => { window.location.hash = '#painel'; trocarAba('painel'); };
   if (abaM) abaM.onclick = () => { window.location.hash = '#marca'; trocarAba('marca'); };

@@ -1,10 +1,11 @@
 // FlipKin · moderação: fila de denúncias de cartucho (Issue #1758). Bloco próprio (#denuncias-raiz), fora do redesenho do painel.
 // Decisões do dono: Ocultar (o remetente deixa de enviar aquele roteiro e os links param) ou Manter (encerra só aquela denúncia).
 // A meta de resposta (7 dias) é interna: aparece só aqui, nunca para quem denuncia.
-import { painelAdmin } from './banco.js?v=6ac30e3';
-import { esc, dataHora } from './admin_vis.mjs?v=6ac30e3';
-import { t } from './textos.js?v=6ac30e3';
-import { abrir as abrirEnvio, desenharEnvio, bloqueada } from './admin_envio.js?v=6ac30e3';
+import { painelAdmin } from './banco.js?v=772c5d1';
+import { esc, dataHora, vazio } from './admin_vis.mjs?v=772c5d1';
+import { icoSecao } from './admin_icones.mjs?v=772c5d1';
+import { t } from './textos.js?v=772c5d1';
+import { abrir as abrirEnvio, desenharEnvio, bloqueada } from './admin_envio.js?v=772c5d1';
 
 export const META_DIAS = 7;
 const MOTIVOS = ['direito_autoral', 'dados_pessoais', 'ofensivo', 'outro'];
@@ -26,15 +27,15 @@ function item(x) {
   const atrasada = Number(x.dias) >= META_DIAS, n = Number(x.outras) || 0, nome = titulo(x);
   const decidir = D.confirmando === x.id
     ? `<div class="aviso" role="group" aria-label="${esc(t('app.adm.den.confirmar_aria', { titulo: nome }))}"><p>${esc(t('app.adm.den.ocultar_confirma'))}</p>
-        <button class="btn" data-den="${esc(x.id)}:ocultar" ${D.fazendo ? 'disabled' : ''}>${esc(t('app.adm.den.ocultar'))}</button>
-        <button class="btn discreto" data-den-voltar="1">${esc(t('app.adm.den.voltar'))}</button></div>`
-    : `<button class="btn" data-den-pedir="${esc(x.id)}" aria-label="${esc(t('app.adm.den.ocultar_aria', { titulo: nome }))}">${esc(t('app.adm.den.ocultar'))}</button>
-       <button class="btn sec" data-den="${esc(x.id)}:descartar" ${D.fazendo ? 'disabled' : ''} aria-label="${esc(t('app.adm.den.manter_aria', { titulo: nome }))}">${esc(t('app.adm.den.manter'))}</button>`;
-  return `<article class="cartao"><h3>${esc(nome)}</h3>
+        <div class="linha"><button class="btn" data-den="${esc(x.id)}:ocultar" ${D.fazendo ? 'disabled' : ''}>${esc(t('app.adm.den.ocultar'))}</button>
+        <button class="btn discreto" data-den-voltar="1">${esc(t('app.adm.den.voltar'))}</button></div></div>`
+    : `<div class="linha"><button class="btn" data-den-pedir="${esc(x.id)}" aria-label="${esc(t('app.adm.den.ocultar_aria', { titulo: nome }))}">${esc(t('app.adm.den.ocultar'))}</button>
+       <button class="btn sec" data-den="${esc(x.id)}:descartar" ${D.fazendo ? 'disabled' : ''} aria-label="${esc(t('app.adm.den.manter_aria', { titulo: nome }))}">${esc(t('app.adm.den.manter'))}</button></div>`;
+  const chips = [n ? t('app.adm.den.contagem', { n: n + 1 }) : '', atrasada ? t('app.adm.den.passou_meta', { dias: META_DIAS }) : '', x.envio_bloqueado ? t('app.adm.den.envio_ja_bloqueado') : ''].filter(Boolean).map((c) => `<span class="chip">${esc(c)}</span>`).join(' ');
+  return `<article class="cartao den"><h3>${esc(nome)}</h3>
     <p class="fraco">${esc(t('app.adm.den.de', { nome: quem(x) }))} · ${esc(motivo(x.motivo))} · ${esc(dataHora(x.criado_em))}</p>
-    <p>${n ? `<span class="chip">${esc(t('app.adm.den.contagem', { n: n + 1 }))}</span> ` : ''}${atrasada ? `<span class="chip">${esc(t('app.adm.den.passou_meta', { dias: META_DIAS }))}</span>` : ''}${x.envio_bloqueado ? ` <span class="chip">${esc(t('app.adm.den.envio_ja_bloqueado'))}</span>` : ''}</p>
-    ${x.texto ? `<p>${esc(x.texto)}</p>` : ''}${amostra(x.amostra)}
-    <div class="linha">${decidir}</div></article>`;
+    ${chips ? `<p>${chips}</p>` : ''}${x.texto ? `<p>${esc(x.texto)}</p>` : ''}${amostra(x.amostra)}
+    ${decidir}</article>`;
 }
 
 // Depois de Ocultar: oferece a segunda etapa (bloquear os envios de quem enviou), a menos que a conta já esteja bloqueada ou removida.
@@ -44,10 +45,11 @@ function oferta() {
 }
 
 export function html() {
-  if (D.itens === null) return `<section><h2>${esc(t('app.adm.den.titulo'))}</h2><p class="fraco">${D.erro ? esc(D.erro) : esc(t('app.adm.carregando'))}</p></section>`;
-  return `<section><h2>${esc(t('app.adm.den.titulo'))}</h2><p class="fraco">${esc(t('app.adm.den.intro', { dias: META_DIAS }))}</p>
+  const cab = `<section><h2>${icoSecao('denuncias')}${esc(t('app.adm.den.titulo'))}</h2>`;
+  if (D.itens === null) return `${cab}${vazio(D.erro || t('app.adm.carregando'))}</section>`;
+  return `${cab}${D.itens.length ? `<p class="fraco intro">${esc(t('app.adm.den.intro', { dias: META_DIAS }))}</p>` : ''}
     <div class="aviso${D.aviso && D.aviso.erro ? ' erro' : ''}" role="status" aria-live="polite">${D.aviso ? `<b>${esc(D.aviso.titulo)}</b> ${esc(D.aviso.texto)}` : ''}${oferta()}</div>
-    ${D.itens.length ? D.itens.map(item).join('') : `<p class="fraco">${esc(t('app.adm.den.nenhuma'))}</p>`}</section>`;
+    ${D.itens.length ? `<div class="pilha">${D.itens.map(item).join('')}</div>` : vazio(t('app.adm.den.nenhuma'))}</section>`;
 }
 
 // Resultado de uma decisão: devolve o aviso a mostrar e se a denúncia sai da fila.

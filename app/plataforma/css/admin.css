@@ -32,7 +32,6 @@ h2{margin:0 0 10px;font:11px var(--pixel);letter-spacing:.16em;color:var(--lc);t
 .grade{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
 .grade.larga{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
 .bloco-raiz{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;min-width:0}.bloco-raiz[hidden]{display:none}
-@media (min-width:1400px){.bloco-par{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}}
 .cartao{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid var(--linha);border-radius:14px;padding:14px 16px;min-width:0}
 .kpi .rot{margin:0;font:9px var(--pixel);letter-spacing:.12em;color:var(--lc);text-transform:uppercase}
 .kpi .n{margin:4px 0 2px;font:30px/1.05 var(--titulo);font-variant-numeric:tabular-nums}.kpi .sub{margin:0;color:var(--apagado);font-size:12px}
@@ -113,9 +112,7 @@ input[aria-invalid=true]{border-color:var(--coral)}
 .preview-moldura svg{max-width:100%;max-height:480px;height:auto;display:block}
 .preview-acoes{display:flex;flex-wrap:wrap;gap:8px}
 .cartao.mini{background:rgba(255,255,255,.04);border:1px solid var(--linha);border-radius:10px;padding:12px}
-details.mais>summary{list-style:none;width:fit-content;margin-bottom:12px;min-height:48px}details.mais>summary::-webkit-details-marker{display:none}
-.bloco-par .cv-cab{display:none}.bloco-par .cv-acoes{flex-wrap:wrap;min-height:0}.bloco-par .cv-acoes:empty{display:none}.bloco-par .cv{grid-template-columns:1fr;gap:6px;margin-bottom:10px;border:1px solid var(--linha);border-radius:12px;padding:12px}
-.bloco-par .cv-c[data-rot]::before{content:attr(data-rot) ": ";font:9px var(--pixel);letter-spacing:.08em;color:var(--lc);text-transform:uppercase}   /* #1641: lado a lado, cada coluna é estreita: convites viram cartões */
+details.mais>summary{list-style:none}details.mais>summary::-webkit-details-marker{display:none}
 /* #1648: ícone de traço fino no título da seção (decorativo; mesmo tamanho e cor do texto) */
 .ico-sec{width:16px;height:16px;margin-right:8px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
 /* #1758: moderação em 300 px: botões com texto longo quebram linha e a nota ocupa a largura */
@@ -388,3 +385,163 @@ body.pecas-cheia .marca-topo-painel{display:none}
   .ed-livre .studio{display:flex;flex-direction:column}.ed-livre .stage{order:-1;position:sticky;top:58px;z-index:7;background:var(--noite);width:100%;box-sizing:border-box;padding:8px}.ed-livre .stage-head,.ed-livre .stage-foot{display:none}.ed-livre .canvas-box{min-height:0;padding:8px}.ed-livre .canvas-box canvas{max-height:32vh}.ed-livre .inspector{width:100%;box-sizing:border-box}.ed-livre .toolbar-right .primario{display:none}
 }
 @media (prefers-reduced-motion:reduce){.pecas *{transition:none!important}}
+
+/* Painel em quatro grupos e malha de 12 colunas (#2454). A aba Marca & Press Kit fica fora: o que é genérico só vale nas raízes do Painel. */
+/* Topo e ajuda alinhados à mesma coluna do conteúdo (a 2560 a logo deixava de conversar com a página) */
+.topo{padding-inline:max(clamp(12px,3vw,28px),calc(50% - 672px))}
+.ajuda-box{max-width:none;width:min(1344px,calc(100% - 2*clamp(12px,3vw,28px)));padding:12px 16px}
+
+/* Rótulo de grupo: Hoje, Moderação, Sistema e uso, Usuários. O fio fecha a largura na mesma linha do nome. */
+.grupo-t{display:flex;align-items:center;gap:14px;margin:18px 0 -8px;font:19px/1.2 var(--titulo);letter-spacing:0;text-transform:none;color:var(--tx)}
+.grupo-t::after{content:"";flex:1;height:1px;background:var(--linha)}
+#hoje .grupo-t{margin:0 0 14px}
+
+/* Região viva vazia e raiz vazia não ocupam espaço (continuam na árvore de acessibilidade) */
+#envio-raiz:empty{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.bloco-raiz:where(:not(#marca-raiz)) .aviso{padding:0;margin:0 0 10px;text-align:left}
+.bloco-raiz:where(:not(#marca-raiz)) .aviso:empty{margin:0}
+.bloco-raiz:where(:not(#marca-raiz)) .aviso.erro{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.bloco-raiz:where(:not(#marca-raiz)) .aviso p{margin:0}
+
+/* A malha: 12 colunas. Celular 2 por linha; de 760 em diante 4 por linha; uma sobra de 3 vira terços. Toda linha fecha. */
+.malha{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+.malha>*{grid-column:span 6;min-width:0}
+.malha>.cheio,.malha>.duplo,.malha>.meio,.malha>.terco,.malha>.largo-cel,.malha>.cheio-tab{grid-column:span 12}
+@media (min-width:760px){
+  .malha>*,.malha>.largo-cel{grid-column:span 3}
+  .malha>.k3,.malha>.terco-tab{grid-column:span 4}
+  .malha>.duplo,.malha>.terco{grid-column:span 6}
+  .malha>.terco:last-child:nth-child(odd),.malha>.cheio,.malha>.meio,.malha>.cheio-tab{grid-column:span 12}
+}
+@media (min-width:900px){.malha>.meio{grid-column:span 6}}
+@media (min-width:1100px){.malha>.terco,.malha>.terco:last-child:nth-child(odd){grid-column:span 4}.malha>.terco-tab,.malha>.cheio-tab{grid-column:span 3}}
+
+/* KPI: rótulo, número e detalhe sempre do alto. Numa linha de KPI os três dividem as mesmas faixas (subgrid):
+   se um rótulo quebra em duas linhas, os números da linha continuam na mesma altura. */
+@supports (grid-template-rows:subgrid){
+  .malha.faixas>*{grid-row:span 3}
+  .malha.faixas>.kpi{display:grid;grid-template-rows:subgrid;row-gap:0}
+}
+.kpi .rot{line-height:1.3}   /* a seta de "Rede (app ↔ servidor)" vem de outra fonte e empurrava o número 3 px */
+.kpi .n{font-size:clamp(22px,calc(9.5vw - 10px),30px);overflow-wrap:anywhere}   /* celular: 2 por linha */
+.kpi.largo-cel .n{font-size:30px}
+@media (min-width:760px){.kpi .n,.kpi.largo-cel .n{font-size:clamp(24px,calc(4.5vw - 8px),30px)}.kpi.k3 .n{font-size:30px}}
+.kpi .n.longo{font-size:clamp(18px,calc(7.6vw - 8px),24px)}   /* 10 caracteres ou mais (98.765.432, US$ 1.234,56): corpo menor em vez de quebrar */
+.kpi.largo-cel .n.longo{font-size:24px}
+@media (min-width:760px){.kpi .n.longo,.kpi.largo-cel .n.longo{font-size:clamp(19px,calc(3.6vw - 6.4px),24px)}.kpi.k3 .n.longo{font-size:24px}}
+/* valor que é texto (versão, data e hora): cabe numa linha só em qualquer largura */
+.kpi .n.texto{font-size:clamp(14px,calc(5.4vw - 4px),20px);line-height:1.25;margin:8px 0 4px}
+@media (min-width:760px){.kpi .n.texto{font-size:clamp(15px,calc(3vw - 7px),20px)}}
+
+/* Gráfico de barras em altura fixa: a largura do cartão não aumenta mais o texto nem a altura */
+.gbar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 6px;margin-top:8px}
+.gbar-max{grid-area:1/1;font-size:11px;line-height:1;color:var(--apagado);text-align:right}
+.gbar-cols{grid-area:1/2;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:2px;align-items:end;height:30px;border-bottom:1px solid rgba(255,255,255,.18)}
+.gbar.alta .gbar-cols{height:96px}
+@media (max-width:1099px){.cheio-tab .gbar-cols{height:48px}}
+.gbar-cols i{display:block;border-radius:2px 2px 0 0;background:var(--c,var(--am))}
+.gbar-eixo{grid-area:2/2;position:relative;height:14px;font-size:11px;line-height:14px;color:var(--apagado)}
+.gbar-eixo span{position:absolute;top:0}.gbar-eixo span:first-child{left:0}.gbar-eixo span:last-child{right:0}.gbar-eixo span:nth-child(2){transform:translateX(-50%)}
+/* Linha do ping: de 48 px para cima, ocupa a altura que os KPI da linha derem ao cartão */
+.cartao.com-linha{display:flex;flex-direction:column}
+.cartao.com-linha>p.fraco{flex:1;display:flex;align-items:center;margin:0!important}   /* "juntando as medidas": ocupa o lugar da linha */
+svg.graf.fixa{flex:1 1 48px;min-height:48px;height:48px;margin-top:6px}svg.graf.fixa *{vector-effect:non-scaling-stroke}
+.legenda{margin:0;color:var(--apagado);font-size:12px}
+@media (min-width:1100px){.terco>.legenda{min-height:35px}}   /* três cartões lado a lado: as barras começam na mesma altura */
+
+/* Barras horizontais: as linhas de uma lista dividem as mesmas colunas (subgrid). O trilho começa logo depois do maior
+   rótulo (até 210 px; mais que isso, quebra) e todos têm o mesmo comprimento. No celular o trilho ganha a linha de baixo. */
+.barras{display:grid;grid-template-columns:fit-content(210px) minmax(0,1fr) auto;gap:7px 10px;margin:7px 0 0}
+.barras .hbar{grid-column:1/-1;grid-template-columns:subgrid;margin:0}
+.barras .hbar>span:first-child{overflow-wrap:anywhere}
+.barras .hbar .v{text-align:right}
+.barras>.fio{grid-column:1/-1;width:100%;height:1px;margin:6px 0;border:0;background:var(--linha)}
+@media (max-width:599px){.barras{grid-template-columns:minmax(0,1fr) auto}.barras .hbar{row-gap:4px}.barras .hbar .trilho{grid-column:1/-1;grid-row:2}}
+/* Lista comprida (as 8 maiores tabelas): duas colunas na tela larga, cada uma com a sua régua */
+.barras .metade{display:contents}
+@media (min-width:1100px){.barras.duas{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}.barras.duas .metade{display:grid;grid-template-columns:fit-content(210px) minmax(0,1fr) auto;gap:7px 10px;align-content:start}}
+.heat th{white-space:normal}
+@media (max-width:599px){.heat th,.heat td{padding-left:6px;padding-right:6px}}
+/* Retenção na largura toda: as quatro semanas com a mesma largura, para o mapa de calor ler como mapa */
+@media (min-width:760px){.cheio .heat{table-layout:fixed}.cheio .heat th:first-child{width:16%}.cheio .heat th:nth-child(2){width:12%}}
+
+/* Gaveta: a seção que nasce fechada é uma barra inteira (título à esquerda, ação à direita), como o cabeçalho de um acordeão */
+.gaveta{margin:0}
+.gaveta>button,details.mais>summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;box-sizing:border-box;width:100%;min-height:48px;margin:0;padding:8px 16px;
+  border:1px solid var(--linha);border-radius:14px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.03));color:var(--lc);font:inherit;letter-spacing:inherit;text-transform:inherit;text-align:left;cursor:pointer}
+.gaveta>button:hover,details.mais>summary:hover{border-color:var(--lilas)}
+details.mais>summary:focus-visible{outline:2px solid var(--am);outline-offset:2px}
+details.mais>summary h2{margin:0}
+.gaveta-acao{display:inline-flex;align-items:center;margin-left:auto;color:var(--tx);font:12px/1.35 var(--pixel);letter-spacing:.04em;text-transform:uppercase}
+.seta{width:12px;height:12px;margin-left:8px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+details.mais[open] .seta,.gaveta>button[aria-expanded=true] .seta{transform:rotate(180deg)}
+details.mais:not([open]) .se-aberta,details.mais[open] .se-fechada{display:none}
+details.mais[open]>summary,.gaveta:not(:last-child){margin-bottom:12px}
+
+/* Textos de apoio e vazios */
+.intro{margin:0 0 10px;max-width:120ch;text-wrap:pretty}
+.sem-itens{margin:0}
+.pilha{display:grid;gap:12px}
+
+/* Moderação */
+td.acoes{width:1%;white-space:nowrap;text-align:right}
+td.acoes .btn+.btn{margin-left:8px}
+.den{display:grid;gap:8px}
+.den>*{margin:0}
+.den h3{font-size:15px}
+.den .linha{display:flex;flex-wrap:wrap;gap:10px;margin-top:2px}
+#denuncias-raiz .den .btn{margin:0}
+.den .aviso{padding:10px 12px;margin:0;border-radius:10px;border:1px solid var(--linha);background:rgba(143,130,255,.12)}
+.den .aviso .linha{margin-top:10px}
+.den blockquote{margin:8px 0 0;padding:8px 12px;border-left:3px solid var(--lilas);background:rgba(0,0,0,.18);border-radius:0 8px 8px 0}
+.den blockquote p{margin:0}.den details ul{margin:8px 0 0;padding-left:18px}
+.pais{display:grid;gap:10px 24px}
+.pais>*{margin:0;min-width:0}
+.pais .busca{margin:0}
+@media (min-width:1100px){.pais{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.pais .intro{grid-row:span 2}.pais .rolagem,.pais .aviso{grid-column:1/-1}}
+.pais select{min-height:44px;width:230px;max-width:100%;padding:0 34px 0 12px;border-radius:10px;border:2px solid var(--lc);color:var(--tx);font:14px var(--corpo);appearance:none;color-scheme:dark;
+  background:rgba(0,0,0,.25) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23c9c2ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2.5 4.5 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E") no-repeat right 12px center/12px}
+:where(.bloco-raiz:not(#marca-raiz)) input[type=search],:where(.bloco-raiz:not(#marca-raiz)) input[type=email],:where(.bloco-raiz:not(#marca-raiz)) input[type=text]{min-height:44px}
+#envio-raiz .aviso[role=group]{padding:14px 16px;border-radius:14px;border:1px solid var(--linha);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.03))}
+
+/* No celular, tabela com decisão na última coluna vira lista: o botão não fica mais fora da tela */
+@media (max-width:599px){
+  .empilha thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .empilha,.empilha tbody,.empilha tr,.empilha td{display:block;width:auto}
+  .empilha tr{padding:12px 0;border-bottom:1px solid var(--linha)}.empilha tr:first-child{padding-top:0}.empilha tr:last-child{padding-bottom:0;border-bottom:0}
+  .empilha td{padding:2px 0;border:0;text-align:left}
+  .empilha td[data-rot]::before{content:attr(data-rot) ": ";font:9px var(--pixel);letter-spacing:.08em;color:var(--lc);text-transform:uppercase}
+  .empilha td.acoes{display:flex;flex-wrap:wrap;gap:8px;padding-top:8px;white-space:normal}
+  .empilha td.acoes .btn+.btn{margin-left:0}
+  .empilha select{width:100%}
+}
+
+/* Último item da página: Aguardando liberação e Convites, um embaixo do outro em toda largura */
+#fila .cv{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 12px;margin:0;padding:10px 0;border:0;border-bottom:1px solid var(--linha);border-radius:0}
+#fila .cv:first-child{padding-top:0}#fila .cv:last-child{padding-bottom:0;border-bottom:0}
+#fila .cv-acoes{min-height:0;gap:8px}
+#fila .pag,#convites .pag{margin-top:12px}
+#fl-msg:not(:empty){margin-bottom:10px}#fl-msg p{margin:0}
+@media (max-width:599px){#fila .cv{grid-template-columns:minmax(0,1fr)}}
+.cv-form label{align-content:start}
+@media (min-width:960px){
+  .cv-form{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;grid-template-rows:auto auto auto;gap:4px 12px}
+  .cv-form label{grid-row:1/span 3;grid-template-rows:subgrid;gap:4px}
+  .cv-form label:nth-of-type(2){grid-column:2}
+  .cv-form .cv-botoes{grid-area:2/3;align-self:center;flex-wrap:nowrap}
+  .cv-form #cv-msg{grid-column:1/-1}
+  .cv-form input{min-height:48px}
+}
+#cv-msg:empty{display:none}
+#convites .cartao+.cartao{margin-top:12px}
+.cv-acoes{gap:8px}
+@media (min-width:961px){#convites .cv:last-child{border-bottom:0}#convites .cv-acoes{justify-content:flex-end}#convites .cv-cab>span:last-child{text-align:right}}
+@media (min-width:600px) and (max-width:960px){
+  #convites .cv{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 12px}
+  #convites .cv:last-child{margin-bottom:0}
+  #convites .cv-quem{grid-column:1/3;grid-row:1}
+  #convites .cv-acoes{grid-column:3/-1;grid-row:1;justify-content:flex-end}
+  #convites .cv-c[data-rot]{grid-row:2}
+  #convites .cv-c[data-rot]::before{content:attr(data-rot);display:block;margin-bottom:2px}
+}
+@media (max-width:599px){#convites .cv:last-child{margin-bottom:0}}
