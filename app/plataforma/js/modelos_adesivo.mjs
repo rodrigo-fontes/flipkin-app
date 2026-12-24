@@ -1,5 +1,5 @@
 // FlipKin · 7 modelos de adesivo (#1357). Sangria de 3 mm em todos; os que não são retângulo trazem a faca de corte à parte.
-import { C, campo, circulo, retangulo } from './modelos_base.mjs?v=52a6648';
+import { C, campo, circulo, retangulo } from './modelos_base.mjs?v=7bb5e03';
 
 const modelo = (id, nome, descricao, [largura, altura, forma], m) => ({
   id: `adesivo-${id}`, tipo: 'adesivo', nome, descricao, medidas: { unidade: 'mm', largura, altura, sangria: 3, forma }, lados: ['frente'], verniz: false, faca: !!m._faca, campos: m.extras, ...m,
