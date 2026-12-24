@@ -2,14 +2,14 @@
 // token de uso único no fragmento do endereço (#entrar=…), o app o troca por uma sessão (função `conta`) e a guarda só neste
 // aparelho. O bot e o app se ligam por um botão: o app pede um código curto (função `vinculo`) e abre o Telegram com ele.
 // Tudo aqui é puro: o `fetch` e o armazenamento entram como argumento, para testar sem rede.
-import { BANCOS } from './banco.js?v=eb5b560';
+import { BANCOS } from './banco.js?v=19566d4';
 
 const SESSAO = 'flipkin.sessao', QUAL = 'flipkin.banco', VINCULAR = 'flipkin.vincular';
 const LINGUAS = ['pt', 'en', 'es'];
 const baseDe = (banco) => (BANCOS[banco] || BANCOS.teste).replace(/\/plataforma$/, '');
 const erro = (codigo, status) => Object.assign(new Error('conta'), { codigo, status });
 
-// O que o endereço traz: o token do e-mail (#entrar=…&tipo=…&l=pt&b=teste) e o código do botão do bot (?vincular=…).
+// O que o endereço traz: o token do e-mail (#entrar=…&tipo=…&l=pt&b=teste) e o pedido do botão do bot (?vincular=…, que só abre a folha de conectar: #2363).
 export function lerLink(local = globalThis.location) {
   const r = { entrar: null, naoFui: null, vincularEmail: null, vincular: null, telegram: null, google: null, banco: null, cartucho: null };
   try {
@@ -72,7 +72,7 @@ export function guardarSessao(sessao, banco, armazem = globalThis.localStorage) 
 }
 export function esquecerSessao(armazem = globalThis.localStorage) { try { armazem.removeItem(SESSAO); } catch (e) { /* sem armazenamento: nada a apagar */ } }
 
-// O código do botão do bot espera a pessoa entrar: fica em localStorage com validade de 10 min (sobrevive a abrir o link de e-mail em outra aba, #2005).
+// O pedido do botão do bot espera a pessoa entrar: fica em localStorage com validade de 10 min (sobrevive a abrir o link de e-mail em outra aba, #2005).
 const VINCULAR_TTL_MS = 10 * 60 * 1000;
 const CARTUCHO_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 function extrairComValidade(bruto, regex, agora, ttlMs) {
@@ -262,5 +262,4 @@ export function abrirTelegram({ app, url }, { doc = globalThis.document, win = g
   return limpar;
 }
 export const telegramLigado = (acesso, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'vinculo', { acao: 'ligado' }, buscar, armazem).then((d) => d.ligado === true);
-export const entrarComCodigo = (acesso, codigo, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'vinculo', { acao: 'entrar', codigo }, buscar, armazem).then((d) => d.resultado);
 export const desligarTelegram = (acesso, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'vinculo', { acao: 'desligar' }, buscar, armazem).then(() => true);
