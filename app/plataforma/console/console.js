@@ -549,11 +549,11 @@ function somTV(liga) {                                            // o "tum" do 
 }
 function contarAcordar() {                                        // a fala do despertar (quando a animação e o servidor terminaram)
   if (esperandoAcordar || !resumoAcordar) return;
-  const r = resumoAcordar; resumoAcordar = null;
+  const r = resumoAcordar; resumoAcordar = null; desligouEm = 0; guarda.por('desligouEm', 0);
   evento = { tipo: 'feliz', q: 0, fim: 6 };
   const dias = r.dias || 0, pags = r.paginas || 0;
-  aviso(dias ? tr('Dormi ') + dias + (dias === 1 ? tr(' dia') : tr(' dias')) + (pags ? tr(' e você leu ') + pags + tr(' páginas! Que banquete!') : tr('. Que saudade das páginas!')) :
-    pags ? tr('Você leu ') + pags + tr(' páginas enquanto eu cochilava!') : tr('Voltei! Senti falta das páginas.'), 14);
+  aviso(dias ? tr('Fiquei desligado ') + dias + (dias === 1 ? tr(' dia') : tr(' dias')) + (pags ? tr(' e você leu ') + pags + tr(' páginas enquanto eu estava desligado.') : tr('. Que saudade das páginas!')) :
+    pags ? tr('Você leu ') + pags + tr(' páginas enquanto eu estava desligado!') : tr('Voltei! Senti falta das páginas.'), 14);
   if (r.fase && r.faseAntes && r.fase !== r.faseAntes) setTimeout(() => { try { evoluir(); } catch (e) { /* sem animação */ } }, 3500);
 }
 function aplicarLiga(animar) {
@@ -701,15 +701,20 @@ function trocarLiga() {
   if (tracaLigada) return perguntarDesliga();
   mudarLiga();
 }
+function lerDesligouEm() {
+  const b = typeof dados !== 'undefined' && dados && dados.desligouEm ? dados.desligouEm : null;
+  const n = b ? (typeof b === 'number' ? b : Date.parse(b)) : 0;
+  return (Number.isFinite(n) && n > 0 ? n : 0) || desligouEm;
+}
 async function mudarLiga() {
-  const liga = !tracaLigada, antes = desligouEm;
+  const liga = !tracaLigada, antes = lerDesligouEm();
   desligouAntes = antes;
   tracaLigada = liga;
-  if (!liga) { desligouEm = Date.now(); guarda.por('desligouEm', desligouEm); }
+  if (!liga) { desligouEm = Date.now(); guarda.por('desligouEm', desligouEm); if (typeof dados !== 'undefined' && dados) dados.desligouEm = null; }
   guarda.por('ligada', liga);
   aplicarLiga(true);
   // O app (a página que traz o console) acompanha o switch e grava no banco; o console sozinho guarda só no aparelho.
-  if (liga) { resumoAcordar = { dias: antes ? Math.round((Date.now() - antes) / 864e5) : 0 }; contarAcordar(); }
+  if (liga) { resumoAcordar = { dias: antes ? Math.max(0, Math.round((Date.now() - antes) / 864e5)) : 0 }; contarAcordar(); }
 }
 function apertar(b) {
   if (boot.ativo()) { if (b === 'B') boot.voltar(); else if (b === 'A') boot.pular(); return; }
