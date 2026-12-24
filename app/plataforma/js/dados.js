@@ -3,9 +3,9 @@
 // banco pela função `plataforma` (banco.js converte a resposta de estado_plataforma neste mesmo formato).
 // As funções são puras sobre o objeto de estado (E), para rodar igual no navegador e nos testes do Node.
 
-import * as EXEMPLO from './exemplo.mjs?v=ca2e11f';
-import { diaAntes } from './registro_dia.mjs?v=ca2e11f';
-import { corValida, normalizarCor } from './cor_citacao.mjs?v=ca2e11f';
+import * as EXEMPLO from './exemplo.mjs?v=b22deb7';
+import { diaAntes } from './registro_dia.mjs?v=b22deb7';
+import { corValida, normalizarCor } from './cor_citacao.mjs?v=b22deb7';
 
 const copia = (x) => JSON.parse(JSON.stringify(x));
 
