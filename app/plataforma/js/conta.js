@@ -2,7 +2,7 @@
 // token de uso único no fragmento do endereço (#entrar=…), o app o troca por uma sessão (função `conta`) e a guarda só neste
 // aparelho. O bot e o app se ligam por um botão: o app pede um código curto (função `vinculo`) e abre o Telegram com ele.
 // Tudo aqui é puro: o `fetch` e o armazenamento entram como argumento, para testar sem rede.
-import { BANCOS } from './banco.js?v=19566d4';
+import { BANCOS } from './banco.js?v=425bc57';
 
 const SESSAO = 'flipkin.sessao', QUAL = 'flipkin.banco', VINCULAR = 'flipkin.vincular';
 const LINGUAS = ['pt', 'en', 'es'];
@@ -39,7 +39,7 @@ export function lerLink(local = globalThis.location) {
     const bq = busca.get('b');
     if (BANCOS[bq]) r.banco = bq;
     const v = busca.get('vincular');
-    if (v && /^[0-9a-f]{24}$/i.test(v)) r.vincular = v.toLowerCase();
+    if (v && /^(1|[0-9a-f]{24})$/i.test(v)) r.vincular = v.toLowerCase();
   } catch (e) { /* endereço estranho: sem link */ }
   return r;
 }
@@ -84,7 +84,7 @@ function extrairComValidade(bruto, regex, agora, ttlMs) {
 }
 export function guardarVincular(codigo, armazem = globalThis.localStorage, agora = Date.now()) { try { armazem.setItem(VINCULAR, JSON.stringify({ v: codigo, ate: agora + VINCULAR_TTL_MS })); } catch (e) { /* sem armazenamento: a escolha vale só desta vez */ } }
 export function lerVincular(armazem = globalThis.localStorage, agora = Date.now()) {
-  try { const r = extrairComValidade(armazem.getItem(VINCULAR), /^[0-9a-f]{24}$/, agora, VINCULAR_TTL_MS); if (r.limpar) armazem.removeItem(VINCULAR); return r.valor; } catch (e) { return null; }
+  try { const r = extrairComValidade(armazem.getItem(VINCULAR), /^(1|[0-9a-f]{24})$/, agora, VINCULAR_TTL_MS); if (r.limpar) armazem.removeItem(VINCULAR); return r.valor; } catch (e) { return null; }
 }
 export function esquecerVincular(armazem = globalThis.localStorage) { try { armazem.removeItem(VINCULAR); } catch (e) { /* sem armazenamento: nada a apagar */ } }
 

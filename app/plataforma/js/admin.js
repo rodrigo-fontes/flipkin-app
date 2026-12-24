@@ -1,21 +1,21 @@
 // FlipKin · painel do administrador (#652). Página só do dono: o servidor confere o e-mail (ação `admin`); aqui só desenha.
 // Usa a mesma sessão do app (entrar no app primeiro). Atualiza sozinho: ping a cada 10 s, o painel a cada 60 s.
-import { icoSecao } from './admin_icones.mjs?v=19566d4';
-import * as C from './conta.js?v=19566d4';
-import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=19566d4';
-import { carregarTextos, t, linguaAtual } from './textos.js?v=19566d4';
-import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=19566d4';
-import { dataCurta } from './convites_vis.mjs?v=19566d4';
-import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=19566d4';
-import { CODIGOS_PAIS } from './paises.mjs?v=19566d4';
-import { TELAS } from './ajuda.mjs?v=19566d4';
-import { carregarRevisoes } from './admin_revisao.js?v=19566d4';
-import { carregarDenuncias } from './admin_denuncias.js?v=19566d4';
-import { E as ENV, celula as celulaEnvio, abrir as abrirEnvio, carregarBloqueados, desenharEnvio, nomeDe } from './admin_envio.js?v=19566d4';
-import { usoActions } from './admin_actions.mjs?v=19566d4';
-import { logoHtml } from '../marca/logo.mjs?v=19566d4';
-import { secaoMarcaAdmin, copiarTexto } from './admin_presskit.mjs?v=19566d4';
-import { montarEstudioERelease } from './admin_estudio.mjs?v=19566d4';
+import { icoSecao } from './admin_icones.mjs?v=425bc57';
+import * as C from './conta.js?v=425bc57';
+import { painelAdmin, convitesAdmin, lerChave, BANCOS } from './banco.js?v=425bc57';
+import { carregarTextos, t, linguaAtual } from './textos.js?v=425bc57';
+import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=425bc57';
+import { dataCurta } from './convites_vis.mjs?v=425bc57';
+import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS } from './admin_vis.mjs?v=425bc57';
+import { CODIGOS_PAIS } from './paises.mjs?v=425bc57';
+import { TELAS } from './ajuda.mjs?v=425bc57';
+import { carregarRevisoes } from './admin_revisao.js?v=425bc57';
+import { carregarDenuncias } from './admin_denuncias.js?v=425bc57';
+import { E as ENV, celula as celulaEnvio, abrir as abrirEnvio, carregarBloqueados, desenharEnvio, nomeDe } from './admin_envio.js?v=425bc57';
+import { usoActions } from './admin_actions.mjs?v=425bc57';
+import { logoHtml } from '../marca/logo.mjs?v=425bc57';
+import { secaoMarcaAdmin, copiarTexto } from './admin_presskit.mjs?v=425bc57';
+import { montarEstudioERelease } from './admin_estudio.mjs?v=425bc57';
 
 const $ = (s) => document.querySelector(s);
 $('#marca-logo').innerHTML = logoHtml('sem_lema', { lado: true });   // a mesma logo do app (#1066): nome inclinado e quatro barras
