@@ -1,7 +1,7 @@
 // FlipKin · citação por foto: a prévia do trecho com alças (Issue #1765, prévia aprovada). Monta o HTML e liga o arrasto.
 // O texto em destaque tem uma alça de início e uma de fim (alvo de 44 px); arrastar (ou as setas) move a ponta, palavra a palavra.
-import { t } from './textos.js?v=319ac94';
-import { esc } from './ui.js?v=319ac94';
+import { t } from './textos.js?v=a0db04c';
+import { esc } from './ui.js?v=a0db04c';
 // Sem importar o motor da leitura: este módulo carrega com as telas; a lógica (rascunho_foto.mjs) chega pronta em v e em RF.
 
 export function previaHtml(cf, v) {
