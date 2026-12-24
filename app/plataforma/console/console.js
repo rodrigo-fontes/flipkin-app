@@ -497,9 +497,11 @@ function passo() {                                     // relógio fixo: 2 quadr
 // para perto da cabeça da Traça, sem encostar nela.
 const cauda = document.getElementById('cauda'), caudaP = document.getElementById('caudaP');
 function posBalao() {
-  const on = balao.classList.contains('on');
-  cauda.classList.toggle('on', on);
-  if (!on) return;
+  if (!balao.classList.contains('on')) { cauda.classList.remove('on'); return; }
+  function ocultarRabicho() {
+    cauda.classList.remove('on');
+    caudaP.removeAttribute('d');
+  }
   const st = document.getElementById('stage').getBoundingClientRect(), c = cv.getBoundingClientRect();
   const b = boca && tela2 === null ? boca : [16, 12];
   const alvoX = c.left - st.left + (b[0] + OX + .5) * esc, alvoY = c.top - st.top + (b[1] - 9) * esc;   // acima das antenas, sem encostar
@@ -517,12 +519,17 @@ function posBalao() {
     top = Math.max(4, alvoY - h - Math.max(10, esc * 2));
     balao.style.left = left + 'px'; balao.style.top = top + 'px';
   }
+  // O console oculto não tem medidas. O próximo quadro recalcula o rabicho.
+  if (!(w > 0 && h > 0)) return ocultarRabicho();
   // Rabicho curto e discreto, como de HQ: sai da borda do oval e aponta para a Traça, sem encostar.
   const cx0 = left + w / 2, cy0 = top + h / 2, bx = cx0 + Math.max(-.32, Math.min(.32, (alvoX - cx0) / w)) * w;
   const base = cy0 + (h / 2) * Math.sqrt(Math.max(0, 1 - ((bx - cx0) / (w / 2)) ** 2)) - 3;
-  const dx = alvoX - bx, dy = Math.max(8, alvoY - base), len = Math.hypot(dx, dy), L = Math.min(len, Math.max(12, Math.min(18, esc * 3)));
+  const dx = alvoX - bx, dy = Math.max(8, alvoY - base), len = Math.hypot(dx, dy);
+  if (!Number.isFinite(len) || len <= 0) return ocultarRabicho();
+  const L = Math.min(len, Math.max(12, Math.min(18, esc * 3)));
   const tipX = bx + dx / len * L, tipY = base + dy / len * L, larg = 6;
   const cx = (bx + tipX) / 2 + 3 * Math.sign(dx || 1), cy = (base + tipY) / 2;
+  cauda.classList.add('on');
   caudaP.setAttribute('d', `M${bx - larg},${base} Q${cx - 2},${cy} ${tipX},${tipY} Q${cx + 2},${cy} ${bx + larg},${base}`);
 }
 
