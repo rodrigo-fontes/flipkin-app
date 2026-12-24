@@ -47,7 +47,7 @@ function texto(t, y, x, k = 1) {                     // k = 2: letras em dobro (
   [...t].forEach((c, n) => { const f = FONTE[c] || FONTE['?']; for (let i = 0; i < 15; i++) if (f[i] === '1') for (let a = 0; a < k; a++) for (let b = 0; b < k; b++) px(x + (n * 4 + i % 3) * k + a, y + ((i / 3) | 0) * k + b); });
 }
 const CORACAO = ['.#.#.', '#####', '#####', '.###.', '..#..'], CORACAO_V = ['.#.#.', '#.#.#', '#...#', '.#.#.', '..#..'];
-const CAVEIRA = ['.###.', '#.#.#', '#####', '.#.#.'], BOLINHA = ['.#.', '###', '.##'];
+const BOLINHA = ['.#.', '###', '.##'];
 const LIVRO = ['######', '#..#.#', '#..#.#', '#..#.#', '######'], ZZZ = ['###', '..#', '.#.', '###'];
 
 // ---------- as cinco fases ----------
@@ -272,7 +272,7 @@ function ctxAudio() {
 // Guarda no aparelho os últimos acontecimentos de som, microfone e conversa (sem endereço nem chave), para
 // colar no chat quando algo der errado: assim a correção vem de dados, não de palpite.
 // Versão do pet (maior.menor.correção, Issue #452): o número que a pessoa vê. Igual a VERSAO_PET em js/versoes.mjs (teste confere).
-const VERSAO_PET = '1.2.1';
+const VERSAO_PET = '1.2.2';
 const DIAG = (() => { try { return JSON.parse(localStorage.getItem('traca_diag') || '[]'); } catch (e) { return []; } })();
 function diag(ev, dados) {
   try {
@@ -365,7 +365,7 @@ function desenharTela() {
       px(x, 8 + y, k && (vis.has(k) || (k === casaK && tick % 2)) ? 1 : 2); }));
     texto(vis.size + '/' + (ps.length || 17), 26);
   }
-  if (t === 7) { const n = nivel(); texto(tr('ATENCAO'), 3); texto(tr(n === 'fome' ? 'FOME' : n === 'doente' ? 'DOENTE' : n === 'hiberna' ? 'SONO' : s.bolinhas ? 'SUJEIRA' : 'TUDO OK'), 14); if (s.bolinhas) texto(tr('LEIA!'), 24); }
+  if (t === 7) { const n = nivel(); texto(tr('ATENCAO'), 3); texto(tr(n === 'fome' ? 'FOME' : n === 'doente' ? 'SAUDE BAIXA' : n === 'hiberna' ? 'SONO' : s.bolinhas ? 'SUJEIRA' : 'TUDO OK'), 14); if (s.bolinhas) texto(tr('LEIA!'), 24); }
 }
 
 // ---------- a vida na tela ----------
@@ -407,7 +407,6 @@ function quadro() {
   if (modo === 'feliz') sprite(CORACAO, Math.min(26, frente(15, -10 + pulo)[0] - 2), 5 + pulo);
   if (modo === 'le' && larva) { const [bx, by] = frente(d > 0 ? 21 : 20, 0); sprite(q % 2 ? LIVRO : ['######', '#....#', '#.##.#', '#....#', '######'], d > 0 ? bx : bx - 5, by + 1); }
   if (modo === 'come' && larva) { const [bx, by] = frente(d > 0 ? 21 : 20, 2); const k = 3 - (evento.q % 4); for (let i = 0; i < k; i++) for (let j = 0; j < 4; j++) px(d > 0 ? bx + i : bx - i, by + j); }
-  if (n === 'doente') sprite(CAVEIRA, d > 0 ? 26 : 1, 6);
   boca = s.fase === 'larvinha' || s.fase === 'lagarta' ? frente(16, 4 + (modo === 'anda' && q % 2 ? 1 : 0)) : frente(10, 0);   // onde sai o balão
   if (n === 'fome' && q < 2) texto('?', 6, d > 0 ? Math.min(28, x + 22) : Math.max(0, x - 5));
   if (pensando && boca) { const k = tick % 4; for (let i = 0; i < k; i++) { px(boca[0] + 2 + i * 2, Math.max(1, boca[1] - 10)); } }   // "…" pensando
@@ -784,7 +783,7 @@ const emPais = (p) => {
 };
 
 // ---------- aba Ficha ----------
-const ESTADO = { bem: 'feliz', fome: 'com fome', doente: 'doente', hiberna: 'hibernando', dorme: 'dormindo' };
+const ESTADO = { bem: 'feliz', fome: 'com fome', doente: 'saúde baixa', hiberna: 'hibernando', dorme: 'dormindo' };
 const h4 = (n) => '♥'.repeat(n) + '♡'.repeat(4 - n);
 function painel() {
   const g = s.faixa ? s.faixa.graus : 0;                                   // listras (uma a cada 4% do roteiro)
@@ -1824,7 +1823,7 @@ function extrasCard() {
   const R = [[pl(pn.maiorSequencia, tr('dia'), tr('dias')), tr('maior sequência')], [rec.dia ? fmt(rec.dia.p) + tr(' págs.') : '—', tr('melhor dia')], [rec.semana ? fmt(rec.semana.p) + tr(' págs.') : '—', tr('melhor semana')]];
   document.getElementById('xRec').innerHTML = pn.maiorSequencia !== undefined ? `<h3>${esc_(tr('Recordes'))}</h3><div class="mini">${R.map(([a, b]) => `<div><b>${esc_(a)}</b><span>${esc_(b)}</span></div>`).join('')}</div>` : '';
   const L = d.livro || {};
-  document.getElementById('estadoLinha').textContent = [({ bem: '😊 ', fome: '🍽 ', doente: '🤒 ', hiberna: '💤 ', dorme: '😴 ' }[nivel()] || '') + tr(ESTADO[nivel()]), s.seq ? pl(s.seq, tr('dia seguido'), tr('dias seguidos')) : '', s.titulo ? tr('lendo ') + s.titulo + (L.pagina && L.paginas ? tr(' (p. ') + fmt(L.pagina) + tr(' de ') + fmt(L.paginas) + ')' : '') : ''].filter(Boolean).join(' · ');
+  document.getElementById('estadoLinha').textContent = [({ bem: '😊 ', fome: '🍽 ', doente: '📖 ', hiberna: '💤 ', dorme: '😴 ' }[nivel()] || '') + tr(ESTADO[nivel()]), s.seq ? pl(s.seq, tr('dia seguido'), tr('dias seguidos')) : '', s.titulo ? tr('lendo ') + s.titulo + (L.pagina && L.paginas ? tr(' (p. ') + fmt(L.pagina) + tr(' de ') + fmt(L.paginas) + ')' : '') : ''].filter(Boolean).join(' · ');
 }
 
 // ---------- aba Mapa ----------

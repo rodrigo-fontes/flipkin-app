@@ -5,4 +5,4 @@
 // o aviso de versão nova do console agora compara a VERSAO_PET.
 export const VERSAO_BOT = '5.0.1';
 export const VERSAO_APP = '1.15.1';
-export const VERSAO_PET = '1.2.1';
+export const VERSAO_PET = '1.2.2';
