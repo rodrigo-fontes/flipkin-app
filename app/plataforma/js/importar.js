@@ -28,20 +28,39 @@ const normaliza = (t) => sem(t).replace(/\s+/g, ' ');   // mesma comparação do
 // não desempata — sem autor não dá para dizer que é outro livro, que é o comportamento de antes.
 export const chave = (titulo, autor) => `${normaliza(titulo)}|${sem(autor)}`;
 
+// "Dom Casmurro (Série, #1)" → "Dom Casmurro": o Goodreads põe a série entre parênteses no título.
+const semVolume = (t) => String(t || '').replace(/\s*\([^()]*#\s*\d[^()]*\)\s*$/, '').replace(/\s+/g, ' ').trim();
+// O que identifica o volume no sufixo: o número inteiro, ou o texto inteiro quando não é um ("1.5", "1-3").
+const volumeDe = (t) => {
+  const m = String(t || '').match(/\([^()]*?#\s*(\d[^()]*?)\s*\)\s*$/);
+  return m ? (/^\d+$/.test(m[1]) ? String(Number(m[1])) : sem(m[1])) : null;
+};
+// Base + volume: duas edições do mesmo volume, com nomes de série diferentes, são o mesmo livro.
+const marca = (titulo, volume) => `${semVolume(titulo)}\u0000${volume}`;
+
 // Índice do que a pessoa já tem, para a prévia: todos os títulos, as chaves com autor e os títulos sem autor.
 export function indiceJaTem(livros) {
   const todos = new Set(), comAutor = new Set(), semAutor = new Set();
   for (const l of livros) {
-    const t = normaliza(l.titulo), a = sem(l.autor);
-    todos.add(t);
-    if (a) comAutor.add(`${t}|${a}`); else semAutor.add(t);
+    const a = sem(l.autor), v = volumeDe(l.titulo);
+    for (const titulo of v ? [l.titulo, marca(l.titulo, v)] : [l.titulo]) {
+      const t = normaliza(titulo);
+      todos.add(t);
+      if (a) comAutor.add(`${t}|${a}`); else semAutor.add(t);
+    }
   }
   return { todos, comAutor, semAutor };
 }
-export const jaTemNoIndice = (indice, titulo, autor) => {
+const temNoIndice = (indice, titulo, autor) => {
   const t = normaliza(titulo), a = sem(autor);
   return a ? (indice.comAutor.has(`${t}|${a}`) || indice.semAutor.has(t)) : indice.todos.has(t);
 };
+// `volume` vem no item que perdeu o sufixo; nos outros sai do próprio título (#2335). O volume 1 também casa com o
+// título sem sufixo. `unico` (a planilha só tem este volume da base) faz o mesmo para os outros números: importações
+// antigas tiravam o sufixo de qualquer volume (#2344).
+export const jaTemNoIndice = (indice, titulo, autor, volume = volumeDe(titulo), unico = false) =>
+  temNoIndice(indice, titulo, autor)
+  || (!!volume && (temNoIndice(indice, marca(titulo, volume), autor) || ((volume === '1' || unico) && temNoIndice(indice, semVolume(titulo), autor))));
 
 const COLUNAS = {
   titulo: ['title', 'titulo', 'livro', 'book'], autor: ['author', 'autor', 'autora', 'autor(a)', 'authors'],
@@ -59,8 +78,20 @@ export function lerData(x) {
 }
 function fechar(a, mes, d) { const t = new Date(Date.UTC(a, mes - 1, d)); return t.getUTCFullYear() === a && t.getUTCMonth() === mes - 1 && t.getUTCDate() === d ? t.toISOString().slice(0, 10) : null; }
 
-// "Dom Casmurro (Série, #1)" → "Dom Casmurro": o Goodreads põe a série entre parênteses no título.
-const limparTitulo = (t) => String(t || '').replace(/\s*\([^()]*#\s*\d[^()]*\)\s*$/, '').replace(/\s+/g, ' ').trim();
+// Páginas da planilha (#2335): aceita 240, 1.200, 240 p e 240,0. Negativo, intervalo, fração e ambíguo valem 0, marcados
+// para a prévia contar (o livro entra, mas o número não foi entendido).
+const UNIDADE_PAGINAS = /\s*(p|pp|pág|pág\.|págs|pags|pag|páginas|paginas|pages|pg|pgs)\.?$/i;
+export function lerPaginas(x) {
+  const v = String(x ?? '').trim().replace(UNIDADE_PAGINAS, '').trim();
+  if (v === '') return { paginas: 0, ambigua: false };
+  if (!/^\d[\d.,]*$/.test(v)) return { paginas: 0, ambigua: true };          // negativo (-12), intervalo (1-320), texto
+  let m;
+  if (/^\d+$/.test(v)) return { paginas: Number(v), ambigua: false };                 // 240
+  if ((m = v.match(/^(\d{1,3}(?:\.\d{3})+)(?:,0+)?$/))) return { paginas: Number(m[1].replace(/\./g, '')), ambigua: false };   // 1.200 e 1.200,0
+  if (/^\d+,\d{3}$/.test(v)) return { paginas: 0, ambigua: true };                    // 1,200: milhar (en) ou decimal (pt)
+  if ((m = v.match(/^(\d+)[.,]0+$/))) return { paginas: Number(m[1]), ambigua: false };   // 240,0 e 240.0: decimal só zero
+  return { paginas: 0, ambigua: true };                                               // 1.20, 12,5, 1.2.3
+}
 // O Goodreads escreve o ISBN assim: ="9788535914849". Não usamos, mas não deve virar lixo.
 
 // Devolve { fonte, itens: [{ titulo, autor, paginas, estado, dia }], ignorados, invalidos, repetidos, truncado, semEstado } ou { erro }.
@@ -72,25 +103,50 @@ export function lerPlanilha(texto, hoje) {
   if (col.titulo < 0) return { erro: 'sem_titulo' };
   const goodreads = cab.includes('exclusive shelf') && cab.includes('book id');
   const semEstado = col.estado < 0;
+  // #2335: só tiro "(Série, #1)" no Goodreads, e nunca quando a mesma base e autor tem dois volumes diferentes (ou o
+  // título também sem sufixo). Os outros números ficam no título mesmo sozinhos (#2344): a conta só guarda o título, e
+  // sem o número a série importada depois duplicaria este volume e não traria o 1. A conta olha a planilha inteira, em qualquer estante: mudar o livro de estante e
+  // importar de novo não pode mudar o título dos outros volumes.
+  // #2344: contagem e consulta usam o mesmo autor cortado em 120; sem isso a consulta não achava a base e estourava.
+  const autorDe = (x) => String(x || '').trim().slice(0, 120);
+  const bases = new Map();
+  if (goodreads) for (const l of linhas.slice(1)) {
+    const t0 = String(l[col.titulo] || '').replace(/\s+/g, ' ').trim();
+    const k = `${normaliza(semVolume(t0))}|${sem(autorDe(l[col.autor]))}`;
+    if (!bases.has(k)) bases.set(k, new Set());
+    bases.get(k).add(volumeDe(t0) || '');
+  }
+  const limparTitulo = (t, autor) => {
+    const v = String(t || '').replace(/\s+/g, ' ').trim();
+    if (!goodreads) return { titulo: v };
+    const b = semVolume(v), volume = volumeDe(v);
+    if (b === v || bases.get(`${normaliza(b)}|${sem(autor)}`)?.size !== 1) return { titulo: v };
+    return volume === '1' ? { titulo: b, volume } : { titulo: v, unico: true };
+  };
   const itens = [], vistos = new Set(), vistosSem = new Set(), vistosTodos = new Set(); let ignorados = 0, invalidos = 0, repetidos = 0, truncado = false;
   for (const l of linhas.slice(1)) {
-    const titulo = limparTitulo(l[col.titulo]);
+    const autor = autorDe(l[col.autor]);
+    const { titulo, volume, unico } = limparTitulo(l[col.titulo], autor);
     if (!titulo || titulo.length > 200) { invalidos++; continue; }
-    const autor = String(l[col.autor] || '').trim().slice(0, 120);
     const rotulo = semEstado ? '' : sem(l[col.estado]);
     const estado = semEstado ? null : LIDO.has(rotulo) ? 'lido' : QUERO.has(rotulo) ? 'quero' : null;
     if (!estado && !semEstado) { ignorados++; continue; }   // lendo agora, abandonado, estante própria...
     // Título + autor (Issue #2225): mesmo título de autores diferentes não é repetido; autor vazio de um dos lados decide pelo título.
-    const t = normaliza(titulo), a = sem(autor);
-    if (a ? (vistos.has(`${t}|${a}`) || vistosSem.has(t)) : vistosTodos.has(t)) { repetidos++; continue; }
-    const paginas = Math.max(0, parseInt(String(l[col.paginas] || '').replace(/\D/g, ''), 10) || 0);
+    const v = volume || volumeDe(titulo), a = sem(autor);
+    const nomes = (v ? [titulo, marca(titulo, v)] : [titulo]).map(normaliza);
+    if (nomes.some((t) => (a ? (vistos.has(`${t}|${a}`) || vistosSem.has(t)) : vistosTodos.has(t)))) { repetidos++; continue; }
+    const pg = lerPaginas(col.paginas >= 0 ? l[col.paginas] : '');
     let dia = col.dia >= 0 ? lerData(l[col.dia]) : null;
     if (dia && (dia > hoje || dia < '1900-01-01')) dia = null;
     if (estado === 'quero') dia = null;
-    if (paginas > 20000) { invalidos++; continue; }
+    if (pg.paginas > 20000) { invalidos++; continue; }
     if (itens.length >= LIMITE_LINHAS) { truncado = true; break; }
-    vistos.add(`${t}|${a}`); vistosTodos.add(t); if (!a) vistosSem.add(t);
-    itens.push(semEstado ? { titulo, autor, paginas, estado, dia, diaLido: dia } : { titulo, autor, paginas, estado, dia });
+    for (const t of nomes) { vistos.add(`${t}|${a}`); vistosTodos.add(t); if (!a) vistosSem.add(t); }
+    const item = semEstado ? { titulo, autor, paginas: pg.paginas, estado, dia, diaLido: dia } : { titulo, autor, paginas: pg.paginas, estado, dia };
+    if (pg.ambigua) item.paginasAmbigua = true;
+    if (volume) item.volume = volume;   // volume e unico são só para a prévia reconhecer o que já está na conta; não vão ao banco
+    if (unico) item.unico = true;
+    itens.push(item);
   }
   return { fonte: goodreads ? 'goodreads' : 'planilha', itens, ignorados, invalidos, repetidos, truncado, semEstado };
 }
@@ -104,8 +160,9 @@ export function aplicarEstado(lido, estado) {
 
 // Separa os que a pessoa já tem (o banco também não os toca) e conta o que vai entrar.
 export function previa(lido, indice) {
-  const novos = lido.itens.filter((i) => !jaTemNoIndice(indice, i.titulo, i.autor)), existentes = lido.itens.length - novos.length;
-  return { novos, existentes, semData: novos.filter((i) => i.estado === 'lido' && !i.dia).length, lidos: novos.filter((i) => i.estado === 'lido').length, quero: novos.filter((i) => i.estado === 'quero').length };
+  const novos = lido.itens.filter((i) => !jaTemNoIndice(indice, i.titulo, i.autor, i.volume, i.unico)), existentes = lido.itens.length - novos.length;
+  return { novos, existentes, semData: novos.filter((i) => i.estado === 'lido' && !i.dia).length, lidos: novos.filter((i) => i.estado === 'lido').length, quero: novos.filter((i) => i.estado === 'quero').length,
+    paginasAmbiguas: novos.filter((i) => i.paginasAmbigua).length };
 }
 export const emLotes = (itens, n = LOTE) => { const o = []; for (let i = 0; i < itens.length; i += n) o.push(itens.slice(i, i + n)); return o; };
 
