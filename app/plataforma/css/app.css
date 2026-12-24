@@ -2312,6 +2312,30 @@ li.feito>.wing-n{background:var(--vd);color:var(--noite)}
 /* Alvo de toque de 44 px (#1758): folha de denuncia e link Denunciar do cartucho recebido */
 .alvo44{min-height:44px}
 
+/* #2361 · Dispositivos FlipKin */
+.disp-tit{margin:0}
+.disp-ico{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.09)}
+.disp-ico svg{width:20px;height:20px;shape-rendering:crispEdges}
+.disp-ico.prod svg{width:32px;height:32px}
+.disp-lista>.aj-cab{margin-bottom:6px}
+.disp-ul{gap:0}
+.disp-ul>li+li{border-top:1px solid rgba(201,194,255,.14)}
+.disp-item summary{min-height:64px}
+.disp-item .aj-txt b,.disp-caminhos b{overflow-wrap:anywhere}
+.wing-pareamento .aj-instalar summary{padding-inline:0}
+.wing-pareamento .aj-instalar>p{padding-inline:0}
+.disp-acoes{display:grid;gap:12px;justify-items:start;padding:2px 0 14px 56px}
+.disp-item:has(.wing-aviso) .disp-acoes{padding-left:0}
+.disp-acoes .aj-botoes{margin:0}
+.disp-pe{margin-top:10px}
+.disp-onde{margin:2px 0;border-block:1px solid rgba(201,194,255,.14)}
+.disp-caminhos{list-style:none;margin:0;padding:4px 0 14px;display:grid;gap:14px}
+.disp-caminhos li{display:flex;gap:12px;align-items:center}
+.wing-grade>.fraco{padding:0 4px}
+@media(max-width:519px){.disp-pe .btn{flex:1}}
+@media(max-width:359px){#tela:has(.wing-pareamento) .topo{flex-wrap:wrap;row-gap:6px}#tela:has(.wing-pareamento) .topo .t{flex:1 0 100%}#tela:has(.wing-pareamento) .topo .acoes{margin-left:auto}}
+.wing-pareamento h2[tabindex="-1"]:focus{outline:none}
+
 /* FlipKin Reader · assinatura editorial e vínculo de livros. */
 /* #1990: o logo é uma assinatura discreta (altura fixa, nunca maior que o título da tela); a largura segue a proporção 528:80 do SVG. */
 .marca-reader { --reader-alt: clamp(32px, 9vw, 52px); display: block; box-sizing: border-box; height: var(--reader-alt); width: calc(var(--reader-alt) * 3.75); max-width: 100%; object-fit: contain; margin-bottom: 8px; }

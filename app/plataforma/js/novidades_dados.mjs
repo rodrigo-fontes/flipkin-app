@@ -16,9 +16,9 @@ export const NOVIDADES_ATUAL = {
     },
     {
       "area": "Aparelho",
-      "pt": "Precisa trocar ou desligar o aparelho da conta? Agora dá para desconectar o FlipKin Reader pelos Ajustes, com aviso e confirmação antes de substituir outro conectado.",
-      "en": "Need to switch or unlink your device? You can now disconnect your FlipKin Reader in Settings, with a clear notice and confirmation before replacing another connected one.",
-      "es": "¿Necesitas cambiar o desvincular tu dispositivo? Ahora puedes desconectar el FlipKin Reader en Ajustes, con aviso y confirmación antes de reemplazar otro conectado."
+      "pt": "Precisa trocar ou desligar o aparelho da conta? Agora dá para desconectar o FlipKin Reader pelos Ajustes, com aviso e confirmação. Os outros continuam na conta.",
+      "en": "Need to switch or unlink your device? You can now disconnect your FlipKin Reader in Settings, with a clear notice and confirmation. Your other devices stay on your account.",
+      "es": "¿Necesitas cambiar o desvincular tu dispositivo? Ahora puedes desconectar el FlipKin Reader en Ajustes, con aviso y confirmación. Los demás siguen en tu cuenta."
     },
     {
       "area": "Biblioteca",

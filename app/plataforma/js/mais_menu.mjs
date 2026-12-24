@@ -1,5 +1,5 @@
-import { t, num } from './textos.js?v=2ad1463';
-import { esc } from './ui.js?v=2ad1463';
+import { t, num } from './textos.js?v=a6abd67';
+import { esc } from './ui.js?v=a6abd67';
 
 function cartao({ destino, titulo, resumo, cor, icone, progresso = '', selo = '' }) {
   return `<div class="mais-cartao cartao${progresso ? ' mais-destaque' : ''}" style="--mais-cor:${esc(cor)}">
@@ -13,7 +13,7 @@ function cartao({ destino, titulo, resumo, cor, icone, progresso = '', selo = ''
   </div>`;
 }
 
-export function menuMais(E, web, icone) {
+export function menuMais(E, web, icone, comConta = false) {
   const total = E.conquistas.length;
   const ganhas = E.conquistas.filter((c) => c.ganha).length;
   const contagem = t('app.conquistas.de', { n: num(ganhas), total: num(total) });
@@ -35,6 +35,7 @@ export function menuMais(E, web, icone) {
         ${cartao({ destino: 'estatisticas', titulo: t('app.estatisticas.titulo'), resumo: t('app.mais.numeros'), cor: '#4fae32', icone, selo })}
       </div>
     </section>
+    ${comConta && !web ? cartao({ destino: 'aparelhos', titulo: t('app.pareamento.titulo'), resumo: t('app.mais.aparelhos'), cor: '#c9c2ff', icone }) : ''}
     <div class="mais-ajustes">
       <button type="button" class="btn sec" data-acao="sub" data-arg="ajustes">${esc(t('app.ajustes.titulo'))}</button>
       <button type="button" class="mais-ajuda" data-acao="ajuda" data-arg="x_ajustes" aria-label="${esc(t('app.ajuda.titulo_ajuda', { tela: t('app.ajustes.titulo') }))}"><span aria-hidden="true">?</span></button>
