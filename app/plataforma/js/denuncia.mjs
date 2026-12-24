@@ -1,7 +1,7 @@
 // FlipKin · denunciar um cartucho recebido (Issue #1758). A folha pede o motivo (lista fechada) e, só em "Outro", um texto de 1 a 280 caracteres.
 // Quem denuncia deixa de ver o cartucho; a decisão de Ocultar é do dono, no Painel. A tela não promete prazo nem diz se quem enviou é avisado.
-import { t } from './textos.js?v=4ed57b8';
-import { esc } from './ui.js?v=4ed57b8';
+import { t } from './textos.js?v=8a08a95';
+import { esc } from './ui.js?v=8a08a95';
 
 export const MOTIVOS = ['direito_autoral', 'dados_pessoais', 'ofensivo', 'outro'];
 export const TETO_TEXTO = 280;   // o mesmo do servidor (supabase/functions/plataforma/denuncia.ts)

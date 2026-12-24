@@ -2,10 +2,10 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link do app de hoje),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { lerVinculosWing } from './vinculos-wing.mjs?v=4ed57b8';
-import { PAGINA_FOTO } from './exemplo.mjs?v=4ed57b8';
-import { codigoDePais } from './paises.mjs?v=4ed57b8';
-import { codigoDeFalha } from './falha_codigo.mjs?v=4ed57b8';
+import { lerVinculosWing } from './vinculos-wing.mjs?v=8a08a95';
+import { PAGINA_FOTO } from './exemplo.mjs?v=8a08a95';
+import { codigoDePais } from './paises.mjs?v=8a08a95';
+import { codigoDeFalha } from './falha_codigo.mjs?v=8a08a95';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -214,6 +214,7 @@ export const buscarLivros = (acesso, valor, buscar = globalThis.fetch) => pedir(
 export const criarLivro = gravar('livro_criar');
 export const removerLivro = gravar('livro_remover');   // { livro } (#1434): tira da biblioteca; leva leituras, notas e citações. Erros: livro_nao_encontrado, ultimo_livro, roteiro_concluido
 export const mudarUnidadeLivro = gravar('roteiro_unidade');   // { livro, unidade?, de?, ate? } → { ok } ou { erro: intervalo | alem_das_paginas | livro_nao_encontrado } (#473)
+// livro_paginas (#1416, #2323): { livro, paginas } → { ok, paginas, origem_posicao, pos_bp } ou { erro: paginas | paginas_menor_que_atual | livro_nao_encontrado, pagina_atual }
 export const mudarTipoRoteiro = gravar('roteiro_tipo');       // { roteiro, tipo: 'leitura' | 'estudo', materia?, curso?, semestre? } → { ok } ou { erro } (#471)
 export const trocarEncarte = gravar('encarte');                // { roteiro, estilo: uma das 14 artes (ver ESTILOS em app/cartucho/capinha.mjs) | null } → { ok, encarte } ou { erro } (#587)
 export const avisoDispensar = gravar('aviso_dispensar');       // { aviso: 'instalar_roteiro' } → { ok } (#518)

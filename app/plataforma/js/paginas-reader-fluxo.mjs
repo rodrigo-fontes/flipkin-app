@@ -1,7 +1,7 @@
 // Páginas dos livros do Reader (#2274): grava os vínculos automáticos em lotes de até 100, sempre com a revisão e a lista da última
 // resposta, e depois as escolhas da pessoa, uma a uma. Se a lista mudou (409), quem chama já recarregou: segue com a lista nova.
-import { divergente } from './vinculos-wing.mjs?v=4ed57b8';
-import { situacaoReader } from './paginas-reader.mjs?v=4ed57b8';
+import { divergente } from './vinculos-wing.mjs?v=8a08a95';
+import { situacaoReader } from './paginas-reader.mjs?v=8a08a95';
 
 const LOTE = 100, TENTATIVAS = 3;
 const dormir = (ms) => new Promise((ok) => setTimeout(ok, ms));
@@ -86,14 +86,20 @@ export function criarFluxoPaginasReader({ inventario, salvar, criarFicha, salvar
     try {
       const resposta = await pedido();
       if (!daConta(atual)) return;
-      const livro = resposta && confere(resposta);
-      if (!livro) throw new Error('resposta não confirmou o vínculo solicitado');
-      atualizar(resposta);
-      atual.aviso = dizer({ titulo: livro.titulo, paginas: livro.paginas, estimado: livro.total_estimado });
-      await recarregar();
-      if (!daConta(atual)) return;
-      atual.tela = depois();
-      atual.foco = 'proximo';
+      if (resposta?.erroCampo) {
+        atual.erro = atual.aviso = '';
+        atual.erroCampo = resposta.erroCampo;
+        atual.foco = 'campo';
+      } else {
+        const livro = resposta && confere(resposta);
+        if (!livro) throw new Error('resposta não confirmou o vínculo solicitado');
+        atualizar(resposta);
+        atual.aviso = dizer({ titulo: livro.titulo, paginas: livro.paginas, estimado: livro.total_estimado });
+        await recarregar();
+        if (!daConta(atual)) return;
+        atual.tela = depois();
+        atual.foco = 'proximo';
+      }
     } catch (err) {
       if (!daConta(atual)) return;
       atual.erro = err.status === 409 ? 'mudou' : 'erro';
@@ -156,6 +162,7 @@ export function criarFluxoPaginasReader({ inventario, salvar, criarFicha, salvar
     }
     return gravar(livro, async () => {
       const r = await salvarPaginas({ livro, paginas });
+      if (r?.erro === 'paginas_menor_que_atual') return { erroCampo: { livro, valor: texto, pagina_atual: r.pagina_atual } };
       if (!r?.ok) throw new Error('páginas não gravadas');
       estado?.digitados.add(livro);
       const agora = inventario() || lista;

@@ -1,8 +1,8 @@
 // Páginas dos livros do Reader (#2274): a chamada na Biblioteca, o andamento, o resumo e o final. Só monta HTML e separa os livros;
 // quem grava é paginas-reader-fluxo.mjs. As regras do vínculo automático são do servidor (automaticos): aqui nada é adivinhado.
-import { t, num } from './textos.js?v=4ed57b8';
-import { esc } from './ui.js?v=4ed57b8';
-import { atalhoVinculosWing, destinosDaTrocaWing, divergente, edicaoAConfirmarWing, mesmaObraWing } from './vinculos-wing.mjs?v=4ed57b8';
+import { t, num } from './textos.js?v=8a08a95';
+import { esc } from './ui.js?v=8a08a95';
+import { atalhoVinculosWing, destinosDaTrocaWing, divergente, edicaoAConfirmarWing, mesmaObraWing } from './vinculos-wing.mjs?v=8a08a95';
 
 const texto = (chave, vars, n) => esc(t('app.paginas_reader.' + chave, vars, n));
 const confirmado = (l) => l.vinculo?.confirmacao === 'confirmado';
@@ -170,7 +170,7 @@ function cartaoDigitar(l, visual, { erroCampo, ocupada }) {
   const erro = erroCampo?.livro === l.id ? erroCampo : null;
   return `<li class="pr-rv" data-cartao="${esc(l.id)}">${capa(l.id, l.titulo, visual)}<div><h4>${esc(l.titulo)}</h4><small>${esc(l.autor)}</small></div><p class="pr-porque">${texto('motivo_digitar')}</p>
     <div class="pr-faz"><form class="pr-dig" data-acao-form="paginas_reader" data-livro="${esc(l.id)}" novalidate><label>${texto('total')}<input name="paginas" inputmode="numeric" autocomplete="off" maxlength="5" value="${esc(erro?.valor || '')}"${erro ? ` aria-invalid="true" aria-describedby="pr-erro-${esc(l.id)}"` : ''}${ocupada ? ' disabled' : ''}></label>
-    <button type="submit" class="btn sec"${ocupada ? ' disabled' : ''}>${texto('salvar')}</button>${erro ? `<p class="pr-erro" id="pr-erro-${esc(l.id)}" role="alert">${texto('erro_paginas', { max: num(20000) })}</p>` : ''}</form></div></li>`;
+    <button type="submit" class="btn sec"${ocupada ? ' disabled' : ''}>${texto('salvar')}</button>${erro ? `<p class="pr-erro" id="pr-erro-${esc(l.id)}" role="alert">${erro.pagina_atual ? texto('erro_menor_que_atual', { pagina: num(erro.pagina_atual) }) : texto('erro_paginas', { max: num(20000) })}</p>` : ''}</form></div></li>`;
 }
 
 const recado = ({ erro, ocupada, aviso }) => `<p class="pr-vivo${erro ? ' pr-falhou' : ''}" role="status">${erro ? texto(erro) : ocupada ? texto('salvando') : esc(aviso || '')}</p>`;
@@ -238,7 +238,16 @@ export async function salvarPaginasDaFicha(form, salvar) {
   botao.setAttribute('aria-busy', 'true');
   aviso.textContent = t('app.paginas_reader.salvando');
   try {
-    if (!(await salvar({ livro: form.dataset.livro, paginas }))?.ok) throw new Error('páginas não gravadas');
+    const r = await salvar({ livro: form.dataset.livro, paginas });
+    if (r?.erro === 'paginas_menor_que_atual') {
+      aviso.textContent = t('app.paginas_reader.erro_menor_que_atual', { pagina: num(r.pagina_atual) });
+      form.elements.paginas.setAttribute('aria-invalid', 'true');
+      form.elements.paginas.focus();
+      botao.disabled = false;
+      botao.removeAttribute('aria-busy');
+      return false;
+    }
+    if (!r?.ok) throw new Error('páginas não gravadas');
     return true;
   } catch {
     aviso.textContent = t('app.paginas_reader.erro_ficha');

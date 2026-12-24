@@ -1,7 +1,7 @@
 // FlipKin · base dos modelos do Estúdio (#1357): cores, letras em curvas com medida real, logo, moldura e limpeza dos dados.
 // Interface pública e documentação: modelos.mjs.
-import { GLIFOS } from './admin_cartao_glifos.mjs?v=4ed57b8';
-import { GLIFOS_MODELOS, ICONES, QR_SITE } from './modelos_glifos.mjs?v=4ed57b8';
+import { GLIFOS } from './admin_cartao_glifos.mjs?v=8a08a95';
+import { GLIFOS_MODELOS, ICONES, QR_SITE } from './modelos_glifos.mjs?v=8a08a95';
 
 export const C = {
   noite: '#14122b', noite2: '#1d1b3a', indigo: '#2e2b6e', roxo: '#4d3b9e', papel: '#fdfaf0', creme: '#f4f0e4', areia: '#e4dcc4',
