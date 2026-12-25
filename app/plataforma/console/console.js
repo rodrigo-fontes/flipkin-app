@@ -632,6 +632,7 @@ function aplicarLiga(animar) {
   palco.classList.toggle('traca-off', !tracaLigada);
   document.documentElement.classList.toggle('traca-off', !tracaLigada);   // o Card esconde o que é só dela
   if (!tracaLigada) [falaAudio, envAudio, tocadorFala].forEach((a) => { try { if (a) a.pause(); } catch (e) { /* nada tocando */ } });   // #1347: desligada, sem voz
+  if (!tracaLigada && falaAudio && falaAudio.vivo && falaAudio.finalizar) { try { falaAudio.finalizar(); } catch (e) { /* nada tocando */ } }   // #2494: OFF solta o ▶ que esperava o fim do fluxo
   if (!tracaLigada) cancelarGravacaoPorOff();   // #2488: OFF e troca de cartucho encerram a gravação e a abertura do microfone
   if (!animar) { game.classList.toggle('desligado', !tracaLigada); return; }
   if (!tracaLigada) {
@@ -1028,9 +1029,11 @@ class TocadorWA {
     if (guardado) return Promise.reject(bloqueado());
     const ctx = ctxAudio();
     if (!this.buf) return Promise.reject(new Error('sem áudio'));
+    const pausas = this.pausas || 0;
     // Só começa (e só avisa "tocando": ícone de pausa e texto no balão) depois que o som está mesmo saindo.
     const tocar = () => {
       if (guardado || ctx.state === 'closed') throw bloqueado();
+      if ((typeof tracaLigada !== 'undefined' && !tracaLigada) || (this.pausas || 0) !== pausas) throw bloqueado();   // #2494: OFF ou pause durante a espera do contexto
       const c = audio || ctx;
       this._parar();
       const f = c.createBufferSource(); f.buffer = this.buf; this.fonte = f;
@@ -1056,7 +1059,7 @@ class TocadorWA {
     const d = new Float32Array(this.an.fftSize); this.an.getFloatTimeDomainData(d);
     let q = 0; for (let i = 0; i < d.length; i++) q += d[i] * d[i]; return Math.sqrt(q / d.length);
   }
-  pause() { if (this.paused) return; this.pos = this.currentTime; this._parar(); this.paused = true; clearInterval(this._t); this._emit('pause'); }
+  pause() { this.pausas = (this.pausas || 0) + 1; if (this.paused) return; this.pos = this.currentTime; this._parar(); this.paused = true; clearInterval(this._t); this._emit('pause'); }
   _parar() { if (this.fonte) { const f = this.fonte; this.fonte = null; try { f.stop(); } catch (e) { /* já parou */ } } }
   load() {}
 }
@@ -1129,6 +1132,7 @@ class TocadorFluxo extends TocadorWA {
       if (!this.liberando) this.liberando = Promise.race([c.resume().then(() => { if (c.state !== 'running') throw 0; }), new Promise((_, nao) => setTimeout(nao, 1200))]).catch(() => { this.bloqueado = true; diag('play bloqueado', { estado: c.state }); });
       await this.liberando;
       if (guardado || c.state === 'closed') this.bloqueado = true;
+      if (typeof tracaLigada !== 'undefined' && !tracaLigada) this.bloqueado = true;   // #2494: OFF enquanto esperava o contexto
       if (this.bloqueado || this.parado) return;
     }
     while (this.fila.length) {
@@ -1154,11 +1158,24 @@ class TocadorFluxo extends TocadorWA {
     this.vivo = false; this._aoFim(); this._acabou();
     return total ? wavDePcm16(pcm, this.taxa) : null;
   }
-  play() { if (this.vivo) return this._fim.then(() => super.play()); this.parado = false; return super.play(); }
+  play() {
+    if (this.vivo) {                                              // #2494: o ▶ espera o fim, mas não toca se o OFF ou um pause veio depois do toque
+      const pausas = this.pausas || 0;
+      return this._fim.then(() => {
+        if (typeof tracaLigada !== 'undefined' && !tracaLigada) return;
+        if ((this.pausas || 0) !== pausas) return;
+        this.parado = false;
+        return super.play();
+      });
+    }
+    this.parado = false; return super.play();
+  }
   pause() {
+    this.pausas = (this.pausas || 0) + 1;
+    this.parado = true;                                           // #2494: OFF antes do 1º pedaço também corta a espera
     if (!this.fontes.length) { super.pause(); return; }
     const fs = this.fontes; this.fontes = []; fs.forEach((f) => { try { f.stop(); } catch (e) { /* já parou */ } });
-    this.parado = true; this.paused = true; this.pos = 0; clearInterval(this._t); this._emit('pause');
+    this.paused = true; this.pos = 0; clearInterval(this._t); this._emit('pause');
   }
 }
 // ---- fim da voz em fluxo ----
@@ -1798,7 +1815,7 @@ async function enviarGravacao(reenvio) {                         // reenvio: { b
     const chegou = () => { marcas.up_fim = agoraMs(); if (emVoo) completarBarra(); };   // #1221: o áudio chegou ao servidor (evento real do envio)
     // #1266: só pede fluxo se o aparelho lê resposta aos poucos; senão, o JSON único de sempre.
     const emFluxo = typeof postarFluxo === 'function' && typeof ReadableStream === 'function' && typeof XMLHttpRequest === 'function';
-    const fx = { texto: null, tocador: null, wav: null, quando: '', legendaExibida: false };
+    const fx = { texto: null, tocador: null, wav: null, quando: '', legendaExibida: false, cortado: false, geracao: (typeof cancelamentoGrav !== 'undefined' ? cancelamentoGrav : 0) };
     const mostrarTextoFluxo = () => {
       if (fx.legendaExibida || origem !== conexao) return;
       fx.legendaExibida = true;
@@ -1808,8 +1825,20 @@ async function enviarGravacao(reenvio) {                         // reenvio: { b
         anunciar(fx.texto.texto);
       });
     };
+    const cortarFluxo = () => {                                   // #2494: pause sozinho deixa vivo e o ▶ espera _fim para sempre
+      if (fx.cortado) return;                                     // #2494: um corte por envio; o pedaço seguinte não pausa o ▶ depois de religar
+      fx.cortado = true;
+      try {
+        if (fx.tocador && fx.tocador.pause) fx.tocador.pause();
+        if (fx.tocador && fx.tocador.vivo && fx.tocador.finalizar) fx.tocador.finalizar();
+      } catch (e) { /* nada tocando */ }
+    };
     const aoEvento = (ev) => {
       if (origem !== conexao || !ev) return;
+      if ((typeof tracaLigada !== 'undefined' && !tracaLigada) || (typeof cancelamentoGrav !== 'undefined' && typeof fx.geracao === 'number' && cancelamentoGrav !== fx.geracao)) {   // #2494: OFF ou envio cortado não toca a voz em fluxo
+        cortarFluxo();
+        return;
+      }
       if (ev.tipo === 'texto' && !fx.texto) {
         fx.texto = ev; marcas.resposta = marcas.texto = agoraMs();
         diag('resposta', { ms: Date.now() - tEnv, ok: true, fluxo: true, vazio: false, erro: '', codigo: '' });
@@ -1842,7 +1871,10 @@ async function enviarGravacao(reenvio) {                         // reenvio: { b
     try { j = await chamarConversa(); }
     catch (e) { if (!fx.texto) throw e; j = { fluxo: true, ultimo: { tipo: 'erro', erro: tr('A voz parou no meio. O texto ficou no balão.') } }; diag('erro conversa', { msg: 'fluxo cortado' }); }   // o texto já chegou: nada de Tentar de novo
     if (j.fluxo) {                                                // #1266: a resposta veio em fluxo
-      if (origem !== conexao) return;
+      if (origem !== conexao || envioCortado()) {                  // #2494: OFF ou religar não toca o WAV nem retoma o fluxo
+        cortarFluxo();
+        progresso(false); conversando = false; return;
+      }
       if (!fx.texto) { const e = new Error((j.ultimo && j.ultimo.erro) || 'sem resposta'); e.frase = true; throw e; }
       const ult = j.ultimo || {};
       if (fx.wav) {                                               // queda: a voz veio inteira (síntese de sempre)
