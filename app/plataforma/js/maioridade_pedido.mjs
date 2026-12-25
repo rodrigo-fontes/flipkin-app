@@ -14,6 +14,13 @@ export function faltaMaioridade(aceites, k) {
 // Aceite guardado que a falta de maioridade suspende: o uso para, mas retirar continua possível.
 export const pausado = (aceites, k) => !!(aceites && aceites.recursos && (aceites.recursos[k] || {}).pausado === true);
 
+// O toque no recurso k oferece desligar? Ligado, pausado ou, para o menor, qualquer aceite já dado (#2369): o banco o invalida,
+// mas o que ele guardou (falas, notas de voz, memória) só sai quando a pessoa retira.
+export function retiravel(aceites, k) {
+  const r = (aceites && aceites.recursos && aceites.recursos[k]) || {};
+  return r.ativo === true || r.pausado === true || !!(aceites && aceites.menor === true && r.dado_em);
+}
+
 // Quem perdeu o acesso: recursos de IA já aceitos e agora pausados por falta da declaração. O app pede a declaração a essa pessoa.
 export function perdeuAcesso(aceites) {
   if (!aceites || !aceites.recursos || aceites.menor === true) return [];
