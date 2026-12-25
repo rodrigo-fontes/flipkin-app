@@ -77,7 +77,7 @@ input[aria-invalid=true]{border-color:var(--coral)}
 @media (max-width:960px){.cv-cab{display:none}.cv-acoes{flex-wrap:wrap;min-height:0}.cv-acoes:empty{display:none}.cv{grid-template-columns:1fr;gap:6px;margin-bottom:10px;border:1px solid var(--linha);border-radius:12px;padding:12px}
   .cv-c[data-rot]::before{content:attr(data-rot) ": ";font:9px var(--pixel);letter-spacing:.08em;color:var(--lc);text-transform:uppercase}}
 /* Abas de navegação da administração e Press Kit (#1178) */
-.abas-admin{display:flex;gap:6px;align-items:center}
+.abas-admin{display:flex;gap:6px;align-items:center}.abas-admin[hidden]{display:none}
 .btn-aba{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:2px solid transparent;border-radius:10px;background:transparent;color:var(--lc);font:11px var(--pixel);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
 .btn-aba:hover{background:rgba(255,255,255,.05);color:var(--tx)}
 .btn-aba.ativa{background:var(--am);color:var(--noite);border-color:var(--am);font-weight:700}

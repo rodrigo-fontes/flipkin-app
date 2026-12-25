@@ -1,21 +1,21 @@
 // FlipKin · painel do administrador (#652). Página só do dono: o servidor confere o e-mail (ação `admin`); aqui só desenha.
 // Usa a mesma sessão do app (entrar no app primeiro). Atualiza sozinho: ping a cada 10 s, o painel a cada 60 s.
-import { icoSecao, icoSeta } from './admin_icones.mjs?v=32664e8';
-import * as C from './conta.js?v=32664e8';
-import { painelAdmin, convitesAdmin, BANCOS } from './banco.js?v=32664e8';
-import { carregarTextos, t, linguaAtual } from './textos.js?v=32664e8';
-import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=32664e8';
-import { dataCurta } from './convites_vis.mjs?v=32664e8';
-import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS, grupo, kpi, kpiEstado, listaBarras } from './admin_vis.mjs?v=32664e8';
-import { CODIGOS_PAIS } from './paises.mjs?v=32664e8';
-import { TELAS } from './ajuda.mjs?v=32664e8';
-import { carregarRevisoes, desenharRevisoes } from './admin_revisao.js?v=32664e8';
-import { carregarDenuncias, desenharDenuncias } from './admin_denuncias.js?v=32664e8';
-import { E as ENV, celula as celulaEnvio, abrir as abrirEnvio, carregarBloqueados, desenharEnvio, nomeDe } from './admin_envio.js?v=32664e8';
-import { usoActions } from './admin_actions.mjs?v=32664e8';
-import { logoHtml } from '../marca/logo.mjs?v=32664e8';
-import { secaoMarcaAdmin, copiarTexto } from './admin_presskit.mjs?v=32664e8';
-import { montarEstudioERelease } from './admin_estudio.mjs?v=32664e8';
+import { icoSecao, icoSeta } from './admin_icones.mjs?v=ae95df7';
+import * as C from './conta.js?v=ae95df7';
+import { painelAdmin, convitesAdmin, BANCOS } from './banco.js?v=ae95df7';
+import { carregarTextos, t, linguaAtual } from './textos.js?v=ae95df7';
+import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=ae95df7';
+import { dataCurta } from './convites_vis.mjs?v=ae95df7';
+import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS, grupo, kpi, kpiEstado, listaBarras } from './admin_vis.mjs?v=ae95df7';
+import { CODIGOS_PAIS } from './paises.mjs?v=ae95df7';
+import { TELAS } from './ajuda.mjs?v=ae95df7';
+import { carregarRevisoes, desenharRevisoes } from './admin_revisao.js?v=ae95df7';
+import { carregarDenuncias, desenharDenuncias } from './admin_denuncias.js?v=ae95df7';
+import { E as ENV, celula as celulaEnvio, abrir as abrirEnvio, carregarBloqueados, desenharEnvio, nomeDe } from './admin_envio.js?v=ae95df7';
+import { usoActions } from './admin_actions.mjs?v=ae95df7';
+import { logoHtml } from '../marca/logo.mjs?v=ae95df7';
+import { secaoMarcaAdmin, copiarTexto } from './admin_presskit.mjs?v=ae95df7';
+import { montarEstudioERelease } from './admin_estudio.mjs?v=ae95df7';
 
 const $ = (s) => document.querySelector(s);
 $('#marca-logo').innerHTML = logoHtml('sem_lema', { lado: true });   // a mesma logo do app (#1066): nome inclinado e quatro barras
@@ -116,6 +116,7 @@ function pessoas() {
   return `<section id="pessoas-sec">${cab}<div class="cartao" id="pessoas-lista"><div class="busca"><input type="search" id="busca" placeholder="${esc(t('app.adm.p_busca'))}" value="${esc(estado.busca)}" aria-label="${esc(t('app.adm.p_busca_aria'))}"><button class="btn sec" id="baixar">${esc(t('app.adm.p_baixar'))}</button></div>${corpo}</div></section>`;
 }
 function desenhar() {
+  if (parou) return;   // acesso recusado: resposta que chega depois não redesenha (#2489)
   const alvo = $('#conteudo'), foco = document.activeElement && document.activeElement.id, pos = document.activeElement && document.activeElement.selectionStart;
   const p = estado.painel;
   // #2454: país do autor fecha a Moderação; depois os grupos Sistema e uso e Usuários (os rótulos saem mesmo sem os números)
@@ -387,7 +388,17 @@ function iniciarTimersPainel() {
   if (!carregarPainel.t) carregarPainel.t = setInterval(carregarPainel, 60000);
   agendarAtualizacaoConvites(25000);
 }
-function naoDono() { parou = true; pecasMod?.esquecerPecas(); pararTimersPainel(); const rz = $('#convites-raiz'); if (rz) rz.innerHTML = ''; const rv = $('#revisao-raiz'); if (rv) rv.innerHTML = ''; const dn = $('#denuncias-raiz'); if (dn) dn.innerHTML = ''; const ev = $('#envio-raiz'); if (ev) ev.innerHTML = ''; const mr = $('#marca-raiz'); if (mr) mr.innerHTML = ''; bloqueio(t('app.adm.bloq_acesso_t'), t('app.adm.bloq_acesso_d')); }
+// Acesso recusado (#2489): tira da página os blocos com dados (sem a raiz, resposta atrasada não tem onde desenhar) e recarrega em
+// ?restrito, que descarta a memória (lista de pessoas, CSV, convites, filas) e as chamadas pendentes, sem chamar o servidor de novo.
+function naoDono() {
+  parou = true; pecasMod?.esquecerPecas(); pararTimersPainel();
+  for (const id of ['hoje', 'revisao', 'denuncias', 'envio', 'pessoas', 'convites', 'marca']) $(`#${id}-raiz`)?.remove();
+  telaRestrita(); location.replace(location.pathname + '?restrito');
+}
+function telaRestrita() {
+  for (const s of ['#atualizar', '#atualizado', '.abas-admin']) { const e = $(s); if (e) e.hidden = true; }
+  bloqueio(t('app.adm.bloq_acesso_t'), t('app.adm.bloq_acesso_d'));
+}
 
 function ligarAcoesMarca(raiz) {
   raiz.querySelectorAll('.btn-subaba').forEach((btn) => {
@@ -561,11 +572,13 @@ function textosDoHtml() {
 (async () => {
   try { await carregarTextos((navigator.language || 'pt').slice(0, 2)); } catch (e) { /* sem texto, aparece a chave */ }
   textosDoHtml();
+  ligarAjudaAdmin();   // antes do retorno: o [?] também responde na tela restrita
+  // o endereço volta ao normal: recarregar à mão tenta de novo
+  if (new URLSearchParams(location.search).has('restrito')) { history.replaceState(null, '', location.pathname); return telaRestrita(); }
   if (!acesso) return bloqueio(t('app.adm.bloq_entre_t'), t('app.adm.bloq_entre_d'));
   const b = $('#banco'); b.hidden = false; b.textContent = acesso.banco === 'producao' ? t('app.adm.banco_producao') : t('app.adm.banco_teste'); b.classList.toggle('prod', acesso.banco === 'producao');
   void BANCOS;
   const marca = $('#marca-logo'); marca.setAttribute('aria-label', t('app.geral.inicio')); marca.title = t('app.geral.inicio');
-  ligarAjudaAdmin();
   desenharRevisoes(acesso, naoDono); desenharDenuncias(acesso, naoDono);   // já nascem com "Carregando…": a página não pula quando a resposta chega
   $('#atualizar').onclick = async () => {
     const b = $('#atualizar'); if (abaAtual !== 'painel' || b.disabled) return;
