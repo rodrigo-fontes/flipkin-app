@@ -1,8 +1,8 @@
 // FlipKin · citação por foto: o rascunho (Issue #1765, prévia aprovada pelo Rodrigo) e o ajuste das alças da prévia.
 // O rascunho (foto + marcação) fica SÓ neste aparelho, no IndexedDB: nunca vai ao servidor nem a log. A foto só some se a pessoa
 // descartar (ou depois de guardar a citação). Lógica pura; o armazém é injetado para testar em node sem navegador.
-import { intervalo, moverPonta, palavrasEmOrdem } from './leitura_foto.mjs?v=8b78d77';
-import { pontasDoTrecho, resumo } from './citacao_foto.mjs?v=8b78d77';
+import { intervalo, moverPonta, palavrasEmOrdem } from './leitura_foto.mjs?v=1ef8526';
+import { pontasDoTrecho, resumo } from './citacao_foto.mjs?v=1ef8526';
 
 const META = 'citacao_foto_meta', FOTO = 'citacao_foto_img';
 

@@ -1,16 +1,45 @@
 // FlipKin · peças de interface comuns: folha de baixo, aviso, dica retrô com seta e sons.
-import { desmarcarAlerta } from './confirmacao.mjs?v=8b78d77';
+import { desmarcarAlerta } from './confirmacao.mjs?v=1ef8526';
 export const $ = (s, r = document) => r.querySelector(s);
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// Cada camada libera apenas os elementos que ela mesma bloqueou.
+export function isolarFundo(ativos) {
+  const fundo = [...$('#app').children].filter(el => !el.inert && el.id !== 'aviso' && !el.matches(ativos));
+  for (const el of fundo) el.inert = true;
+  return () => { for (const el of fundo) el.inert = false; };
+}
+
+export function circularTab(e, raiz, seletor = 'button, input, a[href], select, textarea, [tabindex], [contenteditable="true"]') {
+  if (e.key !== 'Tab' || e.defaultPrevented) return;
+  const itens = [...raiz.querySelectorAll(seletor)].filter(el =>
+    el.tabIndex >= 0 && !el.matches(':disabled') && !el.closest('[inert]') && el.getClientRects().length && getComputedStyle(el).visibility === 'visible');
+  const i = itens.indexOf(document.activeElement);
+  if (i < 0 || (e.shiftKey ? i === 0 : i === itens.length - 1)) {
+    e.preventDefault();
+    (itens.at(e.shiftKey ? -1 : 0) || raiz).focus();
+  }
+}
+
 // Folha que sobe de baixo (registro, ficha do livro, nova citação, confirmações).
-let soltarFolhaPais;
+let soltarFolhaPais, soltarFundo, origemFolha;
 export function abrirFolha(html, { pais } = {}) {
   const f = $('#folha');
+  if (!folhaAberta()) {
+    origemFolha = document.activeElement;
+    soltarFundo = isolarFundo('#folha, #veu, .tut-veu, .tut-holofote, .tut-x, .tut-dica');
+    f.addEventListener('keydown', tabFolha);
+  }
+  f.inert = false;
   soltarFolhaPais?.(false);
   desmarcarAlerta(f);
   f.innerHTML = pais ? html : '<div class="pega"></div>' + html;
+  const titulo = f.querySelector('h2');
+  if (titulo && !titulo.id) {
+    titulo.id = 'folhaTitulo';
+    f.setAttribute('aria-labelledby', titulo.id);
+  } else if (f.getAttribute('aria-labelledby') === 'folhaTitulo') f.removeAttribute('aria-labelledby');
   f.classList.add('on');
   $('#veu').classList.add('on');
   document.body.classList.add('folha-aberta');
@@ -18,12 +47,19 @@ export function abrirFolha(html, { pais } = {}) {
   else f.focus();
   document.dispatchEvent(new Event('flipkin:folha'));
 }
+function tabFolha(e) { circularTab(e, e.currentTarget); }
 export function fecharFolha() {
+  const f = $('#folha');
+  f.inert = true;
+  f.removeEventListener('keydown', tabFolha);
   desmarcarAlerta($('#folha'));
   $('#folha').classList.remove('on');
   $('#veu').classList.remove('on');
   document.body.classList.remove('folha-aberta');
-  soltarFolhaPais?.(true);
+  soltarFundo?.();
+  if (soltarFolhaPais) soltarFolhaPais(true);
+  else if (origemFolha?.isConnected) origemFolha.focus({ preventScroll: true });
+  soltarFundo = origemFolha = null;
 }
 function prepararFolhaPais(f, origem) {
   const titulo = $('#mapaPaisTitulo', f);
@@ -100,7 +136,7 @@ export function avisoComAcao(msg, rotulo, fazer, estado = 'neutro') {
   const barra = document.createElement('span'); barra.className = 'aviso-barra'; barra.setAttribute('aria-hidden', 'true');
   barra.style.animationDuration = total + 'ms'; if (calmo) barra.hidden = true;
   let resta = total, segura = false, foco = false;
-  const fechar = () => { limparAviso(); el.classList.remove('on'); };
+  const fechar = () => { limparAviso(); el.classList.remove('on'); el.replaceChildren(); };
   const mostrar = () => { if (calmo) tx.textContent = rotulo + ' (' + Math.max(0, Math.ceil(resta / 1000)) + ')'; };
   let ate = Date.now() + resta;
   const tic = () => { resta = Math.max(0, ate - Date.now()); mostrar(); if (resta <= 0) fechar(); };
@@ -113,7 +149,7 @@ export function avisoComAcao(msg, rotulo, fazer, estado = 'neutro') {
   on('pointerdown', () => { segura = true; ver(); });
   for (const e of ['pointerup', 'pointercancel', 'pointerleave']) on(e, () => { segura = false; ver(); });
   on('focusin', () => { foco = true; ver(); }); on('focusout', () => { foco = false; ver(); });
-  b.addEventListener('click', () => { fechar(); fazer(); });
+  b.addEventListener('click', () => { fechar(); fazer(); }, { signal: ctl.signal });
   el.append(b, barra); el.classList.add('on'); mostrar(); comecar();
 }
 
