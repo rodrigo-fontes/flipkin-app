@@ -1,7 +1,7 @@
 // Páginas dos livros do Reader (#2274): grava os vínculos automáticos em lotes de até 100, sempre com a revisão e a lista da última
 // resposta, e depois as escolhas da pessoa, uma a uma. Se a lista mudou (409), quem chama já recarregou: segue com a lista nova.
-import { divergente } from './vinculos-wing.mjs?v=a3d5ad8';
-import { situacaoReader } from './paginas-reader.mjs?v=a3d5ad8';
+import { divergente } from './vinculos-wing.mjs?v=fbf4f62';
+import { situacaoReader } from './paginas-reader.mjs?v=fbf4f62';
 
 const LOTE = 100, TENTATIVAS = 3;
 const dormir = (ms) => new Promise((ok) => setTimeout(ok, ms));

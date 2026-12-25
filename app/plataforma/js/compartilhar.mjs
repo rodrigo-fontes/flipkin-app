@@ -1,13 +1,24 @@
 // FlipKin · imagem do progresso para compartilhar (Issue #364, escopo do beta). Desenhada no navegador (canvas), sem enviar nada
 // ao servidor. Só números e o pet: nada de título, trecho ou capa de livro (docs/PRINCIPIOS.md, seção 2b).
-import { t, num } from './textos.js?v=a3d5ad8';
+import { avulsosNoPresente, contadasNoPresente } from './dados.js?v=fbf4f62';
+import { t, num } from './textos.js?v=fbf4f62';
 
 export const LARGURA_IMG = 1080, ALTURA_IMG = 1350;
+
+// Cartão e imagem usam a contagem do servidor ou, em caches antigos, as sessões locais.
+export function semanaDoRoteiro(E, roteiro) {
+  const cont = contadasNoPresente(E);
+  const p = roteiro.estado_app.painel || {};
+  const av = cont ? cont.avulsas : avulsosNoPresente(E).semana;
+  const dias = cont ? cont.para(roteiro.id) : (p.semana || []);
+  const semana = av.map((v, i) => v + (dias[i] || 0));
+  return { semana, hoje: cont ? semana[6] : (p.hojePaginas || 0) + av[6] };
+}
 
 // Os números da imagem, a partir do estado do app. Null quando não há roteiro para mostrar.
 export function dadosDaImagem(E, roteiro) {
   if (!roteiro) return null;
-  const p = roteiro.estado_app.painel || {}, sem = p.semana || [];
+  const p = roteiro.estado_app.painel || {}, sem = semanaDoRoteiro(E, roteiro).semana;
   const nome = String((E.pessoa && E.pessoa.nome) || '').trim().split(/\s+/)[0] || '';
   const m = E.meta_ano || null;
   return {

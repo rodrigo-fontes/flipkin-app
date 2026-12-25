@@ -2,11 +2,16 @@
 // e depois, já com a conta, 5 primeiro roteiro, 6 meta do ano, 7 Telegram e 8 pronto. Cada passo pode ser pulado e o assistente retoma de onde parou.
 // A conta só nasce por e-mail ou Google; o Telegram nunca cria conta: é ligado aqui no passo 7 (ou depois, em Ajustes).
 // O [?] de cada passo acende, um a um, os elementos marcados com data-alvo, com a mesma dica retrô do passeio (tutorial.js).
-import { esc } from './ui.js?v=a3d5ad8';
-import { emblema } from '../marca/logo.mjs?v=a3d5ad8';
-import { icone, ICONE_TG } from './telas.js?v=a3d5ad8';
+import { maximoDa } from './metas_tela.mjs?v=fbf4f62';
+import { esc } from './ui.js?v=fbf4f62';
+import { emblema } from '../marca/logo.mjs?v=fbf4f62';
+import { icone, ICONE_TG } from './telas.js?v=fbf4f62';
 
 export const TOTAL = 8;
+export function metaValida({ tipo, valor }) {
+  const n = Number(valor);
+  return Number.isInteger(n) && n >= 1 && n <= maximoDa('ano', tipo);
+}
 const CHAVE = 'flipkin.assistente', DESTINO = 'flipkin.assistente_destino', CANCELADO = 'flipkin.assistente_cancelado';
 
 // Quais elementos (data-alvo) cada passo explica, na ordem em que acendem. Os textos: app.assistente.ajuda.<alvo>.t e .d
@@ -52,8 +57,8 @@ export function htmlPasso(passo, ctx, t, num = String) {
     return `${cabeca(6, t)}${palco('mapa', '#7bd88f')}<h1>${esc(t('app.assistente.p6.t'))}</h1><p class="fraco">${esc(t('app.assistente.p6.texto'))}</p>
     <div data-alvo="meta" class="as-meta"><div class="seg" role="group">${['livros', 'paginas'].map((k) => `<button aria-pressed="${m.tipo === k}" data-acao="as_meta_tipo" data-arg="${k}">${esc(t('app.assistente.p6.' + k))}</button>`).join('')}</div>
       <div class="as-sugestoes">${lista.map((v) => `<button class="chip" aria-pressed="${Number(m.valor) === v}" data-acao="as_meta_valor" data-arg="${esc(v)}">${esc(num(v))}</button>`).join('')}</div>
-      <label class="campo"><span class="rot">${esc(t('app.assistente.p6.ou'))}</span><input class="lcdin" data-campo="as_meta" type="number" min="1" max="100000" inputmode="numeric" value="${esc(m.valor === '' ? '' : String(m.valor))}"></label></div>
-    <button class="btn cheio" data-acao="as_meta_ok" ${Number(m.valor) >= 1 ? '' : 'disabled'}>${esc(t('app.assistente.p6.salvar'))}</button>${pe(6, t)}`;
+      <label class="campo"><span class="rot">${esc(t('app.assistente.p6.ou'))}</span><input class="lcdin" data-campo="as_meta" type="number" min="1" max="${maximoDa('ano', m.tipo)}" step="1" inputmode="numeric" value="${esc(m.valor === '' ? '' : String(m.valor))}"></label></div>
+    <button class="btn cheio" data-acao="as_meta_ok" ${metaValida(m) ? '' : 'disabled'}>${esc(t('app.assistente.p6.salvar'))}</button>${pe(6, t)}`;
   }
   if (passo === 7) {
     const tg = ctx.tg || {};
