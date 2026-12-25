@@ -1,10 +1,10 @@
 // FlipKin · Módulo de Marca, Press Kit e Estúdio de Criação para o painel do administrador (#1178).
 // 100% código próprio, sem bibliotecas externas, sem imagens de IA, sem consoles de terceiros e sem PII no git.
-import { icoSecao } from './admin_icones.mjs?v=1b74bfb';
-import { renderHtmlReleaseIA } from './admin_estudio.mjs?v=1b74bfb';
-import { t } from './textos.js?v=1b74bfb';
-import { esc } from './admin_vis.mjs?v=1b74bfb';
-import { GLIFOS } from './admin_cartao_glifos.mjs?v=1b74bfb';
+import { icoSecao } from './admin_icones.mjs?v=58169e6';
+import { renderHtmlReleaseIA } from './admin_estudio.mjs?v=58169e6';
+import { t } from './textos.js?v=58169e6';
+import { esc } from './admin_vis.mjs?v=58169e6';
+import { GLIFOS } from './admin_cartao_glifos.mjs?v=58169e6';
 
 export const QR_SITE_PATH = 'M1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM10 0h1v1h-1zM11 0h1v1h-1zM14 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM16 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM8 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM21 10h1v1h-1zM24 10h1v1h-1zM0 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM16 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM1 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM16 12h1v1h-1zM18 12h1v1h-1zM24 12h1v1h-1zM0 13h1v1h-1zM2 13h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM23 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM12 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM0 15h1v1h-1zM2 15h1v1h-1zM7 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM17 15h1v1h-1zM19 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM13 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM8 17h1v1h-1zM13 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM20 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM0 21h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM18 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM17 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM23 22h1v1h-1zM24 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM14 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM0 24h1v1h-1zM1 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM21 24h1v1h-1zM24 24h1v1h-1z';
 
@@ -492,6 +492,21 @@ const LOGOS_16BIT_LISTA = [
   ['Símbolo · Preto',                    'Marca d’água clara',       'logos/simbolo-preto.svg',       'imagens/logos/simbolo-preto.png',       true],
 ];
 
+const LOGOS_DISPOSITIVOS_LISTA = [
+  ['FlipKin Reader · Fundo claro', 'Composição atual, com READER', 'logos/reader-claro.svg', 'imagens/logos/reader-claro.png', true],
+  ['FlipKin Reader · Fundo escuro', 'Composição atual, com READER', 'logos/reader-escuro.svg', 'imagens/logos/reader-escuro.png', false],
+  ['FlipKin Bit · Fundo claro', 'Proposta A, aprovada em 24/12', 'logos/bit-claro.svg', 'imagens/logos/bit-claro.png', true],
+  ['FlipKin Bit · Fundo escuro', 'Proposta A, aprovada em 24/12', 'logos/bit-escuro.svg', 'imagens/logos/bit-escuro.png', false],
+  ['FlipKin Bookmark · Fundo claro', 'Proposta A, aprovada em 24/12', 'logos/bookmark-claro.svg', 'imagens/logos/bookmark-claro.png', true],
+  ['FlipKin Bookmark · Fundo escuro', 'Proposta A, aprovada em 24/12', 'logos/bookmark-escuro.svg', 'imagens/logos/bookmark-escuro.png', false],
+  ['FlipKin Reader · Cores, fundo claro', 'Símbolo na colorida atual; palavra em um tom; páginas com contorno escuro', 'logos/reader-cores-claro.svg', 'imagens/logos/reader-cores-claro.png', true],
+  ['FlipKin Reader · Cores, fundo escuro', 'Símbolo na colorida atual; palavra em um tom', 'logos/reader-cores-escuro.svg', 'imagens/logos/reader-cores-escuro.png', false],
+  ['FlipKin Bit · Cores, fundo claro', 'Proposta A em cores; palavra em um tom; página com contorno escuro', 'logos/bit-cores-claro.svg', 'imagens/logos/bit-cores-claro.png', true],
+  ['FlipKin Bit · Cores, fundo escuro', 'Proposta A em cores; palavra em um tom', 'logos/bit-cores-escuro.svg', 'imagens/logos/bit-cores-escuro.png', false],
+  ['FlipKin Bookmark · Cores, fundo claro', 'Proposta A em cores; palavra em um tom; páginas com contorno escuro', 'logos/bookmark-cores-claro.svg', 'imagens/logos/bookmark-cores-claro.png', true],
+  ['FlipKin Bookmark · Cores, fundo escuro', 'Proposta A em cores; palavra em um tom', 'logos/bookmark-cores-escuro.svg', 'imagens/logos/bookmark-cores-escuro.png', false],
+];
+
 const ESTILOS_MOD_LISTA = [
   ['01-3d-voxel',     '01-3d-voxel-toy',   '01 · 3D Voxel Toy'],
   ['02-3d-vidro',     '02-3d-vidro-metal', '02 · Vidro & Metal'],
@@ -536,6 +551,20 @@ function renderArquivos(est) {
   const lang = est.linguaBio || 'pt';
   const era = est.filtroEra || 'todas';
   const flt = est.filtroMod || 'todas';
+
+  const cardsDispositivos = LOGOS_DISPOSITIVOS_LISTA.map(([nome, sub, svg, png, claro]) => `
+    <div class="asset-card">
+      <div class="asset-thumb ${claro ? 'claro' : ''}" data-lb-src="${esc(png)}" data-lb-tit="${esc(nome)}" data-lb-claro="${claro ? '1' : '0'}" role="button" tabindex="0" aria-label="Ampliar ${esc(nome)}">
+        <img src="../../docs/press-kit/${esc(png)}" alt="${esc(nome)}" loading="lazy">
+      </div>
+      <div class="asset-meta">
+        <div><strong>${esc(nome)}</strong><br><small class="fraco">${esc(sub)}</small></div>
+        <div class="marca-acoes">
+          <button type="button" class="btn peq" data-baixa-oficial="${esc(svg)}">SVG</button>
+          <button type="button" class="btn peq ghost" data-baixa-oficial="${esc(png)}">PNG</button>
+        </div>
+      </div>
+    </div>`).join('');
 
   const cards16 = LOGOS_16BIT_LISTA.map(([nome, sub, svg, png, claro]) => `
     <div class="asset-card">
@@ -634,6 +663,13 @@ function renderArquivos(est) {
         </div>
       </div>
       <div class="asset-grid">${cardsMod}</div>` : ''}
+    </div>
+
+    <!-- 1a. LOGOS DOS DISPOSITIVOS -->
+    <div class="cartao">
+      <h3>1a. Logos dos dispositivos</h3>
+      <p class="fraco">FlipKin Reader na composição atual, com READER. FlipKin Bit e FlipKin Bookmark na proposta A, aprovada em 24/12. SVG e PNG, fundo claro e fundo escuro, e também em cores. Nas coloridas de fundo claro, as páginas creme levam contorno escuro. A redução do Bit A em 16/32 px fica de fora: precisa ser redesenhada com sorriso antes de uso.</p>
+      <div class="asset-grid" style="margin-top:14px">${cardsDispositivos}</div>
     </div>
 
     <!-- 1b. DESTAQUES INSTAGRAM -->
