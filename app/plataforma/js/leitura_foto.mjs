@@ -7,7 +7,7 @@
 // não (cacheMethod 'none': o tesseract.js, por padrão, guardaria no IndexedDB). O leitor só existe enquanto a tela está aberta.
 //
 // Tudo o que é lógica pura (sem navegador) é exportado e testado em node: app/plataforma/leitura_foto.test.mjs.
-import { tortoDasLinhas, desentortar } from './preparo_foto.mjs?v=ae95df7';
+import { tortoDasLinhas, desentortar } from './preparo_foto.mjs?v=6c50730';
 
 // ---------- Regra de qualidade (compartilhada com a tela e com os testes) ----------
 export const LIMIAR = Object.freeze({
