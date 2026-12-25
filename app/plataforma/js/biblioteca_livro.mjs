@@ -1,9 +1,9 @@
 // FlipKin · a Estante é da pessoa e não depende de roteiro (Issue #1434): "Adicionar livro" na própria Estante (busca, ISBN ou na mão, com autor e
 // páginas) e "Remover da biblioteca" na ficha do livro, com a confirmação do que some. Só com conta (banco). O livro adicionado aqui é avulso.
-import { t, num } from './textos.js?v=1ef8526';
-import { esc } from './ui.js?v=1ef8526';
-import { corDe } from './telas.js?v=1ef8526';
-import * as D from './dados.js?v=1ef8526';
+import { t, num } from './textos.js?v=7dd3754';
+import { esc } from './ui.js?v=7dd3754';
+import { corDe } from './telas.js?v=7dd3754';
+import * as D from './dados.js?v=7dd3754';
 
 const PAG_MAX = 20000;
 const campo = (c, rot, v, extra = '') => `<label class="campo"><span class="rot">${esc(t('app.novo.' + rot))}</span><input class="lcdin" data-campo="bib_${esc(c)}" ${extra} value="${esc(v || '')}"></label>`;
@@ -52,7 +52,7 @@ export function criarBiblioteca(x) {
   };
   async function gravar(d) {
     const b = x.V.bib; if (!b || ocupado || !x.comBanco()) return;
-    const paginas = +d.paginas;
+    const paginas = /^\d+$/.test(String(d.paginas)) ? Number(d.paginas) : NaN;
     if (!String(d.titulo || '').trim()) return x.marcarErro('[data-campo="bib_titulo"]', t('app.novo.item_invalido'));
     if (!Number.isInteger(paginas) || paginas < 1 || paginas > PAG_MAX) return x.marcarErro('[data-campo="bib_paginas"]', t('app.novo.item_invalido'));
     ocupado = true;
@@ -67,14 +67,26 @@ export function criarBiblioteca(x) {
     bib_abrir: () => { if (!x.comBanco()) return; x.V.bib = { busca: '', achar: null }; mostrar(); },
     bib_buscar: async () => {
       const b = x.V.bib, q = b && b.busca.trim(); if (!b || !x.comBanco() || q.length < 2 || (b.achar && b.achar.carregando)) return;
-      b.achar = { carregando: true, lista: null, manual: null, erro: false }; mostrar();
-      try { const r = await x.buscarLivros(x.acesso(), { titulo: q, lingua: x.linguaAtual() }); b.achar = { carregando: false, lista: (r && r.candidatos) || [], manual: null, erro: false }; }
-      catch (e) { b.achar = { carregando: false, lista: null, manual: null, erro: true }; }
-      if (x.V.bib === b) mostrar();
+      const busca = b.achar = { carregando: true, lista: null, manual: null, erro: false };
+      mostrar();
+      const campo = document.querySelector('#folha.on [data-campo="bib_busca"]');
+      let lista = null, erro = false;
+      try { const r = await x.buscarLivros(x.acesso(), { titulo: q, lingua: x.linguaAtual() }); lista = r?.candidatos || []; }
+      catch { erro = true; }
+      // Uma resposta antiga não pode reabrir a folha nem substituir outro formulário.
+      if (x.V.bib !== b || b.achar !== busca || !campo || campo !== document.querySelector('#folha.on [data-campo="bib_busca"]')) return;
+      b.achar = { carregando: false, lista, manual: null, erro };
+      mostrar();
     },
     bib_manual: () => { const b = x.V.bib; if (!b) return; b.achar = { ...(b.achar || {}), carregando: false, manual: { titulo: b.busca.trim(), autor: '', paginas: '', isbn13: '', avisarDadosFaltantes: b.achar?.lista?.length === 0 } }; mostrar({ c: 'bib_titulo', p: b.achar.manual.titulo.length }); },
     bib_manual_fechar: () => { const b = x.V.bib; if (b && b.achar) { b.achar.manual = null; mostrar({ c: 'bib_busca', p: b.busca.length }); } },
-    bib_manual_add: () => { const b = x.V.bib; if (b && b.achar && b.achar.manual) gravar(b.achar.manual); },
+    bib_manual_add: () => {
+      const manual = x.V.bib?.achar?.manual;
+      if (!manual) return;
+      // A validação usa o texto que a pessoa vê, antes de qualquer conversão.
+      const campo = document.querySelector('#folha [data-campo="bib_paginas"]');
+      return gravar({ ...manual, paginas: campo?.value ?? manual.paginas });
+    },
     bib_add: (a) => {
       const b = x.V.bib, c = b && b.achar && b.achar.lista && b.achar.lista[+a]; if (!c) return;
       const autor = String(c.autor || '').trim(), paginas = c.paginas;
@@ -95,8 +107,14 @@ export function criarBiblioteca(x) {
   // Campo digitado (data-campo="bib_…"): devolve true se era dele.
   const campoDigitado = (c, v, pos) => {
     const b = x.V.bib; if (!c.startsWith('bib_') || !b) return false;
-    if (c === 'bib_busca') { b.busca = v; mostrar({ c, p: pos }); }
-    else { const m = b.achar && b.achar.manual; if (m) m[c.slice(4)] = c === 'bib_paginas' ? String(v).replace(/\D/g, '') : v; }
+    if (c === 'bib_busca') {
+      if (v === b.busca) return true;
+      b.achar = null;
+      b.busca = v;
+      mostrar({ c, p: pos });
+    } else if (b.achar?.manual) {
+      b.achar.manual[c.slice(4)] = v;
+    }
     return true;
   };
   return { acoes, campoDigitado };
