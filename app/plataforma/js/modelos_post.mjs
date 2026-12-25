@@ -1,7 +1,7 @@
 // FlipKin · 15 modelos de post (#1357). Os 9 presets e os 3 geradores do estúdio antigo viraram modelos; 3 são novos.
 // Medidas em px. Com o campo 'formato', o mesmo desenho se ajeita em 4:5, 1:1 e 9:16 (no story, 250 px no alto e 300 px no pé
 // ficam livres dos botões do aplicativo). Interface: modelos.mjs.
-import { C, campo } from './modelos_base.mjs?v=577db80';
+import { C, campo } from './modelos_base.mjs?v=3b0a482';
 
 const FORMATOS = { retrato: [1080, 1350], quadrado: [1080, 1080], story: [1080, 1920] };
 const FORMATO = campo.escolha('formato', 'Formato', [['retrato', 'Retrato 4:5'], ['quadrado', 'Quadrado 1:1'], ['story', 'Story 9:16']]);
