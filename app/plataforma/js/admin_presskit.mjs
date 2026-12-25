@@ -1,10 +1,10 @@
 // FlipKin · Módulo de Marca, Press Kit e Estúdio de Criação para o painel do administrador (#1178).
 // 100% código próprio, sem bibliotecas externas, sem imagens de IA, sem consoles de terceiros e sem PII no git.
-import { icoSecao } from './admin_icones.mjs?v=52bd993';
-import { renderHtmlReleaseIA } from './admin_estudio.mjs?v=52bd993';
-import { t } from './textos.js?v=52bd993';
-import { esc } from './admin_vis.mjs?v=52bd993';
-import { GLIFOS } from './admin_cartao_glifos.mjs?v=52bd993';
+import { icoSecao } from './admin_icones.mjs?v=b76cb01';
+import { renderHtmlReleaseIA } from './admin_estudio.mjs?v=b76cb01';
+import { t } from './textos.js?v=b76cb01';
+import { esc } from './admin_vis.mjs?v=b76cb01';
+import { GLIFOS } from './admin_cartao_glifos.mjs?v=b76cb01';
 
 export const QR_SITE_PATH = 'M1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM10 0h1v1h-1zM11 0h1v1h-1zM14 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM16 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM8 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM21 10h1v1h-1zM24 10h1v1h-1zM0 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM16 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM1 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM16 12h1v1h-1zM18 12h1v1h-1zM24 12h1v1h-1zM0 13h1v1h-1zM2 13h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM23 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM12 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM0 15h1v1h-1zM2 15h1v1h-1zM7 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM17 15h1v1h-1zM19 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM13 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM8 17h1v1h-1zM13 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM20 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM0 21h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM18 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM17 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM23 22h1v1h-1zM24 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM14 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM0 24h1v1h-1zM1 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM21 24h1v1h-1zM24 24h1v1h-1z';
 
@@ -224,15 +224,39 @@ export function baixarSvg(nomeArquivo, svgStr) {
   baixarBlob(svgStr, 'image/svg+xml;charset=utf-8', nomeArquivo);
 }
 
-export async function copiarTexto(texto, elBtn) {
+export async function copiarTexto(texto, elBtn, opcoes = {}) {
+  const anunciar = (msg, erro = false) => {
+    if (typeof opcoes.aoAnunciar === 'function') opcoes.aoAnunciar(msg, erro);
+  };
+  let orig = '';
+  if (elBtn) {
+    if (elBtn.dataset && !elBtn.dataset.rotuloOrig) elBtn.dataset.rotuloOrig = elBtn.textContent;
+    orig = elBtn.dataset?.rotuloOrig ?? elBtn.textContent;
+  }
   try {
-    await navigator.clipboard.writeText(texto);
+    const clip = globalThis.navigator?.clipboard;
+    if (!clip || typeof clip.writeText !== 'function') throw new Error('sem_clipboard');
+    await clip.writeText(String(texto ?? ''));
     if (elBtn) {
-      const orig = elBtn.textContent;
+      clearTimeout(elBtn._tCopia);
       elBtn.textContent = 'Copiado!';
-      setTimeout(() => { elBtn.textContent = orig; }, 1800);
+      elBtn._tCopia = setTimeout(() => { elBtn.textContent = orig; }, 1800);
     }
-  } catch (e) { /* fallback */ }
+    anunciar(opcoes.msgOk || 'Texto copiado para a área de transferência.', false);
+    return true;
+  } catch {
+    if (opcoes.campo) {
+      opcoes.campo.focus?.();
+      opcoes.campo.select?.();
+    }
+    if (elBtn) {
+      clearTimeout(elBtn._tCopia);
+      elBtn.textContent = 'Copie com Ctrl+C';
+      elBtn._tCopia = setTimeout(() => { elBtn.textContent = orig; }, 3200);
+    }
+    anunciar(opcoes.msgErro || 'Não foi possível copiar automaticamente. Selecione o texto e copie manualmente (Ctrl+C ou Cmd+C).', true);
+    return false;
+  }
 }
 
 // Bios e textos institucionais
@@ -331,6 +355,7 @@ export function secaoMarcaAdmin(estadoMarca) {
         <button type="button" class="btn-subaba ${sub === 'arquivos' ? 'ativa' : ''}" data-sub="arquivos">Arquivos &amp; Bios</button>
       </nav>
     </div>
+    <p class="marca-status" id="marca-status" role="status" aria-live="polite"></p>
 
     ${sub === 'ia' ? renderHtmlReleaseIA() : ''}
     ${sub === 'manual' ? renderManual() : ''}
@@ -343,7 +368,7 @@ function renderManual() {
   return `<div class="marca-conteudo">
     <!-- 1. IDENTIDADE -->
     <div class="cartao">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <div class="marca-cab-acoes">
         <h3>1. Essência &amp; Propósito</h3>
         <button type="button" class="btn peq" data-baixa-oficial="aplicacoes/manual-marca-flipkin.pdf">Baixar Manual Completo (PDF · 8 págs)</button>
       </div>
@@ -467,14 +492,15 @@ function renderManual() {
 }
 
 function renderCor(hex, nome, cmyk) {
-  return `<div class="amostra-cor" data-copiar="${esc(hex)}">
-    <span class="cor-bloco" style="background:${esc(hex)}"></span>
-    <div class="cor-dados">
-      <b>${nome}</b>
-      <code>${hex}</code>
-      <small class="fraco">CMYK: ${cmyk}</small>
-    </div>
-  </div>`;
+  const rotulo = `Copiar cor ${nome} (${hex})`;
+  return `<button type="button" class="amostra-cor" data-copiar="${esc(hex)}" data-cor-nome="${esc(nome)}" aria-label="${esc(rotulo)}">
+    <span class="cor-bloco" style="background:${esc(hex)}" aria-hidden="true"></span>
+    <span class="cor-dados">
+      <b>${esc(nome)}</b>
+      <code>${esc(hex)}</code>
+      <small class="fraco">CMYK: ${esc(cmyk)}</small>
+    </span>
+  </button>`;
 }
 
 const LOGOS_16BIT_LISTA = [
@@ -638,7 +664,7 @@ function renderArquivos(est) {
   return `<div class="marca-conteudo">
     <!-- 1. LOGOTIPOS OFICIAIS (RETRÔ 16-BIT + ERA MODERNA & 3D) -->
     <div class="cartao">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <div class="marca-cab-acoes">
         <h3>1. Logotipos Oficiais (36 arquivos)</h3>
         <button type="button" class="btn peq" data-baixa-oficial="aplicacoes/manual-marca-flipkin.pdf">Manual da Marca (PDF · 8 págs)</button>
       </div>
@@ -721,18 +747,18 @@ function renderArquivos(est) {
     </div>
 
     <!-- Lightbox de visualização ampliada -->
-    <div class="lb-back" id="marca-lb" hidden>
-      <div class="lb-box">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+    <dialog class="lb-box" id="marca-lb" aria-labelledby="marca-lb-tit" aria-modal="true">
+      <div class="lb-miolo">
+        <div class="lb-topo">
           <strong id="marca-lb-tit" style="color:var(--am)">Visualização ampliada</strong>
-          <div style="display:flex;gap:8px">
+          <div class="lb-acoes">
             <button type="button" class="btn peq ghost" id="marca-lb-fundo">Alternar fundo claro/escuro</button>
             <button type="button" class="btn peq" id="marca-lb-fechar">Fechar</button>
           </div>
         </div>
         <div class="lb-stage" id="marca-lb-stage"><img id="marca-lb-img" alt=""></div>
       </div>
-    </div>
+    </dialog>
 
     <!-- CARTÕES DE VISITA & VERNIZ UV -->
     <div class="cartao">
@@ -773,7 +799,7 @@ function renderArquivos(est) {
           <h3>3. Bios para Redes Sociais (Dentro do Limite Oficial)</h3>
           <p class="fraco">Textos testados para cada plataforma.</p>
         </div>
-        <div style="display:flex;gap:6px">
+        <div class="marca-linguas" role="group" aria-label="Idioma das bios">
           <button type="button" class="btn peq ${lang === 'pt' ? '' : 'ghost'}" data-lingua="pt">Português</button>
           <button type="button" class="btn peq ${lang === 'en' ? '' : 'ghost'}" data-lingua="en">English</button>
           <button type="button" class="btn peq ${lang === 'es' ? '' : 'ghost'}" data-lingua="es">Español</button>

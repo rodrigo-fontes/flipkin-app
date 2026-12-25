@@ -1,21 +1,21 @@
 // FlipKin · painel do administrador (#652). Página só do dono: o servidor confere o e-mail (ação `admin`); aqui só desenha.
 // Usa a mesma sessão do app (entrar no app primeiro). Atualiza sozinho: ping a cada 10 s, o painel a cada 60 s.
-import { icoSecao, icoSeta } from './admin_icones.mjs?v=52bd993';
-import * as C from './conta.js?v=52bd993';
-import { painelAdmin, convitesAdmin, BANCOS } from './banco.js?v=52bd993';
-import { carregarTextos, t, linguaAtual } from './textos.js?v=52bd993';
-import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=52bd993';
-import { dataCurta } from './convites_vis.mjs?v=52bd993';
-import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS, grupo, kpi, kpiEstado, listaBarras } from './admin_vis.mjs?v=52bd993';
-import { CODIGOS_PAIS } from './paises.mjs?v=52bd993';
-import { TELAS } from './ajuda.mjs?v=52bd993';
-import { carregarRevisoes, desenharRevisoes } from './admin_revisao.js?v=52bd993';
-import { carregarDenuncias, desenharDenuncias } from './admin_denuncias.js?v=52bd993';
-import { E as ENV, celula as celulaEnvio, abrir as abrirEnvio, carregarBloqueados, desenharEnvio, nomeDe } from './admin_envio.js?v=52bd993';
-import { usoActions } from './admin_actions.mjs?v=52bd993';
-import { logoHtml } from '../marca/logo.mjs?v=52bd993';
-import { secaoMarcaAdmin, copiarTexto } from './admin_presskit.mjs?v=52bd993';
-import { montarEstudioERelease } from './admin_estudio.mjs?v=52bd993';
+import { icoSecao, icoSeta } from './admin_icones.mjs?v=b76cb01';
+import * as C from './conta.js?v=b76cb01';
+import { painelAdmin, convitesAdmin, BANCOS } from './banco.js?v=b76cb01';
+import { carregarTextos, t, linguaAtual } from './textos.js?v=b76cb01';
+import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=b76cb01';
+import { dataCurta } from './convites_vis.mjs?v=b76cb01';
+import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS, grupo, kpi, kpiEstado, listaBarras } from './admin_vis.mjs?v=b76cb01';
+import { CODIGOS_PAIS } from './paises.mjs?v=b76cb01';
+import { TELAS } from './ajuda.mjs?v=b76cb01';
+import { carregarRevisoes, desenharRevisoes } from './admin_revisao.js?v=b76cb01';
+import { carregarDenuncias, desenharDenuncias } from './admin_denuncias.js?v=b76cb01';
+import { E as ENV, celula as celulaEnvio, abrir as abrirEnvio, carregarBloqueados, desenharEnvio, nomeDe } from './admin_envio.js?v=b76cb01';
+import { usoActions } from './admin_actions.mjs?v=b76cb01';
+import { logoHtml } from '../marca/logo.mjs?v=b76cb01';
+import { secaoMarcaAdmin, copiarTexto } from './admin_presskit.mjs?v=b76cb01';
+import { montarEstudioERelease } from './admin_estudio.mjs?v=b76cb01';
 
 const $ = (s) => document.querySelector(s);
 $('#marca-logo').innerHTML = logoHtml('sem_lema', { lado: true });   // a mesma logo do app (#1066): nome inclinado e quatro barras
@@ -401,6 +401,12 @@ function telaRestrita() {
 }
 
 function ligarAcoesMarca(raiz) {
+  const statusEl = raiz.querySelector('#marca-status');
+  const anunciarMarca = (msg, erro = false) => {
+    if (!statusEl) return;
+    statusEl.textContent = msg;
+    statusEl.classList.toggle('erro', erro);
+  };
   raiz.querySelectorAll('.btn-subaba').forEach((btn) => {
     btn.onclick = () => { estadoMarca.sub = btn.dataset.sub; desenharMarca(); };
   });
@@ -416,10 +422,26 @@ function ligarAcoesMarca(raiz) {
   ligarLightboxMarca(raiz);
 
   raiz.querySelectorAll('[data-copiar]').forEach((el) => {
-    el.onclick = () => copiarTexto(el.dataset.copiar);
+    el.onclick = async () => {
+      const hex = el.dataset.copiar || '';
+      const nome = el.dataset.corNome || hex;
+      const ok = await copiarTexto(hex, null, {
+        aoAnunciar: anunciarMarca,
+        msgOk: `Cor ${nome} (${hex}) copiada para a área de transferência.`,
+        msgErro: `Não foi possível copiar automaticamente. Copie manualmente o código ${hex} (Ctrl+C ou Cmd+C).`,
+      });
+      if (ok) {
+        const cod = el.querySelector('code');
+        if (cod) {
+          clearTimeout(cod._tCopia);
+          cod.textContent = 'Copiado!';
+          cod._tCopia = setTimeout(() => { cod.textContent = hex; }, 1800);
+        }
+      }
+    };
   });
   raiz.querySelectorAll('[data-copiar-texto]').forEach((btn) => {
-    btn.onclick = () => copiarTexto(btn.dataset.copiarTexto, btn);
+    btn.onclick = () => copiarTexto(btn.dataset.copiarTexto, btn, { aoAnunciar: anunciarMarca });
   });
   raiz.querySelectorAll('[data-baixa-oficial]').forEach((btn) => {
     btn.onclick = () => {
@@ -438,15 +460,50 @@ function ligarLightboxMarca(raiz) {
   const img = lb.querySelector('#marca-lb-img');
   const tit = lb.querySelector('#marca-lb-tit');
   const stage = lb.querySelector('#marca-lb-stage');
-  const fechar = () => { lb.hidden = true; img.removeAttribute('src'); };
+  let origem = null;
+  const aoFechar = () => {
+    img.removeAttribute('src');
+    const volta = origem;
+    origem = null;
+    if (volta && volta.isConnected) volta.focus({ preventScroll: true });
+  };
+  const fechar = () => {
+    if (!lb.open && !lb.hasAttribute('open')) return;
+    if (typeof lb.close === 'function') lb.close();
+    else {
+      lb.removeAttribute('open');
+      aoFechar();
+    }
+  };
+  lb.addEventListener('close', aoFechar);
+  lb.addEventListener('cancel', (e) => { e.preventDefault(); fechar(); });
+  lb.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { e.preventDefault(); fechar(); return; }
+    if (e.key !== 'Tab') return;
+    const focaveis = [...lb.querySelectorAll('button:not(:disabled), [href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])')];
+    if (!focaveis.length) return;
+    const primeiro = focaveis[0];
+    const ultimo = focaveis[focaveis.length - 1];
+    const ativo = document.activeElement;
+    if (e.shiftKey) {
+      if (ativo === primeiro || !focaveis.includes(ativo)) { e.preventDefault(); ultimo.focus(); }
+    } else if (ativo === ultimo || !focaveis.includes(ativo)) {
+      e.preventDefault();
+      primeiro.focus();
+    }
+  });
   raiz.querySelectorAll('[data-lb-src]').forEach((th) => {
     const abrir = () => {
+      origem = th;
       img.src = `../../docs/press-kit/${th.dataset.lbSrc}`;
       img.alt = th.dataset.lbTit || 'Logo FlipKin';
       tit.textContent = th.dataset.lbTit || 'Visualização ampliada';
       stage.classList.toggle('claro', th.dataset.lbClaro === '1');
-      lb.hidden = false;
-      lb.querySelector('#marca-lb-fechar').focus();
+      if (!lb.open) {
+        if (typeof lb.showModal === 'function') lb.showModal();
+        else lb.setAttribute('open', '');
+      }
+      lb.querySelector('#marca-lb-fechar')?.focus();
     };
     th.onclick = abrir;
     th.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); } };
@@ -454,7 +511,6 @@ function ligarLightboxMarca(raiz) {
   lb.querySelector('#marca-lb-fechar').onclick = fechar;
   lb.querySelector('#marca-lb-fundo').onclick = () => stage.classList.toggle('claro');
   lb.onclick = (e) => { if (e.target === lb) fechar(); };
-  lb.onkeydown = (e) => { if (e.key === 'Escape') fechar(); };
 }
 
 function desenharMarca() {

@@ -1,5 +1,5 @@
 // FlipKin · peças de interface comuns: folha de baixo, aviso, dica retrô com seta e sons.
-import { desmarcarAlerta } from './confirmacao.mjs?v=52bd993';
+import { desmarcarAlerta } from './confirmacao.mjs?v=b76cb01';
 export const $ = (s, r = document) => r.querySelector(s);
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const espera = (ms) => new Promise((r) => setTimeout(r, ms));

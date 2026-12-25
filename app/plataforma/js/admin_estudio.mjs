@@ -3,8 +3,8 @@
 // upload de foto + overlay, 21 marcas transparentes, validador WCAG e URL editável). É o "Post livre" do Estúdio de Criação (#1357):
 // quem guarda o rascunho e salva na conta é admin_pecas.mjs, por estadoInicial e aoMudar
 // + integração autenticada com a rota admin `release_ia` (_shared/gemini.ts).
-import { COR } from './admin_presskit.mjs?v=52bd993';
-import { esc } from './admin_vis.mjs?v=52bd993';
+import { COR, copiarTexto } from './admin_presskit.mjs?v=b76cb01';
+import { esc } from './admin_vis.mjs?v=b76cb01';
 
 const BASE_PK = '../../docs/press-kit/';
 // Um listener de click delegado por raiz (#2047): a montagem substitui o da montagem anterior.
@@ -430,18 +430,26 @@ export function renderHtmlReleaseIA() {
       <aside class="inspector">
         <div class="ia-tabs" role="tablist" aria-label="Abas do Release Visual com IA">
           <button type="button" class="tab-btn on" data-ia-tab="brief" role="tab" aria-selected="true">1. Briefing</button>
-          <button type="button" class="tab-btn" data-ia-tab="textos" role="tab" aria-selected="false">2. Textos Gerados (3)</button>
+          <button type="button" class="tab-btn" data-ia-tab="textos" role="tab" aria-selected="false">2. Textos (exemplo)</button>
+        </div>
+
+        <div class="ia-note" id="ia-status" role="status" aria-live="polite">
+          <span>Os textos e o card exibidos são um <strong>exemplo pronto</strong>. Clique em <strong>Gerar com IA</strong> para criar a partir das suas notas.</span>
+        </div>
+        <div class="ia-erro" id="ia-erro-box" role="alert" hidden>
+          <span id="ia-erro-msg"></span>
+          <button type="button" class="btn-soft" id="ia-btn-tentar">Tentar de novo</button>
         </div>
 
         <div class="tab-body" id="ia-tab-brief">
           <div class="fld">
             <div class="fld-label"><label for="ia-notas">Notas da atualização</label><small>cole tópicos ou resumo do PR</small></div>
-            <textarea id="ia-notas" rows="6">${EXEMPLOS_RELEASE.wing.notas}</textarea>
+            <textarea id="ia-notas" rows="6">${esc(EXEMPLOS_RELEASE.wing.notas)}</textarea>
           </div>
           <div class="row2">
             <div class="fld">
               <div class="fld-label"><label for="ia-versao">Selo / Marco</label></div>
-              <input type="text" id="ia-versao" maxlength="40" value="${EXEMPLOS_RELEASE.wing.versao}">
+              <input type="text" id="ia-versao" maxlength="40" value="${esc(EXEMPLOS_RELEASE.wing.versao)}">
             </div>
             <div class="fld">
               <div class="fld-label"><label for="ia-publico">Público-alvo</label></div>
@@ -452,14 +460,7 @@ export function renderHtmlReleaseIA() {
               </select>
             </div>
           </div>
-          <div class="ia-note" id="ia-status" role="status" aria-live="polite">
-            <span>Usa o <strong>Gemini já integrado ao app</strong> (<code>_shared/gemini.ts</code>) com as regras do Manual v3 para gerar card visual + 3 textos prontos.</span>
-          </div>
-          <div id="ia-erro-box" hidden style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-            <span id="ia-erro-msg" style="font-size:12.5px;color:#ff9b86"></span>
-            <button type="button" class="btn-soft" id="ia-btn-tentar">Tentar de novo</button>
-          </div>
-          <button type="button" class="btn-soft" id="ia-btn-ver-textos" style="width:100%">Ver os 3 textos gerados →</button>
+          <button type="button" class="btn-soft" id="ia-btn-ver-textos" style="width:100%">Ver os 3 textos de exemplo →</button>
         </div>
 
         <div class="tab-body" id="ia-tab-textos" hidden>
@@ -491,6 +492,7 @@ export function renderHtmlReleaseIA() {
       <section class="stage">
         <div class="stage-head">
           <span class="wcag-pill ok">WCAG AAA · Manual v3</span>
+          <span class="wcag-pill warn" id="ia-origem-pill">Exemplo pronto</span>
           <span style="font:11px var(--pixel);color:var(--lc)">1080 × 1350 px · Feed 4:5</span>
         </div>
         <div class="canvas-box">
@@ -953,7 +955,7 @@ export function montarEstudioERelease(raiz, { pedirReleaseIA, onIrParaEstudio, e
       const box = $(sel);
       if (!box) return;
       box.innerHTML = PALETA_ESTUDIO.map((c) =>
-        `<button type="button" class="sw ${st[key] === c.h ? 'on' : ''}" style="background:${c.h}" title="${c.n} (${c.h})" aria-label="${c.n}" data-sw-key="${key}" data-sw-hex="${c.h}"></button>`,
+        `<button type="button" class="sw ${st[key] === c.h ? 'on' : ''}" style="background:${esc(c.h)}" title="${esc(c.n)} (${esc(c.h)})" aria-label="${esc(c.n)} (${esc(c.h)})" aria-pressed="${st[key] === c.h ? 'true' : 'false'}" data-sw-key="${esc(key)}" data-sw-hex="${esc(c.h)}"></button>`,
       ).join('');
     };
     montarSw('#ed-sw-tx', 'txCor');
@@ -1076,7 +1078,7 @@ export function montarEstudioERelease(raiz, { pedirReleaseIA, onIrParaEstudio, e
   const cvIa = $('#ia-cv');
   if (cvIa) {
     let iaVis = 'console';
-    let ultimoIa = { ...EXEMPLOS_RELEASE.wing, selo: EXEMPLOS_RELEASE.wing.versao };
+    let ultimoIa = { ...EXEMPLOS_RELEASE.wing, selo: EXEMPLOS_RELEASE.wing.versao, origem: 'exemplo' };
 
     const irIaTab = (alvo) => {
       raiz.querySelectorAll('[data-ia-tab]').forEach((b) => {
@@ -1086,6 +1088,31 @@ export function montarEstudioERelease(raiz, { pedirReleaseIA, onIrParaEstudio, e
       });
       if ($('#ia-tab-brief')) $('#ia-tab-brief').hidden = alvo !== 'brief';
       if ($('#ia-tab-textos')) $('#ia-tab-textos').hidden = alvo !== 'textos';
+    };
+
+    const atualizarOrigemIa = () => {
+      const ehIa = ultimoIa.origem === 'ia';
+      const pill = $('#ia-origem-pill');
+      if (pill) {
+        pill.className = `wcag-pill ${ehIa ? 'ok' : 'warn'}`;
+        pill.textContent = ehIa ? 'Gerado com IA' : 'Exemplo pronto';
+      }
+      const abaTxt = raiz.querySelector('[data-ia-tab="textos"]');
+      if (abaTxt) abaTxt.textContent = ehIa ? '2. Textos Gerados (3)' : '2. Textos (exemplo)';
+      const btnVer = $('#ia-btn-ver-textos');
+      if (btnVer) btnVer.textContent = ehIa ? 'Ver os 3 textos gerados →' : 'Ver os 3 textos de exemplo →';
+    };
+
+    const atualizarContadorNotaCurta = () => {
+      const campoX = $('#ia-out-x');
+      const texto = campoX ? campoX.value : (ultimoIa.nota_curta || '');
+      ultimoIa.nota_curta = texto;
+      const xLen = texto.length;
+      const pill = $('#ia-nota-curta-pill');
+      if (pill) {
+        pill.className = `wcag-pill ${xLen <= 280 ? 'ok' : 'bad'}`;
+        pill.textContent = `Nota curta: ${xLen}/280`;
+      }
     };
 
     const desenharIa = () => {
@@ -1104,18 +1131,21 @@ export function montarEstudioERelease(raiz, { pedirReleaseIA, onIrParaEstudio, e
       desenharCardNoCanvas(cvIa, stIa, imgCache, null);
     };
 
-    const preencherSaidaIa = (dados) => {
-      ultimoIa = dados;
-      if ($('#ia-out-ig')) $('#ia-out-ig').value = dados.instagram || '';
-      if ($('#ia-out-tg')) $('#ia-out-tg').value = dados.telegram || '';
-      if ($('#ia-out-x')) $('#ia-out-x').value = dados.nota_curta || '';
-      const xLen = (dados.nota_curta || '').length;
+    const preencherSaidaIa = (dados, origem = 'exemplo') => {
+      ultimoIa = { ...dados, origem };
+      if ($('#ia-out-ig')) $('#ia-out-ig').value = ultimoIa.instagram || '';
+      if ($('#ia-out-tg')) $('#ia-out-tg').value = ultimoIa.telegram || '';
+      if ($('#ia-out-x')) $('#ia-out-x').value = ultimoIa.nota_curta || '';
+      const xLen = (ultimoIa.nota_curta || '').length;
+      const ehIa = origem === 'ia';
       if ($('#ia-guard-ig')) {
         $('#ia-guard-ig').innerHTML = `
+          <span class="wcag-pill ${ehIa ? 'ok' : 'warn'}" id="ia-guard-origem">${ehIa ? 'Gerado com IA' : 'Exemplo pronto'}</span>
           <span class="wcag-pill ok">Tom acolhedor</span>
           <span class="wcag-pill ok">Zero marcas de terceiros</span>
-          <span class="wcag-pill ${xLen <= 280 ? 'ok' : 'bad'}">Nota curta: ${xLen}/280</span>`;
+          <span class="wcag-pill ${xLen <= 280 ? 'ok' : 'bad'}" id="ia-nota-curta-pill">Nota curta: ${esc(xLen)}/280</span>`;
       }
+      atualizarOrigemIa();
       desenharIa();
     };
 
@@ -1127,9 +1157,14 @@ export function montarEstudioERelease(raiz, { pedirReleaseIA, onIrParaEstudio, e
       const notas = ($('#ia-notas')?.value || '').trim();
       const versao = ($('#ia-versao')?.value || '').trim();
       const publico = $('#ia-publico')?.value || 'leitores';
+      const avisoOrigem = ultimoIa.origem === 'ia'
+        ? 'O último resultado gerado foi mantido.'
+        : 'Os textos e o card exibidos continuam sendo o exemplo pronto.';
       if (notas.length < 8) {
-        if (errMsg) errMsg.textContent = 'Escreva pelo menos uma frase descrevendo a novidade.';
+        const msg = 'Escreva pelo menos uma frase descrevendo a novidade.';
+        if (errMsg) errMsg.textContent = msg;
         if (errBox) errBox.hidden = false;
+        if (stEl) stEl.innerHTML = `<span>${esc(msg)} ${esc(avisoOrigem)}</span>`;
         return;
       }
       if (errBox) errBox.hidden = true;
@@ -1140,8 +1175,8 @@ export function montarEstudioERelease(raiz, { pedirReleaseIA, onIrParaEstudio, e
         if (typeof pedirReleaseIA !== 'function') throw new Error('sem_api');
         const dados = await pedirReleaseIA({ notas, versao, publico });
         if (dados?.ok) {
-          preencherSaidaIa(dados);
-          if (stEl) stEl.innerHTML = `<span>Gerado com <strong>${esc(dados.modelo || 'Gemini')}</strong>. Os 3 textos estão na aba <strong>2. Textos Gerados</strong>.</span>`;
+          preencherSaidaIa(dados, 'ia');
+          if (stEl) stEl.innerHTML = `<span>Gerado com <strong>${esc(dados.modelo || 'Gemini')}</strong>. Os 3 textos gerados estão na aba <strong>2. Textos Gerados (3)</strong>.</span>`;
           irIaTab('textos');
         } else {
           const motivo = dados?.erro === 'desligada'
@@ -1149,12 +1184,13 @@ export function montarEstudioERelease(raiz, { pedirReleaseIA, onIrParaEstudio, e
             : 'Não foi possível gerar agora com o Gemini.';
           if (errMsg) errMsg.textContent = motivo;
           if (errBox) errBox.hidden = false;
-          if (stEl) stEl.innerHTML = `<span>${motivo} Você pode tentar de novo ou editar os textos manualmente.</span>`;
+          if (stEl) stEl.innerHTML = `<span>${esc(motivo)} ${esc(avisoOrigem)} Você pode tentar de novo ou editar os textos manualmente.</span>`;
         }
       } catch {
-        if (errMsg) errMsg.textContent = 'Falha de conexão ao consultar a IA do app.';
+        const motivo = 'Falha de conexão ao consultar a IA do app.';
+        if (errMsg) errMsg.textContent = motivo;
         if (errBox) errBox.hidden = false;
-        if (stEl) stEl.innerHTML = '<span>Não foi possível falar com a IA agora. Tente novamente.</span>';
+        if (stEl) stEl.innerHTML = `<span>${esc(motivo)} ${esc(avisoOrigem)} Tente novamente ou edite os textos manualmente.</span>`;
       } finally {
         btn.disabled = false; btn.removeAttribute('aria-busy'); btn.textContent = 'Gerar com IA';
       }
@@ -1167,9 +1203,14 @@ export function montarEstudioERelease(raiz, { pedirReleaseIA, onIrParaEstudio, e
       if (!ex) return;
       $('#ia-versao').value = ex.versao;
       $('#ia-notas').value = ex.notas;
-      preencherSaidaIa({ ...ex, selo: ex.versao });
+      if ($('#ia-erro-box')) $('#ia-erro-box').hidden = true;
+      preencherSaidaIa({ ...ex, selo: ex.versao }, 'exemplo');
+      if ($('#ia-status')) $('#ia-status').innerHTML = '<span>Os textos e o card exibidos são um <strong>exemplo pronto</strong>. Clique em <strong>Gerar com IA</strong> para criar a partir das suas notas.</span>';
     };
     if ($('#ia-vis')) $('#ia-vis').onchange = (e) => { iaVis = e.target.value; desenharIa(); };
+    if ($('#ia-out-x')) $('#ia-out-x').oninput = atualizarContadorNotaCurta;
+    if ($('#ia-out-ig')) $('#ia-out-ig').oninput = (e) => { ultimoIa.instagram = e.target.value; };
+    if ($('#ia-out-tg')) $('#ia-out-tg').oninput = (e) => { ultimoIa.telegram = e.target.value; };
     if ($('#ia-btn-gerar')) $('#ia-btn-gerar').onclick = executarGeracaoIA;
     if ($('#ia-btn-tentar')) $('#ia-btn-tentar').onclick = executarGeracaoIA;
     if ($('#ia-btn-png')) $('#ia-btn-png').onclick = () => {
@@ -1193,16 +1234,22 @@ export function montarEstudioERelease(raiz, { pedirReleaseIA, onIrParaEstudio, e
     if ($('#ia-btn-estudio-rod')) $('#ia-btn-estudio-rod').onclick = mandarParaEstudio;
 
     raiz.querySelectorAll('[data-ia-copy]').forEach((b) => {
-      b.onclick = () => {
+      b.onclick = async () => {
         const el = $(`#${b.dataset.iaCopy}`);
         if (!el) return;
-        navigator.clipboard?.writeText(el.value);
-        const orig = b.textContent; b.textContent = 'Copiado!';
-        setTimeout(() => { b.textContent = orig; }, 1600);
+        const stEl = $('#ia-status');
+        await copiarTexto(el.value, b, {
+          campo: el,
+          msgOk: 'Texto copiado para a área de transferência.',
+          msgErro: 'Não foi possível copiar automaticamente. O texto foi selecionado: copie manualmente com Ctrl+C ou Cmd+C.',
+          aoAnunciar: (msg) => {
+            if (stEl) stEl.innerHTML = `<span>${esc(msg)}</span>`;
+          },
+        });
       };
     });
 
-    preencherSaidaIa(ultimoIa);
+    preencherSaidaIa(ultimoIa, 'exemplo');
     if (document.fonts?.ready) document.fonts.ready.then(desenharIa);
   }
 }
