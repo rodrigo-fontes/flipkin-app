@@ -2,9 +2,9 @@
 // e depois, já com a conta, 5 primeiro roteiro, 6 meta do ano, 7 Telegram e 8 pronto. Cada passo pode ser pulado e o assistente retoma de onde parou.
 // A conta só nasce por e-mail ou Google; o Telegram nunca cria conta: é ligado aqui no passo 7 (ou depois, em Ajustes).
 // O [?] de cada passo acende, um a um, os elementos marcados com data-alvo, com a mesma dica retrô do passeio (tutorial.js).
-import { esc } from './ui.js?v=3611c55';
-import { emblema } from '../marca/logo.mjs?v=3611c55';
-import { icone, ICONE_TG } from './telas.js?v=3611c55';
+import { esc } from './ui.js?v=ce9a28f';
+import { emblema } from '../marca/logo.mjs?v=ce9a28f';
+import { icone, ICONE_TG } from './telas.js?v=ce9a28f';
 
 export const TOTAL = 8;
 const CHAVE = 'flipkin.assistente', DESTINO = 'flipkin.assistente_destino', CANCELADO = 'flipkin.assistente_cancelado';
@@ -75,7 +75,7 @@ export const pilula = (passo, t) => `<button id="asPill" class="as-pill" data-ac
 export const destaque = (passo, t) => `<div id="asDestaque" class="as-destaque"><div class="as-dlg" role="alertdialog" aria-modal="true" aria-labelledby="asDlgT" aria-describedby="asDlgD">
   <h2 id="asDlgT" tabindex="-1">${esc(t('app.assistente.destaque.t'))}</h2><p id="asDlgD">${esc(t('app.assistente.destaque.d', { n: passo, total: TOTAL }))}</p>
   <button class="as-pill as-pill-dlg" data-acao="as_retomar">${emblema({ largura: 24 })}${esc(t('app.assistente.destaque.continuar'))}<b aria-hidden="true">›</b></button>
-  <button class="btn discreto cheio" data-acao="as_cancelar">${esc(t('app.assistente.destaque.cancelar'))}</button>
+  <button class="btn discreto cheio" data-acao="as_cancelar_abrir">${esc(t('app.assistente.destaque.cancelar'))}</button>
   <p id="asDlgEscolha" class="as-escolha" role="status" aria-live="polite"></p></div></div>`;   // vazia até a pessoa tocar fora ou apertar Esc (texto injetado: o leitor de tela anuncia)
 
 // ---- o guia [?] do passo (formato do tutorial.js) ----

@@ -1,4 +1,5 @@
 // FlipKin · peças de interface comuns: folha de baixo, aviso, dica retrô com seta e sons.
+import { desmarcarAlerta } from './confirmacao.mjs?v=ce9a28f';
 export const $ = (s, r = document) => r.querySelector(s);
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const espera = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -8,6 +9,7 @@ let soltarFolhaPais;
 export function abrirFolha(html, { pais } = {}) {
   const f = $('#folha');
   soltarFolhaPais?.(false);
+  desmarcarAlerta(f);
   f.innerHTML = pais ? html : '<div class="pega"></div>' + html;
   f.classList.add('on');
   $('#veu').classList.add('on');
@@ -17,6 +19,7 @@ export function abrirFolha(html, { pais } = {}) {
   document.dispatchEvent(new Event('flipkin:folha'));
 }
 export function fecharFolha() {
+  desmarcarAlerta($('#folha'));
   $('#folha').classList.remove('on');
   $('#veu').classList.remove('on');
   document.body.classList.remove('folha-aberta');
