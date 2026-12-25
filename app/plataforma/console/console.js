@@ -400,9 +400,31 @@ function desenharIcones() {
   ic = [...document.querySelectorAll('.icons svg')];
 }
 desenharIcones();
+let lcdVivoTxt = '';
+function textoLcd() {
+  if (tela2 === 0) return tr('HOJE') + ' ' + s.hoje + tr(' PAG') + (s.curto ? ' ' + s.curto : '');
+  if (tela2 === 1) {
+    if (pag < 4) return tr(MEDIDOR[pag][0]) + ' ' + MEDIDOR[pag][1]();
+    if (pag === 4) return tr('IDADE') + ' ' + s.dias + tr(' DIAS') + ' ' + tr('FASE') + ' ' + tr(FASE_TXT[s.fase] || 'OVO');
+    return tr('LISTRAS') + ' ' + tr(FASE_TXT[s.fase] || 'OVO');
+  }
+  if (tela2 === 3) return tr('JOGO') + ' ' + tr('ETAPA 4');
+  if (tela2 === 4) return (s.curto || '-') + ' ' + s.vida + '/' + s.total + ' ' + tr('REF ') + s.round;
+  if (tela2 === 5) return tr('ROUPAS') + ' ' + tr('ETAPA 4');
+  if (tela2 === 6) { const ps = passaporte(); return tr('MAPA') + ' ' + ps.filter((x) => x.visitado).length + '/' + (ps.length || 17); }
+  if (tela2 === 7) { const n = nivel(); return tr('ATENCAO') + ' ' + tr(n === 'fome' ? 'FOME' : n === 'doente' ? 'SAUDE BAIXA' : n === 'hiberna' ? 'SONO' : s.bolinhas ? 'SUJEIRA' : 'TUDO OK'); }
+  if (sel >= 0 && ICONES[sel]) return tr(ICONES[sel][0]);
+  return tr(ESTADO[nivel()] || '') + (s.faseNome ? ' · ' + s.faseNome : '');
+}
+function anunciarLcd() {
+  const el = document.getElementById('lcdVivo'); if (!el) return;
+  const t = textoLcd(); if (t === lcdVivoTxt) return;
+  lcdVivoTxt = t; el.textContent = t;
+}
 function marcarIcones() {
   const chama = !['bem', 'dorme'].includes(nivel()) || s.bolinhas > 0;
   ic.forEach((e, i) => { e.classList.toggle('on', i === sel); e.classList.toggle('alerta', i === 7 && chama && sel !== 7); });
+  anunciarLcd();
 }
 
 // ---------- telas dos ícones ----------
@@ -576,29 +598,32 @@ function somCartucho(sai) {
 }
 let giroConsole = 0;
 function virarConsole(destino) {
-  const imediato = typeof destino === 'boolean';
-  if (game.classList.contains('girando') && !imediato) return;
+  const pulo = typeof destino === 'boolean';
+  let calmo = false;
+  try { calmo = matchMedia('(prefers-reduced-motion:reduce)').matches; } catch (e) { /* sem matchMedia: segue o giro */ }
+  if (game.classList.contains('girando') && !pulo && !calmo) return;
   clearTimeout(giroConsole);
   const costas = document.getElementById('costas'), cart = document.getElementById('cartucho'), palco = document.getElementById('stage');
-  const verso = imediato ? destino : !game.classList.contains('verso');
-  game.style.transition = 'none'; game.classList.remove('plano'); game.classList.add('girando'); void game.offsetWidth; if (!imediato) game.style.transition = '';
+  const verso = pulo ? destino : !game.classList.contains('verso');
+  game.style.transition = 'none'; game.classList.remove('plano'); game.classList.add('girando'); void game.offsetWidth; if (!pulo && !calmo) game.style.transition = '';
   game.classList.toggle('verso', verso);
   if (verso) { palco.classList.add('de-costas'); balao.classList.remove('on'); }
-  if (!imediato) { bip(700, 90, 1, 0, .03); bip(1100, 90, 1, .2, .03); }
+  if (!pulo && !calmo) { bip(700, 90, 1, 0, .03); bip(1100, 90, 1, .2, .03); }
   costas.setAttribute('aria-hidden', String(!verso)); cart.tabIndex = verso ? 0 : -1;
   const terminar = () => {
     game.style.transition = 'none'; game.classList.remove('girando');
-    if (verso) { game.classList.add('plano'); if (!imediato) bip(2400, 50, 3); }
+    if (verso) { game.classList.add('plano'); if (!pulo && !calmo) bip(2400, 50, 3); }
     else { costas.classList.remove('solto', 'pondo'); palco.classList.remove('de-costas'); evento = { tipo: 'feliz', q: 0, fim: 4 }; }
     void game.offsetWidth; game.style.transition = '';
   };
-  if (imediato) terminar(); else giroConsole = setTimeout(terminar, 980);
+  if (pulo || calmo) terminar(); else giroConsole = setTimeout(terminar, 980);
 }
 function tocarCartucho() {
   const costas = document.getElementById('costas');
   if (game.classList.contains('girando') || costas.classList.contains('pondo')) return;
   if (!costas.classList.contains('solto')) { costas.classList.add('solto'); somCartucho(true); return; }   // sai do encaixe e vem para a mão
   costas.classList.remove('solto'); costas.classList.add('pondo');                                          // volta para o encaixe
+  if (semMovimento()) { costas.classList.remove('pondo'); virarConsole(); return; }
   setTimeout(() => somCartucho(false), 420);
   setTimeout(() => { costas.classList.remove('pondo'); virarConsole(); }, 900);
 }
@@ -762,11 +787,29 @@ addEventListener('keydown', (e) => {
   e.preventDefault(); e.stopImmediatePropagation();
   if (e.key === 'Escape' || e.key === 'Backspace') boot.voltar(); else if (!e.key.startsWith('Arrow')) boot.pular();
 }, true);
+let focoAntesDesliga = null;
 function perguntarDesliga(sim) {                                 // aviso na tela antes de desligar (A desliga, B cancela)
   game.classList.toggle('perguntando', sim === undefined);
-  if (sim === undefined) { balao.classList.remove('on'); const pm = document.getElementById('pedeMic'); if (pm) pm.hidden = true; bip(1200, 40, 2); return; }
+  if (sim === undefined) {
+    focoAntesDesliga = document.activeElement;
+    balao.classList.remove('on'); const pm = document.getElementById('pedeMic'); if (pm) pm.hidden = true; bip(1200, 40, 2);
+    document.getElementById('confNao').focus({ preventScroll: true });
+    return;
+  }
   if (sim) mudarLiga(); else bip(900, 40, 1);
+  const volta = focoAntesDesliga && typeof focoAntesDesliga.focus === 'function' ? focoAntesDesliga : document.getElementById('sLiga');
+  focoAntesDesliga = null;
+  try { volta.focus({ preventScroll: true }); } catch (e) { document.getElementById('sLiga').focus({ preventScroll: true }); }
 }
+addEventListener('keydown', (e) => {
+  if (!game.classList.contains('perguntando')) return;
+  if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); perguntarDesliga(false); return; }
+  if (e.key !== 'Tab') return;
+  const botoes = [document.getElementById('confSim'), document.getElementById('confNao')];
+  const i = botoes.indexOf(document.activeElement);
+  e.preventDefault();
+  botoes[(i + (e.shiftKey ? botoes.length - 1 : 1) + botoes.length) % botoes.length].focus({ preventScroll: true });
+}, true);
 function trocarLiga() {
   if (boot.ativo() || game.classList.contains('desligando') || game.classList.contains('ligando') || game.classList.contains('verso')) return agoraNao();
   if (game.classList.contains('perguntando')) return perguntarDesliga(false);
@@ -1209,6 +1252,7 @@ function player(cfg) {
       a.addEventListener('pause', () => { ico.setAttribute('d', 'M8 5l11 7-11 7z'); });
       a.addEventListener('ended', () => { ico.setAttribute('d', 'M8 5l11 7-11 7z'); document.getElementById(cfg.prog).style.width = '0%'; });
     };
+    const linhaOk = document.getElementById(cfg.txt) && document.getElementById(cfg.txt).closest('.fita-linha'); if (linhaOk) linhaOk.classList.remove('falha');
     try {
       bt.classList.remove('sem-audio'); bt.removeAttribute('aria-disabled');   // cada toque recomeça limpo; só o catch (semAudio) apaga de novo (#1137)
       if (!pronto && (!a || estado.q !== info.quando)) {         // ainda não baixado: baixa e deixa pronto
@@ -1251,13 +1295,18 @@ function player(cfg) {
       atualizarFita();
     } catch (e) {
       bt.classList.remove('carregando', 'pronto'); bt.removeAttribute('aria-busy');
+      const infoFalha = document.getElementById(cfg.txt), linhaFalha = infoFalha && infoFalha.closest('.fita-linha');
       if (e && e.semAudio) {                                      // áudio só existe no aparelho onde a conversa aconteceu (#1137)
         bt.classList.add('sem-audio'); bt.setAttribute('aria-disabled', 'true');
-        document.getElementById(cfg.txt).textContent = tr('Esse áudio não está neste aparelho. Converse de novo para ouvir.');
+        infoFalha.textContent = tr('Esse áudio não está neste aparelho. Converse de novo para ouvir.');
+        if (linhaFalha) linhaFalha.classList.add('falha');
+        anunciar(infoFalha.textContent);
         return;
       }
       bt.classList.remove('sem-audio'); bt.removeAttribute('aria-disabled');
-      document.getElementById(cfg.txt).textContent = tr('Não consegui baixar agora (') + (e.message || tr('erro')) + tr('). Toque ▶ para tentar de novo.');
+      infoFalha.textContent = tr('Não consegui baixar agora (') + (e.message || tr('erro')) + tr('). Toque ▶ para tentar de novo.');
+      if (linhaFalha) linhaFalha.classList.add('falha');
+      anunciar(infoFalha.textContent);
     }
   };
 }
@@ -1430,7 +1479,7 @@ document.getElementById('pedeMicSim').addEventListener('click', async () => {
     const st = await navigator.mediaDevices.getUserMedia({ audio: true });   // o aparelho mostra o pedido de permissão
     st.getTracks().forEach((t) => t.stop());                     // só pediu: não fica gravando
     sessaoAudio('auto');
-    aviso(tr('Obrigada! Agora é só segurar MIC 🎙'), 8);
+    aviso(tr('Obrigada! Segure MIC para gravar e solte para enviar. Um toque curto, Enter ou Espaço também gravam. 🎙'), 8);
   } catch (e) { aviso(tr('Sem microfone eu não te ouço. Dá para liberar depois nos Ajustes do aparelho.'), 10); }
   guarda.por('micPedido', true); pedeMic.hidden = true;
 });
@@ -1549,13 +1598,13 @@ async function comecarGravar() {
     // Por isso a sessão e o microfone só vêm DEPOIS de o som de início acabar (assim ele também não entra na gravação).
     await new Promise((r) => setTimeout(r, MS_SOM_INICIO));
     if (!pedindoGravar) return;                                   // cancelou durante o bipe (pointercancel): nada a abrir; um toque rápido NÃO cancela, vira 'toque de novo para enviar' (modoToque)
-    if (typeof tracaLigada !== 'undefined' && !tracaLigada) return;   // #2488: OFF durante o bipe: nada a abrir
+    if (typeof tracaLigada !== 'undefined' && !tracaLigada) { modoToque = false; return; }   // #2488: OFF durante o bipe: nada a abrir
     sessaoAudio('play-and-record');
     marcas.gum_ini = agoraMs();
     stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     marcas.gum_fim = agoraMs();
-    if (!pedindoGravar) { stream.getTracks().forEach((t) => t.stop()); sessaoAudio('auto'); return; }   // cancelado enquanto abria
-    if (typeof tracaLigada !== 'undefined' && !tracaLigada) { stream.getTracks().forEach((t) => t.stop()); sessaoAudio('auto'); pedindoGravar = false; return; }   // #2488: OFF enquanto abria
+    if (!pedindoGravar) { stream.getTracks().forEach((t) => t.stop()); sessaoAudio('auto'); modoToque = false; return; }   // cancelado enquanto abria
+    if (typeof tracaLigada !== 'undefined' && !tracaLigada) { stream.getTracks().forEach((t) => t.stop()); sessaoAudio('auto'); pedindoGravar = false; modoToque = false; return; }   // #2488: OFF enquanto abria
     pedindoGravar = false;
     pedacos = []; trechos = []; gravadoAntes = 0; pausado = false; retomando = false; vaiCancelar = false; armarGravador(new MediaRecorder(stream), stream);
     try {
@@ -1568,7 +1617,7 @@ async function comecarGravar() {
     inicioGrav = Date.now(); g0.start(); marcas.start_pedido = agoraMs();
     const veio = await Promise.race([iniciou, new Promise((r) => setTimeout(() => r(false), MS_START_MAX))]);
     if (gravador !== g0 || g0.soltou || g0.cancelado) return;     // soltou ou cancelou antes de o gravador começar: o pararGravar já cuidou da tela
-    if (typeof tracaLigada !== 'undefined' && !tracaLigada) return;   // #2488: OFF antes do start: o cancelamento já cuidou da tela
+    if (typeof tracaLigada !== 'undefined' && !tracaLigada) { modoToque = false; return; }   // #2488: OFF antes do start: o cancelamento já cuidou da tela
     if (!veio) { g0.cancelado = true; try { g0.stop(); } catch (x) { /* não começou */ } const e = new Error('sem start'); e.semStart = true; throw e; }   // #1200: 2,5 s sem 'start': avisa em vez de mostrar "gravando"
     marcas.start_evento = agoraMs(); inicioGrav = Date.now(); conversando = true; bFalar.classList.remove('sintonizando'); bFalar.classList.add('gravando'); gravaEnviar.hidden = false; posEnviar(); diag('gravando', { abrir_ms: inicioGrav - t0, tipo: gravador.mimeType || '', evento: veio });
     gravaEl.classList.remove('abrindo');
@@ -1578,7 +1627,7 @@ async function comecarGravar() {
     limiteGrav = setTimeout(pararGravar, MS_LIMITE_GRAV);         // no máximo 30 segundos gravados
   } catch (e) {
     try { if (stream) stream.getTracks().forEach((t) => t.stop()); } catch (e2) { /* já fechado */ }   // #1171
-    pedindoGravar = false; sessaoAudio('auto'); gravador = null; gravaEnviar.hidden = true; bFalar.classList.remove('gravando', 'sintonizando'); diag('erro microfone', { nome: (e && e.name) || '', msg: String((e && e.message) || '').slice(0, 100) }); gravaEl.hidden = true; gravaEl.classList.remove('abrindo');
+    pedindoGravar = false; modoToque = false; sessaoAudio('auto'); gravador = null; gravaEnviar.hidden = true; bFalar.classList.remove('gravando', 'sintonizando'); diag('erro microfone', { nome: (e && e.name) || '', msg: String((e && e.message) || '').slice(0, 100) }); gravaEl.hidden = true; gravaEl.classList.remove('abrindo');
     aviso(e && e.semStart ? tr('Não consegui abrir o microfone. Feche e abra o app.') : e && e.name === 'NotAllowedError' ? tr('O microfone está bloqueado para o app. Libere em Ajustes › Apps › Safari › Microfone e abra o app de novo.')
       : tr('Não consegui ligar o microfone agora ({erro}). Feche e abra o app.').replace('{erro}', (e && e.name) || tr('erro')), 12);
   }
@@ -1586,7 +1635,7 @@ async function comecarGravar() {
 function pararGravar(cancelar) {
   clearTimeout(limiteGrav);
   if (!gravador) {                                                // soltou durante o bip de início
-    if (pedindoGravar) { pedindoGravar = false; gravaEnviar.hidden = true; bFalar.classList.remove('gravando', 'sintonizando'); gravaEl.hidden = true; gravaEl.classList.remove('abrindo'); }
+    if (pedindoGravar) { pedindoGravar = false; gravaEnviar.hidden = true; bFalar.classList.remove('gravando', 'sintonizando'); gravaEl.hidden = true; gravaEl.classList.remove('abrindo'); modoToque = false; }
     return;
   }
   if (gravador.enviando && !cancelar) return;                     // já enviando (pausa/retoma/toques rápidos): não envia duas vezes
@@ -1976,6 +2025,23 @@ envioTentar.addEventListener('click', () => { if (!envioPendente || emVoo) retur
 gravaEnviar.addEventListener('click', () => { enviarTocado = false; if (!gravador) return; if (pausado) { retomarGravar(); return; } modoToque = false; vaiCancelar = false; pararGravar(); });   // #1181: mesma ação de soltar/tocar de novo
 bFalar.addEventListener('pointercancel', () => { gestoPausa = false; if (enviarTocado && gravador) { modoToque = true; return; } pararGravar(true); });
 bFalar.addEventListener('contextmenu', (e) => e.preventDefault());
+bFalar.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    if (!gravador && !pedindoGravar) return;
+    e.preventDefault(); e.stopPropagation(); modoToque = false; pararGravar(true); return;
+  }
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  e.preventDefault(); e.stopPropagation();
+  if (e.repeat) return;
+  if (gravador && pausado) { modoToque = false; pararGravar(); return; }
+  if (gravador && modoToque) { modoToque = false; pararGravar(); return; }
+  if (pedindoGravar) { modoToque = true; return; }
+  if (gravador) return;
+  comecarGravar();
+  if (!pedindoGravar && !gravador) return;                       // OFF, troca ou envio: não prende o modo toque
+  modoToque = true;
+  document.getElementById('gravaDica').textContent = tr('Toque de novo ou em Enviar');
+});
 
 function extrasCard() {
   const d = dados || {}, pr = d.proximo, c = d.ultimaCitacao, pn = d.painel || {}, rec = d.recordes || {};
@@ -2104,7 +2170,11 @@ function aplicar(d, origem) {
   if (origem === 'api' && tracaLigada) guarda.por('visto', { nocautes: d.luta.nocautes, pais: s.pais, ultimaLeitura: d.ultimaLeitura, fase: d.fase });
 }
 // Exemplo na tela? (a faixa "Dados de exemplo" da versão pública só aparece nesse caso)
-const exemplo = (sim) => { if (sim) document.documentElement.dataset.exemplo = '1'; else delete document.documentElement.dataset.exemplo; };
+const exemplo = (sim) => {
+  if (sim) document.documentElement.dataset.exemplo = '1'; else delete document.documentElement.dataset.exemplo;
+  const el = document.getElementById('exemploFace'); if (!el) return;
+  el.hidden = !sim; if (sim) el.textContent = tr('Dados de exemplo');
+};
 const RETENTATIVAS = [2000, 5000, 10000];
 let consulta = null, retentativa = null, conexao = 0;
 addEventListener('storage', () => {
@@ -2219,7 +2289,12 @@ async function carregar(tentativa = 0, renovada = false) {
   const copia = !dados || !lig ? mostrarCopia() : guarda.ler('ultimo');
   const dataCopia = copia && Date.parse(copia.geradoEm);
   const salvoEm = () => (Number.isFinite(dataCopia) ? tr(' · dados de ') + hhmm(new Date(dataCopia)) : '');
-  if (!lig) { fimCarga(true); fonte(() => (copia ? tr('Últimos dados salvos neste aparelho') + salvoEm() : tr(FOTO_TXT) + tr('. Entre no app para ver os seus dados.')), false); return; }
+  if (!lig) {
+    fimCarga(true);
+    fonte(() => (copia ? tr('Últimos dados salvos neste aparelho') + salvoEm() : tr(FOTO_TXT) + tr('. Entre no app para ver os seus dados.')), false);
+    if (!copia) exemplo(true);
+    return;
+  }
   fonte(() => tr(tentativa ? 'Tentando de novo…' : 'Buscando seus dados…') + salvoEm(), false);
   sinc('on', tentativa ? tr('TENTANDO DE NOVO') : (copia ? tr('SINCRONIZANDO') : tr('CONECTANDO')), !copia);
   if (!tentativa) inicioCarga = Date.now();
@@ -2260,6 +2335,7 @@ async function carregar(tentativa = 0, renovada = false) {
         fonte(() => tr('Sem conexão com o banco') + salvoEm() + tr('. Toque em Atualizar agora, nos Ajustes.'), false);
         sinc('erro'); fimCarga(false); clearTimeout(avisoLongo);
         avisoCarga('falha', /HTTP \d|resposta inválida/.test(e.message || '') ? 'servidor' : 'rede');   // #1248: o botão repete a leitura de verdade
+        if (document.documentElement.dataset.exemplo === '1') exemplo(true);
       }
     }
   } finally {

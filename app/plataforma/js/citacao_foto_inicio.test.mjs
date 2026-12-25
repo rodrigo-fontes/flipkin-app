@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cortarNoInicio } from './citacao_foto_inicio.mjs?v=7dd3754';
-import { comLeitura, resumo, tocar, palavraNoPonto } from './citacao_foto.mjs?v=7dd3754';
+import { cortarNoInicio } from './citacao_foto_inicio.mjs?v=a3d5ad8';
+import { comLeitura, resumo, tocar, palavraNoPonto } from './citacao_foto.mjs?v=a3d5ad8';
 
 const LINHA = 'Existe um fato evidente: um homem é sempre vítima de suas escolhas.';
 const IA = 'Existe um fato evidente: um homem é sempre vítima de suas escolhas. Ninguém foge disso.';

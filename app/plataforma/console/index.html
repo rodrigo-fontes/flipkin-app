@@ -17,9 +17,9 @@
 <title>FlipKin</title>
 <!-- Fontes do próprio app (../css/fontes.css, OFL, arquivos em ../fonts): nada é pedido ao Google (#400, #555) -->
 <link rel="stylesheet" href="../css/fontes.css">
-<script src="erro.js?v=7dd3754"></script>
-<script src="i18n.js?v=7dd3754"></script>
-<link rel="stylesheet" href="console.css?v=7dd3754">
+<script src="erro.js?v=a3d5ad8"></script>
+<script src="i18n.js?v=a3d5ad8"></script>
+<link rel="stylesheet" href="console.css?v=a3d5ad8">
 
 
 
@@ -47,7 +47,7 @@
         <svg class="cauda" id="cauda" aria-hidden="true"><path id="caudaP"/></svg>
         <div class="pedeMic" id="pedeMic" role="dialog" aria-labelledby="pedeMicT" hidden>
           <b id="pedeMicT">🎙 O pet quer ouvir você</b>
-          <span>Para conversar pelo botão MIC, o app precisa do microfone. Ele só grava enquanto você segura o botão.</span>
+          <span>Para conversar pelo botão MIC, o app precisa do microfone. Segure para gravar e solte para enviar. Um toque curto, Enter ou Espaço começa a gravar; de novo envia. Esc cancela.</span>
           <div><button type="button" id="pedeMicSim">Permitir microfone</button><button type="button" id="pedeMicNao" class="sec">Agora não</button></div>
         </div>
         <span class="so-leitor" id="gravaAviso" role="status" aria-live="polite"></span>
@@ -80,7 +80,7 @@
                 <p class="boot-txt" role="status" aria-live="polite"></p>
                 <button type="button" class="boot-de-novo" hidden>Tentar de novo</button>
               </div>
-              <div class="confirma" id="confirmaDesliga" role="alertdialog" aria-labelledby="confT"><b id="confT">DESLIGAR O PET?</b><p>Ele para de comer, falar e mandar avisos. Sua leitura continua contando e, quando você ligar de novo, ele volta de onde parou.</p><span><button type="button" class="sim" id="confSim">A · DESLIGAR</button><button type="button" id="confNao">B · CANCELAR</button></span></div><i class="apagado" aria-hidden="true"></i><i class="linha" aria-hidden="true"></i><div class="sinc" id="sinc" role="status" aria-live="polite" hidden><span class="pontos" aria-hidden="true"><i></i><i></i><i></i></span><span id="sincTxt">SINCRONIZANDO</span></div><div class="tela" id="tela"><canvas id="cv" aria-label="Tela do pet"></canvas></div>
+              <div class="confirma" id="confirmaDesliga" role="alertdialog" aria-modal="true" aria-labelledby="confT" aria-describedby="confP"><b id="confT">DESLIGAR O PET?</b><p id="confP">Ele para de comer, falar e mandar avisos. Sua leitura continua contando e, quando você ligar de novo, ele volta de onde parou.</p><span><button type="button" class="sim" id="confSim">A · DESLIGAR</button><button type="button" id="confNao">B · CANCELAR</button></span></div><i class="apagado" aria-hidden="true"></i><i class="linha" aria-hidden="true"></i><div class="sinc" id="sinc" role="status" aria-live="polite" hidden><span class="pontos" aria-hidden="true"><i></i><i></i><i></i></span><span id="sincTxt">SINCRONIZANDO</span></div><div class="tela" id="tela"><canvas id="cv" aria-label="Tela do pet"></canvas><p class="so-leitor" id="lcdVivo" role="status" aria-live="polite"></p></div>
               <div class="icons" id="iconsBot"></div>
             </div>
           </div>
@@ -101,7 +101,7 @@
             </div>
           </div>
           <div class="pilulas">
-            <button id="sFalar" class="falar" type="button" aria-label="Segure para falar com o pet" hidden><span class="mic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>MIC</button>
+            <button id="sFalar" class="falar" type="button" aria-label="Falar com o pet: segure para gravar, ou toque, Enter ou Espaço" hidden><span class="mic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>MIC</button>
             <button id="sRes" aria-label="Voltar para a tela inicial do pet"><span></span>RESET</button>
           </div>
           
@@ -185,6 +185,7 @@
           <button class="fita-bt" id="fFecha" type="button" aria-label="Esconder os áudios (o botão Áudios traz de volta)" title="Esconder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
         </div>
       </div>
+      <p class="exemplo-face" id="exemploFace" hidden>Dados de exemplo</p>
       <p class="estado-linha" id="estadoLinha" aria-live="polite"></p>
     </section>
     <div class="trilho" id="trilho">
@@ -267,8 +268,8 @@
   </nav>
 </div>
 <script type="module" src="ajuda.mjs"></script>
-<script src="boot.js?v=7dd3754"></script>
-<script src="console.js?v=7dd3754"></script>
+<script src="boot.js?v=a3d5ad8"></script>
+<script src="console.js?v=a3d5ad8"></script>
 
 </body>
 </html>

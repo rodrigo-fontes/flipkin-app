@@ -1,6 +1,6 @@
 // FlipKin · Estante no celular (#1631): busca com "+", seletor de filtro de uma linha e legenda das capas. No computador a tela não muda.
-import { t, num } from './textos.js?v=7dd3754';
-import { esc } from './ui.js?v=7dd3754';
+import { t, num } from './textos.js?v=a3d5ad8';
+import { esc } from './ui.js?v=a3d5ad8';
 
 // #1690: o contorno amarelo da busca só aparece quando a pessoa usa o teclado (Tab/setas); clique ou toque o desligam.
 if (typeof document !== 'undefined') {
