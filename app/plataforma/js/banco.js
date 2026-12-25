@@ -2,10 +2,10 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link do app de hoje),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { lerVinculosWing } from './vinculos-wing.mjs?v=11ba37a';
-import { PAGINA_FOTO } from './exemplo.mjs?v=11ba37a';
-import { codigoDePais } from './paises.mjs?v=11ba37a';
-import { codigoDeFalha } from './falha_codigo.mjs?v=11ba37a';
+import { lerVinculosWing } from './vinculos-wing.mjs?v=5ec54fc';
+import { PAGINA_FOTO } from './exemplo.mjs?v=5ec54fc';
+import { codigoDePais } from './paises.mjs?v=5ec54fc';
+import { codigoDeFalha } from './falha_codigo.mjs?v=5ec54fc';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -53,7 +53,7 @@ export function guardarChave(texto, banco = 'teste', armazem = globalThis.localS
   try { armazem.setItem(CHAVE, m[1]); armazem.setItem(QUAL, banco); } catch (e) { /* só nesta visita */ }
   return { chave: m[1], banco: BANCOS[banco] ? banco : 'teste' };
 }
-export function esquecerChave(armazem = globalThis.localStorage) { try { armazem.removeItem(CHAVE); armazem.removeItem(QUAL); } catch (e) { /* sem armazenamento: nada a apagar */ } }
+export function esquecerChave(armazem = globalThis.localStorage) { try { armazem.removeItem(CHAVE); } catch (e) { /* sem armazenamento: nada a apagar */ } }
 
 // O acesso é a chave do app de hoje ({ chave, banco }) ou a sessão de quem entrou por e-mail ({ sessao, banco }, Issue #268).
 // Com sessão, `acesso.renovar` (posto pelo app) troca a sessão vencida por uma nova, uma vez, e o pedido é refeito.
