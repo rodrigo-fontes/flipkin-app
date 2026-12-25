@@ -1,13 +1,13 @@
 // FlipKin · Estúdio de Criação do Painel (#1357): minhas peças (lista), nova peça e editor. As peças ficam na conta do administrador
 // (seções peca_* da ação admin); o que ainda não foi salvo fica em rascunho automático neste navegador. A arte vem de modelos.mjs.
-import { t, localeAtual } from './textos.js?v=3b0a482';
-import { esc } from './admin_vis.mjs?v=3b0a482';
-import { dataCurta } from './convites_vis.mjs?v=3b0a482';
-import { PECAS_INICIAIS, TIPOS, assinaturaHtml, conferir, desenhar, medidasDe, modelosDoTipo, novaPeca, obterModelo } from './modelos.mjs?v=3b0a482';
-import { baixarSvg, baixarBlob } from './admin_presskit.mjs?v=3b0a482';
-import { montarEstudioERelease, renderHtmlEstudioDinamico, desenharCardNoCanvas, FORMATOS, MARCAS_ESTUDIO } from './admin_estudio.mjs?v=3b0a482';
+import { t, localeAtual } from './textos.js?v=3611c55';
+import { esc } from './admin_vis.mjs?v=3611c55';
+import { dataCurta } from './convites_vis.mjs?v=3611c55';
+import { PECAS_INICIAIS, TIPOS, assinaturaHtml, conferir, desenhar, medidasDe, modelosDoTipo, novaPeca, obterModelo } from './modelos.mjs?v=3611c55';
+import { baixarSvg, baixarBlob } from './admin_presskit.mjs?v=3611c55';
+import { montarEstudioERelease, renderHtmlEstudioDinamico, desenharCardNoCanvas, FORMATOS, MARCAS_ESTUDIO } from './admin_estudio.mjs?v=3611c55';
 import { LIVRE, PARA_IMPRIMIR, CAMPOS_ACABAMENTO, tipoDe, limparPeca, limparLivre, mudarModelo, lerRascunhos, guardarRascunho, apagarRascunho, recolherAntigo,
-  filtrar, contagens, comecos, nomeDeArquivo, arquivosDaPeca, pixels, comoImagem, cssImpressao } from './admin_pecas_dados.mjs?v=3b0a482';
+  filtrar, contagens, comecos, nomeDeArquivo, arquivosDaPeca, pixels, comoImagem, cssImpressao } from './admin_pecas_dados.mjs?v=3611c55';
 
 const T = (k, v, n) => t('app.adm.pec.' + k, v, n);
 const novoEstado = () => ({ tela: 'lista', itens: null, erro: false, filtro: '', busca: '', menu: null, peca: null, modo: 'corte', aba: 'dados', lado: 'frente', ocupado: false, recado: null });
@@ -244,10 +244,11 @@ function abrirRascunho(chave) {
   abrirEditor({ v: 1, modelo: r.modelo, nome: r.nome, dados: r.dados }, { chave, salvo: '', recuperada: true });
 }
 async function gravar(p, { id = null } = {}) {
-  const r = await chamar({ secao: 'peca_salvar', ...(id ? { id } : {}), nome: p.nome.trim(), modelo: p.modelo, v: p.v || 1, dados: p.dados });
+  const nome = p.nome.trim(), modelo = p.modelo, v = p.v || 1, dados = structuredClone(p.dados);
+  const r = await chamar({ secao: 'peca_salvar', ...(id ? { id } : {}), nome, modelo, v, dados });
   if (r.ok) {
-    const temFoto = Object.values(p.dados).some((x) => typeof x === 'string' && x.startsWith('data:'));
-    const item = { id: r.id, nome: p.nome.trim(), modelo: p.modelo, v: p.v || 1, dados: { ...p.dados }, com_foto: temFoto, atualizado_em: r.atualizado_em };
+    const temFoto = Object.values(dados).some((x) => typeof x === 'string' && x.startsWith('data:'));
+    const item = { id: r.id, nome, modelo, v, dados: { ...dados }, com_foto: temFoto, atualizado_em: r.atualizado_em };
     E.itens = [item, ...(E.itens || []).filter((x) => x.id !== r.id)];
   }
   return r;
@@ -275,13 +276,19 @@ function dialogo(html, { grande = false, ao = {} } = {}) {
   d.addEventListener('close', () => { d.remove(); if (volta && volta.isConnected) volta.focus({ preventScroll: true }); });
   d.addEventListener('click', (e) => { if (e.target === d && !d.dataset.ocupado) d.close(); });
   d.addEventListener('cancel', (e) => { if (d.dataset.ocupado) e.preventDefault(); });
-  d.querySelector('[data-cancela]').onclick = () => d.close();
+  const cancela = d.querySelector('[data-cancela]');
+  cancela.onclick = () => { if (!d.dataset.ocupado) d.close(); };
   d.querySelector('form').onsubmit = async (e) => {
     e.preventDefault(); if (d.dataset.ocupado) return;
-    const ok = d.querySelector('[data-ok]'), rot = ok.textContent; erro('');
-    d.dataset.ocupado = '1'; ok.disabled = true; ok.setAttribute('aria-busy', 'true'); if (ao.espera) ok.textContent = ao.espera;
+    const ok = d.querySelector('[data-ok]'), rot = ok.textContent, travados = [...d.querySelectorAll('input, textarea, select, fieldset')].filter((x) => !x.disabled);
+    erro('');
+    d.dataset.ocupado = '1'; ok.disabled = true; cancela.disabled = true;
+    for (const x of travados) x.disabled = true;
+    ok.setAttribute('aria-busy', 'true'); if (ao.espera) ok.textContent = ao.espera;
     let falha; try { falha = await ao.confirmar(d); } catch { falha = T('e_geral'); }
-    delete d.dataset.ocupado; ok.disabled = false; ok.removeAttribute('aria-busy'); ok.textContent = rot;
+    delete d.dataset.ocupado; ok.disabled = false; cancela.disabled = false;
+    for (const x of travados) x.disabled = false;
+    ok.removeAttribute('aria-busy'); ok.textContent = rot;
     if (falha) erro(falha); else d.close();
   };
   ao.montar?.(d); d.showModal(); pintarLivres(d); d.querySelector('[data-foco]')?.focus();
@@ -296,11 +303,24 @@ function dlgSalvar() {
   dialogo(`<h2 id="pecas-dlg-t">${esc(T('salvar_t'))}</h2><div class="salva"><div class="salva-arte">${arte(p)}</div>${campoNome(p.nome)}</div>
     ${p.id ? `<fieldset class="opc">${op('atualizar', T('atualizar', { nome: item ? item.nome : p.nome }), T('atualizar_d', { quando: quando(p.atualizado_em) }), true)}${op('nova', T('como_nova'), T('como_nova_d'), false)}</fieldset>` : ''}<p class="fraco">${esc(T('onde_fica'))}</p>${pe(T('salvar'))}`, { ao: { espera: T('salvando'), confirmar: async (d) => {
     const nome = nomeDigitado(d); if (!nome) return T('e_nome');
-    const nova = !p.id || d.querySelector('[name=como]:checked').value === 'nova', r = await gravar({ ...p, nome }, { id: nova ? null : p.id });
+    const nova = !p.id || d.querySelector('[name=como]:checked').value === 'nova';
+    const chaveAntes = E.chave, modeloEnviado = p.modelo, dadosEnviados = structuredClone(p.dados);
+    const versaoEnviada = JSON.stringify([modeloEnviado, dadosEnviados]);
+    const r = await gravar({ ...p, nome, modelo: modeloEnviado, dados: dadosEnviados }, { id: nova ? null : p.id });
     if (!r.ok) return textoDoErro(r);
-    apagarRascunho(API.banco, E.chave);
-    Object.assign(p, { id: r.id, nome, atualizado_em: r.atualizado_em }); Object.assign(E, { chave: r.id, salvo: JSON.stringify([p.modelo, p.dados]), semRascunho: false });
-    trocarBarra(); brinde(T('salva'));
+    Object.assign(p, { id: r.id, nome, atualizado_em: r.atualizado_em });
+    const mudouDepois = JSON.stringify([p.modelo, p.dados]) !== versaoEnviada, mesmaPeca = E.peca === p;
+    if (!mudouDepois) {
+      apagarRascunho(API.banco, chaveAntes);
+      if (r.id !== chaveAntes) apagarRascunho(API.banco, r.id);
+      if (mesmaPeca) { Object.assign(E, { chave: r.id, salvo: versaoEnviada, semRascunho: false }); trocarBarra(); brinde(T('salva')); }
+      else if (E.tela === 'lista') desenharPecas();
+    } else {
+      if (chaveAntes !== r.id) apagarRascunho(API.banco, chaveAntes);
+      const okRasc = guardarRascunho(API.banco, { ...p, chave: r.id, em: new Date().toISOString() });
+      if (mesmaPeca) { Object.assign(E, { chave: r.id, salvo: versaoEnviada, mexeu: true, semRascunho: !okRasc }); trocarBarra(); }
+      else if (E.tela === 'lista') desenharPecas();
+    }
   } } });
 }
 function trocarBarra() { const b = raiz.querySelector('.ed-barra'); if (b) { const x = document.createElement('div'); x.innerHTML = barra(); b.replaceWith(x.firstElementChild); } }
