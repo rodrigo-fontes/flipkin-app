@@ -26,7 +26,8 @@ function prepararFolhaPais(f, origem) {
   const titulo = $('#mapaPaisTitulo', f);
   const alca = $('.mapa-folha-alca', f);
   const fechar = $('.mapa-folha-fechar', f);
-  const inertes = [...f.parentElement.children].filter(el => el !== f && el.id !== 'veu' && !el.inert);
+  const passeio = (el) => !!(el.classList && typeof el.classList.contains === 'function' && (el.classList.contains('tut-veu') || el.classList.contains('tut-holofote') || el.classList.contains('tut-x') || el.classList.contains('tut-dica') || el.classList.contains('dica-retro')));
+  const inertes = [...f.parentElement.children].filter(el => el !== f && el.id !== 'veu' && !el.inert && !passeio(el));
   for (const el of inertes) el.inert = true;
   f.classList.add('folha-pais');
   f.setAttribute('aria-labelledby', titulo.id);

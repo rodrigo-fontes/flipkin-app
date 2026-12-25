@@ -1,7 +1,7 @@
 // FlipKin · folha Novidades com as Notas da atualização na língua atual do app (Issue #1981).
 // Abre uma vez por atualização (chave local flipkin.novidades_vista), nunca sem notas, nunca para cadastro novo,
 // sem número de versão e com etiqueta textual curta por pacote ("Reader" no lugar de "Aparelho").
-import { NOVIDADES_ATUAL } from './novidades_dados.mjs?v=5ec54fc';
+import { NOVIDADES_ATUAL } from './novidades_dados.mjs?v=cb098da';
 
 export const CHAVE_NOVIDADES = 'flipkin.novidades_vista';
 const LINGUAS = ['pt', 'en', 'es'];
@@ -30,7 +30,8 @@ export function ativarModalNovidades(folha) {
   if (!folha) return () => {};
   folha.setAttribute('aria-labelledby', 'novTitulo');
   const irmaos = folha.parentElement ? [...folha.parentElement.children] : [];
-  const inertes = irmaos.filter((el) => el !== folha && el.id !== 'veu' && el.id !== 'aviso' && !el.inert);
+  const passeio = (el) => !!(el.classList && typeof el.classList.contains === 'function' && (el.classList.contains('tut-veu') || el.classList.contains('tut-holofote') || el.classList.contains('tut-x') || el.classList.contains('tut-dica') || el.classList.contains('dica-retro')));
+  const inertes = irmaos.filter((el) => el !== folha && el.id !== 'veu' && el.id !== 'aviso' && !el.inert && !passeio(el));
   for (const el of inertes) el.inert = true;
   const titulo = folha.querySelector('#novTitulo');
   if (titulo) titulo.focus();
