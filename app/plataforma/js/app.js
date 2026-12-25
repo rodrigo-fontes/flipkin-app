@@ -1,78 +1,78 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import { folhaDiarioReader } from './diario_reader.mjs?v=b76cb01';
-import * as D from './dados.js?v=b76cb01';
-import * as T from './telas.js?v=b76cb01';
-import { buscarComAviso } from './adicionar-busca.mjs?v=b76cb01';
-import { metasDe, rascunhoDasMetas, validarAba, metasCom, resumoDaMeta, PERIODOS } from './metas_tela.mjs?v=b76cb01';
-import { sincronizarCampoCodigo } from './campo_codigo.mjs?v=b76cb01';
-import { aparelhosAtivos, avisoDoPareamento, codigoWingValido, normalizarCodigoWing, novoAparelhoConectado } from './pareamento-wing.mjs?v=b76cb01';
-import { folhaVinculosWing } from './vinculos-wing.mjs?v=b76cb01';
-import { criarFluxoVinculosWing } from './vinculos-wing-fluxo.mjs?v=b76cb01';
-import { atualizarAndamento, folhaPaginasReader, salvarPaginasDaFicha } from './paginas-reader.mjs?v=b76cb01';
-import { criarFluxoPaginasReader } from './paginas-reader-fluxo.mjs?v=b76cb01';
-import { consultarDiarioReader, conferirAparelho, confirmarAparelho, listarAparelhos, revogarAparelho, salvarVinculosWing, buscarEdicaoWing, criarFichaWing } from './banco.js?v=b76cb01';
-import { carregarTextos, catalogoAtual, data as dataNaLingua, t, linguaAtual, num } from './textos.js?v=b76cb01';
-import { logoHtml } from '../marca/logo.mjs?v=b76cb01';
-import * as CR from './conclusao_reader.mjs?v=b76cb01';
-import { esperaTela } from './espera_tela.mjs?v=b76cb01';
-import { cartuchosLiberados } from './recursos.mjs?v=b76cb01';
-import { apelidoValido } from './apelido.mjs?v=b76cb01';
-import { ACAO_STATUS, acaoDoStatus } from './status_livro.mjs?v=b76cb01';
-import { linguaDoNavegador, faltaSobreVoce, conferirApelidoNoBanco, apelidoSemResposta, apelidoVermelho } from './sobre_voce.mjs?v=b76cb01';
-import { codigoDeFalha, lugarDoErro, marcar as marcarPonto } from './falha_codigo.mjs?v=b76cb01';
-import { abrirCaixa } from './caixa.mjs?v=b76cb01';
-import { criarBiblioteca } from './biblioteca_livro.mjs?v=b76cb01';
-import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=b76cb01';
-import { nivelDoVolume, alturas } from './ondas.mjs?v=b76cb01';
-import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=b76cb01';
-import * as RR from './roteiro_rascunho.mjs?v=b76cb01';
-import { nomeAoCriarRoteiro } from './nome_roteiro_novo.mjs?v=b76cb01';
-import { rotaDe, lerRota } from './rotas.mjs?v=b76cb01';
-import { alternarMarca } from './mapa_filtro.mjs?v=b76cb01';
-import { $, esc, abrirFolha, fecharFolha as fecharFolhaUi, folhaAberta, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=b76cb01';
-import { acordarConsole, usarAdmin as usarAdminConsole, usarGuardado, iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, trocaNoConsole, relerEstadoDoConsole, quadro, LARGURA } from './console.js?v=b76cb01';
-import { ESPECIES } from '../../pets/especies.mjs?v=b76cb01';
-import { cartucho, cascoDe, rotulo, rotuloPolvo } from '../../cartucho/rotulo.mjs?v=b76cb01';
-import { emTutorial, iniciarTutorial, jaViu } from './tutorial.js?v=b76cb01';
-import * as Estojo from './estojo.js?v=b76cb01';
-import * as C from './conta.js?v=b76cb01';
-import * as SN from './senha.mjs?v=b76cb01';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=b76cb01';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=b76cb01';
-import * as CONF from './confirmacao.mjs?v=b76cb01';
-import { destaqueConfirmacao } from './confirmacao.mjs?v=b76cb01';
-import { lerPlanilha, previa, emLotes, indiceJaTem, aplicarEstado, LIMITE_BYTES } from './importar.js?v=b76cb01';
-import { paginaDePct, paginaForaDoLimite, pctDePagina, pctValido, temTotal } from './registro_pct.mjs?v=b76cb01';
-import { podeCorrigir, quandoDoRegistro } from './registro_dia.mjs?v=b76cb01';
-import { telaDaAjuda } from './ajuda.mjs?v=b76cb01';
-import * as GE from './google_entrada.mjs?v=b76cb01';
-import * as SE from './senha_entrada.mjs?v=b76cb01';
-import { retangulosDoQuadro } from './mini.mjs?v=b76cb01';
-import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=b76cb01';
-import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=b76cb01';
-import { textoDiagnostico, copiarTexto, contadorDeFalhas } from './diagnostico.mjs?v=b76cb01';
-import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=b76cb01';
-import { passosDaTela } from './guia.mjs?v=b76cb01';
-import { ligarTelegramFolha } from './ligar_telegram.mjs?v=b76cb01';
-import { criarFluxoChave } from './chave_app.mjs?v=b76cb01';
-import { precisaAvisoPolitica, marcarAvisoPolitica, avisoPoliticaFolha, urlPolitica } from './aviso_politica.mjs?v=b76cb01';
-import { precisaNovidades, marcarNovidadesVista, novidadesFolha, ativarModalNovidades } from './novidades.mjs?v=b76cb01';
-import { criarPrimeiraVisita, janelaDaFolha, marcarVista, passosDaJanela } from './primeira_visita.mjs?v=b76cb01';
-import * as GF from './guia_foto.mjs?v=b76cb01';
-import { montarAlcas } from './citacao_foto_alcas.mjs?v=b76cb01';
-import { RECURSO_FOTO_IA, ofereceIA, motivoIaNaoOferecida, aceitouIA, chaveFallback } from './foto_ia_padrao.mjs?v=b76cb01';
-import * as AS from './assistente.js?v=b76cb01';
-import * as CC from './cad_carregando.mjs?v=b76cb01';
-import { normalizarCor, corValida } from './cor_citacao.mjs?v=b76cb01';
-import { pintarSeletor } from './cor_citacao_tela.mjs?v=b76cb01';
-import { criarSalvador, statusCorHtml } from './cor_salvar.mjs?v=b76cb01';
-import { abrirPainel, fecharPainel, usarPainel, escolherPronta, ligarPainel } from './cor_painel.mjs?v=b76cb01';
-import { novaDenuncia, corpoDaDenuncia, resultadoDaDenuncia, denunciaFolha } from './denuncia.mjs?v=b76cb01';
-import { pedirRevisao, carregarRevisoes, redesenharBloco } from './revisao.js?v=b76cb01';
-import { destacarMovido } from './mover_feedback.mjs?v=b76cb01';
-import { denunciarCartucho, trocarEncarte, lerChave, esquecerChave, anularChave, buscarEstado, estadoMudou, mudarConsole, resolverRecuo, registrarLeitura, corrigirLeitura, mudarLivro, chamarAcao, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, adiarPetDados, transcreverNota, lerFotoIA, editarNota, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, apagarNotaNoBanco, listarCiclos, desfazerCiclo, moverLivro, mudarDesejo, mudarMetas, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, declararMaioridade, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, removerLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=b76cb01';
-import { lembrarDeclaracao } from './maioridade_perfil.mjs?v=b76cb01';
-import { perdeuAcesso, retiravel } from './maioridade_pedido.mjs?v=b76cb01';
+import { folhaDiarioReader } from './diario_reader.mjs?v=8b78d77';
+import * as D from './dados.js?v=8b78d77';
+import * as T from './telas.js?v=8b78d77';
+import { buscarComAviso } from './adicionar-busca.mjs?v=8b78d77';
+import { metasDe, rascunhoDasMetas, validarAba, metasCom, resumoDaMeta, PERIODOS } from './metas_tela.mjs?v=8b78d77';
+import { sincronizarCampoCodigo } from './campo_codigo.mjs?v=8b78d77';
+import { aparelhosAtivos, avisoDoPareamento, codigoWingValido, normalizarCodigoWing, novoAparelhoConectado } from './pareamento-wing.mjs?v=8b78d77';
+import { folhaVinculosWing } from './vinculos-wing.mjs?v=8b78d77';
+import { criarFluxoVinculosWing } from './vinculos-wing-fluxo.mjs?v=8b78d77';
+import { atualizarAndamento, folhaPaginasReader, salvarPaginasDaFicha } from './paginas-reader.mjs?v=8b78d77';
+import { criarFluxoPaginasReader } from './paginas-reader-fluxo.mjs?v=8b78d77';
+import { consultarDiarioReader, conferirAparelho, confirmarAparelho, listarAparelhos, revogarAparelho, salvarVinculosWing, buscarEdicaoWing, criarFichaWing } from './banco.js?v=8b78d77';
+import { carregarTextos, catalogoAtual, data as dataNaLingua, t, linguaAtual, num } from './textos.js?v=8b78d77';
+import { logoHtml } from '../marca/logo.mjs?v=8b78d77';
+import * as CR from './conclusao_reader.mjs?v=8b78d77';
+import { esperaTela } from './espera_tela.mjs?v=8b78d77';
+import { cartuchosLiberados } from './recursos.mjs?v=8b78d77';
+import { apelidoValido } from './apelido.mjs?v=8b78d77';
+import { ACAO_STATUS, acaoDoStatus } from './status_livro.mjs?v=8b78d77';
+import { linguaDoNavegador, faltaSobreVoce, conferirApelidoNoBanco, apelidoSemResposta, apelidoVermelho } from './sobre_voce.mjs?v=8b78d77';
+import { codigoDeFalha, lugarDoErro, marcar as marcarPonto } from './falha_codigo.mjs?v=8b78d77';
+import { abrirCaixa } from './caixa.mjs?v=8b78d77';
+import { criarBiblioteca } from './biblioteca_livro.mjs?v=8b78d77';
+import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=8b78d77';
+import { nivelDoVolume, alturas } from './ondas.mjs?v=8b78d77';
+import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=8b78d77';
+import * as RR from './roteiro_rascunho.mjs?v=8b78d77';
+import { nomeAoCriarRoteiro } from './nome_roteiro_novo.mjs?v=8b78d77';
+import { rotaDe, lerRota } from './rotas.mjs?v=8b78d77';
+import { alternarMarca } from './mapa_filtro.mjs?v=8b78d77';
+import { $, esc, abrirFolha, fecharFolha as fecharFolhaUi, folhaAberta, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=8b78d77';
+import { acordarConsole, usarAdmin as usarAdminConsole, usarGuardado, iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, trocaNoConsole, relerEstadoDoConsole, quadro, LARGURA } from './console.js?v=8b78d77';
+import { ESPECIES } from '../../pets/especies.mjs?v=8b78d77';
+import { cartucho, cascoDe, rotulo, rotuloPolvo } from '../../cartucho/rotulo.mjs?v=8b78d77';
+import { emTutorial, iniciarTutorial, jaViu } from './tutorial.js?v=8b78d77';
+import * as Estojo from './estojo.js?v=8b78d77';
+import * as C from './conta.js?v=8b78d77';
+import * as SN from './senha.mjs?v=8b78d77';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=8b78d77';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=8b78d77';
+import * as CONF from './confirmacao.mjs?v=8b78d77';
+import { destaqueConfirmacao } from './confirmacao.mjs?v=8b78d77';
+import { lerPlanilha, previa, emLotes, indiceJaTem, aplicarEstado, LIMITE_BYTES } from './importar.js?v=8b78d77';
+import { paginaDePct, paginaForaDoLimite, pctDePagina, pctValido, temTotal } from './registro_pct.mjs?v=8b78d77';
+import { podeCorrigir, quandoDoRegistro } from './registro_dia.mjs?v=8b78d77';
+import { telaDaAjuda } from './ajuda.mjs?v=8b78d77';
+import * as GE from './google_entrada.mjs?v=8b78d77';
+import * as SE from './senha_entrada.mjs?v=8b78d77';
+import { retangulosDoQuadro } from './mini.mjs?v=8b78d77';
+import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=8b78d77';
+import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=8b78d77';
+import { textoDiagnostico, copiarTexto, contadorDeFalhas } from './diagnostico.mjs?v=8b78d77';
+import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=8b78d77';
+import { passosDaTela } from './guia.mjs?v=8b78d77';
+import { ligarTelegramFolha } from './ligar_telegram.mjs?v=8b78d77';
+import { criarFluxoChave } from './chave_app.mjs?v=8b78d77';
+import { precisaAvisoPolitica, marcarAvisoPolitica, avisoPoliticaFolha, urlPolitica } from './aviso_politica.mjs?v=8b78d77';
+import { precisaNovidades, marcarNovidadesVista, novidadesFolha, ativarModalNovidades } from './novidades.mjs?v=8b78d77';
+import { criarPrimeiraVisita, janelaDaFolha, marcarVista, passosDaJanela } from './primeira_visita.mjs?v=8b78d77';
+import * as GF from './guia_foto.mjs?v=8b78d77';
+import { montarAlcas } from './citacao_foto_alcas.mjs?v=8b78d77';
+import { RECURSO_FOTO_IA, ofereceIA, motivoIaNaoOferecida, aceitouIA, chaveFallback } from './foto_ia_padrao.mjs?v=8b78d77';
+import * as AS from './assistente.js?v=8b78d77';
+import * as CC from './cad_carregando.mjs?v=8b78d77';
+import { normalizarCor, corValida } from './cor_citacao.mjs?v=8b78d77';
+import { pintarSeletor } from './cor_citacao_tela.mjs?v=8b78d77';
+import { criarSalvador, statusCorHtml } from './cor_salvar.mjs?v=8b78d77';
+import { abrirPainel, fecharPainel, usarPainel, escolherPronta, ligarPainel } from './cor_painel.mjs?v=8b78d77';
+import { novaDenuncia, corpoDaDenuncia, resultadoDaDenuncia, denunciaFolha } from './denuncia.mjs?v=8b78d77';
+import { pedirRevisao, carregarRevisoes, redesenharBloco } from './revisao.js?v=8b78d77';
+import { destacarMovido } from './mover_feedback.mjs?v=8b78d77';
+import { denunciarCartucho, trocarEncarte, lerChave, esquecerChave, anularChave, buscarEstado, estadoMudou, mudarConsole, resolverRecuo, registrarLeitura, corrigirLeitura, mudarLivro, chamarAcao, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, adiarPetDados, transcreverNota, lerFotoIA, editarNota, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, apagarNotaNoBanco, listarCiclos, desfazerCiclo, moverLivro, mudarDesejo, mudarMetas, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, declararMaioridade, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, removerLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=8b78d77';
+import { lembrarDeclaracao } from './maioridade_perfil.mjs?v=8b78d77';
+import { perdeuAcesso, retiravel } from './maioridade_pedido.mjs?v=8b78d77';
 
 const vistaInicial = () => ({ ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', filtroMapa: 'todos', marcasMapa: [], sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } });
 const V = vistaInicial();
@@ -111,8 +111,41 @@ window.donoChaveConsole = () => {
 const outroBanco = acesso && bancoPedido && acesso.banco !== bancoPedido;
 let E = D.exemplo();
 E.especies = ESPECIES.map((e) => e.id);
-const tgEstado = { ligado: null, esperando: false, desde: 0 }; let tgTimer = null, demoraTimer = null;
+const CHAVE_TG_SAIR_OUTROS = 'flipkin.tg_sair_outros';
+const tgEstado = { ligado: null, esperando: false, desde: 0, sairOutrosPendente: false }; let tgTimer = null, demoraTimer = null;
 let tgPedindo = false, tgDesligando = false, ggConectando = false, tgCancelaAbrir = null;   // tgPedindo: o código está sendo pedido (toque duplo não gera outro); tgCancelaAbrir: cancela o plano B (t.me) (#1079)
+function marcaDonoTg(a) {
+  const dono = a && (a.sessao || a.dono) ? donoDoAcesso(a) : null;
+  if (!dono || dono === 'exemplo') return null;
+  let h1 = 0x811c9dc5, h2 = 0x01000193;
+  for (let i = 0; i < dono.length; i++) {
+    const c = dono.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 0x01000193) >>> 0;
+    h2 = Math.imul(h2 ^ (c + i), 0x85ebca6b) >>> 0;
+  }
+  return h1.toString(36) + '.' + h2.toString(36);
+}
+function gravarTgSairOutros(pendente, a = acesso) {
+  const m = pendente && a?.sessao ? marcaDonoTg(a) : null;
+  tgEstado.sairOutrosPendente = !!m;
+  try {
+    if (m) localStorage.setItem(CHAVE_TG_SAIR_OUTROS, m);
+    else localStorage.removeItem(CHAVE_TG_SAIR_OUTROS);
+  } catch { /* sem armazenamento */ }
+}
+function sincronizarTgSairOutros(a = acesso) {
+  const m = marcaDonoTg(a);
+  if (!m) { tgEstado.sairOutrosPendente = false; return; }
+  let salvo = null;
+  try { salvo = localStorage.getItem(CHAVE_TG_SAIR_OUTROS); } catch { /* sem armazenamento */ }
+  if (salvo && (!a?.sessao || salvo !== m)) {
+    try { localStorage.removeItem(CHAVE_TG_SAIR_OUTROS); } catch { /* sem armazenamento */ }
+    tgEstado.sairOutrosPendente = false;
+    return;
+  }
+  tgEstado.sairOutrosPendente = salvo === m;
+}
+sincronizarTgSairOutros();
 // Depois de redesenhar, devolve o foco ao switch (o desenhar troca o DOM) quando o foco foi parar no corpo.
 let focoVolta = null, voltarConfirmacao = null;
 function abrirConfirmacaoFolha(html, aoVoltar) {
@@ -335,6 +368,14 @@ function telaDeErro(e) {
     <button class="btn cheio" data-acao="ir" data-arg="roteiro">${esc(t('app.erro_tela.roteiro'))}</button>
     <button class="btn sec" data-acao="ir" data-arg="painel">${esc(t('app.erro_tela.painel'))}</button></div>`;
 }
+function injetarAvisoSairOutrosTg(html) {
+  if (!tgEstado.sairOutrosPendente || tgEstado.ligado || !acesso || !acesso.sessao || !html.includes('id="cartaoTelegram"')) return html;
+  const rot = t(tgDesligando ? 'app.conexao.desconectando' : 'app.tg.tentar_de_novo');
+  const extra = `<div class="aviso-lcd" id="tgSairOutrosAviso" role="alert">${esc(t('app.tg.sair_outros_falhou'))}</div>`
+    + `<button type="button" class="btn sm" id="tgSairOutrosTentar" data-acao="tg_desligar"${tgDesligando ? ' aria-busy="true" disabled' : ''}>${esc(rot)}</button>`;
+  const i = html.indexOf('id="cartaoTelegram"'), f = html.indexOf('</section>', i);
+  return f > i ? html.slice(0, f) + extra + html.slice(f) : html;
+}
 function desenhar(manterRolagem = false) {
   if (!pronto) return;
   atualizarPilula();
@@ -366,6 +407,7 @@ function desenhar(manterRolagem = false) {
     mapa: () => T.mapa(E, V.filtroMapa, V.marcasMapa), estatisticas: () => T.estatisticas(E), mais: () => T.mais(E, V.sub, { ...V, conta: contaInfo, banco: bancoDoLink(), diarioReader: Boolean(acesso?.sessao) }) }[V.aba](); }
   catch (e) { V.rot = null; html = telaDeErro(e); }
   if (leituraFalhou && !V.cad) html = `<div class="aviso-leitura" role="alert">${esc(t('app.banco.falhou'))}</div>` + html;   // qualquer falha ao montar a tela do meio vira um cartão com saída, e o roteiro atual inválido é esquecido
+  html = injetarAvisoSairOutrosTg(html);
   // Sem tremida (#770): Perfil e Ajustes recebem várias leituras assíncronas (Telegram, uso, conta, aceites) e cada uma redesenhava a tela inteira,
   // piscando e voltando ao topo. HTML idêntico não troca nada; na mesma tela (fora da Estante, onde filtrar volta ao topo) a rolagem fica onde estava.
   const chaveTela = V.aba + '|' + V.sub, mesmaTela = chaveTela === telaChave && V.aba !== 'estante';
@@ -1603,7 +1645,14 @@ function abrirNova(tipo) {
 // ---------- Telegram (Issue #241): um botão, sem chave nem configuração ----------
 async function lerTelegram() {
   if (!acesso || !acesso.sessao) return;
-  try { const ligado = await C.telegramLigado(acesso); if (ligado !== tgEstado.ligado) { tgEstado.ligado = ligado; if (V.sub === 'ajustes' && !V.ajCarregando) desenhar(); } } catch (e) { /* segue sem saber: o botão continua */ }
+  const conta = geracaoConta;
+  try {
+    const ligado = await C.telegramLigado(acesso);
+    if (conta !== geracaoConta) return;
+    const limpou = ligado && tgEstado.sairOutrosPendente;
+    if (ligado) gravarTgSairOutros(false);
+    if (ligado !== tgEstado.ligado || limpou) { tgEstado.ligado = ligado; if (V.sub === 'ajustes' && !V.ajCarregando) desenhar(); }
+  } catch (e) { /* segue sem saber: o botão continua */ }
 }
 function esperarTelegram() {
   clearInterval(tgTimer);
@@ -1613,11 +1662,11 @@ function esperarTelegram() {
   tgTimer = setInterval(async () => {
     if (Date.now() > fim || !acesso || !acesso.sessao) { clearInterval(tgTimer); tgEstado.esperando = false; if (!V.ajCarregando) desenhar(); return; }
     try {
-      if (await C.telegramLigado(acesso)) { clearInterval(tgTimer); tgEstado.ligado = true; tgEstado.esperando = false; if (!V.ajCarregando) desenhar(); if ($('#as')) abrirAssistente(); aviso(t('app.tg.ligou_agora'), 'ok'); }
+      if (await C.telegramLigado(acesso)) { clearInterval(tgTimer); tgEstado.ligado = true; tgEstado.esperando = false; gravarTgSairOutros(false); if (!V.ajCarregando) desenhar(); if ($('#as')) abrirAssistente(); aviso(t('app.tg.ligou_agora'), 'ok'); }
     } catch (e) { /* tenta de novo no próximo ciclo */ }
   }, 3000);
 }
-document.addEventListener('visibilitychange', () => { if (!document.hidden && tgEstado.esperando) lerTelegram().then(() => { if (tgEstado.ligado) { tgEstado.esperando = false; clearInterval(tgTimer); if (!V.ajCarregando) desenhar(); if ($('#as')) abrirAssistente(); aviso(t('app.tg.ligou_agora'), 'ok'); } }); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && tgEstado.esperando) lerTelegram().then(() => { if (tgEstado.ligado) { tgEstado.esperando = false; gravarTgSairOutros(false); clearInterval(tgTimer); if (!V.ajCarregando) desenhar(); if ($('#as')) abrirAssistente(); aviso(t('app.tg.ligou_agora'), 'ok'); } }); });
 // Convite do beta (#1048): com sessão, liga esta conta ao convite guardado (qualquer e-mail). Falha de rede deixa o código para a próxima abertura; nunca mostra nada.
 async function ligarConvite(estrito) {
   const c = C.lerConvite();
@@ -1713,7 +1762,7 @@ async function entrarPeloTelegram(link) {
     const r = await C.entrarPeloTelegram({ initData: link.telegram, banco: link.banco || C.bancoSalvo() });
     if (!r) return;
     iniciarAcesso(r.acesso);
-    if (r.pessoa) { tgEstado.ligado = true; await lerDoBanco(); }
+    if (r.pessoa) { tgEstado.ligado = true; gravarTgSairOutros(false); await lerDoBanco(); }
   } catch (e) { aviso(t('app.banco.falhou'), 'erro'); }
 }
 
@@ -2605,6 +2654,7 @@ const ACOES = {
     sn.fazendo = true; sn.erroServidor = false; abrirFolha(T.senhaFolha(sn, false)); pintarSenha();
     try {
       const atual = sn.pedirAtual ? (($('#snAtual') || {}).value || '') : ''; const r = await C.senhaDefinir(acesso, sn.senha, atual, undefined, undefined, sn.sairOutros); sn.senha = '';
+      if (sn.sairOutros && !(r && r.aviso)) gravarTgSairOutros(false);
       fecharFolha(); V.sn = null;
       aviso(t(r && r.aviso === 'sair_outros' ? 'app.senha.sair_outros_falhou' : r && r.verificacao === 'indisponivel' ? 'app.senha.salva_sem_checar' : 'app.senha.salva'), r && r.aviso ? 'erro' : 'ok');   // #1727: a senha valeu, só a saída dos outros aparelhos falhou
     } catch (e) { sn.fazendo = false; sn.erroServidor = true; abrirFolha(T.senhaFolha(sn, false)); pintarSenha(); if (e && (e.codigo === 'senha_atual' || e.codigo === 'senha_atual_errada')) { sn.pedirAtual = true; abrirFolha(T.senhaFolha(sn, false)); pintarSenha(); const i = $('#snInput'); if (i) i.value = sn.senha; marcarErro('#snAtual', t(e.codigo === 'senha_atual' ? 'app.senha.erro_atual_pedir' : 'app.senha.erro_atual_errada')); return; }
@@ -2617,7 +2667,7 @@ const ACOES = {
     ap.fazendo = true; abrirFolha(T.apagarFolha(E, ap));
     try {
       await C.apagarConta(acesso);
-      fecharFolha(); ACOES.sair(); V.ap = null; aviso(t('app.apagar.feito'), 'ok');   // volta à tela de entrada, como em Sair (#824)
+      fecharFolha(); ACOES.sair(); gravarTgSairOutros(false, null); V.ap = null; aviso(t('app.apagar.feito'), 'ok');   // volta à tela de entrada, como em Sair (#824)
     } catch (e) { ap.fazendo = false; abrirFolha(T.apagarFolha(E, ap)); aviso(t('app.apagar.falhou'), 'erro'); }
   },
   // Imagem do progresso (#364): desenhada aqui no aparelho; nada vai ao servidor.
@@ -3234,6 +3284,7 @@ const ACOES = {
   tg_conectar: async () => {
     if (!acesso || !acesso.sessao) return abrirCadastro();
     if (tgPedindo) return;   // toque duplo: já há um código sendo pedido (#1079)
+    if (tgDesligando) return;
     tgPedindo = true; desenhar(); focarChave('tg');
     try {
       const { app, url } = await C.codigoTelegram(acesso);
@@ -3248,13 +3299,33 @@ const ACOES = {
   tg_desligar_abrir: () => { focoVolta = 'cx-tg'; abrirFolha(T.tgDesligarFolha()); const f = $('#folha [data-foco]'); if (f) f.focus(); },
   tg_desligar: async () => {
     if (tgDesligando) return;
+    const conta = geracaoConta, repetindo = tgEstado.sairOutrosPendente;
     fecharFolha(); tgDesligando = true; desenhar();
     try {
-      const r = await C.desligarTelegram(acesso); tgEstado.ligado = false; tgEstado.esperando = false; clearInterval(tgTimer); tgDesligando = false; desenhar(); focarChave('tg');
-      if (r && r.aviso === 'sair_outros') avisoComAcao(t('app.tg.sair_outros_falhou'), t('app.tg.tentar_de_novo'), () => ACOES.tg_desligar(), 'erro');
+      const r = await C.desligarTelegram(acesso);
+      if (conta !== geracaoConta) { tgDesligando = false; return; }
+      const pendente = !!(r && r.aviso === 'sair_outros');
+      tgEstado.ligado = false; tgEstado.esperando = false; gravarTgSairOutros(pendente);
+      clearInterval(tgTimer); tgDesligando = false; desenhar();
+      const btn = pendente && $('#tgSairOutrosTentar');
+      if (btn) btn.focus(); else focarChave('tg');
+      if (pendente) avisoComAcao(t('app.tg.sair_outros_falhou'), t('app.tg.tentar_de_novo'), () => ACOES.tg_desligar(), 'erro');
       else aviso(t('app.tg.desconectado'));
     }
-    catch (e) { tgDesligando = false; desenhar(); focarChave('tg'); aviso(t('app.tg.erro_desligar'), 'erro'); }   // erro: volta ao ligado
+    catch (e) {
+      if (conta !== geracaoConta) { tgDesligando = false; return; }
+      tgDesligando = false;
+      if (e && e.codigo === 'sessao' && acesso && acesso.sessao) { encerrarAcesso('sessao'); return; }
+      desenhar();
+      if (repetindo) {
+        const btn = $('#tgSairOutrosTentar');
+        if (btn) btn.focus(); else focarChave('tg');
+        avisoComAcao(t('app.tg.sair_outros_falhou'), t('app.tg.tentar_de_novo'), () => ACOES.tg_desligar(), 'erro');
+      } else {
+        focarChave('tg');
+        aviso(t('app.tg.erro_desligar'), 'erro');
+      }
+    }   // erro na 1ª tentativa: volta ao ligado; na repetição de sair_outros: mantém sair_outros_falhou e ação em Ajustes (#2486)
   },
   // Exportar (LGPD): baixa um arquivo com todos os dados da pessoa, direto do banco; nada passa por outro lugar.
   exportar: async (_a, bt) => {
@@ -3322,6 +3393,7 @@ const ACOES = {
     }
     if (V.cad !== c) return;
     c.menorFazendo = false; c.menorAberto = false;   // a conta do Auth foi apagada: não há volta para "adulto" nesta sessão
+    gravarTgSairOutros(false, null);
     fecharFolha(); C.esquecerConvite(); ACOES.sair(); aviso(t('app.cad.menor_texto'), 'ok');
   },
   menor_cancelar: () => cancelarMenor(),
@@ -3659,6 +3731,9 @@ function encerrarAcesso(motivo, proximo = null) {
   T.usarAparelhosWing(null);
   tgEstado.ligado = null;
   tgEstado.esperando = false;
+  if (motivo === 'naoFui') gravarTgSairOutros(false, null);
+  else sincronizarTgSairOutros(acesso);
+  tgDesligando = false;
   clearInterval(tgTimer);
   pararAbrirTelegram();
   fila = Promise.resolve();
@@ -3683,6 +3758,12 @@ function encerrarAcesso(motivo, proximo = null) {
 // Em outra aba o novo login pode já ter gravado seus próprios dados.
 // Invalide a leitura antiga sem limpar a conta que acabou de entrar.
 window.addEventListener('storage', (ev) => {
+  if (ev.key === CHAVE_TG_SAIR_OUTROS) {
+    const antes = tgEstado.sairOutrosPendente;
+    sincronizarTgSairOutros(acesso);
+    if (antes !== tgEstado.sairOutrosPendente && V.sub === 'ajustes' && V.ajCarregando !== true) desenhar();
+    return;
+  }
   if (ev.key !== null && !['flipkin.sessao', 'flipkin.chave', 'flipkin.banco'].includes(ev.key)) return;
   const salvo = lerChave(null) || C.lerSessao();
   if (!salvo && !acesso) return;
@@ -3706,6 +3787,7 @@ function iniciarAcesso(novo) {
     encerrarAcesso('troca', novo);
   } else {
     acesso = comRenovacao(novo);
+    sincronizarTgSairOutros(acesso);
   }
 }
 
@@ -3802,6 +3884,7 @@ addEventListener('message', async (e) => {
     const dono = await D.donoDaChave(atual.chave, atual.banco);
     if (atual !== acesso) return;
     atual.dono = dono;
+    sincronizarTgSairOutros(atual);
   }
   if (outroBanco) encerrarAcesso('banco');
   else if (trocouNoLink) encerrarAcesso('troca', acesso);
