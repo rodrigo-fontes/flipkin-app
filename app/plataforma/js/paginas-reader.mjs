@@ -1,8 +1,8 @@
 // Páginas dos livros do Reader (#2274): a chamada na Biblioteca, o andamento, o resumo e o final. Só monta HTML e separa os livros;
 // quem grava é paginas-reader-fluxo.mjs. As regras do vínculo automático são do servidor (automaticos): aqui nada é adivinhado.
-import { t, num } from './textos.js?v=58169e6';
-import { esc } from './ui.js?v=58169e6';
-import { atalhoVinculosWing, destinosDaTrocaWing, divergente, edicaoAConfirmarWing, mesmaObraWing } from './vinculos-wing.mjs?v=58169e6';
+import { t, num } from './textos.js?v=6940e09';
+import { esc } from './ui.js?v=6940e09';
+import { atalhoVinculosWing, destinosDaTrocaWing, divergente, edicaoAConfirmarWing, mesmaObraWing } from './vinculos-wing.mjs?v=6940e09';
 
 const texto = (chave, vars, n) => esc(t('app.paginas_reader.' + chave, vars, n));
 const confirmado = (l) => l.vinculo?.confirmacao === 'confirmado';
