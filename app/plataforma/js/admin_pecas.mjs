@@ -1,17 +1,17 @@
 // FlipKin · Estúdio de Criação do Painel (#1357): minhas peças (lista), nova peça e editor. As peças ficam na conta do administrador
 // (seções peca_* da ação admin); o que ainda não foi salvo fica em rascunho automático neste navegador. A arte vem de modelos.mjs.
-import { t, localeAtual } from './textos.js?v=ce9a28f';
-import { esc } from './admin_vis.mjs?v=ce9a28f';
-import { dataCurta } from './convites_vis.mjs?v=ce9a28f';
-import { PECAS_INICIAIS, TIPOS, assinaturaHtml, conferir, desenhar, medidasDe, modelosDoTipo, novaPeca, obterModelo } from './modelos.mjs?v=ce9a28f';
-import { baixarSvg, baixarBlob } from './admin_presskit.mjs?v=ce9a28f';
-import { montarEstudioERelease, renderHtmlEstudioDinamico, desenharCardNoCanvas, FORMATOS, MARCAS_ESTUDIO } from './admin_estudio.mjs?v=ce9a28f';
+import { t, localeAtual } from './textos.js?v=350d7f1';
+import { esc } from './admin_vis.mjs?v=350d7f1';
+import { dataCurta } from './convites_vis.mjs?v=350d7f1';
+import { PECAS_INICIAIS, TIPOS, assinaturaHtml, conferir, desenhar, medidasDe, modelosDoTipo, novaPeca, obterModelo } from './modelos.mjs?v=350d7f1';
+import { baixarSvg, baixarBlob } from './admin_presskit.mjs?v=350d7f1';
+import { montarEstudioERelease, renderHtmlEstudioDinamico, desenharCardNoCanvas, FORMATOS, MARCAS_ESTUDIO } from './admin_estudio.mjs?v=350d7f1';
 import { LIVRE, PARA_IMPRIMIR, CAMPOS_ACABAMENTO, tipoDe, limparPeca, limparLivre, mudarModelo, lerRascunhos, guardarRascunho, apagarRascunho, recolherAntigo,
-  filtrar, contagens, comecos, nomeDeArquivo, arquivosDaPeca, pixels, comoImagem, cssImpressao } from './admin_pecas_dados.mjs?v=ce9a28f';
+  filtrar, contagens, comecos, nomeDeArquivo, arquivosDaPeca, pixels, comoImagem, cssImpressao } from './admin_pecas_dados.mjs?v=350d7f1';
 
 const T = (k, v, n) => t('app.adm.pec.' + k, v, n);
 const novoEstado = () => ({ tela: 'lista', itens: null, erro: false, filtro: '', busca: '', menu: null, peca: null, modo: 'corte', aba: 'dados', lado: 'frente', ocupado: false, recado: null });
-let E = novoEstado(), API = null, raiz = null, relogio = null;
+let E = novoEstado(), API = null, raiz = null, relogio = null, seqNova = 0;
 export const estadoPecas = () => E;
 
 const ICO = {
@@ -223,7 +223,7 @@ function abrirEditor(p, { chave, salvo = null, recuperada = false }) {
 export function comecarPeca(modelo, dados) {
   const p = modelo === LIVRE ? { v: 1, modelo, nome: T('livre'), dados: limparLivre(dados) } : novaPeca(modelo, null, dados);
   if (modelo !== LIVRE) p.nome = tipoDe(modelo) === 'post' ? obterModelo(modelo).nome : nomeDoTipo(modelo);
-  abrirEditor(p, { chave: `nova-${Date.now().toString(36)}`, salvo: dados ? '' : JSON.stringify([p.modelo, p.dados]) });
+  abrirEditor(p, { chave: `nova-${Date.now().toString(36)}-${(++seqNova).toString(36)}`, salvo: dados ? '' : JSON.stringify([p.modelo, p.dados]) });
 }
 async function inteira(id) {
   const item = E.itens.find((p) => p.id === id); if (!item) return null;
@@ -286,7 +286,9 @@ function dialogo(html, { grande = false, ao = {} } = {}) {
     for (const x of travados) x.disabled = true;
     ok.setAttribute('aria-busy', 'true'); if (ao.espera) ok.textContent = ao.espera;
     let falha; try { falha = await ao.confirmar(d); } catch { falha = T('e_geral'); }
-    delete d.dataset.ocupado; ok.disabled = false; cancela.disabled = false;
+    delete d.dataset.ocupado;
+    if (!d.isConnected) return;
+    ok.disabled = false; cancela.disabled = false;
     for (const x of travados) x.disabled = false;
     ok.removeAttribute('aria-busy'); ok.textContent = rot;
     if (falha) erro(falha); else d.close();
@@ -303,24 +305,54 @@ function dlgSalvar() {
   dialogo(`<h2 id="pecas-dlg-t">${esc(T('salvar_t'))}</h2><div class="salva"><div class="salva-arte">${arte(p)}</div>${campoNome(p.nome)}</div>
     ${p.id ? `<fieldset class="opc">${op('atualizar', T('atualizar', { nome: item ? item.nome : p.nome }), T('atualizar_d', { quando: quando(p.atualizado_em) }), true)}${op('nova', T('como_nova'), T('como_nova_d'), false)}</fieldset>` : ''}<p class="fraco">${esc(T('onde_fica'))}</p>${pe(T('salvar'))}`, { ao: { espera: T('salvando'), confirmar: async (d) => {
     const nome = nomeDigitado(d); if (!nome) return T('e_nome');
-    const nova = !p.id || d.querySelector('[name=como]:checked').value === 'nova';
+    const idAntes = p.id || null, nomeAntes = p.nome;
+    const nova = !idAntes || d.querySelector('[name=como]:checked').value === 'nova';
+    const comoCopia = Boolean(idAntes && nova);
     const chaveAntes = E.chave, modeloEnviado = p.modelo, dadosEnviados = structuredClone(p.dados);
-    const versaoEnviada = JSON.stringify([modeloEnviado, dadosEnviados]);
-    const r = await gravar({ ...p, nome, modelo: modeloEnviado, dados: dadosEnviados }, { id: nova ? null : p.id });
+    const versaoDe = (x) => JSON.stringify([x.modelo, x.dados]);
+    const versaoEnviada = versaoDe({ modelo: modeloEnviado, dados: dadosEnviados });
+    const r = await gravar({ ...p, nome, modelo: modeloEnviado, dados: dadosEnviados }, { id: nova ? null : idAntes });
     if (!r.ok) return textoDoErro(r);
-    Object.assign(p, { id: r.id, nome, atualizado_em: r.atualizado_em });
-    const mudouDepois = JSON.stringify([p.modelo, p.dados]) !== versaoEnviada, mesmaPeca = E.peca === p;
-    if (!mudouDepois) {
-      apagarRascunho(API.banco, chaveAntes);
-      if (r.id !== chaveAntes) apagarRascunho(API.banco, r.id);
-      if (mesmaPeca) { Object.assign(E, { chave: r.id, salvo: versaoEnviada, semRascunho: false }); trocarBarra(); brinde(T('salva')); }
-      else if (E.tela === 'lista') desenharPecas();
-    } else {
-      if (chaveAntes !== r.id) apagarRascunho(API.banco, chaveAntes);
-      const okRasc = guardarRascunho(API.banco, { ...p, chave: r.id, em: new Date().toISOString() });
-      if (mesmaPeca) { Object.assign(E, { chave: r.id, salvo: versaoEnviada, mexeu: true, semRascunho: !okRasc }); trocarBarra(); }
-      else if (E.tela === 'lista') desenharPecas();
+    Object.assign(p, { id: r.id, nome: p.nome === nomeAntes ? nome : p.nome, atualizado_em: r.atualizado_em });
+    const mesmaPeca = E.peca === p || (!comoCopia && (E.chave === chaveAntes || E.chave === r.id));
+    if (E.tela === 'editor' && mesmaPeca) {
+      const alvo = E.peca;
+      Object.assign(alvo, { id: r.id, nome: alvo.nome === nomeAntes ? nome : alvo.nome, atualizado_em: r.atualizado_em });
+      if (versaoDe(alvo) === versaoEnviada) {
+        apagarRascunho(API.banco, chaveAntes);
+        if (r.id !== chaveAntes) apagarRascunho(API.banco, r.id);
+        Object.assign(E, { chave: r.id, salvo: versaoEnviada, mexeu: false, semRascunho: false });
+        trocarBarra(); brinde(T('salva'));
+      } else {
+        const okRasc = guardarRascunho(API.banco, { ...alvo, id: r.id, chave: r.id, em: new Date().toISOString() });
+        if (okRasc && chaveAntes !== r.id) apagarRascunho(API.banco, chaveAntes);
+        Object.assign(E, { chave: r.id, salvo: versaoEnviada, mexeu: true, semRascunho: !okRasc });
+        trocarBarra();
+      }
+      return;
     }
+    const rascAntes = lerRascunhos(API.banco).find((x) => x.chave === chaveAntes);
+    if (comoCopia && E.peca !== p) {
+      if (rascAntes && versaoDe(rascAntes) === versaoEnviada && !(E.tela === 'editor' && E.chave === chaveAntes && versaoDe(E.peca) !== versaoEnviada)) {
+        apagarRascunho(API.banco, chaveAntes);
+      }
+    } else if (rascAntes && versaoDe(rascAntes) !== versaoEnviada) {
+      const nomeRasc = rascAntes.nome === nomeAntes ? nome : rascAntes.nome;
+      const okRasc = guardarRascunho(API.banco, { ...rascAntes, id: r.id, chave: r.id, nome: nomeRasc, em: rascAntes.em || new Date().toISOString() });
+      if (okRasc && chaveAntes !== r.id) apagarRascunho(API.banco, chaveAntes);
+    } else if (E.peca === p && E.semRascunho && versaoDe(p) !== versaoEnviada) {
+      const okRasc = guardarRascunho(API.banco, { ...p, id: r.id, chave: r.id, em: new Date().toISOString() });
+      if (okRasc && chaveAntes !== r.id) apagarRascunho(API.banco, chaveAntes);
+    } else {
+      apagarRascunho(API.banco, chaveAntes);
+      const rascId = r.id !== chaveAntes && lerRascunhos(API.banco).find((x) => x.chave === r.id);
+      if (rascId && versaoDe(rascId) === versaoEnviada) apagarRascunho(API.banco, r.id);
+    }
+    if (mesmaPeca && E.peca) {
+      Object.assign(E.peca, { id: r.id, nome: E.peca.nome === nomeAntes ? nome : E.peca.nome, atualizado_em: r.atualizado_em });
+      Object.assign(E, { chave: r.id, salvo: versaoEnviada });
+    }
+    if (E.tela === 'lista') desenharPecas();
   } } });
 }
 function trocarBarra() { const b = raiz.querySelector('.ed-barra'); if (b) { const x = document.createElement('div'); x.innerHTML = barra(); b.replaceWith(x.firstElementChild); } }
