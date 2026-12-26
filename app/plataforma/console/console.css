@@ -794,3 +794,99 @@ html.com-boot .avisoCarga:not([data-modo=falha]),html.com-boot .cauda,html.com-b
   pointer-events: none;
   visibility: hidden;
 }
+
+/* Console B (#2536). caber() continua responsável pela largura útil e pela escala inteira do LCD. */
+.game {
+  --folga-b:clamp(0px, (100vw - var(--gw) - 12px) / 2, 12px);
+  --casco-b:radial-gradient(ellipse at 19% 4%,#b3caff1c,transparent 55%),
+    linear-gradient(148deg,#4158d3,#283eb0 38%,#132578);
+  --borda-b:inset 1px 2px 2px #ffffff80,inset 4px 6px 9px #aabaff55,
+    inset -3px -5px 4px #10185188,inset -7px -10px 14px #10185155,
+    0 3px 0 #161b56,1px 9px 15px #10112c55;
+  --tinta-b:#fffbed;
+  background:none!important;box-shadow:none!important;border-radius:16% / 11%;
+}
+.game::before,.game .frente,.game .costas .miolo {
+  inset:0 calc(-1 * var(--folga-b))!important;border-radius:16% / 11%;
+  background:var(--casco-b)!important;box-shadow:var(--borda-b)!important;border:0;
+}
+.game .parafuso {display:none}
+.game .moldura {
+  background:none!important;box-shadow:none!important;
+}
+.game .lcd {
+  border-radius:8px;
+  box-shadow:inset 4px 7px 11px #1114198f,inset 1.5px 2px 3px #11100db5,inset -1px -1px 2px #ffffe8a6,
+    0 0 0 2px #0b0a16,0 1px 0 9px #171828,0 2px 1px 10px #43475a,
+    0 0 0 13px #101531,0 -1px 1px 14px #434b80,0 2px 3px 14px #060624a3,2px 5px 9px 14px #0606245c!important;
+}
+.game .lcd::after {
+  background:linear-gradient(119deg,transparent 18%,#fffffb19 31%,#fffffb12 40%,transparent 40.4% 43%,#ffffff0d 43.3% 45%,transparent 45.3%),
+    radial-gradient(ellipse at 30% 0%,#fefff724,transparent 70%);
+}
+.game .marca i,.game #sLiga,.game .versao,.game .marca span {color:var(--tinta-b)}
+.game #sLiga {left:auto;right:9%;top:5.5%}
+.game #sLiga b {opacity:.72}
+.game .marca i {position:absolute;left:10%;top:0;transform:translateY(-50%)}
+.game .marca i em {color:var(--tinta-b)!important}
+/* A linha vazia conserva a altura computada pelo ajuste do LCD. */
+.game .marca::before {content:"\00a0";font-size:calc(var(--u,4px) * 2.6)}
+.game .marca span {position:absolute;left:10%;bottom:3%;z-index:2;opacity:1}
+.game .marca i {z-index:1}
+.game .marca i b {
+  background-image:radial-gradient(circle at 30% 25%,#ffffffbb,transparent 35%);
+  outline:2px solid #141842aa;
+}
+.game .versao {top:auto;right:10%;bottom:3%;transform:none;opacity:1}
+.game .logo {scale:.86}
+.game .logo b,.game .ab .btn::after,.game .pilulas button,.game #sSom,.game .microfone em {
+  color:var(--tinta-b)!important;text-shadow:none!important;
+}
+.game .logo .listras i:nth-child(3){background:#54dbff!important}
+.game .cruz .btn svg {stroke:#bec1ce!important}
+.game #sSom .chave em {color:#acb3de!important}
+.game #sSom:not(.off) .chave em:last-child,.game #sSom.off .chave em:first-child {color:var(--tinta-b)!important}
+.game .alto,.game .microfone {bottom:6.5%!important;translate:0 50%}
+.game .alto {right:12%!important}
+.game .microfone {left:15%!important}
+.game .microfone b {width:6px!important}
+.game .alto i {background:#191c3b!important;box-shadow:inset 0 2px 2px #0b0d23,0 1px 0 #8e99e2!important}
+.game .lado {background:linear-gradient(90deg,#323f9a,#455bc2 46%,#16182d 47% 52%,#ed5d42 53% 56%,#394eae 57%,#253381)!important}
+.game .costas .encaixe {background:#151938}
+.game .costas .placa,.game .costas .tampa,.game .costas .tampa>i {
+  background:linear-gradient(160deg,#485ac0,#2b3689);border-radius:10px;box-shadow:inset 0 2px 2px #8694e8,0 0 0 2px #151a49;
+}
+.game .costas .gravado {color:#e2e5ff;text-shadow:none}
+.game .costas .f1,.game .costas .f2 {top:8%}
+.game .costas .f3,.game .costas .f4 {top:90%}
+.game .costas .furo {background:radial-gradient(#62667c 42%,#181936 48%);box-shadow:0 1px 0 #919be0}
+.game .costas .furo::after {content:"";position:absolute;inset:25%;transform:rotate(28deg);background:linear-gradient(#161831 0 0) center/100% 1px no-repeat,linear-gradient(#161831 0 0) center/1px 100% no-repeat}
+
+.game .costas .frisos {top:64%;bottom:24%;left:5%;right:5%;background:repeating-linear-gradient(#161a49 0 3px,#5968c3 3px 4px,transparent 4px 9px)}
+.game .costas .tampa::before {left:29%;right:29%;top:30%;height:15px}
+/* A sombra acompanha o contorno da cruz, sem placa de fundo. */
+.game .cruz {
+  filter:drop-shadow(0 3px 0 #181825) drop-shadow(0 1px 2px #060624a3) drop-shadow(2px 4px 4px #06062466);
+}
+.game .cruz .cima {background:linear-gradient(#484957,#2c2b33 85%)!important}
+.game .cruz .esq,.game .cruz .dir {background:linear-gradient(#424350,#2c2b33 35%,#24242e)!important}
+.game .cruz .baixo {background:linear-gradient(#2c2b33,#22222e)!important}
+.game .ab .btn {
+  background:radial-gradient(ellipse at 32% 20%,#ffd6e24d,transparent 27%),
+    radial-gradient(circle at 38% 28%,#ff4788,#db1d63 56%,#9b1548 87%)!important;
+  box-shadow:inset 1px 2px 2px #ffc6de99,inset -2px -3px 4px #6b0a3988,
+    0 var(--u,4px) 0 #821142,0 2px 3px 1px #060624a3,3px 6px 9px #06062488!important;
+}
+.game #sFalar span.mic,.game #sRes span {
+  box-shadow:inset 0 1px 1px #ffffff99,inset 0 -2px 1px #27253780,0 2px 0 #383848,1px 3px 4px #06062499!important;
+}
+.game #sLiga .trilho,.game #sSom .curso {
+  box-shadow:inset 0 2px 3px #060624cc,0 1px 0 #a8b5ff,1px 2px 4px #06062488!important;
+}
+.game:has(#sFalar.gravando) .lcd::after {
+  content:"● MIC";inset:4% auto auto 50%;transform:translateX(-50%);width:max-content;height:auto;
+  font:700 11px Silkscreen;padding:3px 8px;background:#22241c;color:#e6e4be;border-radius:3px;z-index:12
+}
+@media (max-height:590px) {
+  .game #sLiga {right:19%}
+}

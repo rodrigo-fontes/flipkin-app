@@ -1,8 +1,8 @@
 // FlipKin · Bloqueios (Issue #2223), subtela de Mais aberta pelos Recebidos: quem a pessoa recusou e bloqueou, com Desbloquear.
 // O servidor devolve o primeiro nome de quem enviou (o mesmo que aparecia na caixa) e o id do bloqueio, nunca o id da outra pessoa.
 // Desbloquear só deixa a pessoa enviar de novo: o que foi recusado na hora do bloqueio não volta.
-import { t, num, data } from './textos.js?v=44c659a';
-import { esc } from './ui.js?v=44c659a';
+import { t, num, data } from './textos.js?v=9a887b6';
+import { esc } from './ui.js?v=9a887b6';
 
 export const listaDeBloqueados = (r) => (r && Array.isArray(r.bloqueados) ? r.bloqueados.filter((x) => x && typeof x.id === 'string') : []);
 // v = { lista (null = ainda não leu), erro, fazendo (id do bloqueio sendo desfeito) }
