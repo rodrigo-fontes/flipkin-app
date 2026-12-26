@@ -66,8 +66,10 @@ const COLUNAS = {
   titulo: ['title', 'titulo', 'livro', 'book'], autor: ['author', 'autor', 'autora', 'autor(a)', 'authors'],
   paginas: ['number of pages', 'paginas', 'pages', 'numero de paginas', 'n paginas'],
   estado: ['exclusive shelf', 'status', 'estado', 'situacao', 'shelf', 'estante', 'read status'], dia: ['date read', 'data', 'data de leitura', 'lido em', 'data lida', 'fim', 'date', 'last date read'],
+  isbn13: ['isbn13'], isbn: ['isbn'],
 };
 const LIDO = new Set(['read', 'lido', 'lida', 'leido', 'finalizado', 'terminado']), QUERO = new Set(['to-read', 'quero', 'quero ler', 'ler', 'a ler', 'to read', 'wishlist', 'desejo', 'quiero', 'por leer']);
+const LENDO = new Set(['currently-reading', 'currently reading', 'lendo', 'leyendo', 'reading']);
 
 // A data pode vir 2020/03/14 (Goodreads), 2020-03-14 ou 14/03/2020. Devolve AAAA-MM-DD ou null.
 export function lerData(x) {
@@ -92,14 +94,33 @@ export function lerPaginas(x) {
   if ((m = v.match(/^(\d+)[.,]0+$/))) return { paginas: Number(m[1]), ambigua: false };   // 240,0 e 240.0: decimal só zero
   return { paginas: 0, ambigua: true };                                               // 1.20, 12,5, 1.2.3
 }
-// O Goodreads escreve o ISBN assim: ="9788535914849". Não usamos, mas não deve virar lixo.
+// O Goodreads escreve o ISBN assim: ="9788535914849". ISBN-10 vira ISBN-13; o que não fecha fica de fora e o livro entra.
+const isbn13Fecha = (s) => {
+  if (!/^97[89]\d{10}$/.test(s)) return false;
+  let soma = 0;
+  for (let i = 0; i < 12; i++) soma += Number(s[i]) * (i % 2 === 0 ? 1 : 3);
+  return String((10 - (soma % 10)) % 10) === s[12];
+};
+export function lerIsbn(x) {
+  const s = String(x || '').replace(/[^0-9Xx]/g, '').toUpperCase();
+  if (isbn13Fecha(s)) return s;
+  if (!/^\d{9}[\dX]$/.test(s)) return null;
+  let soma = 0;
+  for (let i = 0; i < 9; i++) soma += Number(s[i]) * (10 - i);
+  const digito = (11 - (soma % 11)) % 11;
+  if ((digito === 10 ? 'X' : String(digito)) !== s[9]) return null;
+  const base = '978' + s.slice(0, 9);
+  let soma13 = 0;
+  for (let i = 0; i < 12; i++) soma13 += Number(base[i]) * (i % 2 === 0 ? 1 : 3);
+  return base + String((10 - (soma13 % 10)) % 10);
+}
 
 // Devolve { fonte, itens: [{ titulo, autor, paginas, estado, dia }], ignorados, invalidos, repetidos, truncado, semEstado } ou { erro }.
 export function lerPlanilha(texto, hoje) {
   const linhas = lerCSV(texto);
   if (linhas.length < 2) return { erro: 'vazia' };
   const cab = linhas[0].map(sem), col = {};
-  for (const [k, nomes] of Object.entries(COLUNAS)) col[k] = cab.findIndex((c) => nomes.includes(c));
+  for (const [k, nomes] of Object.entries(COLUNAS)) col[k] = nomes.map((n) => cab.indexOf(n)).find((i) => i >= 0) ?? -1;
   if (col.titulo < 0) return { erro: 'sem_titulo' };
   const goodreads = cab.includes('exclusive shelf') && cab.includes('book id');
   const semEstado = col.estado < 0;
@@ -129,8 +150,8 @@ export function lerPlanilha(texto, hoje) {
     const { titulo, volume, unico } = limparTitulo(l[col.titulo], autor);
     if (!titulo || titulo.length > 200) { invalidos++; continue; }
     const rotulo = semEstado ? '' : sem(l[col.estado]);
-    const estado = semEstado ? null : LIDO.has(rotulo) ? 'lido' : QUERO.has(rotulo) ? 'quero' : null;
-    if (!estado && !semEstado) { ignorados++; continue; }   // lendo agora, abandonado, estante própria...
+    const estado = semEstado ? null : LIDO.has(rotulo) ? 'lido' : QUERO.has(rotulo) ? 'quero' : LENDO.has(rotulo) ? 'lendo' : null;
+    if (!estado && !semEstado) { ignorados++; continue; }   // abandonado, estante própria...
     // Título + autor (Issue #2225): mesmo título de autores diferentes não é repetido; autor vazio de um dos lados decide pelo título.
     const v = volume || volumeDe(titulo), a = sem(autor);
     const nomes = (v ? [titulo, marca(titulo, v)] : [titulo]).map(normaliza);
@@ -138,11 +159,13 @@ export function lerPlanilha(texto, hoje) {
     const pg = lerPaginas(col.paginas >= 0 ? l[col.paginas] : '');
     let dia = col.dia >= 0 ? lerData(l[col.dia]) : null;
     if (dia && (dia > hoje || dia < '1900-01-01')) dia = null;
-    if (estado === 'quero') dia = null;
+    if (estado === 'quero' || estado === 'lendo') dia = null;
+    const isbn = lerIsbn(col.isbn13 >= 0 ? l[col.isbn13] : '') || (col.isbn >= 0 ? lerIsbn(l[col.isbn]) : null);
     if (pg.paginas > 20000) { invalidos++; continue; }
     if (itens.length >= LIMITE_LINHAS) { truncado = true; break; }
     for (const t of nomes) { vistos.add(`${t}|${a}`); vistosTodos.add(t); if (!a) vistosSem.add(t); }
     const item = semEstado ? { titulo, autor, paginas: pg.paginas, estado, dia, diaLido: dia } : { titulo, autor, paginas: pg.paginas, estado, dia };
+    if (isbn) item.isbn = isbn;
     if (pg.ambigua) item.paginasAmbigua = true;
     if (volume) item.volume = volume;   // volume e unico são só para a prévia reconhecer o que já está na conta; não vão ao banco
     if (unico) item.unico = true;
@@ -162,7 +185,7 @@ export function aplicarEstado(lido, estado) {
 export function previa(lido, indice) {
   const novos = lido.itens.filter((i) => !jaTemNoIndice(indice, i.titulo, i.autor, i.volume, i.unico)), existentes = lido.itens.length - novos.length;
   return { novos, existentes, semData: novos.filter((i) => i.estado === 'lido' && !i.dia).length, lidos: novos.filter((i) => i.estado === 'lido').length, quero: novos.filter((i) => i.estado === 'quero').length,
-    paginasAmbiguas: novos.filter((i) => i.paginasAmbigua).length };
+    lendo: novos.filter((i) => i.estado === 'lendo').length, paginasAmbiguas: novos.filter((i) => i.paginasAmbigua).length };
 }
 export const emLotes = (itens, n = LOTE) => { const o = []; for (let i = 0; i < itens.length; i += n) o.push(itens.slice(i, i + n)); return o; };
 
