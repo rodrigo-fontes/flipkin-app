@@ -1633,9 +1633,9 @@ async function comecarGravar() {
   }
 }
 function pararGravar(cancelar) {
-  clearTimeout(limiteGrav);
+  clearTimeout(limiteGrav); modoToque = false;
   if (!gravador) {                                                // soltou durante o bip de início
-    if (pedindoGravar) { pedindoGravar = false; gravaEnviar.hidden = true; bFalar.classList.remove('gravando', 'sintonizando'); gravaEl.hidden = true; gravaEl.classList.remove('abrindo'); modoToque = false; }
+    if (pedindoGravar) { pedindoGravar = false; gravaEnviar.hidden = true; bFalar.classList.remove('gravando', 'sintonizando'); gravaEl.hidden = true; gravaEl.classList.remove('abrindo'); }
     return;
   }
   if (gravador.enviando && !cancelar) return;                     // já enviando (pausa/retoma/toques rápidos): não envia duas vezes

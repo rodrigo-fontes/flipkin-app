@@ -1,6 +1,6 @@
 // #1696: faixa do Pixel no Painel com os estados do console que não são "ligado": hibernando, guardado (no estojo) e sem pilhas.
 // Prévia aprovada em 14/12; o sem pilhas é laranja (#ff8a4c). O ícone é decoração (aria-hidden): o texto e o botão dão a informação.
-import { iconePilha } from './aviso_pilhas.mjs?v=fbf4f62';
+import { iconePilha } from './aviso_pilhas.mjs?v=9d7028e';
 
 const px = (d) => `<svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="${d}"/></svg>`;
 const LUA = px('M3 0h2v1H3zM2 1h1v1H2zM1 2h1v4H1zM2 6h1v1H2zM3 7h3V6H4V5H3v1H2V2h1V1H3zM5 5h2v1H5z');

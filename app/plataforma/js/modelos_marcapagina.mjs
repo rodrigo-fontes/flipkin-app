@@ -1,6 +1,6 @@
 // FlipKin · 8 modelos de marca-páginas (#1357). 50 × 150 mm, arquivo de 56 × 156 mm (sangria de 3 mm).
 // Todos aceitam qualquer um dos quatro versos de anotar. O furo da fita fica em x 28, y 12, raio 2,6 (só uma marca na arte).
-import { C, F4, campo } from './modelos_base.mjs?v=fbf4f62';
+import { C, F4, campo } from './modelos_base.mjs?v=9d7028e';
 
 const MEDIDAS = { unidade: 'mm', largura: 50, altura: 150, sangria: 3, forma: 'retangulo' };
 const FRASE = 'Leia e estude mais, se divertindo.';
