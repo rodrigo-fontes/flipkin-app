@@ -1,21 +1,22 @@
 // FlipKin · painel do administrador (#652). Página só do dono: o servidor confere o e-mail (ação `admin`); aqui só desenha.
 // Usa a mesma sessão do app (entrar no app primeiro). Atualiza sozinho: ping a cada 10 s, o painel a cada 60 s.
-import { icoSecao, icoSeta } from './admin_icones.mjs?v=cb3b8b8';
-import * as C from './conta.js?v=cb3b8b8';
-import { painelAdmin, convitesAdmin, BANCOS } from './banco.js?v=cb3b8b8';
-import { carregarTextos, t, linguaAtual } from './textos.js?v=cb3b8b8';
-import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=cb3b8b8';
-import { dataCurta } from './convites_vis.mjs?v=cb3b8b8';
-import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS, grupo, kpi, kpiEstado, listaBarras } from './admin_vis.mjs?v=cb3b8b8';
-import { CODIGOS_PAIS } from './paises.mjs?v=cb3b8b8';
-import { TELAS } from './ajuda.mjs?v=cb3b8b8';
-import { carregarRevisoes, desenharRevisoes } from './admin_revisao.js?v=cb3b8b8';
-import { carregarDenuncias, desenharDenuncias } from './admin_denuncias.js?v=cb3b8b8';
-import { E as ENV, celula as celulaEnvio, abrir as abrirEnvio, carregarBloqueados, desenharEnvio, nomeDe } from './admin_envio.js?v=cb3b8b8';
-import { usoActions } from './admin_actions.mjs?v=cb3b8b8';
-import { logoHtml } from '../marca/logo.mjs?v=cb3b8b8';
-import { secaoMarcaAdmin, copiarTexto } from './admin_presskit.mjs?v=cb3b8b8';
-import { montarEstudioERelease } from './admin_estudio.mjs?v=cb3b8b8';
+import { icoSecao, icoSeta } from './admin_icones.mjs?v=44c659a';
+import * as C from './conta.js?v=44c659a';
+import { painelAdmin, convitesAdmin, BANCOS } from './banco.js?v=44c659a';
+import { carregarTextos, t, linguaAtual } from './textos.js?v=44c659a';
+import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=44c659a';
+import { dataCurta } from './convites_vis.mjs?v=44c659a';
+import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS, grupo, kpi, kpiEstado, listaBarras } from './admin_vis.mjs?v=44c659a';
+import { CODIGOS_PAIS } from './paises.mjs?v=44c659a';
+import { TELAS } from './ajuda.mjs?v=44c659a';
+import { carregarModeracao, ligarModeracao } from './admin_moderacao.js?v=44c659a';
+import { pausarDePessoas } from './admin_denuncias.js?v=44c659a';
+import { fecharDialogo } from './admin_dialogo.mjs?v=44c659a';
+import { E as ENV, celula as celulaEnvio, abrirLiberar, htmlAviso as avisoEnvio, nomeDe } from './admin_envio.js?v=44c659a';
+import { usoActions } from './admin_actions.mjs?v=44c659a';
+import { logoHtml } from '../marca/logo.mjs?v=44c659a';
+import { secaoMarcaAdmin, copiarTexto } from './admin_presskit.mjs?v=44c659a';
+import { montarEstudioERelease } from './admin_estudio.mjs?v=44c659a';
 
 const $ = (s) => document.querySelector(s);
 $('#marca-logo').innerHTML = logoHtml('sem_lema', { lado: true });   // a mesma logo do app (#1066): nome inclinado e quatro barras
@@ -121,7 +122,7 @@ function desenhar() {
   const p = estado.painel;
   // #2454: país do autor fecha a Moderação; depois os grupos Sistema e uso e Usuários (os rótulos saem mesmo sem os números)
   const falta = p ? '' : estado.erroPainel ? `<div class="aviso erro" role="alert"><p>${esc(t('app.adm.s_erro_painel'))}</p><button type="button" class="btn" id="painel-tentar">${esc(t('app.adm.p_tentar'))}</button></div>` : `<p class="aviso">${esc(t('app.adm.carregando_numeros'))}</p>`;
-  alvo.innerHTML = paisAutorSecao({ ...estado.pais, codigos: CODIGOS_PAIS })
+  alvo.innerHTML = grupo(t('app.adm.grupo_moderacao')) + paisAutorSecao({ ...estado.pais, codigos: CODIGOS_PAIS })
     + grupo(t('app.adm.grupo_sistema')) + '<section id="saude"></section>' + (p ? usoBanco(p) + usoIa(p) + usoActions(estado.gasto, t, kpi, new Date(), estado.gastoErro) + uso(p) : falta)
     + grupo(t('app.adm.grupo_usuarios')) + (p ? visaoGeral(p) : '');
   const pr = $('#pessoas-raiz'); if (pr) pr.innerHTML = p ? pessoas() : '';
@@ -139,7 +140,9 @@ function desenhar() {
   if ($('#painel-tentar')) $('#painel-tentar').onclick = () => carregarPainel();
   for (const b of document.querySelectorAll('#pessoas-lista [data-env-bloquear],#pessoas-lista [data-env-desbloquear]')) b.onclick = () => {
     const id = b.dataset.envBloquear || b.dataset.envDesbloquear, x = ((estado.pessoas && estado.pessoas.itens) || []).find((i) => i.id === id); if (!x) return;
-    abrirEnvio(id, nomeDe(x), b.dataset.envBloquear ? 'bloquear' : 'desbloquear'); desenharEnvio(acesso, naoDono);
+    const pausar = !!b.dataset.envBloquear, volta = `#pessoas-lista [data-env-${pausar ? 'bloquear' : 'desbloquear'}="${CSS.escape(id)}"]`;
+    const op = { acesso, naoDono, aoFim: (av) => { ENV.aviso = av; const e = $('#envio-raiz'); if (e) e.innerHTML = avisoEnvio(); desenhar(); return '#envio-raiz .mod-faixa'; } };
+    if (pausar) pausarDePessoas(id, nomeDe(x), volta, op); else abrirLiberar({ pessoa: id, nome: nomeDe(x), volta }, op);
   };
   if ($('#buscaObra')) $('#buscaObra').oninput = (e) => { clearTimeout(buscarObras.t); buscarObras.t = setTimeout(() => { estado.pais.busca = e.target.value; buscarObras(); }, 350); };
   for (const s of document.querySelectorAll('select[data-obra]')) s.onchange = () => { estado.pais.escolha[s.dataset.obra] = s.value; };
@@ -359,8 +362,9 @@ async function ping(aquecimento = false) {   // aquecimento: a primeira medida p
   for (const k of ['pings', 'servidorMs', 'authMs', 'redeMs']) estado[k] = estado[k].slice(-40);
   desenharSaude();
 }
+const marcarAtualizado = () => { $('#atualizado').textContent = t('app.adm.s_atualizado', { hora: new Intl.DateTimeFormat('pt-BR', { timeStyle: 'medium', timeZone: 'America/Sao_Paulo' }).format(new Date()) }); };
 async function carregarPainel() {
-  try { const r = await chamar({ secao: 'painel' }); estado.painel = r.dados; estado.erroPainel = false; $('#atualizado').textContent = t('app.adm.s_atualizado', { hora: new Intl.DateTimeFormat('pt-BR', { timeStyle: 'medium', timeZone: 'America/Sao_Paulo' }).format(new Date()) }); }
+  try { const r = await chamar({ secao: 'painel' }); estado.painel = r.dados; estado.erroPainel = false; marcarAtualizado(); }
   catch (e) { if (semAcesso(e)) return naoDono(); estado.erro = t('app.adm.s_erro_painel'); estado.erroPainel = true; }
   estado.gastoErro = false;
   try { estado.gasto = (await chamar({ secao: 'gasto_actions' })).dados; } catch { estado.gastoErro = true; /* o resto do painel segue */ }
@@ -381,6 +385,7 @@ function pararTimersPainel() {
   clearInterval(ping.t); ping.t = null;
   clearInterval(carregarPainel.t); carregarPainel.t = null;
   clearTimeout(timerConvites); timerConvites = null;
+  clearInterval(carregarPainel.tm); carregarPainel.tm = null;   // o ritmo da aba Moderação
 }
 function iniciarTimersPainel() {
   if (parou || abaAtual !== 'painel' || (typeof document !== 'undefined' && document.hidden)) return;
@@ -391,8 +396,9 @@ function iniciarTimersPainel() {
 // Acesso recusado (#2489): tira da página os blocos com dados (sem a raiz, resposta atrasada não tem onde desenhar) e recarrega em
 // ?restrito, que descarta a memória (lista de pessoas, CSV, convites, filas) e as chamadas pendentes, sem chamar o servidor de novo.
 function naoDono() {
-  parou = true; pecasMod?.esquecerPecas(); pararTimersPainel();
-  for (const id of ['hoje', 'revisao', 'denuncias', 'envio', 'pessoas', 'convites', 'marca']) $(`#${id}-raiz`)?.remove();
+  parou = true; pecasMod?.esquecerPecas(); pararTimersPainel(); fecharDialogo();
+  for (const id of ['hoje', 'mod', 'envio', 'pessoas', 'convites', 'marca']) $(`#${id}-raiz`)?.remove();
+  const ct = $('#conteudo'); if (ct) ct.hidden = false;
   telaRestrita(); location.replace(location.pathname + '?restrito');
 }
 function telaRestrita() {
@@ -541,12 +547,16 @@ async function abrirPecas() {
   pecasMod.montarPecas(el, { chamar, banco: acesso.banco || '', semAcesso, naoDono, livre });
 }
 
-const carregarRevisoesAdmin = () => carregarRevisoes(acesso, naoDono);
-const carregarDenunciasAdmin = () => carregarDenuncias(acesso, naoDono);
-const carregarBloqueadosAdmin = () => carregarBloqueados(acesso).then(() => desenhar()).catch((e) => { if (semAcesso(e)) naoDono(); });
-// As três filas do dono (#2011): carregadas por carregarPainel, que roda na abertura, no Atualizar, a cada 60 s e na volta da aba.
-function recarregarFilasModeracao() { return Promise.all([carregarRevisoesAdmin(), carregarDenunciasAdmin(), carregarBloqueadosAdmin()]); }
-ENV.aoMudar = (id) => { desenhar(); const b = id && document.querySelector(`#pessoas-lista [data-env-bloquear="${CSS.escape(id)}"],#pessoas-lista [data-env-desbloquear="${CSS.escape(id)}"]`); if (b) b.focus(); };
+// As filas do dono (#2011): carregadas por carregarPainel (na abertura, no Atualizar, a cada 60 s e na volta da aba) e, com a aba Moderação
+// aberta, por ela mesma, no mesmo ritmo. Depois da leitura, Pessoas mostra as pausas em vigor.
+async function recarregarFilasModeracao() { const ok = await carregarModeracao(acesso, naoDono); if (!parou) desenhar(); return ok; }
+ENV.aoMudar = () => desenhar();
+function ativarModeracao() {
+  if (parou || abaAtual !== 'moderacao' || document.hidden) return;
+  const lida = recarregarFilasModeracao().then((ok) => { if (ok && !parou && abaAtual === 'moderacao') marcarAtualizado(); });
+  if (!carregarPainel.tm) carregarPainel.tm = setInterval(recarregarFilasModeracao, 60000);
+  return lida;
+}
 async function ativarPainel() {
   if (parou || abaAtual !== 'painel') return;
   if (!painelIniciado && !painelCarregando) {
@@ -562,40 +572,25 @@ async function ativarPainel() {
   iniciarTimersPainel();
 }
 
+// Endereço → aba: #moderacao, #marca (e os nomes antigos do Press Kit) ou o Painel.
+const abaDoEndereco = () => { const h = (window.location.hash || '').toLowerCase(); return h === '#moderacao' ? 'moderacao' : ['#marca', '#presskit', '#press-kit'].includes(h) ? 'marca' : 'painel'; };
 function trocarAba(aba) {
-  abaAtual = aba === 'marca' ? 'marca' : 'painel';
-  const painelAtivo = abaAtual === 'painel';
-  const conteudo = $('#conteudo');
-  const convites = $('#convites-raiz');
-  const marca = $('#marca-raiz');
-  const abaP = $('#aba-painel');
-  const abaM = $('#aba-marca');
-  const atualizar = $('#atualizar');
-  const atualizado = $('#atualizado');
-  if (conteudo) conteudo.hidden = !painelAtivo;
-  for (const id of ['#hoje-raiz', '#pessoas-raiz']) { const e = $(id); if (e) e.hidden = !painelAtivo; }
-  if (convites) convites.hidden = !painelAtivo;
-  const revisoes = $('#revisao-raiz'); if (revisoes) revisoes.hidden = !painelAtivo;
-  const denuncias = $('#denuncias-raiz'); if (denuncias) denuncias.hidden = !painelAtivo;
-  const envio = $('#envio-raiz'); if (envio) envio.hidden = !painelAtivo;
-  if (marca) marca.hidden = painelAtivo;
-  if (atualizar) atualizar.hidden = !painelAtivo;
-  if (atualizado) atualizado.hidden = !painelAtivo;
-  if (abaP) {
-    abaP.classList.toggle('ativa', painelAtivo);
-    abaP.setAttribute('aria-selected', painelAtivo ? 'true' : 'false');
+  abaAtual = ['marca', 'moderacao'].includes(aba) ? aba : 'painel';
+  const mostrar = (sel, sim) => { const e = $(sel); if (e) e.hidden = !sim; };
+  for (const id of ['#conteudo', '#hoje-raiz', '#pessoas-raiz', '#convites-raiz', '#envio-raiz']) mostrar(id, abaAtual === 'painel' || (parou && id === '#conteudo'));
+  mostrar('#mod-raiz', abaAtual === 'moderacao' && !parou);
+  mostrar('#marca-raiz', abaAtual === 'marca');
+  mostrar('#atualizar', abaAtual !== 'marca');
+  mostrar('#atualizado', abaAtual !== 'marca');
+  for (const k of ['painel', 'moderacao', 'marca']) {
+    const b = $('#aba-' + k); if (!b) continue;
+    b.classList.toggle('ativa', k === abaAtual); b.setAttribute('aria-selected', k === abaAtual ? 'true' : 'false');
   }
-  if (abaM) {
-    abaM.classList.toggle('ativa', !painelAtivo);
-    abaM.setAttribute('aria-selected', !painelAtivo ? 'true' : 'false');
-  }
-  if (painelAtivo) {
-    pecasMod?.sairDasPecas();
-    ativarPainel();
-  } else {
-    pararTimersPainel();
-    desenharMarca();
-  }
+  if (abaAtual !== 'marca') pecasMod?.sairDasPecas();
+  if (abaAtual !== 'moderacao') { clearInterval(carregarPainel.tm); carregarPainel.tm = null; }   // fora da aba, o Painel já relê as filas
+  if (abaAtual === 'painel') return ativarPainel();
+  pararTimersPainel();
+  if (abaAtual === 'moderacao') ativarModeracao(); else desenharMarca();
 }
 
 // A ajuda [?] segue o mecanismo padrão do app: tela e itens em ajuda.mjs, textos em app.ajuda.* (#588).
@@ -623,6 +618,7 @@ function textosDoHtml() {
   document.title = marcaTeste + t('app.adm.titulo_pagina');
   for (const el of document.querySelectorAll('[data-adm]')) el.textContent = t('app.adm.' + el.dataset.adm);
   const nav = $('.abas-admin'); if (nav) nav.setAttribute('aria-label', t('app.adm.nav'));
+  const abaM = $('#aba-marca'); if (abaM) abaM.setAttribute('aria-label', t('app.adm.aba_marca_aria'));
 }
 
 (async () => {
@@ -635,22 +631,23 @@ function textosDoHtml() {
   const b = $('#banco'); b.hidden = false; b.textContent = acesso.banco === 'producao' ? t('app.adm.banco_producao') : t('app.adm.banco_teste'); b.classList.toggle('prod', acesso.banco === 'producao');
   void BANCOS;
   const marca = $('#marca-logo'); marca.setAttribute('aria-label', t('app.geral.inicio')); marca.title = t('app.geral.inicio');
-  desenharRevisoes(acesso, naoDono); desenharDenuncias(acesso, naoDono);   // já nascem com "Carregando…": a página não pula quando a resposta chega
+  ligarAjudaAdmin();   // antes do retorno: o [?] também responde na tela restrita
+  // o endereço volta ao normal: recarregar à mão tenta de novo
+  if (new URLSearchParams(location.search).has('restrito')) { history.replaceState(null, '', location.pathname); return telaRestrita(); }
+  ligarModeracao();   // já nasce com "Carregando…": a página não pula quando a resposta chega
   $('#atualizar').onclick = async () => {
-    const b = $('#atualizar'); if (abaAtual !== 'painel' || b.disabled) return;
+    const b = $('#atualizar'); if (!['painel', 'moderacao'].includes(abaAtual) || b.disabled) return;
     b.disabled = true; b.setAttribute('aria-busy', 'true'); b.textContent = t('app.adm.atualizando');
-    try { await Promise.all([ping(false), carregarPainel(), carregarPessoas(), carregarConvites(false), carregarFila(false)]); }
-    finally { b.disabled = false; b.removeAttribute('aria-busy'); b.textContent = t('app.adm.atualizar'); if (document.activeElement === document.body) b.focus(); }
+    try {
+      if (abaAtual === 'moderacao') await ativarModeracao();
+      else await Promise.all([ping(false), carregarPainel(), carregarPessoas(), carregarConvites(false), carregarFila(false)]);
+    } finally { b.disabled = false; b.removeAttribute('aria-busy'); b.textContent = t('app.adm.atualizar'); if (document.activeElement === document.body) b.focus(); }
   };
-  const abaP = $('#aba-painel'), abaM = $('#aba-marca');
-  if (abaP) abaP.onclick = () => { window.location.hash = '#painel'; trocarAba('painel'); };
-  if (abaM) abaM.onclick = () => { window.location.hash = '#marca'; trocarAba('marca'); };
-  window.addEventListener('hashchange', () => {
-    const h = (window.location.hash || '').toLowerCase();
-    trocarAba(h === '#marca' || h === '#presskit' || h === '#press-kit' ? 'marca' : 'painel');
-  });
+  for (const k of ['painel', 'moderacao', 'marca']) { const b = $('#aba-' + k); if (b) b.onclick = () => { window.location.hash = '#' + k; trocarAba(k); }; }
+  window.addEventListener('hashchange', () => { const k = abaDoEndereco(); if (k !== abaAtual) trocarAba(k); });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { pararTimersPainel(); return; }
+    if (!parou && abaAtual === 'moderacao') { ativarModeracao(); return; }
     if (!parou && abaAtual === 'painel') {
       ping();
       carregarPainel();
@@ -664,6 +661,5 @@ function textosDoHtml() {
       });
     }
   });
-  const hInicial = (window.location.hash || '').toLowerCase();
-  trocarAba(['#marca', '#presskit', '#press-kit'].includes(hInicial) ? 'marca' : 'painel');
+  trocarAba(abaDoEndereco());
 })();

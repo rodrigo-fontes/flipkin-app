@@ -2,7 +2,7 @@
 // token de uso único no fragmento do endereço (#entrar=…), o app o troca por uma sessão (função `conta`) e a guarda só neste
 // aparelho. O bot e o app se ligam por um botão: o app pede um código curto (função `vinculo`) e abre o Telegram com ele.
 // Tudo aqui é puro: o `fetch` e o armazenamento entram como argumento, para testar sem rede.
-import { BANCOS } from './banco.js?v=cb3b8b8';
+import { BANCOS } from './banco.js?v=44c659a';
 
 const SESSAO = 'flipkin.sessao', QUAL = 'flipkin.banco', VINCULAR = 'flipkin.vincular';
 const LINGUAS = ['pt', 'en', 'es'];
@@ -202,8 +202,9 @@ export async function entrarComSessao({ sessao, banco }, buscar = globalThis.fet
 // 3. Primeiro acesso: cria a pessoa do app com o nome e o idioma do cadastro.
 // Versão da política de privacidade que o cadastro mostra (a data da política em flipkin.com.br/privacidade.html). Mudou o texto: muda aqui.
 export const VERSAO_POLITICA = '2026-12-17';
-// Versão dos termos de uso (a data dos termos em flipkin.com.br/termos.html, #310). Mudou o texto: muda aqui, e quem já tem conta é avisado de novo.
-export const VERSAO_TERMOS = '2026-12-17';
+// Versão dos termos de uso (#310). O texto mora em docs/termos/termos_{pt,en,es}.md e sai com o app em termos.html (node ferramentas/gerar_termos.mjs),
+// com esta data. Mudou o texto: muda aqui e o resumo em app.aceite.mudou_*, e quem já tem conta aceita de novo sabendo o que mudou.
+export const VERSAO_TERMOS = '2026-12-24';
 // Portão (#1254): vai junto o código do convite guardado no aparelho; sem convite nem liberação o servidor responde o erro 'fila'.
 // Fuso IANA do navegador (Issue #2219). Sem Intl, ou com nome longo demais, o cadastro segue sem fuso e o banco fica no padrão.
 export function fusoDoNavegador(intl = globalThis.Intl) {
@@ -254,6 +255,8 @@ export const faltaAceite = (situacao) => {
   const s = situacao && typeof situacao === 'object' ? situacao : {};
   return !(typeof s.versao === 'string' && s.versao >= VERSAO_POLITICA && typeof s.termos_versao === 'string' && s.termos_versao >= VERSAO_TERMOS);
 };
+// A conta já tinha aceitado uma versão anterior dos termos? (quem nunca aceitou não precisa do resumo do que mudou)
+export const termosMudaram = (situacao) => typeof situacao?.termos_versao === 'string' && situacao.termos_versao < VERSAO_TERMOS;
 
 // Telegram. codigo() devolve o endereço que abre o bot já com o código (t.me/<bot>?start=<código>).
 export async function codigoTelegram(acesso, buscar = globalThis.fetch, armazem = globalThis.localStorage) {

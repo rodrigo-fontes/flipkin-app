@@ -1,38 +1,44 @@
 // FlipKin · moderação: fila de pedidos de revisão do país do autor e da capa (Issue #907). Bloco próprio (#revisao-raiz), fora do redesenho do painel.
-import { painelAdmin } from './banco.js?v=cb3b8b8';
-import { esc, dataHora, grupo, vazio } from './admin_vis.mjs?v=cb3b8b8';
-import { icoSecao } from './admin_icones.mjs?v=cb3b8b8';
-import { t } from './textos.js?v=cb3b8b8';
+import { painelAdmin } from './banco.js?v=44c659a';
+import { esc, dataHora, haQuanto, FONTE_PAIS } from './admin_vis.mjs?v=44c659a';
+import { t } from './textos.js?v=44c659a';
+import { carregando, erroLista, faixa, ico, vazio } from './admin_moderacao_vis.mjs?v=44c659a';
 
-const R = { itens: null, erro: '', aviso: '' };
-const TIPO = { get pais() { return t('app.adm.pa_titulo'); }, get capa() { return t('app.adm.r_tipo_capa'); } };
+// aviso = { texto, erro? } da última decisão.
+export const R = { itens: null, erro: false, aviso: null, aoMudar: () => {} };
 
-// O rótulo do grupo Moderação nasce junto da primeira seção dele: some sozinho na outra aba e no acesso restrito (#2454).
-function html() {
-  const titulo = `${grupo(t('app.adm.grupo_moderacao'))}<section><h2>${icoSecao('revisao')}${esc(t('app.adm.r_titulo'))}</h2>`;
-  if (R.itens === null) return `${titulo}${vazio(R.erro || t('app.adm.carregando'))}</section>`;
-  const cab = [t('app.adm.r_h_tipo'), t('app.adm.pa_h_obra'), t('app.adm.r_h_pais'), t('app.adm.r_h_pedido'), t('app.adm.r_h_decisao')];
-  const linhas = R.itens.map((x) => `<tr><td data-rot="${esc(cab[0])}">${esc(TIPO[x.tipo] || x.tipo)}</td><td><b>${esc(x.titulo)}</b><br><span class="fraco">${esc(x.autor || '')}</span></td>
-    <td data-rot="${esc(cab[2])}">${x.tipo === 'pais' ? esc(x.pais_autor || '—') + (x.pais_autor_fonte ? ` <span class="fraco">(${esc(x.pais_autor_fonte)})</span>` : '') : '—'}</td><td data-rot="${esc(cab[3])}">${esc(dataHora(x.criado_em))}</td>
-    <td class="acoes"><button class="btn sec" data-decidir="${esc(x.id)}:manter" aria-label="${esc(t('app.adm.r_manter_aria', { titulo: x.titulo }))}">${esc(t('app.adm.r_manter'))}</button><button class="btn" data-decidir="${esc(x.id)}:mudar" aria-label="${esc(t('app.adm.r_mudei_aria', { titulo: x.titulo }))}">${esc(t('app.adm.r_mudei'))}</button></td></tr>`).join('');
-  return `${titulo}${linhas ? `<p class="fraco intro">${esc(t('app.adm.r_intro'))}</p>` : ''}
-    <p class="aviso" role="status" aria-live="polite">${esc(R.aviso)}</p>
-    ${linhas ? `<div class="cartao rolagem"><table class="empilha"><thead><tr>${cab.map((c, k) => `<th${k === 4 ? ' class="num"' : ''}>${esc(c)}</th>`).join('')}</tr></thead><tbody>${linhas}</tbody></table></div>` : vazio(t('app.adm.r_nenhum'))}</section>`;
+// O dado de hoje: o país com a origem (sem origem conhecida, só o país) ou onde a capa se troca.
+function dado(x) {
+  if (x.tipo !== 'pais') return t('app.adm.r_capa_d');
+  if (!x.pais_autor) return t('app.adm.r_sem_pais');
+  const fonte = FONTE_PAIS[x.pais_autor_fonte];
+  return fonte ? t('app.adm.r_hoje_fonte', { pais: x.pais_autor, fonte }) : t('app.adm.r_hoje', { pais: x.pais_autor });
 }
-export function desenharRevisoes(acesso, naoDono) {
+const linha = (x) => `<li><span class="mod-rev-i">${ico(x.tipo === 'pais' ? 'pais' : 'capa')}</span><div class="mod-rev-o"><b>${esc(x.titulo)}</b><span>${esc(x.autor || '')}</span></div><div class="mod-rev-d"><b>${esc(t(x.tipo === 'pais' ? 'app.adm.pa_titulo' : 'app.adm.r_tipo_capa'))}</b><span>${esc(dado(x))}</span></div><time class="mod-rev-q" datetime="${esc(x.criado_em)}" title="${esc(dataHora(x.criado_em))}">${esc(haQuanto(x.criado_em))}</time><div class="mod-acoes"><button type="button" class="btn discreto" data-decidir="${esc(x.id)}:manter" aria-label="${esc(t('app.adm.r_manter_aria', { titulo: x.titulo }))}">${esc(t('app.adm.r_manter'))}</button><button type="button" class="btn sec" data-decidir="${esc(x.id)}:mudar" aria-label="${esc(t('app.adm.r_mudei_aria', { titulo: x.titulo }))}">${esc(t('app.adm.r_mudei'))}</button></div></li>`;
+export function html() {
+  const corpo = R.erro ? erroLista(t('app.adm.r_erro_carregar'), t('app.adm.r_erro_d'), 'data-rev-tentar="1"') : R.itens === null ? carregando()
+    : R.itens.length ? `<ul class="mod-rev">${R.itens.map(linha).join('')}</ul>` : vazio('revisoes', t('app.adm.r_nenhum'), t('app.adm.r_nenhum_d'));
+  return `<div class="mod">${R.aviso ? faixa(R.aviso) : ''}${corpo}</div>`;
+}
+let antes = '', ctx = [];
+export function desenharRevisoes(acesso = ctx[0], naoDono = ctx[1]) {
   const raiz = document.getElementById('revisao-raiz'); if (!raiz) return;
-  raiz.innerHTML = html();
+  const novo = html(); R.aoMudar();
+  if (novo === antes && raiz.innerHTML) return;   // a releitura de 60 s não tira o foco de quem está no teclado
+  antes = novo; raiz.innerHTML = novo;
+  for (const b of raiz.querySelectorAll('[data-rev-tentar]')) b.onclick = async () => { b.disabled = true; b.setAttribute('aria-busy', 'true'); b.textContent = t('app.adm.carregando'); antes = ''; await carregarRevisoes(acesso, naoDono); raiz.querySelector('button')?.focus(); };
   for (const b of raiz.querySelectorAll('button[data-decidir]')) b.onclick = async () => {
-    const [id, decisao] = b.dataset.decidir.split(':'); b.disabled = true;
+    const [id, decisao] = b.dataset.decidir.split(':'); for (const o of b.parentElement.querySelectorAll('button')) o.disabled = true;
     try {
       const r = await painelAdmin(acesso, { secao: 'revisao_decidir', id: Number(id), decisao }), d = (r && r.dados) || {};
-      if (d.erro && d.erro !== 'pedido') R.aviso = t('app.adm.r_erro_decidir'); else { R.aviso = t('app.adm.r_decidido'); R.itens = R.itens.filter((x) => String(x.id) !== id); }
-    } catch (e) { if (e && e.codigo === 'acao') return naoDono(); R.aviso = t('app.adm.r_erro_decidir'); }
-    desenharRevisoes(acesso, naoDono);
+      if (d.erro && d.erro !== 'pedido') R.aviso = { erro: true, texto: t('app.adm.r_erro_decidir') }; else { R.aviso = { texto: t('app.adm.r_decidido') }; R.itens = R.itens.filter((x) => String(x.id) !== id); }
+    } catch (e) { if (e && e.codigo === 'acao') return naoDono(); R.aviso = { erro: true, texto: t('app.adm.r_erro_decidir') }; }
+    antes = ''; desenharRevisoes(acesso, naoDono); raiz.querySelector('.mod-faixa')?.focus();
   };
 }
 export async function carregarRevisoes(acesso, naoDono) {
-  try { const r = await painelAdmin(acesso, { secao: 'revisoes' }); R.itens = (r && r.dados) || []; R.erro = ''; }
-  catch (e) { if (e && e.codigo === 'acao') return naoDono(); R.erro = t('app.adm.r_erro_carregar'); }
+  ctx = [acesso, naoDono];
+  try { const r = await painelAdmin(acesso, { secao: 'revisoes' }); R.itens = (r && r.dados) || []; R.erro = false; }
+  catch (e) { if (e && e.codigo === 'acao') return naoDono(); R.erro = true; }
   desenharRevisoes(acesso, naoDono);
 }

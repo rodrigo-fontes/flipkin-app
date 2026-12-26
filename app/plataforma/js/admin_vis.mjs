@@ -1,6 +1,6 @@
 // FlipKin · peças puras do painel do administrador (#652): formatação, estatística do ping e os gráficos em SVG. Sem DOM, para testar.
-import { icoSecao } from './admin_icones.mjs?v=cb3b8b8';
-import { t } from './textos.js?v=cb3b8b8';
+import { icoSecao } from './admin_icones.mjs?v=44c659a';
+import { t } from './textos.js?v=44c659a';
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export const num = (n) => (n == null || Number.isNaN(Number(n)) ? '—' : Number(n).toLocaleString('pt-BR'));
 export const pct = (a, b, casas = 0) => (b > 0 ? (100 * a / b).toFixed(casas).replace('.', ',') + '%' : '—');
@@ -13,6 +13,7 @@ export function bytes(n) {
 export const reais = (centavos) => (Number(centavos || 0) / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const FUSO = 'America/Sao_Paulo';
 export const dataHora = (iso) => (iso ? new Intl.DateTimeFormat('pt-BR', { timeZone: FUSO, day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }).format(new Date(iso)) : '—');
+export const dataDia = (iso) => (iso ? new Intl.DateTimeFormat('pt-BR', { timeZone: FUSO, day: '2-digit', month: '2-digit', year: '2-digit' }).format(new Date(iso)) : '—');
 export const diaCurto = (ymd) => { const [, m, d] = String(ymd).split('-'); return d && m ? `${d}/${m}` : '—'; };
 // "há 3 h", "há 2 dias": o quanto faz desde um instante (agora é passado para testar).
 export function haQuanto(iso, agora = Date.now()) {
@@ -85,7 +86,7 @@ export const tabelaSerie = (serie, colunas) => `<details class="tab"><summary>${
 export const csv = (linhas) => linhas.map((l) => l.map((c) => { let t = String(c ?? ''); if (/^[=+\-@\t\r]/.test(t)) t = "'" + t; return /[",\n;]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; }).join(',')).join('\n');
 // País do autor (#816): a busca de obra do catálogo comum e a troca do país por uma lista. As obras guardam o nome em português
 // (como o servidor grava, Intl pt-BR); a lista manda o código ISO, que o servidor converte e confere. Obra privada nunca vem na busca.
-const FONTE_PAIS = { get ia() { return t('app.adm.pa_f_ia'); }, get pessoa() { return t('app.adm.pa_f_pessoa'); }, get admin() { return t('app.adm.pa_f_admin'); } };
+export const FONTE_PAIS = { get ia() { return t('app.adm.pa_f_ia'); }, get pessoa() { return t('app.adm.pa_f_pessoa'); }, get admin() { return t('app.adm.pa_f_admin'); } };
 export const nomePaisPt = (c) => { try { return new Intl.DisplayNames(['pt-BR'], { type: 'region' }).of(c) || c; } catch (e) { return c; } };
 export function opcoesPais(codigos, atualNome, escolhido) {
   const ops = codigos.map((c) => [c, nomePaisPt(c)]).sort((a, b) => a[1].localeCompare(b[1], 'pt-BR'));

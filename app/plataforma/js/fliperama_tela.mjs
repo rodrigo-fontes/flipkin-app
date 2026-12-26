@@ -1,7 +1,7 @@
 // Notas, Conquistas e Retrospectiva no layout de fliperama (#1697, prévia aprovada em 14/12). Só desenha: telas.js passa
 // os dados e os pedaços visuais (h) para não haver import circular.
-import { t, num } from './textos.js?v=cb3b8b8';
-import { esc } from './ui.js?v=cb3b8b8';
+import { t, num } from './textos.js?v=44c659a';
+import { esc } from './ui.js?v=44c659a';
 
 // Notas: botão "Nova nota" no topo; cada nota é uma ficha de caderno com fita da cor do livro, título, página em pixel e o trecho serifado.
 // h: { livro(id), cor(id), nota(texto), comp(n), vazio(texto) }
