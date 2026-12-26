@@ -1,9 +1,9 @@
 // FlipKin · a Estante é da pessoa e não depende de roteiro (Issue #1434): "Adicionar livro" na própria Estante (busca, ISBN ou na mão, com autor e
 // páginas) e "Remover da biblioteca" na ficha do livro, com a confirmação do que some. Só com conta (banco). O livro adicionado aqui é avulso.
-import { t, num } from './textos.js?v=ad28798';
-import { esc } from './ui.js?v=ad28798';
-import { corDe } from './telas.js?v=ad28798';
-import * as D from './dados.js?v=ad28798';
+import { t, num } from './textos.js?v=3900b39';
+import { esc } from './ui.js?v=3900b39';
+import { corDe } from './telas.js?v=3900b39';
+import * as D from './dados.js?v=3900b39';
 
 const PAG_MAX = 20000;
 const campo = (c, rot, v, extra = '') => `<label class="campo"><span class="rot">${esc(t('app.novo.' + rot))}</span><input class="lcdin" data-campo="bib_${esc(c)}" ${extra} value="${esc(v || '')}"></label>`;
