@@ -2,10 +2,10 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link do app de hoje),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { lerVinculosWing } from './vinculos-wing.mjs?v=5780717';
-import { PAGINA_FOTO } from './exemplo.mjs?v=5780717';
-import { codigoDePais } from './paises.mjs?v=5780717';
-import { codigoDeFalha } from './falha_codigo.mjs?v=5780717';
+import { lerVinculosWing } from './vinculos-wing.mjs?v=90239b3';
+import { PAGINA_FOTO } from './exemplo.mjs?v=90239b3';
+import { codigoDePais } from './paises.mjs?v=90239b3';
+import { codigoDeFalha } from './falha_codigo.mjs?v=90239b3';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -196,7 +196,7 @@ export const desfazerCiclo = gravar('ciclo_desfazer');    // { livro, ciclo, ver
 export const moverLivro = gravar('mover');           // { livro, delta: -1 | 1 }
 export const mudarMetas = gravar('metas');            // #1818: { dia: { valor } | null, mes: { tipo, valor } | null, ano: { tipo, valor } | null } (as três de uma vez; null = sem meta) → { ok } ou { erro }
 export const mudarDesejo = gravar('desejo');         // { acao: 'adicionar', titulo } | { acao: 'tirar', livro } → { ok } ou { erro }
-// Exportar (#178): todos os dados da pessoa (LGPD), como o /exportar do bot.
+// Exportar (#178): todos os dados da pessoa (LGPD). Só o app exporta; o bot não tem /exportar.
 // Desliga a chave antiga do app na conta (#2370): { ok } ou { erro: 'sem_email' }.
 export const anularChave = (acesso, buscar = globalThis.fetch) => pedir(acesso, { acao: 'chave_anular' }, buscar).then((d) => d.resultado);
 export const exportarDados = (acesso, buscar = globalThis.fetch) => pedir(acesso, { acao: 'exportar' }, buscar).then((d) => d.exportacao);
