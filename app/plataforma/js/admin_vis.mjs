@@ -1,6 +1,6 @@
 // FlipKin · peças puras do painel do administrador (#652): formatação, estatística do ping e os gráficos em SVG. Sem DOM, para testar.
-import { icoSecao } from './admin_icones.mjs?v=0662cf7';
-import { t } from './textos.js?v=0662cf7';
+import { icoSecao } from './admin_icones.mjs?v=7eaf03b';
+import { t } from './textos.js?v=7eaf03b';
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export const num = (n) => (n == null || Number.isNaN(Number(n)) ? '—' : Number(n).toLocaleString('pt-BR'));
 export const pct = (a, b, casas = 0) => (b > 0 ? (100 * a / b).toFixed(casas).replace('.', ',') + '%' : '—');
@@ -78,7 +78,13 @@ export function funil(etapas) {
 // Retenção por turma: cada célula é a parcela da turma que leu naquela semana (null = a semana ainda não fechou). Mais forte = mais gente.
 export function coortes(lista) {
   if (!lista.length) return `<p class="fraco">${esc(t('app.adm.co_vazio'))}</p>`;
-  const cel = (x, n) => (x == null || !n ? '<td class="c fraco">·</td>' : `<td class="c" style="background:rgba(143,130,255,${(0.12 + 0.7 * x / n).toFixed(2)})">${pct(x, n)}</td>`);
+  const cel = (x, n) => {
+    if (x == null || !n) return '<td class="c fraco">·</td>';
+    const r = Math.min(1, Math.max(0, x / n));
+    return r >= 0.65
+      ? `<td class="c alta" style="background:rgba(201,194,255,${(0.78 + 0.18 * (r - 0.65) / 0.35).toFixed(2)});color:var(--noite)">${pct(x, n)}</td>`
+      : `<td class="c" style="background:rgba(143,130,255,${(0.1 + 0.45 * r / 0.65).toFixed(2)})">${pct(x, n)}</td>`;
+  };
   return `<div class="rolagem"><table class="heat"><thead><tr><th>${esc(t('app.adm.co_semana'))}</th><th class="num">${esc(t('app.adm.co_pessoas'))}</th><th class="c">${esc(t('app.adm.co_mesma'))}</th><th class="c">+1</th><th class="c">+2</th><th class="c">+3</th></tr></thead><tbody>${lista.map((c) => `<tr><td>${esc(diaCurto(c.semana))}</td><td class="num">${num(c.n)}</td>${cel(c.sem0, c.n)}${cel(c.sem1, c.n)}${cel(c.sem2, c.n)}${cel(c.sem3, c.n)}</tr>`).join('')}</tbody></table></div>`;
 }
 export const tabelaSerie = (serie, colunas) => `<details class="tab"><summary>${esc(t('app.adm.ts_ver'))}</summary><div class="rolagem"><table><thead><tr><th>${esc(t('app.adm.ts_dia'))}</th>${colunas.map(([, r]) => `<th class="num">${esc(r)}</th>`).join('')}</tr></thead><tbody>${serie.map((s) => `<tr><td>${esc(diaCurto(s.dia))}</td>${colunas.map(([k]) => `<td class="num">${num(s[k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`;
@@ -93,12 +99,15 @@ export function opcoesPais(codigos, atualNome, escolhido) {
   const sel = escolhido || (ops.find(([, n]) => n === atualNome) || [''])[0];
   return `<option value="">${esc(t('app.adm.pa_escolher'))}</option>` + ops.map(([c, n]) => `<option value="${esc(c)}"${c === sel ? ' selected' : ''}>${esc(n)}</option>`).join('');
 }
-export function paisAutorSecao({ busca = '', obras = null, escolha = {}, aviso = '', codigos = [], carregando = false } = {}) {
+export function paisAutorSecao({ busca = '', obras = null, escolha = {}, salvando = {}, aviso = '', codigos = [], carregando = false } = {}) {
   const cab = [t('app.adm.pa_h_obra'), t('app.adm.pa_h_autor'), t('app.adm.pa_h_leitores'), t('app.adm.pa_h_agora'), t('app.adm.pa_h_novo')];
-  const linhas = (obras || []).map((o) => `<tr><td><b>${esc(o.titulo || t('app.adm.pa_sem_titulo'))}</b></td><td data-rot="${esc(cab[1])}">${esc(o.autor || '—')}</td><td class="num" data-rot="${esc(cab[2])}">${num(o.leitores)}</td>
+  const linhas = (obras || []).map((o) => {
+    const salv = !!(salvando && salvando[o.obra]);
+    return `<tr${salv ? ' aria-busy="true"' : ''}><td><b>${esc(o.titulo || t('app.adm.pa_sem_titulo'))}</b></td><td data-rot="${esc(cab[1])}">${esc(o.autor || '—')}</td><td class="num" data-rot="${esc(cab[2])}">${num(o.leitores)}</td>
     <td data-rot="${esc(cab[3])}">${esc(o.pais_autor || '—')}${o.pais_autor && FONTE_PAIS[o.pais_autor_fonte] ? `<br><span class="fraco">${esc(FONTE_PAIS[o.pais_autor_fonte])}</span>` : o.pais_autor ? `<br><span class="fraco">${esc(t('app.adm.pa_planilha'))}</span>` : ''}</td>
-    <td><select data-obra="${esc(o.obra)}" aria-label="${esc(t('app.adm.pa_novo_de', { titulo: o.titulo || t('app.adm.pa_obra') }))}">${opcoesPais(codigos, o.pais_autor, escolha[o.obra])}</select></td>
-    <td class="acoes"><button class="btn sec" data-trocar="${esc(o.obra)}">${esc(t('app.adm.pa_trocar'))}</button></td></tr>`).join('');
+    <td><select data-obra="${esc(o.obra)}"${salv ? ' disabled' : ''} aria-label="${esc(t('app.adm.pa_novo_de', { titulo: o.titulo || t('app.adm.pa_obra') }))}">${opcoesPais(codigos, o.pais_autor, escolha[o.obra])}</select></td>
+    <td class="acoes"><button type="button" class="btn sec" data-trocar="${esc(o.obra)}"${salv ? ' disabled aria-busy="true"' : ''}>${esc(t(salv ? 'app.adm.salvando' : 'app.adm.pa_trocar'))}</button></td></tr>`;
+  }).join('');
   const dica = carregando ? t('app.adm.pa_buscando') : obras ? (obras.length ? '' : t('app.adm.pa_nenhuma')) : t('app.adm.pa_digite');
   return `<section><h2>${icoSecao('paises')}${esc(t('app.adm.pa_titulo'))}</h2><div class="cartao pais"><p class="fraco intro">${esc(t('app.adm.pa_intro'))}</p>
     <div class="busca"><input type="search" id="buscaObra" placeholder="${esc(t('app.adm.pa_busca'))}" maxlength="80" value="${esc(busca)}" aria-label="${esc(t('app.adm.pa_busca'))}" aria-describedby="pa-dica"></div>

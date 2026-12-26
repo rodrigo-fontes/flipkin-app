@@ -6,17 +6,17 @@
 // #2223 (termos §4 e §5a): cada denúncia mostra em qual violação dos 12 meses o remetente entraria; Ocultar avisa o remetente por e-mail e
 // é reversível (na faixa do resultado e em Ocultos, por remetente); a pausa parte sempre de um cartucho oculto.
 // Na tela larga a fila fica ao lado da denúncia escolhida; até 1100 px, uma de cada vez (D.aberta, com o botão de voltar).
-import { painelAdmin } from './banco.js?v=0662cf7';
-import { esc, dataDia } from './admin_vis.mjs?v=0662cf7';
-import { t } from './textos.js?v=0662cf7';
-import { abrirDialogo } from './admin_dialogo.mjs?v=0662cf7';
-import { CART, CART_OFF, carregando, erroLista, faixa, ico, medidor, passo, vazio } from './admin_moderacao_vis.mjs?v=0662cf7';
-import { E as ENV, abrirPausa, abrirLiberar, bloqueada, campoMotivo, carregarBloqueados, comNome, escolhido, faltaMotivo, frase, fraseEmail, pausaAte, MOTIVOS } from './admin_envio.js?v=0662cf7';
+import { painelAdmin } from './banco.js?v=7eaf03b';
+import { esc, dataDia, dataHora } from './admin_vis.mjs?v=7eaf03b';
+import { t } from './textos.js?v=7eaf03b';
+import { abrirDialogo } from './admin_dialogo.mjs?v=7eaf03b';
+import { CART, CART_OFF, carregando, erroLista, faixa, ico, medidor, passo, vazio } from './admin_moderacao_vis.mjs?v=7eaf03b';
+import { E as ENV, abrirPausa, abrirLiberar, bloqueada, campoMotivo, carregarBloqueados, comNome, escolhido, faltaMotivo, frase, fraseEmail, pausaAte, MOTIVOS } from './admin_envio.js?v=7eaf03b';
 
 export const META_DIAS = 7;
 // itens e ocultos: null = ainda não leu. sel = id da denúncia escolhida (null = a primeira); aberta = na tela estreita, a denúncia no lugar da fila.
 // aviso = { onde: 'denuncias' | 'ocultos', titulo, texto, erro?, tentar?, oferta?, desfazer?, liberar? }.
-export const D = { itens: null, ocultos: null, avisos: [], erro: false, ocultosErro: false, aviso: null, fazendo: null, acao: null, sel: null, aberta: false, aoMudar: () => {} };
+export const D = { itens: null, ocultos: null, avisos: [], erro: false, ocultosErro: false, lidoEm: null, ocultosEm: null, aviso: null, fazendo: null, acao: null, sel: null, aberta: false, aoMudar: () => {} };
 // Passo dos termos (item 5a) para a PRÓXIMA violação confirmada: 1 = ocultar e avisar; 2 = pausa de 30 dias; 3 = pausa até revisão.
 export const passoDe = (violacoes) => Math.min((Number(violacoes) || 0) + 1, 3);
 
@@ -80,23 +80,26 @@ function detalhe(x) {
 const botaoPausar = (a) => `<button type="button" class="mod-tx" data-den-pausar="${esc(a.pessoa)}" data-nome="${esc(a.nome)}" aria-label="${esc(t('app.adm.env.bloquear_aria', { nome: a.nome }))}">${esc(t('app.adm.env.bloquear'))}</button>`;
 const botaoLiberar = (a) => `<button type="button" class="mod-tx" data-den-liberar="${esc(a.pessoa)}" data-nome="${esc(a.nome)}" aria-label="${esc(t('app.adm.env.desbloquear_aria', { nome: a.nome }))}">${esc(t('app.adm.env.liberar_curto'))}</button>`;
 const botaoDesfazer = (id, nome) => `<button type="button" class="mod-tx" data-den-desfazer="${esc(id)}" aria-label="${esc(t('app.adm.den.desfazer_aria', { titulo: nome }))}">${esc(t('app.adm.den.desfazer'))}</button>`;
+const botaoTentar = (onde) => `<button type="button" class="mod-tx" data-mod-tentar="${esc(onde)}">${esc(t('app.adm.p_tentar'))}</button>`;
+const avisoRecarga = (onde, em) => faixa({ erro: true, texto: em ? t('app.adm.mod.recarga_hora', { hora: dataHora(em) }) : t('app.adm.mod.recarga_erro'), botoes: botaoTentar(onde) });
 
 // O resultado da última ação, no alto da subaba onde ela aconteceu. Depois de Ocultar, traz Desfazer e Pausar envios (a pausa abre com o
 // passo dos termos e o que ele permite), a menos que os envios já estejam pausados.
 function aviso(onde) {
   const a = D.aviso; if (!a || a.onde !== onde) return '';
   if (a.erro) return faixa({ erro: true, texto: a.texto, botoes: a.tentar ? `<button type="button" class="mod-tx" data-den="${esc(a.tentar)}">${esc(t('app.adm.p_tentar'))}</button>` : '' });
-  const botoes = (a.desfazer ? botaoDesfazer(a.desfazer.id, a.desfazer.cartucho) : '') + (a.oferta && !bloqueada(a.oferta.pessoa) ? botaoPausar(a.oferta) : '') + (a.liberar && bloqueada(a.liberar.pessoa) ? botaoLiberar(a.liberar) : '');
+  const botoes = (a.reler ? botaoTentar(onde) : '') + (a.desfazer ? botaoDesfazer(a.desfazer.id, a.desfazer.cartucho) : '') + (a.oferta && !bloqueada(a.oferta.pessoa) ? botaoPausar(a.oferta) : '') + (a.liberar && bloqueada(a.liberar.pessoa) ? botaoLiberar(a.liberar) : '');
   return faixa({ titulo: a.titulo, texto: a.texto, botoes });
 }
 const irPara = (sub, chave) => `<button type="button" class="btn sec" data-mod-ir="${esc(sub)}">${esc(t(chave))}</button>`;
 
 export function htmlDenuncias() {
   const x = escolhida();
-  const corpo = D.erro ? erroLista(t('app.adm.den.erro_t'), t('app.adm.den.erro_d'), 'data-mod-tentar="denuncias"')
+  const recarga = D.erro && D.itens !== null ? avisoRecarga('denuncias', D.lidoEm) : '';
+  const corpo = D.erro && D.itens === null ? erroLista(t('app.adm.den.erro_t'), t('app.adm.den.erro_d'), 'data-mod-tentar="denuncias"')
     : D.itens === null ? carregando() : x ? `<div class="mod-md">${fila(x)}${detalhe(x)}</div>`
     : vazio('denuncias', t('app.adm.den.nenhuma'), t('app.adm.den.nenhuma_d', { dias: META_DIAS }), D.ocultos && D.ocultos.length ? irPara('ocultos', 'app.adm.den.ver_ocultos') : '');
-  return `<div class="mod">${aviso('denuncias')}${corpo}</div>`;
+  return `<div class="mod${D.aberta && x ? ' ver-det' : ''}">${aviso('denuncias')}${recarga}${corpo}</div>`;
 }
 
 function grupo(g) {
@@ -117,11 +120,12 @@ function avisosPendentes() {
 }
 export function htmlOcultos() {
   const abertas = D.itens && !D.erro ? D.itens.length : 0;
-  const corpo = D.ocultosErro ? erroLista(t('app.adm.den.ocultos_erro_t'), t('app.adm.den.ocultos_erro_d') + (D.itens && !D.erro ? ' ' + t('app.adm.den.ocultos_erro_d2') : ''), 'data-mod-tentar="ocultos"')
+  const recarga = D.ocultosErro && D.ocultos !== null ? avisoRecarga('ocultos', D.ocultosEm) : '';
+  const corpo = D.ocultosErro && D.ocultos === null ? erroLista(t('app.adm.den.ocultos_erro_t'), t('app.adm.den.ocultos_erro_d') + (D.itens && !D.erro ? ' ' + t('app.adm.den.ocultos_erro_d2') : ''), 'data-mod-tentar="ocultos"')
     : D.ocultos === null ? carregando()
     : D.ocultos.length ? `<div class="mod-rems">${porRemetente(D.ocultos).map(grupo).join('')}</div>`
     : vazio('ocultos', t('app.adm.den.ocultos_nenhum'), t('app.adm.den.ocultos_nenhum_d'), abertas ? irPara('denuncias', abertas === 1 ? 'app.adm.den.ver_aberta' : 'app.adm.den.ver_abertas') : '');
-  return `<div class="mod">${aviso('ocultos')}${avisosPendentes()}${corpo}</div>`;
+  return `<div class="mod">${aviso('ocultos')}${recarga}${avisosPendentes()}${corpo}</div>`;
 }
 
 // Resultado de uma decisão: devolve o aviso a mostrar e se a denúncia sai da fila.
@@ -142,22 +146,35 @@ export function efeitoDoDesfazer(x, d) {
 const FOCO_AVISO = { denuncias: '#denuncias-raiz [tabindex="-1"]', ocultos: '#ocultos-raiz [tabindex="-1"]' };
 let ctx = { acesso: null, naoDono: () => {} };
 const html = {};
+function seletorFoco(raiz) {
+  const el = typeof document !== 'undefined' && document.activeElement;
+  if (!el || !raiz || typeof raiz.contains !== 'function' || !raiz.contains(el)) return null;
+  for (const a of ['data-den-ver', 'data-den', 'data-den-pedir', 'data-den-voltar', 'data-den-desfazer', 'data-den-pausar', 'data-den-liberar', 'data-aviso-reenviar', 'data-mod-tentar', 'data-mod-ir']) {
+    if (el.hasAttribute && el.hasAttribute(a)) return `[${a}="${String(el.getAttribute(a)).replace(/["\\]/g, '\\$&')}"]`;
+  }
+  return null;
+}
 // Só troca o que mudou: a releitura de 60 s não fecha o conteúdo aberto nem tira o foco de quem está no teclado.
 function pintar(id, novo) {
   const raiz = document.getElementById(id); if (!raiz || (html[id] === novo && raiz.innerHTML)) return null;
-  html[id] = novo; raiz.innerHTML = novo; return raiz;
+  const foco = seletorFoco(raiz);
+  html[id] = novo; raiz.innerHTML = novo;
+  return { raiz, foco };
 }
 export function desenharDenuncias() {
-  for (const [id, h] of [['denuncias-raiz', htmlDenuncias()], ['ocultos-raiz', htmlOcultos()]]) { const raiz = pintar(id, h); if (raiz) ligar(raiz, id === 'ocultos-raiz' ? 'ocultos' : 'denuncias'); }
+  for (const [id, h] of [['denuncias-raiz', htmlDenuncias()], ['ocultos-raiz', htmlOcultos()]]) {
+    const p = pintar(id, h);
+    if (p) { ligar(p.raiz, id === 'ocultos-raiz' ? 'ocultos' : 'denuncias'); if (p.foco) p.raiz.querySelector(p.foco)?.focus({ preventScroll: true }); }
+  }
   D.aoMudar();
 }
 const concluir = (onde) => (av) => { D.aviso = { ...av, onde }; desenharDenuncias(); ENV.aoMudar(); return FOCO_AVISO[onde]; };
 
 function ligar(raiz, onde) {
   const cada = (sel, f) => { for (const b of raiz.querySelectorAll(sel)) b.onclick = () => f(b); };
-  cada('[data-mod-tentar]', async (b) => { b.disabled = true; b.setAttribute('aria-busy', 'true'); b.textContent = t('app.adm.carregando'); html[raiz.id] = ''; await carregarDenuncias(ctx.acesso, ctx.naoDono); raiz.querySelector('button')?.focus(); });
+  cada('[data-mod-tentar]', async (b) => { b.disabled = true; b.setAttribute('aria-busy', 'true'); b.textContent = t('app.adm.carregando'); html[raiz.id] = ''; await carregarDenuncias(ctx.acesso, ctx.naoDono); if (!D.erro && !D.ocultosErro && D.aviso && D.aviso.reler) { D.aviso = { ...D.aviso, texto: D.aviso.textoOk || D.aviso.texto, reler: false }; desenharDenuncias(); } raiz.querySelector('button')?.focus(); });
   cada('[data-den-ver]', (b) => ver(b.dataset.denVer));
-  cada('[data-den-voltar]', () => { const x = escolhida(); D.aberta = false; desenharDenuncias(); if (x) raiz.querySelector(`[data-den-ver="${x.id}"]`)?.focus(); });
+  cada('[data-den-voltar]', () => { const x = escolhida(); if (x) D.sel = x.id; D.aberta = false; desenharDenuncias(); if (x) raiz.querySelector(`[data-den-ver="${String(x.id).replace(/["\\]/g, '\\$&')}"]`)?.focus(); });
   cada('[data-den-pausar]', (b) => abrirPausa({ pessoa: b.dataset.denPausar, nome: b.dataset.nome, n: violacoesDe(b.dataset.denPausar), volta: `#${raiz.id} [data-den-pausar="${b.dataset.denPausar}"]` }, { ...ctx, aoFim: concluir(onde) }));
   cada('[data-den-liberar]', (b) => abrirLiberar({ pessoa: b.dataset.denLiberar, nome: b.dataset.nome, volta: `#${raiz.id} [data-den-liberar="${b.dataset.denLiberar}"]` }, { ...ctx, aoFim: concluir(onde) }));
   cada('[data-den-pedir]', (b) => pedirOcultar(D.itens.find((i) => String(i.id) === b.dataset.denPedir)));
@@ -195,11 +212,24 @@ function pedirDesfazer(x, onde) {
 // Chama o servidor e relê as listas (Ocultar encerra outras do mesmo cartucho e entra em Ocultos). Devolve o que o diálogo espera.
 async function decidir(corpo, efeito, onde) {
   let r;
-  try { r = await painelAdmin(ctx.acesso, corpo); } catch (e) { if (e && e.codigo === 'acao') { ctx.naoDono(); return null; } return { erro: t('app.adm.den.erro_decidir') }; }
+  try { r = await painelAdmin(ctx.acesso, corpo); } catch (e) { if (e && (e.codigo === 'acao' || e.status === 403)) { ctx.naoDono(); return null; } return { erro: t('app.adm.den.erro_decidir') }; }
   const av = efeito(r && r.dados);
   if (av.erro) return { erro: av.texto };
-  if (corpo.secao === 'denuncia_decidir' && corpo.decisao !== 'analisar') { D.sel = proxima(corpo.id); D.aberta = false; }   // a próxima da fila já abre
-  D.aviso = { ...av, onde }; await carregarDenuncias(ctx.acesso, ctx.naoDono);
+  if (corpo.secao === 'denuncia_decidir') {
+    if (corpo.decisao === 'analisar') { const it = (D.itens || []).find((i) => i.id === corpo.id); if (it) it.em_analise = true; }
+    else { D.sel = proxima(corpo.id); D.aberta = false; if (D.itens) D.itens = D.itens.filter((i) => i.id !== corpo.id); }   // a próxima da fila já abre
+  } else if (corpo.secao === 'denuncia_reverter' && D.ocultos) {
+    D.ocultos = D.ocultos.filter((i) => i.id !== corpo.id);
+  } else if (corpo.secao === 'aviso_reenviar' && r?.dados?.ok && ['enviado', 'simulado'].includes(r.dados.email)) {
+    D.avisos = D.avisos.filter((i) => String(i.id) !== String(corpo.aviso));
+  }
+  D.aviso = { ...av, onde };
+  await carregarDenuncias(ctx.acesso, ctx.naoDono);
+  if (D.erro || D.ocultosErro) {
+    const temBannerLocal = onde === 'denuncias' ? D.erro && D.itens !== null : D.ocultosErro && D.ocultos !== null;
+    D.aviso = { ...av, textoOk: av.texto, texto: `${av.texto} ${t('app.adm.mod.recarga_pos_acao')}`, reler: !temBannerLocal, onde };
+    desenharDenuncias();
+  }
   return { foco: FOCO_AVISO[onde] };
 }
 // Manter no ar e Ocultar enquanto analiso valem no toque: os dois se desfazem na própria denúncia ou não mudam nada para quem enviou.
@@ -227,14 +257,20 @@ export function pausarDePessoas(pessoa, nome, volta, op) {
   abrirPausa({ pessoa, nome, n: violacoesDe(pessoa), volta }, op);
 }
 
-// A fila aberta e os ocultos (com as pausas em vigor) são lidos em separado: se um falhar, o outro segue.
+// A fila aberta e os ocultos (com as pausas em vigor) são lidos em separado: se um falhar, o outro segue mantendo a última carga válida (#2502).
 export async function carregarDenuncias(acesso, naoDono) {
   ctx = { acesso, naoDono };
   const dados = async (secao) => { const r = await painelAdmin(acesso, { secao }); return Array.isArray(r && r.dados) ? r.dados : []; };
   const [f, o, a] = await Promise.allSettled([dados('denuncias'), Promise.all([dados('ocultos'), carregarBloqueados(acesso)]).then((x) => x[0]), dados('avisos')]);
-  if ([f, o, a].some((x) => x.status === 'rejected' && x.reason && x.reason.codigo === 'acao')) return naoDono();
-  D.erro = f.status === 'rejected'; if (!D.erro) { D.itens = f.value; if (!D.itens.some((x) => x.id === D.sel)) D.aberta = false; }
-  D.ocultosErro = o.status === 'rejected'; if (!D.ocultosErro) D.ocultos = o.value;
-  if (a.status === 'fulfilled') D.avisos = a.value;   // se só esta falhar, fica a lista anterior até a próxima leitura
+  if ([f, o, a].some((x) => x.status === 'rejected' && x.reason && (x.reason.codigo === 'acao' || x.reason.status === 403))) return naoDono();
+  D.erro = f.status === 'rejected';
+  if (!D.erro) {
+    D.itens = f.value; D.lidoEm = new Date().toISOString();
+    if (!D.itens.some((x) => x.id === D.sel)) { D.aberta = false; D.sel = (escolhida() || {}).id ?? null; }
+  }
+  D.ocultosErro = o.status === 'rejected' || a.status === 'rejected';
+  if (o.status === 'fulfilled') D.ocultos = o.value;
+  if (a.status === 'fulfilled') D.avisos = a.value;
+  if (!D.ocultosErro) D.ocultosEm = new Date().toISOString();
   desenharDenuncias();
 }

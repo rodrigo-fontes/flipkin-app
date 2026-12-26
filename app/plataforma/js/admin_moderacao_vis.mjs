@@ -1,6 +1,6 @@
 // FlipKin · peças de desenho da aba Moderação do Painel (#2223): cartucho, ícones, medidor, faixa de resultado e listas vazias. Sem DOM, para testar.
-import { esc } from './admin_vis.mjs?v=0662cf7';
-import { t } from './textos.js?v=0662cf7';
+import { esc } from './admin_vis.mjs?v=7eaf03b';
+import { t } from './textos.js?v=7eaf03b';
 
 export const CART = '<svg class="mod-cart" viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1 0h10v12H1zM3 1v1h6V1zM2 4v6h8V4zM3 5h6v1H3zM3 7h4v1H3z"/></svg>';
 // Contorno tracejado: a cópia do cartucho já foi removida.

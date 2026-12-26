@@ -2,11 +2,11 @@
 // A pessoa continua entrando, vendo, exportando e apagando os dados. Os diálogos são de admin_dialogo.mjs.
 // #2223 (termos, item 5a): a pausa tem prazo (30 dias, acaba sozinha, ou até revisão) e o servidor avisa a pessoa por e-mail;
 // o resultado do envio (dados.email) aparece no aviso, para o dono avisar por outro caminho se o e-mail não saiu.
-import { painelAdmin } from './banco.js?v=0662cf7';
-import { esc, dataDia } from './admin_vis.mjs?v=0662cf7';
-import { t } from './textos.js?v=0662cf7';
-import { abrirDialogo } from './admin_dialogo.mjs?v=0662cf7';
-import { faixa, passo } from './admin_moderacao_vis.mjs?v=0662cf7';
+import { painelAdmin } from './banco.js?v=7eaf03b';
+import { esc, dataDia } from './admin_vis.mjs?v=7eaf03b';
+import { t } from './textos.js?v=7eaf03b';
+import { abrirDialogo } from './admin_dialogo.mjs?v=7eaf03b';
+import { faixa, passo } from './admin_moderacao_vis.mjs?v=7eaf03b';
 
 export const TETO_NOTA = 280;
 export const E = { bloqueados: {}, aviso: null, aoMudar: () => {} };
@@ -33,16 +33,17 @@ export const violacao = (n) => (n >= 1 && n <= 3 ? t('app.adm.mod.violacao_' + n
 export const pausaAte = (b) => (b.ate ? t('app.adm.env.pausado_ate', { data: dataDia(b.ate) }) : t('app.adm.env.pausado_revisao'));
 
 // Selo e botão que entram na célula da pessoa na tabela de Pessoas.
-export function celula(x) {
-  const b = E.bloqueados[x.id], nome = nomeDe(x);
+export function celula(x, desabilitado = false) {
+  const b = E.bloqueados[x.id], nome = nomeDe(x), dis = desabilitado ? ' disabled' : '';
   const selo = b ? `<br><span class="chip">${esc(pausaAte(b))}</span>` : '';
   const botao = b
-    ? `<button type="button" class="btn discreto" data-env-desbloquear="${esc(x.id)}" aria-label="${esc(t('app.adm.env.desbloquear_aria', { nome }))}">${esc(t('app.adm.env.desbloquear'))}</button>`
-    : `<button type="button" class="btn discreto" data-env-bloquear="${esc(x.id)}" aria-label="${esc(t('app.adm.env.bloquear_aria', { nome }))}">${esc(t('app.adm.env.bloquear'))}</button>`;
+    ? `<button type="button" class="btn discreto" data-env-desbloquear="${esc(x.id)}"${dis} aria-label="${esc(t('app.adm.env.desbloquear_aria', { nome }))}">${esc(t('app.adm.env.desbloquear'))}</button>`
+    : `<button type="button" class="btn discreto" data-env-bloquear="${esc(x.id)}"${dis} aria-label="${esc(t('app.adm.env.bloquear_aria', { nome }))}">${esc(t('app.adm.env.bloquear'))}</button>`;
   return `${selo}<br>${botao}`;
 }
 // O resultado da pausa pedida em Pessoas (na aba Moderação ele aparece no alto da subaba).
-export const htmlAviso = () => (E.aviso ? faixa(E.aviso) : '');
+const botaoReler = () => `<button type="button" class="mod-tx" data-env-reler="1">${esc(t('app.adm.p_tentar'))}</button>`;
+export const htmlAviso = () => (E.aviso ? faixa({ ...E.aviso, botoes: E.aviso.reler ? botaoReler() : '' }) : '');
 
 const radio = (grupo, valor, rotulo, sub = '') => `<label class="op"><input type="radio" name="${esc(grupo)}" value="${esc(valor)}"><span><b>${esc(rotulo)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span></label>`;
 // Sem caso grave, a pausa da segunda violação é sempre de 30 dias.
@@ -88,12 +89,18 @@ export async function carregarBloqueados(acesso) {
 // Chama o servidor pelo diálogo. aoFim(aviso, pessoa) guarda o resultado e redesenha; devolve o seletor que recebe o foco.
 async function mandar(corpo, modo, a, { acesso, naoDono, aoFim }) {
   let r;
-  try { r = await painelAdmin(acesso, corpo); } catch (e) { if (e && e.codigo === 'acao') { naoDono(); return null; } return { erro: t('app.adm.env.erro') }; }
+  try { r = await painelAdmin(acesso, corpo); } catch (e) { if (e && (e.codigo === 'acao' || e.status === 403)) { naoDono(); return null; } return { erro: t('app.adm.env.erro') }; }
   const ef = efeito(modo, a.nome, r && r.dados);
   if (!ef.mudou) return { erro: ef.aviso.texto };
-  // A mudança já valeu: se só a releitura falhar, a marca é ajustada aqui e a próxima leitura confirma.
-  try { await carregarBloqueados(acesso); } catch { if (modo === 'bloquear') E.bloqueados[a.pessoa] = { pessoa: a.pessoa, ate: (r.dados && r.dados.ate) || null }; else delete E.bloqueados[a.pessoa]; }
-  return { foco: aoFim(ef.aviso, a.pessoa) };
+  // A mudança já valeu: se só a releitura falhar, a marca é ajustada aqui, confirma a decisão e oferece nova leitura (#2502).
+  let reler = false;
+  try { await carregarBloqueados(acesso); } catch (e) {
+    if (e && (e.codigo === 'acao' || e.status === 403)) { naoDono(); return null; }
+    reler = true;
+    if (modo === 'bloquear') E.bloqueados[a.pessoa] = { pessoa: a.pessoa, ate: (r.dados && r.dados.ate) || null }; else delete E.bloqueados[a.pessoa];
+  }
+  const av = reler ? { ...ef.aviso, textoOk: ef.aviso.texto, texto: `${ef.aviso.texto} ${t('app.adm.mod.recarga_pos_acao')}`, reler: true } : ef.aviso;
+  return { foco: aoFim(av, a.pessoa) };
 }
 // a = { pessoa, nome, n (violações em 12 meses), volta }
 export function abrirPausa(a, ctx) {

@@ -1,29 +1,29 @@
 // FlipKin · painel do administrador (#652). Página só do dono: o servidor confere o e-mail (ação `admin`); aqui só desenha.
 // Usa a mesma sessão do app (entrar no app primeiro). Atualiza sozinho: ping a cada 10 s, o painel a cada 60 s.
-import { icoSecao, icoSeta } from './admin_icones.mjs?v=0662cf7';
-import * as C from './conta.js?v=0662cf7';
-import { painelAdmin, convitesAdmin, BANCOS } from './banco.js?v=0662cf7';
-import { carregarTextos, t, linguaAtual } from './textos.js?v=0662cf7';
-import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=0662cf7';
-import { dataCurta } from './convites_vis.mjs?v=0662cf7';
-import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS, grupo, kpi, kpiEstado, listaBarras } from './admin_vis.mjs?v=0662cf7';
-import { CODIGOS_PAIS } from './paises.mjs?v=0662cf7';
-import { TELAS } from './ajuda.mjs?v=0662cf7';
-import { carregarModeracao, ligarModeracao } from './admin_moderacao.js?v=0662cf7';
-import { pausarDePessoas } from './admin_denuncias.js?v=0662cf7';
-import { fecharDialogo } from './admin_dialogo.mjs?v=0662cf7';
-import { E as ENV, celula as celulaEnvio, abrirLiberar, htmlAviso as avisoEnvio, nomeDe } from './admin_envio.js?v=0662cf7';
-import { usoActions } from './admin_actions.mjs?v=0662cf7';
-import { logoHtml } from '../marca/logo.mjs?v=0662cf7';
-import { secaoMarcaAdmin, copiarTexto } from './admin_presskit.mjs?v=0662cf7';
-import { montarEstudioERelease } from './admin_estudio.mjs?v=0662cf7';
+import { icoSecao, icoSeta } from './admin_icones.mjs?v=7eaf03b';
+import * as C from './conta.js?v=7eaf03b';
+import { painelAdmin, convitesAdmin, BANCOS } from './banco.js?v=7eaf03b';
+import { carregarTextos, t, linguaAtual } from './textos.js?v=7eaf03b';
+import { secaoConvites, secaoFila, EMAIL_OK, POR_PAGINA_CONVITES } from './convites_vis.mjs?v=7eaf03b';
+import { dataCurta } from './convites_vis.mjs?v=7eaf03b';
+import { esc, num, pct, bytes, reais, dataHora, haQuanto, estatPing, estadoPing, ROTULO_ESTADO, barras, linha, hbarras, funil, coortes, tabelaSerie, csv, paisAutorSecao, nomePaisPt, AVISO_PAIS, grupo, kpi, kpiEstado, listaBarras } from './admin_vis.mjs?v=7eaf03b';
+import { CODIGOS_PAIS } from './paises.mjs?v=7eaf03b';
+import { TELAS } from './ajuda.mjs?v=7eaf03b';
+import { carregarModeracao, ligarModeracao } from './admin_moderacao.js?v=7eaf03b';
+import { pausarDePessoas } from './admin_denuncias.js?v=7eaf03b';
+import { fecharDialogo } from './admin_dialogo.mjs?v=7eaf03b';
+import { E as ENV, celula as celulaEnvio, abrirLiberar, htmlAviso as avisoEnvio, nomeDe } from './admin_envio.js?v=7eaf03b';
+import { usoActions } from './admin_actions.mjs?v=7eaf03b';
+import { logoHtml } from '../marca/logo.mjs?v=7eaf03b';
+import { secaoMarcaAdmin, copiarTexto } from './admin_presskit.mjs?v=7eaf03b';
+import { montarEstudioERelease } from './admin_estudio.mjs?v=7eaf03b';
 
 const $ = (s) => document.querySelector(s);
 $('#marca-logo').innerHTML = logoHtml('sem_lema', { lado: true });   // a mesma logo do app (#1066): nome inclinado e quatro barras
 const acesso = C.lerSessao();   // só a sessão do login: a chave antiga do app não abre o painel (#2370)
 if (acesso && acesso.sessao) acesso.renovar = () => C.renovar(acesso);
-const estado = { pessoasAberta: false, trintaAberto: false, painel: null, gasto: null, pings: [], servidorMs: [], redeMs: [], authMs: [], pessoas: null, pessoasErro: false, busca: '', pag: 0, erro: null,
-  pais: { busca: '', obras: null, escolha: {}, aviso: '', carregando: false } };   // país do autor (#816)
+const estado = { pessoasAberta: false, trintaAberto: false, painel: null, gasto: null, pings: [], servidorMs: [], redeMs: [], authMs: [], pessoas: null, pessoasErro: false, pessoasCarregando: false, pessoasPendente: false, pessoasSeq: 0, busca: '', pag: 0, erro: null,
+  pais: { busca: '', obras: null, escolha: {}, salvando: {}, aviso: '', carregando: false } };   // país do autor (#816)
 const POR_PAGINA = 25;
 const cv = { itens: [], total: 0, carregando: true, erro: false, semPermissao: false, email: '', nome: '', enviando: false, confirmar: false, msg: null, dialogo: null, agindoId: null, ajuda: false };   // convites (#1048)
 const fl = { itens: [], total: 0, carregando: true, erro: false, agindoId: null, msg: null };   // fila do beta (#1254)
@@ -102,8 +102,9 @@ function hoje() {   // só junta o que já existe: fila, convites, cadastros de 
 }
 function desenharHoje() { const e = $('#hoje-raiz'); if (e) e.innerHTML = hoje(); }
 function pessoas() {
-  const d = estado.pessoas, total = d ? d.total : 0, de = total ? estado.pag * POR_PAGINA + 1 : 0, ate = Math.min(total, (estado.pag + 1) * POR_PAGINA);
-  const linhas = (d ? d.itens : []).map((x) => `<tr><td><b>${esc(x.nome || t('app.adm.p_sem_nome'))}</b>${x.apelido ? `<br><span class="fraco">@${esc(x.apelido)}</span>` : ''}${celulaEnvio(x)}</td><td>${esc(x.email || '—')}<br><span class="fraco">${esc(x.provedor || '')}</span></td>
+  const d = estado.pessoas, ocupado = !!(estado.pessoasCarregando || estado.pessoasPendente);
+  const total = d ? d.total : 0, de = total ? estado.pag * POR_PAGINA + 1 : 0, ate = Math.min(total, (estado.pag + 1) * POR_PAGINA);
+  const linhas = (d ? d.itens : []).map((x) => `<tr><td><b>${esc(x.nome || t('app.adm.p_sem_nome'))}</b>${x.apelido ? `<br><span class="fraco">@${esc(x.apelido)}</span>` : ''}${celulaEnvio(x, ocupado)}</td><td>${esc(x.email || '—')}<br><span class="fraco">${esc(x.provedor || '')}</span></td>
     <td>${esc(dataHora(x.criado_em))}<br><span class="fraco">${esc(haQuanto(x.criado_em))}</span></td><td>${esc(dataHora(x.ultimo_acesso))}<br><span class="fraco">${esc(haQuanto(x.ultimo_acesso))}</span></td>
     <td><span class="chip">${esc(String(x.lingua || '').toUpperCase())}</span></td><td class="num">${num(x.livros)}</td><td class="num">${num(x.roteiros)}</td><td class="num">${num(x.leituras)}</td><td>${esc(x.ultima_leitura ? String(x.ultima_leitura).replace(/^\d\d(\d\d)-(\d\d)-(\d\d).*/, '$3/$2/$1') : '—')}</td><td>${x.telegram ? esc(t('app.adm.p_sim')) : '—'}</td></tr>`).join('');
   const aberta = estado.pessoasAberta;
@@ -112,9 +113,20 @@ function pessoas() {
   const corpo = estado.pessoasErro
     ? `<div class="aviso erro" role="alert"><p>${esc(t('app.adm.p_erro'))}</p><button type="button" class="btn" id="pessoas-tentar">${esc(t('app.adm.p_tentar'))}</button></div>`
     : `<div class="rolagem"><table><thead><tr>${['pessoa', 'email', 'cadastro', 'acesso', 'lingua', 'livros', 'roteiros', 'leituras', 'ultima', 'telegram'].map((k) => `<th${['livros', 'roteiros', 'leituras'].includes(k) ? ' class="num"' : ''}>${esc(t('app.adm.p_h_' + k))}</th>`).join('')}</tr></thead>
-    <tbody>${linhas || `<tr><td colspan="10" class="fraco">${esc(d ? t('app.adm.p_ninguem') : t('app.adm.carregando'))}</td></tr>`}</tbody></table></div>
-    <div class="pag"><span class="fraco">${total ? esc(t('app.adm.p_faixa', { de: num(de), ate: num(ate), total: num(total) })) : ''}</span><button class="btn discreto" id="ant" ${estado.pag ? '' : 'disabled'}>${esc(t('app.adm.p_ant'))}</button><button class="btn discreto" id="prox" ${ate < total ? '' : 'disabled'}>${esc(t('app.adm.p_prox'))}</button></div>`;
-  return `<section id="pessoas-sec">${cab}<div class="cartao" id="pessoas-lista"><div class="busca"><input type="search" id="busca" placeholder="${esc(t('app.adm.p_busca'))}" value="${esc(estado.busca)}" aria-label="${esc(t('app.adm.p_busca_aria'))}"><button class="btn sec" id="baixar">${esc(t('app.adm.p_baixar'))}</button></div>${corpo}</div></section>`;
+    <tbody>${linhas || `<tr><td colspan="10" class="fraco">${esc(d && !ocupado ? t('app.adm.p_ninguem') : t('app.adm.carregando'))}</td></tr>`}</tbody></table></div>
+    <div class="pag"><span class="fraco">${total ? esc(t('app.adm.p_faixa', { de: num(de), ate: num(ate), total: num(total) })) : ''}</span><button class="btn discreto" id="ant" ${estado.pag && !ocupado ? '' : 'disabled'}>${esc(t('app.adm.p_ant'))}</button><button class="btn discreto" id="prox" ${ate < total && !ocupado ? '' : 'disabled'}>${esc(t('app.adm.p_prox'))}</button></div>`;
+  return `<section id="pessoas-sec">${cab}<div class="cartao" id="pessoas-lista"${ocupado ? ' aria-busy="true"' : ''}><div class="busca"><input type="search" id="busca" placeholder="${esc(t('app.adm.p_busca'))}" value="${esc(estado.busca)}" aria-label="${esc(t('app.adm.p_busca_aria'))}"><button class="btn sec" id="baixar"${!d || ocupado || estado.pessoasErro ? ' disabled' : ''}>${esc(t('app.adm.p_baixar'))}</button></div>${corpo}</div></section>`;
+}
+function pintarAvisoEnvio() {
+  const e = $('#envio-raiz'); if (!e) return;
+  e.innerHTML = avisoEnvio();
+  const btn = e.querySelector('[data-env-reler]');
+  if (btn) btn.onclick = async () => {
+    btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.textContent = t('app.adm.carregando');
+    const ok = await recarregarFilasModeracao();
+    if (ok && ENV.aviso) ENV.aviso = { ...ENV.aviso, texto: ENV.aviso.textoOk || ENV.aviso.texto, reler: false };
+    pintarAvisoEnvio();
+  };
 }
 function desenhar() {
   if (parou) return;   // acesso recusado: resposta que chega depois não redesenha (#2489)
@@ -132,16 +144,24 @@ function desenhar() {
   desenharSaude();
   if (foco === 'trinta-abrir') $('#trinta-abrir')?.focus();
   if (foco === 'busca' || foco === 'buscaObra') { const b = $('#' + foco); b.focus(); try { b.setSelectionRange(pos, pos); } catch (e) { /* campo sem seleção de texto: segue sem posicionar o cursor */ } }
-  if ($('#busca')) { $('#busca').oninput = (e) => { clearTimeout(desenhar.t); desenhar.t = setTimeout(() => { estado.busca = e.target.value; estado.pag = 0; carregarPessoas(); }, 300); }; }
-  if ($('#ant')) $('#ant').onclick = () => { estado.pag = Math.max(0, estado.pag - 1); carregarPessoas(); };
-  if ($('#prox')) $('#prox').onclick = () => { estado.pag += 1; carregarPessoas(); };
+  if ($('#busca')) {
+    $('#busca').oninput = (e) => {
+      estado.busca = e.target.value; estado.pag = 0;
+      estado.pessoasSeq = (estado.pessoasSeq || 0) + 1; estado.pessoasCarregando = false; estado.pessoasPendente = true;
+      const lista = $('#pessoas-lista'); if (lista) { lista.setAttribute('aria-busy', 'true'); for (const b of lista.querySelectorAll('#baixar,#ant,#prox,[data-env-bloquear],[data-env-desbloquear]')) b.disabled = true; }
+      clearTimeout(desenhar.t); desenhar.t = setTimeout(() => carregarPessoas(), 300);
+    };
+  }
+  if ($('#ant')) $('#ant').onclick = () => { if (estado.pessoasCarregando || estado.pessoasPendente) return; estado.pag = Math.max(0, estado.pag - 1); carregarPessoas(); };
+  if ($('#prox')) $('#prox').onclick = () => { if (estado.pessoasCarregando || estado.pessoasPendente) return; estado.pag += 1; carregarPessoas(); };
   if ($('#baixar')) $('#baixar').onclick = baixar;
   if ($('#pessoas-tentar')) $('#pessoas-tentar').onclick = () => carregarPessoas();
   if ($('#painel-tentar')) $('#painel-tentar').onclick = () => carregarPainel();
   for (const b of document.querySelectorAll('#pessoas-lista [data-env-bloquear],#pessoas-lista [data-env-desbloquear]')) b.onclick = () => {
+    if (estado.pessoasCarregando || estado.pessoasPendente) return;
     const id = b.dataset.envBloquear || b.dataset.envDesbloquear, x = ((estado.pessoas && estado.pessoas.itens) || []).find((i) => i.id === id); if (!x) return;
     const pausar = !!b.dataset.envBloquear, volta = `#pessoas-lista [data-env-${pausar ? 'bloquear' : 'desbloquear'}="${CSS.escape(id)}"]`;
-    const op = { acesso, naoDono, aoFim: (av) => { ENV.aviso = av; const e = $('#envio-raiz'); if (e) e.innerHTML = avisoEnvio(); desenhar(); return '#envio-raiz .mod-faixa'; } };
+    const op = { acesso, naoDono, aoFim: (av) => { ENV.aviso = av; pintarAvisoEnvio(); desenhar(); return '#envio-raiz .mod-faixa'; } };
     if (pausar) pausarDePessoas(id, nomeDe(x), volta, op); else abrirLiberar({ pessoa: id, nome: nomeDe(x), volta }, op);
   };
   if ($('#buscaObra')) $('#buscaObra').oninput = (e) => { clearTimeout(buscarObras.t); buscarObras.t = setTimeout(() => { estado.pais.busca = e.target.value; buscarObras(); }, 350); };
@@ -158,9 +178,12 @@ async function buscarObras() {
   ps.carregando = false; desenhar();
 }
 async function trocarPais(obra) {
-  const ps = estado.pais, pais = ps.escolha[obra] || (document.querySelector(`select[data-obra="${obra}"]`) || {}).value;
+  const ps = estado.pais;
+  if (ps.salvando && ps.salvando[obra]) return;
+  const pais = ps.escolha[obra] || (document.querySelector(`select[data-obra="${obra}"]`) || {}).value;
   const o = (ps.obras || []).find((x) => x.obra === obra);
   if (!/^[A-Z]{2}$/.test(pais || '')) { ps.aviso = AVISO_PAIS.pais; return desenhar(); }
+  ps.salvando = { ...(ps.salvando || {}), [obra]: true }; desenhar();
   try {
     const r = await chamar({ secao: 'pais_autor', obra, pais }), d = (r && r.dados) || {};
     if (d.erro) ps.aviso = AVISO_PAIS[d.erro] || t('app.adm.pa_erro_trocar');
@@ -170,7 +193,8 @@ async function trocarPais(obra) {
       if (o) { o.pais_autor = nomePaisPt(pais); o.pais_autor_fonte = 'admin'; }
       delete ps.escolha[obra];
     }
-  } catch (e) { if (semAcesso(e)) return naoDono(); ps.aviso = t('app.adm.pa_erro_trocar'); }
+  } catch (e) { if (semAcesso(e)) { delete ps.salvando[obra]; return naoDono(); } ps.aviso = t('app.adm.pa_erro_trocar'); }
+  delete ps.salvando[obra];
   desenhar();
 }
 // Convites (#1048): bloco próprio, redesenhado só por suas ações (o painel redesenha a página a cada 60 s e não pode apagar o que se digita aqui).
@@ -340,11 +364,14 @@ function agendarAtualizacaoConvites(atraso = 25000) {
 }
 function desenharSaude() { const e = $('#saude'); if (e) e.innerHTML = saude(); desenharHoje(); }
 function baixar() {
-  const d = estado.pessoas; if (!d) return;
+  const d = estado.pessoas; if (!d || estado.pessoasCarregando || estado.pessoasPendente || estado.pessoasErro) return;
   const texto = csv([['nome', 'apelido', 'email', 'cadastro', 'ultimo_acesso', 'lingua', 'livros', 'roteiros', 'leituras', 'ultima_leitura', 'telegram']].concat(d.itens.map((x) => [x.nome, x.apelido, x.email, x.criado_em, x.ultimo_acesso, x.lingua, x.livros, x.roteiros, x.leituras, x.ultima_leitura, x.telegram ? 'sim' : 'nao'])));
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + texto], { type: 'text/csv;charset=utf-8' })); a.download = 'flipkin-pessoas.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
-function bloqueio(titulo, texto) { $('#conteudo').innerHTML = `<section class="cartao"><h2>${esc(titulo)}</h2><p>${esc(texto)}</p><p><a class="btn" href="./">${esc(t('app.adm.bloq_ir_app'))}</a></p></section>`; }
+function bloqueio(titulo, texto) {
+  for (const s of ['#atualizar', '#atualizado', '#banco', '.abas-admin', '#hoje-raiz', '#envio-raiz', '#pessoas-raiz', '#convites-raiz', '#mod-raiz', '#marca-raiz']) { const e = $(s); if (e) e.hidden = true; }
+  const ct = $('#conteudo'); if (ct) { ct.hidden = false; ct.innerHTML = `<section class="cartao"><h2>${esc(titulo)}</h2><p>${esc(texto)}</p><p><a class="btn" href="./">${esc(t('app.adm.bloq_ir_app'))}</a></p></section>`; }
+}
 
 async function ping(aquecimento = false) {   // aquecimento: a primeira medida paga DNS, TLS e a função acordar; não entra nas contas
   const ini = performance.now();
@@ -372,9 +399,20 @@ async function carregarPainel() {
   await recarregarFilasModeracao();   // #2011: as filas do dono acompanham o painel (Atualizar, 60 s, volta da aba)
 }
 async function carregarPessoas() {
-  estado.pessoasErro = false;
-  try { const r = await chamar({ secao: 'pessoas', busca: estado.busca || undefined, limite: POR_PAGINA, desloc: estado.pag * POR_PAGINA }); estado.pessoas = r.dados; estado.pessoasErro = false; }
-  catch (e) { if (semAcesso(e)) return naoDono(); estado.pessoasErro = true; }
+  const seq = (estado.pessoasSeq = (estado.pessoasSeq || 0) + 1), busca = estado.busca, pag = estado.pag;
+  if (typeof desenhar === 'function') clearTimeout(desenhar.t);
+  estado.pessoasPendente = false; estado.pessoasCarregando = true; estado.pessoasErro = false;
+  if (estado.pessoas) desenhar();
+  try {
+    const r = await chamar({ secao: 'pessoas', busca: busca || undefined, limite: POR_PAGINA, desloc: pag * POR_PAGINA });
+    if (estado.pessoasSeq !== seq) return;
+    estado.pessoas = r.dados; estado.pessoasErro = false;
+  } catch (e) {
+    if (semAcesso(e)) { if (estado.pessoasSeq === seq) estado.pessoasCarregando = false; return naoDono(); }
+    if (estado.pessoasSeq !== seq) return;
+    estado.pessoasErro = true;
+  }
+  estado.pessoasCarregando = false;
   desenhar();
 }
 let parou = false;
@@ -624,16 +662,13 @@ function textosDoHtml() {
 (async () => {
   try { await carregarTextos((navigator.language || 'pt').slice(0, 2)); } catch (e) { /* sem texto, aparece a chave */ }
   textosDoHtml();
-  ligarAjudaAdmin();   // antes do retorno: o [?] também responde na tela restrita
+  const marca = $('#marca-logo'); if (marca) { marca.setAttribute('aria-label', t('app.geral.inicio')); marca.title = t('app.geral.inicio'); }
+  ligarAjudaAdmin();   // antes do retorno: o [?] também responde sem sessão e na tela restrita
   // o endereço volta ao normal: recarregar à mão tenta de novo
   if (new URLSearchParams(location.search).has('restrito')) { history.replaceState(null, '', location.pathname); return telaRestrita(); }
   if (!acesso) return bloqueio(t('app.adm.bloq_entre_t'), t('app.adm.bloq_entre_d'));
   const b = $('#banco'); b.hidden = false; b.textContent = acesso.banco === 'producao' ? t('app.adm.banco_producao') : t('app.adm.banco_teste'); b.classList.toggle('prod', acesso.banco === 'producao');
   void BANCOS;
-  const marca = $('#marca-logo'); marca.setAttribute('aria-label', t('app.geral.inicio')); marca.title = t('app.geral.inicio');
-  ligarAjudaAdmin();   // antes do retorno: o [?] também responde na tela restrita
-  // o endereço volta ao normal: recarregar à mão tenta de novo
-  if (new URLSearchParams(location.search).has('restrito')) { history.replaceState(null, '', location.pathname); return telaRestrita(); }
   ligarModeracao();   // já nasce com "Carregando…": a página não pula quando a resposta chega
   $('#atualizar').onclick = async () => {
     const b = $('#atualizar'); if (!['painel', 'moderacao'].includes(abaAtual) || b.disabled) return;
