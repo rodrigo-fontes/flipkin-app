@@ -1,7 +1,7 @@
-import { t, data, linguaAtual } from './textos.js?v=9d7028e';
-import { urlPolitica } from './aviso_politica.mjs?v=9d7028e';
-import { esc } from './ui.js?v=9d7028e';
-import { campoCodigoHtml, normalizarCodigo } from './campo_codigo.mjs?v=9d7028e';
+import { t, data, linguaAtual } from './textos.js?v=f4ffa9a';
+import { urlPolitica } from './aviso_politica.mjs?v=f4ffa9a';
+import { esc } from './ui.js?v=f4ffa9a';
+import { campoCodigoHtml, normalizarCodigo } from './campo_codigo.mjs?v=f4ffa9a';
 
 const texto = (chave) => t('app.pareamento.' + chave);
 const codigoValido = /^[ACDEFGHJKMNPQRTUWXY23456789]{8}$/;
@@ -24,6 +24,12 @@ export function avisoDoPareamento(resposta) {
 export const aparelhosAtivos = (resposta) => Array.isArray(resposta?.aparelhos)
   ? resposta.aparelhos.filter((item) => item?.situacao === 'ativo' && typeof item.nome_aparelho === 'string')
   : [];
+
+export const aparelhosVisiveis = (resposta) => Array.isArray(resposta?.aparelhos)
+  ? resposta.aparelhos.filter((item) => ['ativo', 'pendente'].includes(item?.situacao) && typeof item.nome_aparelho === 'string')
+  : [];
+
+export const pendente = (item) => item.situacao === 'pendente';
 
 export function novoAparelhoConectado(ativos, anteriores, nome) {
   if (!Array.isArray(anteriores)) return null;
@@ -87,21 +93,25 @@ const ondeEncontro = (icone) => `<details class="aj-instalar disp-onde"><summary
     <ul class="disp-caminhos">${CAMINHOS.map(({ nome, chave, simbolo }) => `<li><span class="disp-ico prod"><svg viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fff" d="${esc(simbolo)}"/></svg></span><span class="aj-txt"><b>${esc(nome)}</b><small>${esc(texto(chave))}</small></span></li>`).join('')}</ul></details>`;
 
 function listaHtml(s, lista, icone) {
+  const ativos = lista.filter((item) => !pendente(item));
   const nomes = lista.map((item) => nomeAparelhoExibido(item.nome_aparelho) ?? '');
   const linha = (item, i) => {
     const id = typeof item.aparelho_id === 'string' ? item.aparelho_id : '';
     const nome = nomes[i], pareado = dia(item.pareado_em), contato = dia(item.ultimo_contato);
+    if (pendente(item) && !pareado) {
+      return `<li><div class="disp-item"><b>${esc(nome)}</b> · <span role="status">${esc(texto('aguardando'))}</span></div></li>`;
+    }
     const repetido = pareado && nomes.filter((outro) => outro === nome).length > 1;   // nomes iguais: a data diz qual é
     const confirmando = s.confirmandoDesconectar && s.aparelhoId === id;
-    const quem = repetido ? t('app.pareamento.nome_data', { nome, data: pareado }) : nome;
-    const aviso = repetido ? t('app.pareamento.desconectar_aviso_data', { nome, data: pareado }) : t('app.pareamento.desconectar_aviso', { nome });
+    const quem = !pendente(item) && repetido ? t('app.pareamento.nome_data', { nome, data: pareado }) : nome;
+    const aviso = !pendente(item) && repetido ? t('app.pareamento.desconectar_aviso_data', { nome, data: pareado }) : t('app.pareamento.desconectar_aviso', { nome });
     const acoes = confirmando
       ? `<p class="wing-aviso" role="alert"><span class="wing-x" aria-hidden="true">!</span><span>${esc(aviso)}</span></p>${erroHtml(s.erro)}<div class="aj-botoes">${s.busy ? botao('desconectando', 'wing_desconectar_confirmar', 'sm perigo', { desativado: true, ocupado: true }) : botao('desconectar_confirmar', 'wing_desconectar_confirmar', 'sm perigo')}${botao('desconectar_cancelar', 'wing_desconectar_cancelar', 'sm discreto', { desativado: !!s.busy })}</div>`
       : botao('desconectar', 'wing_desconectar_abrir', 'sm destrutivo', { arg: id, desativado: !!s.busy, rotulo: `${texto('desconectar')}: ${quem}` });
-    return `<li><details class="aj-instalar disp-item"${confirmando || (id && s.aberto === id) ? ' open' : ''}><summary><span class="disp-ico">${icone('aparelhos', ROXO)}</span><span class="aj-txt"><b>${esc(nome)}</b>${pareado ? `<small>${esc(t('app.pareamento.data_par', { data: pareado }))}</small>` : ''}${contato ? `<small>${esc(t('app.pareamento.data_contato', { data: contato }))}</small>` : ''}</span>${seta}</summary>
+    return `<li><details class="aj-instalar disp-item"${confirmando || (id && s.aberto === id) ? ' open' : ''}><summary><span class="disp-ico">${icone('aparelhos', ROXO)}</span><span class="aj-txt"><b>${esc(nome)}</b>${pendente(item) ? `<small role="status">${esc(texto('aguardando'))}</small>` : pareado ? `<small>${esc(t('app.pareamento.data_par', { data: pareado }))}</small>` : ''}${contato ? `<small>${esc(t('app.pareamento.data_contato', { data: contato }))}</small>` : ''}</span>${seta}</summary>
         ${id ? `<div class="disp-acoes">${acoes}</div>` : ''}</details></li>`;
   };
-  return `<div class="wing-grade so-um"><section class="cartao aj-lista disp-lista" aria-busy="${!!s.busy}"><div class="aj-cab">${titulo('meu_aparelho', 'rot')}${seloHtml(lista.length)}</div>
+  return `<div class="wing-grade so-um"><section class="cartao aj-lista disp-lista" aria-busy="${!!s.busy}"><div class="aj-cab">${titulo('meu_aparelho', 'rot')}${ativos.length ? seloHtml(ativos.length) : ''}</div>
       <ul class="wing-lista-aparelhos disp-ul">${lista.map(linha).join('')}</ul>
       <div class="aj-botoes disp-pe">${botao('outro', 'wing_codigo', 'pri', { desativado: !!s.busy })}</div></section>
       <section class="cartao aj-lista"><details class="aj-instalar"><summary><span class="ico">${icone('info', ROXO)}</span><span class="aj-txt"><b>${esc(texto('sincronizar_t'))}</b></span>${seta}</summary><p class="fraco">${esc(texto('sincronizar_reader'))}</p></details></section>${politica()}</div>`;
@@ -134,7 +144,9 @@ export function telaPareamentoWing(estado, icone) {
 }
 
 // Cartão "Dispositivos FlipKin" da grade dos Ajustes (#1840, #2361). `ativos` = null enquanto não sei; [] = sem dispositivo.
-export function cartaoAparelhoAjustes(ativos, icone) {
+export function cartaoAparelhoAjustes(lista, icone) {
+  const ativos = lista?.filter((item) => !pendente(item));
+  const aguardando = lista?.filter(pendente) || [];
   const tem = conhecido(ativos);
   let linha = esc(texto(Array.isArray(ativos) ? 'ajustes_nao' : 'resumo'));
   if (tem && ativos.length === 1) linha = esc(t('app.pareamento.ajustes_sim', { nome: nomeAparelhoExibido(ativos[0].nome_aparelho) }));
@@ -142,7 +154,8 @@ export function cartaoAparelhoAjustes(ativos, icone) {
     const { visual, falado } = resumoDosNomes(ativos);
     linha = visual === falado ? esc(visual) : `<span aria-hidden="true">${esc(visual)}</span><span class="so-leitor">${esc(falado)}</span>`;
   }
-  return `<section class="cartao aj-cx" aria-labelledby="ajWingT"><div class="aj-cab"><span class="ico">${icone('aparelhos', ROXO)}</span><p class="rot" id="ajWingT">${esc(texto('titulo'))}</p>${Array.isArray(ativos) ? seloHtml(ativos.length) : ''}</div>
-    <p class="fraco">${linha}</p>
-    <div class="aj-botoes"><button class="btn sm" data-acao="wing_abrir">${esc(texto(tem ? 'gerenciar' : 'abrir'))}</button></div></section>`;
+  return `<section class="cartao aj-cx" aria-labelledby="ajWingT"><div class="aj-cab"><span class="ico">${icone('aparelhos', ROXO)}</span><p class="rot" id="ajWingT">${esc(texto('titulo'))}</p>${tem || (Array.isArray(lista) && !aguardando.length) ? seloHtml(ativos.length) : ''}</div>
+    ${aguardando.map((item) => `<p class="fraco" role="status"><b>${esc(texto('aguardando'))}</b> · ${esc(nomeAparelhoExibido(item.nome_aparelho))}</p>`).join('')}
+    ${tem || !aguardando.length ? `<p class="fraco">${linha}</p>` : ''}
+    <div class="aj-botoes"><button class="btn sm" data-acao="wing_abrir">${esc(texto(tem || aguardando.length ? 'gerenciar' : 'abrir'))}</button></div></section>`;
 }

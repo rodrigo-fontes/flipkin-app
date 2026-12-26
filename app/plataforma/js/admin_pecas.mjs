@@ -1,13 +1,13 @@
 // FlipKin · Estúdio de Criação do Painel (#1357): minhas peças (lista), nova peça e editor. As peças ficam na conta do administrador
 // (seções peca_* da ação admin); o que ainda não foi salvo fica em rascunho automático neste navegador. A arte vem de modelos.mjs.
-import { t, localeAtual } from './textos.js?v=9d7028e';
-import { esc } from './admin_vis.mjs?v=9d7028e';
-import { dataCurta } from './convites_vis.mjs?v=9d7028e';
-import { PECAS_INICIAIS, TIPOS, assinaturaHtml, conferir, desenhar, medidasDe, modelosDoTipo, novaPeca, obterModelo } from './modelos.mjs?v=9d7028e';
-import { baixarSvg, baixarBlob } from './admin_presskit.mjs?v=9d7028e';
-import { montarEstudioERelease, renderHtmlEstudioDinamico, desenharCardNoCanvas, FORMATOS, MARCAS_ESTUDIO } from './admin_estudio.mjs?v=9d7028e';
+import { t, localeAtual } from './textos.js?v=f4ffa9a';
+import { esc } from './admin_vis.mjs?v=f4ffa9a';
+import { dataCurta } from './convites_vis.mjs?v=f4ffa9a';
+import { PECAS_INICIAIS, TIPOS, assinaturaHtml, conferir, desenhar, medidasDe, modelosDoTipo, novaPeca, obterModelo } from './modelos.mjs?v=f4ffa9a';
+import { baixarSvg, baixarBlob } from './admin_presskit.mjs?v=f4ffa9a';
+import { montarEstudioERelease, renderHtmlEstudioDinamico, desenharCardNoCanvas, FORMATOS, MARCAS_ESTUDIO } from './admin_estudio.mjs?v=f4ffa9a';
 import { LIVRE, PARA_IMPRIMIR, CAMPOS_ACABAMENTO, tipoDe, limparPeca, limparLivre, mudarModelo, lerRascunhos, guardarRascunho, apagarRascunho, recolherAntigo,
-  filtrar, contagens, comecos, nomeDeArquivo, arquivosDaPeca, pixels, comoImagem, cssImpressao } from './admin_pecas_dados.mjs?v=9d7028e';
+  filtrar, contagens, comecos, nomeDeArquivo, arquivosDaPeca, pixels, comoImagem, cssImpressao } from './admin_pecas_dados.mjs?v=f4ffa9a';
 
 const T = (k, v, n) => t('app.adm.pec.' + k, v, n);
 const novoEstado = () => ({ tela: 'lista', itens: null, erro: false, filtro: '', busca: '', menu: null, peca: null, modo: 'corte', aba: 'dados', lado: 'frente', ocupado: false, recado: null });
