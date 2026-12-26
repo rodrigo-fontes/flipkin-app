@@ -1,6 +1,6 @@
 // FlipKin · 14 modelos de cartão de visitas (#1357). 90 × 50 mm, arquivo de 96 × 56 mm (sangria de 3 mm).
 // Área segura do texto: x de 7 a 89, y de 7 a 49. Interface: modelos.mjs.
-import { C, campo, PESSOA, CAMPOS_VERNIZ } from './modelos_base.mjs?v=9a887b6';
+import { C, campo, PESSOA, CAMPOS_VERNIZ } from './modelos_base.mjs?v=0662cf7';
 
 const MEDIDAS = { unidade: 'mm', largura: 90, altura: 50, sangria: 3, forma: 'retangulo' };
 const modelo = (id, nome, descricao, m) => ({
