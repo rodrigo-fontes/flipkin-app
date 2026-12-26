@@ -2,10 +2,13 @@
 // no git deste repositório desde a #254; nasceu do roteiro-de-leitura-bot) carregada dentro do app.
 // Sem pilhas, ele abre de costas, com as 4 pilhas AA na mesa; tocar nelas põe uma de cada vez, a tampa fecha devagar e ele
 // desvira (virarConsole, a animação dele), desligado. O switch OFF/ON dele liga (acorda) e desliga (hiberna) o pet.
-import * as D from './dados.js?v=3900b39';
-import { animacaoPilhas } from './animacao_pilhas.mjs?v=3900b39';
-import { t } from './textos.js?v=3900b39';
-import { $, esc, espera, dica, tirarDica, som } from './ui.js?v=3900b39';
+import * as D from './dados.js?v=918f1c1';
+import { animacaoPilhas } from './animacao_pilhas.mjs?v=918f1c1';
+import { t } from './textos.js?v=918f1c1';
+import { $, esc, espera, dica, tirarDica, som, isolarFundo, circularTab } from './ui.js?v=918f1c1';
+import { iniciarTutorial, emTutorial, jaViu, fecharTutorial } from './tutorial.js?v=918f1c1';
+import { jaVista, marcarVista } from './primeira_visita.mjs?v=918f1c1';
+import { bootOcupado, passosDoConsole } from '../console/guia_visita.mjs?v=918f1c1';
 
 const CSS_PILHAS = `
 .game .costas .tampa{transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity .6s}
@@ -30,8 +33,8 @@ const CSS_PILHAS = `
 .compart .aa.invertida{transform:rotate(180deg)}`;
 const pilhaHTML = () => `<div class="aa" role="button" tabindex="0" aria-label="${esc(t('app.pilhas.pilha'))}"><span class="rot"><b>AA</b><i></i><span>FLIPKIN 1.5V</span></span><span class="base"></span></div>`;
 
-import { esperaTela } from './espera_tela.mjs?v=3900b39';
-import { situacaoConsole, definirSituacao, aoCarregar } from './console_carga.mjs?v=3900b39';
+import { esperaTela } from './espera_tela.mjs?v=918f1c1';
+import { situacaoConsole, definirSituacao, aoCarregar } from './console_carga.mjs?v=918f1c1';
 let f = null, cena = null, ctx = null;   // ctx: { E, salvar, mudou, voltar }
 let esperaTimer = null;
 let ouvinteVisibilidade = null;
@@ -56,7 +59,7 @@ let consoleRecarregando = () => {};
 let linguaEnviada = '', enviarLingua = () => {};
 function criarConsole() {
   if (f || !ctx) return;
-  f = document.createElement('iframe'); f.className = 'console carregando'; f.title = t('app.abas.console'); f.src = new URL('../console/index.html?v=3900b39', import.meta.url);
+  f = document.createElement('iframe'); f.className = 'console carregando'; f.title = t('app.abas.console'); f.src = new URL('../console/index.html?v=918f1c1', import.meta.url);
   // #1138: pronto só depois do load e com a página do console rodando; falha (ou demora demais) mostra mensagem.
   const marcar = (sit) => { if (situacaoConsole() === sit) return; definirSituacao(sit); document.body.classList.toggle('console-pronto', sit === 'pronto'); document.body.classList.toggle('console-falhou', sit === 'falhou'); pintarEspera(); if (ctx) ctx.mudou(sit === 'falhou' ? 'falhou' : 'carga'); };
   definirSituacao('carregando'); document.body.classList.remove('console-pronto', 'console-falhou');
@@ -70,6 +73,7 @@ function criarConsole() {
   f.addEventListener('load', () => {
     if (rotuloAtual) pintarCartucho(rotuloAtual);
     enviarBootPendente();
+    agendarGuiaConsole();
   });
   f.classList.add('fora'); $('#tela').after(f); pintarEspera();   // escondido sem display:none, para o console desenhar com o tamanho certo
 }
@@ -93,7 +97,7 @@ const largoMq = typeof matchMedia === 'function' ? matchMedia('(min-width:1100px
 function enviarLayout() { try { if (f && f.contentWindow) f.contentWindow.postMessage({ tipo: 'flipkin-layout', largo: !!(largoMq && largoMq.matches) }, location.origin); } catch (e) { /* ainda carregando: o load reenvia */ } }
 if (largoMq && largoMq.addEventListener) largoMq.addEventListener('change', enviarLayout);
 export function usarAdmin(v) { const n = v === true; if (n !== ehAdmin) { ehAdmin = n; } enviarAdmin(); }
-export function esconderConsole() { if (f) { f.classList.add('fora'); pintarEspera(); } }
+export function esconderConsole() { if (f) { f.classList.add('fora'); pintarEspera(); } cancelarGuiaConsole(); }
 // #1149: enquanto o console não está pronto, o "carregando" padrão do app (o dos Ajustes) ocupa o lugar exato do iframe (sem salto de layout);
 // se falhar, mensagem + "Tentar de novo", que recarrega só o iframe.
 let espera_ = null, inicioEspera = 0, esperaLonga = false, timerLonga = null;
@@ -119,6 +123,10 @@ window.addEventListener('resize', () => pintarEspera());
 // #1250: a tela de boot do console espera a gravação do switch: o console pede, o app grava e responde se deu certo.
 // #2217: a mudança feita pela pessoa vem nessa mensagem (`ligada`); o app não lê mais traca.ligada, então uma aba antiga
 // não desfaz o que o servidor diz. `desfazer` = a gravação falhou e a pessoa fechou: a chave volta, sem resposta.
+if (typeof window !== 'undefined') window.addEventListener('message', (e) => {
+  if (!f || !ctx || e.source !== f.contentWindow || e.origin !== location.origin || !e.data || e.data.tipo !== 'flipkin-guia-console') return;
+  abrirGuiaConsole(true);
+});
 if (typeof window !== 'undefined') window.addEventListener('message', async (e) => {
   if (!f || !ctx || e.source !== f.contentWindow || e.origin !== location.origin || !e.data || e.data.tipo !== 'flipkin-gravar') return;
   const conferir = ctx.conferirGravacao(), desfazer = e.data.desfazer === true;
@@ -164,6 +172,7 @@ export async function mostrarConsole(comDica = true) {
   const aoAparelho = () => { try { const tr = f.contentDocument && f.contentDocument.getElementById('trilho'); if (tr && tr.scrollLeft) tr.scrollLeft = 0; } catch (e) { /* ainda carregando */ } };
   if (voltou) { aoAparelho(); setTimeout(aoAparelho, 350); }   // de novo depois do redimensionar do app de hoje
   enviarBootPendente();
+  agendarGuiaConsole();
   if (ctx.E.console.pilhas) {
     // #1326: com pilhas e o pet desligado, o LIGUE AQUI aponta o switch também quando o console é reaberto (o aviso das pilhas não volta).
     // O balão do passeio também é uma dica (tutorial.js usa dica()): com ele aberto, nada é tirado nem recriado (#2309, qa).
@@ -401,5 +410,61 @@ export function relerEstadoDoConsole(motivo) {
     f.contentWindow.postMessage({ tipo: 'flipkin-reler-estado' }, location.origin);
   }
 }
+// #2590: o guia passo a passo do console usa o tutorial do app. Abre na primeira visita e de novo pela AJUDA.
+const GUIA_CONSOLE = 'tela:console';
+let guiaTimer = null, guiaDesde = 0, liberarGuiaConsole = null, guiaConsoleAberto = false;
+function cancelarGuiaConsole() {
+  clearTimeout(guiaTimer); guiaTimer = null;
+  if (!guiaConsoleAberto) return;
+  if (emTutorial()) fecharTutorial(false);
+  liberarGuiaConsole?.();   // fecharTutorial(false) não chama aoFim: sem isto o fundo fica inert
+}
+function consoleLivreParaGuia() {
+  if (!f || !ctx || f.classList.contains('fora') || situacaoConsole() !== 'pronto' || document.hidden) return false;
+  if (document.body.classList.contains('console-recolhido') || document.querySelector('#cad, #asDestaque, #folha.on')) return false;
+  try { return !bootOcupado(f.contentDocument); } catch (e) { return false; }
+}
+function agendarGuiaConsole() {
+  if (jaVista(GUIA_CONSOLE) || guiaTimer) return;
+  guiaDesde = Date.now();
+  guiaTimer = setTimeout(() => { guiaTimer = null; abrirGuiaConsole(false); }, 450);
+}
+async function abrirGuiaConsole(rever) {
+  if (!rever && jaVista(GUIA_CONSOLE)) return;
+  if (!consoleLivreParaGuia()) {
+    if (f && !f.classList.contains('fora') && situacaoConsole() !== 'falhou') { guiaTimer = setTimeout(() => { guiaTimer = null; abrirGuiaConsole(rever); }, 250); }
+    return;
+  }
+  // A abertura pode começar um instante depois do load: espera um pouco antes de acender o aparelho.
+  if (!rever && Date.now() - guiaDesde < 1200) { guiaTimer = setTimeout(() => { guiaTimer = null; abrirGuiaConsole(false); }, 200); return; }
+  if (!jaViu() || emTutorial() || document.querySelector('.tut-dica')) {
+    if (f && !f.classList.contains('fora')) guiaTimer = setTimeout(() => { guiaTimer = null; abrirGuiaConsole(rever); }, 400);
+    return;
+  }
+  const lado = matchMedia('(min-width:1100px)').matches ? 'esquerda' : 'baixo';
+  const passos = passosDoConsole(f.contentDocument, t, lado);
+  if (!passos.length) return;
+  tirarDica();
+  liberarGuiaConsole?.();
+  const origem = document.activeElement;
+  const liberar = isolarFundo('.tut-veu, .tut-holofote, .tut-x, .tut-dica');
+  const tab = (e) => circularTab(e, $('#app'), '.tut-x, .tut-dica button');
+  document.addEventListener('keydown', tab, true);
+  liberarGuiaConsole = () => {
+    liberarGuiaConsole = null; guiaConsoleAberto = false;
+    document.removeEventListener('keydown', tab, true);
+    liberar();
+    if (origem?.isConnected) origem.focus({ preventScroll: true });
+  };
+  guiaConsoleAberto = true;
+  if (!rever) marcarVista(GUIA_CONSOLE);
+  iniciarTutorial(passos, () => liberarGuiaConsole?.(), {
+    marcar: false,
+    rotuloFim: t('app.ajuda.entendi'),
+    extra: { rotulo: t('app.console.guia.ver_texto'), fn: () => { liberarGuiaConsole?.(); try { f.contentDocument.getElementById('ajudaConsoleAbrir')?.click(); } catch (e) { /* iframe saiu */ } } },
+  });
+  if (!emTutorial()) liberarGuiaConsole?.();
+}
+
 // O pet pequeno na tira de LCD do Painel usa o mesmo motor da tela de pontos.
-export { quadro, LARGURA } from '../../pets/motor.mjs?v=3900b39';
+export { quadro, LARGURA } from '../../pets/motor.mjs?v=918f1c1';

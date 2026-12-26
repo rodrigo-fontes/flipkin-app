@@ -785,6 +785,7 @@ html.com-boot .avisoCarga:not([data-modo=falha]),html.com-boot .cauda,html.com-b
   font: inherit;
   cursor: pointer;
 }
+#ajudaConsoleRever { margin: 0 0 12px; }
 .ajuda-console button:focus-visible, .ajuda-console-abrir:focus-visible {
   outline: 2px solid #2a1d12;
   outline-offset: 2px;

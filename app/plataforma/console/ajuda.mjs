@@ -5,6 +5,7 @@ const sair = document.getElementById('ajudaConsoleSair');
 const estado = document.getElementById('ajudaConsoleEstado');
 const tentar = document.getElementById('ajudaConsoleTentar');
 const guia = document.getElementById('ajudaConsoleGuia');
+const rever = document.getElementById('ajudaConsoleRever');
 const catalogos = new Map();
 const pastaTextos = new URL('../../../textos/', import.meta.url);
 
@@ -52,13 +53,20 @@ async function mostrarGuia() {
     titulo.textContent = textos.titulo;
     sair.textContent = textos.sair;
     guia.replaceChildren(...['controles', 'voz', 'audios', 'ajustes'].map((chave) => secao(textos[chave])));
+    if (rever && textos.rever && window.parent !== window) { rever.hidden = false; rever.textContent = textos.rever; }
+    else if (rever) rever.hidden = true;
     estado.textContent = '';
   } catch {
     if (!dialogo.open || lingua !== window.linguaConsole()) return;
+    if (rever) rever.hidden = true;
     estado.textContent = window.tr('Sem conexão. Confira a internet e tente de novo.');
     tentar.hidden = false;
   }
 }
+rever?.addEventListener('click', () => {
+  dialogo.close();
+  window.parent.postMessage({ tipo: 'flipkin-guia-console' }, location.origin);
+});
 
 abrir.addEventListener('click', () => {
   dialogo.showModal();

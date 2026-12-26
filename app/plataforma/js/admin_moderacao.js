@@ -1,10 +1,10 @@
 // FlipKin · aba Moderação do Painel (Issue #2223): as subabas Denúncias, Ocultos e País e capa, com a conta de cada uma, e o número da aba
 // (o que espera decisão: denúncias abertas e pedidos de revisão). O conteúdo mora em admin_denuncias.js e admin_revisao.js.
-import { esc } from './admin_vis.mjs?v=3900b39';
-import { t } from './textos.js?v=3900b39';
-import { icoSecao } from './admin_icones.mjs?v=3900b39';
-import { D, META_DIAS, carregarDenuncias, desenharDenuncias } from './admin_denuncias.js?v=3900b39';
-import { R, carregarRevisoes, desenharRevisoes } from './admin_revisao.js?v=3900b39';
+import { esc } from './admin_vis.mjs?v=918f1c1';
+import { t } from './textos.js?v=918f1c1';
+import { icoSecao } from './admin_icones.mjs?v=918f1c1';
+import { D, META_DIAS, carregarDenuncias, desenharDenuncias } from './admin_denuncias.js?v=918f1c1';
+import { R, carregarRevisoes, desenharRevisoes } from './admin_revisao.js?v=918f1c1';
 
 export const SUBS = ['denuncias', 'ocultos', 'revisoes'];
 const DESC = { denuncias: 'app.adm.den.intro', ocultos: 'app.adm.den.ocultos_intro', revisoes: 'app.adm.r_desc' };
