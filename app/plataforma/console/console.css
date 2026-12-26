@@ -632,14 +632,14 @@ nav.abas button[aria-selected=true]{color:#a83117!important}
 .stage.traca-off .balao,.stage.traca-off .cauda,.stage.traca-off .envio,.stage.traca-off .grava,.stage.traca-off .grava-enviar,.stage.traca-off .pedeMic{display:none!important}
 .game.desligado #sFalar{opacity:.55;pointer-events:none}
 html.traca-off #med,html.traca-off #luta{display:none!important}
-.game .lcd .confirma{position:absolute;inset:6%;z-index:6;display:none;flex-direction:column;justify-content:center;gap:calc(var(--u,4px) * 2.2);padding:calc(var(--u,4px) * 3);
-  background:#22241c;color:#d6d2ad;border-radius:calc(var(--u,4px) * 1);box-shadow:0 0 0 2px #d6d2ad inset;font:400 calc(var(--u,4px) * 2.8)/1.35 Silkscreen,monospace;text-align:center}
+.game .lcd .confirma{position:absolute;inset:3%;z-index:6;display:none;flex-direction:column;justify-content:center;gap:6px;padding:6px;
+  background:#22241c;color:#d6d2ad;border-radius:calc(var(--u,4px) * 1);box-shadow:0 0 0 2px #d6d2ad inset;font:400 12px/1.35 Silkscreen,monospace;text-align:center}
 .game.perguntando .lcd .confirma{display:flex}
-.game .lcd .confirma b{font-weight:400;font-size:calc(var(--u,4px) * 3.6);color:#fff38a}
-.game .lcd .confirma p{margin:0;font:700 calc(var(--u,4px) * 3)/1.35 Nunito,system-ui,sans-serif}
-.game .lcd .confirma span{display:flex;justify-content:center;gap:calc(var(--u,4px) * 3)}
-.game .lcd .confirma button{font:400 calc(var(--u,4px) * 2.6) Silkscreen,monospace;color:#22241c;background:#d6d2ad;border:0;border-radius:calc(var(--u,4px) * .8);padding:calc(var(--u,4px) * 1.4) calc(var(--u,4px) * 2.4);cursor:pointer}
-.game .lcd .confirma button.sim{background:#ff6a55;color:#fff}
+.game .lcd .confirma b{font-weight:400;font-size:14px;line-height:1.2;color:#fff38a}
+.game .lcd .confirma p{margin:0;font:700 12px/1.35 Nunito,system-ui,sans-serif;color:#f4f1d8}
+.game .lcd .confirma span{display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:center;gap:8px}
+.game .lcd .confirma button{font:400 12px Silkscreen,monospace;color:#22241c;background:#d6d2ad;border:0;border-radius:calc(var(--u,4px) * .8);min-height:44px;padding:6px 8px;cursor:pointer}
+.game .lcd .confirma button.sim{background:#ff6a55;color:#22241c}
 
 /* ===== sinc ===== */
 /* ===== Sincronizando com a planilha: LED verde piscando e etiqueta na tela de pontos ===== */
@@ -891,3 +891,10 @@ html.com-boot .avisoCarga:not([data-modo=falha]),html.com-boot .cauda,html.com-b
 @media (max-height:590px) {
   .game #sLiga {right:19%}
 }
+/* BIT-07: o desenho fica no tamanho de hoje; só a área de toque invisível cresce. */
+#t0,.game,.game .ctrl,.game .botoes,.game .cruz,.game .ab,.game .pilulas{overflow:visible}
+.game #sSom,.game #sRes{position:relative!important}
+.game #sLiga::before,.game .cruz .btn::before,.game #sSom::before,.game .ab .btn::before,.game #sRes::before{
+  content:"";position:absolute;z-index:2;left:var(--toque-l,0px);top:var(--toque-t,0px);
+  width:var(--toque-w,100%);height:var(--toque-h,100%);border-radius:var(--toque-r,0);background:transparent}
+.game .cruz .btn::before{z-index:3}

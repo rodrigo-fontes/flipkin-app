@@ -267,6 +267,78 @@ function deDados(d) {                                 // o que a tela precisa, a
     vida: A ? A.vida : 0, total: A ? A.total : 0, round: A ? A.round : 0, nocautes: d.luta.nocautes, faixa: d.faixa,
     cit: d.ultimaCitacao, luz: true };
 }
+// #2501 BIT-09: o LCD desenha a espécie do cartucho com o motor 44×32. Sem espécie, a Traça.
+const FASES_PET = ['ovo', 'larvinha', 'lagarta', 'casulo', 'mariposa', 'sabia', 'campea'];
+let especieId = 'mariposa', nFasePet = null, quadroMotor = null, especiesPet = null;
+function nFaseDoPet() {
+  const i = FASES_PET.indexOf(s.fase);
+  if (i >= 0) return Math.min(4, i);
+  if (Number.isFinite(nFasePet)) return Math.min(4, Math.max(0, nFasePet));
+  return 0;
+}
+function especieDoPet() { return (especiesPet || []).find((e) => e.id === especieId) || (especiesPet || []).find((e) => e.id === 'mariposa') || null; }
+function lerEspecieLocal() {
+  try {
+    const E = JSON.parse(localStorage.getItem('flipkin.estado') || 'null');
+    if (!E || !Array.isArray(E.roteiros)) return;
+    const vivos = E.roteiros.filter((r) => r && !r.lixeira_em);
+    const r = vivos.find((x) => x.cartucho && x.cartucho.no_console) || vivos[0];
+    if (r && r.cartucho && typeof r.cartucho.especie === 'string') especieId = r.cartucho.especie;
+    if (r && r.estado_app && r.estado_app.pet && Number.isFinite(r.estado_app.pet.nFase)) nFasePet = r.estado_app.pet.nFase;
+  } catch (e) { /* sem estado local: fica a Traça */ }
+}
+function porEspecie(id, fase) {
+  if (typeof id === 'string' && id) especieId = id;
+  if (Number.isFinite(fase)) nFasePet = fase;
+  if (tela2 === null) { quadro(); pintar(); }
+}
+lerEspecieLocal();
+Promise.all([import('../../pets/motor.mjs'), import('../../pets/especies.mjs')]).then(([motor, lista]) => {
+  quadroMotor = motor.quadro; especiesPet = lista.ESPECIES;
+  if (tela2 === null) { quadro(); pintar(); }
+}).catch(() => { /* sem o motor, o desenho antigo da Traça continua */ });
+addEventListener('message', (e) => {
+  if (e.origin !== location.origin || !e.data || e.data.tipo !== 'flipkin-especie') return;
+  porEspecie(e.data.especie, e.data.nFase);
+});
+addEventListener('storage', (e) => { if (e.key === 'flipkin.estado') { lerEspecieLocal(); if (tela2 === null) { quadro(); pintar(); } } });
+function animacaoDoPet(n, modo) {
+  if (n === 'hiberna' || n === 'dorme' || modo === 'dorme') return 'dormindo';
+  if (modo === 'come' || (evento && (evento.tipo === 'come' || evento.tipo === 'banquete'))) return 'comer';
+  if (modo === 'le') return 'ler';
+  if (modo === 'feliz' || (evento && evento.tipo === 'feliz')) return 'feliz';
+  if (n === 'doente' || n === 'fome' || modo === 'fome') return 'triste';
+  return 'parado';
+}
+function desenharEspecie(anim, t, andar) {
+  const esp = especieDoPet();
+  if (!quadroMotor || !esp) return false;
+  const quadro = quadroMotor(esp, nFaseDoPet(), anim, t);
+  const vira = andar && d < 0;
+  let dx = andar ? x - 4 : 0;
+  if (andar) {
+    let minX = LW, maxX = -1;
+    for (let y = 0; y < N; y++) for (let sx = 0; sx < LW; sx++) {
+      if (!quadro[y * LW + sx] || y === 30 || (y <= 4 && sx <= 10)) continue;
+      const tx = vira ? LW - 1 - sx : sx;
+      if (tx < minX) minX = tx;
+      if (tx > maxX) maxX = tx;
+    }
+    if (minX <= maxX) {
+      if (dx < -minX) dx = -minX;
+      if (dx > LW - 1 - maxX) dx = LW - 1 - maxX;
+    }
+  }
+  for (let y = 0; y < N; y++) for (let sx = 0; sx < LW; sx++) {
+    if (!quadro[y * LW + sx] || y === 30) continue;
+    const canto = y <= 4 && sx <= 10;
+    let tx = sx;
+    if (!canto) { tx = vira ? LW - 1 - sx : sx; tx += dx; }
+    if (tx >= 0 && tx < LW) buf[y * LW + tx] = 1;
+  }
+  boca = [16 + dx, 18];
+  return true;
+}
 const P = () => paisDe(s.pais);
 const lingua = () => (FRASES[s.idioma] ? s.idioma : P().ling);
 const nivel = () => {
@@ -483,6 +555,10 @@ function quadro() {
     const h = Math.max(0, 9 - f);
     for (let j = 0; j < h; j++) for (let i = 0; i < 7; i++) if (i === 0 || i === 6 || j === 0 || j === h - 1 || i === 3) px(23 + i, 26 - j);
     confete.forEach((c) => px(c[0], (c[1] + f * 2) % 26));
+    return;
+  }
+  if (desenharEspecie(animacaoDoPet(n, evento ? evento.tipo : n === 'fome' ? 'fome' : acao), tick, true)) {
+    if (pensando && boca) { const k = tick % 4; for (let i = 0; i < k; i++) { px(boca[0] + 2 + i * 2, Math.max(1, boca[1] - 10)); } }
     return;
   }
   const modo = n === 'dorme' ? 'dorme' : evento ? evento.tipo : n === 'fome' ? 'fome' : acao;
@@ -753,7 +829,7 @@ function confirmarSwitch() {
 }
 // O pet do cartucho, sozinho: aparece de baixo para cima (revela 0..1) ou desce e some (desce 0..1).
 function petDoBoot(cvb, revela, desce) {
-  const salvo = buf.slice(); buf.fill(0); bicho(8, 20, 1, 0, 'anda'); const pet = buf.slice(); buf.set(salvo);
+  const salvo = buf.slice(); buf.fill(0); if (!desenharEspecie('parado', 0)) bicho(8, 20, 1, 0, 'anda'); const pet = buf.slice(); buf.set(salvo);
   const c = cvb.getContext('2d'); c.clearRect(0, 0, LW, N); c.fillStyle = '#2f3a1f';
   const linhas = []; for (let i = 0; i < LW * N; i++) if (pet[i] === 1) linhas.push((i / LW) | 0);
   if (!linhas.length) return;
@@ -2470,6 +2546,101 @@ function caber() {
   game.style.setProperty('--sobra', Math.max(0, Math.round(resto - 260)));   // alto-falante só quando sobra espaço
   document.documentElement.style.setProperty('--gwn', Math.floor(w));
   medir();
+  arrumarToque();
+}
+// #2501 BIT-07: cresce a área de toque sem mudar o desenho e sem cruzar outro alvo.
+function arrumarToque() {
+  const pecas = {
+    liga: document.getElementById('sLiga'), cima: document.getElementById('bU'), esq: document.getElementById('bL'),
+    dir: document.getElementById('bR'), baixo: document.getElementById('bD'), som: document.getElementById('sSom'),
+    b: document.getElementById('bB'), a: document.getElementById('bA'), reset: document.getElementById('sRes'),
+  };
+  const lcdEl = document.getElementById('lcd');
+  if (!lcdEl || Object.values(pecas).some((el) => !el)) return;
+  const caixa = (r) => ({ l: r.left, t: r.top, r: r.right, b: r.bottom, w: r.width, h: r.height });
+  const med = { vw: innerWidth, vh: innerHeight, lcd: caixa(lcdEl.getBoundingClientRect()), pecas: {} };
+  for (const [nome, el] of Object.entries(pecas)) {
+    const r = el.getBoundingClientRect();
+    med.pecas[nome] = (nome === 'a' || nome === 'b')
+      ? { tipo: 'circ', cx: r.left + r.width / 2, cy: r.top + r.height / 2, diam: el.offsetWidth || Math.min(r.width, r.height), l: r.left, t: r.top, r: r.right, b: r.bottom }
+      : { tipo: 'rect', ...caixa(r) };
+  }
+  const rect = (l, t, r, b) => ({ tipo: 'rect', l, t, r, b, w: r - l, h: b - t });
+  const cruzaRect = (a, b) => Math.min(a.r, b.r) - Math.max(a.l, b.l) > 0.2 && Math.min(a.b, b.b) - Math.max(a.t, b.t) > 0.2;
+  const circuloRect = (c, r) => { const x = Math.max(r.l, Math.min(c.cx, r.r)), y = Math.max(r.t, Math.min(c.cy, r.b)); return (c.cx - x) ** 2 + (c.cy - y) ** 2 < (c.raio - 0.15) ** 2; };
+  const circulos = (a, b) => Math.hypot(a.cx - b.cx, a.cy - b.cy) < a.raio + b.raio - 0.15;
+  const hits = {};
+  for (const n of ['liga', 'cima', 'esq', 'dir', 'baixo', 'som', 'reset']) hits[n] = { tipo: 'rect', ...rect(med.pecas[n].l, med.pecas[n].t, med.pecas[n].r, med.pecas[n].b) };
+  for (const n of ['a', 'b']) { const p = med.pecas[n]; hits[n] = { tipo: 'circ', cx: p.cx, cy: p.cy, raio: p.diam / 2, diam: p.diam }; }
+  const livre = (nome, cand) => {
+    if (cand.tipo === 'rect') {
+      if (cand.l < -0.2 || cand.t < -0.2 || cand.r > med.vw + 0.2 || cand.b > med.vh + 0.2) return false;
+      if (nome !== 'liga' && cruzaRect(cand, med.lcd)) return false;
+    } else if (cand.cx - cand.raio < -0.2 || cand.cy - cand.raio < -0.2 || cand.cx + cand.raio > med.vw + 0.2 || cand.cy + cand.raio > med.vh + 0.2 || circuloRect(cand, med.lcd)) return false;
+    for (const [outro, h] of Object.entries(hits)) {
+      if (outro === nome) continue;
+      if (cand.tipo === 'rect' && h.tipo === 'rect' && cruzaRect(cand, h)) return false;
+      if (cand.tipo === 'circ' && h.tipo === 'circ' && circulos(cand, h)) return false;
+      if (cand.tipo === 'circ' && h.tipo === 'rect' && circuloRect(cand, h)) return false;
+      if (cand.tipo === 'rect' && h.tipo === 'circ' && circuloRect(h, cand)) return false;
+    }
+    for (const [outro, p] of Object.entries(med.pecas)) {
+      if (outro === nome) continue;
+      if (p.tipo === 'circ') {
+        const c = { cx: p.cx, cy: p.cy, raio: p.diam / 2 };
+        if (cand.tipo === 'rect' && circuloRect(c, cand)) return false;
+        if (cand.tipo === 'circ' && circulos(cand, c)) return false;
+      } else {
+        const r = rect(p.l, p.t, p.r, p.b);
+        if (cand.tipo === 'rect' && cruzaRect(cand, r)) return false;
+        if (cand.tipo === 'circ' && circuloRect(cand, r)) return false;
+      }
+    }
+    return true;
+  };
+  for (let passo = 0; passo < 80; passo++) {
+    let mudou = false;
+    for (const nome of ['cima', 'esq', 'dir', 'baixo', 'som', 'b', 'a', 'reset', 'liga']) {
+      let h = hits[nome];
+      if (h.tipo === 'circ') {
+        if (h.diam >= 44) continue;
+        const passoC = Math.min(1, 44 - h.diam);
+        const cand = { ...h, raio: h.raio + passoC / 2, diam: h.diam + passoC };
+        if (livre(nome, cand)) { hits[nome] = cand; mudou = true; }
+        continue;
+      }
+      const alvoW = Math.max(44, med.pecas[nome].w), alvoH = Math.max(44, med.pecas[nome].h);
+      for (const lado of ['w', 'h']) {
+        h = hits[nome];
+        const falta = lado === 'w' ? alvoW - h.w : alvoH - h.h;
+        if (falta <= 0.05) continue;
+        const passoR = Math.min(1, falta);
+        const dirs = lado === 'w' ? [['l', -passoR, 0, 0, 0], ['r', 0, 0, passoR, 0]] : [['t', 0, -passoR, 0, 0], ['b', 0, 0, 0, passoR]];
+        for (const d of dirs) {
+          const cand = rect(h.l + d[1], h.t + d[2], h.r + d[3], h.b + d[4]);
+          if (livre(nome, cand)) { hits[nome] = cand; mudou = true; break; }
+        }
+      }
+    }
+    if (!mudou) break;
+  }
+  for (const [nome, el] of Object.entries(pecas)) {
+    const h = hits[nome], p = med.pecas[nome], vis = el.getBoundingClientRect();
+    if (h.tipo === 'circ') {
+      el.style.setProperty('--toque-l', (((el.offsetWidth || vis.width) - h.diam) / 2) + 'px');
+      el.style.setProperty('--toque-t', (((el.offsetHeight || vis.height) - h.diam) / 2) + 'px');
+      el.style.setProperty('--toque-w', h.diam + 'px');
+      el.style.setProperty('--toque-h', h.diam + 'px');
+      el.style.setProperty('--toque-r', '50%');
+    } else {
+      el.style.setProperty('--toque-l', (h.l - vis.left) + 'px');
+      el.style.setProperty('--toque-t', (h.t - vis.top) + 'px');
+      el.style.setProperty('--toque-w', h.w + 'px');
+      el.style.setProperty('--toque-h', h.h + 'px');
+      el.style.setProperty('--toque-r', '0');
+    }
+    el.dataset.toque = h.tipo === 'circ' ? h.diam.toFixed(1) : (h.w.toFixed(1) + 'x' + h.h.toFixed(1));
+  }
 }
 addEventListener('keydown', (e) => {
   if (e.target.closest('input, textarea')) return;
@@ -2565,5 +2736,5 @@ window.aoMudarLinguaConsole = () => {
   arrumar();
 };
 if (typeof window.linguaConsole === 'function' && window.linguaConsole() !== 'pt') window.aoMudarLinguaConsole();
-window.__traca = { fala: (c) => fala(c), balaoLigado: () => balao.classList.contains('on'), estado: () => s, buf, quadro, desenharTela, ir, tela: (t, p) => { tela2 = t; pag = p || 0; }, set: (o) => Object.assign(s, o), evento: (e) => { evento = e; } };
+window.__traca = { fala: (c) => fala(c), balaoLigado: () => balao.classList.contains('on'), estado: () => s, buf, quadro, desenharTela, ir, tela: (t, p) => { tela2 = t; pag = p || 0; }, set: (o) => Object.assign(s, o), evento: (e) => { evento = e; }, especie: () => especieId, porEspecie, andar: () => x };
 })();
