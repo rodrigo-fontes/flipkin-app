@@ -2,7 +2,7 @@
 // token de uso único no fragmento do endereço (#entrar=…), o app o troca por uma sessão (função `conta`) e a guarda só neste
 // aparelho. O bot e o app se ligam por um botão: o app pede um código curto (função `vinculo`) e abre o Telegram com ele.
 // Tudo aqui é puro: o `fetch` e o armazenamento entram como argumento, para testar sem rede.
-import { BANCOS } from './banco.js?v=b78668b';
+import { BANCOS } from './banco.js?v=1a33cd2';
 
 const SESSAO = 'flipkin.sessao', QUAL = 'flipkin.banco', VINCULAR = 'flipkin.vincular';
 const LINGUAS = ['pt', 'en', 'es'];
@@ -128,10 +128,22 @@ export async function entrarComSenha({ email, senha, banco }, buscar = globalThi
 export const cadastrarComSenha = ({ email, senha, maior, lingua, banco }, buscar = globalThis.fetch) => chamar(banco || 'teste', 'conta', { acao: 'cadastrar_senha', email: String(email || '').trim(), senha, maior: maior === true, lingua: lingua || 'pt' }, null, buscar).then(() => true);
 // "Não fui eu" (#1727): encerra todas as sessões da conta e manda um link novo de senha ao e-mail dela.
 export const naoFuiEu = ({ token, banco, lingua }, buscar = globalThis.fetch) => chamar(banco || 'teste', 'conta', { acao: 'senha_nao_fui', token, lingua: lingua || 'pt' }, null, buscar).then(() => true);
+// Só descarte as pendências da conta anterior depois que o servidor aceitar o link.
+function guardarEntrada(sessao, banco, armazem) {
+  if (!sessao?.access_token || !sessao.refresh_token) throw erro('sessao', 401);
+  if (lerSessao(armazem) || armazem.getItem('flipkin.chave')) {
+    // Aqui a remoção precisa funcionar antes de entregar a sessão ao app.
+    armazem.removeItem(CONVITE);
+    armazem.removeItem(VINCULAR);
+    armazem.removeItem('flipkin.cartucho');
+  }
+  return guardarSessao(sessao, banco, armazem);
+}
+
 // Ela toca no link: o app troca o token por uma sessão. Devolve { acesso, pessoa } (pessoa null = ainda falta o cadastro).
 export async function verificarLink({ token, tipo, banco }, buscar = globalThis.fetch, armazem = globalThis.localStorage) {
   const d = await chamar(banco || 'teste', 'conta', { acao: 'verificar', token, tipo }, null, buscar);
-  return { acesso: guardarSessao(d.sessao, banco || 'teste', armazem), pessoa: d.pessoa };
+  return { acesso: guardarEntrada(d.sessao, banco || 'teste', armazem), pessoa: d.pessoa };
 }
 // App aberto dentro do Telegram: se este chat já está ligado a uma conta, entra sem e-mail. Devolve null quando não há conta ligada.
 export async function entrarPeloTelegram({ initData, banco }, buscar = globalThis.fetch, armazem = globalThis.localStorage) {
@@ -197,7 +209,7 @@ export async function entrarComSessao({ sessao, banco }, buscar = globalThis.fet
   const d = await chamar(b, 'conta', { acao: 'eu' }, sessao, buscar);
   if (d.bloqueio === 'google_sem_verificar') return { acesso: null, pessoa: null, bloqueio: d.bloqueio };
   const s = d.juntou === true && d.sessao && typeof d.sessao.access_token === 'string' ? d.sessao : sessao;
-  return { acesso: guardarSessao(s, b, armazem), pessoa: d.pessoa, juntou: d.juntou === true };
+  return { acesso: guardarEntrada(s, b, armazem), pessoa: d.pessoa, juntou: d.juntou === true };
 }
 // 3. Primeiro acesso: cria a pessoa do app com o nome e o idioma do cadastro.
 // Versão da política de privacidade que o cadastro mostra (a data da política em flipkin.com.br/privacidade.html). Mudou o texto: muda aqui.
@@ -248,7 +260,7 @@ export const confirmarEmail = (acesso, token, buscar = globalThis.fetch, armazem
 export const situacaoAceite = (acesso, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'conta', { acao: 'aceite' }, buscar, armazem);
 export const aceitarPolitica = (acesso, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'conta', { acao: 'aceitar', politica: VERSAO_POLITICA, termos: VERSAO_TERMOS }, buscar, armazem);
 // Apagar a conta e tudo o que é da pessoa (LGPD, #178). Sem volta: quem chama já confirmou na tela.
-export const apagarConta = (acesso, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'conta', { acao: 'apagar', confirmar: true }, buscar, armazem).then((d) => d.ok === true);
+export const apagarConta = (acesso, buscar = globalThis.fetch, armazem = globalThis.localStorage, atual = '') => comSessao(acesso, 'conta', { acao: 'apagar', confirmar: true, ...(atual ? { senha_atual: atual } : {}) }, buscar, armazem).then((d) => d.ok === true);
 // Falta aceitar a versão atual? (versão nula ou mais velha que a que o app mostra; AAAA-MM-DD compara como texto)
 // Falta aceitar a versão atual da política ou dos termos? Recebe a situação do servidor ({ versao, termos_versao }); versão nula ou mais velha falta.
 export const faltaAceite = (situacao) => {
