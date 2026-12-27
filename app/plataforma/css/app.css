@@ -2275,7 +2275,9 @@ li.feito>.wing-n{background:var(--vd);color:var(--noite)}
 .wing-form .campo{margin:0}.wing-form .campo .rot{margin:0}
 .wing-codigo-entrada{display:block;position:relative;width:100%;max-width:420px;border-radius:12px}
 .wing-codigo-entrada:focus-within{outline:2px solid var(--am);outline-offset:5px}
-.wing-codigo-entrada input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;font-size:16px;cursor:text;border:0;background:none}
+.wing-codigo-entrada input{position:absolute;inset:0;width:100%;height:100%;margin:0;font-size:16px;cursor:text;border:0;background:transparent;color:transparent;-webkit-text-fill-color:transparent;caret-color:transparent}
+.wing-codigo-entrada input,.wing-codigo-entrada input:focus-visible{forced-color-adjust:none;outline:0}
+.wing-codigo-entrada input::selection{background:transparent;color:transparent;-webkit-text-fill-color:transparent}
 .wing-codigo-casas{display:grid;gap:clamp(2px,1vw,6px);pointer-events:none}
 .wing-codigo-casa{display:grid;place-items:center;height:54px;min-width:0;border:2px solid color-mix(in srgb,var(--lc) 28%,transparent);border-radius:12px;background:color-mix(in srgb,black 22%,transparent);color:var(--tx);font:clamp(14px,4.6vw,20px) var(--pixel)}
 .wing-codigo-entrada:focus-within .wing-codigo-casa.atual{border-color:var(--am);box-shadow:0 0 0 3px color-mix(in srgb,var(--am) 22%,transparent)}
