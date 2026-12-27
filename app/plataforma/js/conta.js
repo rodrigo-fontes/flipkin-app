@@ -2,7 +2,7 @@
 // token de uso único no fragmento do endereço (#entrar=…), o app o troca por uma sessão (função `conta`) e a guarda só neste
 // aparelho. O bot e o app se ligam por um botão: o app pede um código curto (função `vinculo`) e abre o Telegram com ele.
 // Tudo aqui é puro: o `fetch` e o armazenamento entram como argumento, para testar sem rede.
-import { BANCOS } from './banco.js?v=0ba0e0d';
+import { BANCOS } from './banco.js?v=9ffccd8';
 
 const SESSAO = 'flipkin.sessao', QUAL = 'flipkin.banco', VINCULAR = 'flipkin.vincular';
 const LINGUAS = ['pt', 'en', 'es'];
@@ -218,14 +218,15 @@ export const VERSAO_POLITICA = '2026-12-17';
 // com esta data. Mudou o texto: muda aqui e o resumo em app.aceite.mudou_*, e quem já tem conta aceita de novo sabendo o que mudou.
 export const VERSAO_TERMOS = '2026-12-24';
 // Portão (#1254): vai junto o código do convite guardado no aparelho; sem convite nem liberação o servidor responde o erro 'fila'.
-// Fuso IANA do navegador (Issue #2219). Sem Intl, ou com nome longo demais, o cadastro segue sem fuso e o banco fica no padrão.
+// #2672: Intl também pode devolver um deslocamento (-03:00). Nesse caso vale o padrão do banco.
+const fusoParaCadastro = z => typeof z === 'string' && z.length <= 64 && /^[A-Za-z0-9_+\-]+(?:\/[A-Za-z0-9_+\-]+)*$/.test(z) ? z : '';
 export function fusoDoNavegador(intl = globalThis.Intl) {
   try {
     const z = intl?.DateTimeFormat?.().resolvedOptions?.().timeZone;
-    return typeof z === 'string' && z.length > 0 && z.length <= 64 ? z : '';
+    return fusoParaCadastro(z);
   } catch { return ''; }
 }
-export const criarPessoa = (acesso, { nome, lingua, maior, fuso }, buscar = globalThis.fetch, armazem = globalThis.localStorage) => { const convite = lerConvite(armazem); const zona = typeof fuso === 'string' && fuso.length > 0 && fuso.length <= 64 ? fuso : ''; return comSessao(acesso, 'conta', { acao: 'criar', nome, lingua, maior: maior === true, politica: VERSAO_POLITICA, termos: VERSAO_TERMOS, ...(zona ? { fuso: zona } : {}), ...(convite ? { convite } : {}) }, buscar, armazem); };
+export const criarPessoa = (acesso, { nome, lingua, maior, fuso }, buscar = globalThis.fetch, armazem = globalThis.localStorage) => { const convite = lerConvite(armazem); const zona = fusoParaCadastro(fuso); return comSessao(acesso, 'conta', { acao: 'criar', nome, lingua, maior: maior === true, politica: VERSAO_POLITICA, termos: VERSAO_TERMOS, ...(zona ? { fuso: zona } : {}), ...(convite ? { convite } : {}) }, buscar, armazem); };
 export const filaSair = (acesso, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'conta', { acao: 'fila_sair' }, buscar, armazem);
 // Quem confirmou "menor" no cadastro (#2152): a conta do Auth da própria sessão é apagada na hora; recusa (409) se já existe pessoa.
 export const menorApagar = (acesso, buscar = globalThis.fetch, armazem = globalThis.localStorage) => comSessao(acesso, 'conta', { acao: 'menor_apagar', confirmar: true }, buscar, armazem).then((d) => d.ok === true);
