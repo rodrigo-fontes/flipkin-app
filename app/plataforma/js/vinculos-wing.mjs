@@ -3,9 +3,9 @@
 // lista do Wing e os vínculos atuais, e uma revisão desatualizada recebe 409.
 // A gravação em lote precisa validar unanimemente a edição, a posse e a revisão
 // no servidor. Só a resposta do servidor pode informar o estado sincronizado.
-import { t, num } from './textos.js?v=90239b3';
-import { esc } from './ui.js?v=90239b3';
-import { assinaturaReader } from '../marca/logo.mjs?v=90239b3';
+import { t, num } from './textos.js?v=46fd4d9';
+import { esc } from './ui.js?v=46fd4d9';
+import { assinaturaReader } from '../marca/logo.mjs?v=46fd4d9';
 
 const titulo = (chave, vars) => esc(t('app.vinculos_wing.' + chave, vars));
 const inteiro = (n) => Number.isInteger(n) && n > 0;
@@ -513,7 +513,8 @@ export function folhaVinculosWing({ proposta = null, buscando = false, fichaProg
       h = troca ? 'confirmar_troca' : 'mesma_edicao';
       const outra = botao(troca ? 'revise' : 'escolher', troca ? 'voltar' : 'outra_edicao', 'sec', '', ocupada);
       corpo = comparar(livro, arquivo) +
-        (troca ? `<p>${titulo('troca_aviso', { anterior: livro.vinculo.titulo, novo: arquivo.titulo })}</p>` : '') +
+        (troca ? `<p>${titulo('troca_aviso', { anterior: livro.vinculo.titulo, novo: arquivo.titulo })}</p>
+          <p role="status" aria-live="polite">${titulo('troca_aviso_progresso')}</p>` : '') +
         `<div class="wing-opcoes-inline">${outra}<details class="wing-detalhe-flutuante"><summary>${titulo('conferir_dados')}</summary>
           <div class="wing-detalhe-conteudo">${evidencias(livro, arquivo)}${privacidade}<p>${titulo('paginas_explicacao')}</p></div></details></div>`;
       const acao = !troca && livro.vinculo && !mesmoPar ? 'substituir' : 'salvar';
