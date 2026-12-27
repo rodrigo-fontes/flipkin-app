@@ -2,10 +2,10 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link do app de hoje),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { lerVinculosWing } from './vinculos-wing.mjs?v=c856871';
-import { PAGINA_FOTO } from './exemplo.mjs?v=c856871';
-import { codigoDePais } from './paises.mjs?v=c856871';
-import { codigoDeFalha } from './falha_codigo.mjs?v=c856871';
+import { lerVinculosWing } from './vinculos-wing.mjs?v=0ba0e0d';
+import { PAGINA_FOTO } from './exemplo.mjs?v=0ba0e0d';
+import { codigoDePais } from './paises.mjs?v=0ba0e0d';
+import { codigoDeFalha } from './falha_codigo.mjs?v=0ba0e0d';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -34,13 +34,28 @@ const ddmm = (iso) => (iso ? `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice
 // A chave chega pelo link (#chave=… ou o #api=… do app de hoje, de onde sai o t=) e fica no aparelho.
 // Tira o #... do endereço da página (onde veio a chave) sem recarregar; só na página de verdade, nunca num objeto de teste.
 function tirarDoEndereco(local) { try { if (local && local === globalThis.location && globalThis.history && globalThis.history.replaceState) globalThis.history.replaceState(null, '', local.pathname + local.search); } catch (e) { /* sem histórico */ } }
+function enderecoComChave(local) {
+  const h = decodeURIComponent((local && local.hash) || '');
+  const m = h.match(/[#&]chave=([0-9a-f]{64})\b/) || h.match(/[?&]t=([0-9a-f]{64})\b/);
+  const b = h.match(/[#&]banco=(teste|producao)\b/);
+  return { chave: m ? m[1] : null, banco: b ? b[1] : null };
+}
+function bancoDaChave(banco, armazem) {
+  let q = banco;
+  if (!q) try { q = armazem.getItem(QUAL); } catch (e) { }
+  return BANCOS[q] ? q : 'teste';
+}
+export function chaveDoLink(local = globalThis.location, armazem = globalThis.localStorage) {
+  try {
+    const c = enderecoComChave(local);
+    return c.chave ? { chave: c.chave, banco: bancoDaChave(c.banco, armazem) } : null;
+  } catch (e) { return null; }
+}
 export function lerChave(local = globalThis.location, armazem = globalThis.localStorage) {
   let chave = null, banco = null;
   try {
-    const h = decodeURIComponent((local && local.hash) || '');
-    const m = h.match(/[#&]chave=([0-9a-f]{64})\b/) || h.match(/[?&]t=([0-9a-f]{64})\b/);
-    if (m) chave = m[1];
-    const b = h.match(/[#&]banco=(teste|producao)\b/); if (b) banco = b[1];
+    const c = enderecoComChave(local);
+    chave = c.chave; banco = c.banco;
     if (chave) { armazem.setItem(CHAVE, chave); tirarDoEndereco(local); } else chave = armazem.getItem(CHAVE);   // a chave do link vai para o aparelho e some da barra de endereço e do histórico (#771)
     if (banco) armazem.setItem(QUAL, banco); else banco = armazem.getItem(QUAL);
   } catch (e) { /* sem armazenamento: só a chave do link, se houver */ }
