@@ -3,9 +3,9 @@
 // banco pela função `plataforma` (banco.js converte a resposta de estado_plataforma neste mesmo formato).
 // As funções são puras sobre o objeto de estado (E), para rodar igual no navegador e nos testes do Node.
 
-import * as EXEMPLO from './exemplo.mjs?v=46fd4d9';
-import { diaAntes } from './registro_dia.mjs?v=46fd4d9';
-import { corValida, normalizarCor } from './cor_citacao.mjs?v=46fd4d9';
+import * as EXEMPLO from './exemplo.mjs?v=b78668b';
+import { diaAntes } from './registro_dia.mjs?v=b78668b';
+import { corValida, normalizarCor } from './cor_citacao.mjs?v=b78668b';
 
 const copia = (x) => JSON.parse(JSON.stringify(x));
 
@@ -39,6 +39,12 @@ export function quemCome(E, l) { const r = vivos(E).find((x) => x.cartucho.no_co
 export const DIAS_NA_LIXEIRA = 60;
 export function diasRestantes(r, hoje) { const d = Math.floor((Date.parse(hoje + 'T12:00:00Z') - Date.parse(String(r.lixeira_em).slice(0, 10) + 'T12:00:00Z')) / 864e5); return Math.max(0, DIAS_NA_LIXEIRA - (Number.isFinite(d) ? d : 0)); }
 export const petLigado = (E) => E.console.pilhas && E.console.ligado;
+const FASES_PET = ['ovo', 'larvinha', 'lagarta', 'casulo', 'mariposa', 'sabia', 'campea'];
+const LIMITES_FASE = [0, 0, 0.2, 0.4, 0.6, 0.8, 1];
+const faseDoProgresso = (pct) => {
+  const x = Math.max(0, Math.min(1, pct || 0));
+  return LIMITES_FASE.reduce((fase, limite, i) => x >= limite - 1e-9 ? i : fase, 0);
+};
 export function todosLivros(E) {
   return [...E.roteiros.flatMap((r) => r.estado_app.livros.filter((l) => !r.lixeira_em || l.status !== 'a_ler').map((l) => ({ ...l, rot: r.id }))), ...E.avulsos.map((l) => ({ ...l, rot: null }))];
 }
@@ -150,12 +156,18 @@ export function registrar(E, { livroId, pagina, dia = E.hoje }) {
     p.livrosLidos = e.livros.filter((x) => x.status === 'lido').length; if (dia === E.hoje) p.hojePaginas = (p.hojePaginas || 0) + n;
     const i = 6 - Math.round((Date.parse(E.hoje + 'T12:00:00Z') - Date.parse(dia + 'T12:00:00Z')) / 864e5);
     if (p.semana && i >= 0) p.semana[i] += n;
-    e.leituras.push({ dia, pagina: v, sessao: n, livro_id: l.livro_id, do_roteiro: true, avulso: false });
-    // Com o pet ligado, ele come e choca; hibernando (ou sem pilhas), as leituras não o alimentam.
-    if (petLigado(E)) {
-      if (r.cartucho.estado === 'vazio') { r.cartucho.estado = 'andamento'; e.pet.nFase = Math.max(1, e.pet.nFase || 0); }
-      e.pet.estado = 'bem';   // #2218: o vocabulário é o do banco (ovo, bem, fome, doente, hiberna)
+    // A leitura conta para a fase mesmo com o pet desligado; comida e saída do lacrado esperam o pet ligado (#2396).
+    const alimenta = petLigado(E);
+    e.leituras.push({ dia, pagina: v, sessao: n, livro_id: l.livro_id, do_roteiro: true, avulso: false, ...(alimenta ? {} : { alimenta: false }) });
+    if (alimenta && r.cartucho.estado === 'vazio') r.cartucho.estado = 'andamento';
+    const fase = faseDoProgresso(p.pct);
+    e.pet.fase = FASES_PET[fase];
+    e.pet.nFase = Math.min(4, fase);
+    if (alimenta) {
+      const comido = e.leituras.reduce((s, x) => s + (x.dia === dia && x.alimenta !== false ? Math.max(0, x.sessao || 0) : 0), 0);
+      e.pet.fome = Math.min(4, Math.floor(comido / 10));
     }
+    e.pet.estado = (e.pet.fome ?? 0) > 1 ? 'bem' : 'fome';   // #2218: o vocabulário é o do banco (ovo, bem, fome, doente, hiberna)
   }
   else (E.leituras_avulsas = E.leituras_avulsas || []).push({ dia, pagina: v, sessao: n, livro_id: l.livro_id, do_roteiro: false, avulso: true });
   return { n, terminou: l.status === 'lido' };
