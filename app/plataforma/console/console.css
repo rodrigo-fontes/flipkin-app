@@ -10,8 +10,8 @@
    LAYOUT tela fixa; celular: 4 abas (Traça, Card, Mapa, Painel) que deslizam de lado; tela larga: Traça fixa à esquerda e as outras abas à direita */
 :root{color-scheme:light;--bg:#f2c94c;--ink:#2a1d12;--egg:#ff7a5c;--egg2:#e85a3c;--panel:#fff8e6;--line:#2a1d12;--mute:#7a6a55;--lcdbg:#c9c5a3;--lcdink:#22241c;
   --vis:#e85a3c;--falta:#f6d58c;--terra:#e9dcc0;--mar:#fff8e6;--nav:#fff8e6}
-:root[data-theme=dark]{--bg:#2b2316;--ink:#fff3dc;--panel:#3a2f1e;--line:#fff3dc;--mute:#cdbb9c;--falta:#8a6b2a;--terra:#57482f;--mar:#3a2f1e;--nav:#3a2f1e}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#2b2316;--ink:#fff3dc;--panel:#3a2f1e;--line:#fff3dc;--mute:#cdbb9c;--falta:#8a6b2a;--terra:#57482f;--mar:#3a2f1e;--nav:#3a2f1e}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#2b2316;--ink:#fff3dc;--panel:#3a2f1e;--line:#fff3dc;--mute:#cdbb9c;--falta:#8a6b2a;--terra:#57482f;--mar:#3a2f1e;--nav:#3a2f1e}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#2b2316;--ink:#fff3dc;--panel:#3a2f1e;--line:#fff3dc;--mute:#cdbb9c;--falta:#8a6b2a;--terra:#57482f;--mar:#3a2f1e;--nav:#3a2f1e}}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
 body{background:var(--bg);color:var(--ink);font:16px/1.45 Nunito,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}

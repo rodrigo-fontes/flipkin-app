@@ -71,7 +71,7 @@ main::-webkit-scrollbar{display:none}
 .btn.tg:active{box-shadow:1px 1px 0 #064467}
 .cartao p.fraco+.btn,.cartao .aviso-lcd+.btn{margin-top:12px}   /* o botão não encosta no texto do cartão (Telegram em Ajustes) */
 .lcdin{width:100%;height:44px;border-radius:12px;border:3px solid var(--lt);background:var(--lcd);color:var(--lt);padding:0 12px;font:600 16px var(--corpo)}
-input[type="date"].lcdin{color-scheme:light}   /* o ícone do calendário é escuro sobre o LCD claro */
+.lcdin,.reg-c input,.pr-dig input{color-scheme:light}   /* controles claros (LCD e %): setas, seletores nativos e calendário escuros sobre fundo claro (#1085, #1512) */
 .lcdin::placeholder{color:rgba(47,58,31,.55)}
 .campo{display:grid;gap:5px}
 .busca{display:flex;align-items:center;gap:10px;height:44px;border-radius:12px;background:rgba(255,255,255,.08);padding:0 12px}
@@ -333,8 +333,9 @@ button.cartao{cursor:pointer}
 .cad .aceite-rodape{display:flex;flex-direction:column;gap:12px}.cad .aceite-apoio{color:#d8d3f7}.cad .aceite-ajuda{width:44px;height:44px;align-self:center}.cad .aceite-ajuda:active{background:rgba(255,255,255,.2)}   /* aviso de aceite (#1018): alvo de 44px, contraste AA */
 #aceiteEstado{text-align:center;color:#fff;font-size:14px}
 #app:has(#cad) #folha:has([data-acao="cad_fila_sair"]) .linha{flex-direction:column;align-items:stretch}
+input[type=checkbox],input[type=radio]{accent-color:var(--am)}
 .cad input[type=checkbox]{width:20px;height:20px;accent-color:var(--am)}
-select.lcdin{appearance:none}
+select.lcdin{appearance:none;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 12 12' fill='none' stroke='%232f3a1f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2.5 4.5 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:12px}
 textarea.lcdin{height:auto;padding:10px 12px;resize:vertical}
 :where(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),textarea,select){font-size:16px}   /* campo de texto com 16 px: o iPhone não amplia a tela ao focar */
 :focus-visible{outline:3px solid var(--am);outline-offset:2px}
@@ -2723,4 +2724,19 @@ li.feito>.wing-n{background:var(--vd);color:var(--noite)}
   .miolo.painel:has(.convite-roteiro) .meta-linha>.forte{grid-area:1/2;font-size:14px;line-height:1.2}
   .miolo.painel:has(.convite-roteiro) .meta-linha>.barra{grid-column:1/-1}
   .miolo.painel:has(.convite-roteiro) .meta-linha>.fraco{display:none}
+}
+/* #1512: Firefox ("Substituir cores da página") e Alto Contraste (forced-colors: active) zeram fundos sem borda; preserva contornos e estados. */
+@media (forced-colors:active){
+  .btn,.registrar,.chip,.as-pill{border:1px solid ButtonText}
+  .registrar svg path{fill:currentColor}
+  select.lcdin{appearance:auto;background-image:none;padding-right:12px}
+  .chip[aria-pressed=true],nav.abas button[aria-selected=true],.pf-abas button[aria-selected=true]{outline:2px solid Highlight;outline-offset:-2px}
+  .sw,.comp-chave i{border:1px solid ButtonText}
+  .sw i,.comp-chave i::after{background:ButtonText;forced-color-adjust:none}
+  [aria-checked=true] .sw,.comp-chave[aria-checked="true"] i{background:Highlight;border-color:Highlight;forced-color-adjust:none}
+  [aria-checked=true] .sw i,.comp-chave[aria-checked="true"] i::after{background:HighlightText}
+  .barra,.pr-pista{border:1px solid CanvasText}
+  .barra i,.pr-pista i.foi,.sn-barra i.on,.check.ok,.barras span{background:Highlight;color:HighlightText;forced-color-adjust:none}
+  .barras span.hoje{outline:2px solid CanvasText}
+  .capa .c,.pr-capa,.lombada,canvas{forced-color-adjust:none}
 }
