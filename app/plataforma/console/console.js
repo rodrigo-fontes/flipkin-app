@@ -392,7 +392,7 @@ function ctxNovo() {
   try { if (audio && audio.state !== 'closed') audio.close(); } catch (e) { /* nada */ }
   audio = null; return ctxAudio();
 }
-function ctxAudio() {
+function ctxAudio(mecanico = false) {
   // #1330: no iPhone o contexto nasce parado e só liga depois; trocar um recém-nascido descartava o clique e o cartucho já marcados nele.
   if (audio && audio.state !== 'running' && (audio.state === 'closed' || (Date.now() - ultimoToque < 1500 && Date.now() - audioNasceu > 1000))) {
     try { diag('contexto novo', { era: audio.state }); } catch (e) { /* diag ainda não existe */ }
@@ -400,7 +400,10 @@ function ctxAudio() {
     audio = null;
   }
   if (!audio) { audio = new (window.AudioContext || window.webkitAudioContext)(); audioNasceu = Date.now(); }
-  if (!guardado && audio.state !== 'running') { try { audio.resume(); } catch (e) { /* tenta no próximo toque */ } }
+  if ((!guardado || (mecanico && !noEstojo)) && audio.state !== 'running') {
+    const falha = e => diag('retomar áudio', { erro: e.name });
+    try { audio.resume().catch(falha); } catch (e) { falha(e); }
+  }
   return audio;
 }
 // ---------- diagnóstico (Ajustes › Copiar diagnóstico) ----------
@@ -634,11 +637,18 @@ function posBalao() {
 // ---------- botões do aparelho ----------
 // Easter egg: A A B B A B A B gira o console e mostra o verso. Cartucho: 1º toque tira, 2º encaixa e desvira.
 const SEQ_VERSO = 'AABBABAB'; let seqVerso = '';
-function somCartucho(sai) {
+// A troca cala a voz e a eletrônica. Só a peça em movimento pode soar, nunca no estojo.
+function prepararSomPeca() {
+  if (!som || noEstojo) return;
+  try { ctxAudio(true); } catch (e) { diag('iniciar áudio', { erro: e.name }); }
+}
+function somPilha(peca) { if (!guardado) somMecanico(peca); }
+function somCartucho(sai) { somMecanico(sai ? 'tirarCartucho' : 'porCartucho'); }
+function somMecanico(peca) {
   // Cartucho de verdade: o estalo seco da trava, o plástico raspando no trilho e o "toc" da carcaça.
-  if (!som || guardado) return;
+  if (!som || noEstojo) return;
   try {
-    ctxAudio();
+    ctxAudio(true);
     const t0 = audio.currentTime, sr = audio.sampleRate;
     const ruido = (t, dur, freq, q, vol, f2) => {                 // ruído filtrado (estalo curto ou raspada longa)
       const n = Math.max(1, Math.floor(sr * dur)), buf = audio.createBuffer(1, n, sr), d = buf.getChannelData(0);
@@ -663,10 +673,18 @@ function somCartucho(sai) {
       ruido(t, .0018, 5200, .8, forte ? 1.6 : 1.1); ruido(t, .0012, 9000, .7, forte ? .7 : .45);
       ping(t, 4300, .018, forte ? .05 : .035); toc(t, 420, 300, .012, forte ? .06 : .04);
     };
-    if (sai) {                                                    // aperta a trava (tic), ela solta (clac) e o cartucho sobe
+    if (peca === 'solta') {
+      ruido(0, .04, 2600, 2, .8); toc(.02, 240, 120, .06, .18);
+    } else if (peca === 'tampa') {
+      ruido(0, .03, 900, 2, .9); toc(0, 160, 80, .12, .3); ruido(.06, .02, 4000, 2, .4);
+    } else if (peca === 'porPilha') {
+      ruido(0, .035, 3200, 2, .9); ruido(.045, .05, 1400, 2, .5); toc(.04, 210, 115, .08, .25);
+    } else if (peca === 'tirarPilha') {
+      toc(0, 210, 330, .045, .16); ruido(.012, .05, 1200, 1.5, .2, 3100); ping(.06, 1800, .04, .05);
+    } else if (peca === 'tirarCartucho') {                         // aperta a trava (tic), ela solta (clac) e o cartucho sobe
       clique(0, false); clique(.055, true);
       ruido(.08, .14, 1200, 1.4, .1, 2600);
-    } else {                                                      // desce no trilho e trava dos dois lados: clic-clac
+    } else if (peca === 'porCartucho') {                         // desce no trilho e trava dos dois lados: clic-clac
       ruido(0, .12, 2600, 1.4, .1, 1200);
       clique(.13, true); clique(.165, false);
     }
@@ -699,7 +717,7 @@ function tocarCartucho() {
   if (game.classList.contains('girando') || costas.classList.contains('pondo')) return;
   if (!costas.classList.contains('solto')) { costas.classList.add('solto'); somCartucho(true); return; }   // sai do encaixe e vem para a mão
   costas.classList.remove('solto'); costas.classList.add('pondo');                                          // volta para o encaixe
-  if (semMovimento()) { costas.classList.remove('pondo'); virarConsole(); return; }
+  if (semMovimento()) { somCartucho(false); costas.classList.remove('pondo'); virarConsole(); return; }
   setTimeout(() => somCartucho(false), 420);
   setTimeout(() => { costas.classList.remove('pondo'); virarConsole(); }, 900);
 }
@@ -934,7 +952,7 @@ function apertar(b) {
 }
 ['A', 'B', 'L', 'R', 'U', 'D'].forEach((b) => document.getElementById('b' + b).addEventListener('click', () => apertar(b)));
 document.getElementById('cartucho').addEventListener('click', tocarCartucho);
-document.getElementById('sLiga').addEventListener('click', trocarLiga);
+document.getElementById('sLiga').addEventListener('click', () => { cliqueTecla('chave'); trocarLiga(); });
 document.getElementById('confSim').addEventListener('click', () => perguntarDesliga(true));
 document.getElementById('confNao').addEventListener('click', () => perguntarDesliga(false));
 setTimeout(() => aplicarLiga(false), 0);
@@ -948,7 +966,14 @@ tela.addEventListener('click', () => {                 // carinho
   if (nivel() === 'dorme') return agoraNao('Agora não dá: estou dormindo.');
   evento = { tipo: 'feliz', q: 0, fim: 4 }; bip(2400, 50, 2); passo();
 });
-document.getElementById('sSom').addEventListener('click', (e) => { som = !som; guarda.por('som', som); e.currentTarget.classList.toggle('off', !som); e.currentTarget.setAttribute('aria-pressed', som); if (som) bip(2000, 40); });
+document.getElementById('sSom').addEventListener('click', (e) => {
+  if (som) cliqueTecla('chave');
+  som = !som;
+  guarda.por('som', som);
+  e.currentTarget.classList.toggle('off', !som);
+  e.currentTarget.setAttribute('aria-pressed', som);
+  if (som) cliqueTecla('chave');
+});
 document.getElementById('sSom').classList.toggle('off', !som); document.getElementById('sSom').setAttribute('aria-pressed', som);
 document.getElementById('sRes').addEventListener('click', (e) => { const b = e.currentTarget; b.classList.add('flash'); setTimeout(() => b.classList.remove('flash'), 300); bip(1500, 50, 2); if (boot.ativo()) return; tela2 = null; sel = -1; pag = 0; balao.classList.remove('on'); ir(0); quadro(); pintar(); marcarIcones(); teste = null; if (tracaLigada && !game.classList.contains('verso')) boot.abrir({ motivo: 'reset', gravar: relerComBoot }); else carregar(); });   // RESET: volta para a tela inicial da Traça (e recarrega)
 
@@ -1060,17 +1085,27 @@ document.getElementById('fReabrir').addEventListener('click', () => { guarda.por
 // Por isso há um elemento único para as falas dela, "destravado" (com um silêncio) no primeiro toque em qualquer botão.
 const tocadorFala = new Audio(); tocadorFala.preload = 'auto'; tocadorFala.setAttribute('playsinline', '');
 let tocadorDestravado = false;
-const SILENCIO = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
+const SILENCIO = 'data:audio/wav;base64,UklGRnQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==';
 function destravarAudio() {
+  if (guardado) return;
+  if (!audio || audio.state !== 'running') {
+    try {
+      const c = ctxAudio();
+      // Um quadro silencioso no próprio gesto também ativa a saída no WebKit.
+      if (c.state !== 'running') {
+        const fonte = c.createBufferSource();
+        fonte.buffer = c.createBuffer(1, 1, c.sampleRate);
+        fonte.connect(c.destination); fonte.start();
+      }
+    } catch (e) { diag('destravar áudio', { erro: e.name }); }
+  }
   if (tocadorDestravado) return;
   tocadorDestravado = true;
   try { tocadorFala.src = SILENCIO; const p = tocadorFala.play(); if (p) p.then(() => tocadorFala.pause()).catch(() => { tocadorDestravado = false; }); } catch (e) { tocadorDestravado = false; }
-  try { ctxAudio(); } catch (e) { /* sem som */ }
 }
-addEventListener('pointerdown', destravarAudio, { capture: true });
-addEventListener('pointerdown', () => { if (!audio || audio.state !== 'running') { try { ctxAudio(); } catch (e) { /* sem som */ } } }, { capture: true });
-addEventListener('touchend', () => { if (!guardado && audio && audio.state !== 'running') { try { audio.resume(); } catch (e) { /* nada */ } } }, { capture: true });
-addEventListener('keydown', destravarAudio, { capture: true });
+for (const gesto of ['pointerdown', 'pointerup', 'touchend', 'keydown', 'click']) {
+  addEventListener(gesto, destravarAudio, { capture: true });
+}
 
 // ---------- áudios guardados no aparelho ----------
 // Cada fala é baixada uma vez só: fica na memória e no armazenamento do app (sobrevive a fechar e abrir).
@@ -1506,7 +1541,7 @@ const aviso = (t, ticks) => { balao.innerHTML = esc_(t); balao.classList.remove(
 // O bipe do aparelho depois do clique da tecla (como num tamagotchi de verdade). Marcado no relógio do
 // próprio áudio, no mesmo toque: no iPhone um som disparado por setTimeout fora do toque pode não sair.
 function bipTecla(b) { bip(b === 'B' ? 1300 : 1900, 50, 1, .04, .09); }
-function cliqueTecla(grave, solta) {
+function cliqueTecla(tipo, solta = false) {
   // Botão de controle de videogame: ao apertar, um "toc" abafado de borracha batendo no plástico;
   // ao soltar, um "tic" leve. Feito de ruído curto filtrado + o corpo grave do plástico.
   if (!som || guardado) return;
@@ -1526,20 +1561,36 @@ function cliqueTecla(grave, solta) {
       g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
       o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + dur + .01);
     };
+    if (tipo === 'macio') {
+      estalo(.018, solta ? 1100 : 740, 1, solta ? .22 : .4);
+      corpo(solta ? 380 : 260, solta ? 240 : 125, .045, solta ? .05 : .11);
+      return;
+    }
+    if (tipo === 'chave') {
+      estalo(.011, 3700, 2, .95); estalo(.006, 6500, 1, .4);
+      corpo(930, 460, .018, .12);
+      return;
+    }
     // microchave de fliperama: estalo seco e agudo nas duas pontas do curso, quase sem "corpo"
-    if (solta) { estalo(.003, grave ? 3800 : 4600, 3.5, .5); estalo(.002, 7000, 2, .18); corpo(grave ? 1300 : 1600, 900, .008, .02); return; }
-    estalo(.004, grave ? 3200 : 4000, 3, .9);                     // o "clique" da chave
+    if (solta) { estalo(.003, 3800, 3.5, .5); estalo(.002, 7000, 2, .18); corpo(1300, 900, .008, .02); return; }
+    estalo(.004, 3200, 3, .9);                     // o "clique" da chave
     estalo(.0025, 7500, 2, .3);                                   // brilho do estalo
-    corpo(grave ? 240 : 320, grave ? 160 : 220, grave ? .022 : .016, grave ? .07 : .05);   // só um toque de plástico
+    corpo(240, 160, .022, .07);   // só um toque de plástico
   } catch (e) { /* sem som */ }
 }
 document.querySelectorAll('#game .btn, #game .pilulas button').forEach((b) => {
+  const tipo = b.classList.contains('btn') ? 'tecla' : 'macio';
   b.addEventListener('pointerdown', () => {
-    cliqueTecla(b.classList.contains('btn'));
+    cliqueTecla(tipo);
     if (/^b[ABLRUD]$/.test(b.id)) bipTecla(b.id[1]);
     b.classList.remove('apertou'); void b.offsetWidth; b.classList.add('apertou');
   });
-  b.addEventListener('pointerup', () => cliqueTecla(b.classList.contains('btn'), true));
+  b.addEventListener('pointerup', () => cliqueTecla(tipo, true));
+  b.addEventListener('click', e => {
+    if (e.detail !== 0) return; // Teclado e tecnologia assistiva, sem pointerdown.
+    cliqueTecla(tipo);
+    if (tipo === 'tecla') bipTecla(b.id[1]);
+  });
   b.addEventListener('animationend', () => b.classList.remove('apertou'));
 });
 // ---------- microfone: pede uma vez só, na primeira abertura com o app ligado ----------
@@ -2717,7 +2768,7 @@ const desligar = () => { clearInterval(relogio); relogio = null; };
 document.addEventListener('visibilitychange', () => { if (document.hidden) desligar(); else { carregar(); ligar(); } });
 mostrarCopia();
 // Interface que o app usa para montar as pilhas e controlar o aparelho no iframe.
-Object.assign(window, { aplicarLiga, virarConsole, ir, tocarCartucho });
+Object.assign(window, { aplicarLiga, virarConsole, ir, tocarCartucho, prepararSomPeca, somPilha, entrarTroca, cancelarTroca });
 Object.defineProperty(window, 'tracaLigada', {
   get: () => tracaLigada, set: valor => { tracaLigada = valor; }, configurable: true,
 });
