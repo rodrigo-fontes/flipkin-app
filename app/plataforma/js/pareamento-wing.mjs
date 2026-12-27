@@ -1,7 +1,7 @@
-import { t, data, linguaAtual } from './textos.js?v=c686a06';
-import { urlPolitica } from './aviso_politica.mjs?v=c686a06';
-import { esc } from './ui.js?v=c686a06';
-import { campoCodigoHtml, normalizarCodigo } from './campo_codigo.mjs?v=c686a06';
+import { t, data, linguaAtual } from './textos.js?v=1d4de26';
+import { urlPolitica } from './aviso_politica.mjs?v=1d4de26';
+import { esc } from './ui.js?v=1d4de26';
+import { campoCodigoHtml, normalizarCodigo } from './campo_codigo.mjs?v=1d4de26';
 
 const texto = (chave) => t('app.pareamento.' + chave);
 const codigoValido = /^[ACDEFGHJKMNPQRTUWXY23456789]{8}$/;
@@ -95,6 +95,7 @@ const ondeEncontro = (icone) => `<details class="aj-instalar disp-onde"><summary
 function listaHtml(s, lista, icone) {
   const ativos = lista.filter((item) => !pendente(item));
   const nomes = lista.map((item) => nomeAparelhoExibido(item.nome_aparelho) ?? '');
+  let erroEmLinha = false;
   const linha = (item, i) => {
     const id = typeof item.aparelho_id === 'string' ? item.aparelho_id : '';
     const nome = nomes[i], pareado = dia(item.pareado_em), contato = dia(item.ultimo_contato);
@@ -103,6 +104,7 @@ function listaHtml(s, lista, icone) {
     }
     const repetido = pareado && nomes.filter((outro) => outro === nome).length > 1;   // nomes iguais: a data diz qual é
     const confirmando = s.confirmandoDesconectar && s.aparelhoId === id;
+    if (confirmando) erroEmLinha = true;
     const quem = !pendente(item) && repetido ? t('app.pareamento.nome_data', { nome, data: pareado }) : nome;
     const aviso = !pendente(item) && repetido ? t('app.pareamento.desconectar_aviso_data', { nome, data: pareado }) : t('app.pareamento.desconectar_aviso', { nome });
     const acoes = confirmando
@@ -111,8 +113,9 @@ function listaHtml(s, lista, icone) {
     return `<li><details class="aj-instalar disp-item"${confirmando || (id && s.aberto === id) ? ' open' : ''}><summary><span class="disp-ico">${icone('aparelhos', ROXO)}</span><span class="aj-txt"><b>${esc(nome)}</b>${pendente(item) ? `<small role="status">${esc(texto('aguardando'))}</small>` : pareado ? `<small>${esc(t('app.pareamento.data_par', { data: pareado }))}</small>` : ''}${contato ? `<small>${esc(t('app.pareamento.data_contato', { data: contato }))}</small>` : ''}</span>${seta}</summary>
         ${id ? `<div class="disp-acoes">${acoes}</div>` : ''}</details></li>`;
   };
+  const itens = lista.map(linha).join('');
   return `<div class="wing-grade so-um"><section class="cartao aj-lista disp-lista" aria-busy="${!!s.busy}"><div class="aj-cab">${titulo('meu_aparelho', 'rot')}${ativos.length ? seloHtml(ativos.length) : ''}</div>
-      <ul class="wing-lista-aparelhos disp-ul">${lista.map(linha).join('')}</ul>
+      ${erroEmLinha ? '' : erroHtml(s.erro)}<ul class="wing-lista-aparelhos disp-ul">${itens}</ul>
       <div class="aj-botoes disp-pe">${botao('outro', 'wing_codigo', 'pri', { desativado: !!s.busy })}</div></section>
       <section class="cartao aj-lista"><details class="aj-instalar"><summary><span class="ico">${icone('info', ROXO)}</span><span class="aj-txt"><b>${esc(texto('sincronizar_t'))}</b></span>${seta}</summary><p class="fraco">${esc(texto('sincronizar_reader'))}</p></details></section>${politica()}</div>`;
 }
@@ -122,7 +125,7 @@ export function telaPareamentoWing(estado, icone) {
   const atual = PASSO_DA_ETAPA[s.etapa] || 0;
   const cartao = (chave, corpo) => `<div class="wing-grade${atual ? '' : ' so-um'}">${atual ? guia(atual, icone) : ''}<section class="cartao aj-cx wing-etapa" aria-busy="${!!s.busy || s.etapa === 'carregando'}">${titulo(chave)}${atual ? faixa(atual) : ''}${corpo}</section></div>`;
   const aparelho = `<div class="wing-aparelho wing-nome"><span class="disp-ico">${icone('aparelhos', ROXO)}</span><div><small>${esc(texto('nome_aparelho'))}</small><b>${esc(nomeAparelhoExibido(s.nome) ?? '')}</b></div></div>`;
-  const temOutros = conhecido(s.aparelhosAnteriores);
+  const temOutros = conhecido(s.aparelhosAnteriores) || conhecido(s.pendentesAnteriores);
   const voltarLista = () => botao('voltar_lista', 'wing_lista', 'discreto', { desativado: !!s.busy && s.etapa !== 'confirmado' });
 
   if (s.etapa === 'carregando') return cartao('meu_aparelho', `<div class="espera" role="status"><span class="espera-fk" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="fraco">${esc(texto('lista_carregando'))}</span></div>`);
