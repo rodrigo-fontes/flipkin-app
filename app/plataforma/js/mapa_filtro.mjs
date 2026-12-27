@@ -1,8 +1,8 @@
 // FlipKin · filtro do Mapa (#1698): TODOS OS TEMPOS (padrão: tudo o que já foi lido ou planejado, avulsos incluídos) e NO ROTEIRO
 // (só os livros dos roteiros que existem; avulsos ficam de fora). Sem nenhum roteiro, NO ROTEIRO mostra um convite para criar um.
-import * as D from './dados.js?v=f0c4df4';
-import { t } from './textos.js?v=f0c4df4';
-import { esc } from './ui.js?v=f0c4df4';
+import * as D from './dados.js?v=65300d1';
+import { t } from './textos.js?v=65300d1';
+import { esc } from './ui.js?v=65300d1';
 
 export const FILTROS_MAPA = ['todos', 'roteiro'];
 export const filtroMapaValido = (f) => (FILTROS_MAPA.includes(f) ? f : 'todos');
