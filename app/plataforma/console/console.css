@@ -552,8 +552,27 @@ nav.abas button[aria-selected=true]{color:#a83117!important}
 .game.verso.plano .antena{right:auto!important;left:calc(var(--u,4px) * 10)}
 .game.verso.plano .argola{left:auto!important;right:22px}
 .stage.de-costas .balao,.stage.de-costas .cauda,.stage.de-costas .envio,.stage.de-costas .pedeMic{display:none!important}
-/* encaixe e cartucho */
-.costas .encaixe{position:absolute;top:0;left:20%;right:14%;height:30%;background:linear-gradient(#bfb9ad,#cfc9bd);box-shadow:inset 3px 0 2px rgba(0,0,0,.12),inset -3px 0 2px rgba(0,0,0,.12)}
+/* Trilhos e contatos ficam atrás do botão, inclusive quando não há cartucho. */
+.costas .encaixe {
+  position:absolute;top:0;left:17%;right:17%;height:30%;
+  background:
+    linear-gradient(#090b1e 60%,#36375a) center 22% / 9% 2% no-repeat,
+    linear-gradient(#090b1e 60%,#36375a) 24% 22% / 9% 2% no-repeat,
+    linear-gradient(#090b1e 60%,#36375a) 76% 22% / 9% 2% no-repeat,
+    linear-gradient(90deg,#080a22,#1a1933 14% 86%,#080a22);
+  box-shadow:inset 0 6px 10px #05071f;
+}
+.costas .encaixe::before {
+  content:"";position:absolute;inset:-2% -5% 0;pointer-events:none;
+  border-radius:6% 6% 0 0;
+  background:linear-gradient(90deg,#152569,#6d83ed 1%,#334ab7 3%,#111535 4.5%,transparent 5% 95%,#111535 95.5%,#7588de 97%,#23318c 99%,#101544);
+  box-shadow:0 3px 3px #05072c;
+}
+.costas .encaixe::after {
+  content:"";position:absolute;left:14%;right:14%;top:40%;height:13%;pointer-events:none;
+  background:linear-gradient(90deg,#80410c,#ffd75d 24%,#b66d10 45%,#48250a 55%,transparent 56%) 0 0 / 5% 100%;
+  box-shadow:0 -3px 3px #07091c;
+}
 .costas .cartucho{all:unset;cursor:pointer;position:absolute;left:0;right:0;top:calc(var(--u,4px) * -.5);aspect-ratio:57/66;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;z-index:1;
   background:linear-gradient(var(--casco1,#b4b1bb),var(--casco2,#a19ea8));border-radius:calc(var(--u,4px) * .6) calc(var(--u,4px) * .6) calc(var(--u,4px) * 1.4) calc(var(--u,4px) * 1.4);
   box-shadow:inset 2px 2px 0 rgba(255,255,255,.35),inset -2px -3px 0 rgba(0,0,0,.18);transition:transform .38s cubic-bezier(.3,1.3,.5,1)}
@@ -564,23 +583,20 @@ nav.abas button[aria-selected=true]{color:#a83117!important}
 @keyframes cartPoe{0%{transform:translateY(5%) scale(1.04);z-index:3;filter:drop-shadow(0 calc(var(--u,4px) * 2.5) calc(var(--u,4px) * 2) rgba(40,35,30,.45))}
   50%{transform:translateY(-30%);z-index:3;filter:none}51%{z-index:1}100%{transform:translateY(0);z-index:1}}
 .costas .cartucho:focus-visible{outline:3px solid #2e2b6e;outline-offset:3px}
-.costas .relevo{position:relative;width:100%;height:24%;display:grid;place-items:center}
+.costas .relevo{position:relative;width:100%;height:16%;display:grid;place-items:center}
 .costas .relevo::before{content:"";position:absolute;inset:22% 3% 18%;background:repeating-linear-gradient(180deg,rgba(0,0,0,.16) 0 calc(var(--u,4px) * .55),rgba(255,255,255,.25) calc(var(--u,4px) * .55) calc(var(--u,4px) * .8),transparent calc(var(--u,4px) * .8) calc(var(--u,4px) * 2))}
-.costas .relevo b{position:relative;padding:calc(var(--u,4px) * 1.6) calc(var(--u,4px) * 5);border-radius:999px;background:rgba(0,0,0,.06);box-shadow:inset 2px 2px 3px rgba(0,0,0,.25),inset -2px -2px 2px rgba(255,255,255,.35),0 0 0 calc(var(--u,4px) * 1.4) var(--casco2,#a6a3ad);
-  font:400 calc(var(--u,4px) * 3.2) Silkscreen,monospace;letter-spacing:.12em;color:rgba(0,0,0,.3);text-shadow:1px 1px 0 rgba(255,255,255,.5),-1px -1px 0 rgba(0,0,0,.25)}
+.costas .relevo b{position:relative;padding:calc(var(--u,4px) * 1.2) calc(var(--u,4px) * 5);border-radius:999px;background:var(--casco2,#918e9a);box-shadow:inset 2px 2px 3px rgba(0,0,0,.25),inset -2px -2px 2px rgba(255,255,255,.35),0 0 0 calc(var(--u,4px) * 1.4) var(--casco2,#a6a3ad);
+  font:400 calc(var(--u,4px) * 3.2) Silkscreen,monospace;letter-spacing:.12em;color:#fffbed;text-shadow:0 1px 1px #161939}
 .costas .rotulo{display:block;width:84%;flex:1;margin-top:calc(var(--u,4px) * 1);border-radius:calc(var(--u,4px) * .8);background:rgba(0,0,0,.14);padding:calc(var(--u,4px) * 1.2);box-shadow:inset 2px 2px 3px rgba(0,0,0,.28),inset -1px -1px 0 rgba(255,255,255,.3)}
 .costas .rotulo svg{display:block;width:100%;height:100%;border-radius:calc(var(--u,4px) * .5)}
 .costas .seta{width:0;height:0;margin:calc(var(--u,4px) * 2) 0 calc(var(--u,4px) * 2.2);border-left:calc(var(--u,4px) * 3.4) solid transparent;border-right:calc(var(--u,4px) * 3.4) solid transparent;border-top:calc(var(--u,4px) * 3) solid rgba(0,0,0,.25);filter:drop-shadow(1px 1px 0 rgba(255,255,255,.45))}
 .costas .dica{position:absolute;left:0;right:0;bottom:calc(var(--u,4px) * -6);text-align:center;font:400 calc(var(--u,4px) * 2.3) Silkscreen,monospace;color:#2e2b6e;opacity:0;transition:opacity .3s}
 .costas.solto .dica{opacity:.8}
-/* placa por cima da parte de baixo do cartucho */
-.costas .placa{pointer-events:none;position:absolute;top:18.5%;left:10%;right:10%;height:38.5%;z-index:2;background:linear-gradient(#dcd7cc,#d0cabe);border-radius:calc(var(--u,4px) * 1.2);box-shadow:0 -3px 4px rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.6),0 0 0 1px rgba(60,55,45,.15);
-  display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:calc(var(--u,4px) * 2)}
-.costas .serie{display:grid;justify-items:center;gap:calc(var(--u,4px) * .6);background:#efeadb;padding:calc(var(--u,4px) * 1.2) calc(var(--u,4px) * 4);box-shadow:0 0 0 1px rgba(0,0,0,.1)}
-.costas .serie i{display:block;width:calc(var(--u,4px) * 40);height:calc(var(--u,4px) * 5);background:repeating-linear-gradient(90deg,#222 0 2px,transparent 2px 3px,#222 3px 4px,transparent 4px 7px,#222 7px 10px,transparent 10px 11px)}
-.costas .serie b{font:400 calc(var(--u,4px) * 2.6) Silkscreen,monospace;letter-spacing:.14em;color:#222}
-.costas .gravado{width:86%;box-sizing:border-box;padding:calc(var(--u,4px) * 1.4) calc(var(--u,4px) * 2);border:1px solid rgba(0,0,0,.12);box-shadow:1px 1px 0 rgba(255,255,255,.55);
-  font:400 calc(var(--u,4px) * 1.9)/1.6 Silkscreen,monospace;letter-spacing:.04em;color:#a39d90;text-align:center;text-shadow:1px 1px 0 rgba(255,255,255,.6),-1px -1px 0 rgba(0,0,0,.12)}
+/* A boca recortada deixa o rótulo à vista. O cartucho solto passa à frente. */
+.costas .placa {
+  position:absolute;left:13.5%;top:14.5%;width:73%;height:35.5%;z-index:2;pointer-events:none;
+  filter:drop-shadow(0 2px 0 #172263) drop-shadow(0 4px 2px #0b0f3c);
+}
 /* frisos, tampa das pilhas e etiqueta de suporte */
 .costas .frisos{position:absolute;left:2%;right:7%;top:59%;bottom:8%;background:repeating-linear-gradient(180deg,rgba(0,0,0,.11) 0 calc(var(--u,4px) * .6),rgba(255,255,255,.5) calc(var(--u,4px) * .6) calc(var(--u,4px) * 1),transparent calc(var(--u,4px) * 1) calc(var(--u,4px) * 2.6))}
 .costas .tampa{position:absolute;left:20%;right:16%;top:63%;bottom:4%;background:linear-gradient(#d8d3c7,#cbc5b9);border:1px solid rgba(0,0,0,.15);box-shadow:inset 1px 1px 0 rgba(255,255,255,.6)}
@@ -853,11 +869,9 @@ html.com-boot .avisoCarga:not([data-modo=falha]),html.com-boot .cauda,html.com-b
 .game .microfone b {width:6px!important}
 .game .alto i {background:#191c3b!important;box-shadow:inset 0 2px 2px #0b0d23,0 1px 0 #8e99e2!important}
 .game .lado {background:linear-gradient(90deg,#323f9a,#455bc2 46%,#16182d 47% 52%,#ed5d42 53% 56%,#394eae 57%,#253381)!important}
-.game .costas .encaixe {background:#151938}
-.game .costas .placa,.game .costas .tampa,.game .costas .tampa>i {
+.game .costas .tampa,.game .costas .tampa>i {
   background:linear-gradient(160deg,#485ac0,#2b3689);border-radius:10px;box-shadow:inset 0 2px 2px #8694e8,0 0 0 2px #151a49;
 }
-.game .costas .gravado {color:#e2e5ff;text-shadow:none}
 .game .costas .f1,.game .costas .f2 {top:8%}
 .game .costas .f3,.game .costas .f4 {top:90%}
 .game .costas .furo {background:radial-gradient(#62667c 42%,#181936 48%);box-shadow:0 1px 0 #919be0}
