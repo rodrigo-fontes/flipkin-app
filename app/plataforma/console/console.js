@@ -257,7 +257,7 @@ const TRAD = ['Oi!', 'Tchau!', 'Bom dia!', 'Boa tarde!', 'Boa noite!', 'Boa noit
 const CHAVE = { oi: 0, tchau: 1, dia: 2, tarde: 3, noite: 4, dormir: 5, obrigada: 6, fome: 7 };
 
 // ---------- estado vindo da API ----------
-let dados = null, ao_vivo = false, s = {}, teste = null;
+let dados = null, ao_vivo = false, s = {}, teste = null, origemDados = null;
 function deDados(d) {                                 // o que a tela precisa, a partir do JSON da API
   const L = d.livro || {}, A = (d.luta && d.luta.atual) || null;
   return { fome: d.medidores.fome, energia: d.medidores.energia, humor: d.medidores.humor, sab: d.medidores.sabedoria,
@@ -770,7 +770,7 @@ function aplicarLiga(animar) {
 // #2217: a gravação falhou e a pessoa fechou o aviso: a chave volta para onde estava (no console e no app).
 function desfazerLiga() {
   tracaLigada = !tracaLigada; resumoAcordar = null; switchDoApp = null;   // o que o app mandou no meio da tentativa falha não vale mais
-  if (tracaLigada) { desligouEm = desligouAntes; guarda.por('desligouEm', desligouEm || null); }
+  if (tracaLigada) { desligouEm = desligouAntes; guarda.por('desligouEm', desligouEm || null); guarda.por('acordarAntes', null); }
   guarda.por('ligada', tracaLigada); aplicarLiga(false);
   try { if (window.parent !== window) parent.postMessage({ tipo: 'flipkin-gravar', ligada: tracaLigada, desfazer: true }, location.origin); } catch (e) { /* sem app pai */ }
   agoraNao('Não gravei: a chave voltou.');
@@ -791,6 +791,10 @@ function aplicarSwitchDoApp() {
   if (v === tracaLigada) return;
   game.classList.remove('perguntando');
   tracaLigada = v; guarda.por('ligada', tracaLigada); aplicarLiga(false);
+  if (!v) {
+    const paginas = typeof dados !== 'undefined' && dados && dados.painel && Number.isFinite(Number(dados.painel.lidas)) && (typeof origemDados === 'undefined' || !origemDados || origemDados === 'api') && !(typeof document !== 'undefined' && document.documentElement && document.documentElement.dataset && document.documentElement.dataset.exemplo === '1') ? Number(dados.painel.lidas) : null;
+    guarda.por('acordarAntes', paginas === null ? null : { paginas, fase: dados && dados.fase ? dados.fase : null });
+  } else guarda.por('acordarAntes', null);
 }
 addEventListener('message', (e) => {
   if (e.origin !== location.origin || !e.data || e.data.tipo !== 'flipkin-switch' || typeof e.data.ligada !== 'boolean') return;
@@ -915,6 +919,12 @@ function lerDesligouEm() {
   const n = b ? (typeof b === 'number' ? b : Date.parse(b)) : 0;
   return (Number.isFinite(n) && n > 0 ? n : 0) || desligouEm;
 }
+function paginasConfiaveis() {
+  if (typeof dados === 'undefined' || !dados || !dados.painel || !Number.isFinite(Number(dados.painel.lidas))) return null;
+  if (typeof origemDados !== 'undefined' && origemDados && origemDados !== 'api') return null;
+  try { if (typeof document !== 'undefined' && document.documentElement && document.documentElement.dataset && document.documentElement.dataset.exemplo === '1') return null; } catch (e) { /* sem documento */ }
+  return Number(dados.painel.lidas);
+}
 async function mudarLiga() {
   const liga = !tracaLigada, antes = lerDesligouEm();
   desligouAntes = antes;
@@ -922,8 +932,23 @@ async function mudarLiga() {
   if (!liga) { desligouEm = Date.now(); guarda.por('desligouEm', desligouEm); if (typeof dados !== 'undefined' && dados) dados.desligouEm = null; }
   guarda.por('ligada', liga);
   aplicarLiga(true);
+  const lidasAgora = paginasConfiaveis();
+  const faseAgora = typeof dados !== 'undefined' && dados && dados.fase ? dados.fase : null;
+  if (!liga) guarda.por('acordarAntes', lidasAgora === null ? null : { paginas: lidasAgora, fase: faseAgora });
   // O app (a página que traz o console) acompanha o switch e grava no banco; o console sozinho guarda só no aparelho.
-  if (liga) { resumoAcordar = { dias: antes ? Math.max(0, Math.round((Date.now() - antes) / 864e5)) : 0 }; contarAcordar(); }
+  if (liga) {
+    const ant = typeof guarda.ler === 'function' ? guarda.ler('acordarAntes') : null;
+    if (typeof guarda.por === 'function') guarda.por('acordarAntes', null);
+    const visto = typeof guarda.ler === 'function' ? guarda.ler('visto') : null;
+    const base = ant && Number.isFinite(Number(ant.paginas)) ? Number(ant.paginas) : null;
+    resumoAcordar = {
+      dias: antes ? Math.max(0, Math.round((Date.now() - antes) / 864e5)) : 0,
+      paginas: base !== null && lidasAgora !== null ? Math.max(0, lidasAgora - base) : 0,
+      fase: faseAgora,
+      faseAntes: (ant && ant.fase) || (visto && visto.fase) || null,
+    };
+    contarAcordar();
+  }
 }
 function apertar(b) {
   if (boot.ativo()) { if (b === 'B') boot.voltar(); else if (b === 'A') boot.pular(); return; }
@@ -2279,6 +2304,10 @@ const hhmm = (d) => d.toLocaleString(loc(), { day: '2-digit', month: '2-digit', 
 function aplicar(d, origem) {
   if (origem === 'api' && typeof d.ligada === 'boolean' && d.ligada !== tracaLigada && !emTroca && !game.classList.contains('boot') && !game.classList.contains('ligando') && !game.classList.contains('desligando')) {
     tracaLigada = d.ligada; guarda.por('ligada', d.ligada); aplicarLiga(false);   // a chave mudou pelo bot
+    if (!d.ligada) {
+      const paginas = d.painel && Number.isFinite(Number(d.painel.lidas)) ? Number(d.painel.lidas) : null;
+      guarda.por('acordarAntes', paginas === null ? null : { paginas, fase: d.fase || null });
+    } else guarda.por('acordarAntes', null);
   }
   const antes = tracaLigada ? guarda.ler('visto') : null;        // desligada: guarda o que aconteceu para quando ela acordar
   if (origem === 'api' && dados) {                                // a conversa mais nova vence: o servidor pode ainda não ter gravado a última
@@ -2287,7 +2316,7 @@ function aplicar(d, origem) {
     d.ultimaFala = novo(dados.ultimaFala, f0); d.ultimaPergunta = novo(dados.ultimaPergunta, p0);
     if (d.ultimaFala !== f0 || d.ultimaPergunta !== p0) diag('conversa do aparelho mais nova que a do servidor', {});
   }
-  dados = d; s = deDados(d); if (teste) Object.assign(s, teste);
+  dados = d; origemDados = origem; s = deDados(d); if (teste) Object.assign(s, teste);
   painel();
   if (antes && origem === 'api') {                       // toca o que aconteceu desde a última visita
     if (antes.fase && antes.fase !== d.fase) evoluir();

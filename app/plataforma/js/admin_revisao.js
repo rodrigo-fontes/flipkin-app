@@ -1,8 +1,8 @@
 // FlipKin · moderação: fila de pedidos de revisão do país do autor e da capa (Issue #907). Bloco próprio (#revisao-raiz), fora do redesenho do painel.
-import { painelAdmin } from './banco.js?v=e636d72';
-import { esc, dataHora, haQuanto, FONTE_PAIS } from './admin_vis.mjs?v=e636d72';
-import { t } from './textos.js?v=e636d72';
-import { carregando, erroLista, faixa, ico, vazio } from './admin_moderacao_vis.mjs?v=e636d72';
+import { painelAdmin } from './banco.js?v=96ddfad';
+import { esc, dataHora, haQuanto, FONTE_PAIS } from './admin_vis.mjs?v=96ddfad';
+import { t } from './textos.js?v=96ddfad';
+import { carregando, erroLista, faixa, ico, vazio } from './admin_moderacao_vis.mjs?v=96ddfad';
 
 // aviso = { texto, erro? } da última decisão; salvando = { [id]: decisao } bloqueia a linha na espera (#2502).
 export const R = { itens: null, erro: false, lidoEm: null, salvando: {}, aviso: null, aoMudar: () => {} };
