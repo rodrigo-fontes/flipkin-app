@@ -445,7 +445,11 @@ let guardado = false, noEstojo = false, emTroca = false;   // #1347: 'guardado' 
 function silenciar(sim) {
   noEstojo = !!sim; guardado = noEstojo || emTroca;
   // #2736: trocar de aba no app esconde o iframe sem disparar visibilitychange.
-  if (noEstojo) cancelarPorSaida();
+  if (noEstojo) {
+    cancelarPorSaida();
+    const p3d = document.getElementById?.('inspecao');
+    if (p3d && p3d.open) p3d.close('2d');
+  }
   else if (!document.hidden) avisarSaidaGravando();
   if (!guardado) return;
   calarTudo();
@@ -2870,7 +2874,7 @@ if (origem3d) {
   aviso.className = 'ajuda-console'; abrir.id = 'inspecionar'; mic.id = 'micInfo'; mic.hidden = false;
   mic.ariaHasPopup = abrir.ariaHasPopup = 'dialog';
   linha.appendChild(Object.assign(criar('button'), {textContent:'OK', onclick:()=>aviso.close()}));
-  const ocupado = () => !!document.querySelector('.pular-pilhas') || bFalar.matches('.sintonizando,.gravando') || game.matches('.boot,.perguntando,.abrindo');
+  const ocupado = () => reservandoPilhas() || bFalar.matches('.sintonizando,.gravando') || game.matches('.boot,.perguntando,.abrindo');
   function atualizar() {
     const [nome, msg] = {en:['Inspect 3D','Microphone unavailable in this session.'],es:['Ver en 3D','Micrófono no disponible en esta sesión.'],pt:['Inspecionar 3D','Microfone indisponível nesta sessão.']}[window.linguaConsole?.() || 'pt'];
     instrucao.textContent = onde.ariaLabel = tr('Para desligar, use Configurações › Console.');
@@ -2898,6 +2902,7 @@ if (origem3d) {
     const agora = reservandoPilhas();
     if (agora !== soltas) { soltas = agora; caber(); }
     abrir.hidden = ocupado();
+    if (agora) { const p3d = document.getElementById('inspecao'); if (p3d && p3d.open) p3d.close('2d'); }
   });
   pilhas.observe(document.getElementById('stage'), { childList:true, subtree:true });
   pilhas.observe(document.body, { childList:true });
