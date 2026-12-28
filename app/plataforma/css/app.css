@@ -1324,7 +1324,8 @@ blockquote.citacao p{margin:0}
 .resumo-livro{margin:4px 0 0;display:flex;gap:6px;flex-wrap:wrap}
 .erro-campo{color:#ff9d8a}
 .novo-rodape{padding:12px max(var(--margem),env(safe-area-inset-right,0px)) 12px max(var(--margem),env(safe-area-inset-left,0px))}
-.tipos-roteiro{gap:8px}
+.tipos-roteiro{gap:8px;flex-wrap:wrap}
+.tipos-roteiro .chip{flex:0 1 auto;max-width:100%;white-space:normal;text-align:center}
 @media (min-width:768px){
   #tela:has(>.novo-wizard){container-type:inline-size;--wizard-largura:640px;--wizard-margem:clamp(16px,3vw,24px);--wizard-controle:48px}
   #tela:has(>.novo-wizard)>:is(.topo,.novo-faixa,.novo-wizard,.novo-rodape){
