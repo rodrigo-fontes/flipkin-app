@@ -2,13 +2,13 @@
 // no git deste repositório desde a #254; nasceu do roteiro-de-leitura-bot) carregada dentro do app.
 // Sem pilhas, ele abre de costas, com as 4 pilhas AA na mesa; tocar nelas põe uma de cada vez, a tampa fecha devagar e ele
 // desvira (virarConsole, a animação dele), desligado. O switch OFF/ON dele liga (acorda) e desliga (hiberna) o pet.
-import * as D from './dados.js?v=a1a1ea0';
-import { animacaoPilhas } from './animacao_pilhas.mjs?v=a1a1ea0';
-import { t } from './textos.js?v=a1a1ea0';
-import { $, esc, espera, dica, tirarDica, isolarFundo, circularTab } from './ui.js?v=a1a1ea0';
-import { iniciarTutorial, emTutorial, jaViu, fecharTutorial } from './tutorial.js?v=a1a1ea0';
-import { jaVista, marcarVista } from './primeira_visita.mjs?v=a1a1ea0';
-import { bootOcupado, passosDoConsole } from '../console/guia_visita.mjs?v=a1a1ea0';
+import * as D from './dados.js?v=f8f494d';
+import { animacaoPilhas } from './animacao_pilhas.mjs?v=f8f494d';
+import { t } from './textos.js?v=f8f494d';
+import { $, esc, espera, dica, tirarDica, isolarFundo, circularTab } from './ui.js?v=f8f494d';
+import { iniciarTutorial, emTutorial, jaViu, fecharTutorial } from './tutorial.js?v=f8f494d';
+import { jaVista, marcarVista } from './primeira_visita.mjs?v=f8f494d';
+import { bootOcupado, passosDoConsole } from '../console/guia_visita.mjs?v=f8f494d';
 
 const CSS_PILHAS = `
 .game .costas .tampa{transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity .6s}
@@ -33,8 +33,8 @@ const CSS_PILHAS = `
 .compart .aa.invertida{transform:rotate(180deg)}`;
 const pilhaHTML = () => `<div class="aa" role="button" tabindex="0" aria-label="${esc(t('app.pilhas.pilha'))}"><span class="rot"><b>AA</b><i></i><span>FLIPKIN 1.5V</span></span><span class="base"></span></div>`;
 
-import { esperaTela } from './espera_tela.mjs?v=a1a1ea0';
-import { situacaoConsole, definirSituacao, aoCarregar } from './console_carga.mjs?v=a1a1ea0';
+import { esperaTela } from './espera_tela.mjs?v=f8f494d';
+import { situacaoConsole, definirSituacao, aoCarregar } from './console_carga.mjs?v=f8f494d';
 let f = null, cena = null, ctx = null;   // ctx: { E, salvar, mudou, voltar }
 let esperaTimer = null;
 let ouvinteVisibilidade = null;
@@ -59,7 +59,7 @@ let consoleRecarregando = () => {};
 let linguaEnviada = '', enviarLingua = () => {};
 function criarConsole() {
   if (f || !ctx) return;
-  f = document.createElement('iframe'); f.className = 'console carregando'; f.title = t('app.abas.console'); f.src = new URL('../console/index.html?v=a1a1ea0', import.meta.url);
+  f = document.createElement('iframe'); f.className = 'console carregando'; f.title = t('app.abas.console'); f.src = new URL('../console/index.html?v=f8f494d', import.meta.url);
   // #1138: pronto só depois do load e com a página do console rodando; falha (ou demora demais) mostra mensagem.
   const marcar = (sit) => { if (situacaoConsole() === sit) return; definirSituacao(sit); document.body.classList.toggle('console-pronto', sit === 'pronto'); document.body.classList.toggle('console-falhou', sit === 'falhou'); pintarEspera(); if (ctx) ctx.mudou(sit === 'falhou' ? 'falhou' : 'carga'); };
   definirSituacao('carregando'); document.body.classList.remove('console-pronto', 'console-falhou');
@@ -95,7 +95,9 @@ function enviarGuardado() { try { if (f && f.contentWindow) f.contentWindow.post
 let especieEnviada = '', faseEnviada = -1;
 function enviarEspecie() {
   if (!ctx || !ctx.E || !f || !f.contentWindow) return;
-  const r = D.noConsole(ctx.E), especie = (r && r.cartucho && r.cartucho.especie) || 'mariposa';
+  const atual = D.noConsole(ctx.E);
+  const r = document.title === '[TESTE] FlipKin' && !atual?.cartucho?.no_console ? null : atual;
+  const especie = r === null ? 'polvo' : r?.cartucho?.especie || 'mariposa';
   const nFase = r && r.estado_app && r.estado_app.pet ? (r.estado_app.pet.nFase || 0) : 0;
   if (especie === especieEnviada && nFase === faseEnviada && !enviarEspecie.forcar) return;
   enviarEspecie.forcar = false; especieEnviada = especie; faseEnviada = nFase;
@@ -145,6 +147,17 @@ if (typeof window !== 'undefined') window.addEventListener('message', async (e) 
   const ok = await conferir();
   try { f.contentWindow.postMessage({ tipo: 'flipkin-gravado', ok }, location.origin); } catch (err) { /* iframe recarregado */ }
 });
+// Mesmo caminho da chave física, inclusive gravação, boot e reversão em caso de erro.
+export function acionarChave(ligar) {
+  if (!f || !ctx.E.console.pilhas) return;
+  const acionar = () => {
+    if (f.classList.contains('fora') || !ctx.E.console.pilhas || ctx.E.console.ligado === ligar) return;
+    // A sincronização inicial envia flipkin-switch no load. Enfileire a ação depois dela.
+    f.contentWindow.postMessage({ tipo: 'flipkin-acionar-chave', ligar }, location.origin);
+  };
+  if (f.classList.contains('carregando')) f.addEventListener('load', acionar, { once:true });
+  else acionar();
+}
 function pessoaMudouSwitch(ligado, desfazer) {
   if (!ctx.E.console.pilhas || ligado === ctx.E.console.ligado) return;
   D.ligar(ctx.E, ligado); switchEnviado = ligado; porSwitch(ligado); ctx.salvar(); tirarDica();
@@ -268,7 +281,15 @@ async function porPilhas() {
     }
     await animacao.esperar(500); jogo.classList.remove('abrindo');
     await animacao.esperar(950); w.somPilha?.('tampa'); await animacao.esperar(600);
-    salvarPilhas(); w.virarConsole(); await animacao.esperar(1200);
+    salvarPilhas();
+    if (jogo.classList.contains('hibrido')) {
+      const costas = d.getElementById('costas');
+      ctx.sincronizarCartuchoDoConsole();
+      costas.classList.add('pondo', 'cartucho-inicial');
+      try { await animacao.esperar(700); }
+      finally { costas.classList.remove('pondo', 'cartucho-inicial'); }
+    }
+    w.virarConsole(); await animacao.esperar(1200);
   } catch (erro) {
     if (!animacao.pulou(erro)) throw erro;
     if (mesa.children.length) w.somPilha?.('porPilha');
@@ -284,6 +305,7 @@ async function porPilhas() {
 }
 // #1515: o aviso "LIGUE AQUI" é só leitura: não intercepta o toque, e o switch continua tocável por baixo dele.
 function avisoLigue(d) {
+  if (d.getElementById('game')?.classList?.contains('hibrido')) return;
   const el = dica(d.getElementById('sLiga'), `<b>${esc(t('app.pilhas.ligue_aqui'))}</b>${esc(t('app.pilhas.ligue_texto'))}`, 'baixo');
   if (el) { el.classList.add('sem-toque'); esconderNaAjuda(d, el); foraDoSwitch(d, el); }
 }
@@ -337,7 +359,7 @@ export async function tirarPilhas() {
   montar(false); ctx.mudou('tirou');
   dica(mesa, `<b>${esc(t('app.pilhas.sem_pilhas'))}</b>${esc(t('app.pilhas.dica_guardado'))}`, 'cima');
 }
-// O cartucho de trás do console (o que se vê quando ele vira de costas) é o roteiro instalado (ou o polvo padrão quando ligado sem roteiro, #1720).
+// O cartucho de trás do console (o que se vê quando ele vira de costas) é o roteiro instalado (ou o polvo padrão sem roteiro, #1720).
 let rotuloAtual = '', visivelAtual = true, ariaAtual = '', cascoAtual = null, trocando = false;
 const chaveDe = (s) => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return String(h); };
 function pintarCartucho(svg, opts = { visivel: visivelAtual, rotuloAria: ariaAtual, casco: cascoAtual }) {
@@ -481,4 +503,4 @@ async function abrirGuiaConsole(rever) {
 }
 
 // O pet pequeno na tira de LCD do Painel usa o mesmo motor da tela de pontos.
-export { quadro, LARGURA } from '../../pets/motor.mjs?v=a1a1ea0';
+export { quadro, LARGURA } from '../../pets/motor.mjs?v=f8f494d';

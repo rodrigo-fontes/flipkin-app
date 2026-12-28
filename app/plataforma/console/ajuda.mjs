@@ -14,7 +14,9 @@ function carregar(lingua) {
     const url = new URL(lingua + '.json', pastaTextos);
     catalogos.set(lingua, fetch(url, { cache: 'no-cache' }).then(async (resposta) => {
       if (!resposta.ok) throw new Error('Catálogo indisponível');
-      const catalogo = (await resposta.json()).app.console.ajuda;
+      const dados = await resposta.json();
+      const catalogo = dados.app.console.ajuda;
+      if (catalogo && document.title === '[TESTE] FlipKin') catalogo.controles = catalogo.controles.split('\n').map(linha => linha.includes('ON/OFF') ? dados.console.ajuda_off : linha).join('\n');
       if (!catalogo) throw new Error('Guia indisponível');
       return catalogo;
     }).catch((erro) => {
