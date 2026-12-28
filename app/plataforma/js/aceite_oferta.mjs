@@ -1,8 +1,8 @@
 // FlipKin · oferta de aceite da IA e da voz no app (Issue #1446). Só monta HTML; o texto base é o rascunho do advogado,
 // com {o_que} e a linha "sem o aceite" preenchidos por recurso (voz, ia = perguntas e notas, foto = recorte da foto).
 // O aviso só aparece quando a pessoa tenta usar a função; cada recurso tem o seu botão de aceite e "Agora não" não volta sozinho.
-import { t } from './textos.js?v=7ceeaec';
-import { esc } from './ui.js?v=7ceeaec';
+import { t } from './textos.js?v=100c46e';
+import { esc } from './ui.js?v=100c46e';
 
 export const RECURSOS_OFERTA = ['voz', 'ia', 'foto'];
 
