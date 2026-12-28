@@ -44,6 +44,7 @@ export function htmlEsqueci(c, t, esc) {
   return `<button type="button" class="as-ajuda as-ajuda-solta" data-acao="as_ajuda" aria-label="${esc(t('app.assistente.ajuda_rotulo'))}">?</button>
     <h1 class="grande" tabindex="-1">${esc(t('app.senha.esqueci_titulo'))}</h1><p class="fraco">${esc(t('app.senha.esqueci_sub'))}</p>
     ${corpo}
+    ${c.esqueciErro ? `<p role="alert" class="erro-campo">${esc(t('app.senha.esqueci_erro'))}</p>` : ''}
     <button type="button" class="btn discreto cheio" data-acao="cad_esqueci_voltar">${esc(t('app.senha.voltar_entrada'))}</button>`;
 }
 
@@ -106,15 +107,15 @@ export function acoesSenha(ctx) {
       focar($, V.cad.idadeEntrada === 'adulto' ? '[data-campo="cad_senha_nova"]' : V.cad.idadeEntrada === 'menor' ? '#cad [data-aviso-idade]' : '#cad h1');
     },
     cad_criar_voltar: () => { V.cad.etapa = V.cad.email ? 'senha' : null; ctx.abrirCadastro(); focar($, '[data-campo="cad_senha"]'); },
-    cad_esqueci: () => { Object.assign(V.cad, { esqueci: true, esqueciEnviado: false, esqueciEmail: V.cad.email || '' }); ctx.abrirCadastro(); },
+    cad_esqueci: () => { Object.assign(V.cad, { esqueci: true, esqueciErro: false, esqueciEnviado: false, esqueciEmail: V.cad.email || '' }); ctx.abrirCadastro(); },
     cad_esqueci_voltar: () => { V.cad.esqueci = false; ctx.abrirCadastro(); },
     cad_esqueci_enviar: async () => {
       const c = V.cad; if (!c || c.esqueciFazendo) return;
       const email = (($('[data-campo="cad_esqueci_email"]') || {}).value || '').trim();
       if (!EMAIL.test(email)) return ctx.marcarErro('[data-campo="cad_esqueci_email"]', t('app.cad.email_errado'));
-      c.esqueciEmail = email; c.esqueciFazendo = true; ctx.abrirCadastro();
+      c.esqueciEmail = email; c.esqueciErro = false; c.esqueciFazendo = true; ctx.abrirCadastro();
       let ok = false;
-      try { await C.pedirSenhaLink(email, ctx.lingua(), ctx.banco()); c.esqueciEnviado = ok = true; } catch (e) { ctx.aviso(t('app.senha.esqueci_erro'), 'erro'); }
+      try { await C.pedirSenhaLink(email, ctx.lingua(), ctx.banco()); c.esqueciEnviado = ok = true; } catch { c.esqueciErro = true; }
       c.esqueciFazendo = false; ctx.abrirCadastro();
       if (ok) focarAviso($); else { const i = $('[data-campo="cad_esqueci_email"]'); if (i) i.focus({ preventScroll: true }); }
     },
