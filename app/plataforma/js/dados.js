@@ -3,9 +3,9 @@
 // banco pela função `plataforma` (banco.js converte a resposta de estado_plataforma neste mesmo formato).
 // As funções são puras sobre o objeto de estado (E), para rodar igual no navegador e nos testes do Node.
 
-import * as EXEMPLO from './exemplo.mjs?v=abefba3';
-import { diaAntes } from './registro_dia.mjs?v=abefba3';
-import { corValida, normalizarCor } from './cor_citacao.mjs?v=abefba3';
+import * as EXEMPLO from './exemplo.mjs?v=aa6108e';
+import { diaAntes } from './registro_dia.mjs?v=aa6108e';
+import { corValida, normalizarCor } from './cor_citacao.mjs?v=aa6108e';
 
 const copia = (x) => JSON.parse(JSON.stringify(x));
 
@@ -223,7 +223,8 @@ export function criarRoteiro(E, { nome, prazo, livros }, sorteio = Math.random) 
   const semente = 'r' + Math.floor(sorteio() * 1e9).toString(36), especies = E.especies || [];
   const especie = especies.length ? especies[Math.floor(sorteio() * especies.length)] : 'sapo';
   const numero = Math.max(0, ...E.roteiros.map((r) => r.cartucho.numero)) + 1;
-  const ls = livros.map((l, i) => ({ livro_id: l.id, edicao_id: l.id + '-ed', titulo: l.titulo, autor: l.autor, paginas: l.paginas, paginas_contadas: l.paginas, pais: l.pais || null,
+  // No exemplo, a mesma edição pode entrar em mais de um roteiro. Sua leitura é independente.
+  const ls = livros.map((l, i) => ({ livro_id: novoIdLocal('l-'), edicao_id: livro(E, l.id)?.edicao_id || l.id + '-ed', titulo: l.titulo, autor: l.autor, paginas: l.paginas, paginas_contadas: l.paginas, pais: l.pais || null,
     status: 'a_ler', progresso: 0, pagina_atual: 0, posicao: i + 1, do_roteiro: true }));
   const total = ls.reduce((s, l) => s + l.paginas, 0);
   const r = { id: 'r-' + semente, nome: (nome || '').trim() || null, cartucho: { semente, especie, numero, estado: 'vazio' },

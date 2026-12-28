@@ -3,8 +3,8 @@
 // (lista de { conclusao_id, livro_id, titulo, estado: 'concluido'|'desfeito', versao, relogio_incerto, concluido_em }); a ação
 // `reader_conclusao_desfazer` { conclusao_id, versao } devolve resultado.ok ou resultado.erro 'conclusao_mudou'; o ritual guarda cada
 // passo por `reader_conclusao_ritual` { conclusao_id, passo: 'nota'|'frase'|'recomenda', valor } (mesmo id, sem duplicar).
-import { emblema } from '../marca/logo.mjs?v=abefba3';
-import { textoAjudaTela } from './ajuda.mjs?v=abefba3';
+import { emblema } from '../marca/logo.mjs?v=aa6108e';
+import { textoAjudaTela } from './ajuda.mjs?v=aa6108e';
 export const CHAVE_VISTOS = 'flipkin.conclusoes_vistas';
 export const PASSOS_RITUAL = ['nota', 'frase', 'recomenda'];
 const MAX_VISTOS = 200;
