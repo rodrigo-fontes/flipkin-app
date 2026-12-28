@@ -383,6 +383,13 @@ textarea.lcdin{height:auto;padding:10px 12px;resize:vertical}
 .col:hover span,.hb:hover i{filter:brightness(1.12)}
 .marca{display:none}
 
+/* #1090: folha vira janela central a partir de 900 px; barra lateral e console continuam em 1100 px */
+@media (min-width:900px){
+  .folha{left:50%;right:auto;top:50%;bottom:auto;width:min(560px,92%);max-height:min(86vh,calc(100% - 24px));border:1.5px solid rgba(201,194,255,.3);border-radius:22px;transform:translate(-50%,-46%);opacity:0;pointer-events:none;transition:transform .25s,opacity .2s}
+  .folha.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+  .folha .pega{display:none}
+}
+
 /* ---------- WEB: a versão completa, na tela do computador ---------- */
 @media (min-width:1100px){
   body{height:100dvh;min-height:0}
@@ -415,9 +422,6 @@ textarea.lcdin{height:auto;padding:10px 12px;resize:vertical}
   .miolo.roteiro.com-cartuchos>.cartuchos button svg{width:100%;max-width:168px}
   .carimbos{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
   .conq{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
-  .folha{left:50%;right:auto;top:50%;bottom:auto;width:min(560px,92%);max-height:86vh;border:1.5px solid rgba(201,194,255,.3);border-radius:22px;transform:translate(-50%,-46%);opacity:0;pointer-events:none;transition:transform .25s,opacity .2s}
-  .folha.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
-  .folha .pega{display:none}
   #aviso{bottom:40px}
 }
 @media (min-width:1100px){iframe.console:not(.fora){height:100vh;height:100dvh;box-sizing:border-box;padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}}   /* #1288: painel até o fim da tela; a reserva do Guardar fica dentro dele (mesmo fundo) */
@@ -1211,7 +1215,7 @@ blockquote.citacao p{margin:0}
 
 /* Citação por foto (#812): três passos sem rolagem. Na marcação a folha tem altura fixa e a foto ocupa o que sobra.
    A marcação não é só cor: a palavra marcada também ganha um traço embaixo (e aria-pressed na lista). */
-.folha:has(.cf){overflow:hidden;height:100%;max-height:none;border-radius:0;padding:max(10px,env(safe-area-inset-top,0px)) 12px calc(12px + env(safe-area-inset-bottom,0px))}
+.folha:has(.cf){width:100%;overflow:hidden;height:100%;max-height:none;border-radius:0;padding:max(10px,env(safe-area-inset-top,0px)) 12px calc(12px + env(safe-area-inset-bottom,0px))}
 /* #1424: a altura de janela inteira só vale quando a moldura #app ocupa a janela (a partir de 1100 px); entre 520 e 1099 px a folha segue a moldura de 400 px, sem passar do topo */
 @media(min-width:1100px){.folha:has(.cf){height:100vh;height:100dvh;width:min(1280px,100%);max-height:none;border-radius:0}}
 .cf{display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}

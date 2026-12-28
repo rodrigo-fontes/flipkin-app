@@ -3,9 +3,9 @@
 // lista do Wing e os vínculos atuais, e uma revisão desatualizada recebe 409.
 // A gravação em lote precisa validar unanimemente a edição, a posse e a revisão
 // no servidor. Só a resposta do servidor pode informar o estado sincronizado.
-import { t, num } from './textos.js?v=39210a3';
-import { esc } from './ui.js?v=39210a3';
-import { assinaturaReader } from '../marca/logo.mjs?v=39210a3';
+import { t, num } from './textos.js?v=9bff5bd';
+import { esc } from './ui.js?v=9bff5bd';
+import { assinaturaReader } from '../marca/logo.mjs?v=9bff5bd';
 
 const titulo = (chave, vars) => esc(t('app.vinculos_wing.' + chave, vars));
 const inteiro = (n) => Number.isInteger(n) && n > 0;
