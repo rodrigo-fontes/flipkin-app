@@ -6,32 +6,33 @@ const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,255}\.[^\s@]{2,}$/;
 // Entrada no padrão de mercado (#1727, opção B): a primeira tela só pede o e-mail; "Continuar" vai sempre à senha, sem perguntar ao
 // servidor se a conta existe. Daqui saem "Esqueci minha senha" e "Primeira vez? Criar conta com este e-mail".
 // c.etapa: 'senha' | 'criar' | 'verifique' (sem etapa, o app.js desenha a primeira tela). c.email: o e-mail digitado na primeira.
-const topo = (t, esc, titulo, sub) => `<button class="as-ajuda as-ajuda-solta" data-acao="as_ajuda" aria-label="${esc(t('app.assistente.ajuda_rotulo'))}">?</button>
+const topo = (t, esc, titulo, sub) => `<button type="button" class="as-ajuda as-ajuda-solta" data-acao="as_ajuda" aria-label="${esc(t('app.assistente.ajuda_rotulo'))}">?</button>
     <h1 class="grande" tabindex="-1">${esc(t(titulo))}</h1>${sub ? `<p class="fraco">${esc(t(sub))}</p>` : ''}`;
-// O e-mail aparece com "Trocar"; o campo escondido serve aos gerenciadores de senha (guardam o par e-mail e senha).
-const quem = (c, t, esc) => `<p class="fraco"><b>${esc(c.email || '')}</b> <button type="button" class="btn discreto sm" data-acao="cad_trocar_email">${esc(t('app.senha.trocar_email'))}</button></p>
-    <input type="email" name="username" autocomplete="username" value="${esc(c.email || '')}" hidden aria-hidden="true" tabindex="-1">`;
+// O e-mail fica visível e só leitura, no mesmo formulário da senha: o Chrome ignora usuário hidden (#2703).
+const quem = (c, t, esc) => `<div class="cad-quem"><label class="campo"><span class="rot">${esc(t('app.cad.email'))}</span><input class="lcdin" type="email" name="username" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" value="${esc(c.email || '')}" readonly></label>
+    <button type="button" class="btn discreto sm" data-acao="cad_trocar_email">${esc(t('app.senha.trocar_email'))}</button></div>`;
+const form = (acao, html) => `<form class="cad-form" method="post" data-acao-form="${acao}" novalidate>${html}</form>`;
 
 export function htmlEtapa(c, t, esc) {
   if (c.etapa === 'verifique') {
     return `${topo(t, esc, 'app.senha.verifique_titulo')}
     <div class="aviso-lcd" role="status" tabindex="-1" data-aviso-senha>${esc(t('app.senha.verifique_texto', { email: c.email || '' }))}</div>
-    <button class="btn discreto cheio" data-acao="cad_trocar_email">${esc(t('app.senha.voltar_entrada'))}</button>`;
+    <button type="button" class="btn discreto cheio" data-acao="cad_trocar_email">${esc(t('app.senha.voltar_entrada'))}</button>`;
   }
   if (c.etapa === 'criar') {
     if (c.idadeEntrada !== 'adulto') return htmlIdadeEntrada(c, t, esc);
-    return `${topo(t, esc, 'app.senha.criar_titulo', 'app.senha.criar_sub')}${quem(c, t, esc)}
+    return `${topo(t, esc, 'app.senha.criar_titulo', 'app.senha.criar_sub')}${form('cad_criar_senha', `${quem(c, t, esc)}
     <label class="campo" data-alvo="entrar_criar"><span class="rot">${esc(t('app.senha.campo'))}</span><input class="lcdin" data-campo="cad_senha_nova" type="password" name="new-password" autocomplete="new-password" autocapitalize="off" spellcheck="false" minlength="12" maxlength="200" enterkeyhint="done"${c.criarFazendo ? ' disabled' : ''}></label>
-    <button class="btn cheio" data-acao="cad_criar_senha"${c.criarFazendo ? ' disabled' : ''}>${esc(t(c.criarFazendo ? 'app.senha.criando' : 'app.senha.criar'))}</button>
-    <button class="btn discreto cheio" data-acao="cad_criar_voltar">${esc(t('app.senha.criar_voltar'))}</button>`;
+    <button type="submit" class="btn cheio" data-acao="cad_criar_senha"${c.criarFazendo ? ' disabled' : ''}>${esc(t(c.criarFazendo ? 'app.senha.criando' : 'app.senha.criar'))}</button>
+    <button type="button" class="btn discreto cheio" data-acao="cad_criar_voltar">${esc(t('app.senha.criar_voltar'))}</button>`)}`;
   }
-  return `${topo(t, esc, 'app.senha.digite_titulo')}${quem(c, t, esc)}
+  return `${topo(t, esc, 'app.senha.digite_titulo')}${form('cad_senha_entrar', `${quem(c, t, esc)}
     <label class="campo" data-alvo="entrar_senha"><span class="rot">${esc(t('app.senha.entrar_rotulo'))}</span><input class="lcdin" data-campo="cad_senha" type="password" name="current-password" autocomplete="current-password" autocapitalize="off" spellcheck="false" maxlength="200" enterkeyhint="go"${c.senhaFazendo ? ' disabled' : ''}></label>
     <button type="button" class="btn discreto sm elo-am" data-acao="cad_esqueci">${esc(t('app.senha.esqueci'))}</button>
     ${c.senhaLimite ? `<div class="aviso-lcd" role="alert" tabindex="-1" data-aviso-senha><p>${esc(t('app.senha.limite_entrar'))}</p>
       <button type="button" class="btn cheio sec" data-acao="cad_google">${esc(t('app.senha.limite_google'))}</button></div>` : ''}
-    <button class="btn cheio" data-acao="cad_senha_entrar"${c.senhaFazendo ? ' disabled' : ''}>${esc(t(c.senhaFazendo ? 'app.senha.entrando' : 'app.senha.entrar'))}</button>
-    <button class="btn discreto cheio elo-am" data-alvo="entrar_criar" data-acao="cad_criar_abrir">${esc(t('app.senha.criar_abrir'))}</button>`;
+    <button type="submit" class="btn cheio" data-acao="cad_senha_entrar"${c.senhaFazendo ? ' disabled' : ''}>${esc(t(c.senhaFazendo ? 'app.senha.entrando' : 'app.senha.entrar'))}</button>
+    <button type="button" class="btn discreto cheio elo-am" data-alvo="entrar_criar" data-acao="cad_criar_abrir">${esc(t('app.senha.criar_abrir'))}</button>`)}`;
 }
 
 // Tela "Esqueci minha senha": pede o e-mail e confirma o envio sempre do mesmo jeito (não diz se a conta existe).
@@ -39,25 +40,25 @@ export function htmlEsqueci(c, t, esc) {
   const corpo = c.esqueciEnviado
     ? `<div class="aviso-lcd ok" role="status" tabindex="-1" data-aviso-senha><span class="aviso-ico" aria-hidden="true">✓</span><div><b>${esc(t('app.senha.esqueci_enviado_titulo'))}</b><p>${esc(t('app.senha.esqueci_enviado'))}</p></div></div>`
     : `<label class="campo" data-alvo="esqueci_email"><span class="rot">${esc(t('app.cad.email'))}</span><input class="lcdin" data-campo="cad_esqueci_email" type="email" autocomplete="email" inputmode="email" value="${esc(c.esqueciEmail || '')}"${c.esqueciFazendo ? ' disabled' : ''}></label>
-      <button class="btn cheio" data-acao="cad_esqueci_enviar"${c.esqueciFazendo ? ' disabled' : ''}>${esc(t(c.esqueciFazendo ? 'app.senha.esqueci_enviando' : 'app.senha.esqueci_enviar'))}</button>`;
-  return `<button class="as-ajuda as-ajuda-solta" data-acao="as_ajuda" aria-label="${esc(t('app.assistente.ajuda_rotulo'))}">?</button>
+      <button type="button" class="btn cheio" data-acao="cad_esqueci_enviar"${c.esqueciFazendo ? ' disabled' : ''}>${esc(t(c.esqueciFazendo ? 'app.senha.esqueci_enviando' : 'app.senha.esqueci_enviar'))}</button>`;
+  return `<button type="button" class="as-ajuda as-ajuda-solta" data-acao="as_ajuda" aria-label="${esc(t('app.assistente.ajuda_rotulo'))}">?</button>
     <h1 class="grande" tabindex="-1">${esc(t('app.senha.esqueci_titulo'))}</h1><p class="fraco">${esc(t('app.senha.esqueci_sub'))}</p>
     ${corpo}
-    <button class="btn discreto cheio" data-acao="cad_esqueci_voltar">${esc(t('app.senha.voltar_entrada'))}</button>`;
+    <button type="button" class="btn discreto cheio" data-acao="cad_esqueci_voltar">${esc(t('app.senha.voltar_entrada'))}</button>`;
 }
 
 // Portão de idade antes de criar a conta (#2153, D-21): só no "Criar conta", nunca para quem só entra. A tela é neutra: nada
 // pré-marcado e nada diz qual resposta libera. A resposta não é guardada; "adulto" segue no pedido (maior: true) e o servidor recusa sem ela.
 export function htmlIdadeEntrada(c, t, esc) {
-  const ajuda = `<button class="as-ajuda as-ajuda-solta" data-acao="as_ajuda" aria-label="${esc(t('app.assistente.ajuda_rotulo'))}">?</button>`;
-  const fim = `<button class="btn discreto cheio" data-acao="cad_criar_voltar">${esc(t('app.senha.criar_voltar'))}</button>`;
+  const ajuda = `<button type="button" class="as-ajuda as-ajuda-solta" data-acao="as_ajuda" aria-label="${esc(t('app.assistente.ajuda_rotulo'))}">?</button>`;
+  const fim = `<button type="button" class="btn discreto cheio" data-acao="cad_criar_voltar">${esc(t('app.senha.criar_voltar'))}</button>`;
   if (c.idadeEntrada === 'menor') {
     return `${ajuda}<h1 class="grande" tabindex="-1">${esc(t('app.cad.menor_titulo'))}</h1>
     <div class="aviso-lcd" role="alert" tabindex="-1" data-aviso-idade data-alvo="idade_entrada">${esc(t('app.cad.menor_texto'))}</div>
-    <button class="cad-exemplo" data-acao="cad_exemplo">${esc(t('app.cad.ver_exemplo'))}</button>${fim}`;
+    <button type="button" class="cad-exemplo" data-acao="cad_exemplo">${esc(t('app.cad.ver_exemplo'))}</button>${fim}`;
   }
   return `${ajuda}<h1 class="grande" tabindex="-1">${esc(t('app.cad.idade_entrada_titulo'))}</h1><p class="fraco">${esc(t('app.cad.idade_entrada_sub'))}</p>
-    <div class="seg" role="group" aria-label="${esc(t('app.cad.idade_entrada_titulo'))}" data-alvo="idade_entrada"><button data-acao="cad_idade_entrada" data-arg="adulto">${esc(t('app.cad.adulto'))}</button><button data-acao="cad_idade_entrada" data-arg="menor">${esc(t('app.cad.menor'))}</button></div>${fim}`;
+    <div class="seg" role="group" aria-label="${esc(t('app.cad.idade_entrada_titulo'))}" data-alvo="idade_entrada"><button type="button" data-acao="cad_idade_entrada" data-arg="adulto">${esc(t('app.cad.adulto'))}</button><button type="button" data-acao="cad_idade_entrada" data-arg="menor">${esc(t('app.cad.menor'))}</button></div>${fim}`;
 }
 
 // Caixa "Sair dos outros aparelhos" da folha de senha: marcada na recuperação, desmarcada em "Criar senha" (decisão 4 da #1727).
@@ -119,7 +120,7 @@ export function acoesSenha(ctx) {
     },
     cad_senha_entrar: async () => {
       const c = V.cad; if (!c || c.senhaFazendo) return;
-      const email = c.email || '', campo = $('[data-campo="cad_senha"]'), senha = (campo && campo.value) || '';
+      const email = ((($('[name="username"]') || {}).value || c.email || '')).trim(), campo = $('[data-campo="cad_senha"]'), senha = (campo && campo.value) || '';
       if (!EMAIL.test(email)) { c.etapa = null; return ctx.abrirCadastro(); }
       if (!senha) return ctx.marcarErro('[data-campo="cad_senha"]', t('app.senha.entrar_vazia'));
       c.senhaFazendo = true; c.senhaLimite = false; ctx.abrirCadastro();

@@ -1,79 +1,79 @@
 // FlipKin · o app. Guarda o estado, desenha a tela da aba atual e trata os cliques (data-acao) e campos (data-campo).
-import { folhaDiarioReader } from './diario_reader.mjs?v=96ddfad';
-import * as D from './dados.js?v=96ddfad';
-import * as T from './telas.js?v=96ddfad';
-import { buscarComAviso } from './adicionar-busca.mjs?v=96ddfad';
-import { metasDe, rascunhoDasMetas, validarAba, metasCom, resumoDaMeta, PERIODOS } from './metas_tela.mjs?v=96ddfad';
-import { sincronizarCampoCodigo } from './campo_codigo.mjs?v=96ddfad';
-import { aparelhosAtivos, aparelhosVisiveis, pendente, avisoDoPareamento, codigoWingValido, normalizarCodigoWing, novoAparelhoConectado } from './pareamento-wing.mjs?v=96ddfad';
-import { folhaVinculosWing } from './vinculos-wing.mjs?v=96ddfad';
-import { criarFluxoVinculosWing } from './vinculos-wing-fluxo.mjs?v=96ddfad';
-import { atualizarAndamento, folhaPaginasReader, salvarPaginasDaFicha } from './paginas-reader.mjs?v=96ddfad';
-import { criarFluxoPaginasReader } from './paginas-reader-fluxo.mjs?v=96ddfad';
-import { consultarDiarioReader, conferirAparelho, confirmarAparelho, listarAparelhos, revogarAparelho, salvarVinculosWing, buscarEdicaoWing, criarFichaWing } from './banco.js?v=96ddfad';
-import { carregarTextos, catalogoAtual, data as dataNaLingua, t, linguaAtual, num } from './textos.js?v=96ddfad';
-import { logoHtml } from '../marca/logo.mjs?v=96ddfad';
-import * as CR from './conclusao_reader.mjs?v=96ddfad';
-import { esperaTela } from './espera_tela.mjs?v=96ddfad';
-import { cartuchosLiberados } from './recursos.mjs?v=96ddfad';
-import { apelidoValido } from './apelido.mjs?v=96ddfad';
-import { ACAO_STATUS, acaoDoStatus } from './status_livro.mjs?v=96ddfad';
-import { linguaDoNavegador, faltaSobreVoce, conferirApelidoNoBanco, apelidoSemResposta, apelidoVermelho } from './sobre_voce.mjs?v=96ddfad';
-import { codigoDeFalha, lugarDoErro, marcar as marcarPonto } from './falha_codigo.mjs?v=96ddfad';
-import { abrirCaixa } from './caixa.mjs?v=96ddfad';
-import { criarBiblioteca } from './biblioteca_livro.mjs?v=96ddfad';
-import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=96ddfad';
-import { nivelDoVolume, alturas } from './ondas.mjs?v=96ddfad';
-import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=96ddfad';
-import * as RR from './roteiro_rascunho.mjs?v=96ddfad';
-import { nomeAoCriarRoteiro } from './nome_roteiro_novo.mjs?v=96ddfad';
-import { rotaDe, lerRota } from './rotas.mjs?v=96ddfad';
-import { alternarMarca } from './mapa_filtro.mjs?v=96ddfad';
-import { $, esc, circularTab, isolarFundo, abrirFolha, fecharFolha as fecharFolhaUi, folhaAberta, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=96ddfad';
-import { acordarConsole, usarAdmin as usarAdminConsole, usarGuardado, iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, trocaNoConsole, relerEstadoDoConsole, quadro, LARGURA } from './console.js?v=96ddfad';
-import { ESPECIES } from '../../pets/especies.mjs?v=96ddfad';
-import { cartucho, cascoDe, rotulo, rotuloPolvo } from '../../cartucho/rotulo.mjs?v=96ddfad';
-import { emTutorial, iniciarTutorial as mostrarTutorial, jaViu } from './tutorial.js?v=96ddfad';
-import * as Estojo from './estojo.js?v=96ddfad';
-import * as C from './conta.js?v=96ddfad';
-import * as SN from './senha.mjs?v=96ddfad';
-import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=96ddfad';
-import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=96ddfad';
-import * as CONF from './confirmacao.mjs?v=96ddfad';
-import { destaqueConfirmacao } from './confirmacao.mjs?v=96ddfad';
-import { lerPlanilha, previa, emLotes, indiceJaTem, aplicarEstado, LIMITE_BYTES } from './importar.js?v=96ddfad';
-import { paginaDePct, paginaForaDoLimite, pctDePagina, pctValido, temTotal } from './registro_pct.mjs?v=96ddfad';
-import { podeCorrigir, quandoDoRegistro } from './registro_dia.mjs?v=96ddfad';
-import { telaDaAjuda } from './ajuda.mjs?v=96ddfad';
-import * as GE from './google_entrada.mjs?v=96ddfad';
-import * as SE from './senha_entrada.mjs?v=96ddfad';
-import { retangulosDoQuadro } from './mini.mjs?v=96ddfad';
-import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=96ddfad';
-import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=96ddfad';
-import { textoDiagnostico, copiarTexto, contadorDeFalhas } from './diagnostico.mjs?v=96ddfad';
-import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=96ddfad';
-import { passosDaTela } from './guia.mjs?v=96ddfad';
-import { ligarTelegramFolha } from './ligar_telegram.mjs?v=96ddfad';
-import { criarFluxoChave } from './chave_app.mjs?v=96ddfad';
-import { precisaAvisoPolitica, marcarAvisoPolitica, avisoPoliticaFolha, urlPolitica } from './aviso_politica.mjs?v=96ddfad';
-import { precisaNovidades, marcarNovidadesVista, novidadesFolha, ativarModalNovidades } from './novidades.mjs?v=96ddfad';
-import { criarPrimeiraVisita, janelaDaFolha, marcarVista, passosDaJanela } from './primeira_visita.mjs?v=96ddfad';
-import * as GF from './guia_foto.mjs?v=96ddfad';
-import { montarAlcas } from './citacao_foto_alcas.mjs?v=96ddfad';
-import { RECURSO_FOTO_IA, ofereceIA, motivoIaNaoOferecida, aceitouIA, chaveFallback } from './foto_ia_padrao.mjs?v=96ddfad';
-import * as AS from './assistente.js?v=96ddfad';
-import * as CC from './cad_carregando.mjs?v=96ddfad';
-import { normalizarCor, corValida } from './cor_citacao.mjs?v=96ddfad';
-import { pintarSeletor } from './cor_citacao_tela.mjs?v=96ddfad';
-import { criarSalvador, statusCorHtml } from './cor_salvar.mjs?v=96ddfad';
-import { abrirPainel, fecharPainel, usarPainel, escolherPronta, ligarPainel } from './cor_painel.mjs?v=96ddfad';
-import { novaDenuncia, corpoDaDenuncia, resultadoDaDenuncia, denunciaFolha } from './denuncia.mjs?v=96ddfad';
-import { listaDeBloqueados, novosBloqueios } from './bloqueados.mjs?v=96ddfad';
-import { pedirRevisao, carregarRevisoes, redesenharBloco } from './revisao.js?v=96ddfad';
-import { destacarMovido } from './mover_feedback.mjs?v=96ddfad';
-import { bloqueadosCartucho, desbloquearCartucho, denunciarCartucho, trocarEncarte, chaveDoLink, guardarChave, lerChave, esquecerChave, anularChave, buscarEstado, estadoMudou, mudarConsole, resolverRecuo, registrarLeitura, corrigirLeitura, mudarLivro, chamarAcao, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, adiarPetDados, transcreverNota, lerFotoIA, editarNota, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, apagarNotaNoBanco, listarCiclos, desfazerCiclo, moverLivro, mudarDesejo, mudarMetas, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, declararMaioridade, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, removerLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=96ddfad';
-import { lembrarDeclaracao } from './maioridade_perfil.mjs?v=96ddfad';
-import { perdeuAcesso, retiravel } from './maioridade_pedido.mjs?v=96ddfad';
+import { folhaDiarioReader } from './diario_reader.mjs?v=2f7fae8';
+import * as D from './dados.js?v=2f7fae8';
+import * as T from './telas.js?v=2f7fae8';
+import { buscarComAviso } from './adicionar-busca.mjs?v=2f7fae8';
+import { metasDe, rascunhoDasMetas, validarAba, metasCom, resumoDaMeta, PERIODOS } from './metas_tela.mjs?v=2f7fae8';
+import { sincronizarCampoCodigo } from './campo_codigo.mjs?v=2f7fae8';
+import { aparelhosAtivos, aparelhosVisiveis, pendente, avisoDoPareamento, codigoWingValido, normalizarCodigoWing, novoAparelhoConectado } from './pareamento-wing.mjs?v=2f7fae8';
+import { folhaVinculosWing } from './vinculos-wing.mjs?v=2f7fae8';
+import { criarFluxoVinculosWing } from './vinculos-wing-fluxo.mjs?v=2f7fae8';
+import { atualizarAndamento, folhaPaginasReader, salvarPaginasDaFicha } from './paginas-reader.mjs?v=2f7fae8';
+import { criarFluxoPaginasReader } from './paginas-reader-fluxo.mjs?v=2f7fae8';
+import { consultarDiarioReader, conferirAparelho, confirmarAparelho, listarAparelhos, revogarAparelho, salvarVinculosWing, buscarEdicaoWing, criarFichaWing } from './banco.js?v=2f7fae8';
+import { carregarTextos, catalogoAtual, data as dataNaLingua, t, linguaAtual, num } from './textos.js?v=2f7fae8';
+import { logoHtml } from '../marca/logo.mjs?v=2f7fae8';
+import * as CR from './conclusao_reader.mjs?v=2f7fae8';
+import { esperaTela } from './espera_tela.mjs?v=2f7fae8';
+import { cartuchosLiberados } from './recursos.mjs?v=2f7fae8';
+import { apelidoValido } from './apelido.mjs?v=2f7fae8';
+import { ACAO_STATUS, acaoDoStatus } from './status_livro.mjs?v=2f7fae8';
+import { linguaDoNavegador, faltaSobreVoce, conferirApelidoNoBanco, apelidoSemResposta, apelidoVermelho } from './sobre_voce.mjs?v=2f7fae8';
+import { codigoDeFalha, lugarDoErro, marcar as marcarPonto } from './falha_codigo.mjs?v=2f7fae8';
+import { abrirCaixa } from './caixa.mjs?v=2f7fae8';
+import { criarBiblioteca } from './biblioteca_livro.mjs?v=2f7fae8';
+import { inserir, lerDom, htmlDoCampo, paraMd, marcar, noNaPosicao, MARCAS, TETO_NOTA } from './editor.mjs?v=2f7fae8';
+import { nivelDoVolume, alturas } from './ondas.mjs?v=2f7fae8';
+import { alturaCoberta, rolagemParaVer } from './rolagem.mjs?v=2f7fae8';
+import * as RR from './roteiro_rascunho.mjs?v=2f7fae8';
+import { nomeAoCriarRoteiro } from './nome_roteiro_novo.mjs?v=2f7fae8';
+import { rotaDe, lerRota } from './rotas.mjs?v=2f7fae8';
+import { alternarMarca } from './mapa_filtro.mjs?v=2f7fae8';
+import { $, esc, circularTab, isolarFundo, abrirFolha, fecharFolha as fecharFolhaUi, folhaAberta, aviso, avisoComAcao, dica, tirarDica, som, definirSons } from './ui.js?v=2f7fae8';
+import { acordarConsole, usarAdmin as usarAdminConsole, usarGuardado, iniciarConsole, mostrarConsole, esconderConsole, tirarPilhas, alinharConsole, sincronizarCartucho, trocarCartucho, trocaNoConsole, relerEstadoDoConsole, quadro, LARGURA } from './console.js?v=2f7fae8';
+import { ESPECIES } from '../../pets/especies.mjs?v=2f7fae8';
+import { cartucho, cascoDe, rotulo, rotuloPolvo } from '../../cartucho/rotulo.mjs?v=2f7fae8';
+import { emTutorial, iniciarTutorial as mostrarTutorial, jaViu } from './tutorial.js?v=2f7fae8';
+import * as Estojo from './estojo.js?v=2f7fae8';
+import * as C from './conta.js?v=2f7fae8';
+import * as SN from './senha.mjs?v=2f7fae8';
+import { dadosDaImagem, gerarPng, compartilharPng } from './compartilhar.mjs?v=2f7fae8';
+import { ALTURA as ALTURA_PET } from '../../pets/motor.mjs?v=2f7fae8';
+import * as CONF from './confirmacao.mjs?v=2f7fae8';
+import { destaqueConfirmacao } from './confirmacao.mjs?v=2f7fae8';
+import { lerPlanilha, previa, emLotes, indiceJaTem, aplicarEstado, LIMITE_BYTES } from './importar.js?v=2f7fae8';
+import { paginaDePct, paginaForaDoLimite, pctDePagina, pctValido, temTotal } from './registro_pct.mjs?v=2f7fae8';
+import { podeCorrigir, quandoDoRegistro } from './registro_dia.mjs?v=2f7fae8';
+import { telaDaAjuda } from './ajuda.mjs?v=2f7fae8';
+import * as GE from './google_entrada.mjs?v=2f7fae8';
+import * as SE from './senha_entrada.mjs?v=2f7fae8';
+import { retangulosDoQuadro } from './mini.mjs?v=2f7fae8';
+import { animacoesLigadas, guardarAnimacoes, aplicarAnimacoes } from './animacoes.mjs?v=2f7fae8';
+import { ajustarCapinhas, reiniciarGiro, ligarArrasto, dicaPendente, marcarDica } from './capinha3d.mjs?v=2f7fae8';
+import { textoDiagnostico, copiarTexto, contadorDeFalhas } from './diagnostico.mjs?v=2f7fae8';
+import { sonsLigados, guardarSons, criarSom, somAntesDoMicrofone } from './sons.mjs?v=2f7fae8';
+import { passosDaTela } from './guia.mjs?v=2f7fae8';
+import { ligarTelegramFolha } from './ligar_telegram.mjs?v=2f7fae8';
+import { criarFluxoChave } from './chave_app.mjs?v=2f7fae8';
+import { precisaAvisoPolitica, marcarAvisoPolitica, avisoPoliticaFolha, urlPolitica } from './aviso_politica.mjs?v=2f7fae8';
+import { precisaNovidades, marcarNovidadesVista, novidadesFolha, ativarModalNovidades } from './novidades.mjs?v=2f7fae8';
+import { criarPrimeiraVisita, janelaDaFolha, marcarVista, passosDaJanela } from './primeira_visita.mjs?v=2f7fae8';
+import * as GF from './guia_foto.mjs?v=2f7fae8';
+import { montarAlcas } from './citacao_foto_alcas.mjs?v=2f7fae8';
+import { RECURSO_FOTO_IA, ofereceIA, motivoIaNaoOferecida, aceitouIA, chaveFallback } from './foto_ia_padrao.mjs?v=2f7fae8';
+import * as AS from './assistente.js?v=2f7fae8';
+import * as CC from './cad_carregando.mjs?v=2f7fae8';
+import { normalizarCor, corValida } from './cor_citacao.mjs?v=2f7fae8';
+import { pintarSeletor } from './cor_citacao_tela.mjs?v=2f7fae8';
+import { criarSalvador, statusCorHtml } from './cor_salvar.mjs?v=2f7fae8';
+import { abrirPainel, fecharPainel, usarPainel, escolherPronta, ligarPainel } from './cor_painel.mjs?v=2f7fae8';
+import { novaDenuncia, corpoDaDenuncia, resultadoDaDenuncia, denunciaFolha } from './denuncia.mjs?v=2f7fae8';
+import { listaDeBloqueados, novosBloqueios } from './bloqueados.mjs?v=2f7fae8';
+import { pedirRevisao, carregarRevisoes, redesenharBloco } from './revisao.js?v=2f7fae8';
+import { destacarMovido } from './mover_feedback.mjs?v=2f7fae8';
+import { bloqueadosCartucho, desbloquearCartucho, denunciarCartucho, trocarEncarte, chaveDoLink, guardarChave, lerChave, esquecerChave, anularChave, buscarEstado, estadoMudou, mudarConsole, resolverRecuo, registrarLeitura, corrigirLeitura, mudarLivro, chamarAcao, fichaDoLivro, limparFichas, completarCapasDoBanco, capasOpcoesDoBanco, escolherCapaNoBanco, painelDeUso, consentimentosDoBanco, mudarConsentimento, adiarPetDados, transcreverNota, lerFotoIA, editarNota, anotar, favoritar, corCitacao, marcarCompartilhavel, apagarCitacaoNoBanco, apagarNotaNoBanco, listarCiclos, desfazerCiclo, moverLivro, mudarDesejo, mudarMetas, importarLivros, trocarApelido, apelidoLivre, editarPerfilNoBanco, editarCadastroNoBanco, declararMaioridade, editarRoteiroNoBanco, mudarTipoRoteiro, mudarUnidadeLivro, criarItem, buscarLivros, criarLivro, removerLivro, lerRevisao, incluirNoRoteiro, tirarDoRoteiro, criarRoteiroNoBanco, avisoDispensar, avisoReligar, roteiroParaLixeira, roteiroRestaurar, roteiroApagar, exportarDados, codigoDeAmigo, enviarCartucho, cartuchosRecebidos, aceitarCartucho, recusarCartucho, verCartucho, criarLinkCartucho, abrirLinkCartucho, linksCartucho, cancelarLinkCartucho } from './banco.js?v=2f7fae8';
+import { lembrarDeclaracao } from './maioridade_perfil.mjs?v=2f7fae8';
+import { perdeuAcesso, retiravel } from './maioridade_pedido.mjs?v=2f7fae8';
 
 const vistaInicial = () => ({ ma: null, desejo: '', aba: 'painel', sub: null, abaAntes: 'painel', rot: null, filtro: 'todos', busca: '', vista: 'capas', ordem: 'titulo', dir: 1, filtroMural: 'todas', filtroMapa: 'todos', marcasMapa: [], sel: [], ed: null, imp: null, pf: null, ano: null, reg: null, novo: null, nova: null, cad: null, lx: null, capa: { pose: 'frente', escolhendo: false } });
 const V = vistaInicial();
@@ -1997,14 +1997,14 @@ function abrirCadastro() {
   const c = V.cad, passos = `<div class="as-topo"><div class="passos" role="img" aria-label="${esc(c.passo)}/${esc(AS.TOTAL)}">${Array.from({ length: AS.TOTAL }, (_, i) => `<i class="${i < c.passo ? 'on' : ''}"></i>`).join('')}</div><button class="as-ajuda" data-acao="as_ajuda" aria-label="${esc(t('app.assistente.ajuda_rotulo'))}">?</button></div>`;
   const h1 = (k) => `<h1>${esc(t(k))}</h1>`;
   el.innerHTML = ({
-    1: c.esqueci ? SE.htmlEsqueci(c, t, esc) : c.etapa ? SE.htmlEtapa(c, t, esc) : `<button class="as-ajuda as-ajuda-solta" data-acao="as_ajuda" aria-label="${esc(t('app.assistente.ajuda_rotulo'))}">?</button>${logoHtml('completa', { lingua: linguaAtual(), lema: t('app.cad.lema') })}
+    1: c.esqueci ? SE.htmlEsqueci(c, t, esc) : c.etapa ? SE.htmlEtapa(c, t, esc) : `<button type="button" class="as-ajuda as-ajuda-solta" data-acao="as_ajuda" aria-label="${esc(t('app.assistente.ajuda_rotulo'))}">?</button>${logoHtml('completa', { lingua: linguaAtual(), lema: t('app.cad.lema') })}
       <h1 class="grande">${esc(t(c.modo === 'registrar' ? 'app.cad.chamada' : 'app.cad.entrar_titulo'))}</h1><p class="fraco">${esc(t(c.modo === 'registrar' ? 'app.cad.sub' : 'app.cad.entrar_sub'))}</p>
       ${sessaoCaiu ? `<div class="aviso-lcd" role="status">${esc(t('app.cad.sessao_caiu'))}</div>` : ''}${c.googleSemVerificar ? GE.htmlGoogleSemVerificar(t, esc) : ''}
-      <label class="campo" data-alvo="entrar_email"><span class="rot">${esc(t('app.cad.email'))}</span><input class="lcdin" data-campo="cad_email" type="email" name="username" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" value="${esc(c.email || '')}"></label>
-      <button class="btn cheio" data-acao="cad_continuar">${esc(t('app.cad.continuar'))}</button>
+      <form class="cad-form" method="post" data-acao-form="cad_continuar" novalidate><label class="campo" data-alvo="entrar_email"><span class="rot">${esc(t('app.cad.email'))}</span><input class="lcdin" data-campo="cad_email" type="email" name="username" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" value="${esc(c.email || '')}"></label>
+      <button type="submit" class="btn cheio" data-acao="cad_continuar">${esc(t('app.cad.continuar'))}</button></form>
       <p class="ou" aria-hidden="true"><span>${esc(t('app.cad.ou'))}</span></p>
-      <button class="btn cheio sec" data-alvo="entrar_google" data-acao="cad_google"><span class="g-selo"><svg class="g-logo" viewBox="0 0 48 48" width="22" height="22" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.3.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg></span>${esc(t(c.modo === 'registrar' ? 'app.cad.google_criar' : 'app.cad.google'))}</button>
-      <button class="cad-exemplo" data-acao="cad_exemplo">${esc(t('app.cad.ver_exemplo'))}</button>`,
+      <button type="button" class="btn cheio sec" data-alvo="entrar_google" data-acao="cad_google"><span class="g-selo"><svg class="g-logo" viewBox="0 0 48 48" width="22" height="22" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.3.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg></span>${esc(t(c.modo === 'registrar' ? 'app.cad.google_criar' : 'app.cad.google'))}</button>
+      <button type="button" class="cad-exemplo" data-acao="cad_exemplo">${esc(t('app.cad.ver_exemplo'))}</button>`,
     2: `${passos}${h1('app.cad.sobre')}
       <label class="campo" data-alvo="nome"><span class="rot">${esc(t('app.cad.nome'))}</span><input class="lcdin" data-campo="cad_nome" value="${esc(c.nome)}"></label>
       <div class="campo" data-alvo="apelido"><label for="cadApelido" class="rot">${esc(t('app.perfil.apelido'))} · ${esc(t('app.assistente.opcional'))}</label><input class="lcdin" id="cadApelido" data-campo="cad_apelido" value="${esc(c.apelido)}" maxlength="20" autocapitalize="off" autocomplete="off" spellcheck="false" aria-describedby="cadApelidoMsg"><small class="fraco" id="cadApelidoMsg" role="status">${esc(t('app.perfil.apelido_dica'))}</small></div>
@@ -2273,7 +2273,11 @@ document.addEventListener('submit', (event) => {
     paginasReader.digitar(event.target.dataset.livro, event.target.elements.paginas.value);
     return;
   }
-  if (event.target.dataset.acaoForm !== 'wing_conferir') return;
+  if (event.target.dataset.acaoForm !== 'wing_conferir') {
+    const acao = event.target.closest?.('#cad') && event.target.dataset.acaoForm;
+    if (acao === 'cad_continuar' || acao === 'cad_senha_entrar' || acao === 'cad_criar_senha') { event.preventDefault(); ACOES[acao]?.(); }
+    return;
+  }
   event.preventDefault();
   conferirCodigoWing(event.target);
 });
