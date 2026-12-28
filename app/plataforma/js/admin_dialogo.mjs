@@ -1,9 +1,9 @@
 // FlipKin · diálogo do Painel (Issue #2223): o padrão .cv-fundo/.cv-dlg com foco preso, Esc e volta do foco a quem abriu.
 // Um diálogo por vez, em #dialogo-raiz (fora das seções, que se redesenham sozinhas a cada 60 s e não podem fechá-lo).
 // `fazer` devolve { erro } (o diálogo fica aberto, com a mensagem e o botão "Tentar de novo") ou { foco } (fecha e leva o foco ao resultado).
-import { esc } from './admin_vis.mjs?v=0a71260';
-import { t } from './textos.js?v=0a71260';
-import { ico } from './admin_moderacao_vis.mjs?v=0a71260';
+import { esc } from './admin_vis.mjs?v=7ceeaec';
+import { t } from './textos.js?v=7ceeaec';
+import { ico } from './admin_moderacao_vis.mjs?v=7ceeaec';
 
 let atual = null;
 const $ = (s) => document.querySelector(s);

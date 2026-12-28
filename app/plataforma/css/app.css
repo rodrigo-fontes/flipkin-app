@@ -108,7 +108,7 @@ nav.abas{max-width:100%;box-sizing:border-box}
 nav.abas button{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1 1 0;min-width:0;overflow-wrap:anywhere;border:0;background:none;font:11px var(--pixel);min-height:44px;letter-spacing:.06em;color:var(--apagado);padding:0 4px}
 nav.abas button svg{width:20px;height:20px;shape-rendering:crispEdges}
 nav.abas button[aria-selected=true]{color:var(--am)}
-.registrar{position:absolute;left:0;right:0;margin:0 auto;width:max-content;bottom:80px;z-index:8;display:flex;align-items:center;gap:6px;height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--am);color:var(--noite);font:10px var(--pixel);letter-spacing:.05em;box-shadow:3px 3px 0 var(--coral)}
+.registrar{position:absolute;left:0;right:0;margin:0 auto;width:max-content;bottom:80px;z-index:8;display:flex;align-items:center;gap:6px;height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--am);color:var(--noite);font:11px var(--pixel);letter-spacing:.05em;box-shadow:3px 3px 0 var(--coral)}
 .registrar:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--coral)}
 /* folha (registro, livro, nova citação) */
 .veu{position:absolute;inset:0;background:rgba(15,14,34,.6);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
@@ -285,7 +285,7 @@ body.web #app:has(>#asPill):not(:has(>.folha.on)) #aviso{bottom:164px}
 .dica-retro.cima .seta{bottom:-13px;clip-path:polygon(0 0,100% 0,100% 25%,83% 25%,83% 50%,67% 50%,67% 75%,33% 75%,33% 50%,17% 50%,17% 25%,0 25%)}
 .dica-retro.cima .seta{clip-path:polygon(0 0,100% 0,100% 34%,75% 34%,75% 67%,58% 67%,58% 100%,42% 100%,42% 67%,25% 67%,25% 34%,0 34%)}
 .dica-retro.baixo .seta{top:-13px;clip-path:polygon(42% 0,58% 0,58% 34%,75% 34%,75% 67%,100% 67%,100% 100%,0 100%,0 67%,25% 67%,25% 34%,42% 34%)}
-.dica-retro .agora-nao{display:block;margin-top:7px;border:0;background:none;padding:0;font:400 10px var(--pixel);letter-spacing:.08em;color:#1d1b3a;text-decoration:underline;text-underline-offset:3px}
+.dica-retro .agora-nao{display:flex;align-items:center;min-width:44px;min-height:44px;margin-top:7px;border:0;background:none;padding:0;font:400 11px var(--pixel);letter-spacing:.08em;color:#1d1b3a;text-decoration:underline;text-underline-offset:3px}
 @keyframes dicaPisca{50%{opacity:.3}}
 @keyframes dicaEntra{from{opacity:0;transform:translateY(4px)}}
 iframe.console.entrando{transform:perspective(1200px) rotateY(-90deg)}
@@ -392,7 +392,7 @@ textarea.lcdin{height:auto;padding:10px 12px;resize:vertical}
   nav.abas{grid-column:1;grid-row:1;height:auto;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:4px;padding:22px 14px 110px;border-top:0;border-right:1.5px solid rgba(201,194,255,.14);overflow-y:auto}
   nav.abas .marca{display:flex;align-items:center;gap:8px;padding:2px 10px 18px}
   nav.abas .marca .palavra{margin:0;transform:skewX(-12deg);font:26px/1 var(--titulo);color:#fff;letter-spacing:.01em}
-  nav.abas button{flex:none;min-height:0;flex-direction:row;justify-content:flex-start;gap:12px;padding:11px 12px;border-radius:10px;font-size:11px;letter-spacing:.08em}
+  nav.abas button{flex:none;min-height:44px;flex-direction:row;justify-content:flex-start;gap:12px;padding:11px 12px;border-radius:10px;font-size:11px;letter-spacing:.08em}
   nav.abas button:hover{background:rgba(255,255,255,.05);color:#e2deff}
   nav.abas button[aria-selected=true]{background:rgba(255,210,63,.1)}
   nav.abas .chave{order:99;margin-top:auto;min-width:0;flex-direction:row}
@@ -458,7 +458,7 @@ nav.abas button.marca-inicio{flex:none;justify-content:flex-start;padding:0}nav.
 @media (min-width:1100px){iframe.console.fora{left:auto;right:0;width:400px}}
 
 /* ---------- estojo do console ---------- */
-nav.abas .estojo{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;padding:0 4px;font:8px var(--pixel);letter-spacing:.06em;color:var(--lc)}
+nav.abas .estojo{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;padding:0 4px;font:11px var(--pixel);letter-spacing:.06em;color:var(--lc)}
 nav.abas .estojo svg{width:22px;height:22px;shape-rendering:crispEdges}
 nav.abas .estojo span b{display:none}
 nav.abas .estojo.chegou svg,nav.abas .estojo.chegou{animation:chegou .6s steps(3)}
@@ -485,7 +485,7 @@ nav.abas hr{display:none}
 @media (min-width:1100px){
   nav.abas hr{display:block;width:100%;height:0;margin:6px 0;border:0}   /* só espaço entre os grupos; a linha parecia defeito (#768) */
   nav.abas .nav-fim{margin-top:auto;display:flex;flex-direction:column;gap:6px}
-  nav.abas .estojo{flex-direction:row;gap:12px;padding:10px 12px;border-radius:10px;border:1.5px dashed rgba(201,194,255,.45);font-size:10px;text-align:left;line-height:1.5}
+  nav.abas .estojo{flex-direction:row;gap:12px;padding:10px 12px;border-radius:10px;border:1.5px dashed rgba(201,194,255,.45);font-size:11px;text-align:left;line-height:1.5}
   nav.abas .estojo:hover{background:rgba(201,194,255,.08)}
   nav.abas .estojo span b{display:block;font-weight:400;color:#fff}
   body.com-console .guardar-console{display:flex;position:fixed;z-index:21;right:calc(200px - 90px);bottom:calc(10px + env(safe-area-inset-bottom,0px));min-height:44px;width:180px;justify-content:center;transition:transform .35s cubic-bezier(.45,.05,.25,1)}
@@ -496,20 +496,21 @@ nav.abas hr{display:none}
 /* alça do console no web: coluna fina com setinha retrô, na borda esquerda do console (ou da tela, recolhido) */
 .alca-console{display:none}
 @media (min-width:1100px){
-  body.com-console .alca-console{display:flex;position:fixed;z-index:22;top:50%;right:400px;width:22px;height:92px;margin-top:-46px;align-items:center;justify-content:center;padding:0;cursor:pointer;
-    border:2px solid rgba(201,194,255,.55);border-right:0;border-radius:8px 0 0 8px;background:#3a3690;box-shadow:-3px 3px 0 #0f0e22;transition:right .35s cubic-bezier(.45,.05,.25,1),border-color .15s ease-out,box-shadow .15s ease-out}
+  body.com-console .alca-console{display:flex;position:fixed;z-index:22;top:50%;right:400px;width:44px;height:92px;margin-top:-46px;align-items:center;justify-content:center;padding:0 0 0 22px;cursor:pointer;
+    border:0;background:none;transition:right .35s cubic-bezier(.45,.05,.25,1)}
+  body.com-console .alca-console::before{content:'';position:absolute;top:0;right:0;bottom:0;width:22px;box-sizing:border-box;border:2px solid rgba(201,194,255,.55);border-right:0;border-radius:8px 0 0 8px;background:#3a3690;box-shadow:-3px 3px 0 #0f0e22;transition:border-color .15s ease-out,box-shadow .15s ease-out}
   body.com-console:not(.console-pronto) .alca-console{visibility:hidden}   /* #1138: a aba só aparece com o console carregado (sem salto: ocupa o mesmo lugar) */
   body.com-console.folha-aberta .alca-console{visibility:hidden}   /* a aba do console não pode ficar por cima de uma folha aberta e cortar os botões dela (#498) */
-  body.com-console .alca-console:hover,body.com-console .alca-console:focus-visible{border-color:#c9c2ff;box-shadow:0 0 10px rgba(201,194,255,.45)}   /* só a alça acende (não a borda do painel); lilás, sem amarelo */
+  body.com-console .alca-console:hover::before,body.com-console .alca-console:focus-visible::before{border-color:#c9c2ff;box-shadow:0 0 10px rgba(201,194,255,.45)}   /* só a alça acende (não a borda do painel); lilás, sem amarelo */
   body.com-console .alca-console:focus-visible{outline:3px solid #e85a3c;outline-offset:2px}   /* foco de teclado: padrão do app (#e85a3c), não só lilás */
   body.com-console .alca-console svg polygon{fill:#c9c2ff}
   body.com-console .alca-console .seta{transition:transform .35s}
   body.com-console.console-recolhido .alca-console{right:0}
   body.com-console.console-recolhido .alca-console .seta{transform:scaleX(-1);transform-origin:center}
-  body.com-console .alca-console svg{transform-origin:center}
+  body.com-console .alca-console svg{position:relative;z-index:1;transform-origin:center}
 }
-@media (prefers-reduced-motion:reduce){iframe.console,.guardar-console,.alca-console,.alca-console .seta{transition:none!important}}
-.sem-anim .alca-console{transition-property:right!important}   /* Ajustes: o brilho da alça entra sem transição; o recolher segue como antes */
+@media (prefers-reduced-motion:reduce){iframe.console,.guardar-console,.alca-console,.alca-console::before,.alca-console .seta{transition:none!important}}
+.sem-anim .alca-console{transition-property:right!important}.sem-anim .alca-console::before{transition:none!important}   /* Ajustes: o brilho da alça entra sem transição; o recolher segue como antes */
 
 /* Caixa de cartucho (Recebidos, #443) */
 .cx-palco{position:relative;height:390px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;border-radius:16px;background:radial-gradient(circle at 50% 70%,#3a3390 0,transparent 70%)}
@@ -723,7 +724,7 @@ blockquote.citacao p{margin:0}
 .conta-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}.conta-stats .tile{padding:10px;min-width:0}.conta-stats .tile b{font-size:15px;overflow-wrap:anywhere}
 @media(max-width:420px){.conta-stats .tile.com-icone{flex-direction:column;text-align:center;gap:6px;padding:10px 4px}}
 @media (max-width:1099px){.conta-nome{display:none}.conta-chip{flex:none;padding:4px 6px;gap:4px}.topo .t{min-width:0;flex:1}.topo .acoes{flex:none;gap:6px}.topo .acoes>*{flex:none}.topo .cons-estado{max-width:none;justify-content:center;width:36px;height:36px;border-radius:10px;background:var(--tinta)}.topo .cons-estado span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.topo .cons-estado i{width:12px;height:12px}}   /* #2250: moldura de 400 px até 1099 px (iPad) não espreme o chip da conta nem colapsa a seta */
-.nav-fim .conta-chip{width:100%;max-width:none;margin-bottom:10px;justify-content:flex-start}
+.nav-fim .conta-chip{width:100%;max-width:none;min-height:44px;margin-bottom:10px;justify-content:flex-start}
 .nav-fim .conta-nome{flex:1;text-align:left;max-width:none}
 
 /* Folha de detalhe do roteiro (#518): capa grande, selo de edição especial e rodapé fixo com o Instalar. */
@@ -1529,9 +1530,14 @@ main#tela>.novo-rodape{margin-top:auto}
 .novo-resultado-titulo{flex:1;overflow-wrap:anywhere}
 /* desativado: tracejado, sem sombra, e legivel (o .btn.ed-voz fica de fora: o girador dele e escuro) */
 .btn:not(.ed-voz):disabled,.btn:not(.ed-voz)[disabled]{opacity:1;background:rgba(255,255,255,.08);color:#c9c2ff;border:2px dashed rgba(201,194,255,.55);box-shadow:none}
-/* barra de baixo: itens de largura igual, que encolhem e quebram o rotulo em vez de sair da tela (9 px em todas as larguras; o .estojo fica com o seu padding) */
+/* barra de baixo: itens encolhem como no main, sem partir a palavra nem sair da tela (56 px de altura, 11 px; de 340 a 1099 px a largura minima e 44 px; abaixo de 340 px a largura de 44 px fica pendente da Spec; o .estojo fica com o seu padding) */
 @media (max-width:1099px){
-  nav.abas button:not(.marca-inicio):not(.estojo){flex:1 1 auto;min-width:0;min-height:44px;padding:0 2px;gap:3px;text-align:center;line-height:1.3;font-size:11px;letter-spacing:0;overflow-wrap:normal}
+  nav.abas button:not(.marca-inicio):not(.estojo){flex:1 1 auto;min-width:0;min-height:44px;height:56px;padding:2px 1px;gap:2px;justify-content:center;text-align:center;line-height:1.1;font-size:11px;letter-spacing:0;overflow-wrap:normal}
+  nav.abas .estojo{flex:0 0 58px;width:58px;min-width:58px;min-height:44px;height:56px;padding:2px;gap:1px;justify-content:center;text-align:center;line-height:1;letter-spacing:0;overflow-wrap:normal}
+  nav.abas .estojo svg{width:20px;height:20px;flex:none}
+}
+@media (min-width:340px) and (max-width:1099px){
+  nav.abas button:not(.marca-inicio):not(.estojo){min-width:44px}
 }
 
 /* Mais (#1387) */
