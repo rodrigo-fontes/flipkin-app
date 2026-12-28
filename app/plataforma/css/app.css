@@ -1288,9 +1288,9 @@ blockquote.citacao p{margin:0}
 /* #1324: respiro entre os elementos do Wizard (os seletores .item/.miolo vêm depois e empatariam; por isso .item.novo-item). Alvos de toque >= 44 px. */
 .novo-faixa{display:grid;gap:12px;padding:0 16px 16px}
 .rascunho-aviso{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1.5px solid rgba(232,90,60,.7);border-radius:12px;background:rgba(232,90,60,.1);font-size:14px;line-height:1.3}
-.rascunho-aviso .tag{flex:none;background:#c4381c;color:#fff;border-radius:6px;padding:4px 7px;font:9px var(--pixel);letter-spacing:.06em}
+.rascunho-aviso .tag{flex:none;background:#c4381c;color:#fff;border-radius:6px;padding:4px 7px;font:11px var(--pixel);letter-spacing:.06em}
 .trilha{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.trilha li{display:grid;gap:4px;font:9px var(--pixel);letter-spacing:.04em;color:var(--apagado);text-transform:uppercase}
+.trilha li{display:grid;gap:4px;min-width:0;font:11px/1.25 var(--pixel);letter-spacing:.02em;color:var(--apagado);text-transform:uppercase;overflow-wrap:break-word}
 .trilha li i{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.18)}
 .trilha li.feito i,.trilha li.atual i{background:var(--am)}
 .trilha li.feito,.trilha li.atual{color:var(--tx)}
@@ -1304,6 +1304,8 @@ blockquote.citacao p{margin:0}
 .novo-tit{flex:1;min-width:0;overflow-wrap:anywhere}
 .novo-links{display:flex;gap:14px;row-gap:10px;flex-wrap:wrap}
 .lk{border:0;background:none;color:var(--lc);font:10px var(--pixel);letter-spacing:.04em;text-decoration:underline;padding:0;min-height:28px;display:inline-flex;align-items:center;text-transform:uppercase}
+.novo-wizard :is(.rot,.btn.sm,.lk,.aviso-lcd b){font-size:11px}
+.novo-wizard :is(.btn.sm,.lk){min-height:44px}
 .novo-links .lk,.grupo-pe .lk,.grupo-pe .btn.sm{min-height:44px}   /* "+ Adicionar livro" também com alvo de 44 px (o .btn.sm tem 38 px) */
 .novo-links .btn.sm{height:auto;max-width:100%;padding:8px 12px;white-space:normal;text-align:center;overflow-wrap:anywhere}   /* #1399: "Mover para…" inteiro em 320 e 390 px; quebra em duas linhas se o celular apertar */
 .mv{flex:none;width:44px;height:44px;border:0;border-radius:8px;background:rgba(255,255,255,.14);color:var(--lc);font-size:13px;padding:0;margin:0}
@@ -1319,7 +1321,7 @@ blockquote.citacao p{margin:0}
 .novo-rodape{padding:12px max(var(--margem),env(safe-area-inset-right,0px)) 12px max(var(--margem),env(safe-area-inset-left,0px))}
 .tipos-roteiro{gap:8px}
 @media (min-width:768px){
-  #tela:has(>.novo-wizard){--wizard-largura:640px;--wizard-margem:clamp(16px,3vw,24px);--wizard-controle:48px}
+  #tela:has(>.novo-wizard){container-type:inline-size;--wizard-largura:640px;--wizard-margem:clamp(16px,3vw,24px);--wizard-controle:48px}
   #tela:has(>.novo-wizard)>:is(.topo,.novo-faixa,.novo-wizard,.novo-rodape){
     align-self:center;width:min(100%,var(--wizard-largura));max-width:var(--wizard-largura);
     margin-inline:auto;padding-inline:var(--wizard-margem);box-sizing:border-box
@@ -1328,6 +1330,9 @@ blockquote.citacao p{margin:0}
   #tela:has(>.novo-wizard)>.novo-faixa{padding-block:0 18px}
   #tela>.novo-wizard{gap:16px;padding-block:0 20px}
   #tela:has(>.novo-wizard)>.novo-rodape{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  @container (min-width:560px){
+    #tela:has(>.novo-wizard)>.novo-rodape{grid-template-columns:minmax(0,1fr) clamp(360px,65%,420px)}
+  }
   #tela .novo-wizard .campo{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin:0}
   #tela .novo-wizard .tipos-roteiro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   #tela .novo-wizard .rot{font:600 13px/1.3 var(--corpo);text-transform:none;letter-spacing:normal}
