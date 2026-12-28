@@ -3,6 +3,8 @@
 // - a ler, quando o livro já começou, não volta por aqui: o motivo é dizido e aponta o Histórico de leitura;
 // - a ler, quando o livro já está assim, não é erro: é só a confirmação.
 export const ACAO_STATUS = { lido: 'terminar', pausado: 'pausar', abandonado: 'abandonar', lendo: 'comecar' };
+// Ações válidas na barra em lote ("MARCAR COMO"): só os status aceitos por ACAO_STATUS (#2759).
+export const STATUS_LOTE = ['lendo', 'pausado', 'lido', 'abandonado'];
 
 // Devolve { acao } (manda ao banco), { ja: true } (já é esse status) ou { erro } com a chave do texto do aviso.
 export function acaoDoStatus(status, atual) {

@@ -1,7 +1,7 @@
-import { t, data, linguaAtual } from './textos.js?v=bae0fe1';
-import { urlPolitica } from './aviso_politica.mjs?v=bae0fe1';
-import { esc } from './ui.js?v=bae0fe1';
-import { campoCodigoHtml, normalizarCodigo } from './campo_codigo.mjs?v=bae0fe1';
+import { t, data, linguaAtual } from './textos.js?v=abefba3';
+import { urlPolitica } from './aviso_politica.mjs?v=abefba3';
+import { esc } from './ui.js?v=abefba3';
+import { campoCodigoHtml, normalizarCodigo } from './campo_codigo.mjs?v=abefba3';
 
 const texto = (chave) => t('app.pareamento.' + chave);
 const codigoValido = /^[ACDEFGHJKMNPQRTUWXY23456789]{8}$/;

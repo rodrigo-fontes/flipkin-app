@@ -3,7 +3,8 @@
 // (lista de { conclusao_id, livro_id, titulo, estado: 'concluido'|'desfeito', versao, relogio_incerto, concluido_em }); a ação
 // `reader_conclusao_desfazer` { conclusao_id, versao } devolve resultado.ok ou resultado.erro 'conclusao_mudou'; o ritual guarda cada
 // passo por `reader_conclusao_ritual` { conclusao_id, passo: 'nota'|'frase'|'recomenda', valor } (mesmo id, sem duplicar).
-import { emblema } from '../marca/logo.mjs?v=bae0fe1';
+import { emblema } from '../marca/logo.mjs?v=abefba3';
+import { textoAjudaTela } from './ajuda.mjs?v=abefba3';
 export const CHAVE_VISTOS = 'flipkin.conclusoes_vistas';
 export const PASSOS_RITUAL = ['nota', 'frase', 'recomenda'];
 const MAX_VISTOS = 200;
@@ -53,7 +54,7 @@ export function avisoConclusaoFolha(t, esc, itens) {
   return `<div class="ap-cab"><h2 data-janela="conclusao_reader" id="crTitulo" tabindex="-1">${esc(titulo)}</h2>
     <button class="as-ajuda" data-acao="politica_ajuda" aria-expanded="false" aria-controls="apAjuda" aria-label="${esc(t('app.assistente.ajuda_rotulo'))}">?</button>
     <button class="btn discreto sm" data-acao="fechar" aria-label="${esc(t('app.conclusao_reader.fechar'))}">×</button></div>
-    <p class="fraco" id="apAjuda" hidden>${esc(t('app.ajuda.tela.conclusao_reader.intro'))}</p>
+    <p class="fraco" id="apAjuda" hidden>${esc(textoAjudaTela('conclusao_reader', t))}</p>
     <ul class="cr-lista" id="crLista">${itens.map((c) => linhaConclusao(t, esc, c)).join('')}</ul>`;
 }
 export const confirmaDesfazerFolha = (t, esc, c, ocupado = false) => `<h2 id="crTitulo" tabindex="-1">${esc(t('app.conclusao_reader.desfazer'))}</h2>

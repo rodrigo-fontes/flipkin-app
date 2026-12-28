@@ -1,7 +1,8 @@
 // FlipKin · folha Novidades com as Notas da atualização na língua atual do app (Issue #1981).
 // Abre uma vez por atualização (chave local flipkin.novidades_vista), nunca sem notas, nunca para cadastro novo,
 // sem número de versão e com etiqueta textual curta por pacote ("Reader" no lugar de "Aparelho").
-import { NOVIDADES_ATUAL } from './novidades_dados.mjs?v=bae0fe1';
+import { NOVIDADES_ATUAL } from './novidades_dados.mjs?v=abefba3';
+import { textoAjudaTela } from './ajuda.mjs?v=abefba3';
 
 export const CHAVE_NOVIDADES = 'flipkin.novidades_vista';
 const LINGUAS = ['pt', 'en', 'es'];
@@ -52,7 +53,7 @@ export function novidadesFolha(t, esc, lingua, dados = NOVIDADES_ATUAL) {
   return `<div class="ap-cab"><h2 data-janela="novidades" id="novTitulo" tabindex="-1">${esc(t('app.novidades.titulo'))}</h2>
     <button class="as-ajuda" data-acao="politica_ajuda" aria-expanded="false" aria-controls="apAjuda" aria-label="${esc(t('app.assistente.ajuda_rotulo'))}">?</button>
     <button class="btn discreto sm nov-fechar" data-acao="fechar" aria-label="${esc(t('app.novidades.fechar'))}">×</button></div>
-    <p class="fraco" id="apAjuda" hidden>${esc(t('app.ajuda.tela.novidades.intro'))}</p>
+    <p class="fraco" id="apAjuda" hidden>${esc(textoAjudaTela('novidades', t))}</p>
     <p class="fraco" id="novIntro">${esc(t('app.novidades.intro'))}</p>
     <ul class="nov-lista" id="novLista" tabindex="0" aria-labelledby="novTitulo">${dados.itens.map((n) => linhaNovidade(t, esc, n, l)).join('')}</ul>
     <div class="aj-botoes"><button class="btn pri" data-acao="fechar">${esc(t('app.novidades.entendi'))}</button></div>`;
