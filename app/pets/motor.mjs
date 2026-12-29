@@ -128,11 +128,12 @@ export function quadro(especie, nFase, animacao = 'parado', t = 0) {
 
   const temBoca = !!c.boca;                                      // ovo, pupa e crisálida não comem nem leem: só balançam
   if (animacao === 'comer' && temBoca) {                         // o livro some aos pedaços, do lado da boca
-    const resta = Math.max(0, 6 - Math.floor(t / 1.5));
+    const passo = ((t % DURACAO.comer) + DURACAO.comer) % DURACAO.comer;
+    const resta = Math.max(0, 6 - Math.floor(passo / 1.5));
     const yl = Math.min(CHAO - 6, Math.max(0, bocaY - 2));
     const cortado = LIVRO.map((l) => (lado > 0 ? l.slice(6 - resta) : l.slice(0, resta)));
     sprite(buf, cortado, lado > 0 ? xLivro + (6 - resta) : xLivro, yl);
-    if (resta < 6 && t % 2) acender(buf, lado > 0 ? xLivro + 5 : xLivro, CHAO - 1);   // farelo
+    if (resta < 6 && passo % 2) acender(buf, lado > 0 ? xLivro + 5 : xLivro, CHAO - 1);   // farelo
   }
 
   if (animacao === 'ler' && temBoca) {                           // livro aberto na frente, a página vira

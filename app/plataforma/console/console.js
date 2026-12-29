@@ -574,7 +574,8 @@ function quadro() {
     confete.forEach((c) => px(c[0], (c[1] + f * 2) % 26));
     return;
   }
-  if (desenharEspecie(animacaoDoPet(n, evento ? evento.tipo : n === 'fome' ? 'fome' : acao), tick, true)) {
+  const animPet = animacaoDoPet(n, evento ? evento.tipo : n === 'fome' ? 'fome' : acao);
+  if (desenharEspecie(animPet, animPet === 'comer' && evento ? evento.q : tick, true)) {
     if (pensando && boca) { const k = tick % 4; for (let i = 0; i < k; i++) { px(boca[0] + 2 + i * 2, Math.max(1, boca[1] - 10)); } }
     return;
   }
