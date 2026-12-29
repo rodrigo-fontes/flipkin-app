@@ -221,10 +221,37 @@
     }
   };
   window.__i18nConsole = { cat: cat, REV: REV, aplicar: aplicar, carregar: carregar, usarCatalogos: usarCatalogos };
+  var embutido = typeof window !== 'undefined' && window.parent && window.parent !== window;
+  var recebeuDoApp = false, esperaApp = null;
+  function faltamCatalogos() {
+    return lingua === 'pt' ? !cat.pt : (!cat.pt || !cat[lingua]);
+  }
+  function aplicarDoApp(dados) {
+    usarCatalogos(dados);
+    if (faltamCatalogos()) carregar(lingua);
+    else aplicar();
+  }
+  if (embutido) {
+    // #2787: no app, o pai já baixou o catálogo; pede a ele em vez de repetir o download.
+    try { window.parent.postMessage({ tipo: 'flipkin-pedir-textos', lingua: lingua }, location.origin); } catch (x) { /* sem pai */ }
+    esperaApp = setTimeout(function () { if (!recebeuDoApp) carregar(lingua); }, 400);
+  } else if (lingua !== 'pt') carregar(lingua);
   window.addEventListener('message', function (e) {
-    if (e.origin !== location.origin || !e.data || e.data.tipo !== 'flipkin-lingua') return;
+    if (e.origin !== location.origin || !e.data) return;
+    if (e.data.tipo === 'flipkin-textos') {
+      var dados = e.data.catalogos || {};
+      if (!Object.keys(dados).length) return;
+      recebeuDoApp = true; if (esperaApp) { clearTimeout(esperaApp); esperaApp = null; }
+      aplicarDoApp(dados);
+      return;
+    }
+    if (e.data.tipo !== 'flipkin-lingua') return;
+    if (e.data.catalogos && Object.keys(e.data.catalogos).length) {
+      recebeuDoApp = true; if (esperaApp) { clearTimeout(esperaApp); esperaApp = null; }
+      usarCatalogos(e.data.catalogos);
+    }
     window.mudarLinguaConsole(e.data.lingua);
+    if (e.data.catalogos && !faltamCatalogos()) aplicar();
   });
-  if (lingua !== 'pt') carregar(lingua);
   document.addEventListener('DOMContentLoaded', aplicar);
 })();

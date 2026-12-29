@@ -1,7 +1,7 @@
 // FlipKin · peças do Estúdio de Criação (#1357): a parte sem tela. Rascunho automático no navegador, busca, nomes de arquivo,
 // medidas e a folha de impressão. Função pura sempre que dá; a loja (localStorage) entra por parâmetro para os testes.
-import { MODELOS, TIPOS, arquivos, medidasDe, modelosDoTipo, normalizarPeca, novaPeca, obterModelo } from './modelos.mjs?v=51f25ed';
-import { criarEstadoEstudioPadrao } from './admin_estudio.mjs?v=51f25ed';
+import { MODELOS, TIPOS, arquivos, medidasDe, modelosDoTipo, normalizarPeca, novaPeca, obterModelo } from './modelos.mjs?v=04be18e';
+import { criarEstadoEstudioPadrao } from './admin_estudio.mjs?v=04be18e';
 
 // O editor de fundo, moldura e foto (canvas) também é uma peça salva; ele não vem de modelos.mjs.
 export const LIVRE = 'post-livre';

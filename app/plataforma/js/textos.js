@@ -4,17 +4,30 @@
 
 export const LINGUAS = ['pt', 'en', 'es'];
 const LOCAIS = { pt: 'pt-BR', en: 'en-US', es: 'es-ES' };
-let catalogo = {}, lingua = 'pt';
+let catalogo = {}, atual = 'pt';
+const buscarPadrao = (u) => fetch(u).then((r) => r.json());
+const promessas = new Map(), catalogos = new Map();
 
-export async function carregarTextos(l, buscar = (u) => fetch(u).then((r) => r.json())) {
-  lingua = LINGUAS.includes(l) ? l : 'pt';
-  catalogo = await buscar(new URL(`../../../textos/${lingua}.json?v=51f25ed`, import.meta.url));
-  document.documentElement.lang = LOCAIS[lingua];
-  return lingua;
+// #2787: o mesmo catálogo não é baixado duas vezes na abertura (app e console). O catálogo carregado
+// fica em memória por língua; `catalogosCarregados()` permite ao app entregá-lo ao console.
+export async function carregarTextos(l, buscar = buscarPadrao) {
+  const lingua = LINGUAS.includes(l) ? l : 'pt';
+  let p = buscar === buscarPadrao ? promessas.get(lingua) : null;
+  if (!p) {
+    p = Promise.resolve().then(() => buscar(new URL(`../../../textos/${lingua}.json?v=04be18e`, import.meta.url)));
+    if (buscar === buscarPadrao) promessas.set(lingua, p);
+  }
+  let cat;
+  try { cat = await p; } catch (e) { if (buscar === buscarPadrao && promessas.get(lingua) === p) promessas.delete(lingua); throw e; }
+  if (buscar === buscarPadrao) catalogos.set(lingua, cat);
+  atual = lingua; catalogo = cat;
+  document.documentElement.lang = LOCAIS[atual];
+  return atual;
 }
-export function usarCatalogo(cat, l = 'pt') { catalogo = cat; lingua = l; }   // para testes
-export const linguaAtual = () => lingua;
-export const localeAtual = () => LOCAIS[lingua];
+export const catalogosCarregados = () => Object.fromEntries(catalogos);
+export function usarCatalogo(cat, l = 'pt') { catalogo = cat; atual = l; }   // para testes
+export const linguaAtual = () => atual;
+export const localeAtual = () => LOCAIS[atual];
 export const catalogoAtual = () => catalogo;
 
 export function t(chave, vars = {}, contagem = null) {
@@ -23,16 +36,16 @@ export function t(chave, vars = {}, contagem = null) {
   if (typeof s !== 'string') return chave;
   return s.replace(/\{([a-z0-9_]+)\}/g, (_, v) => (v in vars ? vars[v] : `{${v}}`));
 }
-export const num = (n) => new Intl.NumberFormat(LOCAIS[lingua]).format(n);
+export const num = (n) => new Intl.NumberFormat(LOCAIS[atual]).format(n);
 // Datas: 'curta' = 18 de mar.; 'longa' = 18 de mar. de 2027 (no formato de cada língua); 'diames' = 18 de março (com o ano quando não é o atual).
 export function data(iso, jeito = 'longa') {
   if (!iso) return '—';
   const d = new Date(iso.slice(0, 10) + 'T12:00:00');
   const op = jeito === 'curta' ? { day: 'numeric', month: 'short' } : jeito === 'diames' ? { day: 'numeric', month: 'long', ...(d.getFullYear() === new Date().getFullYear() ? {} : { year: 'numeric' }) } : jeito === 'mes' ? { month: 'short' } : jeito === 'mesano' ? { month: 'long', year: 'numeric' } : { day: 'numeric', month: 'short', year: 'numeric' };
-  return new Intl.DateTimeFormat(LOCAIS[lingua], op).format(d);
+  return new Intl.DateTimeFormat(LOCAIS[atual], op).format(d);
 }
 // As letras dos 7 dias que terminam em `fim` (o último é hoje).
 export function diasDaSemana(fim) {
   const f = new Date((fim || new Date().toISOString()).slice(0, 10) + 'T12:00:00');
-  return [...Array(7)].map((_, i) => new Intl.DateTimeFormat(LOCAIS[lingua], { weekday: 'narrow' }).format(new Date(f.getTime() - (6 - i) * 864e5)));
+  return [...Array(7)].map((_, i) => new Intl.DateTimeFormat(LOCAIS[atual], { weekday: 'narrow' }).format(new Date(f.getTime() - (6 - i) * 864e5)));
 }
