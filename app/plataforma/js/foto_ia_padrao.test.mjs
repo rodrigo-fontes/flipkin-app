@@ -2,7 +2,7 @@
 // Matriz completa de maioridade × recursos (foto_ia_gratuita e ia) e as chaves de fallback.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { RECURSO_FOTO_IA, ofereceIA, motivoIaNaoOferecida, aceitouIA, chaveFallback } from './foto_ia_padrao.mjs?v=998f57a';
+import { RECURSO_FOTO_IA, ofereceIA, motivoIaNaoOferecida, aceitouIA, chaveFallback } from './foto_ia_padrao.mjs?v=26d4f06';
 
 const DECLARACOES = [true, false, undefined, 'sim', 1];
 const MENORES = [true, false, undefined, null, 0];
@@ -86,10 +86,37 @@ test('IA só é oferecida com maioridade declarada E aceite próprio ativo (matr
     for (const maior_declarado of DECLARACOES) {
       for (const { rotulo, recursos, foto } of RECURSOS) {
         const r = { menor, maior_declarado, recursos };
+        const esperaOferta = menor !== true && maior_declarado === true;
+        const esperaAceite = foto === 'ativo';
+        // separados: ofereceIA depende só de maioridade/declaração; aceitouIA, só do recurso próprio ativo
+        assert.equal(ofereceIA(r), esperaOferta, `ofereceIA em ${JSON.stringify({ menor, maior_declarado })}, ${rotulo}`);
+        assert.equal(aceitouIA(r), esperaAceite, `aceitouIA em ${JSON.stringify({ menor, maior_declarado })}, ${rotulo}`);
         const libera = ofereceIA(r) && aceitouIA(r);
-        const esperado = menor !== true && maior_declarado === true && foto === 'ativo';
-        assert.equal(libera, esperado, `${JSON.stringify({ menor, maior_declarado })}, ${rotulo}`);
+        assert.equal(libera, esperaOferta && esperaAceite, `${JSON.stringify({ menor, maior_declarado })}, ${rotulo}`);
+        const motivoEsperado = menor === true ? 'menor' : maior_declarado === false ? 'declaracao' : 'rede';
+        assert.equal(motivoIaNaoOferecida(r), motivoEsperado, `motivo em ${JSON.stringify({ menor, maior_declarado })}, ${rotulo}`);
       }
+    }
+  }
+});
+
+test('motivo por motivo: menor, declaração e rede, cada um com o seu valor exato', () => {
+  // menor vence qualquer declaração (inclusive true) e qualquer recurso
+  for (const maior_declarado of DECLARACOES) {
+    for (const { recursos } of RECURSOS) {
+      assert.equal(motivoIaNaoOferecida({ menor: true, maior_declarado, recursos }), 'menor', `menor com ${JSON.stringify(maior_declarado)}`);
+    }
+  }
+  // sem marca de menor, a declaração negada é 'declaracao'
+  for (const menor of MENORES.filter((m) => m !== true)) {
+    for (const { recursos } of RECURSOS) {
+      assert.equal(motivoIaNaoOferecida({ menor, maior_declarado: false, recursos }), 'declaracao', `declaracao com menor=${JSON.stringify(menor)}`);
+    }
+  }
+  // demais (declaração true/ausente/inválida) caem em 'rede', nunca em 'menor' ou 'declaracao'
+  for (const menor of MENORES.filter((m) => m !== true)) {
+    for (const maior_declarado of DECLARACOES.filter((d) => d !== false)) {
+      assert.equal(motivoIaNaoOferecida({ menor, maior_declarado }), 'rede', JSON.stringify({ menor, maior_declarado }));
     }
   }
 });
