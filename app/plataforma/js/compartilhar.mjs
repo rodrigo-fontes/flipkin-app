@@ -1,7 +1,7 @@
 // FlipKin · imagem do progresso para compartilhar (Issue #364, escopo do beta). Desenhada no navegador (canvas), sem enviar nada
 // ao servidor. Só números e o pet: nada de título, trecho ou capa de livro (docs/PRINCIPIOS.md, seção 2b).
-import { avulsosNoPresente, contadasNoPresente } from './dados.js?v=90b389b';
-import { t, num } from './textos.js?v=90b389b';
+import { avulsosNoPresente, contadasNoPresente } from './dados.js?v=2ffb41f';
+import { t, num } from './textos.js?v=2ffb41f';
 
 export const LARGURA_IMG = 1080, ALTURA_IMG = 1350;
 

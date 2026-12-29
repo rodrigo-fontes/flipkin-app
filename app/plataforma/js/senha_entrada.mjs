@@ -5,9 +5,13 @@ const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,255}\.[^\s@]{2,}$/;
 
 // Entrada no padrão de mercado (#1727, opção B): a primeira tela só pede o e-mail; "Continuar" vai sempre à senha, sem perguntar ao
 // servidor se a conta existe. Daqui saem "Esqueci minha senha" e "Primeira vez? Criar conta com este e-mail".
-// c.etapa: 'senha' | 'criar' | 'verifique' (sem etapa, o app.js desenha a primeira tela). c.email: o e-mail digitado na primeira.
-const topo = (t, esc, titulo, sub) => `<button type="button" class="as-ajuda as-ajuda-solta" data-acao="as_ajuda" aria-label="${esc(t('app.assistente.ajuda_rotulo'))}">?</button>
-    <h1 class="grande" tabindex="-1">${esc(t(titulo))}</h1>${sub ? `<p class="fraco">${esc(t(sub))}</p>` : ''}`;
+// c.etapa: 'senha' | 'criar' | 'google' | 'verifique' (sem etapa, o app.js desenha a primeira tela). c.email: o e-mail digitado na primeira.
+const topo = (t, esc, titulo, sub, emLinha = false) => {
+  const ajuda = `<button type="button" class="as-ajuda${emLinha ? '' : ' as-ajuda-solta'}" data-acao="as_ajuda" aria-label="${esc(t('app.assistente.ajuda_rotulo'))}">?</button>`;
+  const h = `<h1 class="grande" tabindex="-1">${esc(t(titulo))}</h1>`;
+  const cabecalho = emLinha ? `<div class="as-topo">${h}${ajuda}</div>` : ajuda + h;
+  return cabecalho + (sub ? `<p class="fraco">${esc(t(sub))}</p>` : '');
+};
 // O e-mail fica visível e só leitura, no mesmo formulário da senha: o Chrome ignora usuário hidden (#2703).
 const quem = (c, t, esc) => `<div class="cad-quem"><label class="campo"><span class="rot">${esc(t('app.cad.email'))}</span><input class="lcdin" type="email" name="username" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" value="${esc(c.email || '')}" readonly></label>
     <button type="button" class="btn discreto sm" data-acao="cad_trocar_email">${esc(t('app.senha.trocar_email'))}</button></div>`;
@@ -19,6 +23,7 @@ export function htmlEtapa(c, t, esc) {
     <div class="aviso-lcd" role="status" tabindex="-1" data-aviso-senha>${esc(t('app.senha.verifique_texto', { email: c.email || '' }))}</div>
     <button type="button" class="btn discreto cheio" data-acao="cad_trocar_email">${esc(t('app.senha.voltar_entrada'))}</button>`;
   }
+  if (c.etapa === 'google') return htmlIdadeEntrada(c, t, esc);
   if (c.etapa === 'criar') {
     if (c.idadeEntrada !== 'adulto') return htmlIdadeEntrada(c, t, esc);
     return `${topo(t, esc, 'app.senha.criar_titulo', 'app.senha.criar_sub')}${form('cad_criar_senha', `${quem(c, t, esc)}
@@ -26,13 +31,14 @@ export function htmlEtapa(c, t, esc) {
     <button type="submit" class="btn cheio" data-acao="cad_criar_senha"${c.criarFazendo ? ' disabled' : ''}>${esc(t(c.criarFazendo ? 'app.senha.criando' : 'app.senha.criar'))}</button>
     <button type="button" class="btn discreto cheio" data-acao="cad_criar_voltar">${esc(t('app.senha.criar_voltar'))}</button>`)}`;
   }
-  return `${topo(t, esc, 'app.senha.digite_titulo')}${form('cad_senha_entrar', `${quem(c, t, esc)}
+  return `${topo(t, esc, 'app.senha.digite_titulo', null, true)}${form('cad_senha_entrar', `${quem(c, t, esc)}
     <label class="campo" data-alvo="entrar_senha"><span class="rot">${esc(t('app.senha.entrar_rotulo'))}</span><input class="lcdin" data-campo="cad_senha" type="password" name="current-password" autocomplete="current-password" autocapitalize="off" spellcheck="false" maxlength="200" enterkeyhint="go"${c.senhaFazendo ? ' disabled' : ''}></label>
     <button type="button" class="btn discreto sm elo-am" data-acao="cad_esqueci">${esc(t('app.senha.esqueci'))}</button>
     ${c.senhaLimite ? `<div class="aviso-lcd" role="alert" tabindex="-1" data-aviso-senha><p>${esc(t('app.senha.limite_entrar'))}</p>
       <button type="button" class="btn cheio sec" data-acao="cad_google">${esc(t('app.senha.limite_google'))}</button></div>` : ''}
     <button type="submit" class="btn cheio" data-acao="cad_senha_entrar"${c.senhaFazendo ? ' disabled' : ''}>${esc(t(c.senhaFazendo ? 'app.senha.entrando' : 'app.senha.entrar'))}</button>
-    <button type="button" class="btn discreto cheio elo-am" data-alvo="entrar_criar" data-acao="cad_criar_abrir">${esc(t('app.senha.criar_abrir'))}</button>`)}`;
+    <button type="button" class="btn discreto cheio elo-am" data-alvo="entrar_criar" data-acao="cad_criar_abrir">${esc(t('app.senha.criar_abrir'))}</button>
+    <button type="button" class="btn discreto cheio" data-acao="cad_google_criar">${esc(t('app.cad.google_criar'))}</button>`)}`;
 }
 
 // Tela "Esqueci minha senha": pede o e-mail e confirma o envio sempre do mesmo jeito (não diz se a conta existe).
@@ -51,15 +57,21 @@ export function htmlEsqueci(c, t, esc) {
 // Portão de idade antes de criar a conta (#2153, D-21): só no "Criar conta", nunca para quem só entra. A tela é neutra: nada
 // pré-marcado e nada diz qual resposta libera. A resposta não é guardada; "adulto" segue no pedido (maior: true) e o servidor recusa sem ela.
 export function htmlIdadeEntrada(c, t, esc) {
-  const ajuda = `<button type="button" class="as-ajuda as-ajuda-solta" data-acao="as_ajuda" aria-label="${esc(t('app.assistente.ajuda_rotulo'))}">?</button>`;
-  const fim = `<button type="button" class="btn discreto cheio" data-acao="cad_criar_voltar">${esc(t('app.senha.criar_voltar'))}</button>`;
+  const google = c.etapa === 'google';
+  const titulo = chave => topo(t, esc, chave, null, google);
+  const fim = google ? `<button type="button" class="btn discreto cheio" data-acao="cad_google_voltar">${esc(t('app.senha.voltar_entrada'))}</button>`
+    : `<button type="button" class="btn discreto cheio" data-acao="cad_criar_voltar">${esc(t('app.senha.criar_voltar'))}</button>`;
   if (c.idadeEntrada === 'menor') {
-    return `${ajuda}<h1 class="grande" tabindex="-1">${esc(t('app.cad.menor_titulo'))}</h1>
+    return `${titulo('app.cad.menor_titulo')}
     <div class="aviso-lcd" role="alert" tabindex="-1" data-aviso-idade data-alvo="idade_entrada">${esc(t('app.cad.menor_texto'))}</div>
     <button type="button" class="cad-exemplo" data-acao="cad_exemplo">${esc(t('app.cad.ver_exemplo'))}</button>${fim}`;
   }
-  return `${ajuda}<h1 class="grande" tabindex="-1">${esc(t('app.cad.idade_entrada_titulo'))}</h1><p class="fraco">${esc(t('app.cad.idade_entrada_sub'))}</p>
-    <div class="seg" role="group" aria-label="${esc(t('app.cad.idade_entrada_titulo'))}" data-alvo="idade_entrada"><button type="button" data-acao="cad_idade_entrada" data-arg="adulto">${esc(t('app.cad.adulto'))}</button><button type="button" data-acao="cad_idade_entrada" data-arg="menor">${esc(t('app.cad.menor'))}</button></div>${fim}`;
+  const acao = google ? 'cad_google_idade' : 'cad_idade_entrada';
+  const aviso = google && c.semConta;
+  const sub = aviso ? `<div id="semContaGoogle" class="aviso-lcd" role="status"><span aria-hidden="true">ⓘ</span> ${esc(t('app.cad.idade_google_sem_conta'))}</div>`
+    : `<p class="fraco">${esc(t('app.cad.idade_entrada_sub'))}</p>`;
+  return `${titulo('app.cad.idade_entrada_titulo')}${sub}
+    <div class="seg" role="group"${aviso ? ' aria-describedby="semContaGoogle"' : ''} aria-label="${esc(t('app.cad.idade_entrada_titulo'))}" data-alvo="idade_entrada"><button type="button" data-acao="${acao}" data-arg="adulto">${esc(t('app.cad.adulto'))}</button><button type="button" data-acao="${acao}" data-arg="menor">${esc(t('app.cad.menor'))}</button></div>${fim}`;
 }
 
 // Caixa "Sair dos outros aparelhos" da folha de senha: marcada na recuperação, desmarcada em "Criar senha" (decisão 4 da #1727).
