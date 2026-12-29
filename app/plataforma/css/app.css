@@ -1535,14 +1535,17 @@ main#tela>.novo-rodape{margin-top:auto}
 .novo-resultado-titulo{flex:1;overflow-wrap:anywhere}
 /* desativado: tracejado, sem sombra, e legivel (o .btn.ed-voz fica de fora: o girador dele e escuro) */
 .btn:not(.ed-voz):disabled,.btn:not(.ed-voz)[disabled]{opacity:1;background:rgba(255,255,255,.08);color:#c9c2ff;border:2px dashed rgba(201,194,255,.55);box-shadow:none}
-/* barra de baixo: itens encolhem como no main, sem partir a palavra nem sair da tela (56 px de altura, 11 px; de 340 a 1099 px a largura minima e 44 px; abaixo de 340 px a largura de 44 px fica pendente da Spec; o .estojo fica com o seu padding) */
+/* barra de baixo (#2737, #2738): itens com 44 px minimos de largura e 56 px de altura (11 px, sem partir palavra nem mudar rotulo); abaixo de 340 px a barra rola na horizontal sem estourar a pagina */
 @media (max-width:1099px){
-  nav.abas button:not(.marca-inicio):not(.estojo){flex:1 1 auto;min-width:0;min-height:44px;height:56px;padding:2px 1px;gap:2px;justify-content:center;text-align:center;line-height:1.1;font-size:11px;letter-spacing:0;overflow-wrap:normal}
+  nav.abas button:not(.marca-inicio):not(.estojo){flex:1 1 auto;min-width:44px;min-height:44px;height:56px;padding:2px 1px;gap:2px;justify-content:center;text-align:center;line-height:1.1;font-size:11px;letter-spacing:0;overflow-wrap:normal}
   nav.abas .estojo{flex:0 0 58px;width:58px;min-width:58px;min-height:44px;height:56px;padding:2px;gap:1px;justify-content:center;text-align:center;line-height:1;letter-spacing:0;overflow-wrap:normal}
   nav.abas .estojo svg{width:20px;height:20px;flex:none}
 }
-@media (min-width:340px) and (max-width:1099px){
-  nav.abas button:not(.marca-inicio):not(.estojo){min-width:44px}
+@media (max-width:339px){
+  nav.abas{justify-content:flex-start;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+  nav.abas::-webkit-scrollbar{display:none}
+  nav.abas button:not(.marca-inicio):not(.estojo){flex:1 0 auto;scroll-snap-align:start}
+  nav.abas .estojo{scroll-snap-align:start}
 }
 
 /* Mais (#1387) */
