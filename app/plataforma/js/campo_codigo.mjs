@@ -1,6 +1,6 @@
 // Campo de código em casas (#1836): um input real invisível por cima de N casas, agrupadas com hífen.
 // Serve ao pareamento do Wing e ao "Receber cartucho por código" (ambos com 8 caracteres, 4+4).
-import { esc } from './ui.js?v=4d2dbc5';
+import { esc } from './ui.js?v=515ae50';
 
 export const normalizarCodigo = (valor) => String(valor ?? '').toUpperCase().replace(/[\s-]/g, '');
 
