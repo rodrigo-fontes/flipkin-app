@@ -6,7 +6,7 @@ export const LINGUAS = ['pt', 'en', 'es'];
 const LOCAIS = { pt: 'pt-BR', en: 'en-US', es: 'es-ES' };
 let catalogo = {}, atual = 'pt';
 const buscarPadrao = (u) => fetch(u).then((r) => r.json());
-const promessas = new Map(), catalogos = new Map();
+const promessas = new Map(), catalogos = new Map(), ouvintes = new Set();
 
 // #2787: o mesmo catálogo não é baixado duas vezes na abertura (app e console). O catálogo carregado
 // fica em memória por língua; `catalogosCarregados()` permite ao app entregá-lo ao console.
@@ -14,17 +14,24 @@ export async function carregarTextos(l, buscar = buscarPadrao) {
   const lingua = LINGUAS.includes(l) ? l : 'pt';
   let p = buscar === buscarPadrao ? promessas.get(lingua) : null;
   if (!p) {
-    p = Promise.resolve().then(() => buscar(new URL(`../../../textos/${lingua}.json?v=efbd1b1`, import.meta.url)));
+    p = Promise.resolve().then(() => buscar(new URL(`../../../textos/${lingua}.json?v=7a681bc`, import.meta.url)));
     if (buscar === buscarPadrao) promessas.set(lingua, p);
   }
   let cat;
   try { cat = await p; } catch (e) { if (buscar === buscarPadrao && promessas.get(lingua) === p) promessas.delete(lingua); throw e; }
-  if (buscar === buscarPadrao) catalogos.set(lingua, cat);
+  if (buscar === buscarPadrao) {
+    catalogos.set(lingua, cat);
+    for (const fn of [...ouvintes]) { try { fn(lingua); } catch (e) { /* ouvinte não derruba a carga */ } }
+  }
   atual = lingua; catalogo = cat;
   document.documentElement.lang = LOCAIS[atual];
   return atual;
 }
 export const catalogosCarregados = () => Object.fromEntries(catalogos);
+export function aoCarregarCatalogo(fn) {
+  ouvintes.add(fn);
+  return () => ouvintes.delete(fn);
+}
 export function usarCatalogo(cat, l = 'pt') { catalogo = cat; atual = l; }   // para testes
 export const linguaAtual = () => atual;
 export const localeAtual = () => LOCAIS[atual];

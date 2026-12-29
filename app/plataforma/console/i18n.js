@@ -3,6 +3,8 @@
 (function () {
   var scriptSrc = typeof document !== 'undefined' && document.currentScript && document.currentScript.src;
   var baseTextos = scriptSrc ? new URL('../../../textos/', scriptSrc).href : '../../../textos/';
+  var embutido = typeof window !== 'undefined' && window.parent && window.parent !== window;
+  var aguardandoApp = embutido, fallbackApp = null;
 
   var cat = { pt: null, en: null, es: null };
   var emCurso = {};
@@ -215,16 +217,26 @@
     if (!l || l === lingua) return;
     lingua = l;
     if (l !== 'pt' && (!cat.pt || !cat[l])) {
+      if (embutido && aguardandoApp) return;   // #2795: espera o catálogo do app em vez de baixar sozinho
       carregar(l);
     } else {
       aplicar();
     }
   };
   window.__i18nConsole = { cat: cat, REV: REV, aplicar: aplicar, carregar: carregar, usarCatalogos: usarCatalogos };
-  var embutido = typeof window !== 'undefined' && window.parent && window.parent !== window;
-  var recebeuDoApp = false, esperaApp = null;
   function faltamCatalogos() {
     return lingua === 'pt' ? !cat.pt : (!cat.pt || !cat[lingua]);
+  }
+  function limparFallback() { if (fallbackApp) { clearTimeout(fallbackApp); fallbackApp = null; } }
+  function agendarFallback(ms) {
+    limparFallback();
+    if (!embutido) return;
+    fallbackApp = setTimeout(function () {
+      fallbackApp = null;
+      if (!aguardandoApp) return;
+      aguardandoApp = false;
+      carregar(lingua);   // pai silencioso: baixa o catálogo sozinho em vez de ficar sem textos
+    }, ms);
   }
   function aplicarDoApp(dados) {
     usarCatalogos(dados);
@@ -232,22 +244,28 @@
     else aplicar();
   }
   if (embutido) {
-    // #2787: no app, o pai já baixou o catálogo; pede a ele em vez de repetir o download.
+    // #2787/#2795: no app, o pai entrega o catálogo já baixado (ou quando a carga dele terminar).
     try { window.parent.postMessage({ tipo: 'flipkin-pedir-textos', lingua: lingua }, location.origin); } catch (x) { /* sem pai */ }
-    esperaApp = setTimeout(function () { if (!recebeuDoApp) carregar(lingua); }, 400);
+    agendarFallback(400);
   } else if (lingua !== 'pt') carregar(lingua);
   window.addEventListener('message', function (e) {
     if (e.origin !== location.origin || !e.data) return;
+    if (e.data.tipo === 'flipkin-textos-espera') {
+      if (aguardandoApp) agendarFallback(10000);   // pai vivo, só esperando a carga dele terminar
+      return;
+    }
     if (e.data.tipo === 'flipkin-textos') {
       var dados = e.data.catalogos || {};
       if (!Object.keys(dados).length) return;
-      recebeuDoApp = true; if (esperaApp) { clearTimeout(esperaApp); esperaApp = null; }
+      limparFallback();
+      aguardandoApp = false;
       aplicarDoApp(dados);
       return;
     }
     if (e.data.tipo !== 'flipkin-lingua') return;
     if (e.data.catalogos && Object.keys(e.data.catalogos).length) {
-      recebeuDoApp = true; if (esperaApp) { clearTimeout(esperaApp); esperaApp = null; }
+      limparFallback();
+      aguardandoApp = false;
       usarCatalogos(e.data.catalogos);
     }
     window.mudarLinguaConsole(e.data.lingua);
