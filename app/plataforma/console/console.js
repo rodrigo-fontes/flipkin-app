@@ -206,7 +206,7 @@ const PAISES = {
   argentina: { cod: 'ARG', ling: 'es', band: H3('#74acdf', '#fff', '#74acdf').replace('</svg>', '<circle cx="15" cy="10" r="2.2" fill="#f6b40e"/></svg>'),
     cena: () => { tri(16, 1, 4, 2); for (let j = 5; j < 30; j++) { const w = 2 + Math.floor((j - 5) / 10); for (let i = -w; i <= w; i++) cena(16 + i, j); } cena(15, 9); } },
   reino_unido: { cod: 'GBR', ling: 'en', band: B('<path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="M0 0l30 20M30 0L0 20"/><path stroke="#c8102e" stroke-width="1.5" d="M0 0l30 20M30 0L0 20"/><path stroke="#fff" stroke-width="6" d="M15 0v20M0 10h30"/><path stroke="#c8102e" stroke-width="3.5" d="M15 0v20M0 10h30"/>'),
-    cena: () => { tri(16, 0, 6, 3); ret(13, 7, 19, 29); for (let a = 0; a < 16; a++) { const t = a / 16 * Math.PI * 2; const x = 16 + Math.round(Math.cos(t) * 2), y = 11 + Math.round(Math.sin(t) * 2); buf[y * N + x] = 0; } } },
+    cena: () => { tri(16, 0, 6, 3); ret(13, 7, 19, 29); for (let a = 0; a < 16; a++) { const t = a / 16 * Math.PI * 2; const x = 16 + Math.round(Math.cos(t) * 2), y = 11 + Math.round(Math.sin(t) * 2); buf[y * LW + x + OX] = 0; } } },
   austria: { cod: 'AUT', ling: 'de', band: H3('#ed2939', '#fff', '#ed2939'),
     cena: () => { const cx = 16, cy = 13, r = 10; for (let a = 0; a < 64; a++) { const t = a / 64 * Math.PI * 2; cena(cx + Math.round(Math.cos(t) * r), cy + Math.round(Math.sin(t) * r)); }
       for (let a = 0; a < 8; a++) { const t = a / 8 * Math.PI * 2; for (let k = 1; k < r; k += 2) cena(cx + Math.round(Math.cos(t) * k), cy + Math.round(Math.sin(t) * k)); ret(cx + Math.round(Math.cos(t) * r) - 1, cy + Math.round(Math.sin(t) * r), cx + Math.round(Math.cos(t) * r) + 1, cy + Math.round(Math.sin(t) * r) + 1); }
@@ -230,7 +230,7 @@ const PAISES = {
   colombia: { cod: 'COL', ling: 'es', band: B('<path fill="#fcd116" d="M0 0h30v10H0z"/><path fill="#003893" d="M0 10h30v5H0z"/><path fill="#ce1126" d="M0 15h30v5H0z"/>'),
     cena: () => { [[6, 4], [25, 7]].forEach(([x, y]) => { for (let j = y + 2; j < 30; j++) cena(x + (j > 20 ? 1 : 0), j); for (let k = 1; k < 6; k++) { cena(x - k, y + 2 + (k >> 1)); cena(x + k, y + 2 + (k >> 1)); cena(x - k + 1, y + 1 - (k > 3)); cena(x + k - 1, y + 1 - (k > 3)); } }); ret(11, 22, 19, 29); tri(15, 17, 21, 6); } },
   mexico: { cod: 'MEX', ling: 'es', band: V3('#006847', '#fff', '#ce1126').replace('</svg>', '<circle cx="15" cy="10" r="2" fill="#8c5a2b"/></svg>'),
-    cena: () => { [[6, 26], [9, 22], [12, 18], [14, 14]].forEach(([w, y], k) => ret(16 - w - (3 - k) * 3, y, 16 + w + (3 - k) * 3, y + 3)); ret(13, 9, 19, 13); for (let j = 14; j < 30; j++) { buf[j * N + 16] = 0; } } },
+    cena: () => { [[6, 26], [9, 22], [12, 18], [14, 14]].forEach(([w, y], k) => ret(16 - w - (3 - k) * 3, y, 16 + w + (3 - k) * 3, y + 3)); ret(13, 9, 19, 13); for (let j = 14; j < 30; j++) { buf[j * LW + 16 + OX] = 0; } } },
 };
 const ALIAS = { russia: 'russia', eua: 'eua', 'estados unidos': 'eua', franca: 'franca', tchequia: 'tchequia', 'republica tcheca': 'tchequia', italia: 'italia', argentina: 'argentina',
   'reino unido': 'reino_unido', inglaterra: 'reino_unido', austria: 'austria', grecia: 'grecia', china: 'china', india: 'india', japao: 'japao', alemanha: 'alemanha',
