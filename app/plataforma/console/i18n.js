@@ -214,9 +214,10 @@
   window.localeConsole = function () { return lingua === 'en' ? 'en-US' : lingua === 'es' ? 'es-ES' : 'pt-BR'; };
   window.mudarLinguaConsole = function (l) {
     l = norm(l);
-    if (!l || l === lingua) return;
+    if (!l) return;
+    if (l === lingua && !faltamCatalogos()) return;
     lingua = l;
-    if (l !== 'pt' && (!cat.pt || !cat[l])) {
+    if (faltamCatalogos()) {
       if (embutido && aguardandoApp) return;   // #2795: espera o catálogo do app em vez de baixar sozinho
       carregar(l);
     } else {
@@ -263,13 +264,22 @@
       return;
     }
     if (e.data.tipo !== 'flipkin-lingua') return;
-    if (e.data.catalogos && Object.keys(e.data.catalogos).length) {
+    var temCatalogos = !!(e.data.catalogos && Object.keys(e.data.catalogos).length);
+    if (temCatalogos) {
       limparFallback();
       aguardandoApp = false;
       usarCatalogos(e.data.catalogos);
     }
-    window.mudarLinguaConsole(e.data.lingua);
-    if (e.data.catalogos && !faltamCatalogos()) aplicar();
+    var l = norm(e.data.lingua);
+    if (l) {
+      var mudou = l !== lingua;
+      var faltava = l === 'pt' ? !cat.pt : (!cat.pt || !cat[l]);
+      window.mudarLinguaConsole(l);
+      if (temCatalogos && !mudou && !faltava) aplicar();
+    } else if (temCatalogos) {
+      if (faltamCatalogos()) carregar(lingua);
+      else aplicar();
+    }
   });
   document.addEventListener('DOMContentLoaded', aplicar);
 })();
