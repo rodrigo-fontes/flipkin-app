@@ -2,14 +2,14 @@
 // no git deste repositório desde a #254; nasceu do roteiro-de-leitura-bot) carregada dentro do app.
 // Sem pilhas, ele abre de costas, com as 4 pilhas AA na mesa; tocar nelas põe uma de cada vez, a tampa fecha devagar e ele
 // desvira (virarConsole, a animação dele), desligado. O switch OFF/ON dele liga (acorda) e desliga (hiberna) o pet.
-import * as D from './dados.js?v=e299786';
-import { animacaoPilhas } from './animacao_pilhas.mjs?v=e299786';
-import { t, catalogosCarregados } from './textos.js?v=e299786';
-import { compartilhadorTextos } from './console_textos.mjs?v=e299786';
-import { $, esc, espera, dica, tirarDica, isolarFundo, circularTab } from './ui.js?v=e299786';
-import { iniciarTutorial, emTutorial, jaViu, fecharTutorial } from './tutorial.js?v=e299786';
-import { jaVista, marcarVista } from './primeira_visita.mjs?v=e299786';
-import { bootOcupado, passosDoConsole } from '../console/guia_visita.mjs?v=e299786';
+import * as D from './dados.js?v=094ac97';
+import { animacaoPilhas } from './animacao_pilhas.mjs?v=094ac97';
+import { t, catalogosCarregados } from './textos.js?v=094ac97';
+import { compartilhadorTextos } from './console_textos.mjs?v=094ac97';
+import { $, esc, espera, dica, tirarDica, isolarFundo, circularTab } from './ui.js?v=094ac97';
+import { iniciarTutorial, emTutorial, jaViu, fecharTutorial } from './tutorial.js?v=094ac97';
+import { jaVista, marcarVista } from './primeira_visita.mjs?v=094ac97';
+import { bootOcupado, passosDoConsole } from '../console/guia_visita.mjs?v=094ac97';
 
 const CSS_PILHAS = `
 .game .costas .tampa{transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity .6s}
@@ -34,8 +34,8 @@ const CSS_PILHAS = `
 .compart .aa.invertida{transform:rotate(180deg)}`;
 const pilhaHTML = () => `<div class="aa" role="button" tabindex="0" aria-label="${esc(t('app.pilhas.pilha'))}"><span class="rot"><b>AA</b><i></i><span>FLIPKIN 1.5V</span></span><span class="base"></span></div>`;
 
-import { esperaTela } from './espera_tela.mjs?v=e299786';
-import { situacaoConsole, definirSituacao, aoCarregar } from './console_carga.mjs?v=e299786';
+import { esperaTela } from './espera_tela.mjs?v=094ac97';
+import { situacaoConsole, definirSituacao, aoCarregar } from './console_carga.mjs?v=094ac97';
 let f = null, cena = null, ctx = null;   // ctx: { E, salvar, mudou, voltar }
 let esperaTimer = null;
 let ouvinteVisibilidade = null;
@@ -60,7 +60,7 @@ let consoleRecarregando = () => {};
 let linguaEnviada = '', enviarLingua = () => {};
 function criarConsole() {
   if (f || !ctx) return;
-  f = document.createElement('iframe'); f.className = 'console carregando'; f.title = t('app.abas.console'); f.src = new URL('../console/index.html?v=e299786', import.meta.url);
+  f = document.createElement('iframe'); f.className = 'console carregando'; f.title = t('app.abas.console'); f.src = new URL('../console/index.html?v=094ac97', import.meta.url);
   // #1138: pronto só depois do load e com a página do console rodando; falha (ou demora demais) mostra mensagem.
   const marcar = (sit) => { if (situacaoConsole() === sit) return; definirSituacao(sit); document.body.classList.toggle('console-pronto', sit === 'pronto'); document.body.classList.toggle('console-falhou', sit === 'falhou'); pintarEspera(); if (ctx) ctx.mudou(sit === 'falhou' ? 'falhou' : 'carga'); };
   definirSituacao('carregando'); document.body.classList.remove('console-pronto', 'console-falhou');
@@ -334,40 +334,48 @@ function esconderNaAjuda(d, el) {
   abrir.addEventListener('click', () => document.querySelectorAll('.dica-retro.sem-toque').forEach((x) => x.classList.add('oculto')), true);
   guia.addEventListener('close', () => document.querySelectorAll('.dica-retro.sem-toque').forEach((x) => x.classList.remove('oculto')));
 }
+let tirandoPilhas = false;
 // Tirar as pilhas (depois da confirmação): o pet some; os dados ficam.
 export async function tirarPilhas() {
-  criarConsole();
-  f.contentWindow?.prepararSomPeca?.();
-  f.classList.remove('fora'); await carregado();
-  const atual = montar(true); atual.ocupado = true;
-  const { comp, mesa, jogo, w, d } = atual;
-  const vagas = [...comp.children], animacao = prepararAnimacaoPilhas(d);
-  const devolver = (b) => { b.classList.remove('invertida'); mesa.append(b); };
+  if (tirandoPilhas || (cena && cena.ocupado)) return;
+  tirandoPilhas = true;
   try {
-    animacao.iniciar();
-    if (!jogo.classList.contains('verso')) { w.virarConsole(); await animacao.esperar(1200); }
-    medirPilhas(d, comp);   // #1515: agora de costas, com tamanho
-    await animacao.esperar(400); jogo.classList.add('abrindo'); w.somPilha?.('solta'); await animacao.esperar(1100);
-    for (const [i, vaga] of vagas.entries()) {
-      const b = vaga.querySelector('.aa'); if (!b) continue;
-      const a = b.getBoundingClientRect(); devolver(b);
-      const c = b.getBoundingClientRect(); w.somPilha?.('tirarPilha');
-      await animacao.voo(voo(b, { x: a.left - c.left, y: a.top - c.top, r: i % 2 ? 180 : 0 }, null, true));
-      await animacao.esperar(420);
+    criarConsole();
+    f.contentWindow?.prepararSomPeca?.();
+    f.classList.remove('fora'); await carregado();
+    if (cena && cena.ocupado) return;
+    const atual = montar(true); atual.ocupado = true;
+    const { comp, mesa, jogo, w, d } = atual;
+    const vagas = [...comp.children], animacao = prepararAnimacaoPilhas(d);
+    const devolver = (b) => { b.classList.remove('invertida'); mesa.append(b); };
+    try {
+      animacao.iniciar();
+      if (!jogo.classList.contains('verso')) { w.virarConsole(); await animacao.esperar(1200); }
+      medirPilhas(d, comp);   // #1515: agora de costas, com tamanho
+      await animacao.esperar(400); jogo.classList.add('abrindo'); w.somPilha?.('solta'); await animacao.esperar(1100);
+      for (const [i, vaga] of vagas.entries()) {
+        const b = vaga.querySelector('.aa'); if (!b) continue;
+        const a = b.getBoundingClientRect(); devolver(b);
+        const c = b.getBoundingClientRect(); w.somPilha?.('tirarPilha');
+        await animacao.voo(voo(b, { x: a.left - c.left, y: a.top - c.top, r: i % 2 ? 180 : 0 }, null, true));
+        await animacao.esperar(420);
+      }
+      await animacao.esperar(500); jogo.classList.remove('abrindo'); await animacao.esperar(950); w.somPilha?.('tampa');
+    } catch (erro) {
+      if (!animacao.pulou(erro)) throw erro;
+      if (vagas.some(v => v.querySelector('.aa'))) w.somPilha?.('tirarPilha');
+      for (const vaga of vagas) { const b = vaga.querySelector('.aa'); if (b) devolver(b); }
+      fecharTampaImediata(jogo); w.virarConsole(true); medirPilhas(d, comp);
+    } finally {
+      animacao.encerrar(); jogo.classList.remove('abrindo'); atual.ocupado = false;
     }
-    await animacao.esperar(500); jogo.classList.remove('abrindo'); await animacao.esperar(950); w.somPilha?.('tampa');
-  } catch (erro) {
-    if (!animacao.pulou(erro)) throw erro;
-    if (vagas.some(v => v.querySelector('.aa'))) w.somPilha?.('tirarPilha');
-    for (const vaga of vagas) { const b = vaga.querySelector('.aa'); if (b) devolver(b); }
-    fecharTampaImediata(jogo); w.virarConsole(true); medirPilhas(d, comp);
+    D.tirarPilhas(ctx.E); try { localStorage.removeItem('traca.ligada'); } catch (e) { /* sem armazenamento: nada a apagar */ } ctx.salvar();
+    desligarVivo(w);   // #1515: o console vivo também fica OFF (sem isso ele seguia "ligado" por dentro e o som se perdia ao recolocar)
+    montar(false); ctx.mudou('tirou');
+    dica(mesa, `<b>${esc(t('app.pilhas.sem_pilhas'))}</b>${esc(t('app.pilhas.dica_guardado'))}`, 'cima');
   } finally {
-    animacao.encerrar(); jogo.classList.remove('abrindo'); atual.ocupado = false;
+    tirandoPilhas = false;
   }
-  D.tirarPilhas(ctx.E); try { localStorage.removeItem('traca.ligada'); } catch (e) { /* sem armazenamento: nada a apagar */ } ctx.salvar();
-  desligarVivo(w);   // #1515: o console vivo também fica OFF (sem isso ele seguia "ligado" por dentro e o som se perdia ao recolocar)
-  montar(false); ctx.mudou('tirou');
-  dica(mesa, `<b>${esc(t('app.pilhas.sem_pilhas'))}</b>${esc(t('app.pilhas.dica_guardado'))}`, 'cima');
 }
 // O cartucho de trás do console (o que se vê quando ele vira de costas) é o roteiro instalado (ou o polvo padrão sem roteiro, #1720).
 let rotuloAtual = '', visivelAtual = true, ariaAtual = '', cascoAtual = null, trocando = false;
@@ -513,4 +521,4 @@ async function abrirGuiaConsole(rever) {
 }
 
 // O pet pequeno na tira de LCD do Painel usa o mesmo motor da tela de pontos.
-export { quadro, LARGURA } from '../../pets/motor.mjs?v=e299786';
+export { quadro, LARGURA } from '../../pets/motor.mjs?v=094ac97';
