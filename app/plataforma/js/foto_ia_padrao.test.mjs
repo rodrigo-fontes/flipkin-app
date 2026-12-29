@@ -2,7 +2,7 @@
 // Matriz completa de maioridade × recursos (foto_ia_gratuita e ia) e as chaves de fallback.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { RECURSO_FOTO_IA, ofereceIA, motivoIaNaoOferecida, aceitouIA, chaveFallback } from './foto_ia_padrao.mjs?v=52dcec9';
+import { RECURSO_FOTO_IA, ofereceIA, motivoIaNaoOferecida, aceitouIA, chaveFallback } from './foto_ia_padrao.mjs?v=998f57a';
 
 const DECLARACOES = [true, false, undefined, 'sim', 1];
 const MENORES = [true, false, undefined, null, 0];
