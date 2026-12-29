@@ -2,10 +2,10 @@
 // e depois, já com a conta, 5 primeiro roteiro, 6 meta do ano, 7 Telegram e 8 pronto. Cada passo pode ser pulado e o assistente retoma de onde parou.
 // A conta só nasce por e-mail ou Google; o Telegram nunca cria conta: é ligado aqui no passo 7 (ou depois, em Ajustes).
 // O [?] de cada passo acende, um a um, os elementos marcados com data-alvo, com a mesma dica retrô do passeio (tutorial.js).
-import { maximoDa } from './metas_tela.mjs?v=25c261e';
-import { esc } from './ui.js?v=25c261e';
-import { emblema } from '../marca/logo.mjs?v=25c261e';
-import { icone, ICONE_TG } from './telas.js?v=25c261e';
+import { maximoDa } from './metas_tela.mjs?v=d9c48ae';
+import { esc } from './ui.js?v=d9c48ae';
+import { emblema } from '../marca/logo.mjs?v=d9c48ae';
+import { icone, ICONE_TG } from './telas.js?v=d9c48ae';
 
 export const TOTAL = 8;
 export function metaValida({ tipo, valor }) {
