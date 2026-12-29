@@ -1,8 +1,8 @@
 // FlipKin · folha Novidades com as Notas da atualização na língua atual do app (Issue #1981).
 // Abre uma vez por atualização (chave local flipkin.novidades_vista), nunca sem notas, nunca para cadastro novo,
 // sem número de versão e com etiqueta textual curta por pacote ("Reader" no lugar de "Aparelho").
-import { NOVIDADES_ATUAL } from './novidades_dados.mjs?v=88687e3';
-import { textoAjudaTela } from './ajuda.mjs?v=88687e3';
+import { NOVIDADES_ATUAL } from './novidades_dados.mjs?v=5e5797b';
+import { textoAjudaTela } from './ajuda.mjs?v=5e5797b';
 
 export const CHAVE_NOVIDADES = 'flipkin.novidades_vista';
 const LINGUAS = ['pt', 'en', 'es'];
