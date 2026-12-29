@@ -11,7 +11,7 @@
 .pr-folha em { font-style: normal; font-size: .8em; opacity: .85; }
 .pr-folha .pr-t2, .pr-chamada h2 { font: 19px/1.25 var(--titulo); color: #fff; }
 .pr-nota { color: var(--tx2); font: .92rem/1.5 var(--corpo); max-width: 62ch; }
-.pr-folha .btn, .pr-chamada .btn { width: 100%; min-height: 50px; padding: 8px 20px; font: 700 1rem/1.25 var(--corpo); letter-spacing: 0; text-transform: none; }
+.pr-folha .btn, .pr-chamada .btn { width: 100%; min-height: 50px; padding: 8px 20px; }
 .pr-folha .btn:not(.sec, .pr-liso), .pr-chamada .btn { width: calc(100% - 4px); }
 .pr-folha .btn.pr-liso { width: auto; min-height: 44px; padding-inline: 0; justify-self: start; background: none; box-shadow: none; color: var(--lc); font-weight: 600; font-size: .92rem; text-align: left; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--lilas); }
 .pr-folha .btn[disabled], .pr-op[disabled] { opacity: .65; cursor: default; }
