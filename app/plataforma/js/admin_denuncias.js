@@ -6,12 +6,12 @@
 // #2223 (termos §4 e §5a): cada denúncia mostra em qual violação dos 12 meses o remetente entraria; Ocultar avisa o remetente por e-mail e
 // é reversível (na faixa do resultado e em Ocultos, por remetente); a pausa parte sempre de um cartucho oculto.
 // Na tela larga a fila fica ao lado da denúncia escolhida; até 1100 px, uma de cada vez (D.aberta, com o botão de voltar).
-import { painelAdmin } from './banco.js?v=04be18e';
-import { esc, dataDia, dataHora } from './admin_vis.mjs?v=04be18e';
-import { t } from './textos.js?v=04be18e';
-import { abrirDialogo } from './admin_dialogo.mjs?v=04be18e';
-import { CART, CART_OFF, carregando, erroLista, faixa, ico, medidor, passo, vazio } from './admin_moderacao_vis.mjs?v=04be18e';
-import { E as ENV, abrirPausa, abrirLiberar, bloqueada, campoMotivo, carregarBloqueados, comNome, escolhido, faltaMotivo, frase, fraseEmail, pausaAte, MOTIVOS } from './admin_envio.js?v=04be18e';
+import { painelAdmin } from './banco.js?v=efbd1b1';
+import { esc, dataDia, dataHora } from './admin_vis.mjs?v=efbd1b1';
+import { t } from './textos.js?v=efbd1b1';
+import { abrirDialogo } from './admin_dialogo.mjs?v=efbd1b1';
+import { CART, CART_OFF, carregando, erroLista, faixa, ico, medidor, passo, vazio } from './admin_moderacao_vis.mjs?v=efbd1b1';
+import { E as ENV, abrirPausa, abrirLiberar, bloqueada, campoMotivo, carregarBloqueados, comNome, escolhido, faltaMotivo, frase, fraseEmail, pausaAte, MOTIVOS } from './admin_envio.js?v=efbd1b1';
 
 export const META_DIAS = 7;
 // itens e ocultos: null = ainda não leu. sel = id da denúncia escolhida (null = a primeira); aberta = na tela estreita, a denúncia no lugar da fila.
