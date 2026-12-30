@@ -3,8 +3,8 @@
 // upload de foto + overlay, 21 marcas transparentes, validador WCAG e URL editável). É o "Post livre" do Estúdio de Criação (#1357):
 // quem guarda o rascunho e salva na conta é admin_pecas.mjs, por estadoInicial e aoMudar
 // + integração autenticada com a rota admin `release_ia` (_shared/gemini.ts).
-import { COR, copiarTexto } from './admin_presskit.mjs?v=7e1611f';
-import { esc } from './admin_vis.mjs?v=7e1611f';
+import { COR, copiarTexto } from './admin_presskit.mjs?v=8fad154';
+import { esc } from './admin_vis.mjs?v=8fad154';
 
 const BASE_PK = '../../docs/press-kit/';
 // Um listener de click delegado por raiz (#2047): a montagem substitui o da montagem anterior.
@@ -44,34 +44,34 @@ export const FUNDOS_PRONTOS = [
   { id: 'pk-lume',     cat: 'logos',  nome: '04 · Pixel Lume',       sub: 'Luz quente em noite roxa',       ref: '#1d1638', css: 'radial-gradient(circle at 50% 25%,#4d3b9e,#14122b)' },
   { id: 'pk-cyber',    cat: 'logos',  nome: '05 · Cyber-Pop',        sub: 'Arcade neon ciano/roxo',         ref: '#151133', css: 'linear-gradient(135deg,#2b1c66,#14122b 65%,#123659)' },
   { id: 'pk-aaa',      cat: 'logos',  nome: '06 · AAA Prestige',     sub: 'Editorial obsidiana',            ref: '#12121a', css: 'radial-gradient(circle at 50% 20%,#26243a,#0c0b14)' },
-  { id: 'man-noite',   cat: 'manual', nome: 'Noite Estrelada 16-bit',sub: 'Manual v3 · Console Night',      ref: '#1d1b3a', css: 'linear-gradient(180deg,#14122b,#2e2b6e)' },
-  { id: 'man-papel',   cat: 'manual', nome: 'Papel Editorial Creme', sub: 'Manual v3 · Citações',           ref: '#fdfaf0', css: 'linear-gradient(180deg,#fdfaf0,#f4f0e4)' },
-  { id: 'man-grade',   cat: 'manual', nome: 'Console Índigo Grade',  sub: 'Manual v3 · Tela 16-bit',        ref: '#1d1b3a', css: 'linear-gradient(180deg,#1d1b3a,#262357)' },
-  { id: 'man-calor',   cat: 'manual', nome: 'Leitura Acolhedora',    sub: 'Manual v3 · Coral suave',        ref: '#241838', css: 'radial-gradient(circle at 80% 15%,#4d2848,#14122b)' },
+  { id: 'man-noite',   cat: 'manual', nome: 'Noite Estrelada 16-bit',sub: 'Manual da Marca · Console Night',ref: '#1d1b3a', css: 'linear-gradient(180deg,#14122b,#2e2b6e)' },
+  { id: 'man-papel',   cat: 'manual', nome: 'Papel Editorial Creme', sub: 'Manual da Marca · Citações',     ref: '#fdfaf0', css: 'linear-gradient(180deg,#fdfaf0,#f4f0e4)' },
+  { id: 'man-grade',   cat: 'manual', nome: 'Console Índigo Grade',  sub: 'Manual da Marca · Tela 16-bit',        ref: '#1d1b3a', css: 'linear-gradient(180deg,#1d1b3a,#262357)' },
+  { id: 'man-calor',   cat: 'manual', nome: 'Leitura Acolhedora',    sub: 'Manual da Marca · Coral suave',        ref: '#241838', css: 'radial-gradient(circle at 80% 15%,#4d2848,#14122b)' },
 ];
 
 export const MARCAS_ESTUDIO = [
   ['16bit-horiz-esc', 'Oficial 16-bit · Horizontal Escuro',  'imagens/logos/horizontal-escura.png'],
   ['16bit-horiz-cla', 'Oficial 16-bit · Horizontal Claro',   'imagens/logos/horizontal-colorida.png'],
   ['16bit-simbolo',   'Oficial 16-bit · Só Símbolo',         'imagens/logos/simbolo-colorido.png'],
-  ['01-ico',          '01 · 3D Voxel (Só Ícone)',            'imagens/logos-modernas/01-3d-voxel-icone.png'],
-  ['01-esc',          '01 · 3D Voxel (Horizontal Escuro)',   'imagens/logos-modernas/01-3d-voxel-horizontal-escuro.png'],
-  ['01-cla',          '01 · 3D Voxel (Horizontal Claro)',    'imagens/logos-modernas/01-3d-voxel-horizontal-claro.png'],
-  ['02-ico',          '02 · Vidro & Metal (Só Ícone)',       'imagens/logos-modernas/02-3d-vidro-icone.png'],
-  ['02-esc',          '02 · Vidro & Metal (Horiz. Escuro)',  'imagens/logos-modernas/02-3d-vidro-horizontal-escuro.png'],
-  ['02-cla',          '02 · Vidro & Metal (Horiz. Claro)',   'imagens/logos-modernas/02-3d-vidro-horizontal-claro.png'],
-  ['03-ico',          '03 · Cozy Clay (Só Ícone)',           'imagens/logos-modernas/03-3d-clay-icone.png'],
-  ['03-esc',          '03 · Cozy Clay (Horiz. Escuro)',      'imagens/logos-modernas/03-3d-clay-horizontal-escuro.png'],
-  ['03-cla',          '03 · Cozy Clay (Horiz. Claro)',       'imagens/logos-modernas/03-3d-clay-horizontal-claro.png'],
-  ['04-ico',          '04 · Pixel Lume (Só Ícone)',          'imagens/logos-modernas/04-pixel-lume-icone.png'],
-  ['04-esc',          '04 · Pixel Lume (Horiz. Escuro)',     'imagens/logos-modernas/04-pixel-lume-horizontal-escuro.png'],
-  ['04-cla',          '04 · Pixel Lume (Horiz. Claro)',      'imagens/logos-modernas/04-pixel-lume-horizontal-claro.png'],
-  ['05-ico',          '05 · Cyber-Pop (Só Ícone)',           'imagens/logos-modernas/05-cyber-pop-icone.png'],
-  ['05-esc',          '05 · Cyber-Pop (Horiz. Escuro)',      'imagens/logos-modernas/05-cyber-pop-horizontal-escuro.png'],
-  ['05-cla',          '05 · Cyber-Pop (Horiz. Claro)',       'imagens/logos-modernas/05-cyber-pop-horizontal-claro.png'],
-  ['06-ico',          '06 · AAA Prestige (Só Ícone)',        'imagens/logos-modernas/06-aaa-prestige-icone.png'],
-  ['06-esc',          '06 · AAA Prestige (Horiz. Escuro)',   'imagens/logos-modernas/06-aaa-prestige-horizontal-escuro.png'],
-  ['06-cla',          '06 · AAA Prestige (Horiz. Claro)',    'imagens/logos-modernas/06-aaa-prestige-horizontal-claro.png'],
+  ['01-ico',          'Moderna · 01 3D Voxel (Só Ícone)',         'imagens/logos-modernas/01-3d-voxel-icone.png'],
+  ['01-esc',          'Moderna · 01 3D Voxel (Horiz. Escuro)',    'imagens/logos-modernas/01-3d-voxel-horizontal-escuro.png'],
+  ['01-cla',          'Moderna · 01 3D Voxel (Horiz. Claro)',     'imagens/logos-modernas/01-3d-voxel-horizontal-claro.png'],
+  ['02-ico',          'Moderna · 02 Vidro & Metal (Só Ícone)',    'imagens/logos-modernas/02-3d-vidro-icone.png'],
+  ['02-esc',          'Moderna · 02 Vidro & Metal (Horiz. Escuro)','imagens/logos-modernas/02-3d-vidro-horizontal-escuro.png'],
+  ['02-cla',          'Moderna · 02 Vidro & Metal (Horiz. Claro)','imagens/logos-modernas/02-3d-vidro-horizontal-claro.png'],
+  ['03-ico',          'Moderna · 03 Cozy Clay (Só Ícone)',        'imagens/logos-modernas/03-3d-clay-icone.png'],
+  ['03-esc',          'Moderna · 03 Cozy Clay (Horiz. Escuro)',   'imagens/logos-modernas/03-3d-clay-horizontal-escuro.png'],
+  ['03-cla',          'Moderna · 03 Cozy Clay (Horiz. Claro)',    'imagens/logos-modernas/03-3d-clay-horizontal-claro.png'],
+  ['04-ico',          'Moderna · 04 Pixel Lume (Só Ícone)',       'imagens/logos-modernas/04-pixel-lume-icone.png'],
+  ['04-esc',          'Moderna · 04 Pixel Lume (Horiz. Escuro)',  'imagens/logos-modernas/04-pixel-lume-horizontal-escuro.png'],
+  ['04-cla',          'Moderna · 04 Pixel Lume (Horiz. Claro)',   'imagens/logos-modernas/04-pixel-lume-horizontal-claro.png'],
+  ['05-ico',          'Moderna · 05 Cyber-Pop (Só Ícone)',        'imagens/logos-modernas/05-cyber-pop-icone.png'],
+  ['05-esc',          'Moderna · 05 Cyber-Pop (Horiz. Escuro)',   'imagens/logos-modernas/05-cyber-pop-horizontal-escuro.png'],
+  ['05-cla',          'Moderna · 05 Cyber-Pop (Horiz. Claro)',    'imagens/logos-modernas/05-cyber-pop-horizontal-claro.png'],
+  ['06-ico',          'Moderna · 06 AAA Prestige (Só Ícone)',     'imagens/logos-modernas/06-aaa-prestige-icone.png'],
+  ['06-esc',          'Moderna · 06 AAA Prestige (Horiz. Escuro)','imagens/logos-modernas/06-aaa-prestige-horizontal-escuro.png'],
+  ['06-cla',          'Moderna · 06 AAA Prestige (Horiz. Claro)', 'imagens/logos-modernas/06-aaa-prestige-horizontal-claro.png'],
 ];
 
 export const EXEMPLOS_RELEASE = {
@@ -122,7 +122,7 @@ export function criarEstadoEstudioPadrao() {
   return {
     fmt: '4x5',
     bgTipo: 'galeria',
-    bgPreset: 'pk-voxel',
+    bgPreset: 'man-noite',
     bgCor: '#1d1b3a',
     bgCor2: '#2e2b6e',
     ovCor: '#14122b',
@@ -138,7 +138,7 @@ export function criarEstadoEstudioPadrao() {
     tagCor: '#ffd23f',
     align: 'left',
     lgPos: 'rodape-esq',
-    lgId: '01-esc',
+    lgId: '16bit-horiz-esc',
     lgSize: 92,
     txFonte: 'Russo One',
     txSize: 64,
@@ -268,9 +268,9 @@ export function renderHtmlEstudioDinamico() {
           <div id="ed-bg-galeria-box" class="fld">
             <div class="fld-label"><span>Telas LCD (App &amp; Retrô 80/90/00)</span></div>
             <div class="bg-gallery" id="ed-gal-lcd"></div>
-            <div class="fld-label" style="margin-top:8px"><span>Fundos das Logos do Press Kit</span></div>
+            <div class="fld-label" style="margin-top:8px"><span>Fundos das Logos Modernas (opcional)</span></div>
             <div class="bg-gallery" id="ed-gal-logos"></div>
-            <div class="fld-label" style="margin-top:8px"><span>Fundos Oficiais do Manual v3</span></div>
+            <div class="fld-label" style="margin-top:8px"><span>Fundos Oficiais do Manual da Marca</span></div>
             <div class="bg-gallery" id="ed-gal-manual"></div>
           </div>
 
@@ -382,7 +382,7 @@ export function renderHtmlEstudioDinamico() {
       <section class="stage">
         <div class="stage-head">
           <span class="wcag-pill ok" id="ed-wcag-pill">WCAG AAA</span>
-          <span id="ed-wcag-msg" style="font-size:12.5px;color:var(--tx2)">Contraste aprovado pelo Manual v3</span>
+          <span id="ed-wcag-msg" style="font-size:12.5px;color:var(--tx2)">Contraste aprovado pelo Manual da Marca</span>
           <span id="ed-dim" style="font:11px var(--pixel);color:var(--lc)">1080 × 1350 px · Feed 4:5</span>
         </div>
         <div class="canvas-box">
@@ -491,7 +491,7 @@ export function renderHtmlReleaseIA() {
 
       <section class="stage">
         <div class="stage-head">
-          <span class="wcag-pill ok">WCAG AAA · Manual v3</span>
+          <span class="wcag-pill ok">WCAG AAA · Manual da Marca</span>
           <span class="wcag-pill warn" id="ia-origem-pill">Exemplo pronto</span>
           <span style="font:11px var(--pixel);color:var(--lc)">1080 × 1350 px · Feed 4:5</span>
         </div>
@@ -573,7 +573,7 @@ export function desenharCardNoCanvas(cv, st, imgCache, fotoUpload) {
       ctx.fillRect(x, y, rw, rh);
       return;
     }
-    const id = st.bgPreset || 'pk-voxel';
+    const id = st.bgPreset || 'man-noite';
     if (id === 'lcd-flipkin') return pintarVidroLcd(x, y, rw, rh, '#d1cdb0', '#c4c09c', 'rgba(34,36,28,0.045)', 0.22);
     if (id === 'lcd-80') return pintarVidroLcd(x, y, rw, rh, '#b5c484', '#9aa96c', 'rgba(30,43,24,0.055)', 0.18);
     if (id === 'lcd-90') return pintarVidroLcd(x, y, rw, rh, '#d5ddd0', '#bcc6b4', 'rgba(30,43,36,0.045)', 0.24);
@@ -868,6 +868,16 @@ export function desenharCardNoCanvas(cv, st, imgCache, fotoUpload) {
   }
 }
 
+export function estiloDoVisualIa(iaVis) {
+  if (iaVis === 'handheld') {
+    return { bgTipo: 'galeria', bgPreset: 'lcd-flipkin', frEstilo: 'handheld', hhShell: '80s', txCor: '#22241c', tagCor: '#22241c', lgId: '16bit-horiz-cla', lgSize: 54, txFonte: 'Russo One', txSize: 44 };
+  }
+  if (iaVis === 'papel') {
+    return { bgTipo: 'galeria', bgPreset: 'man-papel', frEstilo: 'dupla', frCor: '#2e2b6e', txCor: '#1d1b3a', tagCor: '#e85a3c', lgId: '16bit-horiz-cla', lgSize: 86, txFonte: 'Crimson Pro', txSize: 58 };
+  }
+  return { bgTipo: 'galeria', bgPreset: 'man-noite', frEstilo: 'console', frCor: '#ffd23f', txCor: '#fdfaf0', tagCor: '#ffd23f', lgId: '16bit-horiz-esc', lgSize: 90, txFonte: 'Russo One', txSize: 60 };
+}
+
 export function montarEstudioERelease(raiz, { pedirReleaseIA, onIrParaEstudio, estadoInicial = null, aoMudar = null, lerFoto = null } = {}) {
   // A raiz (#marca-raiz) sobrevive às trocas de aba e de sub-aba, mas cada montagem tem estado
   // próprio: remove o listener da montagem anterior, mesmo quando esta montagem não tem estúdio
@@ -901,9 +911,9 @@ export function montarEstudioERelease(raiz, { pedirReleaseIA, onIrParaEstudio, e
     const pill = $('#ed-wcag-pill');
     const msg = $('#ed-wcag-msg');
     if (!pill || !msg) return;
-    if (r >= 7) { pill.className = 'wcag-pill ok'; pill.textContent = `WCAG AAA · ${r.toFixed(1)}:1`; msg.textContent = 'Contraste excelente (Manual v3)'; }
+    if (r >= 7) { pill.className = 'wcag-pill ok'; pill.textContent = `WCAG AAA · ${r.toFixed(1)}:1`; msg.textContent = 'Contraste excelente (Manual da Marca)'; }
     else if (r >= 4.5) { pill.className = 'wcag-pill warn'; pill.textContent = `WCAG AA · ${r.toFixed(1)}:1`; msg.textContent = 'Legível · prefira contraste mais alto'; }
-    else { pill.className = 'wcag-pill bad'; pill.textContent = `BAIXO · ${r.toFixed(1)}:1`; msg.textContent = 'Proibido pelo Manual v3 — ajuste cor do texto ou fundo'; }
+    else { pill.className = 'wcag-pill bad'; pill.textContent = `BAIXO · ${r.toFixed(1)}:1`; msg.textContent = 'Proibido pelo Manual da Marca — ajuste cor do texto ou fundo'; }
   };
 
   const desenharEstudio = () => {
@@ -969,13 +979,13 @@ export function montarEstudioERelease(raiz, { pedirReleaseIA, onIrParaEstudio, e
   const aplicarPreset = (p) => {
     if ($('#ed-sel-preset')) $('#ed-sel-preset').value = p;
     if (p === 'console') {
-      Object.assign(st, { fmt: '4x5', bgTipo: 'galeria', bgPreset: 'pk-voxel', frEstilo: 'console', frCor: '#ffd23f', barrasPos: 'rodape', txCor: '#fdfaf0', tagCor: '#ffd23f', align: 'left', lgPos: 'rodape-esq', lgId: '01-esc', lgSize: 92, txFonte: 'Russo One', txSize: 64, aspas: false, tag: 'FLIPKIN READER', titulo: 'Seu console portátil de leitura em qualquer lugar.', sub: 'Planos leves, registros no app ou Telegram e sua evolução no seu ritmo.' });
+      Object.assign(st, { fmt: '4x5', bgTipo: 'galeria', bgPreset: 'man-noite', frEstilo: 'console', frCor: '#ffd23f', barrasPos: 'rodape', txCor: '#fdfaf0', tagCor: '#ffd23f', align: 'left', lgPos: 'rodape-esq', lgId: '16bit-horiz-esc', lgSize: 92, txFonte: 'Russo One', txSize: 64, aspas: false, tag: 'FLIPKIN READER', titulo: 'Seu console portátil de leitura em qualquer lugar.', sub: 'Planos leves, registros no app ou Telegram e sua evolução no seu ritmo.' });
     } else if (p === 'handheld80') {
       Object.assign(st, { fmt: '4x5', bgTipo: 'galeria', bgPreset: 'lcd-flipkin', frEstilo: 'handheld', hhShell: '80s', barrasPos: 'rodape', txCor: '#22241c', tagCor: '#22241c', align: 'left', lgPos: 'rodape-esq', lgId: '16bit-horiz-cla', lgSize: 56, txFonte: 'Silkscreen', txSize: 42, aspas: false, tag: 'CONSOLE FLIPKIN', titulo: 'LEIA E ESTUDE MAIS, SE DIVERTINDO.', sub: 'Tela LCD oficial do app com leveza 16-bit.' });
     } else if (p === 'handheld90') {
       Object.assign(st, { fmt: '4x5', bgTipo: 'galeria', bgPreset: 'lcd-90', frEstilo: 'handheld', hhShell: 'coral', barrasPos: 'rodape', txCor: '#22241c', tagCor: '#22241c', align: 'left', lgPos: 'rodape-esq', lgId: '16bit-horiz-cla', lgSize: 56, txFonte: 'Russo One', txSize: 46, aspas: false, tag: 'POCKET 90S', titulo: 'Seu hábito de leitura cabe no bolso.', sub: 'Registre páginas em segundos pelo app ou Telegram.' });
     } else if (p === 'handheld00') {
-      Object.assign(st, { fmt: '4x5', bgTipo: 'galeria', bgPreset: 'lcd-00', frEstilo: 'handheld', hhShell: '00s', barrasPos: 'rodape', txCor: '#fdfaf0', tagCor: '#ffd23f', align: 'left', lgPos: 'rodape-esq', lgId: '01-esc', lgSize: 56, txFonte: 'Russo One', txSize: 46, aspas: false, tag: 'BACKLIT 2003', titulo: 'Leitura noturna sem pressa e sem culpa.', sub: 'Tela retroiluminada índigo dos anos 2000.' });
+      Object.assign(st, { fmt: '4x5', bgTipo: 'galeria', bgPreset: 'lcd-00', frEstilo: 'handheld', hhShell: '00s', barrasPos: 'rodape', txCor: '#fdfaf0', tagCor: '#ffd23f', align: 'left', lgPos: 'rodape-esq', lgId: '16bit-horiz-esc', lgSize: 56, txFonte: 'Russo One', txSize: 46, aspas: false, tag: 'BACKLIT 2003', titulo: 'Leitura noturna sem pressa e sem culpa.', sub: 'Tela retroiluminada índigo dos anos 2000.' });
     } else if (p === 'papel') {
       Object.assign(st, { fmt: '4x5', bgTipo: 'galeria', bgPreset: 'pk-clay', frEstilo: 'dupla', frCor: '#2e2b6e', barrasPos: 'rodape', txCor: '#1d1b3a', tagCor: '#e85a3c', align: 'left', lgPos: 'rodape-esq', lgId: '03-cla', lgSize: 88, txFonte: 'Crimson Pro', txSize: 62, aspas: true, tag: 'CITAÇÃO', titulo: 'Uma página por dia muda a relação inteira que você tem com os livros.', sub: '— FlipKin · Sistema Portátil de Leitura' });
     } else if (p === 'lume') {
@@ -985,7 +995,7 @@ export function montarEstudioERelease(raiz, { pedirReleaseIA, onIrParaEstudio, e
     } else if (p === 'foto') {
       Object.assign(st, { fmt: '4x5', bgTipo: 'imagem', ovCor: '#14122b', ovOp: 0.6, frEstilo: 'linha', frCor: '#ffd23f', barrasPos: 'rodape', txCor: '#fdfaf0', tagCor: '#ffd23f', align: 'left', lgPos: 'rodape-esq', lgId: '16bit-horiz-esc', lgSize: 80, txFonte: 'Russo One', txSize: 60, aspas: false });
     } else if (p === 'og') {
-      Object.assign(st, { fmt: 'og', bgTipo: 'galeria', bgPreset: 'man-noite', frEstilo: 'console', frCor: '#ffd23f', barrasPos: 'rodape', txCor: '#fdfaf0', tagCor: '#ffd23f', align: 'left', lgPos: 'rodape-esq', lgId: '01-esc', lgSize: 72, txFonte: 'Russo One', txSize: 48, aspas: false, tag: 'FLIPKIN.COM.BR', titulo: 'Leia e estude mais, se divertindo.', sub: 'Sistema portátil de leitura: app, Telegram e FlipKin Reader.' });
+      Object.assign(st, { fmt: 'og', bgTipo: 'galeria', bgPreset: 'man-noite', frEstilo: 'console', frCor: '#ffd23f', barrasPos: 'rodape', txCor: '#fdfaf0', tagCor: '#ffd23f', align: 'left', lgPos: 'rodape-esq', lgId: '16bit-horiz-esc', lgSize: 72, txFonte: 'Russo One', txSize: 48, aspas: false, tag: 'FLIPKIN.COM.BR', titulo: 'Leia e estude mais, se divertindo.', sub: 'Sistema portátil de leitura: app, Telegram e FlipKin Reader.' });
     }
     syncControlesEstudio();
     desenharEstudio();
@@ -1117,13 +1127,7 @@ export function montarEstudioERelease(raiz, { pedirReleaseIA, onIrParaEstudio, e
 
     const desenharIa = () => {
       const stIa = criarEstadoEstudioPadrao();
-      if (iaVis === 'handheld') {
-        Object.assign(stIa, { bgTipo: 'galeria', bgPreset: 'lcd-flipkin', frEstilo: 'handheld', hhShell: '80s', txCor: '#22241c', tagCor: '#22241c', lgId: '16bit-horiz-cla', lgSize: 54, txFonte: 'Russo One', txSize: 44 });
-      } else if (iaVis === 'papel') {
-        Object.assign(stIa, { bgTipo: 'galeria', bgPreset: 'pk-clay', frEstilo: 'dupla', frCor: '#2e2b6e', txCor: '#1d1b3a', tagCor: '#e85a3c', lgId: '03-cla', lgSize: 86, txFonte: 'Crimson Pro', txSize: 58 });
-      } else {
-        Object.assign(stIa, { bgTipo: 'galeria', bgPreset: 'pk-voxel', frEstilo: 'console', frCor: '#ffd23f', txCor: '#fdfaf0', tagCor: '#ffd23f', lgId: '01-esc', lgSize: 90, txFonte: 'Russo One', txSize: 60 });
-      }
+      Object.assign(stIa, estiloDoVisualIa(iaVis));
       stIa.tag = ultimoIa.selo || ultimoIa.versao || 'NOVIDADE · FLIPKIN';
       stIa.titulo = ultimoIa.titulo;
       stIa.sub = ultimoIa.subtitulo;
@@ -1169,7 +1173,7 @@ export function montarEstudioERelease(raiz, { pedirReleaseIA, onIrParaEstudio, e
       }
       if (errBox) errBox.hidden = true;
       btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.textContent = 'Gerando com IA…';
-      if (stEl) stEl.innerHTML = '<span>Consultando o Gemini do app com as diretrizes do Manual v3…</span>';
+      if (stEl) stEl.innerHTML = '<span>Consultando o Gemini do app com as diretrizes do Manual da Marca…</span>';
 
       try {
         if (typeof pedirReleaseIA !== 'function') throw new Error('sem_api');
@@ -1220,14 +1224,11 @@ export function montarEstudioERelease(raiz, { pedirReleaseIA, onIrParaEstudio, e
       a.click();
     };
     const mandarParaEstudio = () => {
-      st.tag = ultimoIa.selo || ultimoIa.versao || 'NOVIDADE · FLIPKIN';
-      st.titulo = ultimoIa.titulo;
-      st.sub = ultimoIa.subtitulo;
-      st.frEstilo = iaVis === 'handheld' ? 'handheld' : (iaVis === 'papel' ? 'dupla' : 'console');
-      st.bgTipo = 'galeria';
-      st.bgPreset = iaVis === 'handheld' ? 'lcd-flipkin' : (iaVis === 'papel' ? 'pk-clay' : 'pk-voxel');
-      st.txCor = iaVis === 'handheld' ? '#22241c' : (iaVis === 'papel' ? '#1d1b3a' : '#fdfaf0');
-      st.tagCor = iaVis === 'handheld' ? '#22241c' : (iaVis === 'papel' ? '#e85a3c' : '#ffd23f');
+      Object.assign(st, estiloDoVisualIa(iaVis), {
+        tag: ultimoIa.selo || ultimoIa.versao || 'NOVIDADE · FLIPKIN',
+        titulo: ultimoIa.titulo,
+        sub: ultimoIa.subtitulo,
+      });
       onIrParaEstudio?.({ ...st });
     };
     if ($('#ia-btn-estudio')) $('#ia-btn-estudio').onclick = mandarParaEstudio;
