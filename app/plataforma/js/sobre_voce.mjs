@@ -1,5 +1,5 @@
 // FlipKin · cadastro, passo "Sobre você" (#1155): regras puras, sem tela.
-import { apelidoValido } from './apelido.mjs?v=5f33f9b';
+import { apelidoValido } from './apelido.mjs?v=20c3f66';
 
 // Língua inicial: a primeira de navigator.languages que for pt, en ou es; se nenhuma for, pt. A pessoa pode trocar.
 export function linguaDoNavegador(langs, unica, padrao = 'pt') {

@@ -14,7 +14,7 @@ export async function carregarTextos(l, buscar = buscarPadrao) {
   const lingua = LINGUAS.includes(l) ? l : 'pt';
   let p = buscar === buscarPadrao ? promessas.get(lingua) : null;
   if (!p) {
-    p = Promise.resolve().then(() => buscar(new URL(`../../../textos/${lingua}.json?v=5f33f9b`, import.meta.url)));
+    p = Promise.resolve().then(() => buscar(new URL(`../../../textos/${lingua}.json?v=20c3f66`, import.meta.url)));
     if (buscar === buscarPadrao) promessas.set(lingua, p);
   }
   let cat;
