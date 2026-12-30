@@ -2,10 +2,10 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link do app de hoje),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { lerVinculosWing } from './vinculos-wing.mjs?v=8fad154';
-import { PAGINA_FOTO } from './exemplo.mjs?v=8fad154';
-import { codigoDePais } from './paises.mjs?v=8fad154';
-import { codigoDeFalha } from './falha_codigo.mjs?v=8fad154';
+import { lerVinculosWing } from './vinculos-wing.mjs?v=aa3c9f9';
+import { PAGINA_FOTO } from './exemplo.mjs?v=aa3c9f9';
+import { codigoDePais } from './paises.mjs?v=aa3c9f9';
+import { codigoDeFalha } from './falha_codigo.mjs?v=aa3c9f9';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',

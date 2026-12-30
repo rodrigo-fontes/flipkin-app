@@ -1,6 +1,6 @@
 // #2795: o iframe do console pode pedir os catálogos antes de o app terminar a carga.
 // Guarda o pedido e responde quando o catálogo da língua pedida chega; nunca responde vazio.
-import { catalogosCarregados, aoCarregarCatalogo } from './textos.js?v=8fad154';
+import { catalogosCarregados, aoCarregarCatalogo } from './textos.js?v=aa3c9f9';
 
 export function compartilhadorTextos(responder = (destino, catalogos) => {
   destino.postMessage({ tipo: 'flipkin-textos', catalogos }, location.origin);
