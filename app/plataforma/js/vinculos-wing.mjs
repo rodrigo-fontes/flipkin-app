@@ -3,9 +3,9 @@
 // lista do Wing e os vínculos atuais, e uma revisão desatualizada recebe 409.
 // A gravação em lote precisa validar unanimemente a edição, a posse e a revisão
 // no servidor. Só a resposta do servidor pode informar o estado sincronizado.
-import { t, num } from './textos.js?v=d512f4c';
-import { esc } from './ui.js?v=d512f4c';
-import { assinaturaReader } from '../marca/logo.mjs?v=d512f4c';
+import { t, num } from './textos.js?v=0b1b05d';
+import { esc } from './ui.js?v=0b1b05d';
+import { assinaturaReader } from '../marca/logo.mjs?v=0b1b05d';
 
 const titulo = (chave, vars) => esc(t('app.vinculos_wing.' + chave, vars));
 const inteiro = (n) => Number.isInteger(n) && n > 0;
@@ -269,7 +269,9 @@ const selos = {
   aguardando_wing: ['amarelo', 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v5l3 2'],
 };
 
-const iconeEstado = (estado) => `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${esc(selos[estado][1])}"/></svg>`;
+const iconeEstado = (estado, classe = '') => `<svg${classe} width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${esc(selos[estado][1])}"/></svg>`;
+// A lupa do selo "a confirmar" também marca os botões de escolher outra ficha (#2928).
+export const ICONE_BUSCA = iconeEstado('a_confirmar', ' class="ico-busca"');
 
 export function seloWing(livro, inventario) {
   const estado = estadoVinculoWing(livro, inventario);
@@ -312,7 +314,7 @@ export function cartaoVinculoWing(livro, inventario) {
     confirmar ? botao('livro', 'conferir_edicao', 'sec cheio', livro.id)
       : n ? botao(livro.vinculo ? 'trocar' : 'livro', livro.vinculo ? 'trocar' : 'vincular', 'sec cheio', livro.id) : '',
     destinosDaTrocaWing(inventario, livro).length
-      ? `<button type="button" class="btn discreto wing-cartao-link" data-acao="paginas_reader" data-arg="trocar|${esc(livro.id)}|ficha">${esc(t('app.paginas_reader.trocar'))}</button>` : '');
+      ? `<button type="button" class="btn discreto wing-cartao-link" data-acao="paginas_reader" data-arg="trocar|${esc(livro.id)}|ficha">${ICONE_BUSCA}${esc(t('app.paginas_reader.trocar'))}</button>` : '');
 }
 
 const porPagina = 5;

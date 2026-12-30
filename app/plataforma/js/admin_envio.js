@@ -2,11 +2,11 @@
 // A pessoa continua entrando, vendo, exportando e apagando os dados. Os diálogos são de admin_dialogo.mjs.
 // #2223 (termos, item 5a): a pausa tem prazo (30 dias, acaba sozinha, ou até revisão) e o servidor avisa a pessoa por e-mail;
 // o resultado do envio (dados.email) aparece no aviso, para o dono avisar por outro caminho se o e-mail não saiu.
-import { painelAdmin } from './banco.js?v=d512f4c';
-import { esc, dataDia } from './admin_vis.mjs?v=d512f4c';
-import { t } from './textos.js?v=d512f4c';
-import { abrirDialogo } from './admin_dialogo.mjs?v=d512f4c';
-import { faixa, passo } from './admin_moderacao_vis.mjs?v=d512f4c';
+import { painelAdmin } from './banco.js?v=0b1b05d';
+import { esc, dataDia } from './admin_vis.mjs?v=0b1b05d';
+import { t } from './textos.js?v=0b1b05d';
+import { abrirDialogo } from './admin_dialogo.mjs?v=0b1b05d';
+import { faixa, passo } from './admin_moderacao_vis.mjs?v=0b1b05d';
 
 export const TETO_NOTA = 280;
 export const E = { bloqueados: {}, aviso: null, aoMudar: () => {} };

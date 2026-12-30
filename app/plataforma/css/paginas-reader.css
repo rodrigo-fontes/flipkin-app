@@ -12,8 +12,7 @@
 .pr-folha .pr-t2, .pr-chamada h2 { font: 19px/1.25 var(--titulo); color: #fff; }
 .pr-nota { color: var(--tx2); font: .92rem/1.5 var(--corpo); max-width: 62ch; }
 .pr-folha .btn, .pr-chamada .btn { width: 100%; min-height: 50px; padding: 8px 20px; }
-.pr-folha .btn:not(.sec, .pr-liso), .pr-chamada .btn { width: calc(100% - 4px); }
-.pr-folha .btn.pr-liso { width: auto; min-height: 44px; padding-inline: 0; justify-self: start; background: none; box-shadow: none; color: var(--lc); font-weight: 600; font-size: .92rem; text-align: left; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--lilas); }
+.pr-folha .btn:not(.sec), .pr-chamada .btn { width: calc(100% - 4px); }
 .pr-folha .btn[disabled], .pr-op[disabled] { opacity: .65; cursor: default; }
 
 .pr-capa { position: relative; display: block; width: 100%; aspect-ratio: 96/130; border-radius: 4px 7px 7px 4px; overflow: hidden; box-shadow: 3px 3px 0 rgba(0,0,0,.38); }
@@ -69,6 +68,12 @@
 .pr-rv small { color: var(--tx2); font-size: .85rem; }
 .pr-porque { font-size: .92rem; line-height: 1.5; }
 .pr-faz { grid-column: 1/-1; display: grid; gap: 12px; margin-top: 6px; }
+/* "Não é esta ficha" e "Usar outra ficha" com cara de botão e a lupa (#2928). */
+.pr-folha .pr-faz > .btn.sec, .pr-folha .pr-prontos li > .btn.sec { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; justify-self: stretch; font-size: 14px; border-color: var(--lc); background: rgba(143,130,255,.42); }
+.pr-folha .pr-faz > .btn.sec { min-height: 50px; }
+/* Na grade de duas colunas, menos folga para o rótulo não virar três linhas. */
+.pr-folha .pr-prontos li > .btn.sec { font-size: 12px; padding-inline: 8px; gap: 6px; letter-spacing: 0; }
+.ico-busca { flex: none; }
 .pr-op { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 12px; width: 100%; min-height: 54px; text-align: left; padding: 9px 14px; border: 2px solid var(--lilas); border-radius: 12px; background: #1d1b3a; color: var(--tx); font: 600 .93rem/1.35 var(--corpo); cursor: pointer; }
 .pr-op:hover { border-color: var(--am); }
 .pr-op b { font: 18px/1.1 var(--titulo); color: var(--am); }
@@ -89,6 +94,15 @@
 .pr-toque .pr-n, .pr-toque .pr-pp { display: block; }
 .pr-or { display: inline-flex; align-items: center; gap: 6px; margin-top: 7px; font-size: .78rem; color: var(--tx2); }
 .pr-or i { width: 8px; height: 8px; border-radius: 2px; flex: none; }
+/* "Usar outra ficha" alinhado no pé da célula, sem desencontrar a grade. */
+.pr-prontos li { display: flex; flex-direction: column; gap: 10px; }
+.pr-prontos li > .btn { margin-top: auto; }
+.pr-ajuda { justify-self: end; display: grid; margin-bottom: -14px; text-align: right; }
+.pr-ajuda summary { display: inline-grid; place-items: center; width: 44px; height: 44px; list-style: none; border: 2px solid var(--lilas); border-radius: 12px; background: rgba(143,130,255,.24); color: #fff; font: 14px var(--pixel); cursor: pointer; }
+.pr-ajuda summary::-webkit-details-marker { display: none; }
+.pr-ajuda[open] { justify-self: stretch; margin-bottom: 0; }
+.pr-ajuda[open] summary { justify-self: end; }
+.pr-ajuda p { margin-top: 10px !important; text-align: left; }
 .pr-tt { grid-column: 1/-1; padding-top: 9px !important; font: 600 .88rem/1.3 var(--corpo); }
 .pr-falta { color: var(--am); font-weight: 600; }
 .pr-seta { margin-left: 6px; color: var(--lc); vertical-align: -1px; }
@@ -114,7 +128,7 @@
   .pr-chamada { grid-template-columns: 1fr 1.05fr; align-items: center; padding: 0 0 0 36px; gap: 30px; }
   .pr-pilha { order: 2; margin: 0; padding-top: 34px; align-self: end; }
   .pr-txt { padding: 30px 0; gap: 14px; justify-items: start; }
-  .pr-chamada .btn, .pr-folha .btn, .pr-folha .btn:not(.sec, .pr-liso) { width: auto; justify-self: start; }
+  .pr-chamada .btn, .pr-folha .btn, .pr-folha .btn:not(.sec) { width: auto; justify-self: start; }
   .pr-dig { grid-template-columns: minmax(0, 1fr) auto; }
   .pr-visor { padding: 22px 26px 20px; }
   .pr-prat { grid-template-columns: repeat(8, 1fr); gap: 24px 20px; }
@@ -138,7 +152,7 @@
 .wing-cartao-estado { display: flex; align-items: flex-start; gap: 8px; color: var(--wing-acento); font: 700 1rem/1.35 var(--corpo); }
 .wing-cartao-estado svg { flex: none; width: 18px; height: 18px; margin-top: 2px; }
 .wing-cartao-arquivo { color: var(--tx); font: .92rem/1.45 var(--corpo); }
-.wing-cartao .btn.wing-cartao-link { justify-self: start; padding-inline: 0; font: 600 .92rem/1.25 var(--corpo); letter-spacing: 0; text-transform: none; text-decoration: underline; text-underline-offset: 4px; }
+.wing-cartao .btn.wing-cartao-link { display: inline-flex; align-items: center; gap: 8px; justify-self: start; padding-inline: 0; font: 600 .92rem/1.25 var(--corpo); letter-spacing: 0; text-transform: none; text-decoration: underline; text-underline-offset: 4px; }
 .ficha-paginas { padding: 4px 16px; }
 .ficha-paginas summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; cursor: pointer; font: 600 .92rem/1.35 var(--corpo); color: var(--lc); }
 .ficha-paginas summary::after { content: '+'; font-size: 1.2rem; }

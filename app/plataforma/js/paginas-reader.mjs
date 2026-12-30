@@ -1,8 +1,9 @@
 // Páginas dos livros do Reader (#2274): a chamada na Biblioteca, o andamento, o resumo e o final. Só monta HTML e separa os livros;
 // quem grava é paginas-reader-fluxo.mjs. As regras do vínculo automático são do servidor (automaticos): aqui nada é adivinhado.
-import { t, num } from './textos.js?v=d512f4c';
-import { esc } from './ui.js?v=d512f4c';
-import { atalhoVinculosWing, destinosDaTrocaWing, divergente, edicaoAConfirmarWing, mesmaObraWing } from './vinculos-wing.mjs?v=d512f4c';
+import { t, num } from './textos.js?v=0b1b05d';
+import { esc } from './ui.js?v=0b1b05d';
+import { textoAjudaTela } from './ajuda.mjs?v=0b1b05d';
+import { ICONE_BUSCA, atalhoVinculosWing, destinosDaTrocaWing, divergente, edicaoAConfirmarWing, mesmaObraWing } from './vinculos-wing.mjs?v=0b1b05d';
 
 const texto = (chave, vars, n) => esc(t('app.paginas_reader.' + chave, vars, n));
 const confirmado = (l) => l.vinculo?.confirmacao === 'confirmado';
@@ -54,7 +55,7 @@ const palavraPaginas = (n) => t('app.paginas_reader.' + (n === 1 ? 'paginas_uma'
 const CERCA = '<em>≈ </em>';
 const paginasCurtas = (l) => l.paginas ? (l.total_estimado ? CERCA : '') + texto('pag', { n: num(l.paginas) }) : texto('sem_paginas');
 const SETA = '<svg class="pr-seta" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 1 5 5-5 5"/></svg>';
-const acao = (arg, rotulo, classe, ocupada) => `<button type="button" class="btn ${esc(classe)}" data-acao="paginas_reader" data-arg="${esc(arg)}"${ocupada ? ' disabled' : ''}>${esc(rotulo)}</button>`;
+const acao = (arg, rotulo, classe, ocupada, icone = '') => `<button type="button" class="btn ${esc(classe)}" data-acao="paginas_reader" data-arg="${esc(arg)}"${ocupada ? ' disabled' : ''}>${icone}${esc(rotulo)}</button>`;
 
 export function atalhoPaginasReader(inventario, visual = semVisual) {
   // Servidor sem a lista de automáticos: vale o caminho anterior.
@@ -125,6 +126,9 @@ function origens(feitos, visual, digitados) {
     <dl class="pr-leg">${contagem.map(([k, q]) => `<div><i class="pr-f-${esc(k)}"></i><dt>${texto('origem_' + k)}</dt><dd>${esc(num(q))}</dd></div>`).join('')}</dl></div>`;
 }
 
+// O [?] da revisão (#2928): abre no lugar, sem sair da folha.
+const ajuda = () => `<details class="pr-ajuda"><summary aria-label="${esc(t('app.ajuda.titulo_ajuda', { tela: t('app.vinculos_wing.livros_reader') }))}"><span aria-hidden="true">?</span></summary><p class="pr-nota">${esc(textoAjudaTela('e_wing_revisao', t))}</p></details>`;
+
 // Um livro da lista: o toque abre a ficha, e a seta ao lado do título avisa disso.
 const livroQueAbre = (l, visual, origem = '') => `<button type="button" class="pr-gr pr-toque" data-acao="livro" data-arg="${esc(l.id)}">${capa(l.id, l.titulo, visual)}<span>${l.paginas
   ? `<span class="pr-n">${l.total_estimado ? CERCA : ''}${esc(num(l.paginas))}</span> <span class="pr-pp">${esc(palavraPaginas(l.paginas))}</span>`
@@ -133,7 +137,7 @@ const livroQueAbre = (l, visual, origem = '') => `<button type="button" class="p
 function livroPronto(l, inventario, visual, digitados, ocupada) {
   const o = origemDe(l, visual, digitados);
   return `<li>${livroQueAbre(l, visual, `<span class="pr-or"><i class="pr-f-${esc(o)}"></i>${texto('origem_' + o + '_curta')}</span>`)}
-    ${destinosDaTrocaWing(inventario, l).length ? `<button type="button" class="btn pr-liso" data-acao="paginas_reader" data-arg="trocar|${esc(l.id)}" aria-label="${texto('trocar_de', { titulo: l.titulo })}"${ocupada ? ' disabled' : ''}>${texto('trocar')}</button>` : ''}</li>`;
+    ${destinosDaTrocaWing(inventario, l).length ? `<button type="button" class="btn sec" data-acao="paginas_reader" data-arg="trocar|${esc(l.id)}" aria-label="${texto('trocar_de', { titulo: l.titulo })}"${ocupada ? ' disabled' : ''}>${ICONE_BUSCA}${texto('trocar')}</button>` : ''}</li>`;
 }
 
 function blocoEntraram(entraram, visual) {
@@ -144,7 +148,8 @@ function blocoEntraram(entraram, visual) {
 
 // O rótulo de cada ficha diz o que a separa das outras; se empatar, entra o ISBN.
 function rotulosDasFichas(fichas, arquivo) {
-  const base = fichas.map((l) => [l.titulo !== arquivo.titulo ? l.titulo : '', l.edicao || l.autor].filter(Boolean).join(' · ') || l.titulo);
+  // O autor já está no alto do cartão: a opção só o repete quando ele difere.
+  const base = fichas.map((l) => [l.titulo !== arquivo.titulo ? l.titulo : '', l.edicao || (l.autor !== arquivo.autor ? l.autor : '')].filter(Boolean).join(' · ') || t('app.paginas_reader.origem_ficha'));
   return base.map((r, i) => base.indexOf(r) !== base.lastIndexOf(r) && fichas[i].isbn ? r + ' · ISBN ' + fichas[i].isbn : r);
 }
 const opcaoFicha = (arg, rotulo, l, ocupada) => `<button type="button" class="pr-op" data-acao="paginas_reader" data-arg="${esc(arg)}"${ocupada ? ' disabled' : ''}><span>${esc(rotulo)}</span><b${l.paginas ? '' : ' class="pr-sem"'}>${paginasCurtas(l)}</b></button>`;
@@ -165,7 +170,7 @@ function cartaoRevisar(original, visual, negados, ocupada) {
   const faz = negado
     ? (c.avulso ? adicionar('adicionar_edicao') : `<button type="button" class="btn sec" data-acao="bib_abrir"${ocupada ? ' disabled' : ''}>${esc(t('app.vinculos_wing.outra_ficha'))}</button>`)
     : c.fichas.length
-      ? c.fichas.map((l, i) => opcaoFicha(`escolher|${a.id}|${l.id}`, rotulos[i], l, ocupada)).join('') + acao('nenhuma|' + a.id, t('app.paginas_reader.' + (c.fichas.length === 1 ? 'nenhuma_uma' : 'nenhuma')), 'pr-liso', ocupada)
+      ? c.fichas.map((l, i) => opcaoFicha(`escolher|${a.id}|${l.id}`, rotulos[i], l, ocupada)).join('') + acao('nenhuma|' + a.id, t('app.paginas_reader.' + (c.fichas.length === 1 ? 'nenhuma_uma' : 'nenhuma')), 'sec', ocupada, ICONE_BUSCA)
       : adicionar('adicionar');
   return `<li class="pr-rv" data-cartao="${esc(a.id)}">${capa(capaDe.id, a.titulo, visual)}<div><h4>${esc(a.titulo)}</h4><small>${a.autor ? esc(a.autor) : texto('sem_autor')}</small></div>
     <p class="pr-porque">${texto(motivo, { n: num(c.fichas.length) })}</p><div class="pr-faz">${faz}</div></li>`;
@@ -188,7 +193,7 @@ function resumo(s, estado, inventario, visual) {
   const revisar = n ? `<section class="pr-bloco"><h3 class="pr-t2">${texto('faltam', { n: num(n) }, n)}</h3><ul class="pr-revisar">${s.revisar.map((c) => cartaoRevisar(c, visual, negados, ocupada)).join('')}${s.digitar.map((l) => cartaoDigitar(l, visual, estado)).join('')}</ul></section>` : '';
   const prontos = s.feitos.length ? `<h3 class="pr-t2">${texto('resolvidos')}</h3><ul class="pr-prontos">${s.feitos.map((l) => livroPronto(l, inventario, visual, digitados, ocupada)).join('')}</ul><p class="pr-nota">${texto('mudar_numero')}</p>` : '';
   const lado = prontos || s.entraram.length ? `<section class="pr-bloco">${prontos}${blocoEntraram(s.entraram, visual)}</section>` : '';
-  return `${placar}${recado(estado)}${tentar}<div class="${n && lado ? 'pr-duas' : 'pr-bloco'}">${revisar}${lado}</div>`;
+  return `${ajuda()}${placar}${recado(estado)}${tentar}<div class="${n && lado ? 'pr-duas' : 'pr-bloco'}">${revisar}${lado}</div>`;
 }
 
 const CORES_FESTA = ['#e85a3c', '#5b3fc4', '#3aa6e8', '#4fae32'];
