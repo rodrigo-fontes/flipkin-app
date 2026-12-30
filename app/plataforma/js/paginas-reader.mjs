@@ -1,8 +1,8 @@
 // Páginas dos livros do Reader (#2274): a chamada na Biblioteca, o andamento, o resumo e o final. Só monta HTML e separa os livros;
 // quem grava é paginas-reader-fluxo.mjs. As regras do vínculo automático são do servidor (automaticos): aqui nada é adivinhado.
-import { t, num } from './textos.js?v=20c3f66';
-import { esc } from './ui.js?v=20c3f66';
-import { atalhoVinculosWing, destinosDaTrocaWing, divergente, edicaoAConfirmarWing, mesmaObraWing } from './vinculos-wing.mjs?v=20c3f66';
+import { t, num } from './textos.js?v=e7ba19a';
+import { esc } from './ui.js?v=e7ba19a';
+import { atalhoVinculosWing, destinosDaTrocaWing, divergente, edicaoAConfirmarWing, mesmaObraWing } from './vinculos-wing.mjs?v=e7ba19a';
 
 const texto = (chave, vars, n) => esc(t('app.paginas_reader.' + chave, vars, n));
 const confirmado = (l) => l.vinculo?.confirmacao === 'confirmado';
@@ -155,7 +155,11 @@ function motivoDe(c, negado) {
   if (c.fichas.length > 1) return 'motivo_fichas';
   return c.copias ? 'motivo_copias' : c.arquivo.autor ? 'motivo_conferir' : 'motivo_sem_autor';
 }
-function cartaoRevisar(c, visual, negados, ocupada) {
+// #2928: a ficha completa da Biblioteca vem antes da cópia sem páginas ou sem capa; empate mantém a ordem do servidor.
+const completude = (l, visual) => (l.paginas ? l.total_estimado ? 1 : 3 : 0) + (visual(l.id).url ? 1 : 0);
+function cartaoRevisar(original, visual, negados, ocupada) {
+  const c = { ...original, fichas: [...original.fichas].sort((x, y) => completude(y, visual) - completude(x, visual)) };
+  const capaDe = [...c.fichas, c.arquivo].find((x) => visual(x.id).url) ?? c.fichas[0] ?? c.arquivo;
   const a = c.arquivo, negado = negados.has(a.id), motivo = motivoDe(c, negado), rotulos = rotulosDasFichas(c.fichas, a);
   const adicionar = (chave) => opcaoFicha('adicionar|' + a.id, t('app.paginas_reader.' + chave), a, ocupada);
   const faz = negado
@@ -163,7 +167,7 @@ function cartaoRevisar(c, visual, negados, ocupada) {
     : c.fichas.length
       ? c.fichas.map((l, i) => opcaoFicha(`escolher|${a.id}|${l.id}`, rotulos[i], l, ocupada)).join('') + acao('nenhuma|' + a.id, t('app.paginas_reader.' + (c.fichas.length === 1 ? 'nenhuma_uma' : 'nenhuma')), 'pr-liso', ocupada)
       : adicionar('adicionar');
-  return `<li class="pr-rv" data-cartao="${esc(a.id)}">${capa(c.fichas[0]?.id ?? a.id, a.titulo, visual)}<div><h4>${esc(a.titulo)}</h4><small>${a.autor ? esc(a.autor) : texto('sem_autor')}</small></div>
+  return `<li class="pr-rv" data-cartao="${esc(a.id)}">${capa(capaDe.id, a.titulo, visual)}<div><h4>${esc(a.titulo)}</h4><small>${a.autor ? esc(a.autor) : texto('sem_autor')}</small></div>
     <p class="pr-porque">${texto(motivo, { n: num(c.fichas.length) })}</p><div class="pr-faz">${faz}</div></li>`;
 }
 function cartaoDigitar(l, visual, { erroCampo, ocupada }) {

@@ -1,7 +1,7 @@
 // Páginas dos livros do Reader (#2274): grava os vínculos automáticos em lotes de até 100, sempre com a revisão e a lista da última
 // resposta, e depois as escolhas da pessoa, uma a uma. Se a lista mudou (409), quem chama já recarregou: segue com a lista nova.
-import { divergente } from './vinculos-wing.mjs?v=20c3f66';
-import { situacaoReader } from './paginas-reader.mjs?v=20c3f66';
+import { divergente } from './vinculos-wing.mjs?v=e7ba19a';
+import { situacaoReader } from './paginas-reader.mjs?v=e7ba19a';
 
 const LOTE = 100, TENTATIVAS = 3;
 const dormir = (ms) => new Promise((ok) => setTimeout(ok, ms));
@@ -170,5 +170,12 @@ export function criarFluxoPaginasReader({ inventario, salvar, criarFicha, salvar
     }, (r) => r.livros.find((l) => l.id === livro));
   }
 
-  return { navegar, digitar };
+  // Chegaram páginas ou capas (#2928): refaz a lista aberta, sem mexer no foco nem interromper quem está digitando ou gravando.
+  function redesenhar() {
+    if (!estado || !ativo(estado) || estado.ocupada || estado.tela === 'andamento' || estado.erroCampo) return;
+    if (globalThis.document?.activeElement?.closest?.('[data-paginas-reader] form')) return;
+    mostrar(estado);
+  }
+
+  return { navegar, digitar, redesenhar };
 }

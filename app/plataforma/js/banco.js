@@ -2,10 +2,10 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link do app de hoje),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { lerVinculosWing } from './vinculos-wing.mjs?v=20c3f66';
-import { PAGINA_FOTO } from './exemplo.mjs?v=20c3f66';
-import { codigoDePais } from './paises.mjs?v=20c3f66';
-import { codigoDeFalha } from './falha_codigo.mjs?v=20c3f66';
+import { lerVinculosWing } from './vinculos-wing.mjs?v=e7ba19a';
+import { PAGINA_FOTO } from './exemplo.mjs?v=e7ba19a';
+import { codigoDePais } from './paises.mjs?v=e7ba19a';
+import { codigoDeFalha } from './falha_codigo.mjs?v=e7ba19a';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -125,6 +125,8 @@ export const salvarVinculosWing = (acesso, valor, buscar = globalThis.fetch) =>
   pedir(acesso, { acao: 'aparelho_vinculos_salvar', valor }, buscar).then((d) => lerVinculosWing(d.resultado));
 export const buscarEdicaoWing = (acesso, valor, buscar = globalThis.fetch) =>
   pedir(acesso, { acao: 'aparelho_vinculos_catalogo', valor }, buscar).then((d) => d.resultado);
+export const completarFichasWing = (acesso, valor, buscar = globalThis.fetch) =>
+  pedir(acesso, { acao: 'aparelho_vinculos_completar', valor }, buscar).then((d) => d.resultado);
 export const criarFichaWing = (acesso, valor, buscar = globalThis.fetch) =>
   pedir(acesso, { acao: 'aparelho_vinculos_ficha', valor }, buscar).then((d) => lerVinculosWing(d.resultado));
 export const buscarEstado = (acesso, buscar = globalThis.fetch, saida = null) => pedir(acesso, null, buscar, false, null, saida).then(doBanco);
