@@ -1,8 +1,8 @@
 // A oferta pertence à leitura confirmada. O Reader também pode trazê-la ao sincronizar.
-import * as D from './dados.js?v=d91acc8';
-import { $, aviso, avisoComAcao } from './ui.js?v=d91acc8';
-import { mudarConsole } from './banco.js?v=d91acc8';
-import { data as dataNaLingua, t, linguaAtual } from './textos.js?v=d91acc8';
+import * as D from './dados.js?v=064fa27';
+import { $, aviso, avisoComAcao } from './ui.js?v=064fa27';
+import { mudarConsole } from './banco.js?v=064fa27';
+import { data as dataNaLingua, t, linguaAtual } from './textos.js?v=064fa27';
 
 // Consultar a conta e o estado atuais depois de cada espera evita reaplicar uma escolha antiga.
 export function criarOfertas(ctx) {

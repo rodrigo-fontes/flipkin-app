@@ -1,7 +1,7 @@
 {
   "name": "FlipKin · console de leitura",
   "short_name": "FlipKin",
-  "description": "O console de leitura onde a Traça come os livros que você lê.",
+  "description": "O console de leitura onde o Polvo come os livros que você lê.",
   "lang": "pt-BR",
   "scope": "./",
   "display": "standalone",
