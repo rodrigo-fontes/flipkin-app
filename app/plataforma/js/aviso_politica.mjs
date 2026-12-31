@@ -1,9 +1,9 @@
 // FlipKin · aviso único de que a política de privacidade mudou (Issue #1943; trecho do Aparelho FlipKin Reader, 18/12/2026).
 // É AVISO, não aceite: não bloqueia, não tem caixa de marcar, e NÃO mexe em VERSAO_POLITICA de conta.js (subir aquela versão
 // forçaria todas as contas a aceitar de novo; isso é consentimento). Só a data fica no aparelho (flipkin.politica_vista).
-import { textoAjudaTela } from './ajuda.mjs?v=9141e6a';
+import { textoAjudaTela } from './ajuda.mjs?v=0ccb7a3';
 
-export const VERSAO_AVISO_POLITICA = '2026-12-18';
+export const VERSAO_AVISO_POLITICA = '2026-12-30';
 export const CHAVE_AVISO_POLITICA = 'flipkin.politica_vista';
 const LINGUAS = ['pt', 'en', 'es'];
 
