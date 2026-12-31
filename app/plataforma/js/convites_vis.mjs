@@ -1,7 +1,7 @@
 // FlipKin · tela de Convites do painel do dono (#1048): só as peças puras (HTML e datas), com t() injetado para testar sem a página.
 // O servidor manda as datas em UTC ("2026-12-08T17:02:00Z"); aqui saem em dd/mm hh:mm no horário de São Paulo.
-import { icoSecao } from './admin_icones.mjs?v=f75ab79';
-import { esc } from './admin_vis.mjs?v=f75ab79';
+import { icoSecao } from './admin_icones.mjs?v=eb7306c';
+import { esc } from './admin_vis.mjs?v=eb7306c';
 
 export const POR_PAGINA_CONVITES = 10;
 export const EMAIL_OK = (s) => typeof s === 'string' && s.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(s.trim());
@@ -19,15 +19,16 @@ export function estadoConvite(c, t) {
   const aguardando = c.confirmacao === 'aguardando';
   const recusada = c.confirmacao === 'recusada';
   const confirmada = c.confirmacao === 'confirmada';
-  const outra = c.criou_conta && c.conta_email && String(c.conta_email).toLowerCase() !== String(c.email).toLowerCase();
-  const emailUsado = c.email_usado || (outra ? c.conta_email : '');
+  const outra = c.criou_conta && c.conta_email && String(c.conta_email).toLowerCase() !== String(c.email || '').toLowerCase();
+  const repassado = aguardando && (!c.email_usado || String(c.email_usado).toLowerCase() === String(c.email || '').toLowerCase());
+  const emailUsado = c.email_usado || (repassado ? (c.conta_email || c.email || '') : (outra ? c.conta_email : ''));
   let conta;
   if (aguardando) {
     conta = {
       cls: 'espera',
       ico: ic('espera'),
       txt: t('convites_admin.aguardando_confirmacao'),
-      outra: emailUsado ? t('convites_admin.usou_email', { email: emailUsado }) : '',
+      outra: emailUsado ? t(repassado ? 'convites_admin.usou_outro_email' : 'convites_admin.usou_email', { email: emailUsado }) : '',
     };
   } else if (recusada) {
     conta = { cls: 'espera', ico: ic('x'), txt: t('convites_admin.recusado'), outra: '' };
@@ -37,7 +38,7 @@ export function estadoConvite(c, t) {
       : { cls: 'espera', ico: ic('espera'), txt: t('convites_admin.nao_criou'), outra: '' };
   }
   const acesso = c.ultimo_acesso ? { cls: 'ok', ico: ic('ok'), txt: dataCurta(c.ultimo_acesso) } : { cls: 'espera', ico: ic('espera'), txt: t('convites_admin.nunca_entrou') };
-  return { abriu, conta, acesso, aguardando, recusada, confirmada };
+  return { abriu, conta, acesso, aguardando, recusada, confirmada, repassado };
 }
 const marca = (e) => `<span class="estado-c ${esc(e.cls)}"><i aria-hidden="true">${esc(e.ico)}</i> ${esc(e.txt)}</span>`;
 
@@ -55,7 +56,10 @@ function linhaConvite(c, t, agindoId) {
   }
   const q = (rot, v) => `<div class="cv-c" data-rot="${esc(rot)}">${v}</div>`;
   const cls = ['cv', canc ? 'cancelado' : '', e.aguardando ? 'aguardando' : ''].filter(Boolean).join(' ');
-  return `<li class="${esc(cls)}"><div class="cv-c cv-quem"><b>${em}</b>${c.nome ? `<br><span class="fraco">${esc(c.nome)}</span>` : ''}${canc ? `<br><span class="estado-c espera"><i aria-hidden="true">${ic('x')}</i> ${esc(t('convites_admin.cancelado'))}</span>` : ''}</div>
+  const quem = e.repassado
+    ? `<span class="fraco">${esc(t('convites_admin.convidado_removido'))}</span>`
+    : `<b>${em}</b>${c.nome ? `<br><span class="fraco">${esc(c.nome)}</span>` : ''}`;
+  return `<li class="${esc(cls)}"><div class="cv-c cv-quem">${quem}${canc ? `<br><span class="estado-c espera"><i aria-hidden="true">${ic('x')}</i> ${esc(t('convites_admin.cancelado'))}</span>` : ''}</div>
     ${q(t('convites_admin.col_enviado'), esc(c.enviado_em ? dataCurta(c.enviado_em) : t('convites_admin.nao_enviado')))}${q(t('convites_admin.col_abriu'), marca(e.abriu))}
     ${q(t('convites_admin.col_conta'), marca(e.conta) + (e.conta.outra ? ` <span class="chip">${esc(e.conta.outra)}</span>` : ''))}${q(t('convites_admin.col_acesso'), marca(e.acesso))}
     <div class="cv-c cv-acoes">${acoes}</div></li>`;
