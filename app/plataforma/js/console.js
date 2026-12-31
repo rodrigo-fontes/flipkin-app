@@ -2,14 +2,14 @@
 // no git deste repositório desde a #254; nasceu do roteiro-de-leitura-bot) carregada dentro do app.
 // Sem pilhas, ele abre de costas, com as 4 pilhas AA na mesa; tocar nelas põe uma de cada vez, a tampa fecha devagar e ele
 // desvira (virarConsole, a animação dele), desligado. O switch OFF/ON dele liga (acorda) e desliga (hiberna) o pet.
-import * as D from './dados.js?v=f118a1a';
-import { animacaoPilhas } from './animacao_pilhas.mjs?v=f118a1a';
-import { t, catalogosCarregados } from './textos.js?v=f118a1a';
-import { compartilhadorTextos } from './console_textos.mjs?v=f118a1a';
-import { $, esc, espera, dica, tirarDica, isolarFundo, circularTab } from './ui.js?v=f118a1a';
-import { iniciarTutorial, emTutorial, jaViu, fecharTutorial } from './tutorial.js?v=f118a1a';
-import { jaVista, marcarVista } from './primeira_visita.mjs?v=f118a1a';
-import { bootOcupado, passosDoConsole } from '../console/guia_visita.mjs?v=f118a1a';
+import * as D from './dados.js?v=d91acc8';
+import { animacaoPilhas } from './animacao_pilhas.mjs?v=d91acc8';
+import { t, catalogosCarregados } from './textos.js?v=d91acc8';
+import { compartilhadorTextos } from './console_textos.mjs?v=d91acc8';
+import { $, esc, espera, dica, tirarDica, isolarFundo, circularTab } from './ui.js?v=d91acc8';
+import { iniciarTutorial, emTutorial, jaViu, fecharTutorial } from './tutorial.js?v=d91acc8';
+import { jaVista, marcarVista } from './primeira_visita.mjs?v=d91acc8';
+import { bootOcupado, passosDoConsole } from '../console/guia_visita.mjs?v=d91acc8';
 
 const CSS_PILHAS = `
 .game .costas .tampa{transition:transform .9s cubic-bezier(.45,.05,.25,1),opacity .6s}
@@ -34,8 +34,8 @@ const CSS_PILHAS = `
 .compart .aa.invertida{transform:rotate(180deg)}`;
 const pilhaHTML = () => `<div class="aa" role="button" tabindex="0" aria-label="${esc(t('app.pilhas.pilha'))}"><span class="rot"><b>AA</b><i></i><span>FLIPKIN 1.5V</span></span><span class="base"></span></div>`;
 
-import { esperaTela } from './espera_tela.mjs?v=f118a1a';
-import { situacaoConsole, definirSituacao, aoCarregar } from './console_carga.mjs?v=f118a1a';
+import { esperaTela } from './espera_tela.mjs?v=d91acc8';
+import { situacaoConsole, definirSituacao, aoCarregar } from './console_carga.mjs?v=d91acc8';
 let f = null, cena = null, ctx = null;   // ctx: { E, salvar, mudou, voltar }
 let esperaTimer = null;
 let ouvinteVisibilidade = null;
@@ -60,7 +60,7 @@ let consoleRecarregando = () => {};
 let linguaEnviada = '', enviarLingua = () => {};
 function criarConsole() {
   if (f || !ctx) return;
-  f = document.createElement('iframe'); f.className = 'console carregando'; f.title = t('app.abas.console'); f.src = new URL('../console/index.html?v=f118a1a', import.meta.url);
+  f = document.createElement('iframe'); f.className = 'console carregando'; f.title = t('app.abas.console'); f.src = new URL('../console/index.html?v=d91acc8', import.meta.url);
   // #1138: pronto só depois do load e com a página do console rodando; falha (ou demora demais) mostra mensagem.
   const marcar = (sit) => { if (situacaoConsole() === sit) return; definirSituacao(sit); document.body.classList.toggle('console-pronto', sit === 'pronto'); document.body.classList.toggle('console-falhou', sit === 'falhou'); pintarEspera(); if (ctx) ctx.mudou(sit === 'falhou' ? 'falhou' : 'carga'); };
   definirSituacao('carregando'); document.body.classList.remove('console-pronto', 'console-falhou');
@@ -93,16 +93,30 @@ function enviarAdmin() { try { if (f && f.contentWindow) f.contentWindow.postMes
 let guardado = false;
 function enviarGuardado() { try { if (f && f.contentWindow) f.contentWindow.postMessage({ tipo: 'flipkin-guardado', guardado }, location.origin); } catch (e) { /* ainda carregando: o load reenvia */ } }
 // #2501 BIT-09: o LCD desenha a espécie do cartucho encaixado. O pacote do estado não traz a espécie.
-let especieEnviada = '', faseEnviada = -1;
-function enviarEspecie() {
+let especieEnviada = '', faseEnviada = -1, sementeEnviada;
+// Um ciclo do motor. A refeição é visual, sem gravar barras ou alterar o pet do roteiro.
+const refeicoes = new WeakMap();
+export function quadroPolvo(estado) {
+  const inicio = refeicoes.get(estado);
+  if (inicio == null || !D.petLigado(estado)) return null;
+  const q = Math.floor((performance.now() - inicio) / 500);
+  return q < 10 ? q : null;
+}
+export function alimentarPolvo(estado) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  refeicoes.set(estado, performance.now());
+  enviarEspecie(true);
+}
+function enviarEspecie(comer = false) {
   if (!ctx || !ctx.E || !f || !f.contentWindow) return;
   const atual = D.noConsole(ctx.E);
-  const r = document.title === '[TESTE] FlipKin' && !atual?.cartucho?.no_console ? null : atual;
+  const r = atual?.cartucho?.no_console ? atual : null;
   const especie = r === null ? 'polvo' : r?.cartucho?.especie || 'mariposa';
   const nFase = r && r.estado_app && r.estado_app.pet ? (r.estado_app.pet.nFase || 0) : 0;
-  if (especie === especieEnviada && nFase === faseEnviada && !enviarEspecie.forcar) return;
-  enviarEspecie.forcar = false; especieEnviada = especie; faseEnviada = nFase;
-  try { f.contentWindow.postMessage({ tipo: 'flipkin-especie', especie, nFase }, location.origin); } catch (e) { /* ainda carregando: o load reenvia */ }
+  const semente = r?.cartucho?.semente;
+  if (!comer && semente === sementeEnviada && especie === especieEnviada && nFase === faseEnviada && !enviarEspecie.forcar) return;
+  enviarEspecie.forcar = false; especieEnviada = especie; faseEnviada = nFase; sementeEnviada = semente;
+  try { f.contentWindow.postMessage({ tipo: 'flipkin-especie', especie, nFase, semente, comer: comer && !r && D.petLigado(ctx.E) }, location.origin); } catch (e) { /* ainda carregando: o load reenvia */ }
 }
 export function usarGuardado(v) { guardado = v === true; enviarGuardado(); }
 // #1244: o app avisa o console quando o layout é largo (>= 1100 px), para o painel ganhar fundo chapado.
@@ -394,7 +408,10 @@ function pintarCartucho(svg, opts = { visivel: visivelAtual, rotuloAria: ariaAtu
   if (btn) {
     if (!visivel) btn.setAttribute('aria-hidden', 'true');
     else btn.removeAttribute('aria-hidden');
-    if (opts.rotuloAria) btn.setAttribute('aria-label', opts.rotuloAria);
+    if (opts.rotuloAria) {
+      btn.setAttribute('data-rotulo-app', opts.rotuloAria);
+      btn.setAttribute('aria-label', opts.rotuloAria);
+    } else btn.removeAttribute('data-rotulo-app');
     // #1829: o casco do cartucho de trás é o mesmo da estante; sem casco (Polvo padrão), volta ao cinza do CSS.
     if (opts.casco) { btn.style.setProperty('--casco1', opts.casco[0]); btn.style.setProperty('--casco2', opts.casco[1]); }
     else { btn.style.removeProperty('--casco1'); btn.style.removeProperty('--casco2'); }
@@ -521,4 +538,4 @@ async function abrirGuiaConsole(rever) {
 }
 
 // O pet pequeno na tira de LCD do Painel usa o mesmo motor da tela de pontos.
-export { quadro, LARGURA } from '../../pets/motor.mjs?v=f118a1a';
+export { quadro, LARGURA } from '../../pets/motor.mjs?v=d91acc8';

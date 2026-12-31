@@ -2,10 +2,10 @@
 // (estado_plataforma, versão 2) e muda o console. A chave é a mesma do link do app de hoje (o t= do link do app de hoje),
 // vai só no cabeçalho x-flipkin-chave e fica guardada neste aparelho. Sem chave, o app segue com os dados de exemplo.
 // doBanco() é pura: converte a resposta do banco no estado das telas (o mesmo formato de exemplo.mjs).
-import { lerVinculosWing } from './vinculos-wing.mjs?v=f118a1a';
-import { PAGINA_FOTO } from './exemplo.mjs?v=f118a1a';
-import { codigoDePais } from './paises.mjs?v=f118a1a';
-import { codigoDeFalha } from './falha_codigo.mjs?v=f118a1a';
+import { lerVinculosWing } from './vinculos-wing.mjs?v=d91acc8';
+import { PAGINA_FOTO } from './exemplo.mjs?v=d91acc8';
+import { codigoDePais } from './paises.mjs?v=d91acc8';
+import { codigoDeFalha } from './falha_codigo.mjs?v=d91acc8';
 
 export const BANCOS = {
   teste: 'https://fxtesfbvuxdpbacgnihy.supabase.co/functions/v1/plataforma',
@@ -299,7 +299,7 @@ export function doBanco(b) {
   const estado = {
     versao: 1, fonte: 'banco', hoje: b.hoje,
     pessoa: { ...b.pessoa, lembrete_n: b.pessoa && b.pessoa.lembrete_hora != null ? Number(b.pessoa.lembrete_hora) : null, lembrete_hora: b.pessoa && b.pessoa.lembrete_hora != null ? String(b.pessoa.lembrete_hora).padStart(2, '0') + ':00' : '—', cadastrado: true, avisos_dispensados: Array.isArray(b.pessoa && b.pessoa.avisos_dispensados) ? b.pessoa.avisos_dispensados : [] },
-    console: { pilhas, ligado: pilhas && !!c.ligado, usar: c.usar !== false, encaixado: c.encaixado || null, desligou_em: c.desligou_em || null, companheiro: c.companheiro || null },
+    console: { pilhas, ligado: pilhas && !!c.ligado, usar: c.usar !== false, encaixado: c.encaixado || null, ...(c.oferta ? { oferta: c.oferta } : {}), desligou_em: c.desligou_em || null, companheiro: c.companheiro || null },
     roteiros, avulsos: avulsosDoBanco.filter((l) => l.status !== 'a_ler'), desejos: avulsosDoBanco.filter((l) => l.status === 'a_ler'),   // avulso sem ciclo = desejo (#365)
     leituras_avulsas: b.leituras_avulsas || [], viagens_por_livro: b.viagens_por_livro || {},
     semana_contada: Array.isArray(b.semana_contada) ? b.semana_contada : null,   // #2243: presente contado no servidor (manual + Reader); null em servidor ou cache antigos

@@ -269,46 +269,107 @@ function deDados(d) {                                 // o que a tela precisa, a
     vida: A ? A.vida : 0, total: A ? A.total : 0, round: A ? A.round : 0, nocautes: d.luta.nocautes, faixa: d.faixa,
     cit: d.ultimaCitacao, luz: true };
 }
-// #2501 BIT-09: o LCD desenha a espécie do cartucho com o motor 44×32. Sem espécie, a Traça.
+// #2501 BIT-09: o LCD desenha a espécie do cartucho com o motor 44×32. Sem cartucho de roteiro, o Polvo.
 const FASES_PET = ['ovo', 'larvinha', 'lagarta', 'casulo', 'mariposa', 'sabia', 'campea'];
-let especieId = 'mariposa', nFasePet = null, quadroMotor = null, especiesPet = null;
+let especieId = 'polvo', nFasePet = 0, quadroMotor = null, especiesPet = null;
 function nFaseDoPet() {
+  if (especieId === 'polvo') return 0;
   const i = FASES_PET.indexOf(s.fase);
   if (i >= 0) return Math.min(4, i);
   if (Number.isFinite(nFasePet)) return Math.min(4, Math.max(0, nFasePet));
   return 0;
 }
-function especieDoPet() { return (especiesPet || []).find((e) => e.id === especieId) || (especiesPet || []).find((e) => e.id === 'mariposa') || null; }
+// Mesma reserva da estante para uma espécie desconhecida. Sem roteiro, só o Polvo.
+let sementePet = '', artePet, ilustrarPet, rotuloPadrao;
+const linguaPet = () => window.linguaConsole?.() || 'pt';
+const polvoLocal = () => especiesPet?.find(e => e.id === 'polvo');
+function especieDoPet() {
+  return especiesPet?.find(e => e.id === especieId) || (especieId === 'polvo' ? null : especiesPet?.[0]);
+}
 function lerEspecieLocal() {
+  let ativo;
   try {
     const E = JSON.parse(localStorage.getItem('flipkin.estado') || 'null');
-    if (!E || !Array.isArray(E.roteiros)) return;
-    const vivos = E.roteiros.filter((r) => r && !r.lixeira_em);
-    const ativo = vivos.find((x) => x.cartucho && x.cartucho.no_console);
-    if (origem3d && !ativo) { especieId = 'polvo'; nFasePet = 0; return; }
-    const r = ativo || vivos[0];
-    if (r && r.cartucho && typeof r.cartucho.especie === 'string') especieId = r.cartucho.especie;
-    if (r && r.estado_app && r.estado_app.pet && Number.isFinite(r.estado_app.pet.nFase)) nFasePet = r.estado_app.pet.nFase;
-  } catch (e) { /* sem estado local: fica a Traça */ }
+    ativo = E?.roteiros?.find(r => r && !r.lixeira_em && r.cartucho?.no_console);
+  } catch (e) { /* sem cartucho legível */ }
+  especieId = ativo ? ativo.cartucho.especie || 'mariposa' : 'polvo';
+  nFasePet = ativo?.estado_app?.pet?.nFase ?? 0;
+  sementePet = ativo?.cartucho.semente ?? '';
 }
-function porEspecie(id, fase) {
+const fotoPadrao = document.querySelector('.foto svg')?.cloneNode(true);
+function identificarPet() {
+  const esp = especieDoPet();
+  if (!esp) return;
+  const lg = linguaPet(), nome = esp.nome[lg], polvo = esp.id === 'polvo';
+  const titulo = document.querySelector('.ident .nome'), etiqueta = document.querySelector('.tag.traca');
+  if (titulo) {
+    titulo.replaceChildren(nome + ' ', document.getElementById('casa'));
+    titulo.style.overflowWrap = 'anywhere';
+  }
+  if (etiqueta) etiqueta.textContent = nome;
+  for (const id of ['med', 'faixa', 'chip']) document.getElementById(id).style.display = polvo ? 'none' : '';
+  resumirFase(esp.fases[nFaseDoPet()]?.nome[lg] || nome);
+  if (!artePet) return;
+  // A moldura e a legenda são as do cartucho padrão. Só a arte da espécie vem da semente.
+  const modelo = rotuloPadrao({ cartucho: { polvo_nome: nome, polvo_alt: nome, polvo_legenda: tr('FEITO PARA LER') } });
+  // A estante interpreta o SVG no HTML (a estrela repete stroke-linejoin).
+  const criar = svg => new DOMParser().parseFromString(svg, 'text/html').body.firstElementChild;
+  const cores = artePet(sementePet, esp.id).pet;
+  const desenho = prefixo => criar('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -13 136 136">' +
+    ilustrarPet(esp.id, cores, prefixo) + '</svg>');
+  const foto = document.querySelector('.foto');
+  if (foto) {
+    const original = fotoPadrao?.querySelector('#rPolvoFoto');
+    const svg = !polvo ? desenho('fotoPet') : original ? fotoPadrao.cloneNode(true) : criar(modelo);
+    if (polvo && !original) {
+      svg.setAttribute('viewBox', '34 34 132 132');
+      svg.querySelector('clipPath').id = 'fotoPolvo';
+      svg.querySelector('g').setAttribute('clip-path', 'url(#fotoPolvo)');
+    }
+    svg.removeAttribute('width'); svg.removeAttribute('height');
+    svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', nome);
+    foto.replaceChildren(svg);
+  }
+  // No iframe o app já fornece o rótulo da estante, inclusive nome, selos e progresso.
+  if (window.parent !== window) return;
+  const rotulo = criar(modelo);
+  if (!polvo) {
+    const figura = desenho('capaPet');
+    figura.setAttribute('y', '34'); figura.setAttribute('height', '132');
+    rotulo.querySelector('g').replaceChildren(figura);
+  }
+  document.querySelector('#cartucho .rotulo')?.replaceChildren(rotulo);
+}
+function porEspecie(id, fase, semente) {
   if (typeof id === 'string' && id) especieId = id;
   if (Number.isFinite(fase)) nFasePet = fase;
+  sementePet = semente ?? '';
+  identificarPet();
   if (tela2 === null) { quadro(); pintar(); }
 }
 lerEspecieLocal();
+Promise.all([import('../../cartucho/rotulo.mjs'), import('../../cartucho/ilustracoes.mjs')]).then(([c, i]) => {
+  artePet = c.arte; rotuloPadrao = c.rotuloPolvo; ilustrarPet = i.ilustrar;
+  identificarPet();
+}).catch(() => { /* o LCD independe da arte impressa */ });
 Promise.all([import('../../pets/motor.mjs'), import('../../pets/especies.mjs'),
-  origem3d ? import('../../pets/polvo.mjs').catch(() => null) : null,
+  import('../../pets/polvo.mjs').catch(() => null),
 ]).then(([motor, lista, padrao]) => {
   quadroMotor = motor.quadro;
   especiesPet = padrao ? [...lista.ESPECIES, padrao.POLVO] : lista.ESPECIES;
+  identificarPet();
   if (tela2 === null) { quadro(); pintar(); }
 }).catch(() => { /* sem o motor, o desenho antigo da Traça continua */ });
 addEventListener('message', (e) => {
   if (e.origin !== location.origin || !e.data || e.data.tipo !== 'flipkin-especie') return;
-  porEspecie(e.data.especie, e.data.nFase);
+  if (especieId !== e.data.especie && (evento?.polvo || e.data.especie === 'polvo')) evento = null;
+  if (e.data.comer === true && e.data.especie === 'polvo' && tracaLigada && !semMovimento() &&
+      !emTroca && !gravador && !pedindoGravar && !game.classList.contains('boot')) {
+    evento = { tipo: 'come', polvo: true, q: 0, fim: 10 };
+  }
+  porEspecie(e.data.especie, e.data.nFase, e.data.semente);
 });
-addEventListener('storage', (e) => { if (e.key === 'flipkin.estado') { lerEspecieLocal(); if (tela2 === null) { quadro(); pintar(); } } });
+addEventListener('storage', (e) => { if (e.key === 'flipkin.estado') { lerEspecieLocal(); identificarPet(); if (tela2 === null) { quadro(); pintar(); } } });
 function animacaoDoPet(n, modo) {
   if (n === 'hiberna' || n === 'dorme' || modo === 'dorme') return 'dormindo';
   if (modo === 'come' || (evento && (evento.tipo === 'come' || evento.tipo === 'banquete'))) return 'comer';
@@ -337,7 +398,7 @@ function desenharEspecie(anim, t, andar) {
     }
   }
   for (let y = 0; y < N; y++) for (let sx = 0; sx < LW; sx++) {
-    if (!quadro[y * LW + sx] || y === 30) continue;
+    if (!quadro[y * LW + sx] || (andar && y === 30)) continue;
     const canto = y <= 4 && sx <= 10;
     let tx = sx;
     if (!canto) { tx = vira ? LW - 1 - sx : sx; tx += dx; }
@@ -503,7 +564,10 @@ function textoLcd() {
   if (tela2 === 6) { const ps = passaporte(); return tr('MAPA') + ' ' + ps.filter((x) => x.visitado).length + '/' + (ps.length || 17); }
   if (tela2 === 7) { const n = nivel(); return tr('ATENCAO') + ' ' + tr(n === 'fome' ? 'FOME' : n === 'doente' ? 'SAUDE BAIXA' : n === 'hiberna' ? 'SONO' : s.bolinhas ? 'SUJEIRA' : 'TUDO OK'); }
   if (sel >= 0 && ICONES[sel]) return tr(ICONES[sel][0]);
-  return tr(ESTADO[nivel()] || '') + (s.faseNome ? ' · ' + s.faseNome : '');
+  const esp = especieDoPet();
+  if (esp?.id === 'polvo') return esp.nome[linguaPet()];
+  const fase = esp?.fases[nFaseDoPet()]?.nome[linguaPet()] || s.faseNome;
+  return tr(ESTADO[nivel()] || '') + (fase ? ' · ' + fase : '');
 }
 function anunciarLcd() {
   const el = document.getElementById('lcdVivo'); if (!el) return;
@@ -548,7 +612,7 @@ let bocaAberta = 0, pensando = false, falaLoop = 0;
 let tick = 0, x = 4, d = 1, acao = 'anda', resta = 8, evento = null, sel = -1, tela2 = null, pag = 0, confete = [];
 function quadro() {
   buf.fill(0);
-  const n = nivel(), q = tick % 4;
+  const n = especieId === 'polvo' ? 'bem' : nivel(), q = tick % 4;
   if (evento && evento.tipo === 'carimbo') {            // o carimbo do país novo no passaporte
     const dy = evento.q < 2 ? -4 + evento.q * 2 : 0;
     for (let i = 1; i < 31; i++) { px(i, 6 + dy); px(i, 25 + dy); } for (let j = 6; j <= 25; j++) { px(1, j + dy); px(30, j + dy); }
@@ -557,7 +621,9 @@ function quadro() {
     return;
   }
   if (evento && evento.tipo === 'evolui' && evento.q < 6 && evento.q % 2 === 0) { buf.fill(1); return; }   // a tela pisca inteira
-  P().cena();                                           // o país do autor, ao fundo
+  const refeicao = especieId === 'polvo' && evento?.polvo;
+  if (!refeicao) P().cena();                           // o país do autor, ao fundo
+  else { desenharEspecie('comer', evento.q, false); return; }
   for (let i = -OX; i < N + OX; i += 2) px(i, 30);           // o chão vai de ponta a ponta da tela larga
   for (let b = 0; b < Math.min(s.bolinhas, 4); b++) sprite(BOLINHA, b % 2 ? 26 - b * 3 : 1 + b * 3, 27);
   if (n === 'hiberna') {
@@ -579,6 +645,7 @@ function quadro() {
     if (pensando && boca) { const k = tick % 4; for (let i = 0; i < k; i++) { px(boca[0] + 2 + i * 2, Math.max(1, boca[1] - 10)); } }
     return;
   }
+  if (especieId === 'polvo') return; // O sprite pode estar carregando. Nunca substituir pela Traça.
   const modo = n === 'dorme' ? 'dorme' : evento ? evento.tipo : n === 'fome' ? 'fome' : acao;
   const y = n === 'dorme' ? 21 : 20, pulo = modo === 'feliz' && q % 2 ? -3 : 0;
   const frente = bicho(x, y + pulo, d, n === 'doente' ? (tick >> 1) % 4 : q, modo === 'feliz' ? 'anda' : modo);
@@ -763,6 +830,7 @@ function contarAcordar() {                                        // a fala do d
   if (r.fase && r.faseAntes && r.fase !== r.faseAntes) setTimeout(() => { try { evoluir(); } catch (e) { /* sem animação */ } }, 3500);
 }
 function aplicarLiga(animar) {
+  if (!tracaLigada && typeof evento !== 'undefined' && evento?.polvo) evento = null;
   const bt = document.getElementById('sLiga'), palco = document.getElementById('stage');
   bt.setAttribute('aria-pressed', String(tracaLigada)); bt.setAttribute('aria-label', tracaLigada ? tr(game.classList.contains('hibrido') ? 'Para desligar, use Configurações › Console.' : 'Pet ligado: toque para desligar') : tr('Pet desligado: toque para ligar'));
   palco.classList.toggle('traca-off', !tracaLigada);
@@ -1049,17 +1117,22 @@ const emPais = (p) => {
 // ---------- aba Ficha ----------
 const ESTADO = { bem: 'feliz', fome: 'com fome', doente: 'saúde baixa', hiberna: 'hibernando', dorme: 'dormindo' };
 const h4 = (n) => '♥'.repeat(n) + '♡'.repeat(4 - n);
+function resumirFase(nome) {
+  const g = s.faixa?.graus || 0;
+  const listras = g + (g === 1 ? tr(' listra') : tr(' listras'));
+  document.getElementById('faixa').setAttribute('aria-label', nome + ', ' + listras);
+  document.getElementById('resumo').textContent = especieId === 'polvo' ? nome : nome + ' · ' + listras;
+}
 function painel() {
   const g = s.faixa ? s.faixa.graus : 0;                                   // listras (uma a cada 4% do roteiro)
   document.querySelectorAll('.ponta i').forEach((e, i) => e.classList.toggle('on', i < g));
   const cores = { ovo: '#fdfdf8', larvinha: '#b8e986', lagarta: '#3ddc6e', casulo: '#c9a46a', mariposa: '#9b7bd8', sabia: '#5b4fb0', campea: '#d9844a' };
   const fxEl = document.getElementById('faixa'); fxEl.style.background = cores[s.fase] || '#fdfdf8';
   fxEl.querySelector('.ponta').style.background = '#1f1b18';
-  const nomeFase = tr(FASE_FALA[s.fase] || s.faseNome || 'Ovo');
-  fxEl.setAttribute('aria-label', nomeFase + ', ' + g + (g === 1 ? tr(' listra') : tr(' listras')));
+  const nomeFase = especieDoPet()?.fases[nFaseDoPet()]?.nome[linguaPet()] || tr(FASE_FALA[s.fase] || s.faseNome || 'Ovo');
+  resumirFase(nomeFase);
   const casa = document.getElementById('casa');
   casa.innerHTML = P().band; casa.title = tr('Mora ') + (s.pais ? emPais(s.pais) : tr('em ?')); casa.setAttribute('aria-label', tr('Mora em ') + tr(s.pais || 'país desconhecido'));
-  document.getElementById('resumo').textContent = nomeFase + ' · ' + g + (g === 1 ? tr(' listra') : tr(' listras'));
   document.getElementById('chip').textContent = tr(ESTADO[nivel()]);
   const M = [[tr('Fome'), s.fome], [tr('Energia'), s.energia], [tr('Humor'), s.humor], [tr('Sabedoria'), s.sab]];
   document.getElementById('med').innerHTML = M.map(([a, n]) => `<div><span>${esc_(a)}</span><b aria-label="${Number(n)}${esc_(tr(' de 4'))}">${h4(n)}</b></div>`).join('');
@@ -1099,7 +1172,14 @@ function ocupadaFalando() {
 // Nome da fase do tamagotchi em que ela falou (Larvinha, Lagarta leitora…), e não o tipo de voz.
 const FASE_FALA = { ovo: 'Ovo', larvinha: 'Larvinha', lagarta: 'Lagarta leitora', casulo: 'Casulo', mariposa: 'Mariposa', sabia: 'Mariposa sábia', campea: 'Mariposa-atlas' };
 const VOZ_FASE = { 'bebê': 'ovo', 'criança': 'larvinha', 'adolescente': 'lagarta', 'jovem adulta': 'casulo', 'adulta': 'mariposa', 'adulta sábia': 'sabia', 'idosa': 'campea' };
-const faseDaFala = (f) => tr(FASE_FALA[f.fase] || FASE_FALA[VOZ_FASE[f.estagio]] || (s && s.faseNome) || 'Traça');
+const faseDaFala = (f) => {
+  const id = FASES_PET.includes(f.fase) ? f.fase : VOZ_FASE[f.estagio];
+  const i = FASES_PET.indexOf(id), esp = especieDoPet(), lg = linguaPet();
+  if (i < 0 || !esp) return polvoLocal()?.nome[lg] || esp?.nome[lg] || '';
+  if (esp.id === 'polvo') return esp.nome[lg];
+  if (esp.id === 'mariposa') return tr(FASE_FALA[id]);
+  return esp.fases[Math.min(i, esp.fases.length - 1)]?.nome[lg] || esp.nome[lg];
+};
 const quandoTxt = (q) => { const d = new Date(q); return d.toLocaleDateString(loc(), { day: '2-digit', month: '2-digit' }) + ' ' + d.toLocaleTimeString(loc(), { hour: '2-digit', minute: '2-digit' }); };
 // #1153: a mesma fala pode chegar com o instante escrito de outro jeito (Z, +00:00, milissegundos): compara o instante, não o texto.
 const mesmaFala = (a, b) => !!a && !!b && (a === b || (Date.parse(a) === Date.parse(b) && !Number.isNaN(Date.parse(a))));
@@ -2343,7 +2423,7 @@ function aplicar(d, origem) {
   }
   dados = d; origemDados = origem; s = deDados(d); if (teste) Object.assign(s, teste);
   painel();
-  if (antes && origem === 'api') {                       // toca o que aconteceu desde a última visita
+  if (antes && origem === 'api' && especieId !== 'polvo') {                       // toca o que aconteceu desde a última visita
     if (antes.fase && antes.fase !== d.fase) evoluir();
     else if (d.luta.nocautes > antes.nocautes) banquete(antes.pais !== s.pais ? antes.pais : null);
     else if (antes.ultimaLeitura !== d.ultimaLeitura && s.hoje > 0) comer(Math.min(6, Math.ceil(s.hoje / 10)));
@@ -2912,6 +2992,10 @@ if (origem3d) {
   atualizar(); caber();
 }
 window.aoMudarLinguaConsole = () => {
+  // O texto traduzido pelo app identifica o cartucho. A tradução do HTML só conhece o botão genérico.
+  const cartucho = document.getElementById('cartucho');
+  if (cartucho?.dataset.rotuloApp) cartucho.setAttribute('aria-label', cartucho.dataset.rotuloApp);
+  identificarPet();
   mostrarVersao();
   aplicarLiga(false);
   if (ultimaFonte) fonte(ultimaFonte[0], ultimaFonte[1]);
@@ -2924,5 +3008,5 @@ window.aoMudarLinguaConsole = () => {
   arrumar();
 };
 if (typeof window.linguaConsole === 'function' && window.linguaConsole() !== 'pt') window.aoMudarLinguaConsole();
-window.__traca = { fala: (c) => fala(c), balaoLigado: () => balao.classList.contains('on'), estado: () => s, buf, quadro, desenharTela, ir, tela: (t, p) => { tela2 = t; pag = p || 0; }, set: (o) => Object.assign(s, o), evento: (e) => { evento = e; }, especie: () => especieId, porEspecie, andar: () => x };
+window.__traca = { fala: (c) => fala(c), balaoLigado: () => balao.classList.contains('on'), estado: () => s, buf, quadro, desenharTela, ir, tela: (t, p) => { tela2 = t; pag = p || 0; }, set: (o) => Object.assign(s, o), evento: (e) => { evento = e; }, especie: () => especieId, porEspecie, faseDaFala, andar: () => x };
 })();

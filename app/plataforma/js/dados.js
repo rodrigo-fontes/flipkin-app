@@ -3,9 +3,9 @@
 // banco pela função `plataforma` (banco.js converte a resposta de estado_plataforma neste mesmo formato).
 // As funções são puras sobre o objeto de estado (E), para rodar igual no navegador e nos testes do Node.
 
-import * as EXEMPLO from './exemplo.mjs?v=f118a1a';
-import { diaAntes } from './registro_dia.mjs?v=f118a1a';
-import { corValida, normalizarCor } from './cor_citacao.mjs?v=f118a1a';
+import * as EXEMPLO from './exemplo.mjs?v=d91acc8';
+import { diaAntes } from './registro_dia.mjs?v=d91acc8';
+import { corValida, normalizarCor } from './cor_citacao.mjs?v=d91acc8';
 
 const copia = (x) => JSON.parse(JSON.stringify(x));
 
@@ -157,7 +157,7 @@ export function registrar(E, { livroId, pagina, dia = E.hoje }) {
     const i = 6 - Math.round((Date.parse(E.hoje + 'T12:00:00Z') - Date.parse(dia + 'T12:00:00Z')) / 864e5);
     if (p.semana && i >= 0) p.semana[i] += n;
     // A leitura conta para a fase mesmo com o pet desligado; comida e saída do lacrado esperam o pet ligado (#2396).
-    const alimenta = petLigado(E);
+    const alimenta = petLigado(E) && (r.cartucho.no_console || !E.roteiros.some(x => x.cartucho.no_console !== undefined));
     e.leituras.push({ dia, pagina: v, sessao: n, livro_id: l.livro_id, do_roteiro: true, avulso: false, ...(alimenta ? {} : { alimenta: false }) });
     if (alimenta && r.cartucho.estado === 'vazio') r.cartucho.estado = 'andamento';
     const fase = faseDoProgresso(p.pct);
@@ -170,7 +170,23 @@ export function registrar(E, { livroId, pagina, dia = E.hoje }) {
     e.pet.estado = (e.pet.fome ?? 0) > 1 ? 'bem' : 'fome';   // #2218: o vocabulário é o do banco (ovo, bem, fome, doente, hiberna)
   }
   else (E.leituras_avulsas = E.leituras_avulsas || []).push({ dia, pagina: v, sessao: n, livro_id: l.livro_id, do_roteiro: false, avulso: true });
-  return { n, terminou: l.status === 'lido' };
+  const oferta = dia === E.hoje && Number.isFinite(n) && n > 0 ? ofertaDaLeitura(E, r) : null;
+  return { n, terminou: l.status === 'lido', ...(oferta ? { oferta } : {}) };
+}
+// Exemplo local. O banco decide a mesma operação na transação da leitura.
+function ofertaDaLeitura(E, r) {
+  const ativo = vivos(E).find(x => x.cartucho?.no_console);
+  if (r && r.estado_app.livros.every(l => l.status === 'lido' || l.status === 'abandonado')) {
+    if (ativo === r) porNoConsole(E, null);
+    if (E.console.oferta?.roteiro === r.id) delete E.console.oferta;
+    return null;
+  }
+  const destino = r || ativo;
+  if (!destino || r === ativo || destino.lixeira_em || destino.cartucho.estado === 'concluido') return null;
+  if (!r) porNoConsole(E, null);
+  const oferta = { id: crypto.randomUUID?.() || String(Date.now()), roteiro: destino.id, acao: r ? 'encaixar' : 'desfazer' };
+  E.console.oferta = oferta;
+  return oferta;
 }
 export function mudarStatus(E, livroId, status) { const a = livroReal(E, livroId); if (a) a.l.status = status; return !!a; }
 // Muda a ordem de um livro ainda não lido dentro do roteiro.
@@ -209,6 +225,7 @@ export function definirEncarte(E, rotId, estilo) {
 // Modo local (sem banco): colocar na lixeira, restaurar e apagar de vez. O banco faz o mesmo nas funções app_roteiro_*.
 export function colocarNaLixeira(E, rotId) {
   const r = roteiro(E, rotId); if (!r) return { erro: 'roteiro' }; if (r.lixeira_em) return { erro: 'ja' };
+  if (E.console?.oferta?.roteiro === r.id) delete E.console.oferta;
   r.lixeira_em = E.hoje; r.cartucho.no_console = false; return { ok: true };
 }
 export function restaurarDaLixeira(E, rotId) { const r = roteiro(E, rotId); if (!r || !r.lixeira_em) return { erro: 'roteiro' }; r.lixeira_em = null; return { ok: true }; }
@@ -217,7 +234,10 @@ export function apagarDeVez(E, rotId) {
   E.avulsos.push(...r.estado_app.livros.map((l) => ({ ...l, do_roteiro: false })));   // os livros ficam como avulsos, com a história
   E.roteiros = E.roteiros.filter((x) => x.id !== rotId); return { ok: true };
 }
-export function porNoConsole(E, rotId) { E.roteiros.forEach((r) => (r.cartucho.no_console = r.id === rotId)); }
+export function porNoConsole(E, rotId) {
+  if (E.console) delete E.console.oferta;
+  E.roteiros.forEach((r) => (r.cartucho.no_console = r.id === rotId));
+}
 // Cria um roteiro novo com cartucho lacrado (pet sorteado; a espécie só aparece quando o primeiro livro começa).
 export function criarRoteiro(E, { nome, prazo, livros }, sorteio = Math.random) {
   const semente = 'r' + Math.floor(sorteio() * 1e9).toString(36), especies = E.especies || [];
